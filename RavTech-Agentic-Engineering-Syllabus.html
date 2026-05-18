@@ -44,7 +44,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  code, pre, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; unicode-bidi: embed; }
+  code, pre, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; unicode-bidi: isolate; }
   code { background: var(--rt-surface-2); color: var(--rt-navy); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; font-weight: 500; }
 
   /* ===== Top Bar ===== */
@@ -76,8 +76,8 @@
   }
   .brand-mark svg { width: 26px; height: 26px; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
-  .brand-tag { font-size: 11px; color: var(--rt-cyan-soft); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; unicode-bidi: isolate; }
+  .brand-tag { font-size: 11px; color: var(--rt-cyan-soft); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; unicode-bidi: isolate; }
   .topbar-links { display: flex; gap: 24px; font-size: 14px; align-items: center; }
   .topbar-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; transition: color 0.2s; }
   .topbar-links a:hover { color: var(--rt-cyan-soft); }
@@ -112,6 +112,7 @@
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-bottom: 24px;
+    unicode-bidi: isolate;
   }
   .hero h1 {
     font-size: 52px;
@@ -120,7 +121,7 @@
     margin: 0 0 20px;
     letter-spacing: -0.5px;
   }
-  .hero h1 .accent { background: linear-gradient(120deg, var(--rt-cyan) 0%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero h1 .accent { background: linear-gradient(120deg, var(--rt-cyan) 0%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; unicode-bidi: isolate; }
   .hero-sub {
     font-size: 21px;
     color: rgba(255,255,255,0.92);
@@ -169,12 +170,15 @@
     position: relative;
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
   }
   .level-card:hover { transform: translateY(-3px); box-shadow: var(--rt-shadow-md); border-color: var(--rt-cyan); }
   .level-card::before {
     content: '';
     position: absolute;
-    top: 0; right: 0;
+    top: 0;
+    inset-inline-start: 0;
     width: 4px; height: 100%;
     background: var(--rt-grad);
   }
@@ -184,26 +188,29 @@
     color: var(--rt-cyan);
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    unicode-bidi: isolate;
   }
   .level-title { font-size: 18px; font-weight: 700; color: var(--rt-navy); margin: 6px 0 8px; }
   .level-desc { font-size: 14px; color: var(--rt-text-soft); line-height: 1.6; }
   .level-tier {
-    display: inline-block;
-    margin-top: 12px;
+    align-self: flex-start;
+    margin-top: auto;
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
+    unicode-bidi: isolate;
   }
+  .level-desc { margin-bottom: 16px; }
   .tier-foundation { background: #e8f0fe; color: #1e4d8b; }
   .tier-core { background: #e0f7fa; color: #006978; }
   .tier-advanced { background: #fff3e0; color: #c25e00; }
   .tier-frontier { background: linear-gradient(135deg, #fde2f3, #e3d7ff); color: #7c3aed; }
 
   /* ===== Sessions ===== */
-  .sessions-intro { background: linear-gradient(135deg, var(--rt-surface) 0%, var(--rt-surface-2) 100%); border-radius: var(--rt-radius); padding: 24px 28px; border-right: 4px solid var(--rt-cyan); margin-bottom: 36px; }
+  .sessions-intro { background: linear-gradient(135deg, var(--rt-surface) 0%, var(--rt-surface-2) 100%); border-radius: var(--rt-radius); padding: 24px 28px; border-inline-start: 4px solid var(--rt-cyan); margin-bottom: 36px; }
   .sessions-intro p { margin: 0; color: var(--rt-text-soft); font-size: 15px; }
   .sessions-intro strong { color: var(--rt-navy); }
 
@@ -230,6 +237,7 @@
     transition: background 0.2s;
   }
   .session summary::-webkit-details-marker { display: none; }
+  .session summary::marker { content: ''; display: none; }
   .session summary:hover { background: var(--rt-surface-2); }
   .session[open] summary { background: var(--rt-surface-2); border-bottom: 1px solid var(--rt-border); }
 
@@ -241,6 +249,7 @@
     color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 22px; font-weight: 800;
+    direction: ltr;
     box-shadow: 0 4px 12px rgba(10,31,61,0.2);
   }
   .session-head { flex: 1; min-width: 0; }
@@ -252,6 +261,7 @@
     text-transform: uppercase;
     margin-bottom: 4px;
     display: block;
+    unicode-bidi: isolate;
   }
   .session-title {
     font-size: 21px;
@@ -286,13 +296,85 @@
     padding: 4px 12px;
     background: var(--rt-surface-2);
     border-radius: 6px;
-    border-right: 3px solid var(--rt-cyan);
+    border-inline-start: 3px solid var(--rt-cyan);
   }
-  .block-label.label-demo { border-right-color: var(--rt-accent); }
-  .block-label.label-practice { border-right-color: #10b981; }
-  .block-label.label-hw { border-right-color: #8b5cf6; }
-  .block-label.label-outcomes { border-right-color: var(--rt-blue); }
-  .session-block ul { margin: 8px 0; padding-right: 24px; }
+  .block-label.label-demo { border-inline-start-color: var(--rt-accent); }
+  .block-label.label-practice { border-inline-start-color: #10b981; }
+  .block-label.label-hw { border-inline-start-color: #8b5cf6; }
+  .block-label.label-outcomes { border-inline-start-color: var(--rt-blue); }
+  .block-label.label-goal { border-inline-start-color: #f59e0b; background: #fff8eb; color: #92400e; }
+  .block-label.label-pipeline { border-inline-start-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .session-block ul { margin: 8px 0; padding-inline-start: 24px; }
+
+  /* Capstone goal callout */
+  .capstone-goal {
+    background: linear-gradient(135deg, #fef3c7 0%, #ffedd5 100%);
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 8px;
+  }
+  .capstone-goal p { margin: 0; color: var(--rt-text); font-size: 15px; line-height: 1.75; }
+  .capstone-goal strong { color: #92400e; }
+
+  /* Capstone pipeline (numbered steps) */
+  .pipeline {
+    counter-reset: pipeline;
+    list-style: none;
+    padding-inline-start: 0;
+    margin: 12px 0 0;
+  }
+  .pipeline li {
+    counter-increment: pipeline;
+    position: relative;
+    padding-block: 14px;
+    padding-inline-start: 60px;
+    padding-inline-end: 18px;
+    margin-bottom: 10px;
+    background: var(--rt-surface-2);
+    border-radius: 10px;
+    border-inline-start: 3px solid var(--rt-cyan);
+    line-height: 1.65;
+    font-size: 14.5px;
+  }
+  .pipeline li::before {
+    content: counter(pipeline);
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    background: var(--rt-grad);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    direction: ltr;
+    box-shadow: 0 2px 8px rgba(10,31,61,0.18);
+  }
+  .pipeline li strong { color: var(--rt-navy); }
+  .pipeline li .src {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 9px;
+    background: rgba(0,200,255,0.14);
+    color: var(--rt-blue);
+    border-radius: 10px;
+    margin-inline-start: 6px;
+    font-weight: 600;
+    unicode-bidi: isolate;
+    vertical-align: middle;
+  }
+  .pipeline li .artifact {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--rt-text-muted);
+  }
+  .pipeline li .artifact strong { color: var(--rt-text-soft); font-weight: 600; }
   .session-block li { margin-bottom: 6px; color: var(--rt-text); line-height: 1.7; }
   .session-block li strong { color: var(--rt-navy); }
   .session-block p { margin: 8px 0; color: var(--rt-text); line-height: 1.7; }
@@ -990,56 +1072,131 @@
       <summary>
         <div class="session-num">10</div>
         <div class="session-head">
-          <span class="session-tag">Capstone · Synthesis</span>
-          <h3 class="session-title">שילוב כולל, ממשל ויישום בייצור — Capstone</h3>
+          <span class="session-tag">Capstone · End-to-End Execution</span>
+          <h3 class="session-title">Capstone — Pipeline אגנטי מקצה-לקצה על פיצ'ר ייצור אמיתי</h3>
         </div>
         <span class="session-toggle">▼</span>
       </summary>
       <div class="session-body">
+
         <div class="session-block">
-          <span class="block-label">תיאוריה</span>
+          <span class="block-label label-goal">יעד המפגש (Capstone Goal)</span>
+          <div class="capstone-goal">
+            <p>בסיום המפגש, <strong>כל משתתף הפעיל את כל 8 הרמות + SDD על פיצ'ר אמיתי</strong> מהבאקלוג של הצוות שלו. ה-Pipeline פועל, ה-PR פתוח ועומד לעבור auto-review, ובידי המשתתף שני תוצרים ניתנים-להצגה לארגון: <strong>(1)</strong> פיצ'ר ייצור שנבנה דרך התהליך, ו-<strong>(2)</strong> <em>Team Playbook</em> שמתעד את ה-pipeline ומאפשר לצוות לאמץ אותו כסטנדרט.</p>
+          </div>
+        </div>
+
+        <div class="session-block">
+          <span class="block-label">תיאוריה (40 דק׳)</span>
           <ul>
-            <li><strong>Putting it all together</strong>: SDD + Context Engineering + Compounding + MCP + Skills + Harness + Background Agents + Agent Teams</li>
-            <li>ממשל ל-Production: code review אוטומטי, security review, audit trails, compliance</li>
-            <li>פקודות <code>/review</code> ו-<code>/security-review</code> בעומק</li>
-            <li>ניהול עלויות: token budgets, בחירת מודל, evaluator strategies, caching</li>
-            <li>אסטרטגיות אימוץ צוותי:
+            <li><strong>The Unified Pipeline</strong> — איך 8 הרמות + SDD מתחברות לתהליך אחד יחיד; מה הנכס המרכזי של כל רמה ב-pipeline המאוחד</li>
+            <li><strong>Decision Frameworks</strong> — מסגרות החלטה למצבים נפוצים:
               <ul>
-                <li>Pilot → Rollout → Scale — מודל 3 השלבים</li>
-                <li>Champions ו-internal evangelists</li>
-                <li>Training, documentation, internal playbooks</li>
+                <li>מתי Plan Mode רגיל לעומת Ultraplan</li>
+                <li>מתי <code>/goal</code> ומתי <code>/loop</code> ומתי headless</li>
+                <li>מתי Skill / Plugin / MCP / Subagent</li>
+                <li>מתי Agent Team לעומת agent יחיד</li>
               </ul>
             </li>
-            <li>מדידת ROI של הנדסה אגנטית: lead time, cycle time, defect rate, dev satisfaction</li>
-            <li>אנטי-תבניות נפוצות ומלכודות:
-              <ul>
-                <li>"אגנט פתוח" ללא harness</li>
-                <li>יותר מדי MCPs (context pollution)</li>
-                <li>חוסר אבטחה בעבודה אוטונומית</li>
-                <li>הזנחה של human-in-the-loop</li>
-                <li>חוסר codification של לקחים</li>
-              </ul>
-            </li>
-            <li>העתיד: לאן השדה הולך — autonomous orgs, agent-to-agent commerce, swarm engineering</li>
-            <li>בניית <strong>Team Agentic Playbook</strong> ארגוני</li>
+            <li><strong>Production Governance</strong> — פקודות <code>/review</code> ו-<code>/security-review</code>, audit trails, compliance, kill-switches</li>
+            <li><strong>Cost Management</strong> — token budgets, evaluator strategies (Haiku לבדיקות, Opus לפעולה), caching, per-feature cost tracking</li>
+            <li><strong>Adoption Strategy</strong> — מודל Pilot → Rollout → Scale, champions, training, internal playbooks</li>
+            <li><strong>ROI Measurement</strong> — lead time, cycle time, defect rate, dev satisfaction, cost-per-feature</li>
+            <li><strong>Anti-patterns</strong> — "אגנט פתוח" ללא harness; MCP pollution; חוסר codification; הזנחת human-in-the-loop</li>
           </ul>
         </div>
+
         <div class="session-block">
-          <span class="block-label label-demo">הדגמה חיה</span>
-          <p>End-to-end workflow מלא: Spec → Plan → Agent Team → Harness → Background Run → Auto Review → Human Sign-off → Deploy. הצגת מטריקות עלות-תועלת.</p>
+          <span class="block-label label-pipeline">ה-Pipeline הטכני המלא (10 שלבים)</span>
+          <p style="margin: 8px 0; color: var(--rt-text-soft); font-size: 14px;">כל משתתף מבצע את 10 השלבים על פיצ'ר אמיתי מהבאקלוג. כל שלב ממומש בטכניקה ספציפית שנלמדה במפגש קודם:</p>
+          <ol class="pipeline">
+            <li>
+              <strong>Pick Feature</strong> — בחירת issue פתוח אמיתי מהבאקלוג של הצוות. הגדרת תנאי סיום ברורים (acceptance criteria).
+              <span class="artifact"><strong>תוצר:</strong> Issue link + acceptance criteria</span>
+            </li>
+            <li>
+              <strong>Specify</strong> <span class="src">מפגש 2 · SDD</span> — כתיבת spec ב-EARS notation עם <strong>GitHub Spec Kit</strong>. במקביל, הפעלת ה-<strong>BMAD Analyst persona</strong> ליצירת PRD חד-עמודי. השוואה ובחירת התוצר הטוב יותר.
+              <span class="artifact"><strong>תוצר:</strong> <code>specs/feature.md</code> + PRD</span>
+            </li>
+            <li>
+              <strong>Context Setup</strong> <span class="src">מפגש 3</span> — עדכון <code>CLAUDE.md</code> עם חוקים רלוונטיים לפיצ'ר (style, dependencies, deprecated APIs, constraints). הוספת CLAUDE.md מקומי בתת-תיקייה אם רלוונטי.
+              <span class="artifact"><strong>תוצר:</strong> <code>CLAUDE.md</code> מעודכן</span>
+            </li>
+            <li>
+              <strong>Plan</strong> <span class="src">מפגש 4 · Compounding</span> — שימוש ב-Plan Mode (Shift+Tab) או ב-<strong>Ultraplan</strong> לפיצ'רים מורכבים. ExitPlanMode → אישור user → plan file.
+              <span class="artifact"><strong>תוצר:</strong> <code>plans/feature-plan.md</code></span>
+            </li>
+            <li>
+              <strong>Connect MCPs</strong> <span class="src">מפגש 5</span> — חיבור ה-MCPs הנדרשים לפיצ'ר: GitHub (בסיסי), Slack (notifications), Postgres/Snowflake (data queries), Playwright (אם יש UI), Sentry (error tracking).
+              <span class="artifact"><strong>תוצר:</strong> <code>settings.json</code> עם <code>mcpServers</code> + <code>/mcp list</code></span>
+            </li>
+            <li>
+              <strong>Equip with Skills</strong> <span class="src">מפגש 6</span> — התקנה ממרקטפלייס או יצירת Skills נדרשים (לדוגמה: "Spring Boot Validator", "React Performance Reviewer"). הגדרת custom slash command לפיצ'ר (לדוגמה: <code>/run-feature</code>).
+              <span class="artifact"><strong>תוצר:</strong> <code>.claude/skills/</code> + <code>.claude/commands/</code></span>
+            </li>
+            <li>
+              <strong>Build the Harness</strong> <span class="src">מפגש 7</span> — הוספת tests + types + linters שמספקים backpressure. הגדרת hooks: PreToolUse (חסימת פעולות מסוכנות), PostToolUse (audit log), SessionStart (טעינת context).
+              <span class="artifact"><strong>תוצר:</strong> <code>.claude/hooks/</code> + test suite + <code>settings.json</code> permissions</span>
+            </li>
+            <li>
+              <strong>Execute Asynchronously</strong> <span class="src">מפגש 8</span> — הפעלת <code>/goal "implement feature X until all tests pass and PR is open"</code>. הסשן רץ ברקע. במקביל, הגדרת GitHub Action שמגיב לאירועים בעתיד.
+              <span class="artifact"><strong>תוצר:</strong> Active <code>/goal</code> session + <code>.github/workflows/claude.yml</code></span>
+            </li>
+            <li>
+              <strong>Coordinate (אופציונלי)</strong> <span class="src">מפגש 9</span> — לפיצ'ר מורכב: הפעלת Agent Team עם Lead + Backend Specialist + Frontend Specialist. תיאום דרך TASKS.md משותף.
+              <span class="artifact"><strong>תוצר:</strong> <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true</code> + TASKS.md</span>
+            </li>
+            <li>
+              <strong>Review &amp; Ship</strong> — הרצת <code>/review</code> ו-<code>/security-review</code> על ה-PR. תיקון ממצאים. human sign-off. merge ל-main. ניטור post-deploy. <em>codification</em> של לקחים חזרה ל-CLAUDE.md.
+              <span class="artifact"><strong>תוצר:</strong> Merged PR + lessons codified</span>
+            </li>
+          </ol>
         </div>
+
         <div class="session-block">
-          <span class="block-label label-practice">תרגול מעשי</span>
-          <p>כל קבוצה בונה workflow אגנטי שלם לפיצ'ר אמיתי, משלבת את כל הכלים שנלמדו. הצגה לקבוצה.</p>
+          <span class="block-label label-demo">הדגמה חיה (45 דק׳)</span>
+          <p>המדריך מבצע את כל 10 השלבים על פיצ'ר אמיתי בלייב: בוחר Issue פתוח ב-GitHub, רץ דרך Spec Kit + BMAD, מעדכן CLAUDE.md, מריץ Plan Mode, מחבר MCPs, מגדיר harness ו-hooks, מפעיל <code>/goal</code> ברקע, ומסיים עם <code>/review</code> ו-<code>/security-review</code> על ה-PR שנפתח אוטומטית.</p>
         </div>
+
         <div class="session-block">
-          <span class="block-label label-hw">שיעורי בית סופי (Capstone Deliverable)</span>
-          <p>כל משתתף כותב <strong>Agentic Engineering Playbook</strong> קצר (3–5 עמודים) לצוות שלו: סטנדרטים, כלים, hooks, skills, אסטרטגיית אימוץ, ו-KPIs למדידה. ה-Playbook יוצג ב-follow-up session.</p>
+          <span class="block-label label-practice">תרגול מעשי / Capstone Execution (60 דק׳)</span>
+          <ul>
+            <li><strong>תוך המפגש (60 דק׳):</strong> כל משתתף מבצע שלבים 1–7 על הפיצ'ר שבחר — Specify, Context, Plan, Connect, Equip, Harness</li>
+            <li><strong>ירוץ ברקע אחרי המפגש:</strong> שלב 8 (<code>/goal</code> או GitHub Action) — הסוכן עובד בזמן שהמשתתף הולך הביתה</li>
+            <li><strong>השלמה תוך 48 שעות:</strong> שלבים 9–10 — Review, fix findings, ship</li>
+            <li><strong>Follow-up session</strong> (שבוע אחרי): כל משתתף מציג את ה-PR שנוצר ואת ה-Team Playbook</li>
+          </ul>
         </div>
+
+        <div class="session-block">
+          <span class="block-label label-hw">תוצרי הקורס (Capstone Deliverables)</span>
+          <p>כל משתתף מספק שני תוצרים אמיתיים שאפשר להציג בארגון:</p>
+          <ul>
+            <li><strong>(1) פיצ'ר ייצור</strong> — PR מוזג של פיצ'ר אמיתי שעבר את ה-pipeline המלא, עם history של auto-reviews, hooks audit log, ו-cost report</li>
+            <li><strong>(2) Team Agentic Playbook</strong> — מסמך 3–5 עמודים שכולל:
+              <ul>
+                <li><strong>Stack</strong> — רשימת ה-MCPs, Skills, Hooks, Plugins שהצוות אימץ</li>
+                <li><strong>Standards</strong> — תבניות CLAUDE.md, EARS, naming conventions</li>
+                <li><strong>Workflows</strong> — ה-pipeline המלא של הצוות, צעד-אחר-צעד</li>
+                <li><strong>Governance</strong> — review process, escalation paths, kill-switches, permission policies</li>
+                <li><strong>KPIs</strong> — lead time, defect rate, cost-per-feature, dev satisfaction</li>
+                <li><strong>Adoption Roadmap</strong> — תוכנית 30/60/90 ימים: Pilot → Rollout → Scale</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
         <div class="session-block">
           <span class="block-label label-outcomes">תוצרי למידה</span>
-          <p>שילוב מלא של כל 8 הרמות + SDD ל-workflow אחד; יכולת לעצב אסטרטגיית אימוץ צוותית מקצה לקצה; שילוח workflows אגנטיים מוכנים-לייצור; הצגת תוכנית פעולה מאושרת לארגון.</p>
+          <ul>
+            <li>יכולת להפעיל את כל 8 הרמות + SDD כ-pipeline אחד אינטגרטיבי</li>
+            <li>שילוח של פיצ'ר ייצור אמיתי דרך התהליך — מ-Issue ל-merged PR</li>
+            <li>שליטה ב-decision frameworks: לבחור את הכלי הנכון לכל משימה</li>
+            <li>הפקת Team Playbook מוכן להפעלה לאימוץ ארגוני</li>
+            <li>הבנה של ROI, ניהול עלויות, ו-governance ברמת ייצור</li>
+          </ul>
         </div>
+
       </div>
     </details>
 
