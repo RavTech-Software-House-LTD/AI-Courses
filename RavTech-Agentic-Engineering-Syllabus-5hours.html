@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סילבוס קורס: הנדסה אגנטית עם Claude Code | RavTech</title>
+<link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/69033bb7c3427caaeea09a3b/f22fc851f_favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rt-navy:        #0a1f3d;
+    --rt-navy-deep:   #061530;
+    --rt-blue:        #1e4d8b;
+    --rt-cyan:        #00c8ff;
+    --rt-cyan-soft:   #4dd9ff;
+    --rt-accent:      #ff7a00;
+    --rt-bg:          #f6f9fc;
+    --rt-surface:     #ffffff;
+    --rt-surface-2:   #eef3f9;
+    --rt-text:        #0b1a33;
+    --rt-text-soft:   #4a5870;
+    --rt-text-muted:  #7c8aa3;
+    --rt-border:      #dde6f0;
+    --rt-shadow-sm:   0 1px 3px rgba(10,31,61,0.08), 0 1px 2px rgba(10,31,61,0.04);
+    --rt-shadow-md:   0 4px 16px rgba(10,31,61,0.10), 0 2px 6px rgba(10,31,61,0.06);
+    --rt-shadow-lg:   0 12px 40px rgba(10,31,61,0.16), 0 4px 12px rgba(10,31,61,0.08);
+    --rt-radius:      14px;
+    --rt-radius-sm:   8px;
+    --rt-grad:        linear-gradient(135deg, var(--rt-navy) 0%, var(--rt-blue) 60%, var(--rt-cyan) 100%);
+    --rt-grad-soft:   linear-gradient(135deg, #0a1f3d 0%, #1e4d8b 100%);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', 'Rubik', 'Arial Hebrew', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--rt-text);
+    background: var(--rt-bg);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  code, pre, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; direction: ltr; unicode-bidi: isolate; }
+  code { background: var(--rt-surface-2); color: var(--rt-navy); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; font-weight: 500; }
+
+  /* ===== Top Bar ===== */
+  .topbar {
+    background: var(--rt-grad-soft);
+    color: #fff;
+    padding: 14px 0;
+    box-shadow: var(--rt-shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand-mark {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--rt-cyan) 0%, #4dd9ff 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 24px rgba(0, 200, 255, 0.5);
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; unicode-bidi: isolate; }
+  .brand-tag { font-size: 11px; color: var(--rt-cyan-soft); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; unicode-bidi: isolate; }
+  .topbar-links { display: flex; gap: 24px; font-size: 14px; align-items: center; }
+  .topbar-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .topbar-links a:hover { color: var(--rt-cyan-soft); }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--rt-grad);
+    color: #fff;
+    padding: 80px 32px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(0,200,255,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(30,77,139,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(0,200,255,0.18);
+    border: 1px solid rgba(0,200,255,0.3);
+    color: var(--rt-cyan-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    unicode-bidi: isolate;
+  }
+  .hero h1 {
+    font-size: 52px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin: 0 0 20px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .accent { background: linear-gradient(120deg, var(--rt-cyan) 0%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; unicode-bidi: isolate; }
+  .hero-sub {
+    font-size: 21px;
+    color: rgba(255,255,255,0.92);
+    max-width: 820px;
+    margin: 0 0 36px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; }
+  .meta-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--rt-radius);
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 160px;
+  }
+  .meta-card .label { font-size: 12px; color: var(--rt-cyan-soft); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .meta-card .value { font-size: 20px; font-weight: 700; }
+  .meta-card .sub { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 500; margin-top: 2px; unicode-bidi: isolate; }
+
+  /* ===== Container ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+
+  /* ===== Section ===== */
+  section { padding: 70px 0; }
+  section.alt { background: var(--rt-surface-2); }
+  .section-eyebrow { font-size: 13px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-size: 38px; font-weight: 800; color: var(--rt-navy); margin: 0 0 16px; line-height: 1.2; letter-spacing: -0.3px; }
+  .section-lead { font-size: 18px; color: var(--rt-text-soft); max-width: 780px; margin: 0 0 48px; line-height: 1.7; }
+
+  /* ===== Maturity Levels Grid ===== */
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .level-card {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .level-card:hover { transform: translateY(-3px); box-shadow: var(--rt-shadow-md); border-color: var(--rt-cyan); }
+  .level-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 4px; height: 100%;
+    background: var(--rt-grad);
+  }
+  .level-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rt-cyan);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    unicode-bidi: isolate;
+  }
+  .level-title { font-size: 18px; font-weight: 700; color: var(--rt-navy); margin: 6px 0 8px; }
+  .level-desc { font-size: 14px; color: var(--rt-text-soft); line-height: 1.6; }
+  .level-tier {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    unicode-bidi: isolate;
+  }
+  .level-desc { margin-bottom: 16px; }
+  .tier-foundation { background: #e8f0fe; color: #1e4d8b; }
+  .tier-core { background: #e0f7fa; color: #006978; }
+  .tier-advanced { background: #fff3e0; color: #c25e00; }
+  .tier-frontier { background: linear-gradient(135deg, #fde2f3, #e3d7ff); color: #7c3aed; }
+
+  /* ===== Sessions ===== */
+  .sessions-intro { background: linear-gradient(135deg, var(--rt-surface) 0%, var(--rt-surface-2) 100%); border-radius: var(--rt-radius); padding: 24px 28px; border-inline-start: 4px solid var(--rt-cyan); margin-bottom: 36px; }
+  .sessions-intro p { margin: 0; color: var(--rt-text-soft); font-size: 15px; }
+  .sessions-intro strong { color: var(--rt-navy); }
+
+  .session {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    margin-bottom: 16px;
+    box-shadow: var(--rt-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .session:hover { box-shadow: var(--rt-shadow-md); }
+  .session[open] { box-shadow: var(--rt-shadow-md); }
+
+  .session summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--rt-surface);
+    transition: background 0.2s;
+  }
+  .session summary::-webkit-details-marker { display: none; }
+  .session summary::marker { content: ''; display: none; }
+  .session summary:hover { background: var(--rt-surface-2); }
+  .session[open] summary { background: var(--rt-surface-2); border-bottom: 1px solid var(--rt-border); }
+
+  .session-num {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: var(--rt-grad);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    direction: ltr;
+    box-shadow: 0 4px 12px rgba(10,31,61,0.2);
+  }
+  .session-head { flex: 1; min-width: 0; }
+  .session-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rt-cyan);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+    unicode-bidi: isolate;
+  }
+  .session-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--rt-navy);
+    margin: 0;
+    line-height: 1.3;
+  }
+  .session-toggle {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--rt-surface-2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rt-navy);
+    transition: transform 0.3s, background 0.2s;
+  }
+  .session[open] .session-toggle { transform: rotate(180deg); background: var(--rt-cyan); color: #fff; }
+
+  .session-body { padding: 28px; }
+  .session-block { margin-bottom: 26px; }
+  .session-block:last-child { margin-bottom: 0; }
+  .block-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rt-navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: var(--rt-surface-2);
+    border-radius: 6px;
+    border-inline-start: 3px solid var(--rt-cyan);
+  }
+  .block-label.label-demo { border-inline-start-color: var(--rt-accent); }
+  .block-label.label-practice { border-inline-start-color: #10b981; }
+  .block-label.label-hw { border-inline-start-color: #8b5cf6; }
+  .block-label.label-outcomes { border-inline-start-color: var(--rt-blue); }
+  .block-label.label-goal { border-inline-start-color: #f59e0b; background: #fff8eb; color: #92400e; }
+  .block-label.label-pipeline { border-inline-start-color: #dc2626; background: #fef2f2; color: #991b1b; }
+  .session-block ul { margin: 8px 0; padding-inline-start: 24px; }
+
+  /* Capstone goal callout */
+  .capstone-goal {
+    background: linear-gradient(135deg, #fef3c7 0%, #ffedd5 100%);
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-top: 8px;
+  }
+  .capstone-goal p { margin: 0; color: var(--rt-text); font-size: 15px; line-height: 1.75; }
+  .capstone-goal strong { color: #92400e; }
+
+  /* Capstone pipeline (numbered steps) */
+  .pipeline {
+    counter-reset: pipeline;
+    list-style: none;
+    padding-inline-start: 0;
+    margin: 12px 0 0;
+  }
+  .pipeline li {
+    counter-increment: pipeline;
+    position: relative;
+    padding-block: 14px;
+    padding-inline-start: 60px;
+    padding-inline-end: 18px;
+    margin-bottom: 10px;
+    background: var(--rt-surface-2);
+    border-radius: 10px;
+    border-inline-start: 3px solid var(--rt-cyan);
+    line-height: 1.65;
+    font-size: 14.5px;
+  }
+  .pipeline li::before {
+    content: counter(pipeline);
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    background: var(--rt-grad);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    direction: ltr;
+    box-shadow: 0 2px 8px rgba(10,31,61,0.18);
+  }
+  .pipeline li strong { color: var(--rt-navy); }
+  .pipeline li .src {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 9px;
+    background: rgba(0,200,255,0.14);
+    color: var(--rt-blue);
+    border-radius: 10px;
+    margin-inline-start: 6px;
+    font-weight: 600;
+    unicode-bidi: isolate;
+    vertical-align: middle;
+  }
+  .pipeline li .artifact {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--rt-text-muted);
+  }
+  .pipeline li .artifact strong { color: var(--rt-text-soft); font-weight: 600; }
+  .session-block li { margin-bottom: 6px; color: var(--rt-text); line-height: 1.7; }
+  .session-block li strong { color: var(--rt-navy); }
+  .session-block p { margin: 8px 0; color: var(--rt-text); line-height: 1.7; }
+
+  /* ===== Plugins Table ===== */
+  .plugins-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .plugin-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 110px;
+    gap: 20px;
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius-sm);
+    padding: 16px 20px;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .plugin-row:hover { border-color: var(--rt-cyan); box-shadow: var(--rt-shadow-sm); }
+  .plugin-header {
+    background: var(--rt-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+  }
+  .plugin-header:hover { border-color: var(--rt-border); box-shadow: none; }
+  .plugin-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: var(--rt-navy);
+    font-size: 14.5px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .plugin-purpose { font-size: 14px; color: var(--rt-text); line-height: 1.6; }
+  .plugin-session { text-align: center; }
+  .session-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, var(--rt-blue), var(--rt-cyan));
+    color: #fff;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    unicode-bidi: isolate;
+  }
+  @media (max-width: 720px) {
+    .plugin-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+    .plugin-header { display: none; }
+    .plugin-name::before { content: 'פלאגין: '; color: var(--rt-text-muted); font-family: 'Heebo', sans-serif; font-weight: 600; }
+    .plugin-purpose::before { content: 'מטרה: '; color: var(--rt-text-muted); font-weight: 600; }
+    .plugin-session { text-align: start; }
+  }
+
+  /* ===== Prerequisites ===== */
+  .prereq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .prereq-item {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius-sm);
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .prereq-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--rt-cyan), var(--rt-cyan-soft));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .prereq-text { font-size: 14px; color: var(--rt-text); line-height: 1.55; }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--rt-navy-deep);
+    color: rgba(255,255,255,0.85);
+    padding: 50px 32px 30px;
+    margin-top: 60px;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+  .footer-brand { max-width: 380px; }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.7; margin: 0; }
+  .footer-links h4 { color: #fff; font-size: 14px; font-weight: 700; margin: 0 0 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .footer-links ul { list-style: none; padding: 0; margin: 0; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rt-cyan-soft); }
+  .footer-bottom { max-width: 1100px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; }
+
+  /* ===== Print ===== */
+  @media print {
+    .topbar, footer, .session-toggle, .topbar-links { display: none; }
+    body { background: #fff; font-size: 12pt; }
+    .hero { padding: 30px 20px; }
+    .hero h1 { font-size: 28pt; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+    .session { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    .session[open] summary { background: #f5f5f5; }
+    details:not([open]) summary { background: #f5f5f5; }
+    details summary + * { display: block !important; }
+    .session-body { display: block !important; padding: 16px; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 720px) {
+    .topbar-links { display: none; }
+    .hero { padding: 60px 24px 70px; }
+    .hero h1 { font-size: 34px; }
+    .hero-sub { font-size: 17px; }
+    .section-title { font-size: 28px; }
+    .container { padding: 0 20px; }
+    section { padding: 50px 0; }
+    .session summary { padding: 18px 18px; gap: 14px; }
+    .session-num { width: 44px; height: 44px; font-size: 18px; }
+    .session-title { font-size: 17px; }
+    .session-body { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+          <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">RavTech</span>
+        <span class="brand-tag">Software Development Services</span>
+      </span>
+    </a>
+    <nav class="topbar-links">
+      <a href="#overview">סקירה</a>
+      <a href="#levels">8 הרמות</a>
+      <a href="#sessions">המפגשים</a>
+      <a href="#plugins">פלאגינים</a>
+      <a href="#prereq">דרישות מקדימות</a>
+      <a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">צור קשר</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Professional Training Program · 2026</span>
+    <h1>הנדסה אגנטית עם <span class="accent">Claude Code</span><br>קורס מעשי למפתחים</h1>
+    <p class="hero-sub">
+      מסע הכשרה של 5 מפגשים מרוכזים שמוביל את הצוות שלכם מ-AI tab-complete בסיסי ועד צוותי סוכנים אוטונומיים.
+      הקורס מכסה את 8 רמות הבגרות של הנדסה אגנטית, מבוא ל-Spec-Driven Development עם <strong>GitHub Spec Kit</strong> ו-<strong>BMAD-METHOD</strong>,
+      וכל היכולות העדכניות ביותר של Claude Code לשנת 2026 — כולל <strong>Dynamic Workflows</strong> (Opus 4.8), <code>/goal</code>, <code>/loop</code>, Agent Teams,
+      Ultraplan, Hooks Ecosystem, GitHub Actions integration, ופלאגינים מומלצים כמו <strong>Graphify</strong>.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-card"><span class="label">משך</span><span class="value">5 מפגשים</span></div>
+      <div class="meta-card"><span class="label">היקף</span><span class="value">15 שעות אקדמיות</span></div>
+      <div class="meta-card"><span class="label">פורמט</span><span class="value">תיאוריה + הדגמה חיה</span></div>
+      <div class="meta-card"><span class="label">קהל יעד</span><span class="value">מפתחים 2+ שנים</span></div>
+      <div class="meta-card"><span class="label">שפה</span><span class="value">עברית</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-eyebrow">סקירה כללית</div>
+    <h2 class="section-title">מהי הנדסה אגנטית?</h2>
+    <p class="section-lead">
+      הנדסה אגנטית (Agentic Engineering) היא הדור הבא של פיתוח תוכנה — שבו המפתח עובד יד ביד עם סוכני AI שמסוגלים לתכנן, להחליט, לפעול ולתקן את עצמם.
+      <strong style="color:var(--rt-navy)">מודל 8 הרמות</strong> מספק מפת דרכים מסודרת:
+      צוותים מתחילים בעוזר השלמת קוד פסיבי, ומתפתחים בהדרגה עד צוותי סוכנים שמתאמים בינם לבין עצמם ומספקים פיצ'רים שלמים בלילה אחד.
+      הקורס הזה מלמד כל רמה צעד-אחר-צעד, עם הדגמות חיות על קוד אמיתי ושיעורי בית מעשיים אחרי כל מפגש.
+    </p>
+
+    <div class="sessions-intro" style="margin-top: 32px;">
+      <p style="font-size: 16px; line-height: 1.7;">
+        <strong>היקף הקורס — 15 שעות אקדמיות:</strong> 5 מפגשים פרונטליים בני 3 שעות אקדמיות כל אחד.
+      </p>
+      <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
+        <strong>פורמט המפגש:</strong> כל מפגש בן 3 שעות אקדמיות בנוי משני בלוקים בלבד:
+        <strong>בלוק תיאוריה</strong> שבונה את התשתית המושגית והכלים, ולאחריו <strong>בלוק הדגמה חיה</strong> שבו המדריך מיישם את כל החומר התיאורטי על קוד אמיתי בלייב.
+      </p>
+      <p style="font-size: 16px; line-height: 1.7; margin-top: 14px;">
+        בסיום כל מפגש המשתתפים מקבלים <strong>שיעורי בית</strong> המבוססים על החומר הנלמד באותו מפגש — לתרגול אישי בקצב שלהם בין מפגש למפגש (אופציונלי, מומלץ).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 LEVELS ===== -->
+<section id="levels" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">המפה</div>
+    <h2 class="section-title">8 רמות הבגרות בהנדסה אגנטית</h2>
+    <p class="section-lead">
+      הרמות מקובצות לארבע קבוצות-על — Foundation, Core Practice, Advanced, ו-Frontier.
+      הקורס מקדם את הצוות שלכם דרך כל אחת מהן, עם דגש על מעבר מ"AI שמסייע" ל"AI שמספק".
+    </p>
+
+    <div class="levels-grid">
+      <div class="level-card">
+        <div class="level-num">Level 1–2</div>
+        <div class="level-title">Tab Complete &amp; Agent IDE</div>
+        <p class="level-desc">השלמת קוד אינטליגנטית, צ'אט ב-IDE, עריכות רב-קבציות, Plan Mode. מציג את "תקרת ההקשר".</p>
+        <span class="level-tier tier-foundation">Foundation</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 3</div>
+        <div class="level-title">Context Engineering</div>
+        <p class="level-desc">"כל טוקן חייב להילחם על מקומו". CLAUDE.md, היררכיית זיכרון, חוקים, ניהול היסטוריה.</p>
+        <span class="level-tier tier-core">Core Practice</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 4</div>
+        <div class="level-title">Compounding Engineering</div>
+        <p class="level-desc">לולאת PLAN → DELEGATE → ASSESS → CODIFY. כל שיעור הופך לכלל. Ultraplan, subagents.</p>
+        <span class="level-tier tier-core">Core Practice</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 5</div>
+        <div class="level-title">MCP &amp; Skills</div>
+        <p class="level-desc">מעבר מ"חשיבה" ל"פעולה". חיבור ל-DBs, Slack, GitHub. בניית Skills, Plugins, Custom Commands.</p>
+        <span class="level-tier tier-core">Core Practice</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 6</div>
+        <div class="level-title">Harness Engineering</div>
+        <p class="level-desc">"backpressure" — tests, types, linters, hooks כאילוצים. Auto Mode בטוח. גבולות אחריות.</p>
+        <span class="level-tier tier-advanced">Advanced</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 7</div>
+        <div class="level-title">Background Agents</div>
+        <p class="level-desc">עבודה אסינכרונית. <code>/goal</code>, <code>/loop</code>, headless mode, GitHub Actions, multi-model.</p>
+        <span class="level-tier tier-advanced">Advanced</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Level 8</div>
+        <div class="level-title">Autonomous Agent Teams</div>
+        <p class="level-desc">תיאום peer-to-peer. Lead + Specialists. Shared filesystem. הקצה של 2026.</p>
+        <span class="level-tier tier-frontier">Frontier</span>
+      </div>
+      <div class="level-card">
+        <div class="level-num">Bonus</div>
+        <div class="level-title">Spec-Driven Development</div>
+        <p class="level-desc">המפרט הוא ה-artifact, הקוד הוא ה-build output. EARS, Constitution. שני פריימוורקים: <strong>GitHub Spec Kit</strong> + <strong>BMAD-METHOD</strong>.</p>
+        <span class="level-tier tier-frontier">Cross-cutting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SESSIONS ===== -->
+<section id="sessions">
+  <div class="container">
+    <div class="section-eyebrow">5 מפגשים מרוכזים</div>
+    <h2 class="section-title">תוכנית הקורס המפורטת</h2>
+    <p class="section-lead">
+      כל מפגש כולל בלוק תיאוריה מקיף עם כל תת-הנושאים, ובלוק הדגמה חיה על קוד אמיתי שבו המדריך מיישם את כל החומר. כל מפגש מסתיים עם שיעורי בית מבוססים על החומר שנלמד.
+      לחצו על כל מפגש כדי להציג את תכולת התת-נושאים המלאה.
+    </p>
+
+    <!-- SESSION 1 -->
+    <details class="session" open>
+      <summary>
+        <div class="session-num">1</div>
+        <div class="session-head">
+          <span class="session-tag">Foundation + Core · Levels 1–3</span>
+          <h3 class="session-title">Foundations + Plan Mode + Context Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">תיאוריה</span>
+          <ul>
+            <li>מהי הנדסה אגנטית — סקירת 8 רמות הבגרות ומפת הדרכים</li>
+            <li><strong>Level 1–2: Tab Complete &amp; Agent IDE</strong> — השלמת קוד, צ'אט, עריכות רב-קבציות</li>
+            <li>תקרת ההקשר (<strong>Context Ceiling</strong>) — למה סוכנים נכשלים</li>
+            <li>היכרות עם Claude Code: ארכיטקטורה ופילוסופיה של CLI agent</li>
+            <li>התקנת Claude Code (macOS / Linux / Windows-WSL) + אינטגרציה עם VS Code, JetBrains, Terminal</li>
+            <li>פקודות סלאש בסיסיות: <code>/help</code>, <code>/init</code>, <code>/clear</code>, <code>/model</code>, <code>/resume</code></li>
+            <li><strong>Plan Mode</strong>: Shift+Tab, ExitPlanMode, plan files</li>
+            <li><strong>Level 3: Context Engineering</strong> — "כל טוקן חייב להילחם על מקומו"</li>
+            <li><code>CLAUDE.md</code> — חוקת הפרויקט: מבנה, סדר, תוכן מומלץ</li>
+            <li>היררכיית הזיכרון: Managed Policy → Project → User → Auto-memory</li>
+            <li>ניהול היסטוריית שיחה: <code>/memory</code>, <code>/compact</code>, <code>/resume</code>; <code>CLAUDE.md</code> היררכיים בתת-תיקיות</li>
+            <li><strong>🔌 Plugin Spotlight — Graphify</strong>: knowledge graph של ה-codebase כשכבת זיכרון פרסיסטנטית; ניווט לפי "god nodes" ו-communities במקום grep; פתרון מעשי ל-Context Ceiling</li>
+            <li>אנטי-תבניות: CLAUDE.md מנופח, חוקים סותרים, חוקים גנריים מדי</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">הדגמה חיה</span>
+          <p>התקנת Claude Code מאפס → <code>/init</code> על repo קיים → רפקטור מודול אימות עם Plan Mode + הדגמת כשל Context Ceiling → בניית <code>CLAUDE.md</code> מאפס + הוספת חוקים והדגמת ההשפעה (לפני ואחרי <em>"Never import @company/logger-v1"</em>) → <strong>התקנת Graphify ויצירת knowledge graph לפרויקט אמיתי + שאילתה מבנית בלייב</strong> → ניהול זיכרון עם <code>/memory</code>, <code>/compact</code>, <code>/resume</code>.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">שיעורי בית</span>
+          <p>התקינו Claude Code על פרויקט אמיתי. הריצו <code>/init</code> ובנו <code>CLAUDE.md</code> בסיסי. הריצו <code>graphify install</code> ויצרו knowledge graph לרפו שלכם. בצעו רפקטור של מודול עם Plan Mode. תעדו 3 מקרים של "נפילת הקשר" שנתקלתם בהם והשוו: איך Graphify עזר לפתור אותם. הוסיפו לפחות 3 חוקים ל-<code>CLAUDE.md</code> למניעת חזרה על הטעויות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">תוצרי למידה</span>
+          <p>הבנה של מודל הבגרות; התקנה ושימוש בסיסי ב-Claude Code; שליטה ב-Plan Mode; עיצוב הקשר אפקטיבי עם <code>CLAUDE.md</code>; ניהול היררכיית זיכרון; שימוש ב-Graphify כשכבת זיכרון פרסיסטנטית.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 2 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">2</div>
+        <div class="session-head">
+          <span class="session-tag">SDD + Core · Level 4</span>
+          <h3 class="session-title">Spec-Driven Development + Compounding Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">תיאוריה</span>
+          <ul>
+            <li>מ-Vibe Coding ל-SDD: הסיבה למעבר ההיסטורי בתעשייה</li>
+            <li>הפילוסופיה של SDD: המפרט הוא ה-artifact, הקוד הוא ה-build output</li>
+            <li><strong>EARS Notation</strong> — חמש תבניות לדרישות AI-readable</li>
+            <li>ה-<strong>Constitution</strong> של פרויקט: Mission, Tech Stack, Roadmap</li>
+            <li><strong>GitHub Spec Kit</strong> — הגישה ה"מסמכית":
+              <ul>
+                <li>ארבעת השלבים: <strong>Specify → Plan → Tasks → Implement</strong></li>
+                <li>אינטגרציה native עם Claude Code, Cursor, Copilot</li>
+                <li>מדדי הצלחה: ירידה של פי 10 ב-regenerations (GitHub internal data)</li>
+              </ul>
+            </li>
+            <li><strong>BMAD-METHOD</strong> — הגישה ה"צוותית":
+              <ul>
+                <li>12+ <strong>specialized agent personas</strong>: PM, Architect, Developer, UX, Scrum Master, QA, Analyst</li>
+                <li>4-Phase Cycle: <strong>Analysis → Planning → Solutioning → Implementation</strong></li>
+                <li>הפעלת BMAD personas כ-subagents ב-Claude Code</li>
+              </ul>
+            </li>
+            <li>Decision framework: מתי Spec Kit ומתי BMAD</li>
+            <li><strong>Level 4: Compounding Engineering</strong> — לולאת <strong>PLAN → DELEGATE → ASSESS → CODIFY</strong></li>
+            <li>למה codification חיוני: כל לקח הופך לכלל פורמלי ב-<code>CLAUDE.md</code></li>
+            <li><strong>Ultraplan</strong> (חדש 2026): תכנון בענן עם Opus 4.6 — 30 דקות תכנון ללא תפיסת טרמינל</li>
+            <li>Subagents (Task tool) לעבודה מקבילית: חיפוש, מחקר, בדיקה</li>
+            <li>שיתוף <code>CLAUDE.md</code> בצוות + code review של חוקים; התאמה אישית עם <code>/output-style</code> ו-<code>/statusline</code></li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">הדגמה חיה</span>
+          <p>כתיבת spec ב-EARS עם <strong>Spec Kit</strong> לפיצ'ר אמיתי → הפעלת <strong>BMAD</strong>: Analyst → PM → Architect → Dev personas על אותו פיצ'ר → השוואת תוצרים בלייב → לולאת PLAN→DELEGATE→ASSESS→CODIFY מלאה עם subagents מקבילים → הדגמת <strong>Ultraplan</strong> (תכנון בענן) → התאמת statusline עם JSON metrics (token counts, costs).</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">שיעורי בית</span>
+          <p>בחרו פיצ'ר אמיתי מהבאקלוג שלכם. (א) כתבו לו spec מלא ב-EARS notation בסגנון Spec Kit. (ב) הריצו עליו מחזור BMAD מלא (Analysis → Planning → Solutioning → Implementation). השוו את שני התוצרים. זהו 3 טעויות חוזרות של הסוכן בעבודה השוטפת וקודדו אותן כחוקים ב-<code>CLAUDE.md</code>. שתפו את העדכונים עם הצוות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">תוצרי למידה</span>
+          <p>שליטה ב-SDD ובשני הפריימוורקים המרכזיים (Spec Kit + BMAD); יישום מעשי של לולאת ה-Compounding; שימוש ב-Plan Mode ו-Ultraplan; ניצול subagents לעבודה מקבילית; פיתוח דיסציפלינה של codification.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 3 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">3</div>
+        <div class="session-head">
+          <span class="session-tag">Core · Level 5</span>
+          <h3 class="session-title">MCP + Skills + Plugins — The Agentic Ecosystem</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">תיאוריה</span>
+          <ul>
+            <li><strong>Level 5a — MCP</strong> (Model Context Protocol): ארכיטקטורה ופילוסופיה; המעבר מ"חשיבה" ל"פעולה"</li>
+            <li>סוגי שרתי MCP: <code>stdio</code>, <code>HTTP</code>, <code>SSE</code> — מתי כל אחד</li>
+            <li>הגדרה ב-<code>settings.json</code> / <code>claude.json</code></li>
+            <li>MCPs פופולריים 2026: GitHub, Slack, Postgres / Snowflake / BigQuery, Playwright, Sentry, AWS / GCP / Vertex AI</li>
+            <li>פקודת <code>/mcp</code>, OAuth flows ושיקולי אבטחה (tool permissions, audit logs, scoping)</li>
+            <li>כתיבת MCP server מותאם אישית — סקירה מהירה</li>
+            <li><strong>Level 5b — Skills</strong>: פורמט <code>SKILL.md</code>, frontmatter (name, description, allowed-tools)</li>
+            <li>Trigger-based loading + fuzzy matching + token economics; <strong>Skill Creator</strong> אינטראקטיבי</li>
+            <li><strong>Custom Slash Commands</strong> ב-<code>.claude/commands/</code></li>
+            <li><strong>Plugins</strong>: מבנה (<code>.claude-plugin/plugin.json</code>), תיקיות commands/skills/agents/hooks; <strong>Marketplaces</strong> (<code>/plugin marketplace add</code>)</li>
+            <li>האקוסיסטם של 2026: 9,000+ plugins במרקטפלייסים פתוחים</li>
+            <li><strong>🔌 Recommended Plugins for Teams:</strong>
+              <ul>
+                <li><strong>Graphify</strong> + <strong>code-review-graph</strong> — knowledge graph layer לסקירת קוד אוטומטית</li>
+                <li><strong>shinpr/claude-code-workflows</strong> — workflows מוכנים לייצור</li>
+                <li><strong>awesome-claude-code</strong> — רשימה מאוצרת לגילוי plugins</li>
+                <li><strong>BMAD-METHOD</strong> כ-plugin אינטגרציה</li>
+              </ul>
+            </li>
+            <li><strong>Decision framework</strong>: Skill / Plugin / MCP — מתי לבחור כל אחד; בניית Team Plugin פנימי עם versioning</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">הדגמה חיה</span>
+          <p>חיבור GitHub + Slack + Postgres MCPs בלייב → משימה רב-כלית: <em>"מצא Issue פתוח → קרא קוד רלוונטי → הצע fix → פתח PR → שלח הודעה ב-Slack"</em> → בניית custom Skill מאפס ("PR Review Skill" עם subagents מקבילים) → בניית custom slash command (<code>/deploy-check</code>) → <strong>התקנת code-review-graph + הדגמת auto-review מבוסס knowledge graph</strong> → פרסום Team Plugin פנימי לצוות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">שיעורי בית</span>
+          <p>הגדירו GitHub MCP + לפחות 2 MCPs נוספים הרלוונטיים לסטאק שלכם (Slack / DB / Sentry / Playwright). בנו Skill אחד מותאם לפרויקט (לדוגמה: "N+1 detector", "Spring Boot config validator", "React performance reviewer"). בנו custom slash command אחד לשימוש צוותי. התקינו לפחות 2 plugins מומלצים (Graphify + code-review-graph). תעדו את הבחירות (Skill / Plugin / MCP) ב-<code>CLAUDE.md</code>.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">תוצרי למידה</span>
+          <p>הגדרה עצמאית של MCP servers; יצירה של Skills איכותיים; בניית custom slash commands; פיתוח והפצת plugins פנימיים; קבלת החלטות מושכלות בין Skill / Plugin / MCP; שילוב הפלאגינים המומלצים בעבודה היומיומית.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 4 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">4</div>
+        <div class="session-head">
+          <span class="session-tag">Advanced · Level 6 + Governance</span>
+          <h3 class="session-title">Harness Engineering + Production Governance</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">תיאוריה</span>
+          <ul>
+            <li>מושג ה-<strong>Backpressure</strong>: tests, types, linters כאילוצים על הסוכן</li>
+            <li>אילוצים על פני צ'קליסטים: "עבור את הטסטים" במקום "עשה A ואז B"</li>
+            <li><strong>Hooks — מחזור החיים המלא</strong>:
+              <ul>
+                <li><code>SessionStart</code> / <code>SessionEnd</code> — טעינה אוטומטית של הקשר</li>
+                <li><code>UserPromptSubmit</code> — אכיפת מדיניות לפני prompt</li>
+                <li><code>Stop</code> / <code>StopFailure</code> — תגובה לסיום או כשלון</li>
+                <li><code>PreToolUse</code> — gating של כלים (allow / deny / ask / defer)</li>
+                <li><code>PostToolUse</code> — תגובה לתוצאה, retry, log</li>
+                <li><code>SubagentStop</code> ו-<code>Notification</code></li>
+              </ul>
+            </li>
+            <li>שימושים: חסימת <code>rm -rf</code>, audit logs, auto-format, validation gates</li>
+            <li>חיבור Claude Code ל-CI/CD כ-quality gate (GitHub Actions, GitLab CI)</li>
+            <li><strong>Permission Modes</strong> (Shift+Tab cycle): Ask / Auto / Deny — מתי כל אחד</li>
+            <li><strong>Auto Mode</strong> (חדש 2026): classifier-based safety על Max / Team / Enterprise</li>
+            <li><code>settings.json</code>: דפוסי <code>allow</code> / <code>deny</code>, <code>additionalDirectories</code>, globs; פקודת <code>/hooks</code></li>
+            <li>"חוזה האחריות" של הסוכן: מה הוא רשאי לעשות לבד, מתי דרוש אישור</li>
+            <li><strong>Production Governance</strong>: פקודת <code>/review</code> לסקירת PR בעומק (security, performance, correctness)</li>
+            <li>פקודת <code>/security-review</code> + audit trails + compliance tracking</li>
+            <li><strong>Cost Management</strong>: token budgets, evaluator strategies (Haiku בודק, Sonnet/Opus מבצע), caching, per-feature cost tracking</li>
+            <li><strong>Anti-patterns</strong>: "אגנט פתוח" ללא harness, MCP pollution, הזנחת human-in-the-loop, חוסר codification של לקחים</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">הדגמה חיה</span>
+          <p>בניית <code>PreToolUse</code> hook החוסם פקודות Bash מסוכנות → <code>PostToolUse</code> hook לאודיט מלא של כל פעולה → הפעלת <strong>Auto Mode</strong> על פיצ'ר אמיתי + צפייה ב-classifier בפעולה → חיבור hooks ל-CI שמריץ tests + lint + types בכל commit → הרצת <code>/review</code> ו-<code>/security-review</code> על PR אמיתי עם דיון בממצאים, ב-cost report ובניהול עלויות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">שיעורי בית</span>
+          <p>הוסיפו hooks הגנתיים לפרויקט (חסימת פקודות מסוכנות + audit log מלא). הוסיפו tests + types + linters לבניית harness מספיק להפעלת <strong>Auto Mode</strong> בבטחה. הפעילו פיצ'ר אמיתי ב-Auto Mode. תעדו "חוזה האחריות" של הסוכן בפרויקט שלכם. הריצו <code>/security-review</code> על קוד קיים ותעדו ממצאים + עלויות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">תוצרי למידה</span>
+          <p>בניית "harness" אגנטי ברמת ייצור; הגדרת hooks ב-7 נקודות במחזור החיים; שימוש בטוח ב-Auto Mode; ביצוע code review ו-security review אוטומטיים; ניהול עלויות מקצועי של עבודה אגנטית.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 5 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">5</div>
+        <div class="session-head">
+          <span class="session-tag">Frontier · Levels 7–8 + Adoption</span>
+          <h3 class="session-title">Dynamic Workflows + Background Agents + Agent Teams</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">תיאוריה</span>
+          <ul>
+            <li><strong>Level 7: Background Agents</strong> — עבודה אסינכרונית, הנדסה "מחוץ לכיסא"</li>
+            <li>פקודת <code>/goal</code> (מאי 2026, v2.1.139): לולאות אוטונומיות עד תנאי סיום ניתן לאימות; ארכיטקטורת evaluator (Haiku בודק, Sonnet/Opus מבצע)</li>
+            <li>פקודת <code>/loop</code>: polling במרווחי זמן (1m–1h, 7-day expiry)</li>
+            <li>Decision framework: מתי <code>/goal</code> ומתי <code>/loop</code> ומתי headless</li>
+            <li><strong>Headless mode</strong>: <code>claude -p "prompt"</code> ל-CI/CD ו-one-shot scripts</li>
+            <li><strong>GitHub Actions integration</strong>: <code>anthropics/claude-code-action@v1</code> עם Opus 4.7 + background agents מאירועי Linear / GitHub / Slack</li>
+            <li>שיקולי בטיחות ועלות: <code>--dangerously-skip-permissions</code>, kill-switches, token budgets</li>
+            <li><strong>⭐ Dynamic Workflows</strong> (חדש 28 במאי 2026, עם Opus 4.8) — מסגרת orchestration חדשה ב-Claude Code:
+              <ul>
+                <li>הפעלה: הכללת המילה <em>"workflow"</em> ב-prompt מפעילה את ה-router</li>
+                <li>JavaScript-based orchestration: loops, conditionals, pipelines, parallel execution</li>
+                <li>Features מתקדמים: schemas, arguments, budgets, retry mechanism</li>
+                <li><strong>Scale</strong>: עד 1,000 subagents במקביל</li>
+                <li>מקרה הצלחה: Bun port Zig→Rust — 99.8% מהטסטים עוברים, 750K שורות, 11 ימים</li>
+              </ul>
+            </li>
+            <li>Decision framework: <strong>Dynamic Workflows vs Agent Teams vs <code>/goal</code></strong> — מתי כל אחד</li>
+            <li><strong>Level 8: Autonomous Agent Teams</strong> — תיאום peer-to-peer במקום dispatcher מרכזי; <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code>; Lead + Specialized Teammates</li>
+            <li>מנגנוני תיאום: shared filesystem (<code>TASKS.md</code>, file locks), inter-agent messaging, parallel execution</li>
+            <li>תבניות multi-agent: <strong>Specialization</strong> / <strong>Voting+Debate</strong> / <strong>Pipeline</strong>; סיכונים: risk-aversion, churn, conflicts, infinite loops; מתי <strong>לא</strong> להשתמש</li>
+            <li><strong>Team Adoption</strong>: מודל Pilot → Rollout → Scale + מדדי ROI (lead time, cycle time, defect rate, cost-per-feature)</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">הדגמה חיה</span>
+          <p>הגדרת <code>/goal</code> למיגרציה ארוכה ("עד שכל ה-tests עוברים") + צפייה בהרצה ברקע → <code>/loop</code> למוניטור deploy status → בניית GitHub Action שמגיב ל-<code>@claude</code> ב-PR comment → <strong>בניית Dynamic Workflow ב-JavaScript עם parallel execution + retry mechanism + budget limit</strong> → הקמת Agent Team של 3 סוכנים (Lead + Backend + Frontend Specialists) → בניית פיצ'ר במקביל עם פתרון קונפליקט בלייב → השוואת cost-per-feature בין שלוש הגישות (<code>/goal</code> vs Workflow vs Agent Team).</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">שיעורי בית</span>
+          <p>הריצו סשן <code>/goal</code> על משימה אמיתית עם תנאי סיום ברור. <strong>כתבו Dynamic Workflow ב-JavaScript לעבודה מקבילית בפרויקט</strong> (לדוגמה: שדרוג dependencies + tests + lint על 5 services במקביל). הגדירו GitHub Action שמריץ Claude Code על הריפו (auto-fix CI failures / label PRs / tech-debt scan). הקימו agent team של 3 סוכנים לפיצ'ר אמיתי. תעדו: דפוסי תיאום, קונפליקטים, התערבויות אנושיות, עלות סשן + לקחים ראשוניים לאימוץ בצוות.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">תוצרי למידה</span>
+          <p>הפעלת background agents בייצור; שימוש מקצועי ב-<code>/goal</code> ו-<code>/loop</code>; כתיבת Dynamic Workflows ב-JavaScript; אינטגרציה מלאה עם CI/CD; הגדרת agent teams; הבנת decision framework בין Workflows / Agent Teams / Background Agents; הכנת תוכנית אימוץ ראשונית לצוות.</p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ===== PLUGINS ECOSYSTEM ===== -->
+<section id="plugins" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">האקוסיסטם</div>
+    <h2 class="section-title">פלאגינים מומלצים לקורס</h2>
+    <p class="section-lead">לאורך הקורס נשלב פלאגינים מובחרים שמרחיבים משמעותית את היכולות של Claude Code. כל פלאגין משולב במפגש הרלוונטי ביותר עם הדגמה חיה.</p>
+
+    <div class="plugins-table">
+      <div class="plugin-row plugin-header">
+        <div>פלאגין</div>
+        <div>מטרה</div>
+        <div>מפגש</div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Graphify</div>
+        <div class="plugin-purpose">Knowledge graph של ה-codebase כשכבת זיכרון פרסיסטנטית. פותר את ה-Context Ceiling ע"י ניווט לפי "god nodes" ו-communities במקום grep.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 1</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">code-review-graph</div>
+        <div class="plugin-purpose">Auto code review מבוסס Graphify. מזהה השפעות מבניות של PR ומחיל סקירה ממוקדת על הקהילות שמושפעות.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 3</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">BMAD-METHOD</div>
+        <div class="plugin-purpose">12+ specialized agent personas (PM, Architect, Developer, UX, Scrum Master, QA, Analyst) + 4-phase workflow. הופך את AI מ-assistant יחיד לצוות מומחים.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 2</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">shinpr/claude-code-workflows</div>
+        <div class="plugin-purpose">Workflows מוכנים לייצור עבור Dynamic Workflows. תבניות נפוצות: PR review, refactoring, dependency upgrades, migrations.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 5</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">awesome-claude-code</div>
+        <div class="plugin-purpose">רשימה מאוצרת לגילוי plugins, skills, hooks, ו-MCPs נוספים. נקודת מוצא לבניית stack מותאם לצוות.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 3</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Spec Kit</div>
+        <div class="plugin-purpose">CLI + prompts + templates ליישום Spec-Driven Development. תהליך 4 שלבים: Specify → Plan → Tasks → Implement.</div>
+        <div class="plugin-session"><span class="session-pill">מפגש 2</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREREQUISITES ===== -->
+<section id="prereq">
+  <div class="container">
+    <div class="section-eyebrow">לפני שמתחילים</div>
+    <h2 class="section-title">דרישות מקדימות לקורס</h2>
+    <div class="prereq-grid">
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>ניסיון פיתוח</strong><br>כשנתיים ניסיון ב-Python / TypeScript / Java</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Git &amp; CLI</strong><br>היכרות בסיסית עם Git ועבודה מהטרמינל</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>מחשב</strong><br>macOS / Linux / Windows עם WSL — הרשאות התקנה</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>חשבון Anthropic</strong><br>מנוי Claude Code (Pro / Team / Enterprise)</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>IDE</strong><br>VS Code (מומלץ) או JetBrains</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>GitHub</strong><br>חשבון לתרגילי MCP, Plugins, ו-GitHub Actions</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>פרויקט אמיתי</strong><br>גישה ל-repo עבודה (לתרגול ושיעורי בית)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+            <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">RavTech</span>
+          <span class="brand-tag">Software Development Services</span>
+        </span>
+      </a>
+      <p>שירותי פיתוח תוכנה מקצה לקצה — ניהול פרויקטים, הרחבת R&amp;D, staff augmentation, ייעוץ מומחה, ו-AI integration. עוזרים לעסקים בכל הגדלים להגשים את החזון שלהם.</p>
+    </div>
+    <div class="footer-links">
+      <h4>קישורים</h4>
+      <ul>
+        <li><a href="https://www.ravtech.co.il" target="_blank" rel="noopener">אתר הבית</a></li>
+        <li><a href="https://www.ravtech.co.il/Services" target="_blank" rel="noopener">השירותים שלנו</a></li>
+        <li><a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">צור קשר</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>הקורס</h4>
+      <ul>
+        <li><a href="#overview">סקירה כללית</a></li>
+        <li><a href="#levels">8 רמות הבגרות</a></li>
+        <li><a href="#sessions">מפגשי הקורס</a></li>
+        <li><a href="#plugins">פלאגינים מומלצים</a></li>
+        <li><a href="#prereq">דרישות מקדימות</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    RavTech AI 2026
+  </div>
+</footer>
+
+<script>
+  // Smooth-scroll for in-page nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Expand all / collapse all toggle on Cmd/Ctrl+E
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+      e.preventDefault();
+      const sessions = document.querySelectorAll('details.session');
+      const allOpen = Array.from(sessions).every(s => s.open);
+      sessions.forEach(s => s.open = !allOpen);
+    }
+  });
+</script>
+
+</body>
+</html>
