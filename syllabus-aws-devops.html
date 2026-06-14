@@ -73,6 +73,8 @@
        border-radius:999px; letter-spacing:.02em}
   .t-base{background:var(--p-base)} .t-aws{background:var(--p-aws)} .t-docker{background:var(--p-docker)}
   .t-cicd{background:var(--p-cicd)} .t-obs{background:var(--p-obs)}
+  .tag2{display:inline-block; font-size:12px; font-weight:600; color:var(--blue2); background:#eef3f9;
+        border:1px solid #d6e3f0; padding:3px 10px; border-radius:999px; margin-inline-start:6px}
 
   /* legend */
   .legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
@@ -161,7 +163,8 @@
         <h4 style="margin-top:0; color:var(--navy); font-size:17px">בסיום הקורס תדעו:</h4>
         <ul class="clean">
           <li>להבין כיצד תוכנה עוברת מהמחשב המקומי אל הענן (<span class="en">client‑server</span>, <span class="en">HTTP</span>).</li>
-          <li>לעבוד עם שירותי הליבה של <span class="en">AWS</span> בצורה בטוחה ותקציבית (<span class="en">IAM, EC2, S3</span>, רשת, מסדי נתונים, <span class="en">CloudWatch</span>).</li>
+          <li>לעבוד עם שירותי הליבה של <span class="en">AWS</span> בצורה בטוחה ותקציבית (<span class="en">IAM, EC2, S3</span>, מסדי נתונים, <span class="en">Lambda</span>, <span class="en">SQS/SNS</span>, <span class="en">CloudWatch</span>).</li>
+          <li>להגדיר תשתית כקוד (<span class="en">Infrastructure as Code</span>) עם <span class="en">Terraform</span> במקום הקלקות ידניות בקונסולה.</li>
           <li>לארוז אפליקציה ל‑<span class="en">Container</span> עם <span class="en">Docker</span> ולהריץ אותה בכל סביבה.</li>
           <li>לבנות צינור <span class="en">CI/CD</span> ב‑<span class="en">GitHub Actions</span> שבונה, בודק ומפרס אוטומטית.</li>
           <li>להוסיף <span class="en">Observability</span> — <span class="en">Logs, Metrics, Traces</span> — ולאבחן תקלות.</li>
@@ -193,6 +196,7 @@
           <span class="chip"><span class="dot" style="background:var(--p-base)"></span><span class="en">VS Code / IntelliJ</span></span>
           <span class="chip"><span class="dot" style="background:var(--p-aws)"></span>חשבון <span class="en">AWS</span> (<span class="en">Free Plan</span>)</span>
           <span class="chip"><span class="dot" style="background:var(--p-aws)"></span><span class="en">LocalStack</span> (בהמשך)</span>
+          <span class="chip"><span class="dot" style="background:var(--p-aws)"></span><span class="en">Terraform</span> (בהמשך)</span>
         </div>
       </div>
     </div>
@@ -205,19 +209,72 @@
     <div class="grid two">
       <div class="card">
         <p style="margin-top:0">נבנה <span class="en">Tasks API</span> — שירות <span class="en">HTTP</span> פשוט לניהול משימות, כתוב ב‑<span class="en">Java</span> נקי על בסיס <code>com.sun.net.httpserver.HttpServer</code> שמובנה ב‑<span class="en">JDK</span> (ללא <span class="en">framework</span>). נקודות הקצה: <code>GET /health</code>, <code>GET /tasks</code>, <code>POST /tasks</code>, <code>GET /tasks/{id}</code>.</p>
-        <p style="margin-bottom:0">נתחיל מאחסון בזיכרון, נעבור לאחסון מתמיד, נארוז ל‑<span class="en">container</span>, נפרוס לענן, נוסיף אוטומציה ולבסוף ניטור מלא — בדיוק כמו צוות אמיתי.</p>
+        <p style="margin-bottom:0">נתחיל מאחסון בזיכרון, נעבור לאחסון מתמיד, נוסיף עיבוד אסינכרוני מבוסס‑אירועים (<span class="en">SQS → Lambda → SNS</span>), נארוז ל‑<span class="en">container</span>, נגדיר את התשתית כקוד (<span class="en">Terraform</span>), נפרוס לענן, נוסיף אוטומציה ולבסוף ניטור מלא — בדיוק כמו צוות אמיתי.</p>
       </div>
       <div class="card">
         <h4 style="margin-top:0; color:var(--navy); font-size:17px">קשת ההתפתחות של הפרויקט</h4>
         <div class="timeline">
           <div class="step"><span class="s-num">1</span> <b>הרצה מקומית</b> — בניית <span class="en">JAR</span> והרצת השירות על המחשב.</div>
-          <div class="step"><span class="s-num">2</span> <b>הרצה על שרת ענן</b> — הרצה ידנית על <span class="en">EC2</span>.</div>
-          <div class="step"><span class="s-num">3</span> <b>אחסון מתמיד</b> — שמירת משימות ב‑<span class="en">DynamoDB</span> דרך <span class="en">LocalStack</span>.</div>
-          <div class="step"><span class="s-num">4</span> <b>אריזה</b> — <span class="en">Dockerfile</span> והרצה כ‑<span class="en">container</span>.</div>
-          <div class="step"><span class="s-num">5</span> <b>פריסה לענן</b> — <span class="en">multi‑stage build</span>, דחיפה ל‑<span class="en">ECR</span> והרצה ב‑<span class="en">AWS</span>.</div>
+          <div class="step"><span class="s-num">2</span> <b>הרצה בענן + <span class="en">serverless</span></b> — הרצה ידנית על <span class="en">EC2</span> ופונקציית <span class="en">Lambda</span> ראשונה.</div>
+          <div class="step"><span class="s-num">3</span> <b>אחסון ואירועים</b> — <span class="en">DynamoDB</span> + <span class="en">SQS → Lambda → SNS</span> דרך <span class="en">LocalStack</span>.</div>
+          <div class="step"><span class="s-num">4</span> <b>אריזה</b> — <span class="en">Dockerfile</span> ו‑<span class="en">docker‑compose</span> מקומי.</div>
+          <div class="step"><span class="s-num">5</span> <b>תשתית כקוד ופריסה</b> — <span class="en">multi‑stage</span>, <span class="en">ECR</span>, <span class="en">Terraform</span> והרצה בענן.</div>
           <div class="step"><span class="s-num">6</span> <b>אוטומציית בנייה</b> — <span class="en">CI</span> בונה ובודק בכל <span class="en">push</span>.</div>
-          <div class="step"><span class="s-num">7</span> <b>אוטומציית פריסה</b> — <span class="en">CD</span> מפרס אוטומטית ל‑<span class="en">AWS</span>.</div>
-          <div class="step"><span class="s-num">8</span> <b>ניטור</b> — <span class="en">Logs, Metrics, Traces</span> + הדגמת קצה‑לקצה.</div>
+          <div class="step"><span class="s-num">7</span> <b>אוטומציית פריסה</b> — <span class="en">CD</span> + <span class="en">terraform apply</span> בתוך הצינור.</div>
+          <div class="step"><span class="s-num">8</span> <b>ניטור</b> — <span class="en">Logs, Metrics, Traces</span> על כל השרשרת + הדגמת קצה‑לקצה.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h4 style="margin-top:0; color:var(--navy); font-size:17px">מה הפרויקט יתרגל — כל הנושאים במקום אחד</h4>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:14.5px">כל טכנולוגיה שנלמדת בקורס באה לידי ביטוי באותו פרויקט <span class="en">Tasks API</span>, כך שהתרגול הוא רציף ומצטבר.</p>
+      <div class="grid tools">
+        <div>
+          <div style="font-weight:700; color:var(--p-base); margin-bottom:6px">יסודות</div>
+          <span class="chip">שירות <span class="en">HTTP</span> (<span class="en">HttpServer</span>)</span>
+          <span class="chip"><span class="en">Git / GitHub</span></span>
+          <span class="chip"><span class="en">JSON</span> + <code>curl</code></span>
+          <span class="chip"><span class="en">Linux / CLI</span></span>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--p-aws); margin-bottom:6px"><span class="en">AWS</span></div>
+          <span class="chip"><span class="en">IAM</span></span>
+          <span class="chip"><span class="en">EC2</span></span>
+          <span class="chip"><span class="en">S3</span></span>
+          <span class="chip"><span class="en">DynamoDB</span></span>
+          <span class="chip"><span class="en">Lambda</span></span>
+          <span class="chip"><span class="en">SQS</span></span>
+          <span class="chip"><span class="en">SNS</span></span>
+          <span class="chip"><span class="en">ECR</span></span>
+          <span class="chip"><span class="en">CloudWatch</span></span>
+          <span class="chip"><span class="en">X‑Ray</span></span>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--blue2); margin-bottom:6px">תשתית כקוד (<span class="en">IaC</span>)</div>
+          <span class="chip"><span class="en">Terraform</span></span>
+          <span class="chip"><code>plan / apply / destroy</code></span>
+          <span class="chip">הקמת <span class="en">ECR + EC2 + SG</span></span>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--p-docker); margin-bottom:6px"><span class="en">Docker</span></div>
+          <span class="chip"><span class="en">Dockerfile</span></span>
+          <span class="chip"><span class="en">multi‑stage build</span></span>
+          <span class="chip"><span class="en">docker‑compose</span></span>
+          <span class="chip"><span class="en">Docker Hub</span></span>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--p-cicd); margin-bottom:6px"><span class="en">CI/CD</span></div>
+          <span class="chip"><span class="en">GitHub Actions</span></span>
+          <span class="chip">בנייה + בדיקות</span>
+          <span class="chip"><span class="en">OIDC → IAM Role</span></span>
+          <span class="chip">דחיפה ל‑<span class="en">ECR</span> + פריסה</span>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--p-obs); margin-bottom:6px"><span class="en">Observability</span></div>
+          <span class="chip"><span class="en">Logs</span> (<span class="en">CloudWatch</span>)</span>
+          <span class="chip"><span class="en">Metrics</span> + <span class="en">Alarms</span></span>
+          <span class="chip"><span class="en">Traces</span> (<span class="en">OpenTelemetry → X‑Ray</span>)</span>
         </div>
       </div>
     </div>
@@ -249,7 +306,7 @@
           <div class="li"><span class="sw" style="background:var(--p-cicd)"></span><span class="en">CI/CD</span> <span style="color:#9aa6b2">·&nbsp;6, 7</span></div>
           <div class="li"><span class="sw" style="background:var(--p-obs)"></span><span class="en">Observability</span> <span style="color:#9aa6b2">·&nbsp;8</span></div>
         </div>
-        <p style="margin:14px 0 0; color:var(--muted); font-size:14.5px">שירותי <span class="en">AWS</span> נוכחים גם במפגשי <span class="en">Docker</span> ו‑<span class="en">CI/CD</span> (פריסה לענן), כך שבפועל הם נלמדים לאורך רוב הקורס.</p>
+        <p style="margin:14px 0 0; color:var(--muted); font-size:14.5px"><span class="en">AWS</span> — כולל <span class="en">Lambda</span>, <span class="en">SQS/SNS</span> ותשתית כקוד (<span class="en">Terraform</span>) — שזור גם במפגשי <span class="en">Docker</span> ו‑<span class="en">CI/CD</span> (פריסה לענן), כך שבפועל הוא נלמד לאורך רוב הקורס.</p>
       </div>
     </div>
   </section>
@@ -257,7 +314,7 @@
   <!-- SESSIONS -->
   <section id="sessions">
     <h2>תכנית המפגשים</h2>
-    <p class="section-sub">8 מפגשים, כל אחד עם יעדים, חלוקת זמן, מעבדה ומשימת בית.</p>
+    <p class="section-sub">8 מפגשים, כל אחד עם יעדים, תוכן, מעבדה ומשימת בית.</p>
 
     <!-- S1 -->
     <div class="session">
@@ -273,16 +330,18 @@
         <ul class="clean">
           <li>להבין את מודל <span class="en">client‑server</span> ופרוטוקול <span class="en">HTTP</span> (בקשה/תגובה, מתודות, קודי סטטוס, פורטים, <span class="en">JSON</span>).</li>
           <li>להכיר את שורת הפקודה (<span class="en">Terminal</span>) ופקודות <span class="en">Linux</span> בסיסיות.</li>
+          <li>לבצע צעדי <span class="en">Git</span> ראשונים (<span class="en">clone, commit, push</span>) ולקבל את קוד הפרויקט.</li>
           <li>להבין מהו "ענן" ומהו <span class="en">DevOps</span>, ולמה הם נחוצים.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span>למה <span class="en">DevOps</span>? בעיית "אצלי זה עובד", מסירת קוד מ‑<span class="en">Dev</span> ל‑<span class="en">Ops</span>, מחזור החיים של תוכנה.</span></li>
           <li><span><span class="en">HTTP</span> מהיסוד: בקשה/תגובה, <span class="en">GET/POST</span>, קודי סטטוס, פורטים, <span class="en">JSON</span> — הדגמה עם דפדפן ו‑<code>curl</code>.</span></li>
-          <li><span><span class="en">Terminal</span> ו‑<span class="en">Linux</span>: ניווט, קבצים, משתני סביבה, התקנת חבילות.</span></li>
-          <li><span>מהו הענן: <span class="en">IaaS / PaaS / SaaS</span>, <span class="en">Regions</span> ו‑<span class="en">Availability Zones</span>.</span></li>
+          <li><span><span class="en">Terminal</span> ו‑<span class="en">Linux</span>: ניווט, קבצים, הרשאות, משתני סביבה, התקנת חבילות.</span></li>
+          <li><span><span class="en">Git</span> בסיסי: <span class="en">clone, commit, push</span>, ניהול גרסאות וקבלת ה‑<span class="en">starter repo</span>.</span></li>
+          <li><span>מהו הענן: <span class="en">IaaS / PaaS / SaaS</span>, <span class="en">Regions</span> ו‑<span class="en">Availability Zones</span>, מודל האחריות המשותפת (<span class="en">shared responsibility</span>).</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> הורדת ה‑<span class="en">starter repo</span>, הידור והרצת ה‑<span class="en">Tasks API</span> מקומית, וקריאה ל‑<code>/health</code> ול‑<code>/tasks</code> עם <code>curl</code> ודפדפן.</div>
+        <div class="lab"><b>מעבדה:</b> <span class="en">clone</span> ל‑<span class="en">starter repo</span>, הידור והרצת ה‑<span class="en">Tasks API</span> מקומית, קריאה ל‑<code>/health</code> ול‑<code>/tasks</code> עם <code>curl</code> ודפדפן, ו‑<span class="en">commit + push</span> ראשון.</div>
         <div class="hw"><b>משימת בית:</b> השלמת פתיחת חשבון <span class="en">AWS</span> (<span class="en">Free Plan</span>), התקנת כל כלי הפיתוח, וקריאת דף עזר ל‑<span class="en">HTTP</span>.</div>
       </div>
     </div>
@@ -292,8 +351,8 @@
       <div class="head">
         <div class="badge" style="background:var(--p-aws)">2</div>
         <div class="ttl">
-          <h3><span class="en">AWS</span> יסודות I: חשבון, <span class="en">IAM</span>, עלויות ו‑<span class="en">EC2</span></h3>
-          <span class="tag t-aws">AWS</span>
+          <h3><span class="en">AWS</span> יסודות I: חשבון, <span class="en">IAM</span>, עלויות ומחשוב (<span class="en">EC2 + Lambda</span>)</h3>
+          <span class="tag t-aws">AWS</span><span class="tag2"><span class="en">Lambda</span></span>
         </div>
       </div>
       <div class="body">
@@ -302,17 +361,18 @@
           <li>לנווט בקונסולת <span class="en">AWS</span> בבטחה ולהבין את מודל החיוב החדש (<span class="en">Free Plan</span>, קרדיט של <span class="en">$200</span> ל‑6 חודשים).</li>
           <li>להגדיר בקרת עלויות (<span class="en">Budgets</span> והתראות) כדי לא "להישרף" בחיוב.</li>
           <li>להבין <span class="en">IAM</span>: משתמשים, תפקידים (<span class="en">Roles</span>), הרשאות ועיקרון ההרשאה המינימלית.</li>
-          <li>להריץ מכונה וירטואלית (<span class="en">EC2</span>) ולהתחבר אליה.</li>
+          <li>להבין את ספקטרום המחשוב: מכונה וירטואלית (<span class="en">EC2</span>) מול <span class="en">serverless</span> (<span class="en">Lambda</span>).</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span>סיור בקונסולה + מודל החיוב החדש של <span class="en">AWS</span> ולמה צריך זהירות.</span></li>
           <li><span>בקרת עלויות: <span class="en">AWS Budgets</span>, התראות חיוב, ותיוג משאבים.</span></li>
           <li><span><span class="en">IAM</span>: <span class="en">Users / Groups / Roles / Policies</span>, מפתחות גישה מול תפקידים, <span class="en">MFA</span>, הרשאה מינימלית.</span></li>
-          <li><span><span class="en">EC2</span>: מהי מכונה וירטואלית, <span class="en">AMI</span>, סוגי <span class="en">instance</span>, <span class="en">key pairs</span>, <span class="en">Security Groups</span>.</span></li>
+          <li><span><span class="en">EC2</span>: מהי מכונה וירטואלית, <span class="en">AMI</span>, סוגי <span class="en">instance</span>, <span class="en">key pairs</span>, <span class="en">Security Groups</span> (<span class="en">IaaS</span> — שרת שאתה מנהל).</span></li>
+          <li><span><span class="en">Lambda</span>: מחשוב <span class="en">serverless</span> (<span class="en">FaaS</span>) — קוד שרץ ללא ניהול שרת, מודל מונחה‑אירועים, תמחור לפי שימוש; <span class="en">EC2</span> מול <span class="en">Lambda</span> — מתי כל אחד.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> יצירת משתמש <span class="en">IAM</span> + התראת תקציב; הקמת <span class="en">EC2</span>; התחברות ב‑<span class="en">SSH</span>; התקנת <span class="en">Java</span>; הרצת ה‑<span class="en">Tasks API</span> על השרת וגישה דרך כתובת <span class="en">IP</span> ציבורית.</div>
-        <div class="hw"><b>משימת בית:</b> כיבוי/מחיקת ה‑<span class="en">instance</span> (היגיינת עלויות!), ותרגיל קצר ב‑<span class="en">AWS CLI</span>.</div>
+        <div class="lab"><b>מעבדה:</b> יצירת משתמש <span class="en">IAM</span> + התראת תקציב; הקמת <span class="en">EC2</span>, התחברות ב‑<span class="en">SSH</span>, התקנת <span class="en">Java</span> והרצת ה‑<span class="en">Tasks API</span> עם גישה דרך <span class="en">IP</span> ציבורי; פריסת פונקציית <span class="en">Lambda</span> ראשונה (<code>echo</code>/<code>health</code>) דרך הקונסולה/<span class="en">CLI</span>.</div>
+        <div class="hw"><b>משימת בית:</b> כיבוי/מחיקת ה‑<span class="en">instance</span> (היגיינת עלויות!), תרגיל קצר ב‑<span class="en">AWS CLI</span>, וקריאה: <span class="en">EC2</span> מול <span class="en">Lambda</span>.</div>
       </div>
     </div>
 
@@ -321,27 +381,28 @@
       <div class="head">
         <div class="badge" style="background:var(--p-aws)">3</div>
         <div class="ttl">
-          <h3><span class="en">AWS</span> יסודות II: אחסון, רשת, מסדי נתונים ו‑<span class="en">LocalStack</span></h3>
-          <span class="tag t-aws">AWS</span>
+          <h3><span class="en">AWS</span> יסודות II: אחסון, מסדי נתונים, הודעות ו‑<span class="en">LocalStack</span></h3>
+          <span class="tag t-aws">AWS</span><span class="tag2"><span class="en">SQS/SNS</span></span>
         </div>
       </div>
       <div class="body">
         <h4>יעדי המפגש</h4>
         <ul class="clean">
           <li>להבין אחסון אובייקטים (<span class="en">S3</span>) ומתי משתמשים בו.</li>
-          <li>להכיר מושגי רשת בסיסיים (<span class="en">VPC, Subnets, Security Groups</span>).</li>
-          <li>להבחין בין מסד נתונים רלציוני (<span class="en">RDS</span>) ל‑<span class="en">NoSQL</span> (<span class="en">DynamoDB</span>).</li>
+          <li>להבחין בין מסד נתונים רלציוני (<span class="en">RDS</span>) ל‑<span class="en">NoSQL</span> (<span class="en">DynamoDB</span>) ולהכיר מושגי רשת בסיסיים.</li>
+          <li>להבין פירוק תלויות (<span class="en">decoupling</span>) עם תורים והודעות (<span class="en">SQS</span>, <span class="en">SNS</span>) וארכיטקטורה מונחית‑אירועים.</li>
           <li>להשתמש ב‑<span class="en">LocalStack</span> כדי לתרגל שירותי <span class="en">AWS</span> מקומית וללא עלות.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span><span class="en">S3</span>: דליים (<span class="en">Buckets</span>), אובייקטים, עמידות (<span class="en">durability</span>), ושימושים נפוצים.</span></li>
-          <li><span>רשת ב‑<span class="en">AWS</span>: <span class="en">VPC</span>, <span class="en">Subnets</span>, <span class="en">public</span> מול <span class="en">private</span>, <span class="en">Security Groups</span> (ברמת היכרות).</span></li>
-          <li><span>מסדי נתונים: <span class="en">RDS</span> מול <span class="en">DynamoDB</span> — מתי כל אחד; סקירת שירותים נוספים שחובה להכיר (<span class="en">Lambda, CloudWatch, ECR, SQS</span>).</span></li>
-          <li><span><span class="en">LocalStack</span>: מה זה ולמה (הרצת ממשקי <span class="en">AWS</span> מקומית).</span></li>
+          <li><span>מסדי נתונים: <span class="en">RDS</span> מול <span class="en">DynamoDB</span> — מתי כל אחד; מידול בסיסי ב‑<span class="en">DynamoDB</span>.</span></li>
+          <li><span>רשת ב‑<span class="en">AWS</span> בקצרה: <span class="en">VPC</span>, <span class="en">Subnets</span>, <span class="en">public</span> מול <span class="en">private</span>, <span class="en">Security Groups</span>.</span></li>
+          <li><span>הודעות ופירוק תלויות: <span class="en">SQS</span> (תור הודעות) ו‑<span class="en">SNS</span> (פרסום/הרשמה, <span class="en">fan‑out</span>); הארכיטקטורה מונחית‑האירועים: <span class="en">API → SQS → Lambda → SNS</span>.</span></li>
+          <li><span><span class="en">LocalStack</span>: הרצת שירותי <span class="en">AWS</span> מקומית ללא עלות (<span class="en">S3, DynamoDB, SQS, SNS, Lambda</span>).</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> יצירת <span class="en">S3 bucket</span> אמיתי; הרצת <span class="en">LocalStack</span>; הפניית ה‑<span class="en">AWS CLI</span> אליו; יצירת טבלת <span class="en">DynamoDB</span>; הרחבת ה‑<span class="en">Tasks API</span> לשמירת משימות ב‑<span class="en">DynamoDB</span> דרך ה‑<span class="en">AWS SDK for Java</span> מול <span class="en">LocalStack</span>.</div>
-        <div class="hw"><b>משימת בית:</b> קריאה על עקרונות מידול נתונים ב‑<span class="en">DynamoDB</span>.</div>
+        <div class="lab"><b>מעבדה:</b> יצירת <span class="en">S3 bucket</span> אמיתי; הרצת <span class="en">LocalStack</span> והפניית ה‑<span class="en">AWS CLI</span> אליו; יצירת טבלת <span class="en">DynamoDB</span> ושמירת משימות דרך ה‑<span class="en">AWS SDK for Java</span>; יצירת תור <span class="en">SQS</span> ונושא <span class="en">SNS</span>, חיווט <code>POST /tasks</code> לפרסום הודעה ל‑<span class="en">SQS</span>, ופונקציית <span class="en">Lambda</span> שצורכת מהתור ומפרסמת התראה ל‑<span class="en">SNS</span> — הכול מול <span class="en">LocalStack</span>.</div>
+        <div class="hw"><b>משימת בית:</b> קריאה על ארכיטקטורה מונחית‑אירועים ו‑<span class="en">idempotency</span>.</div>
       </div>
     </div>
 
@@ -351,7 +412,7 @@
         <div class="badge" style="background:var(--p-docker)">4</div>
         <div class="ttl">
           <h3><span class="en">Docker</span>: קונטיינרים מהיסוד</h3>
-          <span class="tag t-docker">Docker</span>
+          <span class="tag t-docker">Docker</span><span class="tag2"><span class="en">Compose</span></span>
         </div>
       </div>
       <div class="body">
@@ -359,16 +420,17 @@
         <ul class="clean">
           <li>להסביר את ההבדל בין <span class="en">Container</span> ל‑<span class="en">VM</span> ולמה קונטיינרים פותרים את "אצלי זה עובד".</li>
           <li>להבין <span class="en">images</span> מול <span class="en">containers</span>, שכבות (<span class="en">layers</span>) ו‑<span class="en">cache</span>.</li>
-          <li>לכתוב <span class="en">Dockerfile</span> ולהריץ <span class="en">container</span>.</li>
-          <li>לדחוף <span class="en">image</span> ל‑<span class="en">registry</span>.</li>
+          <li>לכתוב <span class="en">Dockerfile</span>, להריץ <span class="en">container</span> ולדחוף <span class="en">image</span> ל‑<span class="en">registry</span>.</li>
+          <li>להריץ מספר שירותים יחד עם <span class="en">docker‑compose</span>.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span>בעיית האריזה והתאימות; למה קונטיינרים; ארכיטקטורת <span class="en">Docker</span> (<span class="en">daemon</span>, <span class="en">registry</span>).</span></li>
           <li><span><span class="en">images</span> מול <span class="en">containers</span>, שכבות ו‑<span class="en">build cache</span>.</span></li>
           <li><span><span class="en">Dockerfile</span>: <code>FROM, COPY, RUN, EXPOSE, CMD/ENTRYPOINT</code>; הרצה עם <code>-p</code>/<code>-e</code>, <span class="en">logs</span>, <code>exec</code>, <span class="en">volumes</span>.</span></li>
+          <li><span><span class="en">docker‑compose</span>: הרצת כמה שירותים בפקודה אחת (אפליקציה + <span class="en">LocalStack</span>) ורשת בין קונטיינרים.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> כתיבת <span class="en">Dockerfile</span> ל‑<span class="en">Tasks API</span>; <span class="en">build</span>; הרצה עם מיפוי פורטים; בדיקת <span class="en">logs</span>; דחיפה ל‑<span class="en">Docker Hub</span>.</div>
+        <div class="lab"><b>מעבדה:</b> כתיבת <span class="en">Dockerfile</span> ל‑<span class="en">Tasks API</span>; <span class="en">build</span> והרצה עם מיפוי פורטים; בדיקת <span class="en">logs</span>; <code>docker-compose up</code> עם אפליקציה + <span class="en">LocalStack</span> יחד; דחיפה ל‑<span class="en">Docker Hub</span>.</div>
         <div class="hw"><b>משימת בית:</b> הקטנת ה‑<span class="en">image</span> (<span class="en">base image</span> רזה) והוספת <code>.dockerignore</code>.</div>
       </div>
     </div>
@@ -378,27 +440,28 @@
       <div class="head">
         <div class="badge" style="background:var(--p-docker)">5</div>
         <div class="ttl">
-          <h3><span class="en">Docker → AWS</span>: <span class="en">ECR</span> והרצה בענן</h3>
-          <span class="tag t-docker">Docker</span> <span class="tag t-aws" style="margin-inline-start:6px">AWS</span>
+          <h3><span class="en">Docker → AWS</span> + תשתית כקוד (<span class="en">Terraform</span>)</h3>
+          <span class="tag t-docker">Docker</span> <span class="tag t-aws" style="margin-inline-start:6px">AWS</span><span class="tag2"><span class="en">IaC</span></span>
         </div>
       </div>
       <div class="body">
         <h4>יעדי המפגש</h4>
         <ul class="clean">
-          <li>לבנות <span class="en">image</span> בסגנון <span class="en">production</span> עם <span class="en">multi‑stage build</span>.</li>
-          <li>להריץ סביבת פיתוח מקומית עם <span class="en">docker‑compose</span> (אפליקציה + <span class="en">LocalStack</span>).</li>
-          <li>לדחוף <span class="en">image</span> ל‑<span class="en">Amazon ECR</span>.</li>
-          <li>להריץ את הקונטיינר בענן.</li>
+          <li>לבנות <span class="en">image</span> בסגנון <span class="en">production</span> עם <span class="en">multi‑stage build</span> ולדחוף ל‑<span class="en">Amazon ECR</span>.</li>
+          <li>להבין תשתית כקוד (<span class="en">Infrastructure as Code</span>) ולמה היא מחליפה הקלקות בקונסולה.</li>
+          <li>להקים משאבי <span class="en">AWS</span> עם <span class="en">Terraform</span> (<code>init / plan / apply / destroy</code>).</li>
+          <li>לפרוס ולהריץ את הקונטיינר על תשתית שהוקמה כקוד.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span><span class="en">multi‑stage builds</span> (בנייה עם <span class="en">JDK+Maven</span>, ריצה על <span class="en">JRE</span> רזה) — גודל ואבטחה.</span></li>
-          <li><span><span class="en">docker‑compose</span>: הרצת האפליקציה + <span class="en">LocalStack</span> יחד.</span></li>
           <li><span><span class="en">Amazon ECR</span>: <span class="en">registry</span> פרטי — <span class="en">login</span>, <span class="en">tag</span>, <span class="en">push</span>.</span></li>
-          <li><span>הרצת קונטיינרים בענן: <span class="en">EC2 + Docker</span> (מסלול חסכוני) מול <span class="en">ECS Fargate</span> (קונטיינרים מנוהלים) — נסביר את שניהם ונפרוס על <span class="en">EC2</span>.</span></li>
+          <li><span><span class="en">Infrastructure as Code</span>: <span class="en">declarative</span> מול <span class="en">imperative</span>, <span class="en">idempotency</span>, ו‑<span class="en">state</span>; למה להפסיק "ללחוץ בקונסולה".</span></li>
+          <li><span><span class="en">Terraform</span>: <span class="en">providers</span>, <span class="en">resources</span>, <span class="en">variables</span>; <code>init / plan / apply / destroy</code> (<span class="en">CloudFormation</span> ו‑<span class="en">CDK</span> כחלופות נטיביות ל‑<span class="en">AWS</span> — בקצרה).</span></li>
+          <li><span>הרצת הקונטיינר בענן: <span class="en">EC2 + Docker</span> (מסלול חסכוני) מול <span class="en">ECS Fargate</span> (מנוהל) — נפרוס על <span class="en">EC2</span> שהוקם ב‑<span class="en">Terraform</span>.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> <span class="en">multi‑stage build</span>; <code>docker-compose up</code>; יצירת <span class="en">ECR repo</span> ודחיפת ה‑<span class="en">image</span>; משיכה והרצה של הקונטיינר על <span class="en">EC2</span>; אימות דרך <span class="en">IP</span> ציבורי.</div>
-        <div class="hw"><b>משימת בית:</b> תיוג גרסאות ל‑<span class="en">images</span> וניקוי משאבים.</div>
+        <div class="lab"><b>מעבדה:</b> <span class="en">multi‑stage build</span> ויצירת <span class="en">ECR repo</span>; כתיבת <span class="en">Terraform</span> שמקים <span class="en">ECR</span> + <span class="en">EC2</span> + <span class="en">Security Group</span> (<code>terraform apply</code>); דחיפת ה‑<span class="en">image</span>, משיכה והרצה על השרת שהוקם, ואימות דרך <span class="en">IP</span> ציבורי; <code>terraform destroy</code> בסוף (היגיינת עלויות).</div>
+        <div class="hw"><b>משימת בית:</b> פרמטריזציה של ה‑<span class="en">Terraform</span> עם <span class="en">variables</span>; קריאה על <span class="en">terraform state</span> ו‑<span class="en">remote backends</span>.</div>
       </div>
     </div>
 
@@ -415,16 +478,17 @@
         <h4>יעדי המפגש</h4>
         <ul class="clean">
           <li>להבין מהו <span class="en">CI/CD</span> ולמה לאוטמט.</li>
-          <li>להכיר את מבנה <span class="en">GitHub Actions</span>: <span class="en">workflows, jobs, steps, runners, triggers</span>.</li>
-          <li>לבנות <span class="en">pipeline</span> שבונה ובודק את הקוד בכל <span class="en">push</span>.</li>
+          <li>לעבוד עם <span class="en">branches</span>, <span class="en">Pull Requests</span>, <span class="en">code review</span> ו‑<span class="en">status checks</span>.</li>
+          <li>להכיר את מבנה <span class="en">GitHub Actions</span> ולבנות <span class="en">pipeline</span> שבונה ובודק בכל <span class="en">push</span>.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
-          <li><span>רענון <span class="en">Git/GitHub</span>: <span class="en">branches</span>, <span class="en">Pull Requests</span>.</span></li>
-          <li><span>מהו <span class="en">CI/CD</span> והמודל המנטלי של <span class="en">pipeline</span>.</span></li>
-          <li><span>אנטומיה של <span class="en">GitHub Actions</span>: <span class="en">workflows, events, jobs, steps, runners, actions</span>, תחביר <span class="en">YAML</span>; <span class="en">caching</span>, <span class="en">status checks</span>, <span class="en">secrets</span>.</span></li>
+          <li><span>רענון <span class="en">Git/GitHub</span>: <span class="en">branches</span>, <span class="en">Pull Requests</span> ו‑<span class="en">code review</span>.</span></li>
+          <li><span>מהו <span class="en">CI/CD</span> והמודל המנטלי של <span class="en">pipeline</span>; למה לאוטמט.</span></li>
+          <li><span>אנטומיה של <span class="en">GitHub Actions</span>: <span class="en">workflows, events, jobs, steps, runners, actions</span>, תחביר <span class="en">YAML</span>; <span class="en">caching</span> ו‑<span class="en">matrix</span> (בקצרה).</span></li>
+          <li><span>שלבי ה‑<span class="en">CI</span> שלנו: בניית ה‑<span class="en">JAR</span>, בדיקות יחידה, <span class="en">lint</span>, ובניית <span class="en">Docker image</span>; <span class="en">secrets</span>, <span class="en">status checks</span> ו‑<span class="en">branch protection</span> על <span class="en">PR</span>.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> הוספת <code>.github/workflows/ci.yml</code> — התקנת <span class="en">JDK</span>, בניית הפרויקט עם <span class="en">Maven</span>, הרצת בדיקות יחידה, ובניית <span class="en">Docker image</span> (ללא דחיפה); צפייה ב‑<span class="en">pipeline</span> ירוק.</div>
+        <div class="lab"><b>מעבדה:</b> הוספת <code>.github/workflows/ci.yml</code> — התקנת <span class="en">JDK</span>, בניית הפרויקט עם <span class="en">Maven</span>, הרצת בדיקות יחידה ובניית <span class="en">Docker image</span> (ללא דחיפה); צפייה ב‑<span class="en">pipeline</span> ירוק והוספת <span class="en">required status check</span> על ה‑<span class="en">branch</span>.</div>
         <div class="hw"><b>משימת בית:</b> הוספת בדיקה שנכשלת כדי לראות את ה‑<span class="en">CI</span> תופס אותה; הוספת <span class="en">build badge</span>.</div>
       </div>
     </div>
@@ -435,7 +499,7 @@
         <div class="badge" style="background:var(--p-cicd)">7</div>
         <div class="ttl">
           <h3><span class="en">CD</span> עם <span class="en">GitHub Actions</span>: פריסה אוטומטית ל‑<span class="en">AWS</span></h3>
-          <span class="tag t-cicd">CI/CD</span> <span class="tag t-aws" style="margin-inline-start:6px">AWS</span>
+          <span class="tag t-cicd">CI/CD</span> <span class="tag t-aws" style="margin-inline-start:6px">AWS</span><span class="tag2"><span class="en">IaC</span></span>
         </div>
       </div>
       <div class="body">
@@ -443,16 +507,16 @@
         <ul class="clean">
           <li>להרחיב את ה‑<span class="en">pipeline</span> לבנייה, דחיפה ופריסה אוטומטית.</li>
           <li>לנהל סודות בבטחה (<span class="en">GitHub OIDC</span> מול <span class="en">IAM Role</span> במקום מפתחות קבועים).</li>
-          <li>להוסיף שער אישור ידני ל‑<span class="en">production</span>.</li>
+          <li>להריץ <span class="en">Terraform</span> בתוך הצינור ולהוסיף שער אישור ידני ל‑<span class="en">production</span>.</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
           <li><span>מושגי <span class="en">CD</span>: <span class="en">environments</span>, <span class="en">promotion</span>, <span class="en">approvals</span>, <span class="en">rollback</span> (ברמת מושג).</span></li>
           <li><span>אימות מול <span class="en">AWS</span> מתוך <span class="en">Actions</span>: <span class="en">GitHub OIDC</span> ↔ <span class="en">IAM Role</span> (ללא מפתחות ארוכי‑טווח) מול <span class="en">repo secrets</span>.</span></li>
-          <li><span>שילוב מלא: בניית <span class="en">image</span> ב‑<span class="en">CI</span> → דחיפה ל‑<span class="en">ECR</span> → פריסה (עדכון הקונטיינר על <span class="en">EC2</span> / שירות <span class="en">ECS</span>).</span></li>
+          <li><span>צינור פריסה מלא: בניית <span class="en">image</span> → דחיפה ל‑<span class="en">ECR</span> → <code>terraform apply</code> בתוך ה‑<span class="en">pipeline</span> (או עדכון השירות) → <span class="en">deploy</span>; <span class="en">smoke tests</span> אחרי פריסה.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה:</b> הרחבת ה‑<span class="en">pipeline</span> — <span class="en">push</span> ל‑<code>main</code> בונה ודוחף <span class="en">image</span> ל‑<span class="en">ECR</span>, מפרס ל‑<span class="en">EC2</span> ומריץ <span class="en">smoke‑test</span> ל‑<code>/health</code>; הוספת <span class="en">environment</span> עם אישור נדרש.</div>
-        <div class="hw"><b>משימת בית:</b> הפעלת פריסה דרך מיזוג <span class="en">PR</span>; תיעוד ה‑<span class="en">pipeline</span> ב‑<code>README</code>.</div>
+        <div class="lab"><b>מעבדה:</b> הרחבת ה‑<span class="en">pipeline</span> — <span class="en">push</span> ל‑<code>main</code> בונה ודוחף <span class="en">image</span> ל‑<span class="en">ECR</span>, מריץ <code>terraform apply</code>/<span class="en">deploy</span> לעדכון הקונטיינר ב‑<span class="en">EC2</span>, ומריץ <span class="en">smoke‑test</span> ל‑<code>/health</code>; הוספת <span class="en">environment</span> עם אישור נדרש.</div>
+        <div class="hw"><b>משימת בית:</b> הפעלת פריסה דרך מיזוג <span class="en">PR</span>; תיעוד ה‑<span class="en">pipeline</span> וה‑<span class="en">IaC</span> ב‑<code>README</code>.</div>
       </div>
     </div>
 
@@ -471,17 +535,17 @@
           <li>להבין את שלושת עמודי ה‑<span class="en">Observability</span> ואת ההבדל מ‑<span class="en">monitoring</span>.</li>
           <li>לשלוח <span class="en">logs</span> ל‑<span class="en">CloudWatch</span> ולתשאל אותם.</li>
           <li>ליצור <span class="en">metric</span>, <span class="en">dashboard</span> ו‑<span class="en">alarm</span>.</li>
-          <li>להוסיף <span class="en">trace</span> ולקרוא אותו (<span class="en">OpenTelemetry → X‑Ray</span>).</li>
+          <li>להוסיף <span class="en">trace</span> ולקרוא אותו לאורך השרשרת מונחית‑האירועים (<span class="en">OpenTelemetry → X‑Ray</span>).</li>
         </ul>
         <h4>תוכן המפגש</h4>
         <ul class="blocks">
-          <li><span>למה <span class="en">Observability</span>; שלושת העמודים: <span class="en">Logs, Metrics, Traces</span>.</span></li>
-          <li><span><span class="en">Logs</span>: לוגים מובנים (<span class="en">JSON</span>), <span class="en">CloudWatch Logs</span>, <span class="en">log groups/streams</span>, <span class="en">Logs Insights</span>.</span></li>
-          <li><span><span class="en">Metrics</span>: <span class="en">CloudWatch metrics</span>, <span class="en">dashboards</span>, <span class="en">alarms</span>; <span class="en">metric</span> מותאם מהאפליקציה.</span></li>
-          <li><span><span class="en">Traces</span>: <span class="en">tracing</span> מבוזר, <span class="en">spans</span>, <span class="en">OpenTelemetry auto‑instrumentation</span> (<code>-javaagent</code>, ללא שינוי קוד) → <span class="en">AWS X‑Ray</span>.</span></li>
+          <li><span>למה <span class="en">Observability</span>; <span class="en">monitoring</span> מול <span class="en">observability</span>; שלושת העמודים: <span class="en">Logs, Metrics, Traces</span>.</span></li>
+          <li><span><span class="en">Logs</span>: לוגים מובנים (<span class="en">JSON</span>), <span class="en">CloudWatch Logs</span>, <span class="en">log groups/streams</span>, ותשאול עם <span class="en">Logs Insights</span>.</span></li>
+          <li><span><span class="en">Metrics</span>: <span class="en">CloudWatch metrics</span>, <span class="en">dashboards</span> ו‑<span class="en">alarms</span>; <span class="en">metric</span> מותאם מהאפליקציה; רעיונות <span class="en">RED/USE</span> (בקצרה).</span></li>
+          <li><span><span class="en">Traces</span>: <span class="en">tracing</span> מבוזר, <span class="en">spans</span>, <span class="en">OpenTelemetry auto‑instrumentation</span> (<code>-javaagent</code>, ללא שינוי קוד) → <span class="en">AWS X‑Ray</span>; קריאת <span class="en">trace</span> לאורך <span class="en">API → SQS → Lambda</span>.</span></li>
         </ul>
-        <div class="lab"><b>מעבדה + <span class="en">Capstone</span>:</b> שליחת <span class="en">logs</span> ל‑<span class="en">CloudWatch</span>; יצירת <span class="en">dashboard</span> + <span class="en">alarm</span> על שגיאות/<span class="en">latency</span>; חיבור <span class="en">OTel Java agent</span> וצפייה ב‑<span class="en">trace</span> ב‑<span class="en">X‑Ray</span>. סיום בריצה מלאה: <span class="en">push</span> קוד → <span class="en">CI/CD</span> מפרס → יצירת תעבורה → צפייה ב‑<span class="en">logs</span>, ב‑<span class="en">metric+alarm</span> וב‑<span class="en">trace</span> — וסבב הדגמות.</div>
-        <div class="hw"><b>סיכום:</b> צ׳קליסט ניקוי עלויות; לאן ממשיכים מכאן.</div>
+        <div class="lab"><b>מעבדה + <span class="en">Capstone</span>:</b> שליחת <span class="en">logs</span> ל‑<span class="en">CloudWatch</span>; יצירת <span class="en">dashboard</span> + <span class="en">alarm</span> על שגיאות/<span class="en">latency</span>; חיבור <span class="en">OTel Java agent</span> וצפייה ב‑<span class="en">trace</span> שעובר דרך <span class="en">API → SQS → Lambda</span> ב‑<span class="en">X‑Ray</span>. סיום בריצה מלאה: <span class="en">push</span> קוד → <span class="en">CI/CD</span> מפרס → יצירת תעבורה → צפייה ב‑<span class="en">logs</span>, ב‑<span class="en">metric+alarm</span> וב‑<span class="en">trace</span> — וסבב הדגמות.</div>
+        <div class="hw"><b>סיכום:</b> צ׳קליסט ניקוי עלויות (<code>terraform destroy</code> וכו׳); לאן ממשיכים מכאן.</div>
       </div>
     </div>
 
@@ -507,25 +571,14 @@
       <p style="margin-top:0">מאז יולי 2025 חשבונות <span class="en">AWS</span> חדשים עובדים במודל חדש: <b><span class="en">Free Plan</span></b> עם קרדיט של עד <span class="en">$200</span> שתוקפו <b>6 חודשים</b> (או עד שהקרדיט נגמר — המוקדם מביניהם), במקום מסלול 12 החודשים הישן. קיימים עדיין <b>למעלה מ‑30 שירותים תמיד‑חינמיים</b>. לכן בקורס אנחנו:</p>
       <ul class="clean">
         <li>מגדירים <span class="en">Budgets</span> והתראות חיוב כבר במפגש 2.</li>
-        <li>משתמשים ב‑<span class="en">LocalStack</span> לשירותים שעלולים לצרוך קרדיט (כמו <span class="en">DynamoDB/S3</span> בפיתוח), ושומרים את ה‑<span class="en">AWS</span> האמיתי לחוויית הפריסה המרכזית — שילוב של "אמיתי" + "מקומי".</li>
-        <li>מקפידים לכבות/למחוק משאבים בסוף כל מפגש (היגיינת עלויות).</li>
+        <li>משתמשים ב‑<span class="en">LocalStack</span> לשירותים שעלולים לצרוך קרדיט (כמו <span class="en">DynamoDB, SQS, SNS, Lambda</span> בפיתוח), ושומרים את ה‑<span class="en">AWS</span> האמיתי לחוויית הפריסה המרכזית — שילוב של "אמיתי" + "מקומי".</li>
+        <li>משתמשים ב‑<code>terraform destroy</code> ומכבים/מוחקים משאבים בסוף כל מפגש (היגיינת עלויות).</li>
       </ul>
       <p class="src">מקור: <bdi><a href="https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/">AWS — Free Tier now offers $200 in credits and a 6‑month free plan</a></bdi></p>
     </div>
   </section>
 
-  <!-- WHAT'S NEXT -->
-  <section id="next">
-    <h2>לאן ממשיכים מכאן</h2>
-    <div class="next">
-      <div class="card"><h4><span class="en">Infrastructure as Code</span></h4><p style="margin:0; color:var(--muted)">ניהול תשתית כקוד עם <span class="en">Terraform</span> / <span class="en">AWS CloudFormation</span>.</p></div>
-      <div class="card"><h4><span class="en">Kubernetes</span></h4><p style="margin:0; color:var(--muted)">תזמור קונטיינרים בקנה מידה עם <span class="en">Amazon EKS</span>.</p></div>
-      <div class="card"><h4>העמקה ב‑<span class="en">AWS</span></h4><p style="margin:0; color:var(--muted)">שירותים מתקדמים: <span class="en">Lambda</span>, <span class="en">SQS/SNS</span>, <span class="en">Load Balancers</span>, <span class="en">Auto Scaling</span>.</p></div>
-    </div>
-  </section>
-
   <footer>
-    סילבוס · מקוד לענן — <span class="en">AWS · Docker · CI/CD · Observability</span> · 8 מפגשים × 3 שעות · גרסה <span class="en">1.0</span>
   </footer>
 
 </div>
