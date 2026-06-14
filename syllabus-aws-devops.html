@@ -283,6 +283,135 @@
     </div>
   </section>
 
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <h2>ארכיטקטורת הפרויקט — איך הכול מתחבר</h2>
+    <p class="section-sub">תרשים אחד שמראה איך כל נושא בקורס משתלב במערכת אחת חיה.</p>
+
+    <div class="card">
+      <div style="overflow-x:auto; direction:ltr; border:1px solid var(--line); border-radius:12px; background:#fff; padding:10px">
+        <svg viewBox="0 0 1000 700" width="100%" style="min-width:800px; height:auto; display:block; font-family:'Heebo','Segoe UI',Arial,sans-serif">
+          <defs>
+            <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#334155"/>
+            </marker>
+            <marker id="ahp" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#7c3aed"/>
+            </marker>
+          </defs>
+
+          <!-- Dev strip -->
+          <rect x="28" y="46" width="150" height="66" rx="12" fill="#eef1f5" stroke="#64748b" stroke-width="2"/>
+          <text x="103" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="#0f2e4d">Developer</text>
+          <text x="103" y="100" text-anchor="middle" font-size="13" fill="#5b6776">מפתח/ת · Java</text>
+          <line x1="178" y1="79" x2="210" y2="79" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <rect x="212" y="46" width="168" height="66" rx="12" fill="#eef1f5" stroke="#64748b" stroke-width="2"/>
+          <text x="296" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="#0f2e4d">Git + GitHub</text>
+          <text x="296" y="96" text-anchor="middle" font-size="13" fill="#5b6776">commits · PRs</text>
+          <line x1="380" y1="79" x2="412" y2="79" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <rect x="414" y="34" width="322" height="92" rx="12" fill="#f1ebfb" stroke="#7c3aed" stroke-width="2"/>
+          <text x="575" y="60" text-anchor="middle" font-size="17" font-weight="800" fill="#5b21b6">GitHub Actions</text>
+          <text x="575" y="83" text-anchor="middle" font-size="13.5" fill="#3f2a63">CI · build · test · Docker image</text>
+          <text x="575" y="104" text-anchor="middle" font-size="13.5" fill="#3f2a63">CD · OIDC · ECR · Terraform · deploy</text>
+          <line x1="575" y1="126" x2="575" y2="196" stroke="#7c3aed" stroke-width="3" marker-end="url(#ahp)"/>
+          <text x="588" y="166" font-size="13" font-weight="700" fill="#7c3aed">deploy</text>
+
+          <!-- legend -->
+          <rect x="754" y="40" width="216" height="98" rx="10" fill="#f8fafc" stroke="#dfe6ee"/>
+          <text x="764" y="60" font-size="12.5" font-weight="800" fill="#0f2e4d">מקרא</text>
+          <line x1="764" y1="74" x2="792" y2="74" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="798" y="78" font-size="11.5" fill="#5b6776">זרימת נתונים (runtime)</text>
+          <line x1="764" y1="95" x2="792" y2="95" stroke="#7c3aed" stroke-width="3" marker-end="url(#ahp)"/>
+          <text x="798" y="99" font-size="11.5" fill="#5b6776">פריסה (CD)</text>
+          <line x1="764" y1="116" x2="792" y2="116" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="798" y="120" font-size="11.5" fill="#5b6776">הקמה / ניטור</text>
+
+          <!-- AWS cloud -->
+          <rect x="24" y="150" width="952" height="528" rx="18" fill="#fffaf2" stroke="#ff9900" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <text x="46" y="178" font-size="16" font-weight="800" fill="#b45309">AWS Cloud · Region</text>
+
+          <!-- IAM + Terraform -->
+          <rect x="48" y="208" width="158" height="62" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="127" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#0f2e4d">IAM</text>
+          <text x="127" y="254" text-anchor="middle" font-size="12.5" fill="#5b6776">הרשאות · אבטחה</text>
+          <rect x="48" y="298" width="158" height="76" rx="12" fill="#e9eef7" stroke="#2E5496" stroke-width="2"/>
+          <text x="127" y="326" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">Terraform</text>
+          <text x="127" y="348" text-anchor="middle" font-size="12.5" fill="#5b6776">תשתית כקוד (IaC)</text>
+          <line x1="206" y1="332" x2="404" y2="300" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+          <text x="244" y="312" font-size="11.5" fill="#7c8896">מקים משאבים</text>
+
+          <!-- ECR -->
+          <rect x="486" y="198" width="180" height="56" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="576" y="222" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">Amazon ECR</text>
+          <text x="576" y="242" text-anchor="middle" font-size="12.5" fill="#5b6776">Docker image</text>
+          <line x1="576" y1="254" x2="576" y2="298" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="586" y="282" font-size="11.5" fill="#5b6776">pull</text>
+
+          <!-- EC2 + Tasks API -->
+          <rect x="476" y="300" width="200" height="98" rx="12" fill="#e7f3fd" stroke="#2496ed" stroke-width="2"/>
+          <text x="576" y="324" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">EC2 + Docker</text>
+          <rect x="496" y="336" width="160" height="48" rx="9" fill="#ffffff" stroke="#2496ed" stroke-width="1.5"/>
+          <text x="576" y="358" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2e4d">Tasks API</text>
+          <text x="576" y="375" text-anchor="middle" font-size="11.5" fill="#5b6776">Java · HttpServer</text>
+
+          <!-- DynamoDB + S3 -->
+          <rect x="742" y="286" width="176" height="56" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="830" y="310" text-anchor="middle" font-size="15" font-weight="800" fill="#0f2e4d">DynamoDB</text>
+          <text x="830" y="329" text-anchor="middle" font-size="12.5" fill="#5b6776">אחסון משימות</text>
+          <rect x="742" y="356" width="176" height="50" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="830" y="378" text-anchor="middle" font-size="15" font-weight="800" fill="#0f2e4d">S3</text>
+          <text x="830" y="396" text-anchor="middle" font-size="12.5" fill="#5b6776">אובייקטים</text>
+          <line x1="676" y1="332" x2="740" y2="316" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <line x1="676" y1="362" x2="740" y2="384" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="686" y="332" font-size="11" fill="#5b6776">read/write</text>
+
+          <!-- Event flow -->
+          <rect x="300" y="486" width="160" height="60" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="380" y="512" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">SQS</text>
+          <text x="380" y="531" text-anchor="middle" font-size="12.5" fill="#5b6776">תור הודעות</text>
+          <rect x="520" y="486" width="160" height="60" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="600" y="512" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">Lambda</text>
+          <text x="600" y="531" text-anchor="middle" font-size="12.5" fill="#5b6776">consumer</text>
+          <rect x="742" y="486" width="176" height="60" rx="12" fill="#fff3e0" stroke="#ff9900" stroke-width="2"/>
+          <text x="830" y="512" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0f2e4d">SNS</text>
+          <text x="830" y="531" text-anchor="middle" font-size="12.5" fill="#5b6776">התראות</text>
+          <line x1="520" y1="394" x2="432" y2="484" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="352" y="450" font-size="11" fill="#5b6776">POST → message</text>
+          <line x1="460" y1="516" x2="518" y2="516" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <line x1="680" y1="516" x2="740" y2="516" stroke="#334155" stroke-width="2.5" marker-end="url(#ah)"/>
+          <text x="690" y="508" font-size="11" fill="#5b6776">notify</text>
+
+          <!-- Observability band -->
+          <rect x="48" y="592" width="870" height="66" rx="12" fill="#e9f7ee" stroke="#16a34a" stroke-width="2"/>
+          <text x="68" y="618" font-size="14.5" font-weight="800" fill="#15803d">Observability</text>
+          <text x="200" y="618" font-size="13" fill="#14532d">CloudWatch · Logs · Metrics · Alarms</text>
+          <text x="68" y="642" font-size="13" fill="#14532d">X-Ray · Traces:  API → SQS → Lambda</text>
+          <text x="470" y="642" font-size="12" fill="#3f7a52">כל הרכיבים שולחים טלמטריה</text>
+          <line x1="380" y1="546" x2="380" y2="592" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="600" y1="546" x2="600" y2="592" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="830" y1="546" x2="830" y2="592" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
+        </svg>
+      </div>
+      <p style="margin:12px 2px 0; color:var(--ink); font-size:15px"><b>זרימה מקצה לקצה:</b> מפתח/ת דוחפ/ת קוד ל‑<span class="en">GitHub</span>; <span class="en">GitHub Actions</span> בונה ובודק (<span class="en">CI</span>), ובמיזוג ל‑<code>main</code> מתבצע אימות ל‑<span class="en">AWS</span> עם <span class="en">OIDC</span>, דחיפת <span class="en">image</span> ל‑<span class="en">ECR</span>, <code>terraform apply</code> ופריסה (<span class="en">CD</span>). בענן, ה‑<span class="en">Tasks API</span> רץ כקונטיינר על <span class="en">EC2</span>, שומר משימות ב‑<span class="en">DynamoDB</span>, ובכל יצירת משימה שולח הודעה ל‑<span class="en">SQS</span>; פונקציית <span class="en">Lambda</span> צורכת מהתור ומפרסמת התראה ב‑<span class="en">SNS</span>. <span class="en">IAM</span> שולט בהרשאות, <span class="en">Terraform</span> מקים את כל המשאבים, ו‑<span class="en">CloudWatch</span> + <span class="en">X‑Ray</span> מנטרים את הכול.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h4 style="margin-top:0; color:var(--navy); font-size:17px">איזה נושא מפעיל איזה חלק במערכת</h4>
+      <table>
+        <tr><th>רכיב / נושא</th><th>התפקיד בפרויקט</th><th style="width:120px">נלמד במפגש</th></tr>
+        <tr><td><span class="en">Git + GitHub</span></td><td>ניהול קוד, היסטוריה ו‑<span class="en">Pull Requests</span> — המקור שממנו רץ ה‑<span class="en">CI/CD</span></td><td>1–2</td></tr>
+        <tr><td><span class="en">CI</span> (<span class="en">GitHub Actions</span>)</td><td>בונה את ה‑<span class="en">JAR</span>, מריץ בדיקות ובונה <span class="en">Docker image</span> בכל <span class="en">push</span></td><td>2</td></tr>
+        <tr><td><span class="en">Docker</span></td><td>אורז את ה‑<span class="en">Tasks API</span> ל‑<span class="en">image</span> שרץ זהה בכל סביבה</td><td>3</td></tr>
+        <tr><td><span class="en">EC2</span> + <span class="en">Lambda</span></td><td>מחשוב בענן: הקונטיינר רץ על <span class="en">EC2</span>; <span class="en">Lambda</span> מעבד אירועים</td><td>4</td></tr>
+        <tr><td><span class="en">DynamoDB</span> · <span class="en">S3</span> · <span class="en">SQS</span> · <span class="en">SNS</span></td><td>אחסון משימות ואובייקטים, ותור/התראות לארכיטקטורה מונחית‑אירועים</td><td>5</td></tr>
+        <tr><td><span class="en">ECR</span> + <span class="en">Terraform</span> (<span class="en">IaC</span>)</td><td><span class="en">registry</span> ל‑<span class="en">image</span>, והקמת כל משאבי ה‑<span class="en">AWS</span> כקוד</td><td>6</td></tr>
+        <tr><td><span class="en">CD</span> (<span class="en">GitHub Actions</span> + <span class="en">OIDC</span>)</td><td>פריסה אוטומטית: <span class="en">build → push ECR → terraform apply → deploy</span></td><td>7</td></tr>
+        <tr><td><span class="en">CloudWatch</span> · <span class="en">X‑Ray</span></td><td><span class="en">Logs</span>, <span class="en">Metrics</span>, <span class="en">Alarms</span> ו‑<span class="en">Traces</span> מקצה לקצה</td><td>8</td></tr>
+        <tr><td><span class="en">IAM</span></td><td>הרשאות ואבטחה לכל הרכיבים — חוצה את כל הקורס</td><td>4 ואילך</td></tr>
+      </table>
+    </div>
+  </section>
+
   <!-- FORMAT + LIFECYCLE -->
   <section id="format">
     <h2>מבנה זמן ומסלול הקורס</h2>
