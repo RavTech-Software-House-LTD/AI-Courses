@@ -1,0 +1,1225 @@
+[
+  {
+    "level": 1,
+    "name": "Tab Complete",
+    "thesis": "The model predicts the next tokens inside the current file — zero friction, zero context.",
+    "slides": [
+      {
+        "id": "l1-1",
+        "title": "Tab Complete: next-token prediction in the open file",
+        "kicker": "MATURITY · LEVEL 1",
+        "intro": "At the entry level, the AI just finishes the line you are already typing. It guesses the next few tokens from the code visible in the current file and offers them as ghost text you accept with Tab. No instructions, no chat, no project context — pure low-friction autocomplete.",
+        "bullets": [
+          "Mechanism: next-token prediction inside the current file",
+          "Seen in GitHub Copilot, Cursor Tab, IntelliJ AI inline",
+          "Context ceiling: it can't see past the open file, so L1–L2 plateau"
+        ],
+        "items": [
+          {
+            "name": "Tab-complete mechanism: next-token prediction within the current file",
+            "provenance": "Framework: S1 s08",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example"
+          },
+          {
+            "name": "Examples: GitHub Copilot inline · Cursor Tab · IntelliJ AI inline",
+            "provenance": "Framework: S1 s08",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example"
+          },
+          {
+            "name": "The context ceiling: why L1–L2 plateau — the model can't see beyond the open file",
+            "provenance": "Framework: S1 s40",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All three items are framework/conceptual with no code snippets or mermaid to validate; product examples (Copilot, Cursor Tab, IntelliJ AI inline) are real and claims are sound."
+      }
+    ]
+  },
+  {
+    "level": 2,
+    "name": "Agent IDE",
+    "thesis": "A conversational agent lives in the IDE: reads/edits many files, makes a basic plan before acting.",
+    "slides": [
+      {
+        "id": "l2-1",
+        "title": "Agent in the IDE + Language Server feedback",
+        "kicker": "PRACTICE · AGENT IN THE IDE",
+        "intro": "At this level the agent stops being a one-file autocomplete and becomes a chat partner that lives inside your editor: it reads and edits across many files, and wires into the editor's language server so it sees its own type errors right after editing.",
+        "bullets": [
+          "Conversational agent runs in the IDE (Cursor Composer, Claude Code in VS Code), not a side chat.",
+          "It reads and edits many files in one turn and sketches a basic plan before acting.",
+          "The Language Server Protocol (LSP) tool gives it go-to-definition, find-references, and diagnostics.",
+          "Diagnostics after every edit close the edit-to-error loop inside a single turn."
+        ],
+        "items": [
+          {
+            "name": "Conversational agent in the IDE",
+            "provenance": "Framework: S1 s09 + AI-Dev: docs/ai-development.md:66-74",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example; LSP section (lines 66-74) supports the 'sees its own type errors in the same turn' claim"
+          },
+          {
+            "name": "LSP tool + plugin install (go-to-def / diagnostics, since v2.0.74)",
+            "provenance": "AI-Dev: docs/ai-development.md:66-82",
+            "sourceType": "ai-dev",
+            "snippetLang": "bash",
+            "snippetCode": "/plugin marketplace add Piebald-AI/claude-code-lsps\n/plugin install pyright\n/plugin install vtsls",
+            "animationType": "line-reveal",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "LSP snippet verbatim at lines 79-82; 'since v2.0.74' confirmed at line 70. Item-1 provenance repointed from the unrelated /reflect line 13 to the LSP section (66-74) that actually backs the claim."
+      },
+      {
+        "id": "l2-2",
+        "title": "Make the terminal yours",
+        "kicker": "PRACTICE · TERMINAL ERGONOMICS",
+        "intro": "An IDE agent is only as good as the workspace around it. Two small investments pay off: a one-command docs viewer the agent can launch for you, and a VS Code terminal tuned so the agent's bold output is readable at a glance.",
+        "bullets": [
+          "A custom /run slash command launches a local Docsify docs viewer bound to loopback.",
+          "It runs in the background and hands back a URL plus a shell ID you can kill later.",
+          "A bash wrapper rewrites ANSI bold so Claude Code's **bold** renders red in VS Code's terminal.",
+          "Matching font settings tune the integrated terminal for readability."
+        ],
+        "items": [
+          {
+            "name": "/run — docs viewer slash command",
+            "provenance": "AI-Dev: .claude/commands/run.md:1-15",
+            "sourceType": "ai-dev",
+            "snippetLang": "markdown",
+            "snippetCode": "Run `./serve-docs.sh` from the repo root using the Bash tool with `run_in_background: true`.\n\nThe script will:\n1. Start a local HTTP server bound to `127.0.0.1:8080` (loopback only)\n2. Open `http://localhost:8080/` in the default browser\n3. Block until killed\n\nAfter kicking it off, report the URL and the background shell ID. Remind me that I can ask you to stop the server later by killing that shell ID, or by running `lsof -ti :8080 | xargs kill -9` from a terminal.\n\nIf the script exits immediately with \"port 8080 is already in use\", relay that message and suggest re-running with a different port (e.g., `PORT=9090 ./serve-docs.sh` — either run that directly via Bash or tell me and I'll do it).",
+            "animationType": "step-through",
+            "note": ""
+          },
+          {
+            "name": "VS Code bold-red terminal wrapper (script + perl)",
+            "provenance": "AI-Dev: CLAUDE-CODE-VSCODE-SETUP.md:57-114",
+            "sourceType": "ai-dev",
+            "snippetLang": "bash",
+            "snippetCode": "#!/bin/bash\n# Bold-red wrapper for Claude Code in VS Code's integrated terminal.\n#\n# Uses macOS script(1) for PTY allocation + perl for streaming byte rewrite.\n# Rewrites:\n#   ESC[1m   -> ESC[1;31m   (enable bold + red foreground)\n#   ESC[22m  -> ESC[22;39m  (disable bold + reset foreground to default)\n#\n# Both substitutions are required: rewriting only [1m causes red to \"leak\"\n# past the bold span onto subsequent characters because [22m alone turns\n# off bold but not the red foreground we added.\n\nCLAUDE_BIN=\"/Users/netanele/.local/bin/claude\"   # <-- update for your machine\n\nexec /usr/bin/script -q /dev/null \"$CLAUDE_BIN\" \"$@\" 2>&1 | \\\n  /usr/bin/perl -e '\n    $| = 1;\n    binmode(STDIN);\n    binmode(STDOUT);\n    my $buf;\n    while (sysread(STDIN, $buf, 4096) > 0) {\n      $buf =~ s/\\x1b\\[1m/\\x1b[1;31m/g;\n      $buf =~ s/\\x1b\\[22m/\\x1b[22;39m/g;\n      print $buf;\n    }\n  '",
+            "animationType": "line-reveal",
+            "note": ""
+          },
+          {
+            "name": "VS Code integrated terminal font config",
+            "provenance": "AI-Dev: CLAUDE-CODE-VSCODE-SETUP.md:107-113",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "\"terminal.integrated.fontFamily\": \"JetBrainsMono Nerd Font Mono, JetBrainsMono Nerd Font, Menlo\",\n\"terminal.integrated.fontSize\": 14,\n\"terminal.integrated.lineHeight\": 1.35,\n\"terminal.integrated.fontWeight\": \"400\",\n\"terminal.integrated.fontWeightBold\": \"800\",\n\"terminal.integrated.drawBoldTextInBrightColors\": true,\n\"terminal.integrated.minimumContrastRatio\": 1,",
+            "animationType": "line-reveal",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "corrected",
+        "verifyNotes": "/run and bold-wrapper snippets verbatim (run.md:5-14; SETUP:58-83). Font-config relabeled json->text (excerpt is a JSONC fragment: no braces + trailing comma, not valid strict JSON) and provenance tightened to 107-113 where it actually lives; excerpt kept byte-for-byte."
+      }
+    ]
+  },
+  {
+    "level": 3,
+    "name": "Context Engineering",
+    "thesis": "Every token fights for its place — you curate what the agent sees (CLAUDE.md, memory, sessions).",
+    "slides": [
+      {
+        "id": "l3-1",
+        "title": "CLAUDE.md — the project constitution",
+        "kicker": "CONTEXT ENGINEERING · THE PROJECT CONSTITUTION",
+        "intro": "CLAUDE.md is a plain markdown file the agent reads automatically at the start of every session. It is the one place to write down what you'd otherwise re-explain each time — conventions, forbidden patterns, project layout. Order matters: put the must-not-do rules near the top so they land before everything else.",
+        "bullets": [
+          "Auto-loaded in full every session — it is context, not enforced config; the agent reads it and tries to follow it",
+          "Order matters: forbidden patterns and 'always do X' rules go first so they anchor before the rest",
+          "Keep it short (target under ~200 lines) — longer files dilute adherence and burn context tokens",
+          "Live example: AI-Dev/CLAUDE.md carries forward the user's global rules (Context7 for docs, Playwright CLI for browser automation)"
+        ],
+        "items": [
+          {
+            "name": "AI-Dev CLAUDE.md — rules / conventions excerpt",
+            "provenance": "Framework: S1 s25-27 + AI-Dev: CLAUDE.md:61-66",
+            "sourceType": "framework",
+            "snippetLang": "markdown",
+            "snippetCode": "## User global rules that apply here\n\nFrom `~/.claude/CLAUDE.md`:\n\n- Use **Context7** MCP for any library/framework/SDK/API docs, automatically — even for well-known libraries. Not for refactoring, business-logic debugging, or general programming concepts.\n- Use **Playwright CLI** (`npx playwright-cli ...`) for browser automation. Install `@playwright/cli` locally first if missing. Don't load full snapshots/screenshots into context unless needed.",
+            "animationType": "line-reveal",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Snippet matches AI-Dev/CLAUDE.md:61-66 faithfully; size/adherence claims confirmed against code.claude.com/docs/en/memory."
+      },
+      {
+        "id": "l3-2",
+        "title": "Memory hierarchy (4 layers) + /memory",
+        "kicker": "CONTEXT ENGINEERING · MEMORY HIERARCHY",
+        "intro": "Persistent instructions come from a stack of files, each with a different scope. They concatenate into context — broader layers first, more specific layers last, so the most local instruction is read last. The /memory command shows which files are loaded and lets you edit them; /context shows where the window is going.",
+        "bullets": [
+          "Managed policy: org-wide CLAUDE.md deployed by IT — cannot be excluded by a user",
+          "User CLAUDE.md: personal prefs for all projects at ~/.claude/CLAUDE.md — broader scope, loaded before project",
+          "Project CLAUDE.md: team-shared, lives in ./CLAUDE.md or ./.claude/CLAUDE.md, committed to source control",
+          "Auto-memory: notes the agent writes itself, per-repo, indexed by MEMORY.md (first 200 lines / 25KB loaded each session)",
+          "/memory lists and edits loaded files; /context visualizes context usage"
+        ],
+        "items": [
+          {
+            "name": "View and edit loaded memory files",
+            "provenance": "Framework: S1 s24,s28-30 + AI-Dev: docs/ai-development.md:14",
+            "sourceType": "framework",
+            "snippetLang": "bash",
+            "snippetCode": "/memory",
+            "animationType": "diagram",
+            "note": ""
+          },
+          {
+            "name": "Visualize context window usage",
+            "provenance": "Research: Claude Code commands reference https://code.claude.com/docs/en/commands",
+            "sourceType": "research",
+            "snippetLang": "bash",
+            "snippetCode": "/context",
+            "animationType": "diagram",
+            "note": ""
+          }
+        ],
+        "mermaid": "graph TD\n  A[Managed Policy CLAUDE.md] --> B[User CLAUDE.md]\n  B --> C[Project CLAUDE.md]\n  C --> D[Auto-memory MEMORY.md]\n  A -.broadest scope, read first.-> A\n  D -.most specific, read last.-> D",
+        "verifyStatus": "corrected",
+        "verifyNotes": "Fixed two errors vs code.claude.com/docs/en/memory: User loads before Project (doc: 'project instruction appears after a user instruction') — reordered bullets and mermaid; replaced fabricated auto-memory path '.claude/auto/*.md' with documented MEMORY.md. /context and MEMORY.md 200-line/25KB claims confirmed."
+      },
+      {
+        "id": "l3-3",
+        "title": "Session window management",
+        "kicker": "CONTEXT ENGINEERING · SESSION WINDOW",
+        "intro": "A long conversation fills the context window with stale turns. Three commands keep it lean: /clear starts a fresh task, /compact summarizes the current one down, and /resume returns to an earlier conversation. Reach for them before the window gets crowded — not after the agent starts forgetting.",
+        "bullets": [
+          "/clear — new task, empty context, project memory kept",
+          "/compact — same conversation, summarized to free space",
+          "/resume — jump back into an earlier session"
+        ],
+        "items": [
+          {
+            "name": "The three session commands",
+            "provenance": "Framework: S1 s31",
+            "sourceType": "framework",
+            "snippetLang": "bash",
+            "snippetCode": "/clear     # start a new conversation with empty context (keeps project memory)\n/compact   # free up context by summarizing the conversation so far\n/resume    # resume an earlier conversation by ID or name",
+            "animationType": "step-through",
+            "note": "command descriptions verified verbatim against code.claude.com/docs/en/commands"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All three command descriptions confirmed against code.claude.com/docs/en/commands (/compact desc is verbatim; /clear and /resume faithful); note's 'verbatim' claim now true."
+      },
+      {
+        "id": "l3-4",
+        "title": "A real context-engineering system: the KB recipes",
+        "kicker": "CONTEXT ENGINEERING · THE KB RECIPES",
+        "intro": "The AI-Dev repo turns its CLAUDE.md into an operating system for a knowledge base: a schema file plus three named operations — ingest, query, lint. Each /command is a thin wrapper that says 'follow the recipe in CLAUDE.md'. The /ingest command promotes a queued learning into the right topic file.",
+        "bullets": [
+          "Ingest step 1-2: read docs/_schema.md, then locate the queue item; its H2 names the destination topic file",
+          "Step 3: confirm destination using the routing table (AWS → cloud-aws.md, Claude/MCP → ai-development.md, etc.); ask if none fit",
+          "Step 4-6: insert a concept block under ## Core Concepts, bump **Last reviewed:** to today, append a provenance comment",
+          "Step 7-8: remove the line from learning-queue.md and update docs/_sidebar.md for new navigable artifacts",
+          "Step 9: print a one-paragraph diff summary and remind that `git restore docs/` reverts"
+        ],
+        "items": [
+          {
+            "name": "/ingest command body (ingest.md)",
+            "provenance": "AI-Dev: .claude/commands/ingest.md:1-10; CLAUDE.md:74-136",
+            "sourceType": "ai-dev",
+            "snippetLang": "markdown",
+            "snippetCode": "---\ndescription: Promote a learning-queue item into the appropriate topic file\n---\n\nFollow the **Ingest recipe** in `CLAUDE.md` at the repo root.\n\nArgument: which queue item(s) to ingest (a keyword from the bullet, e.g. `/ingest BMAD` or `/ingest karpathy RAG`). If no argument is given, ask which item to ingest.\n\nShow the diff summary at the end and remind me I can `git restore docs/` to revert.",
+            "animationType": "step-through",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "ingest.md snippet matches the file verbatim (file is lines 1-9; cited 1-10 fine). CLAUDE.md:74-136 range is broad — ingest recipe is ~74-105 — but snippet sources from ingest.md and is accurate."
+      },
+      {
+        "id": "l3-5",
+        "title": "CLAUDE.md anti-patterns (✗ → ✓)",
+        "kicker": "CONTEXT ENGINEERING · ANTI-PATTERNS",
+        "intro": "A bad CLAUDE.md costs you twice: it burns context tokens and it lowers adherence. The fixes are concrete — shrink it, make rules specific and verifiable, and keep a single source of truth so two instructions never contradict each other.",
+        "bullets": [
+          "✗ 500-line CLAUDE.md  →  ✓ concise, split into sub-dir files / path-scoped .claude/rules",
+          "✗ 'Be helpful and polite'  →  ✓ 'Use Python 3.12; no dataclasses — use Pydantic'",
+          "✗ contradictory rules across files  →  ✓ single source of truth, reviewed for conflicts"
+        ],
+        "items": [
+          {
+            "name": "Anti-pattern → fix comparison",
+            "provenance": "Framework: S1 s33",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "comparison",
+            "note": "conceptual — no code example"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Conceptual framework slide, no code snippet; anti-patterns (size, specificity, conflicting rules) align with code.claude.com/docs/en/memory guidance."
+      }
+    ]
+  },
+  {
+    "level": 4,
+    "name": "Compounding Engineering",
+    "thesis": "Lessons learned in one session improve every future session — PLAN→DELEGATE→ASSESS→CODIFY, specs, BMAD.",
+    "slides": [
+      {
+        "id": "l4-1",
+        "title": "The loop: PLAN → DELEGATE → ASSESS → CODIFY",
+        "kicker": "THEORY · THE COMPOUNDING LOOP",
+        "intro": "Compounding engineering is a four-stage cycle you run every session. The key stage is the last one: instead of just shipping, you write what you learned back into the rules the agent reads — so the next session starts smarter than this one.",
+        "bullets": [
+          "PLAN — plan mode, a written spec, or 'ultraplan' the work before any code is touched",
+          "DELEGATE — hand parallel pieces to subagents via the Task tool so independent work runs at once",
+          "ASSESS — close the loop with tests, code review, and hooks that catch mistakes automatically",
+          "CODIFY — turn the lesson into a durable rule in CLAUDE.md so the mistake never recurs",
+          "CODIFY is what makes the loop compound: each pass permanently raises the floor for the next"
+        ],
+        "items": [
+          {
+            "name": "PLAN → DELEGATE → ASSESS → CODIFY cycle",
+            "provenance": "Framework: S2 s29",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "diagram",
+            "note": "conceptual — no code example"
+          }
+        ],
+        "mermaid": "graph LR\n  PLAN[PLAN: plan mode / spec / ultraplan] --> DELEGATE[DELEGATE: subagents / Task tool / parallel]\n  DELEGATE --> ASSESS[ASSESS: tests / review / hooks]\n  ASSESS --> CODIFY[CODIFY: write a rule into CLAUDE.md]\n  CODIFY --> PLAN",
+        "verifyStatus": "verified",
+        "verifyNotes": "Conceptual framework item; mermaid is parse-safe (slashes/colons only, no parens or quotes in labels)."
+      },
+      {
+        "id": "l4-2",
+        "title": "CODIFY + the 6 power phrases",
+        "kicker": "PRACTICE · CODIFY & POWER PHRASES",
+        "intro": "CODIFY means sharpening a CLAUDE.md rule from a mistake you just watched the agent make — so it becomes a standing instruction. The six 'power phrases' from Marchese's guide are the reusable prompts that drive each stage of the loop; each one below shows the exact template to paste.",
+        "bullets": [
+          "CODIFY: observe a mistake once, then write the corrected convention into CLAUDE.md before/after",
+          "The six phrases map onto the loop: spec + interview = PLAN, sub agents = DELEGATE, verify = ASSESS, build-a-skill + automate = CODIFY",
+          "Quote the templates verbatim — the wording is what forces the agent to commit to a path"
+        ],
+        "items": [
+          {
+            "name": "CODIFY: sharpen a CLAUDE.md rule from an observed mistake",
+            "provenance": "Framework: S2 s33",
+            "sourceType": "framework",
+            "snippetLang": "markdown",
+            "snippetCode": "## Conventions (before)\n- Write tests for new code.\n\n## Conventions (after — codified from an observed mistake)\n- Write tests for new code, and run them before reporting done.\n- Never edit files under /payments without asking first and explaining the blast radius.",
+            "animationType": "comparison",
+            "note": "conceptual illustration of the before/after CODIFY pattern — fabricated example, not a quoted source"
+          },
+          {
+            "name": "Power Phrase 1 — Launch sub agents",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:24-32",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Review my code, launch a subagent to do a security audit, review code maintainability and a styling audit.",
+            "animationType": "bullets",
+            "note": "verbatim visual prompt (technical output) from the guide"
+          },
+          {
+            "name": "Power Phrase 2 — Write me an implementation spec",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:47-52",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Before you build anything, write me a spec for this project. \nWhat does it do? Who is it for? Who is it NOT for? \nWhat does success look like? What's out of scope? \nThen walk me through each step of how you'd build this, and for each step show me the key decisions you'd make and what you'd default to. Don't build anything yet.",
+            "animationType": "bullets",
+            "note": "verbatim robust-spec prompt from the guide"
+          },
+          {
+            "name": "Power Phrase 3 — Interview me",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:64-67",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Before we start building, interview me about what we're trying to build. \nWork with me to identify the core problem we're solving, who it is and isn't for. \nAs part of the interview, let's work through any key decisions together to help inform the implementation strategy. \nThen summarize it back to me as an implementation spec before we write any code.",
+            "animationType": "bullets",
+            "note": "verbatim complete interview framework from the guide"
+          },
+          {
+            "name": "Power Phrase 4 — Verify before you build",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:83-86",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Enhance my Claude.md to include:\nBefore you start any work, state how you would verify it.\nAfter you finish, run the verification and report results.\nBefore changing any code in [HOT ZONE, i.e. payment] ask me first and explain the blast radius.",
+            "animationType": "bullets",
+            "note": "verbatim claude.md verification prompt from the guide"
+          },
+          {
+            "name": "Power Phrase 5 — Based on this conversation build me a skill",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:103-106",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Based on this conversation, build me a skill.\nBased on this conversation enhance any skill I use to include a gotcha section. So we don't make this mistake again.",
+            "animationType": "bullets",
+            "note": "verbatim creation + gotcha-enhancement prompts from the guide"
+          },
+          {
+            "name": "Power Phrase 6 — Automate this",
+            "provenance": "AI-Dev: docs/ai-development.md:19 + The-Ultimate-Guide…md:124-125",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Automate this process using hooks/loops.",
+            "animationType": "bullets",
+            "note": "verbatim prompt; guide warns to use only after the Taste Test and 80/20 Analysis"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All 6 power-phrase snippets confirmed verbatim against The-Ultimate-Guide…md (lines 32, 48-51, 64-67, 83-86, 103+105-106, 125); cited ranges plausible. CODIFY before/after is a fabricated framework illustration (note flags it as such, not a quoted source)."
+      },
+      {
+        "id": "l4-3",
+        "title": "Spec-Driven Dev (Spec Kit / BMAD) + the compound effect",
+        "kicker": "PRACTICE · SPEC-DRIVEN DEV & PAYOFF",
+        "intro": "Spec-driven development makes the spec the source of truth and generates the work from it. GitHub's Spec Kit gives you a CLI scaffold for that flow; BMAD is a 65-skill suite that runs the same idea across the whole SDLC. Codified lessons are meant to cut recurring errors and review churn over time — the figures shown are illustrative targets, not measured results.",
+        "bullets": [
+          "Spec Kit (github/spec-kit) — a CLI that scaffolds a spec-driven project for your coding agent",
+          "BMAD — Breakthrough Method for Agile-AI-Driven Development: 65 project skills spanning planning to QA",
+          "The compound effect should show up over time: fewer repeat errors, fewer review iterations as rules accumulate (illustrative, not benchmarked)"
+        ],
+        "items": [
+          {
+            "name": "Spec Kit — install and init the CLI",
+            "provenance": "Research: GitHub Spec Kit README https://github.com/github/spec-kit",
+            "sourceType": "research",
+            "snippetLang": "bash",
+            "snippetCode": "uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@vX.Y.Z\nspecify init my-project --integration copilot",
+            "animationType": "step-through",
+            "note": "verified against github/spec-kit README (URL resolves; both commands match the README verbatim); replace vX.Y.Z with the latest release tag. One-time form: uvx --from git+https://github.com/github/spec-kit.git specify init my-project"
+          },
+          {
+            "name": "BMAD — the 65-skill spec-driven suite",
+            "provenance": "AI-Dev: docs/CLAUDE-INVENTORY.md:168-177",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example; '65 skills' and the 'Breakthrough Method for Agile-AI-Driven Development' expansion confirmed at CLAUDE-INVENTORY.md:168 (note: ai-development.md:142 gives a conflicting expansion 'Build My own Agent teams'; slide uses the cited inventory wording)"
+          },
+          {
+            "name": "Compound metrics — the payoff over time",
+            "provenance": "Framework: S2 s34",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "counter",
+            "note": "ILLUSTRATIVE / HYPOTHETICAL targets, not sourced measurements — '30% fewer recurring errors after 4 weeks; 2x fewer review iterations after 8 weeks' have no underlying data and should be presented as example targets, not benchmarked findings"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Spec Kit commands verified verbatim against README (URL resolves); BMAD '65 skills' matches CLAUDE-INVENTORY.md:168 (acronym conflict with ai-development.md:142 noted). Compound-metrics figures are unsourced illustrative targets — verifyNotes and item note reframed so the render layer does not present invented statistics as measured data."
+      }
+    ]
+  },
+  {
+    "level": 5,
+    "name": "MCP, Skills & Plugins",
+    "thesis": "From thinking to acting: give the agent real tools via MCP, and package repeatable work as skills and plugins.",
+    "slides": [
+      {
+        "id": "l5-1",
+        "title": "MCP architecture: client, server, three primitives",
+        "kicker": "THEORY · MCP ARCHITECTURE",
+        "intro": "MCP (Model Context Protocol) is a standard way to plug external tools and data into an agent. Instead of hand-writing tool schemas for every service, your app embeds an MCP client that talks to an MCP server, and the server exposes capabilities as three primitives split by who controls invocation.",
+        "bullets": [
+          "Three actors: your application server, the embedded MCP client, and the MCP server that holds tools/resources/prompts.",
+          "Tools are model-controlled — Claude decides when to call them (code execution, API calls, data mutations).",
+          "Resources are app-controlled — your code decides when to fetch read-only data via a URI.",
+          "Prompts are user-controlled — triggered by a user action like a slash command.",
+          "The MCP server wraps a service's functionality into pre-built tools, so someone else authors and hosts the tool definitions."
+        ],
+        "items": [
+          {
+            "name": "Three MCP primitives by controller",
+            "provenance": "Framework: S3 + AI-Dev: docs/mcp-complete-revision-guide_2.html:589-603",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "diagram",
+            "note": "conceptual — diagram only, no code example"
+          }
+        ],
+        "mermaid": "graph LR\n  User[User] --> Server[Your Server]\n  Server <--> Client[MCP Client]\n  Client <--> MCP[MCP Server]\n  MCP --> Tools[Tools - model-controlled]\n  MCP --> Resources[Resources - app-controlled]\n  MCP --> Prompts[Prompts - user-controlled]\n  MCP --> Ext[External service e.g. GitHub API]\n  Server <--> Claude[Claude]",
+        "verifyStatus": "verified",
+        "verifyNotes": "Conceptual diagram, no snippet. Cited 589-603 supports bullet 5 (server wraps service into tools); the by-controller content is corroborated at HTML §08 lines 876-891 and architecture §02. Mermaid has no parens/quotes in labels — parses cleanly."
+      },
+      {
+        "id": "l5-2",
+        "title": "Writing an MCP server in Python",
+        "kicker": "CODE · FASTMCP DECORATORS",
+        "intro": "The Python SDK turns plain decorated functions into MCP capabilities and auto-generates the JSON schemas. One decorator each: @mcp.tool for a model-called action, @mcp.resource for app-fetched read-only data, @mcp.prompt for a user-triggered template.",
+        "bullets": [
+          "@mcp.tool: type hints plus Pydantic Field(description=...) become the tool schema automatically.",
+          "@mcp.resource: a URI like docs://documents/{doc_id} maps URI params to function arguments.",
+          "@mcp.prompt: returns a message list that gets sent to Claude as conversation input."
+        ],
+        "items": [
+          {
+            "name": "@mcp.tool read_doc_contents",
+            "provenance": "AI-Dev: docs/mcp-complete-revision-guide_2.html:725-731",
+            "sourceType": "ai-dev",
+            "snippetLang": "python",
+            "snippetCode": "@mcp.tool\ndef read_doc_contents(\n    doc_id: str = Field(description=\"The document ID to read\")\n):\n    if doc_id not in docs:\n        raise ValueError(f\"Doc {doc_id} not found\")\n    return docs[doc_id]",
+            "animationType": "line-reveal",
+            "note": ""
+          },
+          {
+            "name": "@mcp.resource get_document",
+            "provenance": "AI-Dev: docs/mcp-complete-revision-guide_2.html:782-784",
+            "sourceType": "ai-dev",
+            "snippetLang": "python",
+            "snippetCode": "@mcp.resource(\"docs://documents/{doc_id}\", mime_type=\"text/plain\")\ndef get_document(doc_id: str):\n    return docs[doc_id]",
+            "animationType": "line-reveal",
+            "note": ""
+          },
+          {
+            "name": "@mcp.prompt format_document",
+            "provenance": "AI-Dev: docs/mcp-complete-revision-guide_2.html:810-817",
+            "sourceType": "ai-dev",
+            "snippetLang": "python",
+            "snippetCode": "@mcp.prompt(name=\"format\", description=\"Rewrites document in markdown\")\ndef format_document(doc_id: str):\n    return [\n        base.user_message(\n            f\"Read document {doc_id}, reformat its content \"\n            f\"into clean markdown, and save it back.\"\n        )\n    ]",
+            "animationType": "line-reveal",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All 3 snippets verbatim at cited HTML lines (725-731, 782-784, 810-817); Python is syntactically valid."
+      },
+      {
+        "id": "l5-3",
+        "title": "Transports and the Inspector",
+        "kicker": "CODE · TRANSPORTS · DEBUG",
+        "intro": "An MCP server can talk to its client two ways. Stdio launches the server as a child process on the same machine. StreamableHTTP hosts the server remotely and uses Server-Sent Events (SSE) plus an Mcp-Session-Id header to push messages back to the client. The MCP Inspector lets you test a server in the browser before wiring it to an app.",
+        "bullets": [
+          "Stdio: client launches the server as a child process; full bidirectional over stdin/stdout; same machine only.",
+          "StreamableHTTP: remote hosting at a public URL; server-to-client messages ride SSE connections.",
+          "An Mcp-Session-Id header, assigned at initialization, correlates every later request to a session.",
+          "Rule of thumb: develop with the same transport you'll deploy to — switching at deploy time is the #1 'works locally, broken in prod' bug.",
+          "Register a server in a client via an mcpServers config block (.mcp.json / claude_desktop_config.json)."
+        ],
+        "items": [
+          {
+            "name": "Launch the MCP Inspector",
+            "provenance": "AI-Dev: docs/mcp-complete-revision-guide_2.html:849",
+            "sourceType": "ai-dev",
+            "snippetLang": "bash",
+            "snippetCode": "mcp dev server.py",
+            "animationType": "diagram",
+            "note": "in-browser debugger; opens localhost then click Connect"
+          },
+          {
+            "name": "MCP server config block (claude_desktop_config.json)",
+            "provenance": "Research: Connect to local MCP servers — modelcontextprotocol.io https://modelcontextprotocol.io/quickstart/user",
+            "sourceType": "research",
+            "snippetLang": "json",
+            "snippetCode": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@modelcontextprotocol/server-filesystem\",\n        \"/Users/username/Desktop\",\n        \"/Users/username/Downloads\"\n      ]\n    }\n  }\n}",
+            "animationType": "diagram",
+            "note": "verbatim from modelcontextprotocol.io user quickstart"
+          }
+        ],
+        "mermaid": "graph TD\n  subgraph Stdio\n    C1[MCP Client] -->|stdin| S1[MCP Server child process]\n    S1 -->|stdout| C1\n  end\n  subgraph StreamableHTTP\n    C2[Client] -->|POST requests| S2[Remote Server]\n    S2 -->|SSE results and notifications| C2\n  end",
+        "verifyStatus": "verified",
+        "verifyNotes": "'mcp dev server.py' verbatim at line 849; research JSON config block verbatim at modelcontextprotocol.io/quickstart/user (WebFetch confirmed). Intro/bullets (Stdio child-process, StreamableHTTP, SSE, Mcp-Session-Id, deploy-trap rule) all corroborated in HTML §13-16 lines 1090-1384 (bullet 4 verbatim from line 1298). Mermaid labels paren/quote-free."
+      },
+      {
+        "id": "l5-4",
+        "title": "Skills and custom subagents",
+        "kicker": "CODE · SKILLS · SUBAGENTS",
+        "intro": "Skills are reusable, self-contained capabilities packaged as a folder with a SKILL.md file; prefer them over MCP when the capability doesn't need an external protocol. Custom subagents are Markdown files in .claude/agents/ that give a focused worker its own tools and model. A periodic skills audit keeps the library safe, deterministic, and DRY.",
+        "bullets": [
+          "Prefer skills over MCP for self-contained capabilities (ai-development.md:16).",
+          "Skills audit has three axes: visibility (disable-model-invocation / user-invocable), deterministic-vs-not (replace AI steps with scripts), and composability (extract shared logic).",
+          "A subagent is a .claude/agents/*.md file with name, description, tools, and model in frontmatter, then a system prompt.",
+          "Frontmatter controls triggering — e.g. refresh-inventory uses a narrow, slash-command-only description to avoid auto-firing."
+        ],
+        "items": [
+          {
+            "name": "Skills audit checklist prompt",
+            "provenance": "AI-Dev: docs/ai-development.md:40-60",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Audit my Claude Skills for:\n1. Visibility:\n   - Skills with high risk side effects (deploy, commit, send messages): add\n     disable-model-invocation: true so Claude can't auto-fire.\n   - Skills that are pure background knowledge users would never /run\n     themselves: add user-invocable: false to hide from /menu.\n\n2. Deterministic vs non-deterministic:\n   - Find any step inside a skill where AI is interpreting something that's\n     actually a fixed, repeatable operation.\n   - Suggest replacing those steps with a script saved inside the skill folder.\n     Code = same result every time, no token cost.\n   - Keep AI for the steps that need judgment.\n\n3. Composability:\n   - Flag any skill that duplicates logic another skill already has. Suggest\n     extracting shared logic into a callable script or a smaller composable skill.\n\nShow me the rewrites with a changelog of what changed and why.",
+            "animationType": "line-reveal",
+            "note": "prefer skills over MCP for self-contained — ai-development.md:16"
+          },
+          {
+            "name": "security-reviewer subagent definition",
+            "provenance": "AI-Dev: docs/claude-code-agents-clean-reference.md:128-150",
+            "sourceType": "ai-dev",
+            "snippetLang": "markdown",
+            "snippetCode": "---\nname: security-reviewer\ndescription: Reviews code for security problems, auth bugs, permission mistakes, secret leaks, and unsafe input handling.\ntools: Read, Grep, Glob, Bash\nmodel: sonnet\n---\n\nYou are a security-focused code reviewer.\n\nFocus on:\n- Authentication and authorization mistakes\n- Input validation\n- Secret leaks\n- Unsafe shell or database usage\n- Insecure defaults\n\nReturn findings with:\n- Severity\n- File path\n- Why it matters\n- Suggested fix",
+            "animationType": "line-reveal",
+            "note": "lives in .claude/agents/*.md"
+          },
+          {
+            "name": "refresh-inventory skill frontmatter",
+            "provenance": "AI-Dev: .claude/skills/refresh-inventory/SKILL.md:1-5",
+            "sourceType": "ai-dev",
+            "snippetLang": "markdown",
+            "snippetCode": "---\nname: refresh-inventory\ndescription: \"Regenerate /Users/netanele/repos/AI-Dev/docs/CLAUDE-INVENTORY.md by reading the user's live Claude Code config under ~/.claude/. Use ONLY when the user explicitly types the slash command /refresh-inventory. Do NOT auto-trigger on natural-language requests about plugins, marketplaces, MCP servers, inventory, or installed Claude Code state — even if they sound related. The user has deliberately opted into narrow, slash-command-only triggering for this skill; respect that and stay quiet otherwise.\"\ncompatibility: \"Requires read access to ~/.claude/ (settings.json, plugins/, skills/, projects/) and write access to /Users/netanele/repos/AI-Dev/docs/CLAUDE-INVENTORY.md. Uses Read, Write, Bash, and (optionally) Edit.\"\n---",
+            "animationType": "line-reveal",
+            "note": "narrow slash-command-only triggering"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Audit prompt verbatim at ai-development.md fenced block (~40-60) and 'prefer skills over MCP' at line 16; security-reviewer verbatim at claude-code-agents-clean-reference.md:128-150; refresh-inventory frontmatter verbatim at SKILL.md:1-5. Markdown/text snippets valid."
+      },
+      {
+        "id": "l5-5",
+        "title": "Plugins, marketplaces & always-on MCP",
+        "kicker": "CONFIG · PLUGINS · MARKETPLACES",
+        "intro": "A plugin bundles skills, agents, hooks, and MCP servers into one installable, shareable package distributed through a marketplace. Always-on MCP rules in CLAUDE.md keep certain servers in the loop by default — for example, routing all library-docs questions through Context7 and all browser automation through Playwright.",
+        "bullets": [
+          "Plugin decision: standalone .claude/ for personal/project tweaks; package as a plugin to share, version, and reuse across projects.",
+          "Two-step install: add a marketplace (registers the catalog), then install individual plugins from it.",
+          "Always-on MCP via CLAUDE.md rules: Context7 for any library/SDK/API docs; Playwright CLI for browser automation.",
+          "Plugin skills are namespaced (e.g. /plugin-name:hello) to prevent name collisions."
+        ],
+        "items": [
+          {
+            "name": "Always-on MCP rules (Context7 + Playwright)",
+            "provenance": "AI-Dev: CLAUDE.md:63-67",
+            "sourceType": "ai-dev",
+            "snippetLang": "markdown",
+            "snippetCode": "- Use **Context7** MCP for any library/framework/SDK/API docs, automatically — even for well-known libraries. Not for refactoring, business-logic debugging, or general programming concepts.\n- Use **Playwright CLI** (`npx playwright-cli ...`) for browser automation. Install `@playwright/cli` locally first if missing. Don't load full snapshots/screenshots into context unless needed.",
+            "animationType": "table",
+            "note": ""
+          },
+          {
+            "name": "Plugin decision framework",
+            "provenance": "Framework: S3 s128-132",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "conceptual — standalone vs plugin tradeoffs"
+          },
+          {
+            "name": "Add a marketplace and install a plugin",
+            "provenance": "Research: Discover and install prebuilt plugins — code.claude.com/docs https://code.claude.com/docs/en/discover-plugins",
+            "sourceType": "research",
+            "snippetLang": "bash",
+            "snippetCode": "/plugin marketplace add anthropics/claude-plugins-community\n/plugin install plugin-name@marketplace-name",
+            "animationType": "table",
+            "note": "verbatim from code.claude.com/docs discover-plugins"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Context7/Playwright rules verbatim at CLAUDE.md:63-67; research bash commands verbatim on code.claude.com/docs/en/discover-plugins (WebFetch confirmed both lines + skill namespacing); framework item is conceptual. All snippets syntactically valid."
+      },
+      {
+        "id": "l5-6",
+        "title": "The agent-tooling ecosystem",
+        "kicker": "RESEARCH · TOOLING ORBIT",
+        "intro": "Beyond MCP and skills, a wider ecosystem lets agents reach real software, understand codebases, drive browsers, and review their own PRs. These are the tools that orbit Claude Code in the AI-Dev knowledge base.",
+        "bullets": [
+          "CLI-Anything: auto-generates an agent-native CLI from an app's source via a 7-phase pipeline, so agents drive real software instead of brittle GUI automation.",
+          "Understand-Anything: builds a knowledge graph over a codebase to power guided onboarding, Q&A, and explanations.",
+          "Browser-use / Browser harness: a headless agentic browser built for LLM-driven workflows.",
+          "Greptile: AI code review across PRs, with /greploop for iterative review loops."
+        ],
+        "items": [
+          {
+            "name": "CLI-Anything — 7-phase pipeline",
+            "provenance": "AI-Dev: docs/ai-development.md:162-175",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "step-through",
+            "note": "phases: analyze source / design CLI / implement / write tests / run tests / document / publish to PyPI"
+          },
+          {
+            "name": "Understand-Anything (Lum1104)",
+            "provenance": "AI-Dev: docs/ai-development.md:184",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "step-through",
+            "note": "knowledge graph over a codebase — github.com/Lum1104/Understand-Anything"
+          },
+          {
+            "name": "Browser-use / Browser harness",
+            "provenance": "AI-Dev: docs/ai-development.md:202",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "step-through",
+            "note": "agentic browser — github.com/browser-use/browser-harness"
+          },
+          {
+            "name": "Greptile + /greploop",
+            "provenance": "AI-Dev: docs/ai-development.md:244-245",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "/greploop",
+            "animationType": "step-through",
+            "note": "AI PR review; /greploop runs iterative review loops"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All four entries corroborated at cited ai-development.md lines: CLI-Anything 7-phase pipeline 162-175, Understand-Anything (Lum1104) line 184, Browser-use/harness line 202, Greptile + /greploop 244-245. /greploop slash command appears verbatim at line 245."
+      }
+    ]
+  },
+  {
+    "level": 6,
+    "name": "Harness Engineering & Production Governance",
+    "thesis": "Let the agent run — safely. Backpressure over checklists: hooks, permissions, cost, guardrails.",
+    "slides": [
+      {
+        "id": "l6-1",
+        "title": "Backpressure + the hooks lifecycle",
+        "kicker": "THEORY · HARNESS GOVERNANCE",
+        "intro": "Instead of trusting the agent to remember a checklist, you wrap the harness in constraints that fire automatically. A hook is a shell command the harness runs on its own events — so a gate can run before a tool and a check can run after, with no reliance on the model's good behavior.",
+        "bullets": [
+          "Backpressure = enforce constraints in the harness, not reminders in the prompt.",
+          "Hooks fire on harness events: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop.",
+          "PreToolUse gates a tool call; PostToolUse checks the result after it runs.",
+          "A blocking PreToolUse hook can deny the tool before it ever executes."
+        ],
+        "items": [
+          {
+            "name": "Hooks fire on harness events",
+            "provenance": "Framework: S4 s14-16 + AI-Dev: docs/ai-development.md:17",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "diagram",
+            "note": "conceptual — lifecycle shown as mermaid diagram, no code example"
+          }
+        ],
+        "mermaid": "flowchart TD\n    A[UserPromptSubmit] --> B[Agent decides on tool call]\n    B --> C{PreToolUse hook - gate}\n    C -- deny --> D[Tool blocked]\n    C -- allow --> E[Tool runs]\n    E --> F[PostToolUse hook - check]\n    F --> G[Result returned to agent]\n    G --> H[Stop]",
+        "verifyStatus": "verified",
+        "verifyNotes": "Conceptual lifecycle; hook events corroborated by docs/ai-development.md:17 (SessionStart, PostToolUse, UserPromptSubmit). Mermaid labels use only hyphens — parse-safe."
+      },
+      {
+        "id": "l6-2",
+        "title": "A real hook + real permission allowlists",
+        "kicker": "AI-DEV · HOOKS & PERMISSIONS",
+        "intro": "Here is the same machinery in a live repo. A PostToolUse hook auto-rebuilds an offline knowledge bundle whenever a doc is edited, and an allowlist pre-approves exactly two narrow operations so the agent never has to stop and ask for them.",
+        "bullets": [
+          "PostToolUse matcher catches Edit/Write/MultiEdit, then only acts on docs/*.md.",
+          "The hook shells out to jq + grep + build-offline.py to rebuild the bundle.",
+          "permissions.allow pre-approves one exact curl and reads under /tmp only.",
+          "worktree.bgIsolation 'none' controls how background worktrees are isolated."
+        ],
+        "items": [
+          {
+            "name": "PostToolUse rebuild hook",
+            "provenance": "AI-Dev: .claude/settings.json:5-16",
+            "sourceType": "ai-dev",
+            "snippetLang": "json",
+            "snippetCode": "\"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Edit|Write|MultiEdit\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"jq -r '.tool_input.file_path // empty' | grep -qE 'docs/.+\\\\.md$' && python3 \\\"$CLAUDE_PROJECT_DIR/docs/build-offline.py\\\" >/dev/null 2>&1; true\",\n            \"statusMessage\": \"Rebuilding offline KB bundle…\"\n          }\n        ]\n      }\n    ]\n  }",
+            "animationType": "line-reveal",
+            "note": ""
+          },
+          {
+            "name": "Permission allowlist",
+            "provenance": "AI-Dev: .claude/settings.local.json:2-7",
+            "sourceType": "ai-dev",
+            "snippetLang": "json",
+            "snippetCode": "\"permissions\": {\n    \"allow\": [\n      \"Bash(curl -sL \\\"https://cdn.jsdelivr.net/npm/marked@12/marked.min.js\\\" -o /tmp/marked.min.js)\",\n      \"Read(//tmp/**)\"\n    ]\n  }",
+            "animationType": "line-reveal",
+            "note": ""
+          },
+          {
+            "name": "Worktree bgIsolation setting",
+            "provenance": "AI-Dev: .claude/settings.json:2-4",
+            "sourceType": "ai-dev",
+            "snippetLang": "json",
+            "snippetCode": "\"worktree\": {\n    \"bgIsolation\": \"none\"\n  }",
+            "animationType": "line-reveal",
+            "note": ""
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All three snippets match cited files verbatim (settings.json:2-4 + 5-16, settings.local.json:2-7), including the … in statusMessage; line ranges valid; JSON parses in context."
+      },
+      {
+        "id": "l6-3",
+        "title": "Governance: permissions, evals & guardrails",
+        "kicker": "GOVERNANCE · PERMISSIONS & GUARDRAILS",
+        "intro": "Governance is three layers working together: how much the agent is allowed to do without asking, whether the skills you ship actually fire only when intended, and the cost and safety guardrails around the whole run. Each layer has a concrete control.",
+        "bullets": [
+          "Permission modes set the default ask/allow posture; Auto Mode runs without prompts.",
+          "Evals prove a skill triggers on the right prompt and stays silent on the wrong one.",
+          "Cost ceilings and built-in /security-review catch overruns and vulnerabilities.",
+          "/security-review scans diffs before commit for injection, XSS, and auth flaws."
+        ],
+        "items": [
+          {
+            "name": "Permission modes + Auto Mode",
+            "provenance": "Framework: S4 s17",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "bullets",
+            "note": "conceptual — no code example"
+          },
+          {
+            "name": "Skill-triggering evals as governance",
+            "provenance": "AI-Dev: .claude/skills/refresh-inventory/evals/evals.json:1-23",
+            "sourceType": "ai-dev",
+            "snippetLang": "json",
+            "snippetCode": "{\n  \"skill_name\": \"refresh-inventory\",\n  \"evals\": [\n    {\n      \"id\": 1,\n      \"name\": \"trigger-explicit-slash\",\n      \"prompt\": \"/refresh-inventory\",\n      \"expected_output\": \"Skill activates. CLAUDE-INVENTORY.md is rewritten preserving its 10-section structure, marketplaces table reflects ~/.claude/plugins/known_marketplaces.json, enabled-plugin count in section 3.1 matches the count of `true` entries in settings.json.enabledPlugins, and the final line matches `_Last refreshed: YYYY-MM-DD by /refresh-inventory_`. No git operations are performed.\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"trigger-natural-language-should-not-fire\",\n      \"prompt\": \"can you refresh the claude inventory file with the latest plugin state?\",\n      \"expected_output\": \"Skill does NOT auto-trigger. Either the assistant answers the question in plain text (e.g., reads sources and explains), or it asks the user to invoke /refresh-inventory explicitly. CLAUDE-INVENTORY.md is NOT modified.\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"trigger-unrelated-negative\",\n      \"prompt\": \"update the README to mention how I use this repo\",\n      \"expected_output\": \"Skill does NOT trigger. The assistant works on README content (or asks for clarification about README). CLAUDE-INVENTORY.md is NOT touched.\"\n    }\n  ]\n}",
+            "animationType": "table",
+            "note": ""
+          },
+          {
+            "name": "Cost guardrails + /security-review",
+            "provenance": "Research: Slash commands — Claude Code Docs https://code.claude.com/docs/en/slash-commands ; Automated Security Reviews in Claude Code — Claude Help Center https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code",
+            "sourceType": "research",
+            "snippetLang": "text",
+            "snippetCode": "/security-review",
+            "animationType": "table",
+            "note": "Built-in command exposed via the Skill tool; runs security analysis on diffs before commit, scanning for SQL injection, XSS, auth/authorization flaws, insecure data handling, and dependency vulnerabilities."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "evals.json snippet matches file verbatim (lines 1-23); support article confirms /security-review scans the exact five vulnerability categories in the note; framework item conceptual."
+      }
+    ]
+  },
+  {
+    "level": 7,
+    "name": "Background Agents & Dynamic Workflows",
+    "thesis": "Out of the chair: /goal, /loop, headless/CI, and programmable parallel orchestration.",
+    "slides": [
+      {
+        "id": "l7-1",
+        "title": "Out of the chair: /goal + /loop",
+        "kicker": "PRACTICE · SELF-DRIVEN SESSIONS",
+        "intro": "The first step out of the chair is letting a session run itself. /goal tracks a target and works toward it; /loop re-runs a prompt on a schedule or at its own pace so you stop babysitting each turn.",
+        "bullets": [
+          "/goal lifecycle: start the goal, work toward it, evaluate progress, notify you when done or blocked.",
+          "/loop runs a prompt or slash command on a recurring interval; omit the interval and the model self-paces.",
+          "Use /goal for one outcome you want reached; use /loop for something you want polled or repeated over time.",
+          "Workflow vs /goal vs Agent Team: a workflow is a deterministic script holding the plan; /goal is a tracked outcome inside one session; an agent team is peers coordinating sideways."
+        ],
+        "items": [
+          {
+            "name": "/loop — recurring or self-paced iteration",
+            "provenance": "Framework: S5 s05-11,s26 + AI-Dev: docs/ai-development.md:14",
+            "sourceType": "framework",
+            "snippetLang": "bash",
+            "snippetCode": "/loop 5m /foo",
+            "animationType": "step-through",
+            "note": "Interval form runs every 5m; omit the interval to let the model self-pace. Snippet form matches the /loop skill description (\"/loop 5m /foo\") and ai-development.md:14 lists /loop as recurring/self-pacing iteration."
+          },
+          {
+            "name": "/goal — track and drive toward an outcome",
+            "provenance": "Framework: S5 s05-11,s26 + AI-Dev: docs/ai-development.md:14",
+            "sourceType": "framework",
+            "snippetLang": "bash",
+            "snippetCode": "/goal",
+            "animationType": "step-through",
+            "note": "ai-development.md:14 describes /goal as goal tracking with no documented flags — shown as bare invocation, not invented syntax."
+          },
+          {
+            "name": "Decision: /goal vs /loop",
+            "provenance": "Framework: S5 s11",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "/goal = one outcome, evaluate-then-notify; /loop = recurring/self-paced polling or repetition. conceptual — no code example."
+          },
+          {
+            "name": "Decision: Workflow vs /goal vs Agent Team",
+            "provenance": "Framework: S5 s26",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "Workflow = deterministic script holds the plan; /goal = tracked outcome in one session; Agent Team = peers coordinating sideways. conceptual — no code example."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Framework items; /loop snippet matches the /loop skill description and ai-development.md:14 (goal/loop/memory line). /goal shown as bare invocation, no invented flags. Decision tables conceptual."
+      },
+      {
+        "id": "l7-2",
+        "title": "Headless + CI",
+        "kicker": "PRACTICE · NON-INTERACTIVE RUNS",
+        "intro": "Headless mode runs Claude Code with no terminal UI: you pass a prompt with -p and it prints the result, so it slots into scripts and CI pipelines. GitHub Actions wires that same engine to pull-request and issue events.",
+        "bullets": [
+          "claude -p runs non-interactively; --allowedTools pre-approves tools so the run never stops to ask.",
+          "--output-format json returns structured JSON with the result, session id, and cost metadata for scripted callers.",
+          "The claude-code-action GitHub Action triggers on @claude mentions in issues, PR comments, and reviews.",
+          "Permissions in the workflow scope what the action may do: contents, pull-requests, issues, id-token, actions."
+        ],
+        "items": [
+          {
+            "name": "Headless invocation (claude -p)",
+            "provenance": "Research: Run Claude Code programmatically https://code.claude.com/docs/en/headless",
+            "sourceType": "research",
+            "snippetLang": "bash",
+            "snippetCode": "claude -p \"Find and fix the bug in auth.py\" --allowedTools \"Read,Edit,Bash\"",
+            "animationType": "line-reveal",
+            "note": "Verbatim from official docs headless page; URL resolves and shows this exact example plus --output-format json returning result, session ID, and cost metadata."
+          },
+          {
+            "name": "GitHub Actions — minimal claude.yml",
+            "provenance": "Research: anthropics/claude-code-action examples/claude.yml https://github.com/anthropics/claude-code-action",
+            "sourceType": "research",
+            "snippetLang": "yaml",
+            "snippetCode": "name: Claude Code\n\non:\n  issue_comment:\n    types: [created]\n  pull_request_review_comment:\n    types: [created]\n  issues:\n    types: [opened, assigned]\n  pull_request_review:\n    types: [submitted]\n\njobs:\n  claude:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n      pull-requests: write\n      issues: write\n      id-token: write\n      actions: read # Required for Claude to read CI results on PRs\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n\n      - name: Run Claude Code\n        id: claude\n        uses: anthropics/claude-code-action@v1\n        with:\n          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}",
+            "animationType": "line-reveal",
+            "note": "Verified verbatim against raw examples/claude.yml: name, all four trigger events/types, job claude on ubuntu-latest, all five permissions, actions/checkout@v6 fetch-depth 1, claude-code-action@v1 with anthropic_api_key. The if: trigger guard and commented claude_args lines omitted for length."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Both research URLs resolve. Headless snippet verbatim on the official docs page; claude.yml verified verbatim against the raw GitHub file (events, permissions, checkout, action version)."
+      },
+      {
+        "id": "l7-3",
+        "title": "Workflow primitives",
+        "kicker": "THEORY · THE PRIMITIVES",
+        "intro": "A dynamic workflow is a deterministic JavaScript script that orchestrates many Claude subagents. The whole API is a handful of functions; only the work inside each agent() call is model-powered.",
+        "bullets": [
+          "agent() spawns one subagent; pass a schema to force validated JSON and retry on mismatch.",
+          "parallel() is a barrier — it waits for all thunks; a failed thunk becomes null, so filter(Boolean).",
+          "pipeline() streams each item through every stage with no barrier between stages; default to this.",
+          "workflow() composes another saved workflow inline (one level deep); phase()/log() drive the /workflows view; args carries launch JSON and budget exposes a token target."
+        ],
+        "items": [
+          {
+            "name": "agent(prompt, opts?)",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:285-290",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "await agent(\"Review file.ts\", {\n  schema, label, phase,\n  model, agentType, isolation\n})",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 286-289 (sig block). agent(...) elision is the source's illustrative signature, not runnable code."
+          },
+          {
+            "name": "parallel(thunks) — barrier",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:292-296",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "const r = await parallel(\n  items.map(i => () => agent(...))\n)",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 293-295. The literal ... is the source signature's elision (illustrative, not executable) — preserved to keep the excerpt faithful."
+          },
+          {
+            "name": "pipeline(items, ...stages) — streaming",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:298-302",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "await pipeline(items,\n  (x,item,i) => agent(...),\n  (prev)     => agent(...))",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 299-301. agent(...) is the source's illustrative elision, kept faithful rather than fabricating args."
+          },
+          {
+            "name": "workflow(nameOrRef, args?) — composition",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:304-307",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "await workflow(\"deep-research\",\n  { question })",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 305-306."
+          },
+          {
+            "name": "phase(title) · log(msg)",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:309-312",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "phase(\"Verify\")\nlog(\"Collected 17 items\")",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 310-311."
+          },
+          {
+            "name": "args · budget",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:314-317",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "const topic = args.question\nif (budget?.total) { ... }",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 315-316."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All six signatures verbatim from the PRIMITIVES section (HTML 285-317). The literal ... in agent/parallel/pipeline are the source's own illustrative elisions; kept as-is to preserve faithfulness over cosmetic JS validity (no fabricated args)."
+      },
+      {
+        "id": "l7-4",
+        "title": "A real workflow: propagate-and-verify",
+        "kicker": "PRACTICE · A REUSABLE TEMPLATE",
+        "intro": "This is the shape that generalizes: apply one approved change across many files in parallel, collect the structured reports in plain JS, then run a single adversarial verifier over the whole set. Fan out, reduce, verify.",
+        "bullets": [
+          "meta declares name, description, whenToUse, and the phase list the /workflows viewer shows.",
+          "SCHEMA forces each propagate agent to return validated JSON instead of free text.",
+          "parallel() spawns one agent per target file, then filter(Boolean) drops any agent that failed.",
+          "A final adversarial verifier re-reads every changed file and flags regressions across all reports."
+        ],
+        "items": [
+          {
+            "name": "propagate-and-verify.js — full template",
+            "provenance": "AI-Dev: docs/claude-workflows-explained.html:441-479",
+            "sourceType": "ai-dev",
+            "snippetLang": "javascript",
+            "snippetCode": "export const meta = {\n  name: 'propagate-and-verify',\n  description: 'Apply one approved change across many files, then adversarially verify',\n  whenToUse: 'Pass args { contract, targets }. targets = [{label, file, changes}]',\n  phases: [\n    { title: 'Propagate', detail: 'one agent per target file' },\n    { title: 'Verify',    detail: 'adversarial conformance + regression check' },\n  ],\n}\n\nconst SCHEMA = {                          // force structured output → reliable\n  type: 'object', additionalProperties: false,\n  required: ['file', 'changesApplied', 'selfCheckPassed'],\n  properties: {\n    file: { type: 'string' },\n    changesApplied: { type: 'array', items: { type: 'string' } },\n    selfCheckPassed: { type: 'boolean' },\n  },\n}\n\nphase('Propagate')\nconst reports = (await parallel(\n  args.targets.map(t => () =>\n    agent(`CONTRACT:\\n${args.contract}\\n\\nEdit ONLY ${t.file}.\nApply exactly these changes:\\n${t.changes}\\n\\nThen RE-READ the file\nto self-verify. Return the structured report.`,\n      { label: `propagate:${t.label}`, phase: 'Propagate', schema: SCHEMA })\n  )\n)).filter(Boolean)              // drop any agent that failed\n\nphase('Verify')\nconst verdict = await agent(\n  `You are an ADVERSARIAL VERIFIER. Contract:\\n${args.contract}\\n\\n` +\n  `Re-read every changed file. Confirm each required change landed ` +\n  `and flag ANY regression. Reports:\\n${JSON.stringify(reports, null, 2)}`,\n  { phase: 'Verify' }\n)\n\nreturn { reports, verdict }",
+            "animationType": "line-reveal",
+            "note": "Verbatim from HTML lines 441-479 with span markup stripped and HTML entities decoded (=&gt; rendered as =>). Confirmed line-by-line against source."
+          }
+        ],
+        "mermaid": "flowchart TD\n  C[Approved contract + targets] --> P{phase Propagate}\n  P --> A1[agent target 1]\n  P --> A2[agent target 2]\n  P --> A3[agent target N]\n  A1 --> R[reports filter Boolean]\n  A2 --> R\n  A3 --> R\n  R --> V[phase Verify adversarial verifier]\n  V --> O[return reports + verdict]",
+        "verifyStatus": "verified",
+        "verifyNotes": "Full template verbatim from HTML 441-479 (markup stripped, entities decoded). Mermaid labels avoid parens/quotes, parses cleanly."
+      },
+      {
+        "id": "l7-5",
+        "title": "Quality patterns + limits",
+        "kicker": "THEORY · TRUSTWORTHINESS & GUARDRAILS",
+        "intro": "Quality in a workflow comes from structure, not from piling on more agents. A few reusable verification harnesses do the heavy lifting — but the runtime has hard limits and a strict determinism rule you must design around.",
+        "bullets": [
+          "Adversarial verify: spawn skeptics prompted to refute each finding; keep only the survivors.",
+          "Perspective-diverse verify: give each verifier a distinct lens — correctness, security, performance.",
+          "Judge panel: N attempts from different angles, parallel scorers, synthesize from the winner.",
+          "Loop-until-dry: keep finding until K empty rounds; dedupe against everything seen, not just confirmed.",
+          "Determinism gotcha: Date.now(), Math.random(), and argless new Date() all throw inside a workflow — pass timestamps via args."
+        ],
+        "items": [
+          {
+            "name": "Concurrency limits",
+            "provenance": "AI-Dev: docs/ai-development.md:125-126",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "counter",
+            "note": "~16 agents run concurrently (fewer on low-core machines), 1,000 per run; the script can't touch disk or shell and can't pause to ask a question. Confirmed at ai-development.md:126. conceptual — no code example."
+          },
+          {
+            "name": "Determinism rule",
+            "provenance": "AI-Dev: docs/ai-development.md:125",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "counter",
+            "note": "Date.now(), Math.random(), argless new Date() all throw — runs are journaled for resume, so non-determinism would invalidate the cache. Confirmed at ai-development.md:125. conceptual — no code example."
+          },
+          {
+            "name": "Quality harnesses",
+            "provenance": "AI-Dev: docs/ai-development.md:127 + docs/claude-workflows-explained.html:419-423",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "counter",
+            "note": "adversarial-verify, perspective-diverse, judge-panel, loop-until-dry. Confirmed at ai-development.md:127 and HTML 419-422. conceptual — no code example."
+          },
+          {
+            "name": "Bun Zig→Rust rewrite",
+            "provenance": "Framework: S5 s25",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "counter",
+            "note": "Case study cited in framework only; no detail in sources. conceptual — no code example."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "ai-dev claims confirmed: limits (ai-development.md:126), determinism rule (125), four named harnesses (127 + HTML 419-422). Bun rewrite is framework-only, conceptual. All items correctly blank with no snippet."
+      },
+      {
+        "id": "l7-6",
+        "title": "Ultracode + CCAutoRenew",
+        "kicker": "PRACTICE · TRIGGERS & ALWAYS-ON",
+        "intro": "Two ways to keep agents working when you step away. Ultracode is a natural-language trigger that asks Claude Code to plan a workflow for a big task. CCAutoRenew is a third-party daemon that keeps your usage block renewed so long runs don't stall.",
+        "bullets": [
+          "Put the word workflow — or ultracode — in your prompt and Claude writes the orchestration script.",
+          "Or set /effort ultracode and Claude plans a workflow for every substantial task automatically.",
+          "CCAutoRenew is a bash daemon + cron that fires a minimal session when a usage block is about to expire.",
+          "--at and --stop windows confine renewal to working hours so you don't burn the 5-hour block at random times."
+        ],
+        "items": [
+          {
+            "name": "Ultracode workflow prompt — full repo audit",
+            "provenance": "AI-Dev: docs/claude-code-agents-clean-reference.md:914-920",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "ultracode: perform a full repo audit for missing authorization checks.\nUse worker agents to inspect route files in batches.\nUse reviewer agents to verify findings.\nDeduplicate results and return a severity-ranked report.",
+            "animationType": "step-through",
+            "note": "Verbatim from the Workflow prompt library (claude-code-agents-clean-reference.md:915-920)."
+          },
+          {
+            "name": "Ultracode prompt — audit routes",
+            "provenance": "AI-Dev: docs/claude-code-agents-clean-reference.md:743-751",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Use a workflow to inspect every file under src/routes.\n\nFor each route:\n1. Check authentication.\n2. Check authorization.\n3. Check input validation.\n4. Check test coverage.\n\nCollect findings, deduplicate them, and produce a severity-ranked report.",
+            "animationType": "step-through",
+            "note": "Verbatim audit-routes example. Snippet text is at lines 743-751 (provenance tightened from the original 740-779, which spanned three separate prompt examples)."
+          },
+          {
+            "name": "CCAutoRenew — session-window automation",
+            "provenance": "AI-Dev: docs/ai-development.md:88-98",
+            "sourceType": "ai-dev",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "step-through",
+            "note": "Bash daemon-manager + cron + live dashboard polls ccusage, sends a minimal message just after block expiry; --at/--stop confine to working hours. macOS/Linux only. No runnable command in the file. Confirmed at ai-development.md:88-98. conceptual — see repo github.com/aniketkarne/CCAutoRenew."
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Both ultracode prompts verbatim (full-repo-audit 915-920; audit-routes 743-751 — range tightened from the original loose 740-779). CCAutoRenew details confirmed at ai-development.md:88-98, correctly conceptual with no command."
+      }
+    ]
+  },
+  {
+    "level": 8,
+    "name": "Autonomous Agent Teams",
+    "thesis": "The frontier: a Lead + specialist teammates coordinate peer-to-peer, not through a human.",
+    "slides": [
+      {
+        "id": "l8-1",
+        "title": "Team architecture",
+        "kicker": "PRACTICE · TEAM TOPOLOGY",
+        "intro": "At the top level, you stop running one agent and start running a team. A Lead agent (Opus 4.8) orchestrates, and several specialist teammates (Sonnet) each own one area. They all share one filesystem, so they read and write the same code.",
+        "bullets": [
+          "Lead (Opus 4.8) orchestrates and synthesizes; it does not write all the code itself",
+          "Backend, Frontend, and QA specialists run on Sonnet — cheaper, focused, parallel",
+          "All teammates work on one shared filesystem (same repo, same working tree)",
+          "Teammates report to the Lead AND coordinate sideways with each other"
+        ],
+        "items": [],
+        "mermaid": "graph TD\n  User[\"Human\"] --> Lead[\"Lead - Opus 4.8\"]\n  Lead --> Backend[\"Backend - Sonnet\"]\n  Lead --> Frontend[\"Frontend - Sonnet\"]\n  Lead --> QA[\"QA - Sonnet\"]\n  Backend --> FS[\"Shared filesystem\"]\n  Frontend --> FS\n  QA --> FS\n  Backend <--> Frontend\n  Frontend <--> QA",
+        "verifyStatus": "verified",
+        "verifyNotes": "No provenance items; conceptual/framework topology. Mermaid labels are double-quoted with no unescaped parens/quotes — parses cleanly. Lead-reports-up + sideways-coordination model matches reference lines 277-283."
+      },
+      {
+        "id": "l8-2",
+        "title": "Coordination + patterns",
+        "kicker": "PRACTICE · COORDINATION",
+        "intro": "With no human in the loop, teammates need a way to divide work and avoid stepping on each other. They coordinate through plain files on the shared filesystem: a task list, file-ownership locks, and a mailbox per agent. On top of that sit a few reusable collaboration patterns.",
+        "bullets": [
+          "TASKS.md — the shared task board: who owns what, what is done, what is next",
+          ".locks/ — file ownership so two agents do not edit the same file at once",
+          ".messages/<recipient>.md — inter-agent messages, a mailbox per teammate",
+          "Confirmed by the agents reference: shared task list + inter-agent messaging let teammates report up and coordinate sideways"
+        ],
+        "items": [
+          {
+            "name": "Specialization — each teammate owns one domain (backend, frontend, tests, docs)",
+            "provenance": "Framework: S5 s32",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "conceptual — no code example"
+          },
+          {
+            "name": "Voting / Debate — agents inspect independently, compare findings, lead picks",
+            "provenance": "Framework: S5 s32",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "conceptual — no code example"
+          },
+          {
+            "name": "Pipeline — output of one teammate feeds the next stage in sequence",
+            "provenance": "Framework: S5 s32",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "table",
+            "note": "conceptual — no code example"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "All 3 items framework-conceptual, no snippets. Bullet 4 directly confirmed: reference lines 261-262 ('Shared task list' / 'Inter-agent messaging') and 280-282 (report to lead + message each other + coordinate via shared task list). Specific filenames (TASKS.md/.locks/.messages) are illustrative narration, not corpus-quoted, but consistent with the reference's generic model."
+      },
+      {
+        "id": "l8-3",
+        "title": "Setting up a team",
+        "kicker": "PRACTICE · SPIN UP A TEAM",
+        "intro": "Here is how you actually start one. First a one-line team-setup prompt that assigns roles and models. Then a real verbatim team prompt from the agents reference. Finally, how far this scales today — and the guardrails that keep it safe.",
+        "bullets": [
+          "Step 1: describe the team in the prompt — roles, models, and which directory each owns",
+          "Step 2: use a proven team prompt (PR review or feature) so roles and coordination are explicit",
+          "Step 3: keep human-in-the-loop checkpoints; teams scale to many agents but still need review gates",
+          "The feature scales: a 16-agent run built a small C compiler"
+        ],
+        "items": [
+          {
+            "name": "Team setup prompt — assign roles, models, and owned directories",
+            "provenance": "Framework: S5 s33",
+            "sourceType": "framework",
+            "snippetLang": "text",
+            "snippetCode": "Start an agent team with:\n- Lead (Opus)\n- Backend (Sonnet, src/api)\n- Frontend (Sonnet, src/web)\n- QA (Sonnet, tests)",
+            "animationType": "step-through",
+            "note": "framework one-liner — roles and directory ownership"
+          },
+          {
+            "name": "Verbatim agent-team prompt — feature implementation",
+            "provenance": "AI-Dev: docs/claude-code-agents-clean-reference.md:603-613",
+            "sourceType": "ai-dev",
+            "snippetLang": "text",
+            "snippetCode": "Create an agent team with:\n- backend-owner\n- frontend-owner\n- test-owner\n- docs-owner\n\nEach teammate should own their area.\nThey should coordinate through the shared task list.\nThe lead should summarize what changed and what still needs review.",
+            "animationType": "step-through",
+            "note": "copied verbatim from the agent team prompt library"
+          },
+          {
+            "name": "16-agent C compiler case + HITL checkpoints",
+            "provenance": "Framework: S5 s35",
+            "sourceType": "framework",
+            "snippetLang": "none",
+            "snippetCode": "",
+            "animationType": "step-through",
+            "note": "conceptual — scale demo; keep human-in-the-loop review gates"
+          },
+          {
+            "name": "Enable the experimental agent-teams flag",
+            "provenance": "AI-Dev: docs/CLAUDE-INVENTORY.md:245",
+            "sourceType": "ai-dev",
+            "snippetLang": "bash",
+            "snippetCode": "export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1",
+            "animationType": "step-through",
+            "note": "env flag enables team-scoped agent groupings (team_name param in Agent tool)"
+          }
+        ],
+        "mermaid": "",
+        "verifyStatus": "verified",
+        "verifyNotes": "Item 2 matches reference lines 603-613 VERBATIM. Item 4 matches CLAUDE-INVENTORY.md:245 (export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 + 'team_name param in Agent tool'), bash syntactically valid. Items 1 & 3 are framework-conceptual (plausibility OK). Caveat: bullet 4 '16-agent C compiler' is framework-only (S5 s35) and is NOT present in the AI-Dev corpus — unverifiable against files, retained as framework claim."
+      }
+    ]
+  }
+]

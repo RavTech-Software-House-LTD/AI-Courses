@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Engineering — Quick Reference | RavTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b; --cyan:#00c8ff; --cyan-soft:#4dd9ff;
+    --accent:#ff7a00; --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+    --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+    --shadow-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+    --shadow-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+    --radius:14px; --radius-sm:9px;
+    --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+    --grad-soft:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 100%);
+    --t-foundation:#1e4d8b; --t-foundation-bg:#e8f0fe;
+    --t-core:#006978; --t-core-bg:#e0f7fa;
+    --t-advanced:#c25e00; --t-advanced-bg:#fff3e0;
+    --t-frontier:#7c3aed; --t-frontier-bg:linear-gradient(135deg,#fde2f3,#e3d7ff);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Heebo','Segoe UI',system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.6; color:var(--text); background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  code,pre,.mono{font-family:'JetBrains Mono','Courier New',monospace;}
+
+  /* ---- Top bar ---- */
+  .topbar{background:var(--grad-soft); color:#fff; box-shadow:var(--shadow-md);
+    position:sticky; top:0; z-index:100;}
+  .topbar-inner{max-width:1180px; margin:0 auto; padding:12px 24px; display:flex;
+    align-items:center; gap:18px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:center; gap:11px;}
+  .brand-mark{width:38px; height:38px; border-radius:9px;
+    background:linear-gradient(135deg,var(--cyan) 0%,#4dd9ff 100%);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(0,200,255,.5); flex-shrink:0;}
+  .brand-mark svg{width:24px; height:24px;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.12;}
+  .brand-name{font-size:19px; font-weight:800;}
+  .brand-name .t{color:var(--cyan-soft);}
+  .brand-tag{font-size:10px; color:var(--cyan-soft); font-weight:600; letter-spacing:1.4px; text-transform:uppercase;}
+  .topbar-title{font-size:13px; color:rgba(255,255,255,.8); font-weight:500; margin-left:auto;}
+
+  /* ---- Controls ---- */
+  .controls{position:sticky; top:62px; z-index:90; background:rgba(246,249,252,.94);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:12px 0;}
+  .controls-inner{max-width:1180px; margin:0 auto; padding:0 24px; display:flex; gap:12px;
+    align-items:center; flex-wrap:wrap;}
+  .search-wrap{position:relative; flex:1; min-width:240px;}
+  .search-wrap svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--text-muted);}
+  #search{width:100%; padding:11px 14px 11px 40px; font-size:15px; font-family:inherit;
+    border:1.5px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text);
+    transition:border-color .15s, box-shadow .15s;}
+  #search:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,200,255,.15);}
+  .btn{padding:10px 15px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer;
+    border:1.5px solid var(--border); border-radius:10px; background:var(--surface); color:var(--navy);
+    transition:all .15s; white-space:nowrap;}
+  .btn:hover{border-color:var(--cyan); color:var(--blue);}
+  #count{font-size:13px; color:var(--text-muted); font-weight:500; white-space:nowrap;}
+  mark{background:#fff1c2; color:inherit; padding:0 1px; border-radius:2px;}
+
+  /* ---- Hero ---- */
+  .hero{max-width:1180px; margin:0 auto; padding:30px 24px 6px;}
+  .hero h1{font-size:30px; font-weight:800; color:var(--navy); margin:0 0 8px; letter-spacing:-.4px;}
+  .hero p{font-size:15px; color:var(--text-soft); margin:0; max-width:850px;}
+  .hero .hint{margin-top:12px; font-size:12.5px; color:var(--text-muted);}
+  .hero .hint kbd{font-family:'JetBrains Mono',monospace; background:var(--surface-2); border:1px solid var(--border);
+    border-radius:5px; padding:1px 6px; font-size:11px; color:var(--navy);}
+
+  /* ---- Step ladder ---- */
+  .ladder{max-width:1180px; margin:18px auto 4px; padding:0 24px; display:flex; gap:8px; flex-wrap:wrap;}
+  .rung{display:flex; align-items:center; gap:8px; padding:7px 13px 7px 8px; border-radius:30px;
+    background:var(--surface); border:1.5px solid var(--border); cursor:pointer; transition:all .15s; text-decoration:none;}
+  .rung:hover{border-color:var(--cyan); transform:translateY(-1px); box-shadow:var(--shadow-sm);}
+  .rung .n{width:24px; height:24px; border-radius:50%; background:var(--grad); color:#fff; font-weight:800;
+    font-size:12.5px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .rung .lbl{font-size:12.5px; font-weight:700; color:var(--navy);}
+  .rung.active{border-color:var(--cyan); background:#e9fbff;}
+
+  /* ---- Sections / steps ---- */
+  .wrap{max-width:1180px; margin:0 auto; padding:14px 24px 60px;}
+  .step{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    margin-bottom:14px; box-shadow:var(--shadow-sm); overflow:hidden; scroll-margin-top:130px;}
+  .step > summary{list-style:none; cursor:pointer; padding:18px 22px; display:flex; align-items:center; gap:16px;}
+  .step > summary::-webkit-details-marker{display:none;}
+  .step > summary:hover{background:var(--surface-2);}
+  .step[open] > summary{border-bottom:1px solid var(--border);}
+  .step-n{flex-shrink:0; width:46px; height:46px; border-radius:11px; background:var(--grad); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; box-shadow:0 3px 10px rgba(10,31,61,.2);}
+  .step-head{flex:1; min-width:0;}
+  .step-kicker{font-size:11px; font-weight:700; color:var(--cyan); letter-spacing:1.1px; text-transform:uppercase; display:block; margin-bottom:2px;}
+  .step-title{font-size:18px; font-weight:800; color:var(--navy); margin:0; line-height:1.25;}
+  .step-meta{display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;}
+  .tier{padding:3px 10px; border-radius:12px; font-size:10.5px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; white-space:nowrap;}
+  .tier-foundation{background:var(--t-foundation-bg); color:var(--t-foundation);}
+  .tier-core{background:var(--t-core-bg); color:var(--t-core);}
+  .tier-advanced{background:var(--t-advanced-bg); color:var(--t-advanced);}
+  .tier-frontier{background:var(--t-frontier-bg); color:var(--t-frontier);}
+  .sess{font-size:10.5px; font-weight:700; color:var(--blue); background:rgba(0,200,255,.12); padding:3px 9px; border-radius:12px; white-space:nowrap;}
+  .cbadge{font-size:11px; font-weight:700; color:var(--text-muted); background:var(--surface-2); border:1px solid var(--border);
+    border-radius:11px; padding:3px 9px; white-space:nowrap;}
+  .chev{width:26px; height:26px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center;
+    color:var(--navy); flex-shrink:0; transition:transform .25s, background .15s; font-size:12px;}
+  .step[open] .chev{transform:rotate(180deg); background:var(--cyan); color:#fff;}
+
+  .step-body{padding:18px 22px 22px;}
+  .lead{font-size:14px; color:var(--text-soft); margin:0 0 16px; padding:11px 15px; background:var(--surface-2);
+    border-left:3px solid var(--cyan); border-radius:0 8px 8px 0;}
+
+  .group-label{font-size:12px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:var(--blue);
+    margin:18px 0 10px; display:flex; align-items:center; gap:8px;}
+  .group-label::before{content:""; width:14px; height:2px; background:var(--cyan); border-radius:2px;}
+  .group-label:first-child{margin-top:0;}
+
+  /* ---- Concept grid ---- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:11px;}
+  .concept{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:13px 15px; transition:border-color .15s, box-shadow .15s; display:flex; flex-direction:column;}
+  .concept:hover{border-color:var(--cyan); box-shadow:var(--shadow-sm);}
+  .concept .term{font-size:14.5px; font-weight:800; color:var(--navy); margin:0 0 4px; line-height:1.3;}
+  .concept .def{font-size:13px; color:var(--text-soft); margin:0;}
+  .concept .def b{color:var(--text); font-weight:600;}
+  .concept .syntax{margin-top:9px; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.5;
+    background:var(--navy); color:#dbe7f5; border-radius:7px; padding:8px 10px; overflow-x:auto; white-space:pre;}
+  .concept .syntax .c{color:#5e7aa3;}      /* comment   */
+  .concept .syntax .k{color:var(--cyan-soft);}/* keyword  */
+  .concept .syntax .o{color:#ff9d4d;}        /* accent    */
+  .concept .syntax .g{color:#7fe0a8;}        /* good/ok   */
+
+  /* ---- Cross-cutting (SDD) panel ---- */
+  .xcut{margin-top:22px; border:1.5px dashed var(--accent); border-radius:var(--radius); padding:16px 18px 20px;
+    background:linear-gradient(180deg,#fff8f1 0%,#ffffff 60%);}
+  .xcut-head{display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;}
+  .xcut-head .tag{font-size:10.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#fff;
+    background:var(--accent); padding:3px 10px; border-radius:12px;}
+  .xcut-head h3{font-size:17px; font-weight:800; color:var(--navy); margin:0;}
+  .xcut > p.lead{background:#fff3e8; border-left-color:var(--accent);}
+
+  /* ---- Adoption / closing ---- */
+  .closing{background:var(--grad-soft); color:#fff; border:none;}
+  .closing > summary:hover{background:rgba(255,255,255,.05);}
+  .closing .step-kicker{color:var(--cyan-soft);}
+  .closing .step-title{color:#fff;}
+  .closing[open] > summary{border-bottom-color:rgba(255,255,255,.15);}
+  .closing .chev{background:rgba(255,255,255,.14); color:#fff;}
+  .closing .step-body{color:rgba(255,255,255,.92);}
+  .closing .lead{background:rgba(255,255,255,.08); color:rgba(255,255,255,.9); border-left-color:var(--cyan);}
+  .closing .group-label{color:var(--cyan-soft);}
+  .closing .concept{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16);}
+  .closing .concept:hover{border-color:var(--cyan);}
+  .closing .concept .term{color:#fff;}
+  .closing .concept .def{color:rgba(255,255,255,.8);}
+  .closing .concept .def b{color:#fff;}
+  .closing .concept .syntax{background:var(--navy-deep);}
+
+  /* ---- No-results ---- */
+  #noresults{display:none; text-align:center; padding:50px 20px; color:var(--text-muted);}
+  #noresults b{color:var(--navy);}
+
+  /* ---- Footer ---- */
+  footer{background:var(--navy-deep); color:rgba(255,255,255,.82); padding:34px 24px 26px; margin-top:10px;}
+  .footer-inner{max-width:1180px; margin:0 auto;}
+  .footer-inner h4{color:#fff; font-size:13px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; margin:0 0 12px;}
+  .arc{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:24px;}
+  .arc-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:12px 14px;}
+  .arc-card .s{font-size:11px; color:var(--cyan-soft); font-weight:700; letter-spacing:.6px; text-transform:uppercase;}
+  .arc-card .m{font-size:14px; font-weight:700; color:#fff; margin:3px 0 2px;}
+  .arc-card .d{font-size:12px; color:rgba(255,255,255,.66);}
+  .res{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:13px; margin-bottom:18px;}
+  .res a, .res span{color:rgba(255,255,255,.8); text-decoration:none;}
+  .res .mono{color:var(--cyan-soft);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:16px; font-size:12px; color:rgba(255,255,255,.55); text-align:center;}
+
+  @media (max-width:720px){
+    .topbar-title{display:none;}
+    .controls{top:60px;}
+    .hero h1{font-size:24px;}
+    .grid{grid-template-columns:1fr;}
+    .step > summary{padding:15px 16px; gap:12px;}
+    .step-body{padding:16px;}
+  }
+  @media print{
+    .topbar,.controls,.ladder,.chev,.hero .hint{display:none!important;}
+    .step,.concept{box-shadow:none; break-inside:avoid; page-break-inside:avoid;}
+    .step-body{display:block!important;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+          <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Rav<span class="t">Tech</span></span>
+        <span class="brand-tag">Agentic Engineering</span>
+      </span>
+    </div>
+    <span class="topbar-title">Quick Reference · 8 Levels of Agentic Engineering Maturity</span>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>Agentic Engineering — Concept Quick Reference</h1>
+  <p>Every concept from the 5-session course, condensed to a one-line refresher plus the key syntax. Organized in the same <b>8 maturity levels</b> taught in class — jump to a level, or search any term.</p>
+  <p class="hint">Tip: press <kbd>/</kbd> to search · <kbd>Esc</kbd> to clear · use <strong>Expand all</strong> before printing.</p>
+</div>
+
+<!-- ===== CONTROLS ===== -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Search concepts, commands, or terms…  (e.g. hooks, EARS, /goal, context ceiling)" autocomplete="off">
+    </div>
+    <span id="count"></span>
+    <button class="btn" id="expandAll">Expand all</button>
+    <button class="btn" id="collapseAll">Collapse all</button>
+  </div>
+</div>
+
+<!-- ===== STEP LADDER ===== -->
+<nav class="ladder" id="ladder">
+  <a class="rung" href="#step1"><span class="n">1</span><span class="lbl">Tab Complete</span></a>
+  <a class="rung" href="#step2"><span class="n">2</span><span class="lbl">Agent IDE</span></a>
+  <a class="rung" href="#step3"><span class="n">3</span><span class="lbl">Context Engineering</span></a>
+  <a class="rung" href="#step4"><span class="n">4</span><span class="lbl">Compounding Eng.</span></a>
+  <a class="rung" href="#step5"><span class="n">5</span><span class="lbl">MCP &amp; Skills</span></a>
+  <a class="rung" href="#step6"><span class="n">6</span><span class="lbl">Harness Eng.</span></a>
+  <a class="rung" href="#step7"><span class="n">7</span><span class="lbl">Background Agents</span></a>
+  <a class="rung" href="#step8"><span class="n">8</span><span class="lbl">Agent Teams</span></a>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ===== ORIENTATION ===== -->
+  <details class="step" id="orient" open>
+    <summary>
+      <div class="step-n" style="background:var(--grad-soft);font-size:17px;">★</div>
+      <div class="step-head">
+        <span class="step-kicker">Start here · the mental model</span>
+        <h2 class="step-title">Foundations — What Agentic Engineering Is</h2>
+      </div>
+      <div class="step-meta"><span class="sess">Session 1</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">The framing that holds the whole course together: agents as runtime peers, the 8-level maturity ladder, and the failure that the rest of the course exists to defeat.</p>
+      <div class="grid">
+        <div class="concept"><p class="term">Agentic Engineering</p><p class="def">Building software <b>in collaboration with AI agents that plan, decide, act, and self-correct</b> — not merely autocomplete. A practice (prompting · context · tools · safety · workflows), not a feature.</p></div>
+        <div class="concept"><p class="term">Agent as runtime peer</p><p class="def">The agent is a collaborator you work alongside in a loop — not a tool you invoke once per keystroke. Both modes coexist; maturity is about <b>which dominates daily work</b>.</p></div>
+        <div class="concept"><p class="term">The paradigm shift</p><p class="def">AI-assist → agentic: <b>AI writes / human reviews</b>, multi-file repo-level execution, persistent context &amp; memory, real tool access, human in the <b>outer</b> (review) loop.</p></div>
+        <div class="concept"><p class="term">The 8-level maturity model</p><p class="def">A roadmap from passive autocomplete to autonomous teams. The spine of the course.</p><div class="syntax">1 Tab Complete   5 MCP &amp; Skills
+2 Agent IDE      6 Harness Eng.
+3 Context Eng.   7 Background Agents
+4 Compounding    8 Agent Teams</div></div>
+        <div class="concept"><p class="term">Capability tiers</p><p class="def">The levels group into four tiers.</p><div class="syntax"><span class="k">Foundation</span> 1–2   <span class="k">Core</span> 3–5
+<span class="k">Advanced</span>   6–7   <span class="k">Frontier</span> 8</div><p class="def" style="margin-top:7px;">A team can be Level 5 in one codebase and Level 2 in another.</p></div>
+        <div class="concept"><p class="term">Why a maturity model</p><p class="def">Three jobs: <b>roadmap</b> (what to invest in next), <b>shared vocabulary</b> ("we're at L4 → L5"), <b>diagnosis</b> (a failure pinpoints the missing layer).</p></div>
+        <div class="concept"><p class="term">The skip-ahead failure</p><p class="def">Chasing Levels 7–8 without Levels 3 (context) and 6 (harness) → spectacular blowups. <b>The levels are not skippable.</b></p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 1 — TAB COMPLETE ===== -->
+  <details class="step" id="step1">
+    <summary>
+      <div class="step-n">1</div>
+      <div class="step-head">
+        <span class="step-kicker">Foundation</span>
+        <h2 class="step-title">Tab Complete</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-foundation">Foundation</span><span class="sess">Session 1</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">Intelligent next-token completion inside the file you're editing. Zero friction, immediate value — but blind to everything outside the current file.</p>
+      <div class="grid">
+        <div class="concept"><p class="term">Mechanism</p><p class="def">The model predicts the next tokens <b>from the current file</b> only. Scope is within-file and immediate.</p></div>
+        <div class="concept"><p class="term">Examples</p><p class="def">Copilot inline · Cursor Tab · IntelliJ AI inline.</p></div>
+        <div class="concept"><p class="term">Strength</p><p class="def">Zero friction, instant value, no setup or context curation needed.</p></div>
+        <div class="concept"><p class="term">Limitation</p><p class="def">Invisible context window; no plan; no project-wide awareness. Can't see that <span class="mono">item.qty</span> was renamed three files away.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 2 — AGENT IDE ===== -->
+  <details class="step" id="step2">
+    <summary>
+      <div class="step-n">2</div>
+      <div class="step-head">
+        <span class="step-kicker">Foundation</span>
+        <h2 class="step-title">Agent IDE</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-foundation">Foundation</span><span class="sess">Session 1</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">A conversational agent inside the IDE that reads and edits many files. Multi-file power — but it hits the context ceiling. This step also covers the course's vehicle (Claude Code) and the discipline that tames it (Plan Mode).</p>
+
+      <div class="group-label">Level 2 — the capability</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Mechanism</p><p class="def">Conversational agent in the IDE; reads/edits many files; produces a basic plan-step list before executing.</p></div>
+        <div class="concept"><p class="term">Examples</p><p class="def">Cursor Composer · Claude Code in VS Code · Copilot Chat.</p></div>
+        <div class="concept"><p class="term">Strength</p><p class="def">Multi-file refactors, and it explains the changes it made.</p></div>
+        <div class="concept"><p class="term">Limitation</p><p class="def">The <b>context ceiling</b> — it only sees what fits its window; misses transitive dependencies.</p></div>
+        <div class="concept"><p class="term">The Context Ceiling</p><p class="def">The effective window is finite (~200K–1M tokens); code beyond it is invisible — and <b>the agent doesn't know what it can't see</b>. Failure = confident, wrong answers about unseen code.</p></div>
+        <div class="concept"><p class="term">Context Ceiling — worked example</p><p class="def">Make <span class="mono">validateToken()</span> async → agent updates the 2 callers it grepped, <b>misses 3</b> in billing / admin / webhooks → CI fails hours later. A missing capability layer, not a bug.</p></div>
+      </div>
+
+      <div class="group-label">Foundation toolkit — Claude Code, the vehicle</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Claude Code</p><p class="def">Anthropic's official agentic <b>CLI</b> for software engineering. CLI-first · model-flexible · tool-native · session-aware. Peers: Cursor, Aider, Codex CLI, Gemini CLI, Kiro — concepts transfer.</p></div>
+        <div class="concept"><p class="term">Architecture — the agent loop</p><p class="def">A <b>ReAct</b> loop: Reason → Act → Observe. Tool calls are typed (schema-checked, safer than raw shell); memory is consulted <b>every turn</b>; MCP servers extend tools without changing the runtime.</p></div>
+        <div class="concept"><p class="term">Installation</p><p class="def">One installer on macOS / Linux / WSL2, then authenticate &amp; verify.</p><div class="syntax"><span class="c"># macOS / Linux / WSL2</span>
+curl -fsSL https://claude.ai/install.sh | sh
+claude login    <span class="c"># OAuth</span>
+claude doctor   <span class="c"># auth · MCP · config</span></div></div>
+        <div class="concept"><p class="term">IDE integration</p><p class="def">VS Code &amp; JetBrains extensions, or terminal-only (tmux for parallel). The extensions are <b>graphical wrappers over the same CLI runtime</b> — same memory, tools, MCP.</p></div>
+        <div class="concept"><p class="term">Essential slash commands</p><p class="def">The built-in top-10 = ~90% of daily use.</p><div class="syntax">/help  /init  /clear  /model
+/resume  /memory  /compact
+/mcp  /hooks  /agents</div></div>
+        <div class="concept"><p class="term">Anatomy of a session</p><p class="def">Status line (model · tokens · cost) · prompt area · tool-call indicators (<span class="mono">↪ Read/Edit</span>) · inline diff previews (approve/reject) · session ID for <span class="mono">/resume</span>.</p></div>
+      </div>
+
+      <div class="group-label">Foundation toolkit — Plan Mode</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Plan Mode — motivation</p><p class="def">Separate <b>read-only inspection + an explicit plan</b> from execution. Five minutes of plan review prevents an hour of diff debugging.</p></div>
+        <div class="concept"><p class="term">Activate / exit</p><p class="def">Read-only is enforced at the tool level — a real safety guarantee, not prompt convention.</p><div class="syntax"><span class="k">Shift+Tab ×2</span>  →  ⏸ plan mode
+exit → ExitPlanMode (writes plan,
+       awaits your approval)</div></div>
+        <div class="concept"><p class="term">Allowed vs blocked tools</p><p class="def">In plan mode the agent can inspect but not change.</p><div class="syntax"><span class="g">ALLOW</span>  Read · Grep · Glob · WebFetch
+<span class="o">BLOCK</span>  Write · Edit · Bash</div></div>
+        <div class="concept"><p class="term">The plan file</p><p class="def">A reviewable artifact: <b>files to modify · risks · verification</b>. A good plan surfaces risks the agent can't resolve itself — that's where human judgment lives.</p></div>
+        <div class="concept"><p class="term">When to use it</p><p class="def"><b>Yes:</b> any change touching 2+ files, refactors, architectural changes, migrations (always), when you don't fully understand the change. <b>No:</b> typos, one-file renames, single unit test.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 3 — CONTEXT ENGINEERING ===== -->
+  <details class="step" id="step3">
+    <summary>
+      <div class="step-n">3</div>
+      <div class="step-head">
+        <span class="step-kicker">Core Practice</span>
+        <h2 class="step-title">Context Engineering</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-core">Core</span><span class="sess">Session 1</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">The single highest-ROI skill: deliberately curating what the model sees each turn. A well-engineered context lets a smaller model beat a poorly-prompted frontier model.</p>
+
+      <div class="group-label">Principles</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Every token fights for its place</p><p class="def">Windows are finite — irrelevant tokens crowd out the signal. Context engineering = <b>deliberate curation</b> of what the model sees per turn.</p></div>
+        <div class="concept"><p class="term">What lives in the context window</p><p class="def">System prompt (~5K) · CLAUDE.md (~3–10K) · conversation history (~10–100K) · tool results (~10–100K) · your prompt (~1K).</p><div class="syntax">Sonnet ≈ 200K   Opus+cache ≈ 1M
+<span class="c"># stale history = fewer fresh files</span></div></div>
+      </div>
+
+      <div class="group-label">CLAUDE.md — the project constitution</div>
+      <div class="grid">
+        <div class="concept"><p class="term">CLAUDE.md</p><p class="def">A markdown file at repo root auto-loaded into <b>every session, every turn</b>. Holds overview · conventions · forbidden patterns · command cheatsheet · deploy notes. Concise wins.</p></div>
+        <div class="concept"><p class="term">README vs CLAUDE.md</p><p class="def">README explains the <b>"what"</b> for humans; CLAUDE.md prescribes the <b>"how"</b> as instructions for the agent.</p></div>
+        <div class="concept"><p class="term">Recommended structure</p><p class="def">The two high-leverage, often-missed sections: <b>Forbidden</b> (prevents recurring mistakes) and <b>Open questions</b> (tells the agent where to ask before assuming).</p><div class="syntax">## Overview / ## Tech stack
+## Conventions / ## Forbidden
+## Commands / ## Open questions</div></div>
+        <div class="concept"><p class="term">Order matters</p><p class="def">Earlier content gets more attention (primacy/recency). Order most → least critical: <b>forbidden → conventions → stack → commands → background</b>.</p></div>
+        <div class="concept"><p class="term">Hierarchical CLAUDE.md</p><p class="def">Files concatenate as the agent walks the tree from cwd upward. Root = cross-cutting rules; sub-dirs = stack-specific. Avoids one 2,000-line mega-file.</p><div class="syntax">/CLAUDE.md          <span class="c">monorepo</span>
+/frontend/CLAUDE.md <span class="c">React</span>
+/backend/CLAUDE.md  <span class="c">Python</span></div></div>
+      </div>
+
+      <div class="group-label">Memory &amp; history</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Memory hierarchy — 4 layers</p><p class="def">Later layers <b>cannot override</b> earlier ones.</p><div class="syntax"><span class="k">1 Managed Policy</span> org · loaded first
+<span class="k">2 Project</span> repo + sub-dirs
+<span class="k">3 User</span> ~/.claude/CLAUDE.md
+<span class="k">4 Auto-memory</span> agent notes · last</div></div>
+        <div class="concept"><p class="term">/memory command</p><p class="def">Inspect &amp; edit the CLAUDE.md files in scope — run at the start of any session to surface assumptions.</p><div class="syntax">/memory          <span class="c"># edit</span>
+/memory list     <span class="c"># files + precedence</span>
+/memory toggle-auto</div></div>
+        <div class="concept"><p class="term">Auto-memory</p><p class="def">Agent writes notes to <span class="mono">.claude/auto/*.md</span> (discovered conventions, corrections, quirks) → loaded next session. Can drift — review periodically; default is on.</p></div>
+        <div class="concept"><p class="term">Session history management</p><p class="def"><span class="mono">/compact</span> is underused — long sessions waste tokens on stale history; compact after each milestone.</p><div class="syntax">/clear   <span class="c"># fresh start, same dir</span>
+/compact <span class="c"># summarize, keep going</span>
+/resume  <span class="c"># pick up by ID</span></div></div>
+      </div>
+
+      <div class="group-label">Rule writing &amp; anti-patterns</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Effective rule writing — 3 tests</p><p class="def">A rule should pass all three or be deleted: <b>Specificity</b> (names a concrete lib/file/fn), <b>Example</b> (good/bad snippet), <b>Failure-mode</b> (prevents a mistake you've actually seen).</p></div>
+        <div class="concept"><p class="term">Anti-patterns in CLAUDE.md</p><p class="def">The #1 mistake is <b>bloat</b>. Avoid: 500+ lines, "be helpful &amp; polite", contradictory rules, rules without examples, generic phrasing, never-updated. A 200-line razor beats a 2,000-line ramble.</p></div>
+        <div class="concept"><p class="term">The codification loop (preview)</p><p class="def">Rules evolve: <b>Observe → Diagnose → Write → Verify</b> — each pass makes the next session smarter. Leads into Level 4.</p></div>
+      </div>
+
+      <div class="group-label">Plugin spotlight — Graphify</div>
+      <div class="grid">
+        <div class="concept"><p class="term">The problem Graphify solves</p><p class="def">With only Read/Grep/Glob the agent is "a stranger with a flashlight" — grep returns thousands of matches with no structural map, and nothing persists across sessions.</p></div>
+        <div class="concept"><p class="term">How Graphify works</p><p class="def">A typed <b>knowledge graph</b> from static analysis (modules · functions · imports · calls · schemas). Finds <b>god nodes</b> (highly-connected) &amp; <b>communities</b>; exposes graph queries as tools; persists &amp; updates incrementally.</p></div>
+        <div class="concept"><p class="term">Install &amp; use</p><p class="def">One-time per repo; MCP server integrates with no extra config. Polyglot (Py · TS · Go · Rust · Java).</p><div class="syntax">npm i -g @graphify/cli
+graphify install &amp;&amp; graphify build
+graphify query "imports auth"</div></div>
+        <div class="concept"><p class="term">When it pays off</p><p class="def"><b>High:</b> &gt;50K LOC, high coupling, frequent refactors, monorepos. <b>Low:</b> small services, greenfield, isolated scripts. Assumed installed for later sessions.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 4 — COMPOUNDING ENGINEERING ===== -->
+  <details class="step" id="step4">
+    <summary>
+      <div class="step-n">4</div>
+      <div class="step-head">
+        <span class="step-kicker">Core Practice</span>
+        <h2 class="step-title">Compounding Engineering</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-core">Core</span><span class="sess">Session 2</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">Make every lesson learned in one session improve every future session — automatically. The loop is the unit of improvement. (Session 2 pairs this with the cross-cutting Spec-Driven layer, below.)</p>
+
+      <div class="group-label">The compounding loop</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Compounding Engineering</p><p class="def">Lessons codified to CLAUDE.md load into every later session → quality rises over time. The inverse of "Sisyphean engineering" (same mistake every time).</p></div>
+        <div class="concept"><p class="term">The loop</p><p class="def">Each pass starts the next session smarter.</p><div class="syntax"><span class="k">PLAN</span> → <span class="k">DELEGATE</span> → <span class="k">ASSESS</span> → <span class="k">CODIFY</span></div></div>
+        <div class="concept"><p class="term">PLAN</p><p class="def">Think before acting — always output a written, reviewable artifact. Scales from Plan Mode (tactical) → Spec Kit/BMAD (per-feature) → Ultraplan (long-running).</p></div>
+        <div class="concept"><p class="term">DELEGATE — subagents</p><p class="def">The <b>Task tool</b> launches a subagent with its own context window &amp; system prompt; run several in parallel. THE way to escape the context ceiling for one task.</p></div>
+        <div class="concept"><p class="term">ASSESS — verification</p><p class="def">Verify before you codify, or you'll codify hallucinations. Signals: <b>tests</b> (most reliable) · <span class="mono">/review</span> · hooks · manual review · telemetry.</p></div>
+        <div class="concept"><p class="term">CODIFY — the critical step</p><p class="def">Turn a verified lesson into a formal rule (with date + reason). Targets: <b>CLAUDE.md · Skills · Hooks · Tests · Linters</b>. This is the moat.</p></div>
+        <div class="concept"><p class="term">The compound effect</p><p class="def">Non-linear: ~30% fewer recurring errors after 4 weeks, 2× fewer review iterations after 8. Early weeks slow; weeks 6+ transformative.</p></div>
+        <div class="concept"><p class="term">Loop anti-patterns</p><p class="def">Skipping ASSESS (codifying noise) · over-codifying · generic rules · stale rules · codify-then-ignore (CLAUDE.md not actually loaded — check <span class="mono">/memory</span>).</p></div>
+      </div>
+
+      <div class="group-label">Ultraplan &amp; customization</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Ultraplan — cloud planning</p><p class="def">Cloud-hosted Plan Mode (Opus): ~30 min deep multi-file analysis that <b>doesn't block your terminal</b>; notifies you when ready. For large refactors, multi-service migrations, architecture.</p></div>
+        <div class="concept"><p class="term">/statusline</p><p class="def">Customize the status line for cost-aware development — prevents "$200 surprise sessions".</p><div class="syntax">fields: model · tokens · cost
+        tool_calls · repo · branch</div></div>
+        <div class="concept"><p class="term">/output-style</p><p class="def">Controls verbosity/format: <b>default · concise · verbose · code-only</b>. Match to role — concise for senior devs, verbose for new contributors. Custom styles in <span class="mono">.claude/output-styles/</span>.</p></div>
+      </div>
+
+      <!-- ===== CROSS-CUTTING: SDD ===== -->
+      <div class="xcut">
+        <div class="xcut-head"><span class="tag">Cross-cutting layer</span><h3>Spec-Driven Development (SDD)</h3><span class="sess">Session 2</span></div>
+        <p class="lead">Taught alongside Level 4. The spec is the artifact; code is the build output. Produces the high-quality input that the context layer amplifies.</p>
+
+        <div class="group-label">From vibe coding to SDD</div>
+        <div class="grid">
+          <div class="concept"><p class="term">Vibe coding</p><p class="def">Prompting on gut feel without explicit requirements ("build a billing system that handles edge cases well"). The agent fills the gaps with <b>its</b> defaults, not yours.</p></div>
+          <div class="concept"><p class="term">Why it fails at scale</p><p class="def">Drift · hallucinations · regenerate-from-scratch · onboarding cost · lost "why". ~5–10× more regenerate cycles than spec-driven.</p></div>
+          <div class="concept"><p class="term">SDD philosophy</p><p class="def">The <b>spec is the source of truth</b> (version-controlled, reviewed, evolved); code is cheap-to-regenerate build output.</p><div class="syntax">spec → AI agent → code → binary</div></div>
+          <div class="concept"><p class="term">EARS notation</p><p class="def">Easy Approach to Requirements Syntax — 5 templates that collapse ambiguity (from aerospace). ~3–5× more deterministic agent output.</p><div class="syntax"><span class="k">Ubiquitous</span>  the system shall X
+<span class="k">Event</span>  When E, shall X
+<span class="k">State</span>  While S, shall X
+<span class="k">Optional</span>  Where C, shall X
+<span class="k">Complex</span>  When E &amp; while S…</div></div>
+          <div class="concept"><p class="term">Why EARS works for AI</p><p class="def">AI interprets language probabilistically — ambiguity = output variance. EARS gives a clear trigger (When E), scope (the system), effect (shall X).</p></div>
+          <div class="concept"><p class="term">The Project Constitution</p><p class="def">Strategic docs that supplement CLAUDE.md: <b>MISSION</b> (why it exists) · <b>STACK</b> (what we use / what's off-limits) · <b>ROADMAP</b> (done/next/deferred → scope discipline).</p></div>
+          <div class="concept"><p class="term">SDD tools landscape</p><p class="def">Spec Kit &amp; BMAD cover the two dominant paradigms; others are variants — AWS Kiro (hybrid+IDE), OpenSpec, Tessl (spec-as-contract), Google Antigravity.</p></div>
+        </div>
+
+        <div class="group-label">GitHub Spec Kit — document-first</div>
+        <div class="grid">
+          <div class="concept"><p class="term">What it is</p><p class="def">Open-source from GitHub (Sept 2025): a CLI + prompt templates for the 4-phase workflow. Integrates natively with Claude Code, Cursor, Copilot, Codex CLI.</p></div>
+          <div class="concept"><p class="term">The four-phase workflow</p><p class="def">Each phase ends with a human review + git commit; bad output → roll back the commit.</p><div class="syntax"><span class="k">Specify</span> → <span class="k">Plan</span> → <span class="k">Tasks</span> → <span class="k">Implement</span>
+spec.md  plan.md tasks.md  code</div></div>
+          <div class="concept"><p class="term">Phase 1 · Specify</p><p class="def"><span class="mono">spec.md</span> — one spec per <b>feature</b>; EARS requirements + always an <b>Out-of-scope</b> section (stops feature-creep). Readable by a non-engineer = good.</p></div>
+          <div class="concept"><p class="term">Phase 2 · Plan</p><p class="def"><span class="mono">plan.md</span> — the technical "how": architecture decisions, API changes, risks + mitigations. Push back on the agent's choices <b>here</b>.</p></div>
+          <div class="concept"><p class="term">Phase 3 · Tasks</p><p class="def"><span class="mono">tasks.md</span> — atomic, one-PR tasks, each with its own verification, ordered by dependency. Becomes the workflow source the agent ticks through.</p></div>
+          <div class="concept"><p class="term">Phase 4 · Implement</p><p class="def">For each unchecked task: read → implement → verify (tests/lint/types) → mark done → commit. The most automated phase; pairs perfectly with <span class="mono">/goal</span>.</p></div>
+          <div class="concept"><p class="term">Success metrics</p><p class="def">GitHub internal data: 5–10× fewer regenerate cycles · 40h features in &lt;8h · ~30% less PR-review time. ROI is real but <b>front-loaded</b> (needs spec quality).</p></div>
+        </div>
+
+        <div class="group-label">BMAD-METHOD — persona-first</div>
+        <div class="grid">
+          <div class="concept"><p class="term">What it is</p><p class="def">Breakthrough Method for Agile AI-Driven Development. Open-source, built primarily for Claude Code. <b>12+ specialized personas</b> + a phased workflow.</p></div>
+          <div class="concept"><p class="term">AI as a team of specialists</p><p class="def">Instead of one generalist ("competent everywhere, exceptional nowhere"), each persona loads its own system prompt + tools + memory. You convene them like a meeting.</p></div>
+          <div class="concept"><p class="term">The persona cast</p><p class="def">Pick the ones a feature warrants — not all every time.</p><div class="syntax">Analyst · PM · Architect · Dev
+UX · Scrum Master · QA · Security…</div></div>
+          <div class="concept"><p class="term">The 4-phase cycle</p><p class="def">Iterative, with persona hand-offs + a retrospective each pass.</p><div class="syntax"><span class="k">Analysis</span> → <span class="k">Planning</span> →
+<span class="k">Solutioning</span> → <span class="k">Implementation</span></div></div>
+          <div class="concept"><p class="term">Invoking personas in Claude Code</p><p class="def">Install as a plugin; invoke each persona as a <b>subagent context</b> with its own config. Outputs accumulate in a <span class="mono">.bmad/</span> directory; transitions are explicit.</p></div>
+          <div class="concept"><p class="term">Decision — Spec Kit vs BMAD</p><p class="def"><b>Spec Kit:</b> solo/small, doc culture, lightweight. <b>BMAD:</b> multi-role teams, agile culture, role rigor. Many use both — Spec Kit daily, BMAD for major initiatives.</p></div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 5 — MCP & SKILLS ===== -->
+  <details class="step" id="step5">
+    <summary>
+      <div class="step-n">5</div>
+      <div class="step-head">
+        <span class="step-kicker">Core Practice</span>
+        <h2 class="step-title">MCP, Skills &amp; Plugins</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-core">Core</span><span class="sess">Session 3</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">From thinking to acting — giving the agent legs to touch the outside world (open a PR, send a Slack message, query a database) and packaging expertise to reuse and share.</p>
+
+      <div class="group-label">MCP — Model Context Protocol</div>
+      <div class="grid">
+        <div class="concept"><p class="term">MCP big picture</p><p class="def">An open standard (Anthropic, Nov 2024). Turns custom integrations from <b>O(N×M) → O(N+M)</b>: one client → many servers, each exposing typed tools. Analog: LSP for tools.</p></div>
+        <div class="concept"><p class="term">The three transports</p><p class="def">Most popular servers are HTTP; SSE streams; stdio is for local servers you write.</p><div class="syntax"><span class="k">stdio</span> local · spawned per session
+<span class="k">HTTP</span>  remote · OAuth/token
+<span class="k">SSE</span>   streaming · server-pushed</div></div>
+        <div class="concept"><p class="term">JSON-RPC under the hood</p><p class="def">Standard JSON-RPC 2.0; tools are introspectable (<span class="mono">tools/list</span> returns tools + schemas) and the agent picks by matching descriptions. You'll touch almost none of the ~200-page spec.</p></div>
+        <div class="concept"><p class="term">Configuration</p><p class="def">Declared in <span class="mono">settings.json</span> (project overrides user). Use env-var interpolation — never commit secrets.</p><div class="syntax">"mcpServers": { "github": {
+  "type":"http", "url":"…",
+  "oauth": { "client_id":"…" }}}</div></div>
+        <div class="concept"><p class="term">Popular MCPs by category</p><p class="def"><b>SCM:</b> GitHub (install first), GitLab, Bitbucket · <b>Comms:</b> Slack, Linear, Jira, Discord · <b>Data:</b> Postgres, Snowflake, BigQuery, Redis, ElasticSearch · <b>DevOps:</b> Sentry, Datadog, PagerDuty, AWS/GCP/Azure, Playwright.</p></div>
+        <div class="concept"><p class="term">/mcp command</p><p class="def">If a tool isn't firing, <span class="mono">/mcp inspect</span> reveals whether it's even registered.</p><div class="syntax">/mcp list      <span class="c"># active servers</span>
+/mcp inspect   <span class="c"># tools + schemas</span>
+/mcp add|remove · /mcp logs</div></div>
+        <div class="concept"><p class="term">OAuth flows</p><p class="def">First run opens browser consent → token stored in the OS keyring (Keychain/libsecret/DPAPI) → auto-refresh. Don't put tokens in settings.json; <span class="mono">/mcp logout</span> revokes.</p></div>
+        <div class="concept"><p class="term">Security considerations</p><p class="def">Treat third-party MCPs like npm packages: pin versions, review code, default to <b>read-only scopes</b>. Watch token leaks, over-privilege, prompt injection via tool results, cost runaway.</p></div>
+        <div class="concept"><p class="term">Writing a custom MCP server</p><p class="def">SDK in TS/Python/Go; stdio for local, HTTP for shared. Input schema is mandatory (the agent uses it to format calls). Most teams wrap one company API — small investment, high leverage.</p></div>
+      </div>
+
+      <div class="group-label">Skills — packaged expertise</div>
+      <div class="grid">
+        <div class="concept"><p class="term">What is a Skill</p><p class="def">A directory packaging <b>instructions + examples + references</b> for one capability; trigger-loaded only when relevant. Between a rule and a plugin.</p></div>
+        <div class="concept"><p class="term">SKILL.md format</p><p class="def">Frontmatter makes it loadable; the body is its "system prompt"; <span class="mono">allowed-tools</span> restricts access.</p><div class="syntax">---
+name · description
+allowed-tools: [Read, Grep…]
+---
+# body = loaded on activation</div></div>
+        <div class="concept"><p class="term">Triggering algorithm</p><p class="def">On each prompt: similarity(prompt, skill.description) → top-K loaded → agent picks best (or none). Conditional, not always-on. <b>The description drives activation.</b></p></div>
+        <div class="concept"><p class="term">Writing effective descriptions</p><p class="def">Three parts: <b>what it does · when to activate · the keywords the user will use</b>. Vague description = the skill never loads.</p></div>
+        <div class="concept"><p class="term">Token economics</p><p class="def">Frontmatter (~50 tok/skill) is always loaded; the body (~1–3K) only on activation. 100 skills × bodies ≈ 200K — impossible to always-load. That's why conditional loading exists.</p></div>
+        <div class="concept"><p class="term">Skill Creator</p><p class="def">Built-in <span class="mono">/skill create</span> asks the right questions and drafts a SKILL.md to refine. Use it for your first 3–5 skills, then fork a template.</p></div>
+        <div class="concept"><p class="term">Skills vs CLAUDE.md rules</p><p class="def">A rule is "always remember" (small, always-on, conventions); a Skill is "when this comes up, here's the playbook" (larger, conditional, workflows). Use both.</p></div>
+      </div>
+
+      <div class="group-label">Slash commands, Plugins &amp; Marketplaces</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Custom slash commands</p><p class="def">The lightest abstraction — a markdown file in <span class="mono">.claude/commands/</span> becomes a command; the body is a prompt template. Filename → name.</p><div class="syntax">deploy-check.md → /deploy-check</div></div>
+        <div class="concept"><p class="term">Commands with arguments</p><p class="def">Declare typed args (or use <span class="mono">$ARGUMENTS</span>) so one command works on any target file/service/ticket.</p><div class="syntax">/onboard src/payment/processor.py</div></div>
+        <div class="concept"><p class="term">Plugins</p><p class="def">A packaged bundle — commands + skills + agents + hooks + MCPs — installed once, versioned (roll forward/back), distributed via marketplaces or git URLs. An "agent extension pack".</p></div>
+        <div class="concept"><p class="term">Plugin manifest</p><p class="def"><span class="mono">.claude-plugin/plugin.json</span>: name · version · author · component declarations · compatibility (e.g. <span class="mono">claudeCode &gt;=2.1.139</span>) — versioning prevents surprises.</p></div>
+        <div class="concept"><p class="term">Marketplaces</p><p class="def">GitHub/HTTP-hosted lists of plugins; anyone can publish; built-in search; versioned &amp; signed. Most teams: Anthropic + awesome-claude-code + an internal one.</p><div class="syntax">claude plugin marketplace add …
+/plugin search "code review"</div></div>
+        <div class="concept"><p class="term">2026 ecosystem snapshot</p><p class="def">9,000+ plugins; ~150 verified; average team uses 5–15. Top categories: testing, DB tooling, framework-specific, code review, docs. Stick to verified for production.</p></div>
+        <div class="concept"><p class="term">Internal team plugin</p><p class="def">Private repo + <span class="mono">plugin.json</span> + tagged releases; an internal marketplace = a repo with <span class="mono">marketplace.json</span>. Versioning is essential for team-wide rollback.</p></div>
+        <div class="concept"><p class="term">Plugin lifecycle</p><p class="def">Install → Enable → Update (old cached for rollback) → Disable → Uninstall. <b>Disable, don't uninstall,</b> while debugging.</p></div>
+      </div>
+
+      <div class="group-label">Decisions &amp; recommended plugins</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Decision framework</p><p class="def">Pick by weight, lightest first.</p><div class="syntax">always-on constraint → CLAUDE.md rule
+repeatable shortcut  → slash command
+conditional expertise→ Skill
+bundled extension    → Plugin
+external API/data    → MCP server</div></div>
+        <div class="concept"><p class="term">Graphify (#1)</p><p class="def">Persistent codebase knowledge graph — defeats the context ceiling on large repos. Free. "If you install nothing else, install Graphify."</p></div>
+        <div class="concept"><p class="term">code-review-graph (#2)</p><p class="def">Automated PR review using Graphify's graph — structural-aware review catches what line-based review misses. ~30–50% fewer review iterations. Requires Graphify.</p></div>
+        <div class="concept"><p class="term">Framework integrations</p><p class="def">BMAD-METHOD (SDD personas) · Spec Kit (SDD docs) · shinpr/claude-code-workflows (production workflow library, Session 5) · awesome-claude-code (discovery list).</p></div>
+        <div class="concept"><p class="term">Plugin anti-patterns</p><p class="def">Most common: <b>MCP pollution</b> (30+ MCPs confuse the agent — a team needs 4–8). Also skill bloat, unverified plugins, no internal plugin, version chaos.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 6 — HARNESS ENGINEERING ===== -->
+  <details class="step" id="step6">
+    <summary>
+      <div class="step-n">6</div>
+      <div class="step-head">
+        <span class="step-kicker">Advanced</span>
+        <h2 class="step-title">Harness Engineering &amp; Governance</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-advanced">Advanced</span><span class="sess">Session 4</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">The safety harness that makes autonomy possible. A harness doesn't prevent movement — it prevents <b>fatal</b> movement. Constraints over checklists; hooks, permissions, governance, and cost.</p>
+
+      <div class="group-label">Backpressure philosophy</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Harness engineering</p><p class="def">The set of constraints around an agent that prevents catastrophic failure (hooks · tests · types · linters · permission modes · audit logs). From rock climbing: without it you climb timidly, or you fall.</p></div>
+        <div class="concept"><p class="term">Backpressure</p><p class="def">A downstream signal that constrains upstream behavior: tests/types/linters push back when generation is wrong; the agent self-corrects until it clears — <b>no human in the loop</b>.</p></div>
+        <div class="concept"><p class="term">Constraints over checklists</p><p class="def">Checklists ("do A then B") are brittle. Constraints ("pass these tests") are resilient — modern AI is better at hitting <b>outcomes</b> than following paths.</p></div>
+        <div class="concept"><p class="term">Tests as backpressure</p><p class="def">The test is the judge, not the agent's self-assessment. Invest in coverage — it scales to thousands of checks per session.</p></div>
+        <div class="concept"><p class="term">Types &amp; linters</p><p class="def">Machine-readable feedback the agent uses to self-correct (mypy/tsc, ruff/eslint/golangci-lint). Strict typing pays off triple in agentic workflows.</p></div>
+      </div>
+
+      <div class="group-label">Hooks lifecycle</div>
+      <div class="grid">
+        <div class="concept"><p class="term">What is a hook</p><p class="def">A script that runs at a specific lifecycle point and can <b>log · validate · transform · block · notify</b>. Cadences: session · turn · tool.</p></div>
+        <div class="concept"><p class="term">The full lifecycle</p><p class="def">Only PreToolUse can block.</p><div class="syntax">SessionStart → UserPromptSubmit →
+PreToolUse → PostToolUse →
+Stop / StopFailure → SessionEnd
+(+ SubagentStop, Notification)</div></div>
+        <div class="concept"><p class="term">SessionStart / SessionEnd</p><p class="def">Start: load context · validate tools · set budget ("did I forget something" checks — fail loud). End: summary · save state · log session cost.</p></div>
+        <div class="concept"><p class="term">UserPromptSubmit</p><p class="def">Fires before the agent acts on a prompt — modify · block · log. Common: <b>secret-leak detection</b>, policy, audit. Critical for compliance.</p></div>
+        <div class="concept"><p class="term">Stop / StopFailure</p><p class="def">Fire when a turn ends (ok / error) — telemetry, alerts, retries. Even with no other hooks, install Stop for free cost data.</p></div>
+        <div class="concept"><p class="term">PreToolUse — most important</p><p class="def">Fires before any tool call; the <b>only hook that can block</b> (exit 0 = allow, non-zero = deny + explanation). Block <span class="mono">rm -rf /</span>, writes outside repo. Every team needs one.</p></div>
+        <div class="concept"><p class="term">PostToolUse</p><p class="def">Fires after every tool call — log · transform · retry · notify. Common: <b>audit logging</b> of Write/Edit (required for SOC 2).</p></div>
+        <div class="concept"><p class="term">SubagentStop &amp; Notification</p><p class="def">SubagentStop: log/aggregate Task-tool results. Notification: how "your /goal finished" reaches you — wire to Slack/desktop/pager.</p></div>
+        <div class="concept"><p class="term">Hook configuration</p><p class="def">Declared in <span class="mono">settings.json</span>; <span class="mono">matcher</span> regex filters which tools; chained (first non-zero blocks); any language.</p><div class="syntax">"hooks": { "PostToolUse": [{
+  "command":"audit.py",
+  "matcher":"Write|Edit" }]}</div></div>
+        <div class="concept"><p class="term">Hook I/O contract</p><p class="def">Inputs via env vars / stdin JSON (<span class="mono">CLAUDE_TOOL_NAME</span>, <span class="mono">…_ARGUMENTS_JSON</span>, <span class="mono">…_COST_USD</span>). Outputs: exit 0 allow / 1+ block; stdout → user, stderr → agent.</p></div>
+        <div class="concept"><p class="term">Common hook patterns</p><p class="def">Allowlist · Audit (log, don't block) · Validation (block on violation) · Transform (modify args/results) · Notification. Layer them.</p></div>
+        <div class="concept"><p class="term">Hooks &amp; CI</p><p class="def">Hooks run in CI exactly as locally — install them via a Plugin in the CI session to enforce policy on PRs Claude Code creates.</p></div>
+      </div>
+
+      <div class="group-label">Permission modes</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Three modes</p><p class="def">Toggle with <span class="mono">Shift+Tab</span>; current state shows in the status line.</p><div class="syntax"><span class="k">Ask</span>  approve every call (default)
+<span class="k">Auto</span> classifier allows safe / asks risky
+<span class="k">Deny</span> read-only — no tool calls</div></div>
+        <div class="concept"><p class="term">Ask mode</p><p class="def">Default &amp; safest — every call shows args, you press Y/N. Best for new/exploratory/untrusted work. The right default; autonomy is earned by a good harness, not rushed.</p></div>
+        <div class="concept"><p class="term">Auto mode — how it works</p><p class="def">A small fast (Haiku-class) classifier judges risk per call: low = allow silently, medium = log+allow, high = fall through to Ask. Max / Team / Enterprise only.</p></div>
+        <div class="concept"><p class="term">Auto mode — configuration</p><p class="def">Lock down <span class="mono">deny</span> aggressively; open <span class="mono">allow</span> as trust grows.</p><div class="syntax">"permissionMode":"auto",
+"permissions":{ "allow":[…],
+  "deny":["Bash(rm -rf*)"],
+  "ask":["Bash(git push*)"] }</div></div>
+        <div class="concept"><p class="term">Deny mode</p><p class="def">Read-only by design (only Read/Grep/Glob) — faster than Ask, safe. Use for code review, exploration, sensitive-area discovery, learning a new project.</p></div>
+        <div class="concept"><p class="term">/hooks command</p><p class="def">Test hooks before relying on them — a silent hook bug is a silent policy violation.</p><div class="syntax">/hooks list · /hooks test · /hooks logs</div></div>
+      </div>
+
+      <div class="group-label">Production governance</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Agent Responsibility Contract</p><p class="def">Written boundaries: <b>CAN do</b> (read, run tests, open PRs) · <b>REQUIRES approval</b> (push to main, secrets, migrations) · <b>FORBIDDEN</b> (prod DELETE, force-push, modify audit logs) + escalation rules. Hooks + modes encode it mechanically.</p></div>
+        <div class="concept"><p class="term">/review</p><p class="def">Built-in code review: findings categorized by severity (security/performance/style/coverage), reads diff + context, cost-tracked. Run it <b>before</b> opening a PR.</p></div>
+        <div class="concept"><p class="term">/security-review</p><p class="def">Dedicated security pass beyond <span class="mono">/review</span> — OWASP Top 10 + your project rules; often wired into CI. Catches ~60–80% of common vulns pre-merge.</p></div>
+        <div class="concept"><p class="term">Audit trails</p><p class="def">Generated by a PostToolUse hook as <b>JSON Lines</b> (easy to grep / ship to SIEM). Required for SOC 2 / ISO 27001 / HIPAA; retention 1–7 years.</p></div>
+        <div class="concept"><p class="term">Compliance &amp; observability</p><p class="def">Ship logs to Splunk/Datadog/ELK/Sentry/SIEM; dashboards (usage by user, cost by team, deny &amp; escalation rate); alerts on failed hooks, deny spikes, cost anomalies.</p></div>
+      </div>
+
+      <div class="group-label">Cost management</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Cost mechanics</p><p class="def">Priced per input + output token. Rough 2026 example: Haiku $0.25/$1.25 · Sonnet $3/$15 · Opus $15/$75 per M. A typical session 100K–500K tokens ($1–$30).</p></div>
+        <div class="concept"><p class="term">Token budgets</p><p class="def">Set per-session caps; over budget pauses for confirmation. Stops "$200 surprise sessions".</p><div class="syntax">"budgets":{"session":{
+  "warnAtCostUsd":10,
+  "maxCostUsd":25 }}</div></div>
+        <div class="concept"><p class="term">Evaluator strategies (multi-model)</p><p class="def">Match model to complexity: Haiku to explore, Sonnet to implement, Opus to synthesize/review. ~40–60% cost reduction with little quality loss — adopt by default.</p></div>
+        <div class="concept"><p class="term">Prompt caching</p><p class="def">Repeated prefixes (CLAUDE.md, system prompt) cached at ~10% of input cost (5-min TTL, renewed on hit) → 30–50% input-cost reduction on long sessions. Automatic.</p></div>
+        <div class="concept"><p class="term">Cost anti-patterns</p><p class="def">Opus for everything · no budgets · ignoring the statusline · bloated CLAUDE.md · no <span class="mono">/compact</span> discipline. Most overruns are operational, not architectural.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 7 — BACKGROUND AGENTS ===== -->
+  <details class="step" id="step7">
+    <summary>
+      <div class="step-n">7</div>
+      <div class="step-head">
+        <span class="step-kicker">Advanced · Frontier</span>
+        <h2 class="step-title">Background Agents &amp; Dynamic Workflows</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-advanced">Advanced</span><span class="sess">Session 5</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">Out of the chair — asynchronous engineering at scale. "The agent's 8 hours of work fit inside your 8 hours of sleep." You stop being the bottleneck.</p>
+
+      <div class="group-label">Background agents — /goal, /loop, headless</div>
+      <div class="grid">
+        <div class="concept"><p class="term">"Out of the chair"</p><p class="def">A background agent operates without continuous attention — async by default. Tasks that take hours/days are kicked off, then checked later.</p></div>
+        <div class="concept"><p class="term">/goal</p><p class="def">Set-it-and-forget-it for any goal with a verifiable completion criterion (v2.1.139, May 2026). Works in a loop; stops when an evaluator confirms done (or budget/timeout).</p><div class="syntax">/goal "migrate auth sync→async;
+       all tests pass"</div></div>
+        <div class="concept"><p class="term">/goal evaluator architecture</p><p class="def">Separate <b>Worker</b> (Sonnet/Opus, executes) from <b>Evaluator</b> (Haiku, "is the goal achieved?"). Separation prevents bias; evaluator costs ~5–10% of worker.</p></div>
+        <div class="concept"><p class="term">/goal lifecycle</p><p class="def">Start → iterate (worker+evaluator) → Notification hook fires at 5/25/50/100% &amp; errors → stop → final summary + cost. Wire notifications to Slack.</p></div>
+        <div class="concept"><p class="term">When to use /goal</p><p class="def">Verifiable completion ("all tests pass") · bounded scope · duration-tolerant. Great for tedious, well-defined work (migrations, flaky-test fixes, dep upgrades).</p></div>
+        <div class="concept"><p class="term">/loop</p><p class="def">Vigilance, not completion — runs a task each interval (1m–1h) until stopped or 7-day expiry.</p><div class="syntax">/loop "check deploy; alert on change"
+      --interval 5m</div></div>
+        <div class="concept"><p class="term">/loop use cases</p><p class="def">Monitor deploy status · watch CI &amp; auto-fix · poll Slack for support Qs · watch competitor sites. Treat it like cron.</p></div>
+        <div class="concept"><p class="term">/goal vs /loop</p><p class="def">Definite completion criterion? → <b>/goal</b> (terminate). Otherwise → <b>/loop</b> (persist). They compose: a /loop watches for CI failures and kicks off a /goal to fix.</p></div>
+        <div class="concept"><p class="term">Headless mode</p><p class="def">One-shot, non-interactive — the building block for automation (CI, cron, scripts). Combine with strict hooks for safety.</p><div class="syntax">claude -p "fix lint in src/api/"
+       --output-format json</div></div>
+        <div class="concept"><p class="term">Safety in background ops</p><p class="def">Budget caps · time limits (<span class="mono">--timeout 8h</span>) · kill switches (<span class="mono">claude kill &lt;id&gt;</span>) · notification hooks. Avoid <span class="mono">--dangerously-skip-permissions</span>. Biggest risk: forgetting they're running.</p></div>
+      </div>
+
+      <div class="group-label">GitHub Actions &amp; CI</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Claude Code in CI — why</p><p class="def">Where it transitions from IDE tool to <b>team member</b>: PR auto-fix, issue triage, release automation, test repair.</p></div>
+        <div class="concept"><p class="term">GitHub Action setup</p><p class="def">Official <span class="mono">anthropics/claude-code-action@v1</span> (Opus 4.7 default). Triggers on issues/PRs/schedule/dispatch; fresh container per job. ~10 min setup — test on a non-critical repo.</p></div>
+        <div class="concept"><p class="term">Common Action patterns</p><p class="def">@claude mention → PR · PR auto-review (most universally valuable) · labelled issue → PR · nightly tech-debt scan. Start with one.</p></div>
+        <div class="concept"><p class="term">Linear / Slack triggers</p><p class="def">General pattern: <b>any event source → headless Claude Code → PR/reply/label</b>. How it joins the team's event-driven nervous system.</p></div>
+        <div class="concept"><p class="term">Multi-model orchestration in CI</p><p class="def">Different models per stage — Haiku triage, Sonnet fix, Opus security review. ~70% cost reduction vs Opus-throughout, comparable quality on well-defined tasks.</p></div>
+      </div>
+
+      <div class="group-label">★ Dynamic Workflows (Opus 4.8, May 28 2026)</div>
+      <div class="grid">
+        <div class="concept"><p class="term">Dynamic Workflows</p><p class="def">Claude writes a <b>JavaScript orchestration script on the fly</b> and spins up a fleet of parallel subagents. New top-level capability; research preview; Max/Team/Enterprise.</p></div>
+        <div class="concept"><p class="term">Why workflows</p><p class="def">Fill the gap between linear <span class="mono">/goal</span> and ad-hoc Agent Teams: programmatic parallelism, conditional branches, loops/retries/schemas — scaling to <b>1,000 parallel subagents</b>.</p></div>
+        <div class="concept"><p class="term">Invocation</p><p class="def">Lightweight — including the word <b>"workflow"</b> in a prompt activates the router; Claude generates a script you review (Plan-Mode-like checkpoint) before it runs.</p></div>
+        <div class="concept"><p class="term">Anatomy &amp; building blocks</p><p class="def">A small composable API.</p><div class="syntax">agent({…})  parallel([…])
+sequence([…])  retry({attempts})
+branch(c,then,else)  forEach()
+schema(z.object({…}))</div></div>
+        <div class="concept"><p class="term">Advanced features</p><p class="def">Schemas (validate output, auto-retry on mismatch) · typed arguments · per-agent &amp; per-workflow budgets · retry policies (backoff) · observability traces. Treat workflows like microservices.</p></div>
+        <div class="concept"><p class="term">Proof point — Bun's Zig→Rust port</p><p class="def">Hundreds of parallel subagents, one file each: <b>750K lines · 11 days · 99.8% tests pass first run.</b> Anthropic's cited case study.</p></div>
+        <div class="concept"><p class="term">Workflow vs /goal vs Agent Team</p><p class="def">Linear single goal → <b>/goal</b>. Many structured parallel subtasks → <b>Workflow</b>. Fluid cross-functional collaboration → <b>Agent Team</b>. Monitor+react → <b>/loop</b>. When in doubt, start with /goal.</p></div>
+        <div class="concept"><p class="term">Patterns library</p><p class="def">Bulk refactor · dependency upgrade · multi-service migration · parallel testing · PR triage. Shipped as templates by shinpr/claude-code-workflows.</p></div>
+        <div class="concept"><p class="term">Costs &amp; limits</p><p class="def">Up to 1,000 subagents (preview); cost = sum of subagents + ~10% overhead; parallel section bounded by slowest subagent; each subagent isolated. A 100-subagent run can hit $50–$500 fast.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== STEP 8 — AGENT TEAMS ===== -->
+  <details class="step" id="step8">
+    <summary>
+      <div class="step-n">8</div>
+      <div class="step-head">
+        <span class="step-kicker">Frontier</span>
+        <h2 class="step-title">Autonomous Agent Teams</h2>
+      </div>
+      <div class="step-meta"><span class="tier tier-frontier">Frontier</span><span class="sess">Session 5</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">The frontier of 2026: agents coordinate <b>peer-to-peer</b> — not through a central human. A Lead + specialized Teammates. Experimental, gated behind a feature flag — understand it now.</p>
+      <div class="grid">
+        <div class="concept"><p class="term">Level 8 — the idea</p><p class="def">Peer-to-peer coordination instead of a central dispatcher. Architecture: a Lead + specialized Teammates. Experimental.</p><div class="syntax">"experimental":{ "agentTeams":true }</div></div>
+        <div class="concept"><p class="term">Team architecture</p><p class="def">A <b>Lead</b> (Opus) receives the prompt &amp; orchestrates; <b>Specialists</b> (Sonnet: backend/frontend/QA) do the work. The lead delegates, but teammates communicate <b>directly</b>.</p></div>
+        <div class="concept"><p class="term">Coordination mechanisms</p><p class="def">A <b>shared filesystem</b> is the coordination substrate — like git: simple, debuggable, robust.</p><div class="syntax">TASKS.md   assignments
+.locks/    file ownership
+.messages/ inter-agent comm</div></div>
+        <div class="concept"><p class="term">Multi-agent patterns</p><p class="def"><b>Specialization</b> (roles in parallel — common start) · <b>Voting/Debate</b> (propose, lead picks — research) · <b>Pipeline</b> (sequential stages) · <b>Swarm</b> (many small parallel).</p></div>
+        <div class="concept"><p class="term">Setup</p><p class="def">Intentionally light — describe the team in natural language and Claude provisions it (after enabling the flag in settings.json).</p></div>
+        <div class="concept"><p class="term">Risks &amp; when NOT to use</p><p class="def">Risk-aversion (over-coordination) · churn (oscillating) · merge conflicts · infinite loops (kill switches mandatory). Don't use for simple linear (→ /goal), structured parallel (→ Workflow), or production-critical work.</p></div>
+        <div class="concept"><p class="term">Case study — 16-agent C compiler</p><p class="def">16 specialists (lexer, parser, type-checker, optimizer, codegen + tests) built a working compiler in 3 weeks. Lesson: teams work for <b>creative collaboration</b>, not just task division.</p></div>
+        <div class="concept"><p class="term">Human-in-the-loop checkpoints</p><p class="def">Treat teams like junior engineers — frequent check-ins early, fewer as confidence grows. Lead summaries, escalation on conflict, notification hooks, kill switches, weekly PR review.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== CLOSING — ADOPTION & ROI ===== -->
+  <details class="step closing" id="adopt">
+    <summary>
+      <div class="step-n" style="background:linear-gradient(135deg,var(--cyan),#4dd9ff);color:var(--navy);">∞</div>
+      <div class="step-head">
+        <span class="step-kicker">The capstone · taking it to your team</span>
+        <h2 class="step-title">Adoption &amp; ROI</h2>
+      </div>
+      <div class="step-meta"><span class="sess">Session 5</span><span class="cbadge"><span class="cnt">0</span> concepts</span></div>
+      <div class="chev">▼</div>
+    </summary>
+    <div class="step-body">
+      <p class="lead">The 8 levels add up only if the team actually adopts them. Move deliberately, measure, and codify as you go — the compounding starts now.</p>
+      <div class="grid">
+        <div class="concept"><p class="term">Pilot → Rollout → Scale</p><p class="def">Don't skip the pilot (→ premature standardization → backlash).</p><div class="syntax"><span class="k">Pilot</span>   1–3mo · champion + 2 devs
+<span class="k">Rollout</span> 3–6mo · 1 team end-to-end
+<span class="k">Scale</span>   6mo+ · org-wide + plugin</div></div>
+        <div class="concept"><p class="term">ROI measurement</p><p class="def">Track quantitative + qualitative.</p><div class="syntax">Lead time   ↓30–50%
+Cycle time  ↓20–40%
+Defect rate hold/improve
+Cost/feature · Dev satisfaction</div></div>
+        <div class="concept"><p class="term">Hidden value</p><p class="def">Cognitive-load reduction · onboarding speed · knowledge codification. Harder to measure, but central to sustained adoption.</p></div>
+        <div class="concept"><p class="term">Adoption anti-patterns</p><p class="def">Mandate before pilot · ignore cost · no champions · no codification · hype without harness (Auto Mode without hooks) · skip ROI tracking.</p></div>
+        <div class="concept"><p class="term">The 5-session arc</p><p class="def">Each session adds a layer; earlier layers make the later ones safe.</p><div class="syntax">1 Context  2 Specs  3 Tools
+4 Harness  5 Scale</div></div>
+        <div class="concept"><p class="term">Where to go from here</p><p class="def">Keep iterating on CLAUDE.md · 90-day team review · subscribe to release notes (tooling moves monthly) · codify as you go. The course is just the beginning.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <div id="noresults">No concepts match "<b id="nrTerm"></b>". Try a shorter term, a command (like <span class="mono">/goal</span>), or <a href="#" id="clearLink">clear the search</a>.</div>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <h4>Session → Level map</h4>
+    <div class="arc">
+      <div class="arc-card"><div class="s">Session 1</div><div class="m">Foundations</div><div class="d">Levels 1–3 · Plan Mode · Context · Graphify</div></div>
+      <div class="arc-card"><div class="s">Session 2</div><div class="m">Specs &amp; Compounding</div><div class="d">Level 4 + SDD · Spec Kit · BMAD</div></div>
+      <div class="arc-card"><div class="s">Session 3</div><div class="m">The Ecosystem</div><div class="d">Level 5 · MCP · Skills · Plugins</div></div>
+      <div class="arc-card"><div class="s">Session 4</div><div class="m">Harness</div><div class="d">Level 6 · Hooks · Modes · Governance</div></div>
+      <div class="arc-card"><div class="s">Session 5</div><div class="m">Scale</div><div class="d">Levels 7–8 · Workflows · Agent Teams · Adoption</div></div>
+    </div>
+    <h4>Key resources</h4>
+    <div class="res">
+      <span><span class="mono">code.claude.com/docs</span></span>
+      <span>MCP · <span class="mono">modelcontextprotocol.io</span></span>
+      <span>Spec Kit · <span class="mono">github.com/github/spec-kit</span></span>
+      <span>BMAD · <span class="mono">github.com/bmad-code-org/BMAD-METHOD</span></span>
+      <span>Graphify · <span class="mono">github.com/safishamsi/graphify</span></span>
+      <span>OWASP Top 10 · <span class="mono">owasp.org/Top10</span></span>
+    </div>
+    <div class="footer-bottom">RavTech · Agentic Engineering — Concept Quick Reference · 2026. Built from the 5-session course decks.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var search   = document.getElementById('search');
+  var count    = document.getElementById('count');
+  var steps    = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var concepts = Array.prototype.slice.call(document.querySelectorAll('.concept'));
+  var groups   = Array.prototype.slice.call(document.querySelectorAll('.group-label'));
+  var xcuts    = Array.prototype.slice.call(document.querySelectorAll('.xcut'));
+  var noresults= document.getElementById('noresults');
+  var nrTerm   = document.getElementById('nrTerm');
+  var total    = concepts.length;
+
+  // cache lowercase text + remember default-open state
+  concepts.forEach(function(c){ c._t = c.textContent.toLowerCase(); });
+  steps.forEach(function(s){ s._defaultOpen = s.hasAttribute('open'); });
+
+  // per-step concept counts in the header badges
+  steps.forEach(function(s){
+    var n = s.querySelectorAll('.concept').length;
+    var b = s.querySelector('.cnt');
+    if(b) b.textContent = n;
+  });
+  count.textContent = total + ' concepts';
+
+  function clearHighlights(c){
+    var marks = c.querySelectorAll('mark');
+    marks.forEach(function(m){ var p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  }
+
+  function applyFilter(q){
+    q = q.trim().toLowerCase();
+    concepts.forEach(clearHighlights);
+
+    if(!q){
+      concepts.forEach(function(c){ c.style.display=''; });
+      groups.forEach(function(g){ g.style.display=''; });
+      xcuts.forEach(function(x){ x.style.display=''; });
+      steps.forEach(function(s){ s.style.display=''; s.open = s._defaultOpen; });
+      noresults.style.display='none';
+      count.textContent = total + ' concepts';
+      return;
+    }
+
+    var shown = 0;
+    concepts.forEach(function(c){
+      var hit = c._t.indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+
+    // show a step only if it has visible concepts; open matches
+    steps.forEach(function(s){
+      var any = s.querySelectorAll('.concept').length &&
+                Array.prototype.some.call(s.querySelectorAll('.concept'), function(c){ return c.style.display!=='none'; });
+      s.style.display = any ? '' : 'none';
+      s.open = any;
+    });
+    // hide group labels / cross-cut panels with no visible concepts
+    groups.forEach(function(g){
+      var sib = g.nextElementSibling, vis=false;
+      if(sib){ vis = Array.prototype.some.call(sib.querySelectorAll('.concept'), function(c){ return c.style.display!=='none'; }); }
+      g.style.display = vis ? '' : 'none';
+    });
+    xcuts.forEach(function(x){
+      var vis = Array.prototype.some.call(x.querySelectorAll('.concept'), function(c){ return c.style.display!=='none'; });
+      x.style.display = vis ? '' : 'none';
+    });
+
+    // highlight matches
+    if(shown){
+      concepts.forEach(function(c){
+        if(c.style.display==='none') return;
+        highlight(c, q);
+      });
+    }
+
+    noresults.style.display = shown ? 'none' : 'block';
+    nrTerm.textContent = q;
+    count.textContent = shown + ' / ' + total + ' concepts';
+  }
+
+  function highlight(root, q){
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes=[], n;
+    while((n=walker.nextNode())){ if(n.nodeValue.toLowerCase().indexOf(q)!==-1 && n.parentNode.nodeName!=='MARK') nodes.push(n); }
+    nodes.forEach(function(node){
+      var txt=node.nodeValue, low=txt.toLowerCase(), i=low.indexOf(q);
+      if(i===-1) return;
+      var frag=document.createDocumentFragment(), last=0;
+      while(i!==-1){
+        frag.appendChild(document.createTextNode(txt.slice(last,i)));
+        var m=document.createElement('mark'); m.textContent=txt.slice(i,i+q.length); frag.appendChild(m);
+        last=i+q.length; i=low.indexOf(q,last);
+      }
+      frag.appendChild(document.createTextNode(txt.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  var t;
+  search.addEventListener('input', function(){ clearTimeout(t); t=setTimeout(function(){ applyFilter(search.value); }, 90); });
+
+  // expand / collapse all
+  document.getElementById('expandAll').addEventListener('click', function(){ steps.forEach(function(s){ if(s.style.display!=='none') s.open=true; }); });
+  document.getElementById('collapseAll').addEventListener('click', function(){ steps.forEach(function(s){ s.open=false; }); });
+
+  // keyboard: "/" focus, Esc clear
+  document.addEventListener('keydown', function(e){
+    if(e.key==='/' && document.activeElement!==search){ e.preventDefault(); search.focus(); }
+    else if(e.key==='Escape' && document.activeElement===search){ search.value=''; applyFilter(''); search.blur(); }
+  });
+  document.getElementById('clearLink').addEventListener('click', function(e){ e.preventDefault(); search.value=''; applyFilter(''); search.focus(); });
+
+  // ladder: smooth scroll + open target, active state
+  var rungs = Array.prototype.slice.call(document.querySelectorAll('.rung'));
+  rungs.forEach(function(r){
+    r.addEventListener('click', function(e){
+      e.preventDefault();
+      var id=r.getAttribute('href').slice(1), el=document.getElementById(id);
+      if(el){ el.open=true; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+  var byId={}; rungs.forEach(function(r){ byId[r.getAttribute('href').slice(1)]=r; });
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var r=byId[en.target.id]; if(!r) return;
+        if(en.isIntersecting){ rungs.forEach(function(x){x.classList.remove('active');}); r.classList.add('active'); }
+      });
+    },{rootMargin:'-120px 0px -70% 0px'});
+    ['step1','step2','step3','step4','step5','step6','step7','step8'].forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

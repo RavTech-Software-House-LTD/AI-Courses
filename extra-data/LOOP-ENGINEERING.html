@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop Engineering for AI Agents</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700&family=Azeret+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CSS Variables for a modern AI Engineering Aesthetic */
+        :root {
+            --bg-color: #030712;
+            --primary-accent: #3b82f6; /* Electric Blue */
+            --secondary-accent: #10b981; /* Emerald Green */
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.5);
+            --border-color: rgba(148, 163, 184, 0.2);
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #111827;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 40px 0;
+            place-items: center;
+            font-family: 'Urbanist', sans-serif;
+            color: var(--text-main);
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Background Design Elements */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            border-left: 6px solid var(--primary-accent);
+            padding-left: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p, li {
+            font-size: 22px;
+            line-height: 1.6;
+            color: var(--text-dim);
+        }
+
+        strong {
+            color: var(--primary-accent);
+        }
+
+        /* Layouts */
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: #000;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-wrapper.contain img {
+            object-fit: contain;
+            background-color: #1e293b;
+        }
+
+        /* Code Blocks */
+        pre {
+            background-color: var(--code-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-family: 'Azeret Mono', monospace;
+            font-size: 18px;
+            color: #e2e8f0;
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        pre::before {
+            content: 'TERMINAL';
+            position: absolute;
+            top: 5px;
+            right: 15px;
+            font-size: 10px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+        }
+
+        /* Tiled Layout */
+        .tiled-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+        }
+
+        .tile {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .tile i {
+            font-size: 40px;
+            color: var(--secondary-accent);
+            margin-bottom: 20px;
+        }
+
+        .tile h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .tile p {
+            font-size: 18px;
+        }
+
+        /* Bullet List */
+        .bullet-list ul {
+            list-style: none;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+        }
+
+        .bullet-list li i {
+            position: absolute;
+            left: 0;
+            top: 6px;
+            color: var(--primary-accent);
+            font-size: 24px;
+        }
+
+        /* Bleed Image Layout */
+        .slide-container.bleed-image-layout {
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+
+        .bleed-text-side {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .bleed-image-side {
+            height: 720px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Special Highlights */
+        .highlight-numbers {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .number-box {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--primary-accent);
+        }
+
+        .huge-number {
+            font-size: 100px;
+            font-weight: 700;
+            color: var(--primary-accent);
+            display: block;
+        }
+
+        .number-label {
+            font-size: 24px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1">
+    <div class="content-area" style="text-align: center;">
+        <h3 style="color: var(--secondary-accent); letter-spacing: 5px; margin-bottom: 20px;">AI ENGINEERING SERIES</h3>
+        <h1>LOOP<br>ENGINEERING</h1>
+        <p style="font-size: 28px; max-width: 800px; margin: 0 auto;">Mastering Agentic Workflows: From Static Prompts to Autonomous Intelligence Loops with Hermes Agents.</p>
+    </div>
+    <div style="position: absolute; bottom: 40px; right: 60px; text-align: right;">
+        <p style="color: var(--text-dim); font-size: 16px;">AI Online Academy</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">1. The Paradigm Shift</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="bullet-list">
+                <ul>
+                    <li><i class="fa-solid fa-bolt"></i> <strong>Prompt Engineering:</strong> A single, linear instruction aiming for a one-shot perfect result. High fragility.</li>
+                    <li><i class="fa-solid fa-rotate"></i> <strong>Loop Engineering:</strong> A recursive architecture where the agent critiques and improves its own output.</li>
+                    <li><i class="fa-solid fa-brain"></i> <strong>Why it Matters:</strong> Loop Engineering yields significantly higher reliability by assuming the first output is flawed.</li>
+                </ul>
+            </div>
+            <div class="image-wrapper contain">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Linear+vs+Loop+Workflow" alt="Linear vs Loop Workflow Comparison">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">2. Anatomy of an Agent Loop</h2>
+    <div class="content-area">
+        <p style="margin-bottom: 40px;">Every autonomous loop requires five fundamental components to function without human intervention:</p>
+        <div class="tiled-content">
+            <div class="tile">
+                <i class="fa-solid fa-database"></i>
+                <h3>Context</h3>
+                <p>The "short-term memory" and current state of the task across recursive turns.</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-comment-dots"></i>
+                <h3>Feedback</h3>
+                <p>High-quality, actionable signal on what is wrong with the current iteration.</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-door-closed"></i>
+                <h3>Gates</h3>
+                <p>Verification hurdles (tests, linting, or LLM checks) before proceeding.</p>
+            </div>
+        </div>
+        <div class="tiled-content" style="margin-top: 25px; grid-template-columns: repeat(2, 1fr); max-width: 66%; margin-left: auto; margin-right: auto;">
+            <div class="tile">
+                <i class="fa-solid fa-stop-circle"></i>
+                <h3>Termination</h3>
+                <p>A clear "Definition of Done" or an exit condition to prevent infinite loops.</p>
+            </div>
+            <div class="tile">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>State Persistence</h3>
+                <p>How the agent tracks "where it is" in a multi-step execution plan.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container bleed-image-layout" id="slide4">
+    <div class="bleed-text-side">
+        <h2 class="slide-title" style="border: none; padding: 0;">3. Context Management</h2>
+        <p>In Loop Engineering, context isn't just the prompt; it's the <strong>State across turns</strong>.</p>
+        <div class="bullet-list" style="margin-top: 20px;">
+            <ul>
+                <li><i class="fa-solid fa-check"></i> <strong>Turn Compression:</strong> Summarizing previous errors to fit in token windows.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Tool State:</strong> Keeping track of modified files or API responses.</li>
+                <li><i class="fa-solid fa-check"></i> <strong>Environment Hooks:</strong> Real-time data from the OS or terminal.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="https://placehold.co/800x800/1e293b/3b82f6?text=Digital+Context+Stream" alt="Digital Context Stream">
+    </div>
+</div>
+
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">4. Feedback Quality</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Digital+Feedback+Loop" alt="Digital Feedback Loop">
+            </div>
+            <div>
+                <p>The loop is only as strong as its <strong>Feedback Signal</strong>. Generic "Fix this" prompts fail. Loop Engineering uses <strong>Adversarial Feedback</strong>:</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-bug"></i> <strong>Traceback Analysis:</strong> Passing raw compiler errors back to the agent.</li>
+                        <li><i class="fa-solid fa-shield-halved"></i> <strong>Verifier Critique:</strong> A separate LLM acts as a "Senior Dev" finding flaws.</li>
+                        <li><i class="fa-solid fa-flask"></i> <strong>Test-Driven Agent:</strong> Only accepting the code once tests pass 100%.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">5. Verification Gates</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p>A Gate is a non-negotiable barrier. The agent <strong>cannot</strong> exit the loop until the gate opens.</p>
+                <pre style="margin-top: 20px;">
+def verification_gate(output):
+    # Rule 1: Syntax Check
+    if not is_valid_json(output):
+        return False, "Invalid JSON"
+    
+    # Rule 2: Schema Validation
+    if "action" not in output:
+        return False, "Missing 'action'"
+        
+    return True, "Gate Passed"
+                </pre>
+            </div>
+            <div class="image-wrapper contain">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Security+Verification+Gate" alt="Security Verification Gate">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">6. Termination Conditions</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Loop+Exit+Strategy" alt="Loop Exit Strategy">
+            </div>
+            <div>
+                <p>Knowing when to stop prevents "hallucination loops" and wasted tokens. We use three types of termination:</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-flag-checkered"></i> <strong>Success Condition:</strong> "The code compiles and all tests pass."</li>
+                        <li><i class="fa-solid fa-hourglass-end"></i> <strong>Max Turns:</strong> Force-exit after 5 iterations to avoid spinning.</li>
+                        <li><i class="fa-solid fa-triangle-exclamation"></i> <strong>Entropy Guard:</strong> If feedback is repeating exactly, break and ask human.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title">7. Deterministic Loops</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <p><strong>Use Case: Code Generation & Infrastructure</strong></p>
+                <p style="margin-bottom: 20px;">In deterministic loops, success is objective. You use tools like <code>Claude Code</code> or <code>Hermes</code> to interact with the shell.</p>
+                <pre>
+# Example Deterministic Flow
+while not tests_passing:
+    agent.generate_fix()
+    result = subprocess.run(['npm', 'test'])
+    if result.returncode == 0:
+        tests_passing = True
+    else:
+        agent.ingest(result.stderr)
+                </pre>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Code+Debugging+Loop" alt="Code Debugging Loop">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title">8. Non-Deterministic Loops</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=UI+Design+Iteration" alt="UI Design Iteration">
+            </div>
+            <div>
+                <p><strong>Use Case: UI, Writing, Vibe Checks</strong></p>
+                <p>Success is subjective. There is no "test" for a beautiful UI. Instead, we use <strong>Visual Verification Loops</strong>:</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-eye"></i> <strong>Visual LLM:</strong> Passing a screenshot of the generated UI back to the agent.</li>
+                        <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Refinement Prompting:</strong> "Make this look more modern and high-end."</li>
+                        <li><i class="fa-solid fa-magnifying-glass"></i> <strong>AI Slop Detection:</strong> Analyzing if the design is generic or "AI-ish."</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide10">
+    <h2 class="slide-title">9. Adversarial Architectures</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3 style="color: var(--secondary-accent);">Builder vs. Verifier</h3>
+                <p>The most powerful loops use two different models:</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-hammer"></i> <strong>The Builder:</strong> Fast, creative model focused on generation.</li>
+                        <li><i class="fa-solid fa-scale-balanced"></i> <strong>The Verifier:</strong> Smarter, slower model focused only on finding flaws.</li>
+                        <li><i class="fa-solid fa-arrows-spin"></i> <strong>The Result:</strong> The Builder is forced to evolve until the Verifier has no more complaints.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="image-wrapper contain">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Builder+vs+Verifier" alt="Adversarial Model Interaction">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">10. Self-Evolving Skills</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="https://placehold.co/800x600/1e293b/3b82f6?text=Skill+Evolution" alt="AI Skill Self-Correction">
+            </div>
+            <div>
+                <p>Loop Engineering enables agents to <strong>learn from their failures</strong> in real-time. This is "Skill Evolution":</p>
+                <div class="bullet-list" style="margin-top: 20px;">
+                    <ul>
+                        <li><i class="fa-solid fa-book"></i> <strong>Dynamic Prompting:</strong> The agent updates its own system prompt based on loop failures.</li>
+                        <li><i class="fa-solid fa-code-branch"></i> <strong>Skill Discovery:</strong> Building new reusable functions when a pattern repeats.</li>
+                        <li><i class="fa-solid fa-rocket"></i> <strong>Hermes Always-On:</strong> Agents running continuously, refining their own codebase.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide12" style="background-image: url('https://placehold.co/1920x1080/030712/3b82f6?text=End+of+Presentation'); background-size: cover; background-position: center;">
+    <div style="background: rgba(3, 7, 18, 0.8); padding: 60px; border-radius: 20px; border: 1px solid var(--primary-accent); text-align: center; margin: auto; position: relative; z-index: 2;">
+        <h2 style="font-size: 60px; margin-bottom: 20px;">Conclusion</h2>
+        <p style="font-size: 32px; color: #fff; margin-bottom: 40px;">Stop Prompting. Start Engineering Loops.</p>
+        <div class="highlight-numbers">
+            <div class="number-box">
+                <span class="huge-number">10x</span>
+                <span class="number-label">RELIABILITY</span>
+            </div>
+            <div class="number-box">
+                <span class="huge-number">0</span>
+                <span class="number-label">SLOP</span>
+            </div>
+        </div>
+        <p style="margin-top: 40px; color: var(--text-dim);">Ready for your first Loop Engineering project?</p>
+    </div>
+</div>
+
+</body>
+</html>
