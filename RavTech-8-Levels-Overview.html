@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 8 Levels of Agentic Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b; --cyan:#00c8ff; --cyan-soft:#4dd9ff;
+    --accent:#ff7a00; --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+    --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+    --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+    --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+    --sh-lg:0 12px 40px rgba(10,31,61,.16),0 4px 12px rgba(10,31,61,.08);
+    --r:16px; --r-sm:10px;
+    --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+    --grad-soft:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 100%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;scroll-behavior:smooth}
+  body{
+    font-family:'Heebo','Rubik',system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.65;color:var(--text);background:var(--bg);
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;
+  }
+  .mono,code{font-family:'JetBrains Mono','Courier New',monospace}
+  code{background:var(--surface-2);color:var(--navy);padding:2px 7px;border-radius:5px;font-size:.86em;font-weight:600}
+
+  /* ===== i18n (EN / HE) ===== */
+  .controls{position:fixed;top:14px;right:16px;z-index:300;display:flex;gap:8px;align-items:center}
+  .fs-btn{width:38px;height:38px;border-radius:50%;background:rgba(8,22,46,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--sh-md);padding:0;transition:background .2s,transform .2s}
+  .fs-btn:hover{background:var(--blue);transform:translateY(-1px)}
+  .fs-btn svg{width:18px;height:18px}
+  .fs-btn .fs-ic-close{display:none}
+  body.is-fs .fs-btn .fs-ic-open{display:none}
+  body.is-fs .fs-btn .fs-ic-close{display:block}
+  .lang-toggle{display:flex;gap:2px;background:rgba(8,22,46,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:30px;padding:3px;box-shadow:var(--sh-md)}
+  .lang-toggle button{border:none;background:transparent;color:rgba(255,255,255,.72);font-family:'Heebo','Rubik',sans-serif;font-weight:700;font-size:12.5px;line-height:1;padding:6px 13px;border-radius:30px;cursor:pointer;transition:background .2s,color .2s}
+  .lang-toggle button.on{background:var(--cyan);color:var(--navy)}
+  [dir="rtl"] .controls{right:auto;left:16px}
+  .t-he{display:none}
+  body.he-mode .t-en{display:none}
+  body.he-mode .t-he{display:inline}
+  .stage,.stair-wrap{direction:ltr}
+  .shift{direction:ltr}
+  body.he-mode .shift-card{direction:rtl}
+  body.he-mode .stage-cap{direction:rtl}
+  [dir="rtl"] code,[dir="rtl"] .mono,[dir="rtl"] .a2-mono{direction:ltr;unicode-bidi:isolate}
+  body.he-mode{font-family:'Heebo','Rubik','Arial Hebrew',sans-serif}
+  h1,h2,h3{letter-spacing:-.4px;margin:0}
+  a{color:inherit;text-decoration:none}
+
+  /* ===== Progress + Top bar ===== */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--accent));z-index:200;transition:width .1s linear}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:150;background:rgba(8,22,46,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar-in{max-width:1180px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:11px;color:#fff}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#4dd9ff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(0,200,255,.5);flex:none}
+  .brand-name{font-size:19px;font-weight:800;line-height:1}
+  .brand-name .t{color:var(--cyan)}
+  .brand-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan-soft);font-weight:600}
+  .nav-cta{padding:9px 20px;border-radius:30px;background:var(--accent);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(255,122,0,.35);transition:transform .2s,box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,122,0,.5)}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;background:var(--grad);color:#fff;padding:92px 28px 104px;overflow:hidden;text-align:center}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 28%,rgba(0,200,255,.22) 0%,transparent 48%),radial-gradient(circle at 82% 72%,rgba(30,77,139,.45) 0%,transparent 60%);pointer-events:none}
+  .hero-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+  .hero-in{position:relative;z-index:2;max-width:920px;margin:0 auto}
+  .eyebrow{display:inline-block;padding:7px 18px;background:rgba(0,200,255,.16);border:1px solid rgba(0,200,255,.32);color:var(--cyan-soft);font-size:12.5px;font-weight:700;border-radius:30px;letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
+  .hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;font-weight:800;margin-bottom:22px}
+  .hero h1 .num{background:linear-gradient(120deg,var(--cyan) 0%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:clamp(17px,2.2vw,21px);color:rgba(255,255,255,.92);max-width:720px;margin:0 auto 38px;font-weight:400}
+  .hero-sub .hl{color:var(--cyan-soft);font-weight:800;white-space:nowrap;text-shadow:0 0 18px rgba(0,200,255,.5)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}
+  .chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:9px 18px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px)}
+  .chip b{color:var(--cyan-soft)}
+  .scrollcue{margin-top:46px;display:inline-flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.7);font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+  .scrollcue .mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.5);border-radius:13px;position:relative}
+  .scrollcue .mouse::after{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:4px;height:7px;border-radius:3px;background:var(--cyan);animation:wheel 1.5s infinite}
+  @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+  /* ===== Generic layout ===== */
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  .band{padding:88px 0}
+  .band-tint{background:linear-gradient(180deg,#fff,var(--surface-2))}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+  .h2{font-size:clamp(27px,4vw,40px);font-weight:800;line-height:1.12;margin:10px 0 14px}
+  .lead{font-size:18px;color:var(--text-soft);max-width:760px}
+  .center{text-align:center}
+  .center .lead{margin-left:auto;margin-right:auto}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  /* ===== Paradigm shift ===== */
+  .shift{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+  .shift-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px;box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+  .shift-card.old{opacity:.92}
+  .shift-card.new{border-color:rgba(0,200,255,.4);box-shadow:0 0 0 1px rgba(0,200,255,.25),var(--sh-md)}
+  .shift-card h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 14px;font-weight:700}
+  .shift-card.old h4{color:var(--text-muted)}
+  .shift-card.new h4{color:var(--blue)}
+  .shift-row{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:15.5px;font-weight:500}
+  .shift-row .ic{width:26px;height:26px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+  .old .ic{background:var(--surface-2);color:var(--text-muted)}
+  .new .ic{background:rgba(0,200,255,.15);color:var(--blue)}
+  .shift-arrow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 22px rgba(255,122,0,.4);font-weight:800}
+
+  /* ===== Staircase ===== */
+  .stair-wrap{margin-top:40px;background:var(--navy);border-radius:24px;padding:46px 30px 34px;position:relative;overflow:hidden;box-shadow:var(--sh-lg)}
+  .stair-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,122,0,.16),transparent 45%),radial-gradient(circle at 10% 90%,rgba(0,200,255,.14),transparent 45%)}
+  .stair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:300px}
+  .step{flex:1;max-width:118px;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(40px);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .55s}
+  .stair.in .step{transform:none;opacity:1}
+  .step-bar{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font-weight:800;font-size:20px;color:#fff;box-shadow:0 -2px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);position:relative}
+  .step-bar .glow{position:absolute;top:-9px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px currentColor}
+  .step-name{font-size:11px;color:rgba(255,255,255,.82);text-align:center;font-weight:600;line-height:1.25;min-height:30px}
+  .step-name b{display:block;color:#fff;font-size:11.5px}
+  .tiers{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+  .tier{display:flex;align-items:center;gap:9px;font-size:13.5px;color:rgba(255,255,255,.85);font-weight:600}
+  .tier .dot{width:13px;height:13px;border-radius:4px}
+  .climber{position:absolute;z-index:6;left:6.25%;bottom:100px;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(0,200,255,.55))}
+  .stair.climb-on .climber{animation:climb 8.4s ease-in-out .3s forwards}
+  @keyframes climb{
+    0%{opacity:0;left:6.25%;bottom:100px}
+    5%,13%{opacity:1;left:6.25%;bottom:100px}
+    23%{left:18.75%;bottom:130px}
+    35%{left:31.25%;bottom:164px}
+    47%{left:43.75%;bottom:198px}
+    59%{left:56.25%;bottom:232px}
+    71%{left:68.75%;bottom:266px}
+    83%{left:81.25%;bottom:300px}
+    96%,100%{left:93.75%;bottom:336px;opacity:1}
+  }
+  .climber .dev-bob{display:inline-block;animation:devbob 1s ease-in-out infinite}
+  @keyframes devbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  /* Loop control: section animations play once; JS replays them after a 1s pause */
+  .stage *{animation-iteration-count:1 !important}
+  .climber{animation-iteration-count:1 !important}
+
+  /* ===== Level sections ===== */
+  .level{padding:74px 0;position:relative;border-top:1px solid var(--border)}
+  .level-in{max-width:1100px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .level-copy{order:1}
+  .stage{order:2}
+  .level.flip .level-copy{order:2}
+  .level.flip .stage{order:1}
+  .level-copy{position:relative}
+  .level-badge{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:30px;margin-bottom:16px}
+  .level-num{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;opacity:.85}
+  .level h3{font-size:clamp(25px,3.5vw,34px);font-weight:800;margin-bottom:8px;line-height:1.1}
+  .level .tier-label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+  .facts{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+  .fact{display:flex;gap:13px;align-items:flex-start}
+  .fact .fic{width:34px;height:34px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--surface-2);box-shadow:var(--sh-sm)}
+  .fact .fic svg{width:18px;height:18px;stroke:var(--blue)}
+  .fact.market .fic svg{stroke:var(--accent)}
+  .a7-you .uico{stroke:#ffd9b3;flex:none;margin-right:2px}
+  .fact .ftxt{font-size:15.5px;line-height:1.5}
+  .fact .ftxt .lbl{display:block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:1px}
+  .fact.market .fic{background:rgba(255,122,0,.12)}
+  .fact.market .lbl{color:var(--accent)}
+  .watermark{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:200px;line-height:1;top:-70px;right:-10px;color:var(--surface-2);z-index:-1;user-select:none}
+
+  /* stage (animation panel) */
+  .stage{position:relative;background:var(--navy);border-radius:22px;height:340px;overflow:hidden;box-shadow:var(--sh-lg);display:flex;align-items:center;justify-content:center}
+  .stage::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.06),transparent 60%)}
+  .stage-cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.3px;z-index:5}
+  .win{position:absolute;top:14px;left:16px;display:flex;gap:6px;z-index:6}
+  .win span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+
+  /* ---- A1 typing ---- */
+  .codeline{font-family:'JetBrains Mono',monospace;font-size:16px;color:#cfe6ff;display:flex;align-items:center;flex-wrap:wrap;gap:0;max-width:80%}
+  .kw{color:#7cd6ff}.fn{color:#ffd27c}
+  .ghost{color:rgba(255,255,255,.38)}
+  .level.in .ghost{animation:ghostblink 3.2s infinite}
+  @keyframes ghostblink{0%,18%{opacity:0}30%,72%{opacity:1}84%,100%{opacity:0}}
+  .accepted{color:#7CFFB0;opacity:0}
+  .level.in .accepted{animation:accept 3.2s infinite}
+  @keyframes accept{0%,72%{opacity:0}80%,100%{opacity:1}}
+  .caret{display:inline-block;width:2px;height:20px;background:var(--cyan);margin-left:2px;animation:caret .9s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .tabkey{position:absolute;bottom:46px;right:30px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:6px 12px;opacity:0}
+  .level.in .tabkey{animation:tabpress 3.2s infinite}
+  @keyframes tabpress{0%,60%{opacity:0;transform:scale(1)}70%{opacity:1;transform:scale(.9)}78%{opacity:1;transform:scale(1)}90%,100%{opacity:0}}
+
+  /* ---- A2 Agent IDE (chat + results) ---- */
+  .a2{width:88%;display:flex;flex-direction:column;gap:8px;font-family:'Heebo',sans-serif}
+  .a2-msg{max-width:86%;padding:8px 12px;border-radius:13px;font-size:12.5px;line-height:1.4;opacity:0;transform:translateY(8px)}
+  .a2-user{align-self:flex-end;background:rgba(255,122,0,.16);border:1px solid rgba(255,122,0,.4);color:#ffe0c2;border-bottom-right-radius:4px}
+  .a2-agent{align-self:flex-start;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);color:#dff4ff;border-bottom-left-radius:4px}
+  .a2-result{align-self:flex-start;background:rgba(43,189,126,.15);border:1px solid rgba(43,189,126,.5);color:#bff3d8;border-bottom-left-radius:4px;font-weight:700}
+  .a2-mono{font-family:'JetBrains Mono',monospace;color:#fff}
+  .level.in .a2-user{animation:a2in .5s .3s forwards}
+  .level.in .a2-agent{animation:a2in .5s 1.1s forwards}
+  .level.in .a2-result{animation:a2in .5s 3.5s forwards}
+  @keyframes a2in{to{opacity:1;transform:none}}
+  .a2-typing{display:inline-flex;gap:3px;margin-left:7px;vertical-align:middle}
+  .a2-typing i{width:5px;height:5px;border-radius:50%;background:#7fd2ff}
+  .level.in .a2-typing i{animation:a2ty 1.1s infinite}
+  .level.in .a2-typing i:nth-child(2){animation-delay:.18s}
+  .level.in .a2-typing i:nth-child(3){animation-delay:.36s}
+  @keyframes a2ty{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .a2-files{align-self:flex-start;width:82%;display:flex;flex-direction:column;gap:6px;margin:2px 0}
+  .a2-file{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:7px 11px;color:#cfe0f5;font-family:'JetBrains Mono',monospace;font-size:11.5px;opacity:0;transform:translateX(-8px)}
+  .a2-edit{margin-left:auto;font-size:8.5px;color:#7CFFB0;font-weight:700;letter-spacing:.3px;opacity:0;font-family:'Heebo',sans-serif}
+  .level.in .a2-file{animation:a2fin .45s forwards}
+  .level.in .a2-file:nth-child(1){animation-delay:1.8s}
+  .level.in .a2-file:nth-child(2){animation-delay:2.2s}
+  .level.in .a2-file:nth-child(3){animation-delay:2.6s}
+  @keyframes a2fin{to{opacity:1;transform:none}}
+  .level.in .a2-file:nth-child(1) .a2-edit{animation:a2ein .3s 2.1s forwards}
+  .level.in .a2-file:nth-child(2) .a2-edit{animation:a2ein .3s 2.5s forwards}
+  .level.in .a2-file:nth-child(3) .a2-edit{animation:a2ein .3s 2.9s forwards}
+  @keyframes a2ein{to{opacity:1}}
+
+  /* ---- A3 Context Engineering (context window) ---- */
+  .a3{position:relative;width:94%;height:72%;font-family:'Heebo',sans-serif}
+  .a3-repo{position:absolute;left:0;top:0;bottom:0;width:27%;border-radius:10px;background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.14);padding:22px 7px 7px;display:flex;flex-direction:column;gap:5px}
+  .a3-repo .rl{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:8px;color:#7c8aa3;font-weight:700;line-height:1.3}
+  .a3-repo .rf{height:6px;border-radius:2px;background:rgba(255,255,255,.06)}
+  .a3-win{position:absolute;right:0;top:0;bottom:0;width:67%;border-radius:12px;border:2px solid var(--cyan);background:rgba(0,200,255,.06);padding:9px 12px;display:flex;flex-direction:column}
+  .level.in .a3-win{animation:a3glow 5s ease-in-out infinite}
+  @keyframes a3glow{0%,100%{box-shadow:inset 0 0 24px rgba(0,200,255,.08)}80%{box-shadow:inset 0 0 30px rgba(0,200,255,.2)}}
+  .a3-win .wt{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;font-weight:800;letter-spacing:.6px;color:#bfe9ff;text-transform:uppercase}
+  .a3-win .wt span{font-size:8px;color:#9fc7e8;font-family:'JetBrains Mono',monospace;letter-spacing:0;text-transform:none}
+  .a3-meter{height:8px;border-radius:5px;background:rgba(255,255,255,.1);margin:7px 0 9px;overflow:hidden}
+  .a3-meter i{display:block;height:100%;width:6%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:5px}
+  .level.in .a3-meter i{animation:a3fill 5s ease-in-out infinite}
+  @keyframes a3fill{0%{width:6%}28%{width:32%}52%{width:54%}78%,100%{width:72%}}
+  .a3-item{display:flex;align-items:center;gap:7px;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.32);border-radius:8px;padding:6px 9px;font-size:10px;color:#dff4ff;font-family:'JetBrains Mono',monospace;margin:4px 0;opacity:0;transform:translateX(-26px)}
+  .a3-item .pin{width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none}
+  .level.in .a3-item{animation:a3in .55s forwards}
+  @keyframes a3in{to{opacity:1;transform:none}}
+  .a3-note{margin-top:auto;font-size:8px;color:#8aa0bd;font-style:italic}
+
+  /* ---- A4 Compounding (cycle + results) ---- */
+  .a4{position:relative;width:100%;height:100%;font-family:'Heebo',sans-serif}
+  .a4-ring{position:absolute;left:4%;top:50%;transform:translateY(-50%);width:200px;height:200px}
+  .a4-ring svg{position:absolute;inset:0;width:100%;height:100%}
+  .a4-node{position:absolute;width:72px;height:54px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#dbe9fb;font-size:11px;font-weight:700;text-align:center;font-family:'JetBrains Mono',monospace}
+  .a4-node .nlbl{font-size:8px;opacity:.65;font-weight:600;font-family:'Heebo',sans-serif}
+  .a4-top{top:-6px;left:50%;transform:translateX(-50%)}
+  .a4-right{right:-12px;top:50%;transform:translateY(-50%)}
+  .a4-bottom{bottom:-6px;left:50%;transform:translateX(-50%)}
+  .a4-left{left:-12px;top:50%;transform:translateY(-50%)}
+  .level.in .a4-top{animation:a4on 4s infinite}
+  .level.in .a4-right{animation:a4on 4s infinite 1s}
+  .level.in .a4-bottom{animation:a4on 4s infinite 2s}
+  .level.in .a4-left{animation:a4on 4s infinite 3s}
+  @keyframes a4on{0%,18%{background:rgba(0,200,255,.2);border-color:var(--cyan);color:#fff;box-shadow:0 0 18px rgba(0,200,255,.45)}30%,100%{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#dbe9fb;box-shadow:none}}
+  .a4-dot{offset-path:path('M100,8 A92,92 0 0,1 192,100 A92,92 0 0,1 100,192 A92,92 0 0,1 8,100 A92,92 0 0,1 100,8');r:6;fill:var(--cyan)}
+  .level.in .a4-dot{animation:orbit 4s linear infinite}
+  @keyframes orbit{to{offset-distance:100%}}
+  .a4-res{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:148px}
+  .a4-res .rt{font-size:9px;font-weight:800;letter-spacing:.5px;color:#7fd2ff;text-transform:uppercase;margin-bottom:14px;text-align:center}
+  .a4-bars{display:flex;align-items:flex-end;gap:10px;height:128px;justify-content:center}
+  .a4-bars .b{width:20px;border-radius:5px 5px 0 0;background:linear-gradient(var(--cyan),var(--blue));height:10px;position:relative}
+  .a4-bars .b::after{content:attr(data-n);position:absolute;top:-13px;left:0;right:0;text-align:center;font-size:7.5px;color:#9fc7e8;font-family:'JetBrains Mono',monospace}
+  .level.in .a4-bars .b{animation:a4bar 4s ease-out infinite}
+  @keyframes a4bar{0%,6%{height:10px}40%{height:var(--h)}94%{height:var(--h)}100%{height:10px}}
+  .a4-cap2{position:absolute;right:5%;bottom:7%;width:148px;text-align:center;font-size:8px;color:#8aa0bd;font-style:italic}
+
+  /* ---- A5 MCP (top band) + Skills (bottom band) ---- */
+  .a5{position:relative;width:100%;height:100%;font-family:'Heebo',sans-serif}
+  @keyframes dash{to{stroke-dashoffset:-20}}
+  .a5-div{position:absolute;left:5%;right:5%;top:49%;height:1px;background:rgba(255,255,255,.12)}
+  .a5b{position:absolute;left:4%;right:4%;height:42%}
+  .a5b.top{top:4%}
+  .a5b.bot{top:52%}
+  .a5-bh{position:absolute;top:0;left:2px;font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7fd2ff}
+  .a5-bh.sk{color:#ffc878}
+  .a5-track{position:absolute;left:13%;width:74%;top:62%;height:2px;background:rgba(0,200,255,.16)}
+  .a5n{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-family:'JetBrains Mono',monospace;font-weight:700;z-index:2}
+  .a5n .tag{font-size:7.5px;font-weight:700;color:#7fd2ff;letter-spacing:.4px;font-family:'Heebo',sans-serif}
+  .a5-agent2{width:78px;height:50px;font-size:11px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 16px rgba(0,200,255,.4)}
+  .a5-agent2 small{font-size:7px;font-weight:600;opacity:.85;font-family:'Heebo',sans-serif}
+  .a5-srv2{width:106px;height:46px;font-size:11px;color:#dbe9fb;background:rgba(255,255,255,.07);border:1px solid var(--cyan)}
+  .a5-ext2{width:62px;height:36px;font-size:10px;color:#aebfd6;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.3)}
+  .a5-lbl2{position:absolute;transform:translate(-50%,-50%);font-size:8px;font-weight:700;color:#bfe4ff;white-space:nowrap;font-family:'JetBrains Mono',monospace;z-index:3}
+  .a5-dot2{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;z-index:4;opacity:0}
+  .a5-call2{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .a5-res2{background:#2bbd7e;box-shadow:0 0 10px #2bbd7e}
+  .level.in .a5-call2{animation:a5call2 3.4s ease-in-out infinite}
+  .level.in .a5-res2{animation:a5res2 3.4s ease-in-out infinite}
+  @keyframes a5call2{0%{left:13%;opacity:0}6%{opacity:1}42%{left:50%}74%{left:87%;opacity:1}82%{opacity:0}100%{opacity:0;left:87%}}
+  @keyframes a5res2{0%,52%{left:87%;opacity:0}58%{opacity:1}80%{left:50%}96%{left:13%;opacity:1}100%{opacity:0}}
+  .level.in .a5b.top .a5-srv2{animation:a5pulse2 3.4s infinite .8s}
+  .level.in .a5b.top .a5-ext2{animation:a5pulse2 3.4s infinite 1.4s}
+  @keyframes a5pulse2{0%,60%,100%{box-shadow:none}26%{box-shadow:0 0 14px rgba(0,200,255,.5)}}
+  .a5-skl{position:absolute;transform:translate(-50%,-50%);width:92px;border-radius:8px;background:rgba(8,22,46,.85);border:1px solid rgba(255,200,120,.45);padding:6px 8px;color:#ffd9a8;font-size:8px;line-height:1.5;z-index:2;text-align:left}
+  .a5-skl b{color:#fff;font-size:9.5px;font-family:'JetBrains Mono',monospace}
+  .a5-steps{position:absolute;transform:translate(-50%,-50%);width:118px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);padding:6px 8px;z-index:2}
+  .a5-steps .sh{font-size:8px;font-weight:800;color:#ffc878;margin-bottom:3px;font-family:'JetBrains Mono',monospace}
+  .a5-step{display:flex;align-items:center;gap:5px;font-size:8.5px;color:#cfe0f5;margin:2px 0;font-weight:600}
+  .a5-step .sb{width:11px;height:11px;border-radius:3px;border:1.4px solid #7c8aa3;flex:none;display:flex;align-items:center;justify-content:center}
+  .level.in .a5-step .sb{animation:a5tick2 3.4s infinite}
+  @keyframes a5tick2{0%,34%{background:transparent;border-color:#7c8aa3}48%{background:#2bbd7e;border-color:#2bbd7e}94%{background:#2bbd7e;border-color:#2bbd7e}100%{background:transparent;border-color:#7c8aa3}}
+  .a5-schk{opacity:0}
+  .level.in .a5-schk{animation:a5schk2 3.4s infinite}
+  @keyframes a5schk2{0%,36%{opacity:0}50%{opacity:1}94%{opacity:1}100%{opacity:0}}
+  .a5-load{position:absolute;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#ffc878;box-shadow:0 0 10px #ffc878;z-index:4;opacity:0}
+  .level.in .a5-load{animation:a5load2 3.4s ease-in-out infinite}
+  @keyframes a5load2{0%{left:15%;opacity:0}10%{opacity:1}46%{left:44%;opacity:1}54%{opacity:0}100%{opacity:0;left:44%}}
+
+  /* ---- A6 Harness ---- */
+  .a6{position:relative;width:100%;height:100%;font-family:'JetBrains Mono',monospace}
+  .a6 .rail{position:absolute;inset:0;width:100%;height:100%}
+  .a6 .rail line{stroke:rgba(255,255,255,.16);stroke-width:2}
+  .a6-t{position:absolute;left:50%;top:5%;transform:translateX(-50%);font-size:10.5px;font-weight:700;letter-spacing:1.2px;color:#9fc7e8;text-transform:uppercase;font-family:'Heebo',sans-serif}
+  .a6-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+  .a6-agent{width:80px;height:66px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--navy));border:1px solid rgba(0,200,255,.3);color:#fff;font-weight:800;font-size:12px;z-index:3}
+  .a6-agent small{font-size:8px;opacity:.8;font-weight:600}
+  .a6gate{width:64px;height:58px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#cfe0f5;font-size:9.5px;font-weight:700;padding:0 3px;z-index:2}
+  .level.in .a6gate{animation:a6lit 6s infinite}
+  .level.in .a6gate.g2{animation-delay:.18s}
+  .level.in .a6gate.g3{animation-delay:.36s}
+  .level.in .a6gate.g4{animation-delay:.54s}
+  @keyframes a6lit{0%,3%,22%,100%{border-color:rgba(255,255,255,.16);box-shadow:none}11%{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,200,255,.45)}}
+  .a6-commit{width:72px;height:58px;border-radius:10px;background:rgba(43,189,126,.14);border:1px solid rgba(43,189,126,.5);color:#bff3d8;font-size:9.5px;font-weight:700;z-index:2}
+  .level.in .a6-commit{animation:a6commit 6s infinite}
+  @keyframes a6commit{0%,30%,46%,100%{box-shadow:none}38%{box-shadow:0 0 20px rgba(43,189,126,.6)}}
+  .a6-tok{position:absolute;top:46.9%;transform:translate(-50%,-50%);padding:3px 9px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap;z-index:4;opacity:0}
+  .a6-safe{background:#2bbd7e;color:#06351f}
+  .a6-danger{background:#ff5a5a;color:#3a0a0a}
+  .level.in .a6-safe{animation:a6safe 6s ease-in-out infinite}
+  .level.in .a6-danger{animation:a6danger 6s ease-in-out infinite}
+  @keyframes a6safe{0%{left:10.8%;opacity:0}3%{opacity:1}38%{left:90.8%;opacity:1}43%{opacity:0}100%{opacity:0;left:90.8%}}
+  @keyframes a6danger{0%,48%{left:10.8%;opacity:0}52%{opacity:1}63%{left:29.2%}70%{left:29.2%}79%{left:16%;opacity:1}85%{opacity:0}100%{opacity:0;left:16%}}
+  .a6-x{position:absolute;left:29.2%;top:46.9%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:3px solid #ff5a5a;color:#ff5a5a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;z-index:5;opacity:0}
+  .level.in .a6-x{animation:a6x 6s infinite}
+  @keyframes a6x{0%,58%{opacity:0;transform:translate(-50%,-50%) scale(.5)}64%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}76%{opacity:1;transform:translate(-50%,-50%) scale(1)}82%{opacity:0}100%{opacity:0}}
+  .a6-hooks{position:absolute;left:29.2%;top:71%;transform:translateX(-50%);font-size:8.5px;color:#8aa0bd;white-space:nowrap;font-family:'Heebo',sans-serif}
+  .a6-cost{position:absolute;left:50%;top:80%;transform:translateX(-50%);font-size:9px;color:#8aa0bd;white-space:nowrap}
+
+  /* ---- A7 Background Agents & Dynamic Workflows ---- */
+  .a7{position:relative;width:100%;height:100%;font-family:'JetBrains Mono',monospace}
+  .a7 .wf{position:absolute;inset:0;width:100%;height:100%}
+  .a7 .wf line{stroke:rgba(0,200,255,.3);stroke-width:1.5;stroke-dasharray:4 4}
+  .level.in .a7 .wf line{animation:dash 1s linear infinite}
+  .a7-feat{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.38);border-radius:20px;padding:4px 11px;font-size:10px;font-weight:700;color:#bfe9ff;z-index:5;font-family:'Heebo',sans-serif;white-space:nowrap}
+  .a7-feat .lv{background:var(--cyan);color:#04243a;border-radius:10px;padding:1px 6px;font-size:8.5px;font-weight:800}
+  .a7-you{position:absolute;right:4%;top:6%;display:flex;align-items:center;gap:6px;background:rgba(255,122,0,.14);border:1px solid rgba(255,122,0,.35);border-radius:20px;padding:4px 10px;font-size:9.5px;font-weight:600;color:#ffd9b3;z-index:5;font-family:'Heebo',sans-serif}
+  .a7-you .lvd{width:7px;height:7px;border-radius:50%;background:#ff9d40}
+  .level.in .a7-you .lvd{animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.3}}
+  .a7-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:10px;font-size:10px;font-weight:700;color:#dbe9fb;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);opacity:0}
+  .level.in .a7-node{animation:a7pop .5s forwards}
+  .level.in .a7-node.n2{animation-delay:.4s}
+  .level.in .a7-node.n3,.level.in .a7-node.n4{animation-delay:.7s}
+  .level.in .a7-node.n5{animation-delay:1s}
+  @keyframes a7pop{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .a7-goal{width:78px;height:46px;background:linear-gradient(135deg,var(--accent),#ff9d40);color:#fff;border:none}
+  .a7-step{width:78px;height:44px}
+  .a7-par{width:90px;height:50px;background:rgba(0,200,255,.14);border-color:var(--cyan)}
+  .a7-par small{font-size:8px;opacity:.85;font-weight:600;color:#9fe0ff}
+  .a7-done{width:74px;height:46px;background:rgba(43,189,126,.16);border-color:#2bbd7e;color:#bff3d8}
+  .level.in .a7-done{animation:a7pop .5s 1.3s forwards,a7glow 5s infinite}
+  @keyframes a7glow{0%,74%,100%{box-shadow:none}82%{box-shadow:0 0 18px rgba(43,189,126,.6)}}
+  .a7-run{position:absolute;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--cyan);z-index:4;opacity:0}
+  .level.in .a7-runA{animation:a7runA 5s ease-in-out infinite}
+  .level.in .a7-runB{animation:a7runB 5s ease-in-out infinite}
+  @keyframes a7runA{0%{left:10.8%;top:53.1%;opacity:0}6%{opacity:1}18%{left:29.2%;top:53.1%}40%{left:53.1%;top:33.75%}62%{left:75%;top:53.1%}80%{left:91.7%;top:53.1%;opacity:1}90%{opacity:0}100%{opacity:0;left:91.7%;top:53.1%}}
+  @keyframes a7runB{0%,18%{left:29.2%;top:53.1%;opacity:0}24%{opacity:1}42%{left:53.1%;top:72.5%}62%{left:75%;top:53.1%;opacity:1}68%{opacity:0}100%{opacity:0;left:75%;top:53.1%}}
+
+  /* ---- A8 Agent Teams ---- */
+  .a8{position:relative;width:100%;height:100%;font-family:'Heebo',sans-serif}
+  .a8 .mesh{position:absolute;inset:0;width:100%;height:100%}
+  .a8 .mesh line{stroke:rgba(0,200,255,.25);stroke-width:1.5}
+  .a8 .mesh line.rw{stroke:rgba(43,189,126,.4);stroke-dasharray:4 4}
+  .level.in .a8 .mesh line.rw{animation:dash 1s linear infinite}
+  .a8-feat{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(255,122,0,.16);border:1px solid rgba(255,122,0,.42);border-radius:20px;padding:4px 10px;font-size:10px;font-weight:700;color:#ffd9b3;z-index:6;white-space:nowrap}
+  .a8-feat .lv{background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;font-size:8.5px;font-weight:800}
+  .a8-ag{position:absolute;transform:translate(-50%,-50%);width:62px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#dff4ff;background:rgba(0,200,255,.14);border:1px solid var(--cyan);z-index:3;text-align:center}
+  .a8-lead{background:linear-gradient(135deg,var(--accent),#ff9d40);border:none;color:#fff}
+  .level.in .a8-ag{animation:teampulse 2.6s infinite}
+  @keyframes teampulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+  .a8-msg{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px var(--cyan);z-index:4;opacity:0}
+  .a8-write{background:#2bbd7e;box-shadow:0 0 8px #2bbd7e}
+  .level.in .a8-m1{animation:a8m1 3s linear infinite}
+  .level.in .a8-m2{animation:a8m2 3.6s linear infinite}
+  .level.in .a8-m3{animation:a8m3 2.7s linear infinite}
+  .level.in .a8-write{animation:a8write 2.4s linear infinite}
+  @keyframes a8m1{0%{left:16.25%;top:20.6%;opacity:0}12%{opacity:1}50%{left:24.6%;top:49.4%}88%{opacity:1}100%{left:16.25%;top:20.6%;opacity:0}}
+  @keyframes a8m2{0%{left:8.3%;top:49.4%;opacity:0}12%{opacity:1}50%{left:24.6%;top:49.4%}88%{opacity:1}100%{left:8.3%;top:49.4%;opacity:0}}
+  @keyframes a8m3{0%{left:24.6%;top:49.4%;opacity:0}12%{opacity:1}50%{left:16.25%;top:78.1%}88%{opacity:1}100%{left:24.6%;top:49.4%;opacity:0}}
+  @keyframes a8write{0%{left:24.6%;top:49.4%;opacity:0}20%{opacity:1}60%{left:42%;top:50%}100%{left:42%;top:50%;opacity:0}}
+  .a8-board{position:absolute;left:43%;top:15%;width:54%;height:74%;border-radius:12px;background:rgba(8,22,46,.72);border:1px solid rgba(255,255,255,.14);padding:9px 11px;z-index:3;text-align:left}
+  .a8-board h5{margin:0 0 7px;font-size:10.5px;color:#fff;font-weight:800;letter-spacing:.3px}
+  .a8-task{display:flex;align-items:center;gap:7px;font-size:9.5px;color:#cfe0f5;margin:6px 0;font-weight:600}
+  .a8-box{width:13px;height:13px;border-radius:4px;border:1.5px solid #7c8aa3;flex:none;display:flex;align-items:center;justify-content:center}
+  .level.in .a8-box{animation:a8tick 5s infinite}
+  @keyframes a8tick{0%,6%{background:transparent;border-color:#7c8aa3}14%{background:#2bbd7e;border-color:#2bbd7e}90%{background:#2bbd7e;border-color:#2bbd7e}100%{background:transparent;border-color:#7c8aa3}}
+  .a8-chk{opacity:0}
+  .level.in .a8-chk{animation:a8chk 5s infinite}
+  @keyframes a8chk{0%,8%{opacity:0;transform:scale(.4)}16%{opacity:1;transform:scale(1)}90%{opacity:1}100%{opacity:0}}
+  .a8-own{width:9px;height:9px;border-radius:50%;flex:none;margin-left:auto}
+
+  /* ===== Session map ===== */
+  .sessions{display:flex;flex-direction:column;gap:16px;margin-top:38px}
+  .sess{display:grid;grid-template-columns:88px 1fr auto;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 26px;box-shadow:var(--sh-sm);transition:transform .25s,box-shadow .25s;border-left:5px solid var(--blue)}
+  .sess:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+  .sess-no{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--grad-soft);color:#fff;border-radius:12px;padding:12px 0;line-height:1}
+  .sess-no .s{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8}
+  .sess-no .n{font-size:30px;font-weight:800}
+  .sess-body h4{font-size:18px;font-weight:800;margin:0 0 4px}
+  .sess-body p{margin:0;color:var(--text-soft);font-size:14.5px}
+  .sess-levels{display:flex;flex-direction:column;gap:7px;align-items:flex-end}
+  .lv-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .lv-pill{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;border-radius:7px;padding:5px 10px;white-space:nowrap}
+  .sess-tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)}
+
+  /* ===== CTA ===== */
+  .cta{position:relative;background:var(--grad);color:#fff;text-align:center;padding:90px 28px;overflow:hidden}
+  .cta::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,122,0,.25),transparent 55%)}
+  .cta-in{position:relative;z-index:2;max-width:680px;margin:0 auto}
+  .cta h2{font-size:clamp(28px,4.5vw,44px);font-weight:800;margin-bottom:16px}
+  .cta p{font-size:18px;color:rgba(255,255,255,.9);margin-bottom:34px}
+  .cta-btn{display:inline-flex;align-items:center;gap:11px;padding:17px 42px;border-radius:40px;background:var(--accent);color:#fff;font-weight:800;font-size:18px;box-shadow:0 12px 34px rgba(255,122,0,.45);transition:transform .2s,box-shadow .2s}
+  .cta-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 44px rgba(255,122,0,.6)}
+  .cta-meta{margin-top:22px;font-size:14px;color:rgba(255,255,255,.75)}
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.6);text-align:center;padding:26px;font-size:13px}
+  footer .t{color:var(--cyan)}
+
+  /* ===== Responsive ===== */
+  @media(max-width:860px){
+    .level-in{grid-template-columns:1fr;gap:30px}
+    .stage{order:-1 !important}
+    .stage{order:-1;height:300px}
+    .stage .a5,.stage .a6,.stage .a7,.stage .a8{transform:scale(.88);transform-origin:center}
+    .a7-you{display:none}
+    .a7-feat{font-size:9px;padding:3px 9px}
+    .shift{grid-template-columns:1fr;gap:30px}
+    .shift-arrow{transform:translate(-50%,-50%) rotate(90deg)}
+    .stair{gap:5px;min-height:230px}
+    .step-bar{font-size:15px}.step-name{font-size:9px}.step-name b{font-size:9.5px}
+    .watermark{font-size:120px;top:-30px}
+    .sess{grid-template-columns:64px 1fr;gap:14px;padding:18px}
+    .sess-levels{grid-column:1/-1;align-items:flex-start;margin-top:6px}
+    .lv-pills{justify-content:flex-start}
+    .sess-no .n{font-size:24px}
+    .topbar-in{padding:10px 18px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}.step{opacity:1;transform:none}
+    .a2-file,.a5-tool{opacity:1;transform:none}
+    .ghost{opacity:1}.a7-fill{width:80%}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="controls">
+  <button type="button" class="fs-btn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen">
+    <svg class="fs-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    <svg class="fs-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3a2 2 0 0 0 2-2V3M16 3v3a2 2 0 0 0 2 2h3M21 16h-3a2 2 0 0 0-2 2v3M8 21v-3a2 2 0 0 0-2-2H3"/></svg>
+  </button>
+  <div class="lang-toggle" id="langToggle" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="he">עברית</button>
+  </div>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <svg class="hero-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+    <g stroke="rgba(255,255,255,.18)" stroke-width="1">
+      <line x1="120" y1="120" x2="320" y2="220"/><line x1="320" y1="220" x2="520" y2="120"/>
+      <line x1="520" y1="120" x2="760" y2="260"/><line x1="760" y1="260" x2="980" y2="160"/>
+      <line x1="320" y1="220" x2="420" y2="420"/><line x1="760" y1="260" x2="640" y2="450"/>
+      <line x1="980" y1="160" x2="1080" y2="360"/>
+    </g>
+    <g fill="#4dd9ff">
+      <circle cx="120" cy="120" r="5"><animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="320" cy="220" r="6"><animate attributeName="opacity" values="1;0.4;1" dur="3.5s" repeatCount="indefinite"/></circle>
+      <circle cx="520" cy="120" r="5"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="760" cy="260" r="7"><animate attributeName="opacity" values="1;0.5;1" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="980" cy="160" r="5"><animate attributeName="opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/></circle>
+      <circle cx="420" cy="420" r="5"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.9s" repeatCount="indefinite"/></circle>
+      <circle cx="640" cy="450" r="5"><animate attributeName="opacity" values="1;0.5;1" dur="3.6s" repeatCount="indefinite"/></circle>
+      <circle cx="1080" cy="360" r="5"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.1s" repeatCount="indefinite"/></circle>
+    </g>
+  </svg>
+  <div class="hero-in">
+    <span class="eyebrow"><span class="t-en">The Agentic Engineering Maturity Model</span><span class="t-he">מודל הבַּשְלוּת של Agentic Engineering</span></span>
+    <h1><span class="t-en">The <span class="num">8 Levels</span><br>of Agentic Engineering</span><span class="t-he"><span class="num">שמונה רמות</span><br>של Agentic Engineering</span></h1>
+    <p class="hero-sub"><span class="t-en">A capability ladder that takes you from <b class="hl">"I use AI"</b> to <b class="hl">"I engineer with AI."</b> Here's exactly what you'll master — level by level — and why each one matters for the work you'll be doing next.</span><span class="t-he">סולם יכולות שמוביל אתכם מ<b class="hl">"אני משתמש ב‑AI"</b> אל <b class="hl">"אני מהנדס עם AI".</b> הנה בדיוק מה תשלטו בו — רמה אחר רמה — ולמה כל אחת חשובה לעבודה הבאה שלכם.</span></p>
+    <div class="hero-meta">
+      <span class="chip"><span class="t-en"><b>8</b> capability levels</span><span class="t-he"><b>8</b> רמות יכולת</span></span>
+      <span class="chip"><span class="t-en"><b>5</b> live, hands-on sessions</span><span class="t-he"><b>5</b> מפגשים חיים ומעשיים</span></span>
+      <span class="chip"><span class="t-en">Built on <b>Claude Code</b></span><span class="t-he">מבוסס על <b>Claude Code</b></span></span>    </div>
+    <div class="scrollcue"><span class="mouse"></span><span class="t-en">Scroll to climb</span><span class="t-he">גללו כדי לטפס</span></div>
+  </div>
+</section>
+
+<!-- ===== Paradigm shift ===== -->
+<section class="band">
+  <div class="wrap center">
+    <div class="reveal"><span class="kicker"><span class="t-en">First, the shift</span><span class="t-he">ראשית — השינוי</span></span>
+    <h2 class="h2"><span class="t-en">It's not autocomplete anymore</span><span class="t-he">זו כבר לא רק השלמה אוטומטית</span></h2>
+    <p class="lead"><span class="t-en">Agentic engineering means building software with an AI that can <b>plan, decide, act, and self-correct</b> — a runtime peer, not a tool you poke once per keystroke. The 8 levels are tiers of capability you <b>grow into</b>, not products you buy. Here's the shift the whole course is built around:</span><span class="t-he">Agentic Engineering פירושה בניית תוכנה יחד עם AI שיודע <b>לתכנן, להחליט, לפעול ולתקן את עצמו</b> — שותף ריצה, לא כלי שמפעילים פעם בכל הקלדה. שמונה הרמות הן דרגות יכולת ש<b>גדלים לתוכן</b>, לא מוצרים שקונים. הנה השינוי שסביבו בנוי כל הקורס:</span></p></div>
+    <div class="shift">
+      <div class="shift-card old reveal d1">
+        <h4><span class="t-en">Yesterday — AI as assistant</span><span class="t-he">אתמול — AI כעוזר</span></h4>
+        <div class="shift-row"><span class="ic">›</span> <span class="t-en">AI suggests, you write every line</span><span class="t-he">ה‑AI מציע, אתם כותבים כל שורה</span></div>
+        <div class="shift-row"><span class="ic">›</span> <span class="t-en">Single file, one prompt at a time</span><span class="t-he">קובץ בודד, פרומפט אחד בכל פעם</span></div>
+        <div class="shift-row"><span class="ic">›</span> <span class="t-en">No memory, no tools</span><span class="t-he">בלי זיכרון, בלי כלים</span></div>
+        <div class="shift-row"><span class="ic">›</span> <span class="t-en">You're in the <b>inner</b> loop</span><span class="t-he">אתם בלולאה <b>הפנימית</b></span></div>
+      </div>
+      <div class="shift-card new reveal d2">
+        <h4><span class="t-en">Today — AI as runtime peer</span><span class="t-he">היום — AI כשותף ריצה</span></h4>
+        <div class="shift-row"><span class="ic">✓</span> <span class="t-en">AI writes, you review &amp; direct</span><span class="t-he">ה‑AI כותב, אתם בודקים ומכוונים</span></div>
+        <div class="shift-row"><span class="ic">✓</span> <span class="t-en">Repo-wide, multi-step execution</span><span class="t-he">ביצוע רב‑שלבי על פני כל הריפו</span></div>
+        <div class="shift-row"><span class="ic">✓</span> <span class="t-en">Persistent context, real tools</span><span class="t-he">הקשר מתמשך, כלים אמיתיים</span></div>
+        <div class="shift-row"><span class="ic">✓</span> <span class="t-en">You move to the <b>outer</b> loop</span><span class="t-he">אתם עוברים ללולאה <b>החיצונית</b></span></div>
+      </div>
+      <div class="shift-arrow" aria-hidden="true">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Staircase overview ===== -->
+<section class="band band-tint">
+  <div class="wrap center">
+    <div class="reveal"><span class="kicker"><span class="t-en">The whole journey</span><span class="t-he">המסע כולו</span></span>
+    <h2 class="h2"><span class="t-en">Eight levels, one staircase</span><span class="t-he">שמונה רמות, גרם מדרגות אחד</span></h2>
+    <p class="lead"><span class="t-en">Each level is a rung — skipping ahead is the classic failure mode (chasing autonomous agents with no context or harness underneath). We climb in order, foundation first.</span><span class="t-he">כל רמה היא שלב — דילוג קדימה הוא הכשל הקלאסי (רדיפה אחרי סוכנים אוטונומיים בלי הקשר או רתמה מתחת). מטפסים לפי הסדר, היסוד קודם.</span></p></div>
+    <div class="stair-wrap reveal">
+      <div class="stair" id="stair">
+        <div class="climber" aria-hidden="true"><span class="dev-bob"><svg viewBox="0 0 30 38" width="35" height="44" fill="none"><circle cx="15" cy="6.5" r="5" fill="#fff"/><path d="M6.5 33V25c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5v8z" fill="#00c8ff"/><rect x="11.2" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="15.6" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="7.4" y="21.5" width="15.2" height="8.4" rx="1.6" fill="#08203c" stroke="#7fe0ff" stroke-width="1.2"/><rect x="9" y="23.2" width="12" height="5" rx="0.8" fill="#00c8ff" opacity="0.55"/></svg></span></div>
+        <div class="step"><div class="step-bar" style="height:60px;background:linear-gradient(#3D7AC0,#2b5a96)"><span class="glow" style="color:#3D7AC0"></span>1</div><div class="step-name"><b>Tab Complete</b></div></div>
+        <div class="step"><div class="step-bar" style="height:90px;background:linear-gradient(#1C84C6,#155f93)"><span class="glow" style="color:#1C84C6"></span>2</div><div class="step-name"><b>Agent IDE</b></div></div>
+        <div class="step"><div class="step-bar" style="height:124px;background:linear-gradient(#00A6DC,#0079a8)"><span class="glow" style="color:#00A6DC"></span>3</div><div class="step-name"><b>Context Eng.</b></div></div>
+        <div class="step"><div class="step-bar" style="height:158px;background:linear-gradient(#00C8FF,#0094c9)"><span class="glow" style="color:#00C8FF"></span>4</div><div class="step-name"><b>Compounding</b></div></div>
+        <div class="step"><div class="step-bar" style="height:192px;background:linear-gradient(#2FD0DC,#1f9aa6)"><span class="glow" style="color:#2FD0DC"></span>5</div><div class="step-name"><b>MCP &amp; Skills</b></div></div>
+        <div class="step"><div class="step-bar" style="height:226px;background:linear-gradient(#2E9BD8,#1f6fa6)"><span class="glow" style="color:#2E9BD8"></span>6</div><div class="step-name"><b>Harness Eng.</b></div></div>
+        <div class="step"><div class="step-bar" style="height:260px;background:linear-gradient(#1E6FC4,#154f8f)"><span class="glow" style="color:#1E6FC4"></span>7</div><div class="step-name"><b>Background Agents</b></div></div>
+        <div class="step"><div class="step-bar" style="height:296px;background:linear-gradient(#ff7a00,#cc6100)"><span class="glow" style="color:#ff7a00"></span>8</div><div class="step-name"><b>Agent Teams</b></div></div>
+      </div>
+      <div class="tiers">
+        <div class="tier"><span class="dot" style="background:#3D7AC0"></span><span class="t-en">Foundation · 1–2</span><span class="t-he">יסוד · 1–2</span></div>
+        <div class="tier"><span class="dot" style="background:#00C8FF"></span><span class="t-en">Core Practice · 3–5</span><span class="t-he">ליבה · 3–5</span></div>
+        <div class="tier"><span class="dot" style="background:#1E6FC4"></span><span class="t-en">Advanced · 6–7</span><span class="t-he">מתקדם · 6–7</span></div>
+        <div class="tier"><span class="dot" style="background:#ff7a00"></span><span class="t-en">Frontier · 8</span><span class="t-he">חזית · 8</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 1 ============ -->
+<section class="level" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">01</span>
+      <span class="level-badge" style="background:rgba(61,122,192,.14);color:#2b5a96"><span class="level-num">LVL 1</span> <span class="t-en">Foundation</span><span class="t-he">יסוד</span></span>
+      <h3>Tab Complete</h3>
+      <div class="tier-label" style="color:#3D7AC0"><span class="t-en">The on-ramp</span><span class="t-he">נקודת הכניסה</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Inline AI completion — the model predicts your next tokens right inside the editor.</span><span class="t-he">השלמת AI בתוך השורה — המודל מנבא את הטוקנים הבאים שלכם ישירות בעורך.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">Zero friction, instant value. It's where everyone starts — but it only sees the current file.</span><span class="t-he">אפס חיכוך, ערך מיידי. כאן כולם מתחילים — אבל זה רואה רק את הקובץ הנוכחי.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">Table stakes — every developer is now expected to work this way.</span><span class="t-he">דרישת סף — היום מצופה מכל מפתח לעבוד כך.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="codeline">
+        <span><span class="kw">const</span>&nbsp;user&nbsp;=&nbsp;</span><span class="ghost">await&nbsp;<span class="fn">getUserById</span>(id);</span><span class="accepted">await&nbsp;<span class="fn">getUserById</span>(id);</span><span class="caret"></span>
+      </div>
+      <div class="tabkey">Tab ↹</div>
+      <div class="stage-cap"><span class="t-en">Type → ghost suggestion → press Tab → accepted</span><span class="t-he">הקלדה → הצעת רפאים → לחיצה על Tab → אושר</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 2 ============ -->
+<section class="level flip" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">02</span>
+      <span class="level-badge" style="background:rgba(28,132,198,.14);color:#155f93"><span class="level-num">LVL 2</span> <span class="t-en">Foundation</span><span class="t-he">יסוד</span></span>
+      <h3>Agent IDE</h3>
+      <div class="tier-label" style="color:#1C84C6"><span class="t-en">Multi-file action</span><span class="t-he">פעולה רב‑קבצית</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Chat with an agent that reads and edits across many files — and shows a plan before it acts.</span><span class="t-he">שיחה עם סוכן שקורא ועורך על פני קבצים רבים — ומציג תוכנית לפני שהוא פועל.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">Real refactors span files. But the agent only sees what fits its window — the "context ceiling."</span><span class="t-he">ריפקטור אמיתי נפרס על קבצים רבים. אבל הסוכן רואה רק מה שנכנס לחלון שלו — "תקרת ההקשר".</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">Where most AI-serious teams operate today.</span><span class="t-he">כאן נמצאים היום רוב הצוותים שרציניים לגבי AI.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a2">
+        <div class="a2-msg a2-user">Make <span class="a2-mono">validateToken</span> async across the repo</div>
+        <div class="a2-msg a2-agent">On it — reading the repo &amp; planning the edits<span class="a2-typing"><i></i><i></i><i></i></span></div>
+        <div class="a2-files">
+          <div class="a2-file">auth.py<span class="a2-edit">✓ edited</span></div>
+          <div class="a2-file">billing/service.py<span class="a2-edit">✓ edited</span></div>
+          <div class="a2-file">webhooks/handler.py<span class="a2-edit">✓ edited</span></div>
+        </div>
+        <div class="a2-msg a2-result">✓ Done — 3 files edited · tests pass</div>
+      </div>
+      <div class="stage-cap"><span class="t-en">You ask in plain English; the agent plans, edits across files, and reports back</span><span class="t-he">אתם מבקשים בשפה רגילה; הסוכן מתכנן, עורך על פני קבצים ומדווח בחזרה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 3 ============ -->
+<section class="level" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">03</span>
+      <span class="level-badge" style="background:rgba(0,166,220,.14);color:#0079a8"><span class="level-num">LVL 3</span> <span class="t-en">Core Practice</span><span class="t-he">ליבה</span></span>
+      <h3>Context Engineering</h3>
+      <div class="tier-label" style="color:#00A6DC"><span class="t-en">Feed the agent right</span><span class="t-he">להזין לסוכן את ההקשר הנכון</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Curate what the agent sees — memory files, project rules, and the right slice of the codebase.</span><span class="t-he">לאצור את מה שהסוכן רואה — קובצי זיכרון, חוקי פרויקט והפלח הנכון מבסיס הקוד.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">Agents only act on what's in context. Beat the ceiling that causes confident, wrong answers.</span><span class="t-he">סוכנים פועלים רק על מה שנמצא בהקשר. נצחו את התקרה שגורמת לתשובות שגויות ובטוחות בעצמן.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">The skill that turns flaky AI output into reliable AI output.</span><span class="t-he">המיומנות שהופכת פלט AI הפכפך לפלט אמין.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a3">
+        <div class="a3-repo">
+          <div class="rl">your repo<br>1,240 files</div>
+          <div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div><div class="rf"></div>
+        </div>
+        <div class="a3-win">
+          <div class="wt">Context Window <span>≈ 200K tokens</span></div>
+          <div class="a3-meter"><i></i></div>
+          <div class="a3-item" style="animation-delay:.8s"><span class="pin"></span>CLAUDE.md — project rules</div>
+          <div class="a3-item" style="animation-delay:1.7s"><span class="pin"></span>auth.py + its callers</div>
+          <div class="a3-item" style="animation-delay:2.6s"><span class="pin"></span>conventions.md</div>
+        </div>
+      </div>
+      <div class="stage-cap"><span class="t-en">All the agent can see is the context window — so you curate it carefully</span><span class="t-he">כל מה שהסוכן רואה הוא חלון ההקשר — לכן אוצרים אותו בקפידה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 4 ============ -->
+<section class="level flip" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">04</span>
+      <span class="level-badge" style="background:rgba(0,200,255,.14);color:#0094c9"><span class="level-num">LVL 4</span> <span class="t-en">Core Practice</span><span class="t-he">ליבה</span></span>
+      <h3>Compounding Engineering</h3>
+      <div class="tier-label" style="color:#0094c9"><span class="t-en">Work that builds on itself</span><span class="t-he">עבודה שבונה על עצמה</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">The <b>Plan → Delegate → Assess → Codify</b> loop, plus spec-driven development.</span><span class="t-he">לולאת <b>Plan → Delegate → Assess → Codify</b>, יחד עם פיתוח מונחה‑מפרט.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">Every task makes the next one easier — you build a system that compounds, not one-off wins.</span><span class="t-he">כל משימה מקלה על הבאה — אתם בונים מערכת שמצטברת, לא הישגים חד‑פעמיים.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">How senior engineers scale themselves beyond their own keyboard.</span><span class="t-he">כך מהנדסים בכירים מגדילים את עצמם הרבה מעבר למקלדת.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a4">
+        <div class="a4-ring">
+          <svg viewBox="0 0 200 200"><circle class="a4-dot" cx="0" cy="0"/></svg>
+          <div class="a4-node a4-top">PLAN<span class="nlbl">scope it</span></div>
+          <div class="a4-node a4-right">DELEGATE<span class="nlbl">agents run</span></div>
+          <div class="a4-node a4-bottom">ASSESS<span class="nlbl">review</span></div>
+          <div class="a4-node a4-left">CODIFY<span class="nlbl">capture</span></div>
+        </div>
+        <div class="a4-res">
+          <div class="rt">Output / cycle</div>
+          <div class="a4-bars">
+            <div class="b" style="--h:30px;animation-delay:0s" data-n="C1"></div>
+            <div class="b" style="--h:58px;animation-delay:.45s" data-n="C2"></div>
+            <div class="b" style="--h:88px;animation-delay:.9s" data-n="C3"></div>
+            <div class="b" style="--h:118px;animation-delay:1.35s" data-n="C4"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-cap"><span class="t-en">Plan → Delegate → Assess → Codify — each loop codifies lessons, so the next compounds</span><span class="t-he">Plan → Delegate → Assess → Codify — כל לולאה מקבעת לקחים, כך שהבאה מצטברת</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 5 ============ -->
+<section class="level" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">05</span>
+      <span class="level-badge" style="background:rgba(47,208,220,.16);color:#1f9aa6"><span class="level-num">LVL 5</span> <span class="t-en">Core Practice</span><span class="t-he">ליבה</span></span>
+      <h3>MCP &amp; Skills</h3>
+      <div class="tier-label" style="color:#1f9aa6"><span class="t-en">From thinking to acting</span><span class="t-he">ממחשבה לפעולה</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Give agents real tools via <b>MCP</b>, package expertise as <b>Skills</b>, and ship <b>Plugins</b>.</span><span class="t-he">לתת לסוכנים כלים אמיתיים דרך <b>MCP</b>, לארוז מומחיות כ‑<b>Skills</b> ולשלוח <b>Plugins</b>.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">The jump from talking to doing — your agent touches GitHub, databases, Slack, your cloud.</span><span class="t-he">הקפיצה מדיבור לעשייה — הסוכן שלכם נוגע ב‑GitHub, מסדי נתונים, Slack והענן שלכם.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">Tool-integration skills are in heavy demand right now.</span><span class="t-he">מיומנויות אינטגרציה של כלים מבוקשות מאוד כרגע.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a5">
+        <div class="a5-div"></div>
+        <div class="a5b top">
+          <div class="a5-bh">1 · MCP — real tools</div>
+          <div class="a5-track"></div>
+          <div class="a5n a5-agent2" style="left:13%;top:62%">Claude<small>MCP client</small></div>
+          <div class="a5n a5-srv2" style="left:50%;top:62%">GitHub MCP<span class="tag">stdio</span></div>
+          <div class="a5n a5-ext2" style="left:87%;top:62%">repo</div>
+          <div class="a5-lbl2" style="left:31%;top:40%">tools/call →</div>
+          <div class="a5-lbl2" style="left:69%;top:40%">← result</div>
+          <div class="a5-dot2 a5-call2" style="left:13%;top:62%"></div>
+          <div class="a5-dot2 a5-res2" style="left:87%;top:62%"></div>
+        </div>
+        <div class="a5b bot">
+          <div class="a5-bh sk">2 · Skills — packaged know-how</div>
+          <div class="a5-track" style="left:15%;width:65%;top:60%"></div>
+          <div class="a5-skl" style="left:15%;top:60%"><b>SKILL.md</b><br>name: pr-review<br>tools: gh, bash</div>
+          <div class="a5n a5-agent2" style="left:44%;top:60%">Claude<small>loads skill</small></div>
+          <div class="a5-lbl2" style="left:29.5%;top:35%">load →</div>
+          <div class="a5-load" style="left:15%;top:60%"></div>
+          <div class="a5-steps" style="left:80%;top:56%">
+            <div class="sh">running pr-review</div>
+            <div class="a5-step"><span class="sb" style="animation-delay:0s"><svg class="a5-schk" style="animation-delay:0s" viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>read diff</div>
+            <div class="a5-step"><span class="sb" style="animation-delay:.3s"><svg class="a5-schk" style="animation-delay:.3s" viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>run tests</div>
+            <div class="a5-step"><span class="sb" style="animation-delay:.6s"><svg class="a5-schk" style="animation-delay:.6s" viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>summarize</div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-cap"><span class="t-en">Two upgrades that let the agent act on the real world</span><span class="t-he">שני שדרוגים שמאפשרים לסוכן לפעול בעולם האמיתי</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 6 ============ -->
+<section class="level flip" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">06</span>
+      <span class="level-badge" style="background:rgba(46,155,216,.14);color:#1f6fa6"><span class="level-num">LVL 6</span> <span class="t-en">Advanced</span><span class="t-he">מתקדם</span></span>
+      <h3>Harness Engineering</h3>
+      <div class="tier-label" style="color:#2E9BD8"><span class="t-en">Safe autonomy</span><span class="t-he">אוטונומיה בטוחה</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Build the safety harness — tests, types, lifecycle hooks, security review, cost control.</span><span class="t-he">לבנות את רתמת הבטיחות — בדיקות, טיפוסים, hooks במחזור החיים, סקירת אבטחה ובקרת עלויות.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">A strong harness is what lets you safely hand the agent more autonomy in production.</span><span class="t-he">רתמה חזקה היא מה שמאפשר להעניק לסוכן יותר אוטונומיה בייצור — בבטחה.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">Production governance is exactly what enterprises pay for.</span><span class="t-he">ממשל (governance) בייצור הוא בדיוק מה שארגונים משלמים עבורו.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a6">
+        <svg class="rail" viewBox="0 0 480 320" preserveAspectRatio="none">
+          <line x1="58" y1="150" x2="470" y2="150"/>
+        </svg>
+        <div class="a6-t">Production Harness</div>
+        <div class="a6-node a6-agent" style="left:10.8%;top:46.9%">Agent<small>proposes</small></div>
+        <div class="a6-node a6gate g1" style="left:29.2%;top:46.9%">Pre-tool<br>hook</div>
+        <div class="a6-node a6gate g2" style="left:44.6%;top:46.9%">Lint &amp;<br>Types</div>
+        <div class="a6-node a6gate g3" style="left:60%;top:46.9%">Tests</div>
+        <div class="a6-node a6gate g4" style="left:75.4%;top:46.9%">Security<br>review</div>
+        <div class="a6-node a6-commit" style="left:90.8%;top:46.9%">Commit<br>Auto Mode</div>
+        <div class="a6-tok a6-safe" style="left:10.8%">edit</div>
+        <div class="a6-tok a6-danger" style="left:10.8%">rm -rf /</div>
+        <div class="a6-x">✕</div>
+        <div class="a6-hooks">hooks fire at 7 lifecycle points</div>
+        <div class="a6-cost">cost meter: $0.0042 · within budget</div>
+      </div>
+      <div class="stage-cap"><span class="t-en">Hooks, tests &amp; security gate every action — unsafe moves are blocked</span><span class="t-he">Hooks, בדיקות ואבטחה שומרים על כל פעולה — מהלכים לא בטוחים נחסמים</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 7 ============ -->
+<section class="level" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">07</span>
+      <span class="level-badge" style="background:rgba(30,111,196,.14);color:#154f8f"><span class="level-num">LVL 7</span> <span class="t-en">Advanced</span><span class="t-he">מתקדם</span></span>
+      <h3>Background Agents</h3>
+      <div class="tier-label" style="color:#1E6FC4"><span class="t-en">Delegate &amp; walk away</span><span class="t-he">להאציל וללכת</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Hand work to agents that run in the background — Claude Code <b>Dynamic Workflows</b>, <code>/goal</code>, <code>/loop</code>.</span><span class="t-he">להעביר עבודה לסוכנים שרצים ברקע — <b>Dynamic Workflows</b> של Claude Code, <code>/goal</code>, <code>/loop</code>.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">You move fully to the outer loop: kick off work, do something else, review when it's done.</span><span class="t-he">אתם עוברים לגמרי ללולאה החיצונית: מתניעים עבודה, עוסקים בדבר אחר ובודקים כשמסתיים.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">A genuine leverage multiplier on your output.</span><span class="t-he">מכפיל מינוף אמיתי לתפוקה שלכם.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a7">
+        <svg class="wf" viewBox="0 0 480 320" preserveAspectRatio="none">
+          <line x1="52" y1="170" x2="140" y2="170"/>
+          <line x1="140" y1="170" x2="255" y2="108"/>
+          <line x1="140" y1="170" x2="255" y2="232"/>
+          <line x1="255" y1="108" x2="360" y2="170"/>
+          <line x1="255" y1="232" x2="360" y2="170"/>
+          <line x1="360" y1="170" x2="440" y2="170"/>
+        </svg>
+        <div class="a7-feat"><svg width="11" height="11" viewBox="0 0 24 24" fill="#bfe9ff"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Dynamic Workflows · Claude Code<span class="lv">L7</span></div>
+        <div class="a7-you">You: reviewing a PR<span class="lvd"></span></div>
+        <div class="a7-node a7-goal" style="left:10.8%;top:53.1%">/goal</div>
+        <div class="a7-node a7-step n2" style="left:29.2%;top:53.1%">plan</div>
+        <div class="a7-node a7-par n3" style="left:53.1%;top:33.75%">build API<small>agent A</small></div>
+        <div class="a7-node a7-par n4" style="left:53.1%;top:72.5%">write tests<small>agent B</small></div>
+        <div class="a7-node a7-step n5" style="left:75%;top:53.1%">integrate</div>
+        <div class="a7-node a7-done" style="left:91.7%;top:53.1%">✓ shipped</div>
+        <div class="a7-run a7-runA" style="left:10.8%;top:53.1%"></div>
+        <div class="a7-run a7-runB" style="left:29.2%;top:53.1%"></div>
+      </div>
+      <div class="stage-cap"><span class="t-en">Give Claude a goal; it builds a workflow and runs steps in parallel while you work elsewhere</span><span class="t-he">תנו ל‑Claude מטרה; הוא בונה workflow ומריץ שלבים במקביל בזמן שאתם עוסקים בדבר אחר</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVEL 8 ============ -->
+<section class="level flip" data-anim>
+  <div class="level-in">
+    <div class="level-copy reveal">
+      <span class="watermark">08</span>
+      <span class="level-badge" style="background:rgba(255,122,0,.14);color:#cc6100"><span class="level-num">LVL 8</span> <span class="t-en">Frontier</span><span class="t-he">חזית</span></span>
+      <h3>Autonomous Agent Teams</h3>
+      <div class="tier-label" style="color:#ff7a00"><span class="t-en">The summit</span><span class="t-he">הפסגה</span></div>
+      <div class="facts">
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 0 2.5 2 6 2s6-2 6-2v-5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">What you'll learn</span><span class="t-he">מה תלמדו</span></span><span class="t-en">Run <b>Claude Agent Teams</b> — specialized agents that message each other and share a task list to reach one goal.</span><span class="t-he">להריץ <b>Claude Agent Teams</b> — סוכנים מתמחים שמתכתבים ביניהם וחולקים רשימת משימות כדי להגיע למטרה אחת.</span></span></div>
+        <div class="fact"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14a5.5 5.5 0 1 1 7 0c-.6.5-1 1.2-1 2H9.5c0-.8-.4-1.5-1-2Z"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">Why it exists</span><span class="t-he">למה זה קיים</span></span><span class="t-en">A team of agents — planner, builders, reviewers — working in concert. The current frontier.</span><span class="t-he">צוות סוכנים — מתכנן, בונים, מבקרים — שעובדים בתיאום. החזית הנוכחית.</span></span></div>
+        <div class="fact market"><span class="fic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M16 8h5v5"/></svg></span><span class="ftxt"><span class="lbl"><span class="t-en">In the market</span><span class="t-he">בשוק העבודה</span></span><span class="t-en">Early movers here are defining the playbook everyone else will follow.</span><span class="t-he">מי שמקדים כאן מגדיר את חוקי המשחק שכל השאר יאמצו.</span></span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win"><span></span><span></span><span></span></div>
+      <div class="a8">
+        <svg class="mesh" viewBox="0 0 480 320" preserveAspectRatio="none">
+          <line x1="78" y1="66" x2="40" y2="158"/>
+          <line x1="78" y1="66" x2="118" y2="158"/>
+          <line x1="40" y1="158" x2="118" y2="158"/>
+          <line x1="40" y1="158" x2="78" y2="250"/>
+          <line x1="118" y1="158" x2="78" y2="250"/>
+          <line x1="78" y1="66" x2="78" y2="250"/>
+          <line class="rw" x1="118" y1="158" x2="205" y2="160"/>
+        </svg>
+        <div class="a8-feat">Claude Agent Teams<span class="lv">Level 8</span></div>
+        <div class="a8-ag a8-lead" style="left:16.25%;top:20.6%">Lead</div>
+        <div class="a8-ag" style="left:8.3%;top:49.4%">Planner</div>
+        <div class="a8-ag" style="left:24.6%;top:49.4%">Builder</div>
+        <div class="a8-ag" style="left:16.25%;top:78.1%">Reviewer</div>
+        <div class="a8-msg a8-m1" style="left:16.25%;top:20.6%"></div>
+        <div class="a8-msg a8-m2" style="left:8.3%;top:49.4%"></div>
+        <div class="a8-msg a8-m3" style="left:24.6%;top:49.4%"></div>
+        <div class="a8-msg a8-write" style="left:24.6%;top:49.4%"></div>
+        <div class="a8-board">
+          <h5>Shared Task List</h5>
+          <div class="a8-task"><span class="a8-box" style="animation-delay:0s"><svg class="a8-chk" style="animation-delay:0s" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Design API<span class="a8-own" style="background:#ff9d40"></span></div>
+          <div class="a8-task"><span class="a8-box" style="animation-delay:.55s"><svg class="a8-chk" style="animation-delay:.55s" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Build endpoint<span class="a8-own" style="background:#00c8ff"></span></div>
+          <div class="a8-task"><span class="a8-box" style="animation-delay:1.1s"><svg class="a8-chk" style="animation-delay:1.1s" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Data model<span class="a8-own" style="background:#2e6bb0"></span></div>
+          <div class="a8-task"><span class="a8-box" style="animation-delay:1.65s"><svg class="a8-chk" style="animation-delay:1.65s" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Write tests<span class="a8-own" style="background:#00c8ff"></span></div>
+          <div class="a8-task"><span class="a8-box" style="animation-delay:2.2s"><svg class="a8-chk" style="animation-delay:2.2s" viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#06351f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Security review<span class="a8-own" style="background:#2bbd7e"></span></div>
+        </div>
+      </div>
+      <div class="stage-cap"><span class="t-en">Agents message each other and share a task list — claim, do, check off</span><span class="t-he">הסוכנים מתכתבים ביניהם וחולקים רשימת משימות — תופסים, מבצעים, מסמנים</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Session map ===== -->
+<section class="band band-tint">
+  <div class="wrap center">
+    <div class="reveal"><span class="kicker"><span class="t-en">How the course is built</span><span class="t-he">איך הקורס בנוי</span></span>
+    <h2 class="h2"><span class="t-en">8 levels → 5 live sessions</span><span class="t-he">8 רמות → 5 מפגשים חיים</span></h2>
+    <p class="lead"><span class="t-en">Every level maps to hands-on time in one of five sessions (~120 min each). You climb the staircase in the room, on a real codebase.</span><span class="t-he">כל רמה ממופה לזמן מעשי באחד מחמישה מפגשים (כ‑120 דק' כל אחד). אתם מטפסים בגרם המדרגות בכיתה, על בסיס קוד אמיתי.</span></p></div>
+    <div class="sessions">
+      <div class="sess reveal d1" style="border-left-color:#3D7AC0">
+        <div class="sess-no"><span class="s"><span class="t-en">Session</span><span class="t-he">מפגש</span></span><span class="n">1</span></div>
+        <div class="sess-body"><h4><span class="t-en">Foundations, Plan Mode &amp; Context Engineering</span><span class="t-he">יסודות, Plan Mode ו‑Context Engineering</span></h4><p><span class="t-en">Get fluent with the agent IDE, then beat the context ceiling.</span><span class="t-he">להשתלט על ה‑agent IDE, ואז לנצח את תקרת ההקשר.</span></p></div>
+        <div class="sess-levels">
+          <div class="lv-pills"><span class="lv-pill" style="background:#3D7AC0">L1</span><span class="lv-pill" style="background:#1C84C6">L2</span><span class="lv-pill" style="background:#00A6DC">L3</span></div>
+          <span class="sess-tag"><span class="t-en">Foundation → Core</span><span class="t-he">יסוד → ליבה</span></span>
+        </div>
+      </div>
+      <div class="sess reveal d1" style="border-left-color:#00C8FF">
+        <div class="sess-no"><span class="s"><span class="t-en">Session</span><span class="t-he">מפגש</span></span><span class="n">2</span></div>
+        <div class="sess-body"><h4>Spec-Driven Development + Compounding Engineering</h4><p><span class="t-en">Spec Kit &amp; BMAD, plus the loop that makes work compound.</span><span class="t-he">Spec Kit ו‑BMAD, יחד עם הלולאה שגורמת לעבודה להצטבר.</span></p></div>
+        <div class="sess-levels">
+          <div class="lv-pills"><span class="lv-pill" style="background:#00C8FF">L4</span></div>
+          <span class="sess-tag"><span class="t-en">Core Practice</span><span class="t-he">ליבה</span></span>
+        </div>
+      </div>
+      <div class="sess reveal d2" style="border-left-color:#2FD0DC">
+        <div class="sess-no"><span class="s"><span class="t-en">Session</span><span class="t-he">מפגש</span></span><span class="n">3</span></div>
+        <div class="sess-body"><h4><span class="t-en">MCP, Skills &amp; Plugins — the agentic ecosystem</span><span class="t-he">MCP, Skills ו‑Plugins — המערכת האקולוגית האגנטית</span></h4><p><span class="t-en">Wire agents into real tools and package reusable expertise.</span><span class="t-he">לחבר סוכנים לכלים אמיתיים ולארוז מומחיות לשימוש חוזר.</span></p></div>
+        <div class="sess-levels">
+          <div class="lv-pills"><span class="lv-pill" style="background:#2FD0DC">L5</span></div>
+          <span class="sess-tag"><span class="t-en">Core Practice</span><span class="t-he">ליבה</span></span>
+        </div>
+      </div>
+      <div class="sess reveal d2" style="border-left-color:#2E9BD8">
+        <div class="sess-no"><span class="s"><span class="t-en">Session</span><span class="t-he">מפגש</span></span><span class="n">4</span></div>
+        <div class="sess-body"><h4><span class="t-en">Harness Engineering + Production Governance</span><span class="t-he">Harness Engineering + ממשל ייצור</span></h4><p><span class="t-en">Build the harness, run Auto Mode safely, govern cost &amp; security.</span><span class="t-he">לבנות את הרתמה, להריץ Auto Mode בבטחה, ולנהל עלות ואבטחה.</span></p></div>
+        <div class="sess-levels">
+          <div class="lv-pills"><span class="lv-pill" style="background:#2E9BD8">L6</span></div>
+          <span class="sess-tag"><span class="t-en">Advanced</span><span class="t-he">מתקדם</span></span>
+        </div>
+      </div>
+      <div class="sess reveal d3" style="border-left-color:#ff7a00">
+        <div class="sess-no"><span class="s"><span class="t-en">Session</span><span class="t-he">מפגש</span></span><span class="n">5</span></div>
+        <div class="sess-body"><h4><span class="t-en">Dynamic Workflows, Background Agents &amp; Agent Teams</span><span class="t-he">Dynamic Workflows, Background Agents ו‑Agent Teams</span></h4><p><span class="t-en">Async delegation and multi-agent orchestration — the frontier.</span><span class="t-he">האצלה אסינכרונית ותזמור רב‑סוכני — החזית.</span></p></div>
+        <div class="sess-levels">
+          <div class="lv-pills"><span class="lv-pill" style="background:#1E6FC4">L7</span><span class="lv-pill" style="background:#ff7a00">L8</span></div>
+          <span class="sess-tag"><span class="t-en">Advanced → Frontier</span><span class="t-he">מתקדם → חזית</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><span class="t-en">Agentic Engineering — The 8 Levels of Agentic Engineering Maturity</span><span class="t-he">Agentic Engineering — שמונת הרמות של בַּשְלוּת ב‑Agentic Engineering</span></footer>
+
+<script>
+  // Language toggle (EN / HE). Level titles & technical labels stay English; prose switches to Hebrew (RTL).
+  (function(){
+    var saved = null; try{ saved = localStorage.getItem('rt8lang'); }catch(e){}
+    var btns = document.querySelectorAll('#langToggle button');
+    function setLang(l){
+      var he = (l === 'he');
+      var root = document.documentElement;
+      root.setAttribute('dir', he ? 'rtl' : 'ltr');
+      root.setAttribute('lang', he ? 'he' : 'en');
+      document.body.classList.toggle('he-mode', he);
+      btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+      try{ localStorage.setItem('rt8lang', l); }catch(e){}
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
+    setLang(saved === 'he' ? 'he' : 'en');
+  })();
+
+  // Fullscreen toggle
+  (function(){
+    var btn = document.getElementById('fsBtn'); if(!btn) return;
+    function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement; }
+    btn.addEventListener('click', function(){
+      try{
+        if(fsEl()){ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+        else { var el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen).call(el); }
+      }catch(e){}
+    });
+    function sync(){ document.body.classList.toggle('is-fs', !!fsEl()); }
+    document.addEventListener('fullscreenchange', sync);
+    document.addEventListener('webkitfullscreenchange', sync);
+  })();
+
+  // Scroll progress bar
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal + looping animation control.
+  // Each section's animations run once (forced via CSS), then JS replays them after a 1s pause — forever.
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Approx animation length per level L1..L8 (ms); +1000ms pause is added before each replay.
+  var CYCLES = [3400, 4200, 4200, 4200, 3600, 6200, 5200, 5200];
+  var levels = document.querySelectorAll('.level');
+
+  function replay(el){ el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
+
+  function loopLevel(el){
+    if(REDUCE) return;
+    var i = Array.prototype.indexOf.call(levels, el);
+    var period = (CYCLES[i] || 4000) + 1000;
+    setInterval(function(){ replay(el); }, period);
+  }
+
+  function loopClimber(stair){
+    stair.classList.add('climb-on');           // climb starts (steps already revealed via .in)
+    if(REDUCE) return;
+    setInterval(function(){
+      stair.classList.remove('climb-on'); void stair.offsetWidth; stair.classList.add('climb-on');
+    }, 8400 + 300 + 1000);                      // climb duration + delay + 1s pause at the summit
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      if(el.classList.contains('level')) loopLevel(el);
+      if(el.id === 'stair') loopClimber(el);
+    });
+  }, {threshold:0.18, rootMargin:'0px 0px -8% 0px'});
+
+  document.querySelectorAll('.reveal, .level, #stair').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
