@@ -1,3 +1,11 @@
 .playwright-mcp/
 ~$*
 extra-data/.DS_Store
+
+node_modules/
+package-lock.json
+pptx-build/work/
+.venv/
+.playwright-cli/
+qa-shots/
+pw_*.png

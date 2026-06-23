@@ -23,6 +23,7 @@ This is a *content* repo — there is **no build system, package manager, or tes
 These are enforced project rules — read them in full:
 
 - **Slide theme consistency** — @.claude/rules/slide-theme.md
+- **Slide navigation behavior** — @.claude/rules/slide-navigation.md
 - **Verify slide facts** — @.claude/rules/verify-facts.md
 
 ## Supporting HTML (syllabi + overview deck)

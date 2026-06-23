@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Context Map — What's Loaded, From Where, and When</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 12px 40px rgba(10,31,61,.16),0 4px 12px rgba(10,31,61,.08);
+  --r:16px; --r-sm:10px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  /* context category colors (match the real /context output) */
+  --c-system:#ff7a00; --c-mcp:#3f78c4; --c-agents:#5b8def; --c-memory:#2bbd7e;
+  --c-skills:#e7b53c; --c-messages:#ff6b6b; --c-buffer:#9b7bd6; --c-free:#c9d6e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',system-ui,-apple-system,sans-serif;color:var(--text);
+  background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);
+  padding:1px 6px;border-radius:5px;font-weight:600;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+h1,h2,h3{letter-spacing:-.4px;line-height:1.15}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,var(--cyan),var(--accent))}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 130% at 80% 0%,#13325c 0%,var(--navy) 45%,var(--navy-deep) 100%);
+  color:#fff;padding:96px 0 84px;overflow:hidden}
+.hero svg.net{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--cyan);background:rgba(0,200,255,.1);
+  border:1px solid rgba(0,200,255,.25);padding:6px 14px;border-radius:30px;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;max-width:16ch}
+.hero h1 .grad{background:linear-gradient(120deg,var(--cyan),var(--cyan-soft) 40%,var(--accent));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{font-size:clamp(16px,2vw,20px);color:#c7d6ea;max-width:60ch;margin-top:20px;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font-size:13px;font-weight:500;color:#dbe7f5;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:30px}
+.chip b{color:var(--cyan);font-weight:700}
+
+/* bands */
+.band{padding:78px 0}
+.band.alt{background:linear-gradient(180deg,#fff,var(--surface-2))}
+.band.dark{background:var(--navy);color:#fff}
+.k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:12px}
+.band.dark .k{color:var(--cyan)}
+.band h2{font-size:clamp(24px,3.4vw,36px);font-weight:800;max-width:20ch}
+.band .lead{font-size:17px;color:var(--text-soft);max-width:64ch;margin-top:14px}
+.band.dark .lead{color:#bcd0e8}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== window bar ===== */
+.winhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin:30px 0 14px}
+.modeltoggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:30px;padding:4px;gap:4px}
+.modeltoggle button{font-family:inherit;font-size:13px;font-weight:700;border:0;cursor:pointer;
+  padding:8px 16px;border-radius:30px;background:transparent;color:var(--text-soft);transition:.2s}
+.modeltoggle button.on{background:var(--navy);color:#fff;box-shadow:var(--sh-sm)}
+.winmeta{font-weight:300;color:var(--text-soft)}
+.winmeta b{font-weight:800;color:var(--navy);font-size:30px;letter-spacing:-.5px}
+.winmeta .model{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--blue);font-weight:600}
+.bar{height:46px;border-radius:12px;overflow:hidden;display:flex;box-shadow:var(--sh-sm) inset;
+  border:1px solid var(--border);background:var(--surface-2)}
+.seg{height:100%;transition:width .6s cubic-bezier(.4,0,.2,1),filter .2s;min-width:1px}
+.seg.dim{filter:saturate(.25) opacity(.4)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:22px}
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.18s}
+.lrow:hover{box-shadow:var(--sh-sm);transform:translateY(-1px)}
+.dot{width:13px;height:13px;border-radius:4px;flex:none}
+.lrow .nm{font-weight:600;font-size:14px}
+.lrow .tk{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-soft);font-weight:600}
+.myth{margin-top:26px;display:flex;gap:14px;align-items:flex-start;background:#fff5ec;
+  border:1px solid #ffd9b8;border-left:4px solid var(--accent);border-radius:var(--r-sm);padding:16px 18px}
+.myth .ic{font-size:20px;line-height:1}
+.myth b{color:#b5560a}
+
+/* ===== filesystem map ===== */
+.fsgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:820px){.fsgrid{grid-template-columns:1fr}}
+.fscard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh-sm);overflow:hidden}
+.fscard h3{font-size:15px;font-family:'JetBrains Mono',monospace;font-weight:700;color:#fff;
+  background:var(--navy);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.fscard h3 .tag{margin-left:auto;font-family:'Heebo';font-size:11px;font-weight:600;
+  background:rgba(255,255,255,.12);padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+.fslist{padding:8px}
+.fsitem{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;
+  border:1px solid transparent;transition:.15s}
+.fsitem:hover{background:var(--surface-2)}
+.fsitem.sel{background:#eaf6ff;border-color:#bce6ff}
+.fsitem .ig{font-family:'JetBrains Mono',monospace;font-size:13.5px;font-weight:600;color:var(--navy)}
+.fsitem .ig .sub{color:var(--text-muted);font-weight:400}
+.fsitem .badge{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.4px;
+  padding:3px 8px;border-radius:20px;white-space:nowrap}
+.b-start{background:rgba(0,200,255,.14);color:#0784a8}
+.b-demand{background:rgba(255,122,0,.14);color:#b5560a}
+.b-never{background:var(--surface-2);color:var(--text-muted)}
+.indent{margin-left:18px}
+.detail{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--cyan);
+  border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px;min-height:120px}
+.detail .dt{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--navy);font-size:16px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.detail .dmeta{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 10px;font-size:13px}
+.detail .dmeta span{color:var(--text-soft)}
+.detail .dmeta b{color:var(--navy)}
+.detail p{color:var(--text-soft);font-size:15px}
+.layerkey{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:12px;color:var(--text-muted)}
+.layerkey span{display:inline-flex;align-items:center;gap:6px}
+.layerkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* ===== when it loads ===== */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.col{border-radius:var(--r);padding:24px;border:1px solid rgba(255,255,255,.12)}
+.col.start{background:linear-gradient(160deg,rgba(0,200,255,.12),rgba(0,200,255,.03))}
+.col.demand{background:linear-gradient(160deg,rgba(255,122,0,.12),rgba(255,122,0,.03))}
+.col h3{font-size:18px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.col .cs{font-size:13px;color:#aebfd6;margin-bottom:16px}
+.col ul{list-style:none}
+.col li{padding:9px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14.5px;color:#dce7f4;
+  display:flex;gap:10px;align-items:baseline}
+.col li:first-child{border-top:0}
+.col li .mn{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--cyan);font-weight:600;flex:none}
+.col.demand li .mn{color:#ffb877}
+
+/* ===== manage levers ===== */
+.levers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:820px){.levers{grid-template-columns:1fr}}
+.lever{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh-sm);padding:22px;border-top:4px solid var(--cyan)}
+.lever:nth-child(3n+2){border-top-color:var(--accent)}
+.lever:nth-child(3n){border-top-color:var(--blue)}
+.lever .cmd{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--navy);font-size:16px}
+.lever .role{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted);margin:3px 0 10px}
+.lever p{font-size:14px;color:var(--text-soft)}
+
+footer{background:var(--navy-deep);color:#8da4c0;text-align:center;padding:40px 0;font-size:13px}
+footer b{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="hero">
+  <svg class="net" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#2a4d7a" stroke-width="1" fill="none" opacity=".6">
+      <path d="M120,80 L320,180 L260,360 M320,180 L560,120 L780,260 M560,120 L640,330 M780,260 L980,180 L1080,360 M780,260 L700,420 M260,360 L520,440"/>
+    </g>
+    <g fill="#00c8ff">
+      <circle cx="120" cy="80" r="4"/><circle cx="320" cy="180" r="6"/><circle cx="560" cy="120" r="5"/>
+      <circle cx="780" cy="260" r="7"/><circle cx="980" cy="180" r="4"/><circle cx="260" cy="360" r="4"/>
+      <circle cx="640" cy="330" r="4"/><circle cx="700" cy="420" r="3"/><circle cx="1080" cy="360" r="4"/><circle cx="520" cy="440" r="4"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Session 1 · Context Engineering</span>
+    <h1>The <span class="grad">Context Map</span>: what's loaded, from where, and when.</h1>
+    <p class="sub">Every answer Claude Code gives is shaped by exactly what sits in its context window that turn. Learn to <b style="color:#fff;font-weight:600">see it</b>, know <b style="color:#fff;font-weight:600">where each byte comes from</b>, and decide <b style="color:#fff;font-weight:600">what to add, cut, and when</b>.</p>
+    <div class="chips">
+      <div class="chip"><b>1.</b> What's in the window</div>
+      <div class="chip"><b>2.</b> Where it lives on disk</div>
+      <div class="chip"><b>3.</b> When it loads</div>
+      <div class="chip"><b>4.</b> How to manage it</div>
+    </div>
+  </div>
+</header>
+
+<!-- 1 · THE WINDOW -->
+<section class="band">
+  <div class="wrap reveal">
+    <span class="k">1 · See it</span>
+    <h2>What's actually in your window right now</h2>
+    <p class="lead">This is the real <code>/context</code> readout. The window is a fixed budget of tokens, split across a handful of categories. Switch models — the <b>size of the budget changes</b>, the categories don't.</p>
+
+    <div class="winhead">
+      <div class="modeltoggle" id="toggle">
+        <button data-m="sonnet" class="on">Sonnet · 200K</button>
+        <button data-m="opus">Opus · 1M</button>
+      </div>
+      <div class="winmeta"><span class="model" id="mModel">claude-sonnet-4-6</span><br><b id="mUsed">32.1k</b> / <span id="mTotal">200K</span> used (<span id="mPct">16%</span>)</div>
+    </div>
+
+    <div class="bar" id="bar"></div>
+    <div class="legend" id="legend"></div>
+
+    <div class="myth">
+      <span class="ic">⚠️</span>
+      <div><b>Myth check.</b> A bigger window is a property of the <i>model</i> (Sonnet ≈ 200K, Opus ≈ 1M) — <b>not</b> of prompt caching. Caching cuts cost and latency for repeated context; it never makes the window larger. Pick the model for the window you need.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · WHERE IT LIVES -->
+<section class="band alt">
+  <div class="wrap reveal">
+    <span class="k">2 · Locate it</span>
+    <h2>Where every byte lives on disk</h2>
+    <p class="lead">Each category above traces back to a real file. Two homes: your <b>global</b> <code>~/.claude/</code> (applies everywhere) and the <b>project</b> <code>./.claude/</code> (this repo only). Click any file to see when it loads and what it costs.</p>
+
+    <div class="fsgrid">
+      <div class="fscard">
+        <h3>📁 ~/.claude/ <span class="tag">GLOBAL · all projects</span></h3>
+        <div class="fslist" id="fsGlobal"></div>
+      </div>
+      <div class="fscard">
+        <h3>📁 ./.claude/ <span class="tag">PROJECT · this repo</span></h3>
+        <div class="fslist" id="fsProject"></div>
+      </div>
+    </div>
+
+    <div class="detail" id="detail">
+      <div class="dt">👆 Click a file to inspect it</div>
+      <p style="margin-top:10px">The colored badge tells you <b>when</b> it enters the window: <span class="badge b-start" style="display:inline">SESSION START</span> (always there) or <span class="badge b-demand" style="display:inline">ON-DEMAND</span> (only when needed). Files marked <span class="badge b-never" style="display:inline">NOT IN CONTEXT</span> are state/caches that never cost you a token.</p>
+    </div>
+
+    <div class="layerkey">
+      <span><i style="background:var(--cyan)"></i> loads at session start</span>
+      <span><i style="background:var(--accent)"></i> loads on demand</span>
+      <span><i style="background:var(--c-free)"></i> never in context (state / cache)</span>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · WHEN IT LOADS -->
+<section class="band dark">
+  <div class="wrap reveal">
+    <span class="k">3 · Time it</span>
+    <h2>When each thing loads</h2>
+    <p class="lead">The single most useful mental model: some things are <b>always</b> in the window (you pay for them every turn), and some load <b>only when triggered</b> (free until then). Cheap context engineering = pushing as much as possible into the right-hand column.</p>
+    <div class="cols">
+      <div class="col start">
+        <h3>⬇︎ Loaded at session start</h3>
+        <div class="cs">In the window from turn one — you pay every turn, even after <code>/compact</code>.</div>
+        <ul id="colStart"></ul>
+      </div>
+      <div class="col demand">
+        <h3>⚡ Loaded on demand</h3>
+        <div class="cs">Zero cost until something triggers it — a file read, a skill call, a matching path.</div>
+        <ul id="colDemand"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · MANAGE -->
+<section class="band">
+  <div class="wrap reveal">
+    <span class="k">4 · Manage it</span>
+    <h2>What to add, what to cut, and when</h2>
+    <p class="lead">Six levers. The first three you run as commands; the last three are how you <i>author</i> your setup so the window stays lean by default.</p>
+    <div class="levers">
+      <div class="lever"><div class="cmd">/context</div><div class="role">Monitor</div><p>The readout above. Run it when the agent feels "off" — a bloated category (huge Skills, runaway Messages) is usually the cause.</p></div>
+      <div class="lever"><div class="cmd">/compact</div><div class="role">Compress</div><p>Summarizes older turns into a digest, keeps recent work + re-injects <code>CLAUDE.md</code>. Fires automatically near the limit; run it manually at each milestone. <code>/compact focus on X</code> steers the summary.</p></div>
+      <div class="lever"><div class="cmd">/clear</div><div class="role">Reset</div><p>Wipes the conversation entirely for a fresh start in the same repo. Use it between unrelated tasks — don't drag one task's history into the next.</p></div>
+      <div class="lever"><div class="cmd">paths:</div><div class="role">Scope rules</div><p>Give a rule file a <code>paths:</code> glob and it loads <i>only</i> when a matching file is read — the biggest always-on token saver. Backend rules stay out of frontend work.</p></div>
+      <div class="lever"><div class="cmd">disable-model-invocation</div><div class="role">Hide skills</div><p>Skills you never auto-use still cost description tokens. Set this in their frontmatter to drop them from the window until you invoke them by hand.</p></div>
+      <div class="lever"><div class="cmd">subagent</div><div class="role">Offload</div><p>Heavy exploration (log scans, big file reads) runs in a subagent's own fresh window — only its short summary returns, so the main window never floods.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><b>RavTech · Agentic Engineering</b> — Session 1 · The Context Map &nbsp;·&nbsp; built to be explored, then kept as reference.</div>
+</footer>
+
+<script>
+/* ---------- data ---------- */
+const CATS = {
+  system:{label:'System prompt', color:'var(--c-system)'},
+  mcp:{label:'MCP tools', color:'var(--c-mcp)'},
+  agents:{label:'Custom agents', color:'var(--c-agents)'},
+  memory:{label:'Memory files', color:'var(--c-memory)'},
+  skills:{label:'Skills', color:'var(--c-skills)'},
+  messages:{label:'Messages', color:'var(--c-messages)'},
+  buffer:{label:'Autocompact buffer', color:'var(--c-buffer)'},
+  free:{label:'Free space', color:'var(--c-free)'}
+};
+const STATES = {
+  sonnet:{model:'claude-sonnet-4-6', total:200, used:32.1, pct:'16%', totalLabel:'200K',
+    segs:[['system',6.9],['agents',3.4],['memory',1.5],['skills',20.0],['messages',0.3],['buffer',33.0],['free',134.9]]},
+  opus:{model:'claude-opus-4-8[1m]', total:1000, used:327.7, pct:'33%', totalLabel:'1M',
+    segs:[['system',3.0],['mcp',1.6],['agents',5.3],['memory',2.2],['skills',26.7],['messages',288.9],['free',672.4]]}
+};
+
+/* filesystem nodes: load = start | demand | never ; layer for nothing-special */
+const GLOBAL = [
+  {f:'CLAUDE.md', load:'start', cat:'memory', cost:'~1.5k', d:'Your personal instructions, injected into <b>every</b> session across all projects. Re-injected after every compaction — keep it lean.'},
+  {f:'settings.json', load:'never', cost:'—', d:'Permissions, model/effort defaults, hooks, enabled plugins. Configures the harness; its contents are not placed in the context window.'},
+  {f:'rules/', sub:'context7.md · playwright.md', load:'start', cat:'memory', cost:'~0.4k ea', d:'Modular instruction files. <b>No <code>paths:</code> frontmatter = always-on</b>, loaded exactly like CLAUDE.md. Add a <code>paths:</code> glob to make one load on-demand instead.'},
+  {f:'skills/', sub:'graphify · hebrew-docx · …', load:'start', cat:'skills', cost:'name+desc', d:'Only each skill\'s <b>name + description</b> load up front (cheap). The full SKILL.md body loads only when the skill is invoked. Many enabled skills/plugins → this category gets big.'},
+  {f:'commands/', sub:'push.md', load:'demand', cost:'on use', d:'Custom slash commands — one <code>.md</code> = one <code>/command</code>. The body loads when you run it.'},
+  {f:'agents/', sub:'custom subagents', load:'start', cat:'agents', cost:'name+desc', d:'Custom agent definitions. Their names + descriptions load so Claude can route to them; each costs a little context. Building them is Session 5.'},
+  {f:'projects/<slug>/memory/', sub:'MEMORY.md', load:'start', cat:'memory', cost:'first 200 lines', d:'<b>Auto-memory.</b> Claude writes notes here as it learns the project; the first 200 lines / 25KB of MEMORY.md auto-load each session. On by default; toggle with <code>/memory</code>.'},
+  {f:'output-styles/', load:'start', cat:'system', cost:'reshapes prompt', d:'Custom output styles reshape the system prompt at high weight (e.g. the "Plain Language" / "Learning" styles).'},
+  {f:'plugins/', load:'never', cost:'—', d:'Downloaded plugin code + marketplaces (the bulk of ~/.claude size). The plugin\'s skills/agents/commands are what reach context — the code itself does not.'},
+  {f:'projects/ · sessions/ · file-history/', load:'never', cost:'—', d:'Session transcripts, undo snapshots, shell state. Pure runtime state — never in the window.'}
+];
+const PROJECT = [
+  {f:'CLAUDE.md', load:'start', cat:'memory', cost:'~0.3k', d:'The project constitution at the repo root. Loaded every session; concatenated <i>after</i> your global CLAUDE.md (closer to the work = read last).'},
+  {f:'.claude/rules/', sub:'slide-theme.md · verify-facts.md', load:'start', cat:'memory', cost:'~0.3k ea', d:'Team-shared rule files committed with the repo. Same always-on vs <code>paths:</code>-scoped behavior as the global rules.'},
+  {f:'.claude/settings.local.json', load:'never', cost:'—', d:'Your machine-local overrides for this repo (not committed). Configures the harness; not context.'},
+  {f:'.claude/skills/ · .claude/agents/', load:'start', cat:'skills', cost:'name+desc', d:'Project-scoped skills and agents, shared with the team. Same load model as the global ones.'},
+  {f:'.mcp.json', load:'start', cat:'mcp', cost:'tool names', d:'Project MCP servers. Tool <b>names</b> load up front; full tool schemas stay deferred and load on demand when Claude actually needs them.'},
+  {f:'nested ./*/CLAUDE.md', load:'demand', cost:'on file read', d:'A CLAUDE.md deeper in the tree (e.g. <code>frontend/CLAUDE.md</code>) loads only when you touch a file in that subtree — monorepo-friendly scoping.'}
+];
+
+const WHEN = {
+  start:[
+    ['system','Claude Code\'s own instructions + tool definitions'],
+    ['CLAUDE.md','global + project, concatenated (recency-weighted)'],
+    ['rules','always-on rule files (no paths: frontmatter)'],
+    ['MEMORY.md','auto-memory — first 200 lines / 25KB'],
+    ['skills','names + descriptions of every enabled skill'],
+    ['agents','names + descriptions of custom agents'],
+    ['mcp','MCP tool names (schemas stay deferred)'],
+    ['buffer','autocompact buffer — reserved headroom']
+  ],
+  demand:[
+    ['paths:','path-scoped rules — when a matching file is read'],
+    ['SKILL.md','a skill\'s full body — when it\'s invoked'],
+    ['schema','an MCP tool\'s full schema — when that tool is used'],
+    ['Read()','file reads & command output — when the tool runs'],
+    ['↳ summary','a subagent\'s result — after it finishes (its own window)'],
+    ['nested','a deeper CLAUDE.md — on file read in that subtree']
+  ]
+};
+
+/* ---------- render: window bar ---------- */
+const bar=document.getElementById('bar'), legend=document.getElementById('legend');
+let current='sonnet';
+function renderWindow(m){
+  const s=STATES[m]; current=m;
+  document.getElementById('mModel').textContent=s.model;
+  document.getElementById('mUsed').textContent=s.used+'k';
+  document.getElementById('mTotal').textContent=s.totalLabel;
+  document.getElementById('mPct').textContent=s.pct;
+  bar.innerHTML=''; legend.innerHTML='';
+  s.segs.forEach(([key,val])=>{
+    const seg=document.createElement('div');
+    seg.className='seg'; seg.dataset.key=key;
+    seg.style.width=(val/s.total*100)+'%';
+    seg.style.background=CATS[key].color;
+    seg.title=CATS[key].label+' — '+val+'k';
+    bar.appendChild(seg);
+    const row=document.createElement('div');
+    row.className='lrow'; row.dataset.key=key;
+    row.innerHTML='<span class="dot" style="background:'+CATS[key].color+'"></span>'+
+      '<span class="nm">'+CATS[key].label+'</span><span class="tk">'+val+'k</span>';
+    row.addEventListener('mouseenter',()=>highlight(key));
+    row.addEventListener('mouseleave',()=>highlight(null));
+    legend.appendChild(row);
+  });
+}
+function highlight(key){
+  document.querySelectorAll('.seg').forEach(s=>{
+    s.classList.toggle('dim', key!==null && s.dataset.key!==key);
+  });
+}
+document.getElementById('toggle').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#toggle button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); renderWindow(b.dataset.m);
+});
+renderWindow('sonnet');
+
+/* ---------- render: filesystem ---------- */
+const BADGE={start:['SESSION START','b-start'],demand:['ON-DEMAND','b-demand'],never:['NOT IN CONTEXT','b-never']};
+function renderFs(list,el){
+  list.forEach((n,i)=>{
+    const it=document.createElement('div');
+    it.className='fsitem';
+    const [btxt,bcls]=BADGE[n.load];
+    it.innerHTML='<span class="ig">'+n.f+(n.sub?' <span class="sub">— '+n.sub+'</span>':'')+'</span>'+
+      '<span class="badge '+bcls+'">'+btxt+'</span>';
+    it.addEventListener('click',()=>{
+      document.querySelectorAll('.fsitem').forEach(x=>x.classList.remove('sel'));
+      it.classList.add('sel'); showDetail(n);
+    });
+    el.appendChild(it);
+  });
+}
+function showDetail(n){
+  const [btxt,bcls]=BADGE[n.load];
+  const catLabel = n.cat?CATS[n.cat].label:'—';
+  document.getElementById('detail').innerHTML=
+    '<div class="dt"><span style="color:var(--accent)">▸</span> '+n.f+
+      ' <span class="badge '+bcls+'" style="font-family:Heebo">'+btxt+'</span></div>'+
+    '<div class="dmeta"><span>category: <b>'+catLabel+'</b></span><span>typical cost: <b>'+n.cost+'</b></span></div>'+
+    '<p>'+n.d+'</p>';
+}
+renderFs(GLOBAL,document.getElementById('fsGlobal'));
+renderFs(PROJECT,document.getElementById('fsProject'));
+
+/* ---------- render: when ---------- */
+function renderWhen(arr,el){
+  arr.forEach(([m,t])=>{
+    const li=document.createElement('li');
+    li.innerHTML='<span class="mn">'+m+'</span><span>'+t+'</span>';
+    el.appendChild(li);
+  });
+}
+renderWhen(WHEN.start,document.getElementById('colStart'));
+renderWhen(WHEN.demand,document.getElementById('colDemand'));
+
+/* ---------- reveal + progress ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+</script>
+</body>
+</html>

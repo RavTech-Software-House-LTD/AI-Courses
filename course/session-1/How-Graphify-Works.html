@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Graphify Works — Querying a Knowledge Graph, from scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b; --cyan:#00c8ff; --cyan-soft:#4dd9ff;
+    --accent:#ff7a00; --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+    --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+    --c-config:#3f78c4; --c-concept:#00c8ff; --c-agents:#ff7a00;
+    --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+    --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+    --sh-lg:0 12px 40px rgba(10,31,61,.16),0 4px 12px rgba(10,31,61,.08);
+    --r:16px; --r-sm:10px;
+    --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;scroll-behavior:smooth}
+  body{
+    font-family:'Heebo','Rubik',system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.65;color:var(--text);background:var(--bg);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .mono,code{font-family:'JetBrains Mono','Courier New',monospace}
+  code{background:var(--surface-2);color:var(--navy);padding:2px 7px;border-radius:5px;font-size:.86em;font-weight:600}
+  h1,h2,h3{letter-spacing:-.5px;margin:0;line-height:1.15}
+  a{color:var(--blue)}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--accent));z-index:200;transition:width .1s linear}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:74px 0}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);background:var(--surface-2);padding:6px 13px;border-radius:30px;margin-bottom:18px}
+  .lead{font-size:18px;color:var(--text-soft);max-width:680px}
+  .h2{font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--navy);margin-bottom:14px}
+  .h3{font-size:20px;font-weight:700;color:var(--navy);margin:0 0 6px}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 600px at 70% -10%,rgba(0,200,255,.16),transparent 60%),linear-gradient(160deg,var(--navy-deep),var(--navy) 55%,#0d2b54);color:#fff;padding:96px 0 84px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(34px,6vw,62px);font-weight:900}
+  .hero .num,.hero .hl{color:var(--cyan)}
+  .hero p{font-size:clamp(17px,2.4vw,21px);color:#bcd0ec;max-width:640px;margin-top:20px}
+  .hero .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .chip{font-size:13.5px;font-weight:600;color:#dceaff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 15px;border-radius:30px}
+  .hero-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+  .hero-svg .he{stroke:rgba(120,190,255,.35);stroke-width:1.4}
+  .hero-svg .hn{fill:#0d3a66;stroke:rgba(120,200,255,.6);stroke-width:1.6}
+  .hero-svg .hn.glow{animation:hglow 3.2s ease-in-out infinite}
+  @keyframes hglow{0%,100%{fill:#0d3a66}50%{fill:var(--cyan)}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* generic cards */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  /* definition callout */
+  .define{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#fff,#f1f7ff);border:1px solid var(--border);border-left:5px solid var(--cyan);border-radius:14px;padding:20px 22px;box-shadow:var(--sh-sm)}
+  .define .word{font-weight:800;color:var(--navy);font-size:18px}
+  .define .pos{font-size:12px;color:var(--text-muted);font-style:italic;font-weight:600}
+
+  /* mini friendship graph */
+  .mini-stage{background:var(--navy-deep);border-radius:16px;padding:8px;box-shadow:var(--sh-md)}
+  svg .m-edge{stroke:#274063;stroke-width:2.2;transition:stroke .25s,stroke-width .25s}
+  svg .m-node .m-dot{fill:#143055;stroke:#3a5e8c;stroke-width:2.5;transition:.25s;cursor:pointer}
+  svg .m-node .m-lbl{fill:#9fb6d6;font:600 13px 'Heebo',sans-serif;text-anchor:middle;pointer-events:none;transition:.25s}
+  svg .m-node:hover .m-dot{fill:var(--cyan);stroke:#fff}
+  svg .m-node:hover .m-lbl{fill:#fff}
+
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--text-soft)}
+  .legend b{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+  .dotleg{width:12px;height:12px;border-radius:50%}
+
+  /* pipeline */
+  .pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:24px}
+  @media(max-width:760px){.pipe{grid-template-columns:1fr;gap:14px}.pipe .arrow{transform:rotate(90deg);justify-self:center}}
+  .pstep{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;box-shadow:var(--sh-sm)}
+  .pstep .pemoji{font-size:30px;line-height:1}
+  .pstep .pt{font-weight:700;color:var(--navy);margin-top:8px;font-size:15px}
+  .pstep .pd{font-size:12.5px;color:var(--text-muted);margin-top:3px}
+  .arrow{color:var(--cyan);font-size:26px;font-weight:800}
+
+  /* ===== interactive graph stage ===== */
+  .stage{background:linear-gradient(160deg,var(--navy-deep),#0c264a);border-radius:18px;box-shadow:var(--sh-lg);padding:18px;color:#fff}
+  .stage-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .stage-title{font-weight:700;font-size:15px;color:#cfe2ff}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+  .btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eaf3ff;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;padding:9px 13px;border-radius:9px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{background:rgba(0,200,255,.18);border-color:var(--cyan);transform:translateY(-1px)}
+  .btn.q{border-color:rgba(0,200,255,.4)} .btn.e{border-color:rgba(255,255,255,.3)} .btn.p{border-color:rgba(255,122,0,.45)}
+  .btn.reset{background:transparent;border-style:dashed}
+  .depthsel{display:inline-flex;align-items:center;gap:6px;color:#9fb6d6;font-size:12.5px;font-weight:600;margin-left:auto}
+  .depthsel .seg{display:inline-flex;border:1px solid rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+  .depthsel .seg button{border:0;background:transparent;color:#9fb6d6;font-weight:700;font-size:12.5px;padding:6px 11px;cursor:pointer;font-family:'JetBrains Mono',monospace}
+  .depthsel .seg button.on{background:var(--cyan);color:var(--navy)}
+
+  .stage-body{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-top:8px}
+  @media(max-width:860px){.stage-body{grid-template-columns:1fr}}
+  .canvas{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+  .canvas svg{display:block;width:100%;height:auto}
+
+  /* graph nodes/edges */
+  .edge{stroke:#26406a;stroke-width:1.7;transition:stroke .35s,stroke-width .35s,opacity .35s}
+  .edge.lit{stroke:var(--cyan);stroke-width:3}
+  .edge.onpath{stroke:var(--accent);stroke-width:3.4}
+  .edge.dim{opacity:.12}
+  .node{cursor:default}
+  .node .dot{fill:#15263f;stroke:#314c74;stroke-width:2;transition:fill .35s,stroke .35s,stroke-width .35s}
+  .node .lbl{fill:#8aa0c0;font:600 11px 'Heebo',sans-serif;text-anchor:middle;transition:fill .35s}
+  .node .pulse{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center}
+  .node.c-config .dot.on{fill:var(--c-config)} .node.c-config .pulse{fill:var(--c-config)}
+  .node.c-concept .dot.on{fill:var(--c-concept)} .node.c-concept .pulse{fill:var(--c-concept)}
+  .node.c-agents .dot.on{fill:var(--c-agents)} .node.c-agents .pulse{fill:var(--c-agents)}
+  .node.visited .dot{stroke:#eaf2ff;stroke-width:2.4}
+  .node.visited .lbl{fill:#fff}
+  .node.start .dot{stroke:#fff;stroke-width:3.4}
+  .node.focus .dot{fill:var(--accent)!important;stroke:#fff;stroke-width:3.4}
+  .node.focus .lbl{fill:#fff;font-weight:800}
+  .node.onpath .dot{stroke:var(--accent);stroke-width:3.4}
+  .node.onpath .lbl{fill:#fff}
+  .node.dim{opacity:.22}
+  .node.ping .pulse{animation:ping .75s ease-out forwards}
+  @keyframes ping{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+
+  /* side panel */
+  .panel{display:flex;flex-direction:column;gap:10px;min-height:100%}
+  .console{background:#06101f;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;color:#cfe2ff;white-space:pre-wrap;min-height:120px}
+  .console .c-cmd{color:#7fe3ff}
+  .console .c-dim{color:#6f87a8}
+  .console .c-acc{color:#ffb066}
+  .results{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:5px;overflow:auto;max-height:230px}
+  .res{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 9px;animation:slidein .35s ease}
+  @keyframes slidein{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+  .res .rdot{width:10px;height:10px;border-radius:50%;flex:none}
+  .res .rmain{display:flex;flex-direction:column}
+  .res .rname{font-size:12.5px;font-weight:700;color:#eaf3ff;font-family:'Heebo',sans-serif}
+  .res .rsrc{font-size:10.5px;color:#86a0c4;font-family:'JetBrains Mono',monospace}
+  .res .rbadge{font-size:10px;font-weight:800;color:var(--navy);background:var(--cyan);border-radius:20px;padding:1px 7px;justify-self:start;grid-column:1/3;width:max-content;margin-bottom:1px}
+  .statusbar{font-family:'JetBrains Mono',monospace;font-size:12px;color:#9fb6d6;padding:8px 4px 0;min-height:20px}
+  .statusbar b{color:var(--cyan)}
+
+  /* depth/ripple explainer */
+  .ripple-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .ripple-viz{position:relative;width:120px;height:120px;flex:none}
+  .ripple-viz .core{position:absolute;top:50%;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--cyan)}
+  .ripple-viz .ring{position:absolute;top:50%;left:50%;border:2px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%);animation:rip 2.6s ease-out infinite;opacity:0}
+  .ripple-viz .ring.r2{animation-delay:.85s} .ripple-viz .ring.r3{animation-delay:1.7s}
+  @keyframes rip{0%{width:16px;height:16px;opacity:.8}100%{width:118px;height:118px;opacity:0}}
+
+  /* verb cards */
+  .verb{border-radius:14px;padding:18px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh-sm)}
+  .verb h4{margin:0 0 4px;font-size:16px;color:var(--navy);font-family:'JetBrains Mono',monospace}
+  .verb .vsub{font-size:12.5px;color:var(--text-muted);margin-bottom:10px}
+  .verb p{margin:0;font-size:14px;color:var(--text-soft)}
+  .verb.q{border-top:4px solid var(--cyan)} .verb.e{border-top:4px solid var(--blue)} .verb.p{border-top:4px solid var(--accent)}
+
+  .note{background:#fff8ef;border:1px solid #ffd9a8;border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:14.5px;color:#5c3d12}
+  .note b{color:#7a4d10}
+
+  .try{background:var(--navy-deep);color:#eaf3ff;border-radius:16px;padding:24px;box-shadow:var(--sh-lg)}
+  .try pre{background:#06101f;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#cfe2ff;margin:10px 0}
+  .try .c-cmd{color:#7fe3ff}
+
+  /* glossary */
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.gloss{grid-template-columns:1fr}}
+  .gitem{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .gitem b{color:var(--navy)}
+  .gitem span{display:block;font-size:13.5px;color:var(--text-soft);margin-top:3px}
+
+  footer{background:var(--navy-deep);color:#9fb6d6;text-align:center;padding:30px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <svg class="hero-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <line class="he" x1="200" y1="120" x2="380" y2="220"/><line class="he" x1="380" y1="220" x2="560" y2="140"/>
+    <line class="he" x1="560" y1="140" x2="760" y2="250"/><line class="he" x1="760" y1="250" x2="960" y2="160"/>
+    <line class="he" x1="380" y1="220" x2="420" y2="380"/><line class="he" x1="760" y1="250" x2="820" y2="400"/>
+    <line class="he" x1="200" y1="120" x2="150" y2="300"/><line class="he" x1="960" y1="160" x2="1040" y2="320"/>
+    <circle class="hn glow" cx="200" cy="120" r="9"/><circle class="hn" cx="380" cy="220" r="9"/>
+    <circle class="hn glow" cx="560" cy="140" r="9" style="animation-delay:.6s"/><circle class="hn" cx="760" cy="250" r="9"/>
+    <circle class="hn glow" cx="960" cy="160" r="9" style="animation-delay:1.2s"/><circle class="hn" cx="420" cy="380" r="7"/>
+    <circle class="hn" cx="820" cy="400" r="7"/><circle class="hn" cx="150" cy="300" r="7"/><circle class="hn" cx="1040" cy="320" r="7"/>
+  </svg>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow" style="background:rgba(255,255,255,.1);color:#bfe9ff">Agentic Engineering · Tooling explained</span>
+    <h1>How does a computer<br><span class="hl">answer a question</span><br>by <span class="num">walking a graph</span>?</h1>
+    <p>You've never heard of <b style="color:#fff">Graphify</b> and you're not sure what a "graph" is. Perfect — start here. By the end you'll <i>see</i> exactly how a question turns into a walk across connected ideas.</p>
+    <div class="chips">
+      <span class="chip">🟢 No prior knowledge needed</span>
+      <span class="chip">🎬 Interactive — click & watch</span>
+      <span class="chip">⏱ ~8 minute read</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 1. WHAT IS A GRAPH ===================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 1 · The absolute basics</span>
+    <h2 class="h2">First: what <i>is</i> a graph?</h2>
+    <p class="lead">Forget bar charts and line charts — that's a different "graph." In computer science a <b>graph</b> is just <b>dots connected by lines</b>. That's the whole idea.</p>
+
+    <div class="grid2" style="margin-top:26px;align-items:center">
+      <div>
+        <div class="define" style="margin-bottom:14px">
+          <div>
+            <div class="word">Node <span class="pos">(also called a "vertex")</span></div>
+            <div style="color:var(--text-soft);font-size:14.5px">A <b>thing</b>. A person, a document, an idea, a file — anything you want to talk about.</div>
+          </div>
+        </div>
+        <div class="define">
+          <div>
+            <div class="word">Edge <span class="pos">(a "link" or "connection")</span></div>
+            <div style="color:var(--text-soft);font-size:14.5px">A <b>relationship</b> between two nodes — "knows", "contains", "mentions". The line that joins two dots.</div>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:var(--text-soft);margin-top:16px">👉 <b>Hover any dot</b> in the picture. A graph you already know by heart: who-knows-who.</p>
+      </div>
+
+      <div class="mini-stage">
+        <svg viewBox="0 0 360 280" aria-label="A small friendship graph">
+          <line class="m-edge" x1="180" y1="70" x2="90"  y2="170"/>
+          <line class="m-edge" x1="180" y1="70" x2="270" y2="170"/>
+          <line class="m-edge" x1="90"  y1="170" x2="270" y2="170"/>
+          <line class="m-edge" x1="90"  y1="170" x2="160" y2="240"/>
+          <g class="m-node"><circle class="m-dot" cx="180" cy="70" r="22"/><text class="m-lbl" x="180" y="40">You</text></g>
+          <g class="m-node"><circle class="m-dot" cx="90" cy="170" r="22"/><text class="m-lbl" x="90" y="208">Dana</text></g>
+          <g class="m-node"><circle class="m-dot" cx="270" cy="170" r="22"/><text class="m-lbl" x="270" y="208">Avi</text></g>
+          <g class="m-node"><circle class="m-dot" cx="160" cy="240" r="20"/><text class="m-lbl" x="160" y="278">Course group</text></g>
+        </svg>
+        <div style="text-align:center;color:#7c94b6;font-size:12px;padding:4px 0 8px">4 nodes (people) · 4 edges (who knows whom)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. WHY A GRAPH FOR KNOWLEDGE ===================== -->
+<section style="background:var(--surface)">
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 2 · Why bother</span>
+    <h2 class="h2">Why turn a pile of documents into a graph?</h2>
+    <p class="lead">Our course notes live in <b>25 separate files</b>. Normally, to find something you'd open each file and read — or run a plain text search that only matches the <i>exact word</i> you typed, and has <b>no idea</b> two files are related.</p>
+
+    <div class="grid2" style="margin-top:24px">
+      <div class="card" style="border-top:4px solid #c9d4e2">
+        <div class="h3">😐 Without a graph</div>
+        <p style="color:var(--text-soft);font-size:14.5px;margin:6px 0 0">A stack of unconnected files. Searching "hooks" finds the word "hooks" — but it can't tell you that <i>hooks</i> relate to <i>settings.json</i>, which relate to <i>context management</i>. The connections live only in your head.</p>
+      </div>
+      <div class="card" style="border-top:4px solid var(--cyan)">
+        <div class="h3">😃 With a graph</div>
+        <p style="color:var(--text-soft);font-size:14.5px;margin:6px 0 0">The same files become a <b>connected map</b>. Each idea is a node; each "this relates to that" is an edge. Now you can <b>start at one idea and travel to everything connected to it</b> — even across different files.</p>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--text-soft);margin-top:18px"><b>That travelling is the whole trick.</b> It's what "querying the graph" means, and it's what the rest of this page shows you.</p>
+  </div>
+</section>
+
+<!-- ===================== 3. WHAT GRAPHIFY DOES ===================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 3 · Meet Graphify</span>
+    <h2 class="h2">What Graphify actually does</h2>
+    <p class="lead"><b>Graphify</b> is a tool that <b>reads a folder of documents (or code) and builds the graph for you</b>, automatically. You don't draw the dots and lines — it finds the ideas and the relationships and saves them into one file: <code>graph.json</code>.</p>
+
+    <div class="pipe">
+      <div class="pstep"><div class="pemoji">📄</div><div class="pt">1 · Read the docs</div><div class="pd">Your 25 markdown files</div></div>
+      <div class="arrow">➜</div>
+      <div class="pstep"><div class="pemoji">🔎</div><div class="pt">2 · Extract</div><div class="pd">Ideas → nodes,<br>relationships → edges</div></div>
+      <div class="arrow">➜</div>
+      <div class="pstep"><div class="pemoji">🕸️</div><div class="pt">3 · Cluster &amp; save</div><div class="pd">Group related nodes,<br>write <b>graph.json</b></div></div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <div class="h3">Two extra words you'll see</div>
+      <div class="grid2" style="margin-top:8px">
+        <p style="font-size:14px;color:var(--text-soft);margin:0"><b style="color:var(--navy)">Community</b> — Graphify groups closely-related nodes into clusters and gives each a color. "Settings &amp; config" might be one community; "agents &amp; workflows" another. It's just <i>"these belong together."</i></p>
+        <p style="font-size:14px;color:var(--text-soft);margin:0"><b style="color:var(--navy)">Source (<code>src</code>)</b> — every node remembers which file it came from, e.g. <code>docs/claude-code.md</code>. So after the graph points you to an idea, you can open the original file to read the exact words.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 4. THE INTERACTIVE QUERY ===================== -->
+<section style="background:linear-gradient(180deg,#fff,#eef4fb)">
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 4 · The main event</span>
+    <h2 class="h2">Querying = walking the graph 🚶</h2>
+    <p class="lead">Here's the part you came for. When you ask the graph a question, the computer <b>finds the node(s) that match your words</b>, then <b>spreads outward</b> to their neighbors, then the neighbors' neighbors — like ripples in a pond. This spreading-outward is called <b>BFS (Breadth-First Search)</b>.</p>
+
+    <div class="card ripple-card" style="margin:22px 0">
+      <div class="ripple-viz"><div class="core"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+      <div style="flex:1;min-width:240px">
+        <div class="h3">"Depth" = how many ripples out</div>
+        <p style="font-size:14px;color:var(--text-soft);margin:6px 0 0"><b>Depth 0</b> is the starting node itself. <b>Depth 1</b> is everything it directly touches. <b>Depth 2</b> is one more hop out. Bigger depth = wider net, but more noise. Graphify's default is <b>depth 2</b>.</p>
+      </div>
+    </div>
+
+    <!-- the stage -->
+    <div class="stage reveal">
+      <div class="stage-top">
+        <span class="stage-title">🕸️ Live graph — a tiny slice of our real knowledge base</span>
+      </div>
+
+      <div class="controls">
+        <button class="btn q" onclick="runQuery(['hooks'])">▶ query "hooks"</button>
+        <button class="btn q" onclick="runQuery(['subagent'])">▶ query "subagents"</button>
+        <button class="btn e" onclick="runExplain('hooksConcept')">🔍 explain "Hooks (concept)"</button>
+        <button class="btn p" onclick="runPath('hooks','subagent')">🧭 path: hooks → subagents</button>
+        <button class="btn reset" onclick="resetGraph(true)">↺ reset</button>
+        <span class="depthsel">depth:
+          <span class="seg" id="depthSeg">
+            <button data-d="1">1</button><button data-d="2" class="on">2</button><button data-d="3">3</button>
+          </span>
+        </span>
+      </div>
+
+      <div class="stage-body">
+        <div class="canvas">
+          <svg id="gsvg" viewBox="0 0 840 460" aria-label="Interactive knowledge graph"></svg>
+        </div>
+        <div class="panel">
+          <div class="console" id="console"><span class="c-dim">// click a button above to run a query…</span></div>
+          <div class="results" id="results"></div>
+        </div>
+      </div>
+      <div class="statusbar" id="status">Ready. Try <b>query "hooks"</b> first.</div>
+
+      <div class="legend" style="color:#9fb6d6;padding:6px 4px 0">
+        <b><span class="dotleg" style="background:var(--c-config)"></span>config cluster (settings.json)</b>
+        <b><span class="dotleg" style="background:var(--c-concept)"></span>concept cluster (docs)</b>
+        <b><span class="dotleg" style="background:var(--c-agents)"></span>agents cluster (docs)</b>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--text-muted);margin-top:12px">This is a simplified, hand-built slice for teaching. The real <code>graph.json</code> for our notes has dozens of nodes — but it walks exactly like this.</p>
+  </div>
+</section>
+
+<!-- ===================== 5. THREE VERBS ===================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 5 · Three ways to ask</span>
+    <h2 class="h2">The three things you can ask the graph</h2>
+    <p class="lead">All three walk the same graph — they just walk it differently. Click them in the live demo above to watch each one.</p>
+    <div class="grid3" style="margin-top:22px">
+      <div class="verb q">
+        <h4>query "topic"</h4>
+        <div class="vsub">DISCOVER a neighborhood</div>
+        <p>Ripples outward from whatever matches your words. Use it to find <b>which ideas and files</b> are relevant. Best with plain <b>keywords</b> (nouns).</p>
+      </div>
+      <div class="verb e">
+        <h4>explain "Node"</h4>
+        <div class="vsub">ZOOM IN on one node</div>
+        <p>Lights up a <b>single node and its direct neighbors only</b>. Use it once you know the exact node name. Needs the <b>precise label</b>, not a sentence.</p>
+      </div>
+      <div class="verb p">
+        <h4>path "A" "B"</h4>
+        <div class="vsub">CONNECT two ideas</div>
+        <p>Finds the <b>shortest chain of edges</b> linking two nodes. Use it to see <i>how</i> two topics relate — great for slide narrative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6. THE REAL EXAMPLE ===================== -->
+<section style="background:var(--surface)">
+  <div class="wrap reveal">
+    <span class="eyebrow">Step 6 · The real thing</span>
+    <h2 class="h2">This is the actual command we ran</h2>
+    <p class="lead">Everything above is the mental model. Here is the real Graphify call against our knowledge base — and reading its output line by line is now easy.</p>
+
+    <div class="try" style="margin-top:20px">
+<pre><span class="c-cmd">$ graphify query</span> "hooks" <span class="c-cmd">--graph</span> /Users/.../AI-Dev/graphify-out/graph.json
+
+Traversal: BFS depth=2 | Start: ['hooks', 'PostToolUse'] | 4 nodes found
+
+NODE settings.json   [src=.claude/settings.json  community=14]
+NODE hooks           [src=.claude/settings.json  community=14]
+NODE PostToolUse     [src=.claude/settings.json  community=14]
+NODE worktree        [src=.claude/settings.json  community=14]</pre>
+      <p style="font-size:14px;color:#bcd0ec;margin:4px 0 0">Read it as: <b>start</b> at the nodes matching "hooks" → do a <b>breadth-first walk, 2 ripples deep</b> → here it returned <b>4 nodes</b>, each tagged with the <b>file it came from</b>. Same walk you just watched. 🎯</p>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      <b>Two beginner traps</b> (we hit both): ① <code>explain</code> needs an <b>exact node label</b> — give it a sentence and it finds nothing. First <code>query</code> to discover the real label, then <code>explain</code> that. ② <code>query</code> works best with <b>plain nouns</b>; a full sentence with verbs can mis-anchor and return too little.
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 7. GLOSSARY ===================== -->
+<section>
+  <div class="wrap reveal">
+    <span class="eyebrow">Cheat sheet</span>
+    <h2 class="h2">Every word, in one place</h2>
+    <div class="gloss" style="margin-top:20px">
+      <div class="gitem"><b>Graph</b><span>Dots connected by lines. A map of things and how they relate.</span></div>
+      <div class="gitem"><b>Node / Vertex</b><span>One "thing" in the graph — an idea, file, or concept.</span></div>
+      <div class="gitem"><b>Edge / Link</b><span>A relationship connecting two nodes ("contains", "references").</span></div>
+      <div class="gitem"><b>Graphify</b><span>A tool that reads your docs/code and builds the graph automatically.</span></div>
+      <div class="gitem"><b>graph.json</b><span>The single file Graphify saves the whole map into.</span></div>
+      <div class="gitem"><b>Query / Traversal</b><span>Asking a question by walking from node to node.</span></div>
+      <div class="gitem"><b>BFS (Breadth-First Search)</b><span>Walk outward in ripples: closest neighbors first, then the next ring.</span></div>
+      <div class="gitem"><b>Depth</b><span>How many ripples out the walk goes (0 = start, 2 = default).</span></div>
+      <div class="gitem"><b>Community</b><span>A colored cluster of closely-related nodes.</span></div>
+      <div class="gitem"><b>Source (src)</b><span>The original file a node came from, so you can read the real text.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Built for the RavTech Agentic Engineering course · A self-contained explainer — open it in any browser.</footer>
+
+<script>
+/* ============ DATA: a small, real-ish slice of the AI-Dev graph ============ */
+const NODES = [
+  {id:'pretool',      label:'PreToolUse',      x:95,  y:120, comm:'config',  src:'.claude/settings.json',        type:'config key'},
+  {id:'settings',     label:'settings.json',   x:200, y:78,  comm:'config',  src:'.claude/settings.json',        type:'config key'},
+  {id:'hooks',        label:'hooks',           x:150, y:212, comm:'config',  src:'.claude/settings.json',        type:'config key'},
+  {id:'posttool',     label:'PostToolUse',     x:95,  y:320, comm:'config',  src:'.claude/settings.json',        type:'config key'},
+  {id:'worktree',     label:'worktree',        x:255, y:300, comm:'config',  src:'.claude/settings.json',        type:'config key'},
+  {id:'ctxmgmt',      label:'Context mgmt',    x:400, y:95,  comm:'concept', src:'docs/claude-code.md',          type:'concept'},
+  {id:'hooksConcept', label:'Hooks (concept)', x:380, y:222, comm:'concept', src:'docs/claude-code.md',          type:'concept'},
+  {id:'claudecode',   label:'claude-code.md',  x:545, y:140, comm:'concept', src:'docs/claude-code.md',          type:'doc'},
+  {id:'agentsdoc',    label:'agents-&-workflows.md', x:620, y:275, comm:'agents', src:'docs/agents-and-workflows.md', type:'doc'},
+  {id:'subagent',     label:'Subagent pattern',x:745, y:190, comm:'agents',  src:'docs/agents-and-workflows.md', type:'concept'},
+  {id:'loop',         label:'Loop Engineering',x:752, y:345, comm:'agents',  src:'docs/agents-and-workflows.md', type:'concept'},
+  {id:'workflow',     label:'Workflow tool',   x:575, y:385, comm:'agents',  src:'docs/agents-and-workflows.md', type:'concept'},
+];
+const EDGES = [
+  ['settings','hooks','contains'], ['settings','worktree','contains'],
+  ['hooks','pretool','contains'],  ['hooks','posttool','contains'],
+  ['hooks','hooksConcept','references'], ['ctxmgmt','hooksConcept','references'],
+  ['hooksConcept','claudecode','references'], ['ctxmgmt','claudecode','references'],
+  ['claudecode','agentsdoc','references'],
+  ['agentsdoc','subagent','contains'], ['agentsdoc','loop','contains'], ['agentsdoc','workflow','contains'],
+];
+const COMM_COLOR = {config:'#3f78c4', concept:'#00c8ff', agents:'#ff7a00'};
+const N = {}; NODES.forEach(n=>N[n.id]=n);
+
+/* adjacency (undirected for walking) */
+const ADJ = {}; NODES.forEach(n=>ADJ[n.id]=[]);
+EDGES.forEach(([a,b])=>{ADJ[a].push(b); ADJ[b].push(a);});
+
+/* ============ RENDER ============ */
+const SVG='http://www.w3.org/2000/svg';
+const svg=document.getElementById('gsvg');
+const edgeEls={};   // "a|b" -> <line>
+const nodeEls={};   // id -> <g>
+function edgeKey(a,b){return a<b?a+'|'+b:b+'|'+a;}
+
+EDGES.forEach(([a,b])=>{
+  const l=document.createElementNS(SVG,'line');
+  l.setAttribute('x1',N[a].x);l.setAttribute('y1',N[a].y);
+  l.setAttribute('x2',N[b].x);l.setAttribute('y2',N[b].y);
+  l.setAttribute('class','edge');
+  svg.appendChild(l); edgeEls[edgeKey(a,b)]=l;
+});
+NODES.forEach(n=>{
+  const g=document.createElementNS(SVG,'g');
+  g.setAttribute('class','node c-'+n.comm);
+  g.setAttribute('transform',`translate(${n.x},${n.y})`);
+  const pulse=document.createElementNS(SVG,'circle');pulse.setAttribute('r',13);pulse.setAttribute('class','pulse');
+  const dot=document.createElementNS(SVG,'circle');dot.setAttribute('r',13);dot.setAttribute('class','dot');
+  const t=document.createElementNS(SVG,'text');t.setAttribute('class','lbl');t.setAttribute('y',30);t.textContent=n.label;
+  g.appendChild(pulse);g.appendChild(dot);g.appendChild(t);
+  svg.appendChild(g); nodeEls[n.id]=g;
+});
+
+/* ============ STATE & HELPERS ============ */
+let timers=[]; let depth=2;
+function schedule(fn,t){timers.push(setTimeout(fn,t));}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+
+const consoleEl=document.getElementById('console');
+const resultsEl=document.getElementById('results');
+const statusEl=document.getElementById('status');
+
+function resetGraph(userClicked){
+  clearTimers();
+  Object.values(nodeEls).forEach(g=>{g.classList.remove('visited','start','focus','dim','onpath','ping');
+    g.querySelector('.dot').classList.remove('on');});
+  Object.values(edgeEls).forEach(l=>l.classList.remove('lit','onpath','dim'));
+  resultsEl.innerHTML='';
+  if(userClicked){consoleEl.innerHTML='<span class="c-dim">// cleared — pick another query…</span>';statusEl.innerHTML='Ready.';}
+}
+function light(id,cls){const g=nodeEls[id];g.classList.add(cls,'ping');g.querySelector('.dot').classList.add('on');
+  setTimeout(()=>g.classList.remove('ping'),760);}
+function litEdge(a,b){const e=edgeEls[edgeKey(a,b)];if(e)e.classList.add('lit');}
+function addResult(id,depthVal){
+  const n=N[id];const d=document.createElement('div');d.className='res';
+  d.innerHTML=`<span class="rdot" style="background:${COMM_COLOR[n.comm]}"></span>
+    <div class="rmain"><span class="rname">${n.label}</span><span class="rsrc">${n.src}</span></div>`;
+  if(depthVal!==undefined){const b=document.createElement('span');b.className='rbadge';b.textContent='depth '+depthVal;d.prepend(b);}
+  resultsEl.appendChild(d);
+}
+
+/* breadth-first walk: returns {dist, via} */
+function bfs(starts,maxDepth){
+  const dist={},via={},q=[];
+  starts.forEach(s=>{dist[s]=0;via[s]=null;q.push(s);});
+  while(q.length){
+    const cur=q.shift();
+    if(dist[cur]>=maxDepth)continue;
+    ADJ[cur].forEach(nb=>{if(dist[nb]===undefined){dist[nb]=dist[cur]+1;via[nb]=cur;q.push(nb);}});
+  }
+  return {dist,via};
+}
+function shortestPath(a,b){
+  const prev={},dist={},q=[a];dist[a]=0;prev[a]=null;
+  while(q.length){const cur=q.shift();if(cur===b)break;
+    ADJ[cur].forEach(nb=>{if(dist[nb]===undefined){dist[nb]=dist[cur]+1;prev[nb]=cur;q.push(nb);}});}
+  if(dist[b]===undefined)return null;
+  const path=[];let c=b;while(c!==null&&c!==undefined){path.unshift(c);c=prev[c];}
+  return path;
+}
+
+/* ============ ACTION: QUERY (BFS ripples) ============ */
+function runQuery(starts){
+  resetGraph();
+  const {dist,via}=bfs(starts,depth);
+  const byDepth={};Object.keys(dist).forEach(id=>{(byDepth[dist[id]]=byDepth[dist[id]]||[]).push(id);});
+  const total=Object.keys(dist).length;
+
+  // console
+  let html=`<span class="c-cmd">$ graphify query</span> "${starts.map(s=>N[s].label).join(' ')}"\n`;
+  html+=`<span class="c-dim">Traversal: BFS depth=${depth} | Start: [${starts.map(s=>"'"+N[s].label+"'").join(', ')}]</span>\n`;
+  consoleEl.innerHTML=html;
+
+  const step=620;let t=200;
+  for(let d=0;d<=depth;d++){
+    const ids=byDepth[d]||[];if(!ids.length)continue;
+    schedule(()=>{
+      ids.forEach(id=>{
+        if(d===0)light(id,'start');else light(id,'visited');
+        if(via[id]!=null)litEdge(via[id],id);
+        addResult(id,d);
+      });
+      consoleEl.innerHTML+=`<span class="c-acc">depth ${d}</span>  ${ids.map(i=>N[i].label).join(' · ')}\n`;
+      statusEl.innerHTML=`ripple <b>depth ${d}</b> → +${ids.length} node(s)`;
+    },t);
+    t+=step;
+  }
+  schedule(()=>{consoleEl.innerHTML+=`<span class="c-dim">────────────</span>\n<b style="color:#fff">${total} nodes found</b>`;
+    statusEl.innerHTML=`done · <b>${total} nodes</b> reached within depth ${depth}`;},t);
+}
+
+/* ============ ACTION: EXPLAIN (one node + neighbors) ============ */
+function runExplain(id){
+  resetGraph();
+  const n=N[id];const nbrs=ADJ[id];
+  // dim everything, then focus
+  Object.values(nodeEls).forEach(g=>g.classList.add('dim'));
+  Object.values(edgeEls).forEach(l=>l.classList.add('dim'));
+  schedule(()=>{
+    nodeEls[id].classList.remove('dim');light(id,'focus');
+    nbrs.forEach(nb=>{nodeEls[nb].classList.remove('dim');light(nb,'visited');
+      const e=edgeEls[edgeKey(id,nb)];if(e){e.classList.remove('dim');e.classList.add('lit');}
+      addResult(nb);});
+    statusEl.innerHTML=`<b>${n.label}</b> + its ${nbrs.length} direct neighbors`;
+  },200);
+  consoleEl.innerHTML=`<span class="c-cmd">$ graphify explain</span> "${n.label}"\n`+
+    `<span class="c-dim">Node:</span> ${n.label}\n<span class="c-dim">Source:</span> ${n.src}\n`+
+    `<span class="c-dim">Type:</span> ${n.type}\n<span class="c-dim">Neighbors (${nbrs.length}):</span>\n`+
+    nbrs.map(nb=>`  ↔ ${N[nb].label}`).join('\n');
+}
+
+/* ============ ACTION: PATH (shortest chain) ============ */
+function runPath(a,b){
+  resetGraph();
+  const path=shortestPath(a,b);
+  if(!path){statusEl.textContent='no path';return;}
+  consoleEl.innerHTML=`<span class="c-cmd">$ graphify path</span> "${N[a].label}" "${N[b].label}"\n`+
+    `<span class="c-dim">shortest path (${path.length-1} hops):</span>\n`;
+  let t=200;const step=560;
+  path.forEach((id,i)=>{
+    schedule(()=>{
+      light(id,'onpath');
+      if(i>0)edgeEls[edgeKey(path[i-1],id)].classList.add('onpath');
+      addResult(id);
+      consoleEl.innerHTML+=(i>0?'<span class="c-acc">  →  </span>':'   ')+N[id].label+'\n';
+      statusEl.innerHTML=`step ${i+1}/${path.length}: <b>${N[id].label}</b>`;
+    },t);
+    t+=step;
+  });
+  schedule(()=>statusEl.innerHTML=`connected in <b>${path.length-1} hops</b>`,t);
+}
+
+/* depth selector */
+document.querySelectorAll('#depthSeg button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#depthSeg button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');depth=+btn.dataset.d;
+    statusEl.innerHTML=`depth set to <b>${depth}</b> — re-run a query to see the difference`;
+  });
+});
+
+/* scroll reveal + progress */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const prog=document.getElementById('progress');
+document.addEventListener('scroll',()=>{
+  const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  prog.style.width=(p*100)+'%';
+},{passive:true});
+</script>
+</body>
+</html>
