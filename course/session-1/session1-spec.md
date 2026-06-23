@@ -1,7 +1,7 @@
 # Session 1 — Rebuild Blueprint
 
 **Deck:** `RavTech-Session1-Foundations.pptx` → restructured around 6 topics.
-**Audience:** senior devs, new to agentic engineering. **Rich but concise.**
+**Audience:** devs, new to agentic engineering. **Rich but concise.**
 **Slides EN · speaker notes HE · live Zoom cohort.** Target ≈ 48–52 slides (~140 min).
 
 **Companion HTML (instructor screen-shares live):**
