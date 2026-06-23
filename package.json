@@ -1,23 +1,8 @@
 {
   "name": "ai-courses",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/jenkins-ravtech1/AI-Courses.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/jenkins-ravtech1/AI-Courses/issues"
-  },
-  "homepage": "https://github.com/jenkins-ravtech1/AI-Courses#readme",
+  "private": true,
+  "description": "RavTech Agentic Engineering course content. Tooling only: Playwright CLI for screenshotting / PDF-exporting the HTML decks. Not a build system.",
   "devDependencies": {
     "@playwright/cli": "^0.1.14"
   }

@@ -16,12 +16,13 @@ This repo backs an **online course on Agentic Engineering with Claude Code** (Ra
 
 For any `.pptx` work use the **pptx** skill; for Hebrew Word documents use **hebrew-docx**.
 
-This is a *content* repo — there is **no build system, package manager, or test suite**. Don't look for `npm` or a compile step.
+This is a *content* repo — there is **no build system or test suite**, and no compile step. The only `npm` footprint is a tooling-only `package.json` pinning **`@playwright/cli`** (used to screenshot / PDF-export the HTML decks); `node_modules/` and `package-lock.json` are gitignored and regenerated with `npm install`. Don't add app dependencies or a build pipeline.
 
 ## Rules (must follow)
 
 These are enforced project rules — read them in full:
 
+- **Per-session folder structure** — @.claude/rules/course-structure.md
 - **Slide theme consistency** — @.claude/rules/slide-theme.md
 - **Slide navigation behavior** — @.claude/rules/slide-navigation.md
 - **Verify slide facts** — @.claude/rules/verify-facts.md
