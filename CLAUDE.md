@@ -24,6 +24,7 @@ These are enforced project rules — read them in full:
 
 - **Per-session folder structure** — @.claude/rules/course-structure.md
 - **Slide theme consistency** — @.claude/rules/slide-theme.md
+- **Slide title format (Topic / Subtopic)** — @.claude/rules/slide-titles.md
 - **Chat-box design (the Claude window)** — @.claude/rules/chat-window.md
 - **Slide navigation behavior** — @.claude/rules/slide-navigation.md
 - **Verify slide facts** — @.claude/rules/verify-facts.md
