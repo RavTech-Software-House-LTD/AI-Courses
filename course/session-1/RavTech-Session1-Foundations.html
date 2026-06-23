@@ -143,15 +143,35 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 #notes .body code{background:rgba(255,255,255,.12);color:#bfe9ff}
 .notes-src{display:none}
 
-/* overview grid */
-#overview{position:fixed;inset:0;z-index:80;background:rgba(5,13,28,.97);display:none;
-  grid-template-columns:repeat(5,1fr);gap:12px;padding:40px;overflow:auto;align-content:start}
-#overview.open{display:grid}
-#overview .ov{aspect-ratio:16/9;border-radius:8px;background:var(--surface);border:2px solid transparent;
-  cursor:pointer;padding:10px;overflow:hidden;font-size:9px;color:var(--text-soft);position:relative}
-#overview .ov:hover,#overview .ov.cur{border-color:var(--cyan)}
-#overview .ov .n{position:absolute;top:5px;right:7px;font-weight:800;color:var(--blue);font-size:11px}
-#overview .ov .t{font-weight:800;color:var(--navy);font-size:11px;margin-top:14px;line-height:1.2}
+/* ===== overview (topic-colored slide map) ===== */
+#overview{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;
+  background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%)}
+#overview.open{display:flex}
+#ovHead{flex:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:20px 40px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+#ovHead .hl{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#ovHead .hl b{color:var(--cyan)}
+#ovHead .hs{font-size:12.5px;color:#9fb4d2;font-weight:500;margin-top:2px}
+#ovLegend{display:flex;flex-wrap:wrap;gap:7px 13px;margin-left:auto;max-width:62%}
+#ovLegend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#bcd0e8}
+#ovLegend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#ovGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:13px;padding:22px 40px 40px;align-content:start}
+.ov{position:relative;cursor:pointer;background:#fff;border-radius:12px;
+  border:1px solid var(--border);border-top:4px solid var(--c);min-height:92px;
+  padding:13px 14px;overflow:hidden;box-shadow:0 2px 9px rgba(0,0,0,.22);
+  transition:transform .15s ease,box-shadow .15s ease}
+.ov:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(0,0,0,.42)}
+.ov .n{position:absolute;top:9px;right:12px;font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:700;color:#b3c0d2}
+.ov .tp{font-size:9.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--c)}
+.ov .tt{margin-top:6px;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.22;max-width:88%}
+.ov.cur{outline:2px solid var(--cyan);outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(0,200,255,.18),0 14px 32px rgba(0,0,0,.45)}
+.ov.cur .tt{color:#0784a8}
+.ov.special{background:linear-gradient(135deg,#103057,#0a1f3d);border-color:rgba(255,255,255,.12)}
+.ov.special .tt{color:#fff}
+.ov.special .n{color:#7c93b5}
 
 @media print{
   @page{size:1280px 720px;margin:0}
@@ -191,46 +211,10 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">ברוכים הבאים לקורס <b>הנדסה אג'נטית</b>. זו מפגש 1 מתוך 5. היום מניחים את היסודות: מה זה אג'נט, איך עובד Claude Code, ואיך מנהלים את חלון ההקשר. הקהל הוא מפתחים בכירים — חדשים לעולם הזה. נתחיל ב-3 דקות היכרות ואז נצלול.</div>
     </section>
 
-    <!-- 2 · AGENDA -->
+    <!-- 2 · WHAT IS AGENTIC ENGINEERING -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Today · Session 1</span></div>
-      <h2 class="s-title">Six topics, one foundation</h2>
-      <div class="s-body">
-        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:8px">
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">1</span><div><div class="h" style="margin:3px 0 2px">Intro</div><p>What agentic engineering is — and why now</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">2</span><div><div class="h" style="margin:3px 0 2px">Prompt engineering</div><p>The core skill — how to ask</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">3</span><div><div class="h" style="margin:3px 0 2px">Claude Code</div><p>How it works · commands · configuration</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">4</span><div><div class="h" style="margin:3px 0 2px">Prompting — best practices</div><p>Tips &amp; tricks that compound</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span class="num">5</span><div><div class="h" style="margin:3px 0 2px">Context engineering</div><p>Fully managing the context window</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">6</span><div><div class="h" style="margin:3px 0 2px">Graphify</div><p>A knowledge graph for your codebase</p></div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Agenda</span></div>
-      <div class="notes-src">סוקרים את ששת הנושאים. הדגש: <b>נושא 5 — הנדסת הקשר</b> הוא הלב של המפגש. נושאים 2 ו-4 הם אותה מיומנות (כתיבת פרומפטים) בשתי רמות עומק. מבקשים מהמשתתפים לשים לב איך כל נושא בונה על הקודם.</div>
-    </section>
-
-    <!-- 3 · ROADMAP -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Course Map</span></div>
-      <h2 class="s-title">The 5-session journey</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px">
-          <div class="card" style="border-top:4px solid var(--cyan);background:#f4fbff"><div class="tag" style="background:var(--cyan);color:#04293a;margin-bottom:8px">Today</div><div class="h" style="font-size:16px">1 · Foundations</div><p style="font-size:14px">Prompts · Claude Code · Context</p></div>
-          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">2 · Spec-Driven</div><p style="font-size:14px">Compounding engineering</p></div>
-          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">3 · MCP &amp; Skills</div><p style="font-size:14px">Plugins &amp; extensions</p></div>
-          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">4 · Harness</div><p style="font-size:14px">Production governance</p></div>
-          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">5 · Agent Teams</div><p style="font-size:14px">Dynamic workflows</p></div>
-        </div>
-        <p class="lead" style="font-size:17px;margin-top:26px">Each session builds on the last — bring your <code>CLAUDE.md</code> between sessions.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Roadmap</span></div>
-      <div class="notes-src">מפת הדרך. כל מפגש בונה על הקודם. מבקשים שיביאו את קובץ ה-<code>CLAUDE.md</code> שלהם בין המפגשים — הוא יתפתח לאורך הקורס. היום: רמות 1–3 של מודל הבגרות.</div>
-    </section>
-
-    <!-- 4 · WHAT IS AGENTIC ENGINEERING -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Intro · Definition</span></div>
-      <h2 class="s-title">What is agentic engineering?</h2>
+      <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
+      <h2 class="s-title">Definition</h2>
       <div class="s-body">
         <div style="border-left:5px solid var(--cyan);padding:6px 0 6px 26px;margin:6px 0 22px">
           <p style="font-size:27px;font-weight:600;color:var(--navy);line-height:1.35">Building software <em>in collaboration with AI agents</em> that plan, decide, act, and self-correct — not merely autocomplete.</p>
@@ -241,14 +225,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment"><div class="h">⚖️ A practice</div><p>Prompting · context · tools · safety · workflows — not one feature.</p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Agentic Engineering</span></div>
       <div class="notes-src">ההגדרה שתלווה אותנו לכל הקורס. הנקודה המרכזית: האג'נט הוא <b>שותף בזמן ריצה</b>, לא השלמה אוטומטית. הניסוח של Anthropic — "מודל שמשתמש בכלים על בסיס משוב מהסביבה, בלולאה" — זה הלב. אג'נטיקה היא <b>פרקטיקה</b> (פרומפט, הקשר, כלים, בטיחות), לא פיצ'ר בודד.</div>
     </section>
 
-    <!-- 5 · PARADIGM SHIFT -->
+    <!-- 3 · PARADIGM SHIFT -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Intro · The Shift</span></div>
-      <h2 class="s-title">From autocomplete to delegation</h2>
+      <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
+      <h2 class="s-title">Paradigm shift</h2>
       <div class="s-body">
         <div class="cmp">
           <div class="ch a">Traditional AI assist</div><div class="ch b">Agentic engineering</div>
@@ -260,14 +244,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead" style="font-size:16px;margin-top:18px">Both modes coexist — maturity is about <b>which one dominates your daily work.</b></p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Agentic Engineering</span></div>
       <div class="notes-src">הטבלה ממחישה את המעבר. לא "AI מציע ואני כותב" אלא "AI כותב ואני בודק". המעבר מ-<b>הלולאה הפנימית</b> (כל שורה) ל<b>לולאת הביקורת</b>. שתי השיטות מתקיימות יחד — השאלה היא איזו שולטת ביום-יום. כאן נכנס מודל הבגרות.</div>
     </section>
 
-    <!-- 6 · THE 8 LEVELS -->
+    <!-- 4 · THE 8 LEVELS -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Intro · Maturity Model</span></div>
-      <h2 class="s-title">The 8 Levels of Agentic Engineering</h2>
+      <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
+      <h2 class="s-title">Maturity model</h2>
       <div class="s-body">
         <div class="stair-wrap">
           <div class="stair">
@@ -290,66 +274,258 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div style="position:relative;z-index:2;text-align:center;font-size:13px;color:#9fb4d2;margin-top:13px">Today we climb <b style="color:var(--cyan)">Levels 1–3</b> — the foundation; skipping ahead is the classic failure. <a href="../syllabus/RavTech-8-Levels-Overview.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ explore the interactive 8-Levels map</a></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Agentic Engineering</span></div>
       <div class="notes-src">מציגים את 8 הרמות במבט-על. <b>היום: רמות 1–3.</b> הדגש: זה לא ליניארי — צוות יכול להיות ברמה 5 בריפו אחד ורמה 2 באחר. כאן עוברים ל<b>מפה האינטראקטיבית</b> (RavTech-8-Levels-Overview.html) למי שרוצה לצלול. רמה 3 — הנדסת הקשר — מודגשת כי זה הלב של היום.</div>
     </section>
 
-    <!-- 7 · THE CONTEXT CEILING -->
+    <!-- 5 · ROADMAP -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Intro · The Central Problem</span></div>
-      <h2 class="s-title">The Context Ceiling</h2>
+      <div class="s-head"><span class="s-kicker">Course info</span></div>
+      <h2 class="s-title">Course roadmap</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center">
-          <div>
-            <p class="lead" style="margin-bottom:16px">The agent's context window is finite (~200K–1M tokens). Any code beyond it is <b style="color:var(--red)">invisible</b>.</p>
-            <div class="card fragment" style="border-left:4px solid var(--red);margin-bottom:12px"><p style="color:var(--navy);font-weight:600">Worse: it doesn't know what it doesn't know.</p></div>
-            <p class="fragment" style="font-size:17px;color:var(--text-soft)">The failure pattern: <b>confident, wrong answers</b> about code the agent never saw. Everything we learn today exists to defeat this ceiling.</p>
-          </div>
-          <div style="position:relative;aspect-ratio:1;background:var(--surface-2);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;padding:18px">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#e4ecf6,#e4ecf6 9px,#dce6f1 9px,#dce6f1 18px)"></div>
-            <div style="position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;color:var(--text-muted)">YOUR CODEBASE · millions of tokens</div>
-            <div style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:60%;height:42%;background:rgba(0,200,255,.16);border:2px solid var(--cyan);border-radius:12px;display:grid;place-items:center;text-align:center">
-              <span style="font-size:13px;font-weight:700;color:#0784a8;line-height:1.3">context<br>window</span></div>
-            <div style="position:absolute;bottom:14px;right:16px;font-size:11px;color:var(--red);font-weight:700">everything else → invisible</div>
-          </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px">
+          <div class="card" style="border-top:4px solid var(--cyan);background:#f4fbff"><div class="tag" style="background:var(--cyan);color:#04293a;margin-bottom:8px">Today</div><div class="h" style="font-size:16px">1 · Foundations</div><p style="font-size:14px">Prompts · Claude Code · Context</p></div>
+          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">2 · Spec-Driven</div><p style="font-size:14px">Compounding engineering</p></div>
+          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">3 · MCP &amp; Skills</div><p style="font-size:14px">Plugins &amp; extensions</p></div>
+          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">4 · Harness</div><p style="font-size:14px">Production governance</p></div>
+          <div class="card" style="border-top:4px solid var(--border)"><div class="h" style="font-size:16px">5 · Agent Teams</div><p style="font-size:14px">Dynamic workflows</p></div>
         </div>
+        <p class="lead" style="font-size:17px;margin-top:26px">Each session builds on the last — bring your <code>CLAUDE.md</code> between sessions.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
-      <div class="notes-src">זה ה<b>"נבל"</b> של המפגש. חלון ההקשר סופי — מה שמעבר לו פשוט לא קיים מבחינת האג'נט. הנקודה החזקה ביותר: האג'נט <b>לא יודע שהוא לא יודע</b>. התוצאה — תשובות בטוחות אך שגויות על קוד שמעולם לא ראה. כל מה שנלמד היום (פרומפטים, CLAUDE.md, Graphify) קיים כדי להביס את התקרה הזו.</div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Course info</span></div>
+      <div class="notes-src">מפת הדרך. כל מפגש בונה על הקודם. מבקשים שיביאו את קובץ ה-<code>CLAUDE.md</code> שלהם בין המפגשים — הוא יתפתח לאורך הקורס. היום: רמות 1–3 של מודל הבגרות.</div>
     </section>
 
-    <!-- 8 · CONTEXT CEILING — EXAMPLE -->
+    <!-- 6 · AGENDA -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Course info</span></div>
+      <h2 class="s-title">Agenda</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:8px">
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">1</span><div><div class="h" style="margin:3px 0 2px">Intro</div><p>What agentic engineering is — and why now</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">2</span><div><div class="h" style="margin:3px 0 2px">Prompt engineering</div><p>The core skill — how to ask</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">3</span><div><div class="h" style="margin:3px 0 2px">Claude Code</div><p>How it works · commands · configuration</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">4</span><div><div class="h" style="margin:3px 0 2px">Prompting — best practices</div><p>Tips &amp; tricks that compound</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span class="num">5</span><div><div class="h" style="margin:3px 0 2px">Context engineering</div><p>Fully managing the context window</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">6</span><div><div class="h" style="margin:3px 0 2px">Graphify</div><p>A knowledge graph for your codebase</p></div></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Course info</span></div>
+      <div class="notes-src">סוקרים את ששת הנושאים. הדגש: <b>נושא 5 — הנדסת הקשר</b> הוא הלב של המפגש. נושאים 2 ו-4 הם אותה מיומנות (כתיבת פרומפטים) בשתי רמות עומק. מבקשים מהמשתתפים לשים לב איך כל נושא בונה על הקודם.</div>
+    </section>
+
+    <!-- ════════ §2 · CLAUDE CODE ════════ -->
+
+    <!-- 7 · INTRODUCING CLAUDE CODE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Introduction</h2>
+      <div class="s-body">
+        <p class="lead" style="margin-bottom:22px">Anthropic's official <b>agentic CLI</b> for software engineering. We use it because it has the most complete feature set — but the concepts transfer to Cursor, Aider, Codex CLI, and Gemini CLI.</p>
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 24px">
+          <div class="card fragment"><div class="h">⌨️ CLI-first</div><p>Runs in your terminal; lives where your tools already are. IDE extensions wrap the same runtime.</p></div>
+          <div class="card fragment"><div class="h">🧠 Model-flexible</div><p>Sonnet · Opus · Haiku · Fable — switch per task with <code>/model</code>.</p></div>
+          <div class="card fragment"><div class="h">🛠 Tool-native</div><p>Filesystem · bash · web fetch · MCP servers · subagents — real actions, not just text.</p></div>
+          <div class="card fragment"><div class="h">💾 Session-aware</div><p>Persistent context · memory hierarchy · <code>/resume</code> a past session by id.</p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">Claude Code = ה-<b>CLI האג'נטי הרשמי</b> של Anthropic להנדסת תוכנה. בחרנו בו כי יש לו את מערך הפיצ'רים השלם ביותר, אבל <b>הרעיונות עוברים</b> לכלים אחרים (Cursor, Aider, Codex CLI, Gemini). ארבע תכונות: CLI-first (רץ בטרמינל, התוספים ל-IDE עוטפים את אותו מנוע), גמיש-מודל, נייטיב-כלים (פעולות אמיתיות), ומודע-סשן (זיכרון, resume/).</div>
+    </section>
+
+    <!-- 8 · THE AGENT LOOP -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Intro · Worked Example</span></div>
-      <h2 class="s-title">One refactor, three silent misses</h2>
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">The agent loop</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:22px;font-size:15px;line-height:1.7;color:#d7e7f7">
-            <div style="color:#6e8aad"># task: make validateToken() async</div>
-            <div style="margin-top:8px"><span style="color:#6e8aad">auth.py</span>            <span style="color:var(--cyan)">✓ changed</span></div>
-            <div class="fragment"><span style="color:#6e8aad">middleware/auth.py</span>  <span style="color:var(--green)">✓ updated</span></div>
-            <div class="fragment"><span style="color:#6e8aad">api/users.py</span>        <span style="color:var(--green)">✓ updated</span></div>
-            <div class="fragment" style="margin-top:8px"><span style="color:#6e8aad">billing/api.py</span>      <span style="color:#ff6b6b">✗ MISSED</span></div>
-            <div class="fragment"><span style="color:#6e8aad">admin/users.py</span>      <span style="color:#ff6b6b">✗ MISSED</span></div>
-            <div class="fragment"><span style="color:#6e8aad">webhooks/stripe.py</span>  <span style="color:#ff6b6b">✗ MISSED</span></div>
+        <p class="lead" style="margin-bottom:26px">Every agentic action is the same cycle — not one-shot answering. This loop is the whole game.</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 22px">
+          <div class="card fragment" style="background:rgba(0,200,255,.12);border-color:var(--cyan);text-align:center;min-width:180px"><div style="font-size:30px">🧠</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Reason</div><p style="color:#bcd0e8;font-size:14px">plan the next step</p></div>
+          <div class="fragment" style="font-size:30px;color:var(--cyan)">→</div>
+          <div class="card fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent);text-align:center;min-width:180px"><div style="font-size:30px">⚡</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Act</div><p style="color:#bcd0e8;font-size:14px">call a typed tool</p></div>
+          <div class="fragment" style="font-size:30px;color:var(--cyan)">→</div>
+          <div class="card fragment" style="background:rgba(43,189,126,.14);border-color:var(--green);text-align:center;min-width:180px"><div style="font-size:30px">👁</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Observe</div><p style="color:#bcd0e8;font-size:14px">read the result</p></div>
+          <div class="fragment" style="font-size:26px;color:var(--accent);font-weight:800">↺</div>
+        </div>
+        <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:16px"><b style="color:#fff">Gather context → take action → verify → repeat,</b> until the goal is met. Each tool has a typed schema — safer than raw shell.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">זו הלולאה — בונים אותה צעד-צעד. כל פעולה אג'נטית היא אותו מחזור: <b>חשיבה</b> (תכנון הצעד הבא) → <b>פעולה</b> (קריאה לכלי) → <b>תצפית</b> (קריאת התוצאה) → ↺ חזרה, עד שהמטרה מושגת. זה ה-ReAct pattern. נקודה חשובה: כל כלי הוא בעל סכמה מוגדרת (typed) — בטוח יותר מ-shell חופשי. כל הקורס בעצם עוסק בלשפר את איכות הלולאה הזו.</div>
+    </section>
+
+    <!-- 9 · INSTALLATION -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Installation</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center">
+          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:22px;font-size:14.5px;line-height:1.95;color:#d7e7f7">
+            <div style="color:#6e8aad"># macOS · Linux · WSL2 — one installer</div>
+            <div>curl -fsSL https://claude.ai/install.sh | bash</div>
+            <div style="color:#6e8aad;margin-top:8px"># …or Homebrew</div>
+            <div>brew install --cask claude-code</div>
+            <div style="margin-top:10px"><span style="color:var(--cyan)">claude login</span>     <span style="color:#6e8aad"># OAuth in browser</span></div>
+            <div><span style="color:var(--cyan)">claude doctor</span>    <span style="color:#6e8aad"># checks auth · MCP · config</span></div>
+            <div><span style="color:var(--cyan)">claude --version</span></div>
           </div>
           <div>
-            <p class="lead">The agent's <code>grep</code> found <b>2 of 5</b> call sites — the other three were outside its window.</p>
-            <div class="card fragment" style="background:rgba(220,75,62,.14);border-color:var(--red);margin-top:18px"><p style="color:#ffd2cc;font-weight:600">CI fails 4 hours later — in another team's branch.</p></div>
-            <p class="fragment" style="color:#9fb4d2;margin-top:16px;font-size:16px">Not a bug in the agent — a <b style="color:#fff">missing capability layer</b> above it.</p>
+            <div class="card fragment" style="border-left:4px solid var(--cyan);margin-bottom:12px"><p style="color:var(--navy)"><b>Windows?</b> Use WSL2 — same Linux installer.</p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="color:var(--navy)"><b>Memorize <code>claude doctor</code>.</b> It reports auth, MCP and config status — your first stop when anything misbehaves.</p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
-      <div class="notes-src">דוגמה קונקרטית — בונים אותה צעד-צעד. המשימה: להפוך את <code>validateToken()</code> ל-async. ה-grep של האג'נט מצא 2 מתוך 5 מקומות קריאה. <b>שלושה</b> נשארו מחוץ לחלון → ה-CI נשבר 4 שעות אחר כך, בענף של צוות אחר. המסר: זו <b>לא</b> תקלה באג'נט, אלא חוסר ב<b>שכבת יכולת</b> מעליו. בדיוק את השכבה הזו נבנה היום.</div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">התקנה בשתי דקות. מתקין אחד ל-macOS/Linux/WSL2, או דרך Homebrew (<code>brew install --cask claude-code</code>). אחר כך <code>claude login</code> (OAuth בדפדפן) ו-<code>claude doctor</code> כדי לאמת. <b>Windows</b> — מומלץ WSL2, אותו מתקין לינוקס. הטיפ החשוב: לשנן את <code>claude doctor</code> — זו התחנה הראשונה כשמשהו לא עובד (auth, MCP, config).</div>
     </section>
 
-    <!-- ════════ §2 · PROMPT ENGINEERING (fundamentals) ════════ -->
-
-    <!-- 9 · WHAT IS PROMPT ENGINEERING -->
+    <!-- 10 · IDE INTEGRATION -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§2 · Prompt Engineering</span></div>
-      <h2 class="s-title">The core skill: how you ask</h2>
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">IDE integration</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="card fragment"><div class="h">VS Code</div><p>Official extension · chat panel + inline diffs · parallel sessions. Marketplace → "Claude Code".</p></div>
+          <div class="card fragment"><div class="h">JetBrains</div><p>Plugin for IntelliJ · PyCharm · GoLand. Launch with <code>Cmd/Ctrl+Esc</code>.</p></div>
+          <div class="card fragment"><div class="h">Terminal</div><p>Full feature set · <code>tmux</code> for parallel sessions · pair with <code>lazygit</code>.</p></div>
+        </div>
+        <p class="lead fragment" style="font-size:17px;margin-top:24px;text-align:center">The extensions are <b>graphical wrappers over the same CLI runtime</b> — identical memory, tools, and MCP servers underneath.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">Claude Code לא רק בטרמינל. תוסף רשמי ל-VS Code (פאנל צ'אט + diffs, סשנים מקבילים), פלאגין ל-JetBrains (IntelliJ/PyCharm/GoLand, קיצור Cmd/Ctrl+Esc), וטרמינל מלא. המסר: התוספים הם <b>עטיפה גרפית מעל אותו מנוע CLI</b> — אותו זיכרון, אותם כלים, אותם MCP. אז כל מה שנלמד תקף בכל הסביבות.</div>
+    </section>
+
+    <!-- 11 · SLASH COMMANDS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Slash commands</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;font-size:16px">
+          <div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/help</code><span style="color:var(--text-soft)">all commands &amp; keybindings</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/init</code><span style="color:var(--text-soft)">bootstrap CLAUDE.md from a repo</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/clear</code><span style="color:var(--text-soft)">reset the conversation</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/model</code><span style="color:var(--text-soft)">switch model mid-session</span></div>
+            <div style="display:flex;padding:7px 0"><code style="min-width:96px">/resume</code><span style="color:var(--text-soft)">reopen a previous session</span></div>
+          </div>
+          <div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/memory</code><span style="color:var(--text-soft)">view / edit CLAUDE.md files</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/context</code><span style="color:var(--text-soft)">see what fills the window</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/compact</code><span style="color:var(--text-soft)">compress history, keep going</span></div>
+            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/mcp</code><span style="color:var(--text-soft)">list / add MCP servers</span></div>
+            <div style="display:flex;padding:7px 0"><code style="min-width:96px">/agents</code><span style="color:var(--text-soft)">define &amp; invoke subagents</span></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:15px;margin-top:18px">These ten are ~90% of daily use. Sessions 3–5 add custom commands in <code>.claude/commands/</code>.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">עשר הפקודות שתחיו בהן — בערך 90% מהשימוש היומיומי. עוברים עליהן בקצרה. שלוש שנדבר עליהן לעומק ב-§5: <code>/memory</code>, <code>/context</code>, <code>/compact</code> — ניהול חלון ההקשר. בסשנים 3–5 נוסיף פקודות מותאמות אישית ב-<code>.claude/commands/</code>. לא לשנן — רק להכיר שהן קיימות.</div>
+    </section>
+
+    <!-- 12 · CONFIGURATION -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Configuration (<code>settings.json</code>)</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start">
+          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:20px;font-size:13.5px;line-height:1.75;color:#d7e7f7">
+            <div style="color:#6e8aad">// ~/.claude/settings.json</div>
+            <div>{</div>
+            <div>  <span style="color:var(--cyan)">"permissions"</span>: { <span style="color:var(--cyan)">"defaultMode"</span>: <span style="color:#ffd9a8">"acceptEdits"</span> },</div>
+            <div>  <span style="color:var(--cyan)">"model"</span>: <span style="color:#ffd9a8">"opus"</span>,</div>
+            <div>  <span style="color:var(--cyan)">"effortLevel"</span>: <span style="color:#ffd9a8">"high"</span>,</div>
+            <div>  <span style="color:var(--cyan)">"hooks"</span>: { <span style="color:#9ab3d4">/* run on tool events */</span> },</div>
+            <div>  <span style="color:var(--cyan)">"enabledPlugins"</span>: { <span style="color:#9ab3d4">… </span>}</div>
+            <div>}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div class="fragment"><b style="color:var(--navy)">Three scopes, in order:</b></div>
+            <div class="fragment" style="font-size:15px;color:var(--text-soft)"><code>~/.claude/</code> user · <code>.claude/</code> project (committed) · <code>.claude/settings.local.json</code> (machine-local)</div>
+            <div class="fragment" style="margin-top:6px"><b style="color:var(--navy)">Most-used keys:</b></div>
+            <div class="fragment" style="font-size:15px;color:var(--text-soft)"><b>permissions</b> — what runs without asking · <b>model / effortLevel</b> · <b>hooks</b> — shell that fires on events · <b>enabledPlugins</b></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent);padding:12px 14px;margin-top:4px"><p style="font-size:14px">Edit safely with <code>/config</code> — or just hand-edit the JSON.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">ההגדרות חיות ב-<code>settings.json</code> בשלוש רמות: משתמש (<code>~/.claude/</code>), פרויקט (<code>.claude/</code>, נשמר ב-git ומשותף לצוות), ומקומי-למכונה (<code>settings.local.json</code>). המפתחות הכי שימושיים: <b>permissions</b> (מה רץ בלי לשאול — defaultMode), <b>model / effortLevel</b>, <b>hooks</b> (קוד shell שרץ על אירועי כלים — נרחיב בסשן 4), ו-<b>enabledPlugins</b>. אפשר לערוך עם <code>/config</code> או ידנית. זה <b>לא</b> נכנס לחלון ההקשר — זה מגדיר את ה-harness.</div>
+    </section>
+
+    <!-- 13 · ANATOMY OF A SESSION -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Anatomy of a session</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center">
+          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:20px;font-size:14px;line-height:1.7;color:#d7e7f7">
+            <div style="color:#7d97bb">claude · opus-4.8  ◐ 12.4k tokens  $0.03</div>
+            <div style="border-top:1px solid #173455;margin:7px 0"></div>
+            <div><span style="color:var(--cyan)">&gt;</span> add a /health endpoint</div>
+            <div style="color:#9ab3d4">↪ Read(src/app.py)</div>
+            <div style="color:#9ab3d4">↪ Edit(src/app.py)</div>
+            <div style="color:var(--green)">+ @app.get("/health")</div>
+            <div style="color:var(--green)">+ def health(): return {"ok": True}</div>
+            <div style="color:#7d97bb;margin-top:6px">session: 7f3a-…  (use /resume later)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:14.5px">
+            <div class="fragment"><b style="color:#fff">Status line</b><br><span style="color:#9fb4d2">model · tokens · cost</span></div>
+            <div class="fragment"><b style="color:#fff">Tool-call lines</b><br><span style="color:#9fb4d2">↪ exactly what it's doing</span></div>
+            <div class="fragment"><b style="color:#fff">Inline diffs</b><br><span style="color:#9fb4d2">approve / reject each edit</span></div>
+            <div class="fragment"><b style="color:#fff">Session id</b><br><span style="color:#9fb4d2">for /resume later</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">מפרקים סשן אמיתי לחלקים. <b>שורת סטטוס</b> למעלה — מודל, טוקנים, עלות. הבקשה. ואז <b>שורות קריאה לכלי</b> (↪ Read/Edit) שמראות בדיוק מה האג'נט עושה. <b>Diffs בתוך השורה</b> — מאשרים או דוחים כל עריכה. ובסוף <b>מזהה הסשן</b> — שומרים אותו ל-<code>/resume</code> בהמשך. הנקודה: הכל שקוף — רואים כל פעולה לפני שהיא קורית.</div>
+    </section>
+
+    <!-- 14 · PLAN MODE — WHAT & WHEN -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Plan Mode (what &amp; when)</h2>
+      <div class="s-body">
+        <div class="cmp" style="margin-bottom:18px">
+          <div class="ch a">Without Plan Mode</div><div class="ch b">With Plan Mode</div>
+          <div class="a-cell">Read → decide → edit, all in one turn</div><div class="b-cell">Read-only inspection first</div>
+          <div class="a-cell">You review diffs <i>after</i> the damage</div><div class="b-cell">It drafts a plan → you approve → it executes</div>
+          <div class="a-cell" style="border-bottom:0">An hour of diff debugging</div><div class="b-cell" style="border-bottom:0">Five minutes of plan review</div>
+        </div>
+        <p class="lead fragment" style="font-size:16px"><b>Use it for:</b> any change touching &gt;2 files · refactors · migrations · cross-cutting concerns · <b>anytime you don't fully understand the change yet.</b></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">Plan Mode = לחשוב לפני שנוגעים. בלי זה: האג'נט קורא, מחליט, ועורך באותו תור — ואתם בודקים diffs <i>אחרי</i> הנזק. עם זה: בדיקה read-only, טיוטת תוכנית, אתם <b>מאשרים</b>, ואז הוא מבצע. חמש דקות של בדיקת תוכנית חוסכות שעה של דיבוג. מתי להשתמש: כל שינוי ביותר מ-2 קבצים, refactor, מיגרציה, ובמיוחד <b>כשעוד לא מבינים את השינוי במלואו</b>.</div>
+    </section>
+
+    <!-- 15 · PLAN MODE — ACTIVATE & SAFETY -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Claude Code</span></div>
+      <h2 class="s-title">Plan Mode (enforcement)</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center">
+          <div>
+            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px;text-align:center;margin-bottom:18px">
+              <div style="color:#9fb4d2;font-size:14px;margin-bottom:8px">ENTER PLAN MODE</div>
+              <div style="font-size:22px;font-weight:800;color:#fff">Shift + Tab <span style="color:var(--cyan)">× 2</span></div>
+              <div style="color:#7d97bb;font-size:13px;margin-top:6px">cycles: default → acceptEdits → plan</div>
+            </div>
+            <p class="fragment" style="color:#bcd0e8;font-size:16px">The plan is <b style="color:#fff">presented inline for your approval</b> — nothing is written to disk until you accept. (Want a paper trail? Ask it to save the plan to <code>plans/x.md</code>.)</p>
+          </div>
+          <div>
+            <div class="fragment" style="display:flex;gap:10px;margin-bottom:10px"><span class="tag" style="background:rgba(43,189,126,.2);color:#7ee0b0">ALLOWED</span><span style="color:#dce7f4">Read · Grep · Glob · WebFetch</span></div>
+            <div class="fragment" style="display:flex;gap:10px;margin-bottom:16px"><span class="tag" style="background:rgba(220,75,62,.2);color:#ff9c92">BLOCKED</span><span style="color:#dce7f4">Write · Edit · Bash</span></div>
+            <div class="card fragment" style="background:rgba(0,200,255,.1);border-color:var(--cyan)"><p style="color:#cfeeff">Read-only is enforced at the <b>tool level</b> — not a prompt convention. A real safety guarantee.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+      <div class="notes-src">איך נכנסים ואיך זה נאכף. <b>Shift+Tab פעמיים</b> — מחזורי המצבים: default → acceptEdits → plan. נקודה קריטית (ותיקון לטיוטה הקודמת): התוכנית <b>מוצגת בתוך השיחה לאישור</b> — שום דבר לא נכתב לדיסק עד שאתם מאשרים. רוצים תיעוד? בקשו ממנו לשמור את התוכנית ל-<code>plans/x.md</code>. הבטיחות: read-only נאכף ב<b>רמת הכלי</b> (Read/Grep/Glob/WebFetch מותר; Write/Edit/Bash חסום) — לא קונבנציה בפרומפט אלא ערובה אמיתית.</div>
+    </section>
+
+    <!-- ════════ §3 · PROMPT ENGINEERING (fundamentals) ════════ -->
+
+    <!-- 16 · WHAT IS PROMPT ENGINEERING -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Prompt Engineering</span></div>
+      <h2 class="s-title">The core skill</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:24px">Prompt engineering is <b>designing the input</b> so the model reliably produces what you want — the most leverage-per-minute and most portable skill in the stack. Same skill in Claude Code, the API, or chat.</p>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
@@ -358,14 +534,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment"><div class="h">🔁 Iterate, don't agonize</div><p>Draft → see the gap → refine. Three fast passes beat one "perfect" prompt.</p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §2 Prompt Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompt Engineering</span></div>
       <div class="notes-src">פרומפט אנגינירינג = <b>עיצוב הקלט</b> כדי שהמודל יפיק באופן עקבי את מה שרציתם. זו המיומנות עם ההחזר הכי גבוה לדקה, והכי <b>ניידת</b> — אותה מיומנות ב-Claude Code, ב-API ובצ'אט. שלושה עקרונות: בהירות לפני "חוכמה"; הקשר טוב גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע; ואיטרציה מהירה במקום לחתור ל"פרומפט מושלם".</div>
     </section>
 
-    <!-- 10 · ANATOMY OF A PROMPT -->
+    <!-- 17 · ANATOMY OF A PROMPT -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§2 · Prompt Engineering</span></div>
-      <h2 class="s-title">Anatomy of a great prompt</h2>
+      <div class="s-head"><span class="s-kicker">Prompt Engineering</span></div>
+      <h2 class="s-title">Anatomy of a prompt</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:18px">Six layers, one prompt. Each line of the <b>Claude prompt</b> on the right carries a numbered chip mapping it back to its layer — together they're a single real prompt you'd actually send.</p>
         <div style="display:grid;grid-template-columns:.82fr 1.18fr;gap:34px;align-items:start">
@@ -411,14 +587,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §2 Prompt Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompt Engineering</span></div>
       <div class="notes-src">ששת המרכיבים של פרומפט טוב — בונים אותם אחד-אחד. <b>תפקיד</b> (מי המודל), <b>הקשר</b> (העובדות והקבצים), <b>משימה</b> (הדבר האחד לעשות), <b>אילוצים</b> (מה <u>לא</u> לעשות), <b>פורמט</b> (צורת הפלט), <b>דוגמאות</b> (להראות, לא רק לספר). מצביעים על <b>חלון ה-Claude מימין</b> — אותו פרומפט אמיתי כפי שהייתם שולחים, וכל שורה נושאת צ'יפ ממוספר שמקשר אותה בחזרה לשכבה שלה. לא חייבים את כולן בכל פעם, אבל ככל שהמשימה מורכבת — כך יותר מהן עוזרות.</div>
     </section>
 
-    <!-- 11 · BEFORE → AFTER -->
+    <!-- 18 · BEFORE → AFTER -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§2 · Prompt Engineering</span></div>
-      <h2 class="s-title">Same task, two prompts</h2>
+      <div class="s-head"><span class="s-kicker">Prompt Engineering</span></div>
+      <h2 class="s-title">Vague vs. engineered</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
           <div class="card" style="border-top:4px solid var(--red)">
@@ -440,222 +616,16 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:17px;margin-top:20px;text-align:center">The strong prompt isn't longer for its own sake — every clause <b>removes a wrong interpretation.</b></p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §2 Prompt Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompt Engineering</span></div>
       <div class="notes-src">השוואה ישירה — אותה משימה, שני פרומפטים. השמאלי ("תקן את הבאג") מאלץ את האג'נט לנחש איזה באג, איזה קובץ, מה זה "תקן" — ולרוב הוא עורך בביטחון את הדבר הלא נכון. הימני נותן <b>קובץ, פונקציה, התנהגות נוכחית מול רצויה, אילוץ, ופורמט</b>. המסר המרכזי בתחתית: הפרומפט החזק לא ארוך סתם — <b>כל משפט מסיר פרשנות שגויה אפשרית</b>.</div>
-    </section>
-
-    <!-- ════════ §3 · CLAUDE CODE ════════ -->
-
-    <!-- 12 · INTRODUCING CLAUDE CODE -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Claude Code</span></div>
-      <h2 class="s-title">Our vehicle: Claude Code</h2>
-      <div class="s-body">
-        <p class="lead" style="margin-bottom:22px">Anthropic's official <b>agentic CLI</b> for software engineering. We use it because it has the most complete feature set — but the concepts transfer to Cursor, Aider, Codex CLI, and Gemini CLI.</p>
-        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 24px">
-          <div class="card fragment"><div class="h">⌨️ CLI-first</div><p>Runs in your terminal; lives where your tools already are. IDE extensions wrap the same runtime.</p></div>
-          <div class="card fragment"><div class="h">🧠 Model-flexible</div><p>Sonnet · Opus · Haiku · Fable — switch per task with <code>/model</code>.</p></div>
-          <div class="card fragment"><div class="h">🛠 Tool-native</div><p>Filesystem · bash · web fetch · MCP servers · subagents — real actions, not just text.</p></div>
-          <div class="card fragment"><div class="h">💾 Session-aware</div><p>Persistent context · memory hierarchy · <code>/resume</code> a past session by id.</p></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">Claude Code = ה-<b>CLI האג'נטי הרשמי</b> של Anthropic להנדסת תוכנה. בחרנו בו כי יש לו את מערך הפיצ'רים השלם ביותר, אבל <b>הרעיונות עוברים</b> לכלים אחרים (Cursor, Aider, Codex CLI, Gemini). ארבע תכונות: CLI-first (רץ בטרמינל, התוספים ל-IDE עוטפים את אותו מנוע), גמיש-מודל, נייטיב-כלים (פעולות אמיתיות), ומודע-סשן (זיכרון, resume/).</div>
-    </section>
-
-    <!-- 13 · THE AGENT LOOP -->
-    <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§3 · How It Works</span></div>
-      <h2 class="s-title">The agent loop</h2>
-      <div class="s-body">
-        <p class="lead" style="margin-bottom:26px">Every agentic action is the same cycle — not one-shot answering. This loop is the whole game.</p>
-        <div style="display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 22px">
-          <div class="card fragment" style="background:rgba(0,200,255,.12);border-color:var(--cyan);text-align:center;min-width:180px"><div style="font-size:30px">🧠</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Reason</div><p style="color:#bcd0e8;font-size:14px">plan the next step</p></div>
-          <div class="fragment" style="font-size:30px;color:var(--cyan)">→</div>
-          <div class="card fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent);text-align:center;min-width:180px"><div style="font-size:30px">⚡</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Act</div><p style="color:#bcd0e8;font-size:14px">call a typed tool</p></div>
-          <div class="fragment" style="font-size:30px;color:var(--cyan)">→</div>
-          <div class="card fragment" style="background:rgba(43,189,126,.14);border-color:var(--green);text-align:center;min-width:180px"><div style="font-size:30px">👁</div><div class="h" style="color:#fff;justify-content:center;font-size:18px">Observe</div><p style="color:#bcd0e8;font-size:14px">read the result</p></div>
-          <div class="fragment" style="font-size:26px;color:var(--accent);font-weight:800">↺</div>
-        </div>
-        <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:16px"><b style="color:#fff">Gather context → take action → verify → repeat,</b> until the goal is met. Each tool has a typed schema — safer than raw shell.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">זו הלולאה — בונים אותה צעד-צעד. כל פעולה אג'נטית היא אותו מחזור: <b>חשיבה</b> (תכנון הצעד הבא) → <b>פעולה</b> (קריאה לכלי) → <b>תצפית</b> (קריאת התוצאה) → ↺ חזרה, עד שהמטרה מושגת. זה ה-ReAct pattern. נקודה חשובה: כל כלי הוא בעל סכמה מוגדרת (typed) — בטוח יותר מ-shell חופשי. כל הקורס בעצם עוסק בלשפר את איכות הלולאה הזו.</div>
-    </section>
-
-    <!-- 14 · INSTALLATION -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Setup</span></div>
-      <h2 class="s-title">Install in two minutes</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center">
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:22px;font-size:14.5px;line-height:1.95;color:#d7e7f7">
-            <div style="color:#6e8aad"># macOS · Linux · WSL2 — one installer</div>
-            <div>curl -fsSL https://claude.ai/install.sh | bash</div>
-            <div style="color:#6e8aad;margin-top:8px"># …or Homebrew</div>
-            <div>brew install --cask claude-code</div>
-            <div style="margin-top:10px"><span style="color:var(--cyan)">claude login</span>     <span style="color:#6e8aad"># OAuth in browser</span></div>
-            <div><span style="color:var(--cyan)">claude doctor</span>    <span style="color:#6e8aad"># checks auth · MCP · config</span></div>
-            <div><span style="color:var(--cyan)">claude --version</span></div>
-          </div>
-          <div>
-            <div class="card fragment" style="border-left:4px solid var(--cyan);margin-bottom:12px"><p style="color:var(--navy)"><b>Windows?</b> Use WSL2 — same Linux installer.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="color:var(--navy)"><b>Memorize <code>claude doctor</code>.</b> It reports auth, MCP and config status — your first stop when anything misbehaves.</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">התקנה בשתי דקות. מתקין אחד ל-macOS/Linux/WSL2, או דרך Homebrew (<code>brew install --cask claude-code</code>). אחר כך <code>claude login</code> (OAuth בדפדפן) ו-<code>claude doctor</code> כדי לאמת. <b>Windows</b> — מומלץ WSL2, אותו מתקין לינוקס. הטיפ החשוב: לשנן את <code>claude doctor</code> — זו התחנה הראשונה כשמשהו לא עובד (auth, MCP, config).</div>
-    </section>
-
-    <!-- 15 · IDE INTEGRATION -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Setup</span></div>
-      <h2 class="s-title">In your editor, too</h2>
-      <div class="s-body">
-        <div class="cols" style="grid-template-columns:1fr 1fr 1fr">
-          <div class="card fragment"><div class="h">VS Code</div><p>Official extension · chat panel + inline diffs · parallel sessions. Marketplace → "Claude Code".</p></div>
-          <div class="card fragment"><div class="h">JetBrains</div><p>Plugin for IntelliJ · PyCharm · GoLand. Launch with <code>Cmd/Ctrl+Esc</code>.</p></div>
-          <div class="card fragment"><div class="h">Terminal</div><p>Full feature set · <code>tmux</code> for parallel sessions · pair with <code>lazygit</code>.</p></div>
-        </div>
-        <p class="lead fragment" style="font-size:17px;margin-top:24px;text-align:center">The extensions are <b>graphical wrappers over the same CLI runtime</b> — identical memory, tools, and MCP servers underneath.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">Claude Code לא רק בטרמינל. תוסף רשמי ל-VS Code (פאנל צ'אט + diffs, סשנים מקבילים), פלאגין ל-JetBrains (IntelliJ/PyCharm/GoLand, קיצור Cmd/Ctrl+Esc), וטרמינל מלא. המסר: התוספים הם <b>עטיפה גרפית מעל אותו מנוע CLI</b> — אותו זיכרון, אותם כלים, אותם MCP. אז כל מה שנלמד תקף בכל הסביבות.</div>
-    </section>
-
-    <!-- 16 · SLASH COMMANDS -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Daily Driver</span></div>
-      <h2 class="s-title">The slash commands you'll live in</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;font-size:16px">
-          <div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/help</code><span style="color:var(--text-soft)">all commands &amp; keybindings</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/init</code><span style="color:var(--text-soft)">bootstrap CLAUDE.md from a repo</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/clear</code><span style="color:var(--text-soft)">reset the conversation</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/model</code><span style="color:var(--text-soft)">switch model mid-session</span></div>
-            <div style="display:flex;padding:7px 0"><code style="min-width:96px">/resume</code><span style="color:var(--text-soft)">reopen a previous session</span></div>
-          </div>
-          <div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/memory</code><span style="color:var(--text-soft)">view / edit CLAUDE.md files</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/context</code><span style="color:var(--text-soft)">see what fills the window</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/compact</code><span style="color:var(--text-soft)">compress history, keep going</span></div>
-            <div style="display:flex;padding:7px 0;border-bottom:1px solid var(--border)"><code style="min-width:96px">/mcp</code><span style="color:var(--text-soft)">list / add MCP servers</span></div>
-            <div style="display:flex;padding:7px 0"><code style="min-width:96px">/agents</code><span style="color:var(--text-soft)">define &amp; invoke subagents</span></div>
-          </div>
-        </div>
-        <p class="lead" style="font-size:15px;margin-top:18px">These ten are ~90% of daily use. Sessions 3–5 add custom commands in <code>.claude/commands/</code>.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">עשר הפקודות שתחיו בהן — בערך 90% מהשימוש היומיומי. עוברים עליהן בקצרה. שלוש שנדבר עליהן לעומק ב-§5: <code>/memory</code>, <code>/context</code>, <code>/compact</code> — ניהול חלון ההקשר. בסשנים 3–5 נוסיף פקודות מותאמות אישית ב-<code>.claude/commands/</code>. לא לשנן — רק להכיר שהן קיימות.</div>
-    </section>
-
-    <!-- 17 · CONFIGURATION -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Configuration</span></div>
-      <h2 class="s-title">Configuration: <code>settings.json</code></h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start">
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:20px;font-size:13.5px;line-height:1.75;color:#d7e7f7">
-            <div style="color:#6e8aad">// ~/.claude/settings.json</div>
-            <div>{</div>
-            <div>  <span style="color:var(--cyan)">"permissions"</span>: { <span style="color:var(--cyan)">"defaultMode"</span>: <span style="color:#ffd9a8">"acceptEdits"</span> },</div>
-            <div>  <span style="color:var(--cyan)">"model"</span>: <span style="color:#ffd9a8">"opus"</span>,</div>
-            <div>  <span style="color:var(--cyan)">"effortLevel"</span>: <span style="color:#ffd9a8">"high"</span>,</div>
-            <div>  <span style="color:var(--cyan)">"hooks"</span>: { <span style="color:#9ab3d4">/* run on tool events */</span> },</div>
-            <div>  <span style="color:var(--cyan)">"enabledPlugins"</span>: { <span style="color:#9ab3d4">… </span>}</div>
-            <div>}</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:9px">
-            <div class="fragment"><b style="color:var(--navy)">Three scopes, in order:</b></div>
-            <div class="fragment" style="font-size:15px;color:var(--text-soft)"><code>~/.claude/</code> user · <code>.claude/</code> project (committed) · <code>.claude/settings.local.json</code> (machine-local)</div>
-            <div class="fragment" style="margin-top:6px"><b style="color:var(--navy)">Most-used keys:</b></div>
-            <div class="fragment" style="font-size:15px;color:var(--text-soft)"><b>permissions</b> — what runs without asking · <b>model / effortLevel</b> · <b>hooks</b> — shell that fires on events · <b>enabledPlugins</b></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent);padding:12px 14px;margin-top:4px"><p style="font-size:14px">Edit safely with <code>/config</code> — or just hand-edit the JSON.</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">ההגדרות חיות ב-<code>settings.json</code> בשלוש רמות: משתמש (<code>~/.claude/</code>), פרויקט (<code>.claude/</code>, נשמר ב-git ומשותף לצוות), ומקומי-למכונה (<code>settings.local.json</code>). המפתחות הכי שימושיים: <b>permissions</b> (מה רץ בלי לשאול — defaultMode), <b>model / effortLevel</b>, <b>hooks</b> (קוד shell שרץ על אירועי כלים — נרחיב בסשן 4), ו-<b>enabledPlugins</b>. אפשר לערוך עם <code>/config</code> או ידנית. זה <b>לא</b> נכנס לחלון ההקשר — זה מגדיר את ה-harness.</div>
-    </section>
-
-    <!-- 18 · ANATOMY OF A SESSION -->
-    <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§3 · First Run</span></div>
-      <h2 class="s-title">Anatomy of a session</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center">
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:20px;font-size:14px;line-height:1.7;color:#d7e7f7">
-            <div style="color:#7d97bb">claude · opus-4.8  ◐ 12.4k tokens  $0.03</div>
-            <div style="border-top:1px solid #173455;margin:7px 0"></div>
-            <div><span style="color:var(--cyan)">&gt;</span> add a /health endpoint</div>
-            <div style="color:#9ab3d4">↪ Read(src/app.py)</div>
-            <div style="color:#9ab3d4">↪ Edit(src/app.py)</div>
-            <div style="color:var(--green)">+ @app.get("/health")</div>
-            <div style="color:var(--green)">+ def health(): return {"ok": True}</div>
-            <div style="color:#7d97bb;margin-top:6px">session: 7f3a-…  (use /resume later)</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:14.5px">
-            <div class="fragment"><b style="color:#fff">Status line</b><br><span style="color:#9fb4d2">model · tokens · cost</span></div>
-            <div class="fragment"><b style="color:#fff">Tool-call lines</b><br><span style="color:#9fb4d2">↪ exactly what it's doing</span></div>
-            <div class="fragment"><b style="color:#fff">Inline diffs</b><br><span style="color:#9fb4d2">approve / reject each edit</span></div>
-            <div class="fragment"><b style="color:#fff">Session id</b><br><span style="color:#9fb4d2">for /resume later</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">מפרקים סשן אמיתי לחלקים. <b>שורת סטטוס</b> למעלה — מודל, טוקנים, עלות. הבקשה. ואז <b>שורות קריאה לכלי</b> (↪ Read/Edit) שמראות בדיוק מה האג'נט עושה. <b>Diffs בתוך השורה</b> — מאשרים או דוחים כל עריכה. ובסוף <b>מזהה הסשן</b> — שומרים אותו ל-<code>/resume</code> בהמשך. הנקודה: הכל שקוף — רואים כל פעולה לפני שהיא קורית.</div>
-    </section>
-
-    <!-- 19 · PLAN MODE — WHAT & WHEN -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">§3 · Plan Mode</span></div>
-      <h2 class="s-title">Plan Mode: think before you touch</h2>
-      <div class="s-body">
-        <div class="cmp" style="margin-bottom:18px">
-          <div class="ch a">Without Plan Mode</div><div class="ch b">With Plan Mode</div>
-          <div class="a-cell">Read → decide → edit, all in one turn</div><div class="b-cell">Read-only inspection first</div>
-          <div class="a-cell">You review diffs <i>after</i> the damage</div><div class="b-cell">It drafts a plan → you approve → it executes</div>
-          <div class="a-cell" style="border-bottom:0">An hour of diff debugging</div><div class="b-cell" style="border-bottom:0">Five minutes of plan review</div>
-        </div>
-        <p class="lead fragment" style="font-size:16px"><b>Use it for:</b> any change touching &gt;2 files · refactors · migrations · cross-cutting concerns · <b>anytime you don't fully understand the change yet.</b></p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">Plan Mode = לחשוב לפני שנוגעים. בלי זה: האג'נט קורא, מחליט, ועורך באותו תור — ואתם בודקים diffs <i>אחרי</i> הנזק. עם זה: בדיקה read-only, טיוטת תוכנית, אתם <b>מאשרים</b>, ואז הוא מבצע. חמש דקות של בדיקת תוכנית חוסכות שעה של דיבוג. מתי להשתמש: כל שינוי ביותר מ-2 קבצים, refactor, מיגרציה, ובמיוחד <b>כשעוד לא מבינים את השינוי במלואו</b>.</div>
-    </section>
-
-    <!-- 20 · PLAN MODE — ACTIVATE & SAFETY -->
-    <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§3 · Plan Mode</span></div>
-      <h2 class="s-title">How it's enforced</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center">
-          <div>
-            <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px;text-align:center;margin-bottom:18px">
-              <div style="color:#9fb4d2;font-size:14px;margin-bottom:8px">ENTER PLAN MODE</div>
-              <div style="font-size:22px;font-weight:800;color:#fff">Shift + Tab <span style="color:var(--cyan)">× 2</span></div>
-              <div style="color:#7d97bb;font-size:13px;margin-top:6px">cycles: default → acceptEdits → plan</div>
-            </div>
-            <p class="fragment" style="color:#bcd0e8;font-size:16px">The plan is <b style="color:#fff">presented inline for your approval</b> — nothing is written to disk until you accept. (Want a paper trail? Ask it to save the plan to <code>plans/x.md</code>.)</p>
-          </div>
-          <div>
-            <div class="fragment" style="display:flex;gap:10px;margin-bottom:10px"><span class="tag" style="background:rgba(43,189,126,.2);color:#7ee0b0">ALLOWED</span><span style="color:#dce7f4">Read · Grep · Glob · WebFetch</span></div>
-            <div class="fragment" style="display:flex;gap:10px;margin-bottom:16px"><span class="tag" style="background:rgba(220,75,62,.2);color:#ff9c92">BLOCKED</span><span style="color:#dce7f4">Write · Edit · Bash</span></div>
-            <div class="card fragment" style="background:rgba(0,200,255,.1);border-color:var(--cyan)"><p style="color:#cfeeff">Read-only is enforced at the <b>tool level</b> — not a prompt convention. A real safety guarantee.</p></div>
-          </div>
-        </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §3 Claude Code</span></div>
-      <div class="notes-src">איך נכנסים ואיך זה נאכף. <b>Shift+Tab פעמיים</b> — מחזורי המצבים: default → acceptEdits → plan. נקודה קריטית (ותיקון לטיוטה הקודמת): התוכנית <b>מוצגת בתוך השיחה לאישור</b> — שום דבר לא נכתב לדיסק עד שאתם מאשרים. רוצים תיעוד? בקשו ממנו לשמור את התוכנית ל-<code>plans/x.md</code>. הבטיחות: read-only נאכף ב<b>רמת הכלי</b> (Read/Grep/Glob/WebFetch מותר; Write/Edit/Bash חסום) — לא קונבנציה בפרומפט אלא ערובה אמיתית.</div>
     </section>
 
     <!-- ════════ §4 · PROMPT ENGINEERING (best practices) ════════ -->
 
-    <!-- 21 · BEST-PRACTICE TECHNIQUES -->
+    <!-- 19 · BEST-PRACTICE TECHNIQUES -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§4 · Best Practices</span></div>
-      <h2 class="s-title">Seven techniques that compound</h2>
+      <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
+      <h2 class="s-title">Seven techniques</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px">
           <div class="card fragment"><div class="h" style="font-size:17px">🎯 Be specific</div><p style="font-size:14px">Explicit instructions beat vague ones. Treat the model like a brilliant new hire.</p></div>
@@ -667,14 +637,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:15px;margin-top:16px;text-align:center">7️⃣ <b>Long context? Put the data first</b>, your question last — up to a 30% lift on long docs.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §4 Best Practices</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompting Best Practices</span></div>
       <div class="notes-src">שבע טכניקות מתוך מדריך ה-prompt engineering הרשמי של Anthropic. עוברים עליהן: <b>ספציפיות</b> (כמו עובד חדש מבריק — אומרים בדיוק); <b>דוגמאות</b> (3–5 ב-<code>&lt;example&gt;</code>); <b>תפקיד</b> (system prompt); <b>תיוג XML</b> (להסיר עמימות); <b>לתת לחשוב</b> (reasoning לפני תשובה); <b>שרשור פרומפטים</b>. והשביעית בתחתית: בהקשר ארוך — שמים את <b>המידע ראשון</b> והשאלה אחרונה (עד 30% שיפור). אלה מצטברים — כל אחת מוסיפה.</div>
     </section>
 
-    <!-- 22 · CLAUDE CODE TIPS -->
+    <!-- 20 · CLAUDE CODE TIPS -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§4 · In Claude Code</span></div>
-      <h2 class="s-title">Tips &amp; tricks that pay off</h2>
+      <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
+      <h2 class="s-title">Claude Code tips</h2>
       <div class="s-body">
         <div style="display:flex;flex-direction:column;gap:11px">
           <div class="fragment" style="display:flex;gap:14px;align-items:center"><span class="num" style="background:var(--accent)">→</span><div style="font-size:17px;color:#dce7f4"><b style="color:#fff">Be directive.</b> "Make the edits," not "suggest changes" — say whether you want it to <i>act</i>.</div></div>
@@ -684,14 +654,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="fragment" style="display:flex;gap:14px;align-items:center"><span class="num" style="background:var(--accent)">→</span><div style="font-size:17px;color:#dce7f4"><b style="color:#fff"><code>/clear</code> between tasks.</b> Don't drag one task's history into the next — it pollutes context.</div></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §4 Best Practices</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompting Best Practices</span></div>
       <div class="notes-src">טיפים ספציפיים ל-Claude Code: <b>היו ישירים</b> ("בצע את העריכות", לא "הצע") — אמרו אם רוצים שיפעל; <b>הפנו לקבצים בנתיב</b> ("ב-<code>src/auth.py</code>") במקום "קוד ה-auth"; <b>הצביעו על דוגמה</b> ("עקוב אחרי התבנית ב-<code>users.py</code>") — להראות קונבנציה במקום לתאר; <b>תכננו קודם</b> בשינויים גדולים (Plan Mode); ו-<code>/clear</code> בין משימות כדי לא לזהם את ההקשר. את האחרון נבין לעומק ב-§5.</div>
     </section>
 
-    <!-- 23 · ANTI-PATTERNS -->
+    <!-- 21 · ANTI-PATTERNS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§4 · Anti-Patterns</span></div>
-      <h2 class="s-title">Drop these habits</h2>
+      <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
+      <h2 class="s-title">Anti-patterns</h2>
       <div class="s-body">
         <div class="cmp">
           <div class="ch a">✗ Anti-pattern</div><div class="ch b">✓ Better</div>
@@ -702,16 +672,68 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="a-cell" style="border-bottom:0">"Make it good"</div><div class="b-cell" style="border-bottom:0">Show one example of "good"</div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §4 Best Practices</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompting Best Practices</span></div>
       <div class="notes-src">חמישה אנטי-פטרנים נפוצים ומה לעשות במקום. "תקן את הקוד" → קובץ, פונקציה, התנהגות נוכחית מול רצויה. להדביק את כל הריפו "ליתר ביטחון" → רק הקבצים שהמשימה נוגעת בהם (פחות הקשר = יותר אות). "תיזהר עם ה-DB" (מעורפל) → "עטוף בטרנזקציה; אף פעם אל תעשה DROP" (קונקרטי). פרומפט-ענק אחד → שרשרת צעדים שאפשר לבדוק. "תעשה את זה טוב" → תראה דוגמה אחת ל"טוב". זה מוביל ישירות ל-§5: כל אנטי-פטרן כאן הוא בעצם בעיית <b>הקשר</b>.</div>
     </section>
 
-    <!-- ════════ §5 · CONTEXT ENGINEERING ════════ -->
+    <!-- ════════ §5 · CONTEXT CEILING ════════ -->
+
+    <!-- 22 · THE CONTEXT CEILING -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Context Ceiling</span></div>
+      <h2 class="s-title">The core problem</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center">
+          <div>
+            <p class="lead" style="margin-bottom:16px">The agent's context window is finite (~200K–1M tokens). Any code beyond it is <b style="color:var(--red)">invisible</b>.</p>
+            <div class="card fragment" style="border-left:4px solid var(--red);margin-bottom:12px"><p style="color:var(--navy);font-weight:600">Worse: it doesn't know what it doesn't know.</p></div>
+            <p class="fragment" style="font-size:17px;color:var(--text-soft)">The failure pattern: <b>confident, wrong answers</b> about code the agent never saw. Everything we learn today exists to defeat this ceiling.</p>
+          </div>
+          <div style="position:relative;aspect-ratio:1;background:var(--surface-2);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;padding:18px">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#e4ecf6,#e4ecf6 9px,#dce6f1 9px,#dce6f1 18px)"></div>
+            <div style="position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;color:var(--text-muted)">YOUR CODEBASE · millions of tokens</div>
+            <div style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:60%;height:42%;background:rgba(0,200,255,.16);border:2px solid var(--cyan);border-radius:12px;display:grid;place-items:center;text-align:center">
+              <span style="font-size:13px;font-weight:700;color:#0784a8;line-height:1.3">context<br>window</span></div>
+            <div style="position:absolute;bottom:14px;right:16px;font-size:11px;color:var(--red);font-weight:700">everything else → invisible</div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Ceiling</span></div>
+      <div class="notes-src">עד כאן ראינו פרומפטים, את <b>Claude Code</b> ואת ה-best practices. עכשיו פוגשים את המגבלה המבנית שמתחת לכל זה — ה<b>"נבל"</b> של המפגש. חלון ההקשר סופי; מה שמעבר לו פשוט לא קיים מבחינת האג'נט. הנקודה החזקה ביותר: האג'נט <b>לא יודע שהוא לא יודע</b> — תשובות בטוחות אך שגויות על קוד שמעולם לא ראה. החלק הבא — <b>הנדסת הקשר</b> — הוא ארגז הכלים שמביס את התקרה הזו.</div>
+    </section>
+
+    <!-- 23 · CONTEXT CEILING — EXAMPLE -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Context Ceiling</span></div>
+      <h2 class="s-title">Worked example</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
+          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:22px;font-size:15px;line-height:1.7;color:#d7e7f7">
+            <div style="color:#6e8aad"># task: make validateToken() async</div>
+            <div style="margin-top:8px"><span style="color:#6e8aad">auth.py</span>            <span style="color:var(--cyan)">✓ changed</span></div>
+            <div class="fragment"><span style="color:#6e8aad">middleware/auth.py</span>  <span style="color:var(--green)">✓ updated</span></div>
+            <div class="fragment"><span style="color:#6e8aad">api/users.py</span>        <span style="color:var(--green)">✓ updated</span></div>
+            <div class="fragment" style="margin-top:8px"><span style="color:#6e8aad">billing/api.py</span>      <span style="color:#ff6b6b">✗ MISSED</span></div>
+            <div class="fragment"><span style="color:#6e8aad">admin/users.py</span>      <span style="color:#ff6b6b">✗ MISSED</span></div>
+            <div class="fragment"><span style="color:#6e8aad">webhooks/stripe.py</span>  <span style="color:#ff6b6b">✗ MISSED</span></div>
+          </div>
+          <div>
+            <p class="lead">The agent's <code>grep</code> found <b>2 of 5</b> call sites — the other three were outside its window.</p>
+            <div class="card fragment" style="background:rgba(220,75,62,.14);border-color:var(--red);margin-top:18px"><p style="color:#ffd2cc;font-weight:600">CI fails 4 hours later — in another team's branch.</p></div>
+            <p class="fragment" style="color:#9fb4d2;margin-top:16px;font-size:16px">Not a bug in the agent — a <b style="color:#fff">missing capability layer</b> above it.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Ceiling</span></div>
+      <div class="notes-src">דוגמה קונקרטית — בונים אותה צעד-צעד. המשימה: להפוך את <code>validateToken()</code> ל-async. ה-grep של האג'נט מצא 2 מתוך 5 מקומות קריאה. <b>שלושה</b> נשארו מחוץ לחלון → ה-CI נשבר 4 שעות אחר כך, בענף של צוות אחר. המסר: זו <b>לא</b> תקלה באג'נט, אלא חוסר ב<b>שכבת יכולת</b> מעליו — ובדיוק את השכבה הזו בונים בחלק הבא, <b>הנדסת הקשר</b>.</div>
+    </section>
+
+    <!-- ════════ §6 · CONTEXT ENGINEERING ════════ -->
 
     <!-- 24 · THE PRINCIPLE -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Context Engineering · Level 3</span></div>
-      <h2 class="s-title">Every token fights for its place</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">The principle</h2>
       <div class="s-body">
         <div style="margin:4px 0 22px">
           <div style="display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--border)">
@@ -723,14 +745,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div class="card fragment" style="border-left:4px solid var(--cyan);margin-top:18px"><p style="color:var(--navy);font-size:18px"><b>The one principle:</b> pick the <b>cheapest mechanism</b> that still guarantees the instruction is present the moment it's needed.</p></div>
         <p class="lead fragment" style="font-size:16px;margin-top:14px">A well-engineered context lets a <b>smaller</b> model beat a poorly-prompted frontier one. The single highest-ROI skill in agentic engineering.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">הלב של היום. הנדסת הקשר = <b>אצירה מכוונת של מה שהמודל רואה בכל תור</b>. החלון סופי — כל טוקן לא-רלוונטי ששלחתם הוא טוקן רלוונטי שלא תוכלו לשלוח. <b>העיקרון האחד</b> שמאחד את כל §5: בחרו את <b>המנגנון הזול ביותר</b> שעדיין מבטיח שההוראה נוכחת ברגע שצריך אותה. תוצאה: הקשר מהונדס היטב גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע. זו המיומנות עם ה-ROI הכי גבוה.</div>
     </section>
 
     <!-- 25 · SEE IT — /context screenshots -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Monitor</span></div>
-      <h2 class="s-title">See it: the <code>/context</code> command</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">See it (<code>/context</code>)</h2>
       <div class="s-body">
         <div style="display:flex;gap:22px;justify-content:center;align-items:flex-start;margin-top:2px">
           <div style="text-align:center"><img src="assets/context-screenshots/context-shot-3.png" alt="/context on Sonnet" style="height:386px;border-radius:10px;border:1px solid var(--border);box-shadow:var(--sh-md)"><div style="font-size:13px;color:var(--text-soft);margin-top:8px"><b style="color:var(--navy)">Sonnet · 200K</b> window</div></div>
@@ -739,14 +761,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:15px;margin-top:14px;text-align:center">Same categories every time: system · MCP · agents · memory · skills · messages · buffer. <b>Window size is a model property</b> (200K vs 1M) — <b>not</b> caching. Watch <b>messages</b> grow as you work.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">צילומי מסך אמיתיים של <code>/context</code> — הכלי שמראה בדיוק מה בחלון. שלוש נקודות: (1) <b>אותן קטגוריות</b> תמיד — system, MCP, agents, memory, skills, messages, buffer; (2) <b>גודל החלון תלוי במודל</b> — Sonnet ~200K מול Opus ~1M — וזה <b>לא</b> קשור ל-caching (caching חוסך עלות/זמן, לא מגדיל חלון); (3) שימו לב איך <b>messages</b> גדל ככל שעובדים (7% → 33%). זו הדרך לנטר — תריצו את זה כשהאג'נט "מרגיש מוזר".</div>
     </section>
 
     <!-- 26 · WHERE IT LIVES -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Locate</span></div>
-      <h2 class="s-title">Where every byte lives</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Where context lives</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
           <div class="card" style="padding:0;overflow:hidden">
@@ -774,14 +796,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:15px;margin-top:16px;text-align:center"><a href="RavTech-ContextMap.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ Explore it live in the interactive <b>Context Map</b></a> — click any file to see when it loads and what it costs.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">שני בתים לכל מה שנכנס להקשר: <b>גלובלי</b> (<code>~/.claude/</code>, חל על כל הפרויקטים) ו<b>פרויקט</b> (<code>./.claude/</code>, רק הריפו הזה). עוברים על הקבצים החשובים בכל צד — CLAUDE.md, rules, skills, agents, auto-memory, MCP. כאן עוברים ל<b>Context Map האינטראקטיבי</b> (RavTech-ContextMap.html) — לוחצים על קובץ ורואים מתי הוא נטען וכמה הוא עולה. זה גם חומר עזר לקחת הביתה.</div>
     </section>
 
     <!-- 27 · WHEN IT LOADS -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§5 · Time It</span></div>
-      <h2 class="s-title">When each thing loads</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">When context loads</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
           <div style="background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);border-radius:14px;padding:20px">
@@ -797,14 +819,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center;color:#bcd0e8">Cheap context engineering = push as much as possible into the <b style="color:#ffb877">right-hand column.</b></p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">המודל המנטלי הכי שימושי: מה נטען <b>בתחילת הסשן</b> (משלמים עליו כל תור — system prompt, CLAUDE.md, חוקים always-on, MEMORY.md, שמות+תיאורי skills, שמות agents, שמות כלי MCP) מול מה שנטען <b>לפי דרישה</b> (חוקים path-scoped כשנוגעים בקובץ תואם, גוף של skill כשמפעילים, סכמות MCP כשמשתמשים, קריאות קבצים, סיכומי subagents). הנדסת הקשר זולה = לדחוף כמה שיותר לטור הימני.</div>
     </section>
 
     <!-- 28 · CLAUDE.md CONSTITUTION -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · The Constitution</span></div>
-      <h2 class="s-title"><code>CLAUDE.md</code> — the project constitution</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title"><code>CLAUDE.md</code> (constitution)</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:18px">A markdown file at the repo root, <b>auto-loaded into every session</b> and re-injected after every compaction. The single highest-leverage artifact you'll write.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
@@ -813,14 +835,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:15px;margin-top:16px">Contains: overview · conventions · <b>forbidden patterns</b> · command cheatsheet · open questions. Loaded every turn — so concise &gt; complete.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src"><code>CLAUDE.md</code> = קובץ markdown בשורש הריפו ש<b>נטען אוטומטית לכל סשן</b> ומוזרק מחדש אחרי כל compaction. זה הארטיפקט הכי ממונף שתכתבו. ההבדל מ-README: README מסביר את ה<b>"מה"</b> לבני אדם; CLAUDE.md מתאר את ה<b>"איך"</b> כהוראות לאג'נט. כי הוא נטען בכל תור — <b>תמציתי מנצח את מלא</b>. מכיל: סקירה, קונבנציות, <b>דפוסים אסורים</b>, פקודות, שאלות פתוחות.</div>
     </section>
 
     <!-- 29 · CLAUDE.md STRUCTURE & ORDER -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · The Constitution</span></div>
-      <h2 class="s-title">Structure that earns its tokens</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title"><code>CLAUDE.md</code> structure</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center">
           <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:18px;font-size:13px;line-height:1.7;color:#d7e7f7">
@@ -839,14 +861,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">מבנה ש"מצדיק את הטוקנים שלו". סדר מהקריטי לפחות-קריטי: (1) <b>אסור</b> — מונע טעויות חוזרות לפני שהן קורות; (2) קונבנציות-ליבה; (3) stack וארכיטקטורה; (4) פקודות; (5) רקע. למה הסדר חשוב? <b>אפקט ה-primacy</b> — 500 הטוקנים הראשונים מקבלים יותר תשומת לב מ-500 האחרונים. אז פותחים במה ש<b>אסור</b> שיקרה. שתי הסקציות הכי מוחמצות: "אסור" ו"שאלות פתוחות".</div>
     </section>
 
     <!-- 30 · RULES -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Rules</span></div>
-      <h2 class="s-title">Rules — modular &amp; scoped</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Rules (scope)</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:16px">Beyond CLAUDE.md: drop topic-specific rule files in <code>~/.claude/rules/</code> (global) or <code>.claude/rules/</code> (team). Two loading modes:</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
@@ -856,14 +878,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div class="mono fragment" style="background:#0c2244;color:#d7e7f7;border-radius:10px;padding:12px 16px;font-size:13px;margin-top:16px;line-height:1.6">
           <span style="color:#6e8aad">--- # .claude/rules/api.md</span><br><span style="color:var(--cyan)">paths:</span> [<span style="color:#ffd9a8">"src/api/**/*.ts"</span>]  <span style="color:#6e8aad"># backend rules stay out of frontend work</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>~/.claude/rules/</code> (גלובלי) או <code>.claude/rules/</code> (צוות). שני מצבי טעינה: <b>always-on</b> (בלי frontmatter של <code>paths:</code>) — נטען בכל סשן כמו CLAUDE.md, לחוקים רוחביים; ו<b>path-scoped</b> (עם <code>paths: ["src/api/**"]</code>) — נטען <b>רק כשנקרא קובץ תואם</b>. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים — חוקי backend לא נטענים בעבודת frontend. דוגמה אמיתית: ה-rules בפרויקט הזה.</div>
     </section>
 
     <!-- 31 · MEMORY HIERARCHY -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§5 · Memory</span></div>
-      <h2 class="s-title">The memory hierarchy</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Memory hierarchy</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:18px">Claude walks from your cwd upward, <b>concatenating</b> every CLAUDE.md it finds. Four layers, highest authority first:</p>
         <div style="display:flex;flex-direction:column;gap:9px">
@@ -874,14 +896,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:14px;margin-top:14px">Layers 1–3 stack at launch — they don't override, closer-to-the-work is read last (recency). Subfolder files load <b style="color:#fff">lazily</b>, only when work touches that folder.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">היררכיית הזיכרון. Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. שלוש שכבות נטענות ב-launch, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים מעל ה-cwd, נקרא אחרון. השכבה הרביעית שונה: (4) <b>Subfolder</b> — <code>sub/CLAUDE.md</code> מתחת ל-cwd <b>לא נטען ב-launch</b>, אלא רק כש-Claude קורא קובץ בתיקייה ההיא (טעינה עצלה, כמו path-scoped rules). הנקודה: שכבות 1–3 <b>לא דורסות</b> זו את זו — הן <b>נערמות</b>, והקרוב-לעבודה נקרא אחרון ומקבל משקל recency. רק managed policy באמת נאכף. הערה: <code>CLAUDE.local.md</code> עדיין קיים (פרסונלי, gitignored) אבל auto-memory תפס את מקומו לרוב — לכן הושמט.</div>
     </section>
 
     <!-- 32 · AUTO-MEMORY + /memory -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Memory</span></div>
-      <h2 class="s-title">Auto-memory: it learns your project</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Auto-memory</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
@@ -894,14 +916,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">Auto-memory (מתוקן!). Claude כותב לעצמו הערות תוך כדי לימוד הפרויקט — קונבנציות שגילה, תיקונים שלכם, מוזרויות — וטוען אותן מחדש בסשן הבא. <b>דלוק כברירת מחדל</b>. המיקום האמיתי: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code> (200 השורות הראשונות / 25KB נטענים אוטומטית) — <b>לא</b> <code>.claude/auto/</code> כמו בטיוטה. הפקודה <code>/memory</code> מציגה את כל קבצי ה-CLAUDE.md והחוקים הטעונים, ומדליקה/מכבה auto-memory. trade-off: זה יכול לסטות — בדקו מדי פעם, נסו שבועיים לפני שפוסלים.</div>
     </section>
 
     <!-- 33 · SKILLS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Extensions</span></div>
-      <h2 class="s-title">Skills — power, loaded lazily</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Skills</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
@@ -915,14 +937,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">Skill = תיקייה עם <code>SKILL.md</code>, workflow לשימוש חוזר. החוכמה ב<b>אופן הטעינה</b>: ה<b>שם+תיאור</b> זעירים ונמצאים בהקשר מההתחלה; ה<b>גוף המלא</b> נטען <b>רק כשמפעילים</b>. לכן אפשר עשרות skills מותקנים ולשלם כמעט כלום עד שמשתמשים. ראינו את זה ב-<code>/context</code> — קטגוריית Skills. טיפ: skill שאף פעם לא בשימוש אוטומטי? <code>disable-model-invocation: true</code> מוריד גם את התיאור מההקשר.</div>
     </section>
 
     <!-- 34 · MCP -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Extensions</span></div>
-      <h2 class="s-title">MCP — external tools, in your window</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">MCP</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:18px">MCP servers plug in new tools — a database, Jira, a docs API. They consume context the same lazy way:</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
@@ -931,14 +953,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:16px"><p style="font-size:15px"><b>Watch the cost:</b> a chatty MCP server can add thousands of tokens. <code>/mcp</code> shows per-server cost; <code>/context</code> shows the total.</p></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">MCP (Model Context Protocol) = שרתים שמוסיפים כלים חדשים — מסד נתונים, Jira, API של תיעוד. נרחיב בסשן 3. כאן הזווית של הקשר: הם צורכים הקשר באותו אופן עצל — <b>שמות הכלים</b> נטענים בהתחלה (זול), ה<b>סכמות המלאות נשארות deferred</b> עד שצריך. קונפיג ב-<code>.mcp.json</code> (פרויקט) או <code>~/.claude.json</code> (משתמש), ניהול עם <code>/mcp</code>. אזהרה: שרת MCP "פטפטן" יכול להוסיף אלפי טוקנים — <code>/mcp</code> מראה עלות לכל שרת, <code>/context</code> את הסך.</div>
     </section>
 
     <!-- 35 · SUBAGENTS -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§5 · Isolation</span></div>
-      <h2 class="s-title">Subagents — a fresh window</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Subagents</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center">
           <div>
@@ -954,14 +976,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">Subagents = מנוף בידוד ההקשר האולטימטיבי. כששולחים subagent הוא מקבל <b>חלון הקשר מבודד משלו</b>. הוא עושה את הקריאה הכבדה — ורק <b>הסיכום הקצר</b> חוזר אליכם. אז חקירה של 50 קבצים, סריקת לוג ענקית, חיפוש בתיעוד — כלום מזה לא מציף את החלון הראשי. בונים את הדיאגרמה מימין: סשן ראשי → שיגור → subagent בחלון טרי קורא 50 קבצים → חוזר רק סיכום של 5 שורות. נרחיב על תזמור subagents בסשן 5.</div>
     </section>
 
     <!-- 36 · CUSTOM AGENTS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Extensions</span></div>
-      <h2 class="s-title">Custom agents — define your own</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Custom agents</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
@@ -971,14 +993,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment" style="border-left:4px solid var(--cyan)"><p style="font-size:16px"><b>Good fits:</b> code-reviewer · test-writer · security-auditor · doc-summarizer — repeatable, specialized jobs.</p><p style="font-size:14px;color:var(--text-muted);margin-top:10px">Building agents &amp; orchestrating teams → <b>Session 5.</b></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">Custom agents = subagents מותאמים שאתם מגדירים. קובץ markdown ב-<code>.claude/agents/</code> = מומחה עם system prompt משלו, כלים מותרים משלו, וחלון טרי משלו. השמות+תיאורים עולים קצת הקשר (ראינו אותם תחת "Custom agents" ב-<code>/context</code>) — אז להתקין את מה שמשתמשים בו, לא הכל. מתאים ל: code-reviewer, test-writer, security-auditor — משימות חוזרות ומתמחות. <b>בנייה ותזמור צוותים — סשן 5.</b> כאן רק להכיר שהם קיימים וצורכים הקשר.</div>
     </section>
 
     <!-- 37 · /compact -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§5 · Manage</span></div>
-      <h2 class="s-title"><code>/compact</code> — compress, keep the thread</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title"><code>/compact</code></h2>
       <div class="s-body">
         <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 22px">
           <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:11px;padding:14px 18px;color:#9ab3d4;font-size:13px;text-align:center">120k tokens<br><span style="font-size:11px">of old history</span></div>
@@ -990,14 +1012,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:17px">vs <code>/clear</code></div><p style="color:#bcd0e8"><b>/compact</b> keeps the thread (summarized). <b>/clear</b> wipes it for a clean start. Different tools.</p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src"><code>/compact</code> = לדחוס בלי לאבד את החוט. הוא <b>מסכם</b> את ההיסטוריה הישנה לתקציר, שומר את התורים האחרונים, ומזריק מחדש את CLAUDE.md מהדיסק. שני מצבים: <b>אוטומטי</b> ליד הגבול + <b>ידני</b> בכל milestone. אפשר לכוון: <code>/compact focus on the API work</code>. ההבדל מ-<code>/clear</code>: compact <b>שומר</b> את החוט (מסוכם), clear <b>מוחק</b> להתחלה נקייה. compact מוחבא מדי — סשנים ארוכים מתדרדרים כי האג'נט מבזבז טוקנים על היסטוריה ישנה.</div>
     </section>
 
     <!-- 38 · MANAGE — DECISION -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Manage</span></div>
-      <h2 class="s-title">What to add, cut, and when</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">What to add &amp; cut</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
           <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/context</div><p style="font-size:14px">Monitor — run it when the agent feels off.</p></div>
@@ -1009,14 +1031,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center">Three commands you run · three habits you build. Together they keep the window <b>lean by default.</b></p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">סיכום מעשי — שישה מנופים לניהול החלון. שלוש <b>פקודות</b>: <code>/context</code> (לנטר כשמשהו מרגיש לא בסדר), <code>/compact</code> (בכל milestone וסשנים ארוכים), <code>/clear</code> (בין משימות לא קשורות). ושלושה <b>הרגלי אִפיון</b>: <code>paths:</code> לחוקים רועשים, <code>disable-model-invocation</code> ל-skills שלא בשימוש אוטומטי, ו-<b>subagent</b> להעמסת קריאה כבדה לחלון טרי. יחד הם שומרים את החלון רזה כברירת מחדל.</div>
     </section>
 
     <!-- 39 · ANTI-PATTERNS + RULE TESTS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§5 · Write It Well</span></div>
-      <h2 class="s-title">Anti-patterns &amp; the three tests</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Anti-patterns &amp; tests</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px">
           <div>
@@ -1036,14 +1058,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">איך כותבים חוקים שעובדים. אנטי-פטרנים: CLAUDE.md של 500 שורות (← תמציתי, לפצל ל-rules); "תהיה מועיל ונקי" (← "השתמש ב-Pydantic, לא dataclasses"); חוקים בלי דוגמאות (← שורת good/bad לכל אחד). #1 מקור הבעיות הוא <b>נפיחות</b>. שלושת המבחנים שכל חוק חייב לעבור: <b>ספציפי?</b> (שם של ספרייה/קובץ/פונקציה), <b>יש דוגמה?</b> (good מול bad), <b>מונע טעות אמיתית שראיתם?</b> כל "לא" → כללי מדי, לשפר או למחוק.</div>
     </section>
 
     <!-- 40 · COMPOUND RULES → S2 -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§5 · A Glimpse Forward</span></div>
-      <h2 class="s-title">Rules compound</h2>
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">Rules compound (→ S2)</h2>
       <div class="s-body">
         <p class="lead" style="margin-bottom:22px">Your CLAUDE.md isn't static — it <b style="color:#fff">evolves</b> as you discover failure modes. The codification loop:</p>
         <div style="display:flex;align-items:center;justify-content:center;gap:14px">
@@ -1057,16 +1079,16 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="fragment" style="text-align:center;color:#bcd0e8;font-size:17px;margin-top:24px">Each pass makes the next session smarter. That's <b style="color:var(--cyan)">Compounding Engineering</b> — Session 2.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 → Session 2</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
       <div class="notes-src">המעבר לסשן הבא. ה-CLAUDE.md שלכם לא סטטי — הוא <b>מתפתח</b> ככל שמגלים failure modes. לולאת הקודיפיקציה: <b>צפייה</b> בטעות של האג'נט → <b>אבחון</b> שורש הבעיה → <b>כתיבת חוק</b> ב-CLAUDE.md → <b>אימות</b> שלא יחזור → ↺. כל סבב הופך את הסשן הבא לחכם יותר. זה בדיוק <b>Compounding Engineering</b> — הנושא של סשן 2. סוגרים את §5 כאן.</div>
     </section>
 
-    <!-- ════════ §6 · GRAPHIFY ════════ -->
+    <!-- ════════ §7 · GRAPHIFY ════════ -->
 
     <!-- 41 · THE PROBLEM -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§6 · Graphify</span></div>
-      <h2 class="s-title">Beyond grep: a map of your code</h2>
+      <div class="s-head"><span class="s-kicker">Graphify</span></div>
+      <h2 class="s-title">The problem (beyond grep)</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
@@ -1085,14 +1107,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §6 Graphify</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Graphify</span></div>
       <div class="notes-src">הבעיה ש-Graphify פותר. גם עם Read/Grep/Glob, האג'נט מנווט <b>קובץ-אחר-קובץ בלי מפה מבנית</b>. grep לא מתכרגל: על 100K+ שורות הוא מחזיר אלפי התאמות — האג'נט דוגם כמה ומפספס את המבנה (ראינו בדיוק את זה בדוגמת ה-Context Ceiling!). ושום דבר לא נשמר — כל סשן מגלה מחדש את ה-codebase. מצביעים על הטרמינל: 3,412 התאמות ב-280 קבצים — אילו באמת חשובות? אין דרך לדעת בלי מפה.</div>
     </section>
 
     <!-- 42 · HOW IT WORKS -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">§6 · Graphify</span></div>
-      <h2 class="s-title">A knowledge graph of your code</h2>
+      <div class="s-head"><span class="s-kicker">Graphify</span></div>
+      <h2 class="s-title">How it works</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center">
           <svg viewBox="0 0 320 260" style="width:100%;max-height:280px">
@@ -1116,13 +1138,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §6 Graphify</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Graphify</span></div>
       <div class="notes-src">איך Graphify עובד. הוא בונה <b>גרף ידע מטיפוס</b> מניתוח סטטי — מודולים, פונקציות, imports, calls. שני מושגי-מפתח: <b>god nodes</b> (צמתים מחוברים-מאוד כמו <code>auth</code> בכתום — לשנות בזהירות, הם משפיעים על הרבה) ו-<b>communities</b> (אשכולות שמשתנים יחד). אפשר לשאול את הגרף כמו כלי: "מה קורא ל-X?", "מה תלוי ב-auth?". והכי חשוב: <b>persistent</b> — שורד בין סשנים ומתעדכן אינקרמנטלית על שינוי קובץ. מצביעים על הגרף — auth הוא ה-god node.</div>
     </section>
 
     <!-- 43 · INSTALL & USE -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§6 · Graphify</span></div>
+      <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">Install &amp; use</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center">
@@ -1143,13 +1165,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §6 Graphify</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Graphify</span></div>
       <div class="notes-src">התקנה ושימוש (העובדות המתוקנות!). זה <b>חבילת Python</b> בשם <code>graphifyy</code> (עם שני y) — <code>uv tool install graphifyy</code> או <code>pip install graphifyy</code>. <b>לא npm.</b> אחר כך <code>graphify .</code> בונה את הגרף ל-<code>graphify-out/</code> (graph.html אינטראקטיבי, GRAPH_REPORT.md, graph.json). שואלים מה-CLI (<code>graphify query/explain</code>) או פשוט בתוך Claude Code. Polyglot — תומך בהרבה שפות. הריפו: github.com/safishamsi/graphify.</div>
     </section>
 
     <!-- 44 · WHEN IT PAYS OFF -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">§6 · Graphify</span></div>
+      <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">When it pays off</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
@@ -1164,16 +1186,16 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center">From here on, the course assumes Graphify is installed for non-trivial demos.</p>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §6 Graphify</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Graphify</span></div>
       <div class="notes-src">מתי Graphify משתלם. <b>ממונף גבוה:</b> codebases גדולים (מעל 50K שורות), צימוד גבוה, refactors תכופים, monorepos רב-צוותיים. <b>ממונף נמוך:</b> שירותים קטנים (מתחת 10K), greenfield, סקריפטים מבודדים — שם grep פשוט מספיק. מכאן והלאה בקורס נניח ש-Graphify מותקן עבור הדמואים הלא-טריוויאליים.</div>
     </section>
 
-    <!-- ════════ WRAP ════════ -->
+    <!-- ════════ §8 · WRAP ════════ -->
 
     <!-- 45 · KEY TAKEAWAYS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Today's key takeaways</h2>
+      <h2 class="s-title">Key takeaways</h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px 26px">
           <div class="fragment" style="display:flex;gap:12px;align-items:baseline"><span class="num">1</span><span style="color:#dce7f4;font-size:15.5px">Agentic engineering = AI as a <b style="color:#fff">runtime peer</b>, working in a loop.</span></div>
@@ -1184,14 +1206,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="fragment" style="display:flex;gap:12px;align-items:baseline"><span class="num">6</span><span style="color:#dce7f4;font-size:15.5px"><b style="color:#fff">Graphify</b> = persistent structural memory; beats grep at scale.</span></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Takeaways</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Wrap-up</span></div>
       <div class="notes-src">ששת ה-takeaways, מיושרים לששת הנושאים. (1) אג'נטיקה = AI כשותף בזמן ריצה, בלולאה; (2) פרומפטינג = מיומנות הליבה הניידת, כל משפט מסיר ניחוש שגוי; (3) Claude Code מריץ את הלולאה, Plan Mode שומר על שינויים מסוכנים; (4) ה-Context Ceiling הוא הכשל המרכזי של רמות 1–2; (5) <b>הנדסת הקשר</b> = לראות, לאתר, לתזמן, לנהל — הלב של היום; (6) Graphify = זיכרון מבני מתמשך שמנצח את grep בקנה מידה. נותנים לכל אחד לשקוע רגע.</div>
     </section>
 
     <!-- 46 · HOMEWORK -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Wrap-up · Homework</span></div>
-      <h2 class="s-title">Before Session 2 <span style="font-size:18px;color:var(--text-muted);font-weight:500">· ~3–4 hours</span></h2>
+      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
+      <h2 class="s-title">Homework <span style="font-size:18px;color:var(--text-muted);font-weight:500">· ~3–4 hours</span></h2>
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;font-size:15px">
           <div class="fragment" style="display:flex;gap:11px;align-items:baseline"><span style="color:var(--cyan);font-weight:800">1</span><span style="color:var(--text-soft)">Install Claude Code; commit the <code>claude doctor</code> output as proof.</span></div>
@@ -1203,7 +1225,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px;padding:13px 16px"><p style="font-size:14px"><b>Bring to Session 2:</b> your refined CLAUDE.md · the plan + diff · 3 context-ceiling moments you hit · a 1-page summary.</p></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Homework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Wrap-up</span></div>
       <div class="notes-src">שיעורי בית — בערך 3–4 שעות, על פרויקט אמיתי. (1) להתקין Claude Code ולשמור את פלט <code>claude doctor</code>; (2) <code>/init</code> ולחדד CLAUDE.md עם 3 קונבנציות אמיתיות; (3) להוסיף חוק <b>path-scoped</b> אחד; (4) refactor אחד ב-<b>Plan Mode</b>, לשמור תוכנית + diff; (5) <code>/context</code> ולרשום מה ממלא את החלון; (6) להתקין Graphify ולהריץ 3 שאילתות. <b>להביא לסשן 2:</b> CLAUDE.md מחודד, תוכנית+diff, 3 רגעי context-ceiling, וסיכום של עמוד.</div>
     </section>
 
@@ -1277,14 +1299,38 @@ document.querySelector('.hud').addEventListener('click',e=>{
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 
-// overview thumbnails
+// overview — topic-colored slide map (topics read from each slide's kicker)
+const TOPICS=[
+  ['Agentic Engineering','#2E6FB8'],
+  ['Course info','#5B7DA8'],
+  ['Claude Code','#00A6DC'],
+  ['Prompt Engineering','#1FA97A'],
+  ['Prompting Best Practices','#15B3A6'],
+  ['Context Ceiling','#DC4B3E'],
+  ['Context Engineering','#FF7A00'],
+  ['Graphify','#6E6BF2'],
+  ['Wrap-up','#7C8AA3'],
+];
+const TCOLOR=Object.fromEntries(TOPICS);
 const ov=document.getElementById('overview');
+ov.innerHTML='<div id="ovHead">'
+  +'<div><div class="hl">Session 1 · <b>Foundations</b></div>'
+  +'<div class="hs">'+slides.length+' slides · click a card to jump · O / Esc to close</div></div>'
+  +'<div id="ovLegend">'+TOPICS.map(([t,c])=>'<span style="--c:'+c+'"><i></i>'+t+'</span>').join('')
+  +'</div></div><div id="ovGrid"></div>';
+const ovGrid=document.getElementById('ovGrid');
 slides.forEach((s,i)=>{
-  const t=s.querySelector('.s-title,h1,h2')?.textContent || 'Slide';
-  const d=document.createElement('div'); d.className='ov';
-  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="t">'+t+'</div>';
+  const topic=s.querySelector('.s-kicker')?.textContent.trim()||'';
+  const title=(s.querySelector('.s-title')?.textContent||s.querySelector('h1,h2')?.textContent||'Slide').trim();
+  const special=!topic;                       // cover & closer carry no kicker
+  const label=special?(i===0?'Cover':'Up next'):topic;
+  const color=special?'#00C8FF':(TCOLOR[topic]||'#7C8AA3');
+  const d=document.createElement('div');
+  d.className='ov'+(special?' special':'');
+  d.style.setProperty('--c',color);
+  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+label+'</div><div class="tt">'+title+'</div>';
   d.onclick=()=>{goto(i);ov.classList.remove('open');};
-  ov.appendChild(d);
+  ovGrid.appendChild(d);
 });
 
 // init from hash or ?slide=N (?all reveals every fragment — for QA / PDF export)
