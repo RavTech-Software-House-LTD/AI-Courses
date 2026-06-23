@@ -72,16 +72,10 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .tag{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px}
 
 /* ===== §1 · 8-levels staircase (slide 6) — ported from the 8-Levels map ===== */
-.stair-wrap{position:relative;background:#0b2142;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:46px 28px 22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
-.stair-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,rgba(255,122,0,.16),transparent 45%),radial-gradient(circle at 8% 92%,rgba(0,200,255,.14),transparent 45%);pointer-events:none}
-.stair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:336px}
-.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(40px);opacity:0}
-.slide.active .step{animation:stepRise .55s cubic-bezier(.2,.8,.2,1) forwards}
-.slide.active .step:nth-child(3){animation-delay:.05s}.slide.active .step:nth-child(4){animation-delay:.1s}
-.slide.active .step:nth-child(5){animation-delay:.15s}.slide.active .step:nth-child(6){animation-delay:.2s}
-.slide.active .step:nth-child(7){animation-delay:.25s}.slide.active .step:nth-child(8){animation-delay:.3s}
-.slide.active .step:nth-child(9){animation-delay:.35s}
-@keyframes stepRise{to{transform:none;opacity:1}}
+.stair-wrap{position:relative;max-width:1080px;margin-inline:auto;background:#0b2142;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:42px 28px 22px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.stair-wrap::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(circle at 85% 12%,rgba(255,122,0,.16),transparent 45%),radial-gradient(circle at 8% 92%,rgba(0,200,255,.14),transparent 45%);pointer-events:none}
+.stair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:292px}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
 .step-bar{width:100%;border-radius:9px 9px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:9px;font-weight:800;font-size:19px;color:#fff;box-shadow:0 -2px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);position:relative}
 .step-bar .glow{position:absolute;top:-9px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px currentColor}
 .step-name{font-size:11px;color:rgba(255,255,255,.82);text-align:center;font-weight:600;line-height:1.25;min-height:30px}
@@ -89,18 +83,18 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .tiers{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
 .tier{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85);font-weight:600}
 .tier .dot{width:12px;height:12px;border-radius:4px}
-.climber{position:absolute;z-index:6;left:6.25%;bottom:100px;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(0,200,255,.55))}
-.slide.active .climber{animation:climb 9.6s ease-in-out .4s infinite}
-.slide.active .climber .dev-bob{animation:devbob 1s ease-in-out infinite}
-@keyframes devbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.climber{position:absolute;z-index:6;left:6.25%;bottom:91px;margin-left:-17px}
+.slide.active .climber{animation:climb 7s ease-in-out .3s infinite alternate}
+/* animate ONLY left/bottom (layout props — never transform/opacity/filter). A composited layer under the
+   scaled #stage gets rasterized at 1x then upscaled, which blurs the whole staircase. This stays crisp.
+   `alternate` ping-pongs the climber up and down the stairs forever with no extra keyframes. */
 @keyframes climb{
-  0%{opacity:0;left:6.25%;bottom:100px}
-  3%,11%{opacity:1;left:6.25%;bottom:100px}
-  20%{left:18.75%;bottom:130px}30%{left:31.25%;bottom:164px}40%{left:43.75%;bottom:198px}
-  50%{left:56.25%;bottom:232px}60%{left:68.75%;bottom:266px}70%{left:81.25%;bottom:300px}
-  80%,90%{left:93.75%;bottom:336px;opacity:1}97%,100%{left:93.75%;bottom:336px;opacity:0}
+  0%{left:6.25%;bottom:91px}
+  14%{left:18.75%;bottom:117px}28%{left:31.25%;bottom:145px}42%{left:43.75%;bottom:174px}
+  57%{left:56.25%;bottom:203px}71%{left:68.75%;bottom:232px}85%{left:81.25%;bottom:261px}
+  100%{left:93.75%;bottom:292px}
 }
-@media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none}.climber{opacity:0}}
+@media(prefers-reduced-motion:reduce){.climber{opacity:0}}
 
 /* ===== Claude chat-window component — canonical chat-box design (see .claude/rules/chat-window.md) ===== */
 .cwin{background:#faf9f5;border:1px solid #e6e1d6;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(10,31,61,.18)}
@@ -278,14 +272,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div class="stair-wrap">
           <div class="stair">
             <div class="climber" aria-hidden="true"><span class="dev-bob"><svg viewBox="0 0 30 38" width="34" height="43" fill="none"><circle cx="15" cy="6.5" r="5" fill="#fff"/><path d="M6.5 33V25c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5v8z" fill="#00c8ff"/><rect x="11.2" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="15.6" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="7.4" y="21.5" width="15.2" height="8.4" rx="1.6" fill="#08203c" stroke="#7fe0ff" stroke-width="1.2"/><rect x="9" y="23.2" width="12" height="5" rx="0.8" fill="#00c8ff" opacity="0.55"/></svg></span></div>
-            <div class="step"><div class="step-bar" style="height:60px;background:linear-gradient(#3D7AC0,#2b5a96)"><span class="glow" style="color:#3D7AC0"></span>1</div><div class="step-name"><b>Tab Complete</b></div></div>
-            <div class="step"><div class="step-bar" style="height:90px;background:linear-gradient(#1C84C6,#155f93)"><span class="glow" style="color:#1C84C6"></span>2</div><div class="step-name"><b>Agent IDE</b></div></div>
-            <div class="step"><div class="step-bar" style="height:124px;background:linear-gradient(#00A6DC,#0079a8)"><span class="glow" style="color:#00A6DC"></span>3</div><div class="step-name"><b>Context Eng.</b></div></div>
-            <div class="step"><div class="step-bar" style="height:158px;background:linear-gradient(#00C8FF,#0094c9)"><span class="glow" style="color:#00C8FF"></span>4</div><div class="step-name"><b>Compounding</b></div></div>
-            <div class="step"><div class="step-bar" style="height:192px;background:linear-gradient(#2FD0DC,#1f9aa6)"><span class="glow" style="color:#2FD0DC"></span>5</div><div class="step-name"><b>MCP &amp; Skills</b></div></div>
-            <div class="step"><div class="step-bar" style="height:226px;background:linear-gradient(#2E9BD8,#1f6fa6)"><span class="glow" style="color:#2E9BD8"></span>6</div><div class="step-name"><b>Harness Eng.</b></div></div>
-            <div class="step"><div class="step-bar" style="height:260px;background:linear-gradient(#1E6FC4,#154f8f)"><span class="glow" style="color:#1E6FC4"></span>7</div><div class="step-name"><b>Background Agents</b></div></div>
-            <div class="step"><div class="step-bar" style="height:296px;background:linear-gradient(#ff7a00,#cc6100)"><span class="glow" style="color:#ff7a00"></span>8</div><div class="step-name"><b>Agent Teams</b></div></div>
+            <div class="step"><div class="step-bar" style="height:51px;background:linear-gradient(#3D7AC0,#2b5a96)"><span class="glow" style="color:#3D7AC0"></span>1</div><div class="step-name"><b>Tab Complete</b></div></div>
+            <div class="step"><div class="step-bar" style="height:77px;background:linear-gradient(#1C84C6,#155f93)"><span class="glow" style="color:#1C84C6"></span>2</div><div class="step-name"><b>Agent IDE</b></div></div>
+            <div class="step"><div class="step-bar" style="height:105px;background:linear-gradient(#00A6DC,#0079a8)"><span class="glow" style="color:#00A6DC"></span>3</div><div class="step-name"><b>Context Eng.</b></div></div>
+            <div class="step"><div class="step-bar" style="height:134px;background:linear-gradient(#00C8FF,#0094c9)"><span class="glow" style="color:#00C8FF"></span>4</div><div class="step-name"><b>Compounding</b></div></div>
+            <div class="step"><div class="step-bar" style="height:163px;background:linear-gradient(#2FD0DC,#1f9aa6)"><span class="glow" style="color:#2FD0DC"></span>5</div><div class="step-name"><b>MCP &amp; Skills</b></div></div>
+            <div class="step"><div class="step-bar" style="height:192px;background:linear-gradient(#2E9BD8,#1f6fa6)"><span class="glow" style="color:#2E9BD8"></span>6</div><div class="step-name"><b>Harness Eng.</b></div></div>
+            <div class="step"><div class="step-bar" style="height:221px;background:linear-gradient(#1E6FC4,#154f8f)"><span class="glow" style="color:#1E6FC4"></span>7</div><div class="step-name"><b>Background Agents</b></div></div>
+            <div class="step"><div class="step-bar" style="height:252px;background:linear-gradient(#ff7a00,#cc6100)"><span class="glow" style="color:#ff7a00"></span>8</div><div class="step-name"><b>Agent Teams</b></div></div>
           </div>
           <div class="tiers">
             <div class="tier"><span class="dot" style="background:#3D7AC0"></span>Foundation · 1–2</div>
@@ -876,12 +870,12 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="fragment" style="display:flex;gap:14px;align-items:center;background:rgba(255,122,0,.12);border:1px solid rgba(255,122,0,.3);border-radius:11px;padding:12px 18px"><span class="tag" style="background:var(--accent);color:#fff">1 · ENFORCED</span><span style="color:#dce7f4"><b style="color:#fff">Managed policy</b> — org-level, can't be overridden</span></div>
           <div class="fragment" style="display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px 18px"><span class="tag" style="background:rgba(255,255,255,.15);color:#cfe">2</span><span style="color:#dce7f4"><b style="color:#fff">User</b> — <code>~/.claude/CLAUDE.md</code>, your prefs everywhere</span></div>
           <div class="fragment" style="display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px 18px"><span class="tag" style="background:rgba(255,255,255,.15);color:#cfe">3</span><span style="color:#dce7f4"><b style="color:#fff">Project</b> — <code>./CLAUDE.md</code> + nested, read last (recency)</span></div>
-          <div class="fragment" style="display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px 18px"><span class="tag" style="background:rgba(255,255,255,.15);color:#cfe">4</span><span style="color:#dce7f4"><b style="color:#fff">Local</b> — <code>CLAUDE.local.md</code>, your machine only</span></div>
+          <div class="fragment" style="display:flex;gap:14px;align-items:center;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.28);border-radius:11px;padding:12px 18px"><span class="tag" style="background:var(--cyan);color:#06243f">4 · ON DEMAND</span><span style="color:#dce7f4"><b style="color:#fff">Subfolder</b> — <code>sub/CLAUDE.md</code>, loaded only when Claude reads a file in that folder</span></div>
         </div>
-        <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:14px;margin-top:14px">They don't override — they <b style="color:#fff">stack</b>. Closer-to-the-work is read last, so it carries recency weight.</p>
+        <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:14px;margin-top:14px">Layers 1–3 stack at launch — they don't override, closer-to-the-work is read last (recency). Subfolder files load <b style="color:#fff">lazily</b>, only when work touches that folder.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §5 Context Engineering</span></div>
-      <div class="notes-src">היררכיית הזיכרון (מתוקן מהטיוטה!). Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. ארבע שכבות, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים, נקרא אחרון; (4) <b>Local</b> — <code>CLAUDE.local.md</code>, רק המכונה שלכם. נקודה חשובה: הם <b>לא דורסים</b> זה את זה — הם <b>נערמים</b>. הקרוב-לעבודה נקרא אחרון ולכן מקבל משקל recency. רק managed policy באמת נאכף.</div>
+      <div class="notes-src">היררכיית הזיכרון. Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. שלוש שכבות נטענות ב-launch, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים מעל ה-cwd, נקרא אחרון. השכבה הרביעית שונה: (4) <b>Subfolder</b> — <code>sub/CLAUDE.md</code> מתחת ל-cwd <b>לא נטען ב-launch</b>, אלא רק כש-Claude קורא קובץ בתיקייה ההיא (טעינה עצלה, כמו path-scoped rules). הנקודה: שכבות 1–3 <b>לא דורסות</b> זו את זו — הן <b>נערמות</b>, והקרוב-לעבודה נקרא אחרון ומקבל משקל recency. רק managed policy באמת נאכף. הערה: <code>CLAUDE.local.md</code> עדיין קיים (פרסונלי, gitignored) אבל auto-memory תפס את מקומו לרוב — לכן הושמט.</div>
     </section>
 
     <!-- 32 · AUTO-MEMORY + /memory -->
@@ -1239,7 +1233,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     <button data-act="full">⛶ Full (F)</button>
   </div>
 </div>
-<div id="notes"><h4>🎙 Presenter notes · הערות מנחה</h4><div class="body" id="notesBody"></div></div>
+<div id="notes"><h4>🎙 Notes</h4><div class="body" id="notesBody"></div></div>
 <div id="overview"></div>
 
 <script>
