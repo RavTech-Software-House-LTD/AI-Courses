@@ -4,6 +4,8 @@ Keep every slide on the exact same theme. All five session decks share one visua
 
 When building or refining any slide, match the existing slides exactly. Never introduce new colors, fonts, or layouts; copy structure from an existing slide. The goal is that all slides look identical in theme.
 
+**One sanctioned exception:** a **chat box** — any depiction of a prompt/message being sent to Claude — renders in Claude's own clay/cream brand palette, *not* the system below, so it reads as the real Claude UI. See @.claude/rules/chat-window.md. The exception is scoped to the chat-box element only; every other shape on the slide stays on this theme.
+
 **Palette:**
 - Navy `#0A1F3D` / deep `#0E2138`
 - Blue `#1E4D8B`

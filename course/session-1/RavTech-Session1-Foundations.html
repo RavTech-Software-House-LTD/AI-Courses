@@ -71,6 +71,50 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   font-weight:800;font-size:17px;color:#fff;background:var(--grad);flex:none}
 .tag{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px}
 
+/* ===== §1 · 8-levels staircase (slide 6) — ported from the 8-Levels map ===== */
+.stair-wrap{position:relative;background:#0b2142;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:46px 28px 22px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.stair-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 12%,rgba(255,122,0,.16),transparent 45%),radial-gradient(circle at 8% 92%,rgba(0,200,255,.14),transparent 45%);pointer-events:none}
+.stair{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:336px}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;transform:translateY(40px);opacity:0}
+.slide.active .step{animation:stepRise .55s cubic-bezier(.2,.8,.2,1) forwards}
+.slide.active .step:nth-child(3){animation-delay:.05s}.slide.active .step:nth-child(4){animation-delay:.1s}
+.slide.active .step:nth-child(5){animation-delay:.15s}.slide.active .step:nth-child(6){animation-delay:.2s}
+.slide.active .step:nth-child(7){animation-delay:.25s}.slide.active .step:nth-child(8){animation-delay:.3s}
+.slide.active .step:nth-child(9){animation-delay:.35s}
+@keyframes stepRise{to{transform:none;opacity:1}}
+.step-bar{width:100%;border-radius:9px 9px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:9px;font-weight:800;font-size:19px;color:#fff;box-shadow:0 -2px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.2);position:relative}
+.step-bar .glow{position:absolute;top:-9px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px currentColor}
+.step-name{font-size:11px;color:rgba(255,255,255,.82);text-align:center;font-weight:600;line-height:1.25;min-height:30px}
+.step-name b{display:block;color:#fff;font-size:11.5px}
+.tiers{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.tier{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85);font-weight:600}
+.tier .dot{width:12px;height:12px;border-radius:4px}
+.climber{position:absolute;z-index:6;left:6.25%;bottom:100px;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 7px rgba(0,200,255,.55))}
+.slide.active .climber{animation:climb 9.6s ease-in-out .4s infinite}
+.slide.active .climber .dev-bob{animation:devbob 1s ease-in-out infinite}
+@keyframes devbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes climb{
+  0%{opacity:0;left:6.25%;bottom:100px}
+  3%,11%{opacity:1;left:6.25%;bottom:100px}
+  20%{left:18.75%;bottom:130px}30%{left:31.25%;bottom:164px}40%{left:43.75%;bottom:198px}
+  50%{left:56.25%;bottom:232px}60%{left:68.75%;bottom:266px}70%{left:81.25%;bottom:300px}
+  80%,90%{left:93.75%;bottom:336px;opacity:1}97%,100%{left:93.75%;bottom:336px;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.step{opacity:1;transform:none}.climber{opacity:0}}
+
+/* ===== Claude chat-window component — canonical chat-box design (see .claude/rules/chat-window.md) ===== */
+.cwin{background:#faf9f5;border:1px solid #e6e1d6;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(10,31,61,.18)}
+.cwin-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#fff;border-bottom:1px solid #ece7dc}
+.cwin-bar .nm{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;color:#1f1d1a}
+.cwin-pill{margin-left:auto;font-size:11.5px;color:#6f6a5e;background:#f4f1ea;border:1px solid #e6e1d6;border-radius:20px;padding:3px 11px}
+.cwin-body{padding:15px 16px}
+.cwin-field{border:1px solid #e6e1d6;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(10,31,61,.05)}
+.cwin-prompt{padding:14px 16px 4px;color:#2b2a27}
+.cwin-tools{display:flex;align-items:center;gap:11px;padding:9px 12px 10px}
+.cwin-plus{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;border:1px solid #e6e1d6;color:#a39a86;font-size:16px;line-height:1}
+.cwin-hint{font-size:11.5px;color:#b3ab9a}
+.cwin-send{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#d97757;flex:none}
+
 /* comparison table */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
 .cmp>div{padding:14px 22px;background:var(--surface);border-bottom:1px solid var(--border)}
@@ -231,17 +275,26 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Intro · Maturity Model</span></div>
       <h2 class="s-title">The 8 Levels of Agentic Engineering</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px">
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">1</span> Tab Complete</div></div>
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">2</span> Agent IDE</div></div>
-          <div class="card" style="background:rgba(0,200,255,.14);border-color:var(--cyan)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">3</span> Context Eng.</div></div>
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">4</span> Compounding</div></div>
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">5</span> MCP &amp; Skills</div></div>
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">6</span> Harness</div></div>
-          <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--cyan)">7</span> Background</div></div>
-          <div class="card" style="background:rgba(255,122,0,.16);border-color:var(--accent)"><div class="h" style="color:#fff;font-size:15px"><span style="color:var(--accent)">8</span> Agent Teams</div></div>
+        <div class="stair-wrap">
+          <div class="stair">
+            <div class="climber" aria-hidden="true"><span class="dev-bob"><svg viewBox="0 0 30 38" width="34" height="43" fill="none"><circle cx="15" cy="6.5" r="5" fill="#fff"/><path d="M6.5 33V25c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5v8z" fill="#00c8ff"/><rect x="11.2" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="15.6" y="29" width="3.2" height="8" rx="1.6" fill="#0c5a82"/><rect x="7.4" y="21.5" width="15.2" height="8.4" rx="1.6" fill="#08203c" stroke="#7fe0ff" stroke-width="1.2"/><rect x="9" y="23.2" width="12" height="5" rx="0.8" fill="#00c8ff" opacity="0.55"/></svg></span></div>
+            <div class="step"><div class="step-bar" style="height:60px;background:linear-gradient(#3D7AC0,#2b5a96)"><span class="glow" style="color:#3D7AC0"></span>1</div><div class="step-name"><b>Tab Complete</b></div></div>
+            <div class="step"><div class="step-bar" style="height:90px;background:linear-gradient(#1C84C6,#155f93)"><span class="glow" style="color:#1C84C6"></span>2</div><div class="step-name"><b>Agent IDE</b></div></div>
+            <div class="step"><div class="step-bar" style="height:124px;background:linear-gradient(#00A6DC,#0079a8)"><span class="glow" style="color:#00A6DC"></span>3</div><div class="step-name"><b>Context Eng.</b></div></div>
+            <div class="step"><div class="step-bar" style="height:158px;background:linear-gradient(#00C8FF,#0094c9)"><span class="glow" style="color:#00C8FF"></span>4</div><div class="step-name"><b>Compounding</b></div></div>
+            <div class="step"><div class="step-bar" style="height:192px;background:linear-gradient(#2FD0DC,#1f9aa6)"><span class="glow" style="color:#2FD0DC"></span>5</div><div class="step-name"><b>MCP &amp; Skills</b></div></div>
+            <div class="step"><div class="step-bar" style="height:226px;background:linear-gradient(#2E9BD8,#1f6fa6)"><span class="glow" style="color:#2E9BD8"></span>6</div><div class="step-name"><b>Harness Eng.</b></div></div>
+            <div class="step"><div class="step-bar" style="height:260px;background:linear-gradient(#1E6FC4,#154f8f)"><span class="glow" style="color:#1E6FC4"></span>7</div><div class="step-name"><b>Background Agents</b></div></div>
+            <div class="step"><div class="step-bar" style="height:296px;background:linear-gradient(#ff7a00,#cc6100)"><span class="glow" style="color:#ff7a00"></span>8</div><div class="step-name"><b>Agent Teams</b></div></div>
+          </div>
+          <div class="tiers">
+            <div class="tier"><span class="dot" style="background:#3D7AC0"></span>Foundation · 1–2</div>
+            <div class="tier"><span class="dot" style="background:#00C8FF"></span>Core Practice · 3–5</div>
+            <div class="tier"><span class="dot" style="background:#1E6FC4"></span>Advanced · 6–7</div>
+            <div class="tier"><span class="dot" style="background:#ff7a00"></span>Frontier · 8</div>
+          </div>
+          <div style="position:relative;z-index:2;text-align:center;font-size:13px;color:#9fb4d2;margin-top:13px">Today we climb <b style="color:var(--cyan)">Levels 1–3</b> — the foundation; skipping ahead is the classic failure. <a href="../syllabus/RavTech-8-Levels-Overview.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ explore the interactive 8-Levels map</a></div>
         </div>
-        <p class="lead" style="margin-top:24px">Today covers <b style="color:var(--cyan)">Levels 1–3</b>. A team can sit at Level 5 in one repo and Level 2 in another. <span style="color:#9fb4d2">↗ explore the interactive 8-Levels map</span></p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §1 Intro</span></div>
       <div class="notes-src">מציגים את 8 הרמות במבט-על. <b>היום: רמות 1–3.</b> הדגש: זה לא ליניארי — צוות יכול להיות ברמה 5 בריפו אחד ורמה 2 באחר. כאן עוברים ל<b>מפה האינטראקטיבית</b> (RavTech-8-Levels-Overview.html) למי שרוצה לצלול. רמה 3 — הנדסת הקשר — מודגשת כי זה הלב של היום.</div>
@@ -320,28 +373,52 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">§2 · Prompt Engineering</span></div>
       <h2 class="s-title">Anatomy of a great prompt</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:.95fr 1.05fr;gap:38px;align-items:center">
-          <div style="display:flex;flex-direction:column;gap:13px">
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">1</span><div><b style="color:var(--navy);font-size:18px">Role</b> <span style="color:var(--text-soft)">— who the model should be</span></div></div>
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">2</span><div><b style="color:var(--navy);font-size:18px">Context</b> <span style="color:var(--text-soft)">— the relevant facts &amp; files</span></div></div>
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">3</span><div><b style="color:var(--navy);font-size:18px">Task</b> <span style="color:var(--text-soft)">— the one thing to do</span></div></div>
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">4</span><div><b style="color:var(--navy);font-size:18px">Constraints</b> <span style="color:var(--text-soft)">— what NOT to do</span></div></div>
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">5</span><div><b style="color:var(--navy);font-size:18px">Format</b> <span style="color:var(--text-soft)">— the shape of the output</span></div></div>
-            <div class="fragment" style="display:flex;gap:13px;align-items:baseline"><span class="num" style="background:var(--blue)">6</span><div><b style="color:var(--navy);font-size:18px">Examples</b> <span style="color:var(--text-soft)">— show, don't just tell</span></div></div>
+        <p class="lead" style="margin-bottom:18px">Six layers, one prompt. Each line of the <b>Claude prompt</b> on the right carries a numbered chip mapping it back to its layer — together they're a single real prompt you'd actually send.</p>
+        <div style="display:grid;grid-template-columns:.82fr 1.18fr;gap:34px;align-items:start">
+
+          <!-- LEFT · the six layers -->
+          <div style="display:flex;flex-direction:column;gap:11px">
+            <div style="font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted)">The six layers</div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">1</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Role</b><br><span style="color:var(--text-muted);font-size:12.5px">who the model should be</span></div></div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">2</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Context</b><br><span style="color:var(--text-muted);font-size:12.5px">the relevant facts &amp; files</span></div></div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">3</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Task</b><br><span style="color:var(--text-muted);font-size:12.5px">the one thing to do</span></div></div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">4</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Constraints</b><br><span style="color:var(--text-muted);font-size:12.5px">what NOT to do</span></div></div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">5</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Format</b><br><span style="color:var(--text-muted);font-size:12.5px">the shape of the output</span></div></div>
+            <div class="fragment" style="display:flex;gap:12px;align-items:center"><span class="num" style="width:28px;height:28px;font-size:14px;border-radius:8px;flex:none">6</span><div style="line-height:1.2"><b style="color:var(--navy);font-size:16px">Examples</b><br><span style="color:var(--text-muted);font-size:12.5px">show, don't just tell</span></div></div>
           </div>
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:22px 24px;font-size:14px;line-height:1.85;color:#d7e7f7">
-            <div><span style="color:var(--accent)">You are a senior Python reviewer.</span></div>
-            <div style="color:#8fb0d6">// auth.py:</div>
-            <div style="color:#cfe0f2">def validateToken(tok): ...</div>
-            <div style="margin-top:6px"><span style="color:var(--cyan)">Make validateToken() async.</span></div>
-            <div style="color:#9ab3d4">Keep the signature; add no new deps.</div>
-            <div style="color:#9ab3d4">Return a unified diff only.</div>
-            <div style="color:#7d97bb">e.g. db.fetch(...) → await db.fetch(...)</div>
+
+          <!-- RIGHT · the same prompt, in a Claude chat window -->
+          <div class="cwin fragment">
+            <div class="cwin-bar">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2" stroke-linecap="round"><path d="M12 12L12 3M12 12L16.5 4.2M12 12L19.8 7.5M12 12L21 12M12 12L19.8 16.5M12 12L16.5 19.8M12 12L12 21M12 12L7.5 19.8M12 12L4.2 16.5M12 12L3 12M12 12L4.2 7.5M12 12L7.5 4.2"/></svg>
+              <span class="nm">Claude</span>
+              <span class="cwin-pill">Opus 4.8 ▾</span>
+            </div>
+            <div class="cwin-body">
+              <div class="cwin-field">
+                <div class="mono cwin-prompt" style="font-size:12.5px;line-height:1.5;display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">1</span><span>You are a senior Python reviewer.</span></div>
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">2</span><span># auth.py → def validateToken(tok): ...</span></div>
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">3</span><span>Make validateToken() async.</span></div>
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">4</span><span>Keep the signature; add no new deps.</span></div>
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">5</span><span>Return a unified diff only.</span></div>
+                  <div style="display:flex;gap:10px;align-items:baseline"><span class="num" style="width:18px;height:18px;font-size:10px;border-radius:5px;flex:none">6</span><span>e.g. db.fetch(...) → await db.fetch(...)</span></div>
+                </div>
+                <div class="cwin-tools">
+                  <span class="cwin-plus">+</span>
+                  <span class="cwin-hint">Claude can edit files, run code &amp; search</span>
+                  <span class="cwin-send">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · §2 Prompt Engineering</span></div>
-      <div class="notes-src">ששת המרכיבים של פרומפט טוב — בונים אותם אחד-אחד. <b>תפקיד</b> (מי המודל), <b>הקשר</b> (העובדות והקבצים), <b>משימה</b> (הדבר האחד לעשות), <b>אילוצים</b> (מה <u>לא</u> לעשות), <b>פורמט</b> (צורת הפלט), <b>דוגמאות</b> (להראות, לא רק לספר). מצביעים על הדוגמה מימין — אותו פרומפט בנוי משש השכבות. לא חייבים את כולן בכל פעם, אבל ככל שהמשימה מורכבת — כך יותר מהן עוזרות.</div>
+      <div class="notes-src">ששת המרכיבים של פרומפט טוב — בונים אותם אחד-אחד. <b>תפקיד</b> (מי המודל), <b>הקשר</b> (העובדות והקבצים), <b>משימה</b> (הדבר האחד לעשות), <b>אילוצים</b> (מה <u>לא</u> לעשות), <b>פורמט</b> (צורת הפלט), <b>דוגמאות</b> (להראות, לא רק לספר). מצביעים על <b>חלון ה-Claude מימין</b> — אותו פרומפט אמיתי כפי שהייתם שולחים, וכל שורה נושאת צ'יפ ממוספר שמקשר אותה בחזרה לשכבה שלה. לא חייבים את כולן בכל פעם, אבל ככל שהמשימה מורכבת — כך יותר מהן עוזרות.</div>
     </section>
 
     <!-- 11 · BEFORE → AFTER -->
@@ -352,12 +429,18 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
           <div class="card" style="border-top:4px solid var(--red)">
             <div class="tag" style="background:#fbe4e1;color:var(--red);margin-bottom:12px">✗ Vague</div>
-            <p class="mono" style="font-size:16px;color:var(--navy);background:var(--surface-2);padding:14px;border-radius:10px">fix the bug in my code</p>
+            <div class="cwin-field" style="background:#faf9f5">
+              <div class="mono cwin-prompt" style="font-size:15px;line-height:1.5">fix the bug in my code</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div>
             <p style="margin-top:14px;color:var(--text-soft);font-size:15px">The agent guesses which bug, which file, what "fixed" means — and often edits the wrong thing confidently.</p>
           </div>
           <div class="card fragment" style="border-top:4px solid var(--green)">
             <div class="tag" style="background:#d8f5e8;color:#157a4f;margin-bottom:12px">✓ Engineered</div>
-            <p class="mono" style="font-size:14px;color:var(--navy);background:var(--surface-2);padding:14px;border-radius:10px;line-height:1.6">In <b>auth.py</b>, <b>validateToken()</b> returns None for expired tokens instead of raising. Make it raise <b>TokenExpired</b>, keep the signature, add a test. Show the diff only.</p>
+            <div class="cwin-field" style="background:#faf9f5">
+              <div class="mono cwin-prompt" style="font-size:13.5px;line-height:1.6">In <b>auth.py</b>, <b>validateToken()</b> returns None for expired tokens instead of raising. Make it raise <b>TokenExpired</b>, keep the signature, add a test. Show the diff only.</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div>
             <p style="margin-top:14px;color:var(--text-soft);font-size:15px">File, function, current vs desired behavior, constraint, format. One unambiguous target.</p>
           </div>
         </div>
