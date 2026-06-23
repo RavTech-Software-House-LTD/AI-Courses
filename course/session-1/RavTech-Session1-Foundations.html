@@ -53,6 +53,21 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .slide.dark .s-foot b{color:var(--cyan)}
 .s-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 
+/* ===== topic stepper (all topics across the top; current one highlighted) ===== */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;
+  margin:-8px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.slide.dark .topicbar,.slide.hero .topicbar,.slide.section .topicbar{border-color:rgba(255,255,255,.12)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.2px;
+  color:var(--text-muted);white-space:nowrap;padding:4px 6px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.slide.dark .tstep,.slide.hero .tstep,.slide.section .tstep{color:#8ba0bd}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+/* dark / hero / section slides: use the bright variant + navy ink so the active pill pops on navy */
+.slide.dark .tstep i,.slide.hero .tstep i,.slide.section .tstep i{background:var(--cd)}
+.slide.dark .tstep.is-now,.slide.hero .tstep.is-now,.slide.section .tstep.is-now{background:var(--cd);color:#0a1f3d;box-shadow:0 3px 13px rgba(0,0,0,.42)}
+.slide.dark .tstep.is-now i,.slide.hero .tstep.is-now i,.slide.section .tstep.is-now i{background:#0a1f3d;opacity:.9}
+
 /* ===== reusable bits ===== */
 .lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
 .lead[style*="text-align:center"]{margin-left:auto;margin-right:auto}
@@ -125,12 +140,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 /* ===== deck-level chrome (outside scaled stage) ===== */
 #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;
   background:linear-gradient(90deg,var(--cyan),var(--accent));transition:width .3s}
-#counter{position:fixed;top:13px;right:18px;z-index:60;font-family:'JetBrains Mono',monospace;
-  font-size:13px;color:#7c93b5;background:rgba(5,13,28,.7);padding:5px 11px;border-radius:20px;backdrop-filter:blur(6px)}
-.hud{position:fixed;top:13px;right:92px;z-index:60;display:flex;gap:8px}
-.hud button{font-family:'Heebo';font-size:12px;font-weight:600;color:#9fb4d2;background:rgba(5,13,28,.7);
-  border:1px solid rgba(255,255,255,.1);padding:6px 12px;border-radius:20px;cursor:pointer;backdrop-filter:blur(6px)}
-.hud button:hover{color:#fff;border-color:var(--cyan)}
+#counter{position:fixed;top:13px;left:18px;z-index:60;font-family:'JetBrains Mono',monospace;
+  font-size:13.5px;font-weight:600;color:var(--cyan);background:rgba(5,13,28,.92);padding:6px 13px;border-radius:20px;
+  border:1px solid rgba(0,200,255,.35);box-shadow:0 4px 14px rgba(5,13,28,.35);backdrop-filter:blur(6px)}
+.hud{position:fixed;top:13px;right:18px;z-index:60;display:flex;gap:8px}
+.hud button{font-family:'Heebo';font-size:12.5px;font-weight:700;color:#e8f1fb;background:rgba(5,13,28,.92);
+  border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(5,13,28,.35);backdrop-filter:blur(6px)}
+.hud button:hover{color:#fff;border-color:var(--cyan);background:rgba(8,22,46,.96)}
 
 /* presenter notes */
 #notes{position:fixed;inset:auto 0 0 0;z-index:70;background:rgba(6,16,33,.97);color:#dbe7f5;
@@ -148,7 +165,11 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%)}
 #overview.open{display:flex}
 #ovHead{flex:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-  padding:20px 40px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+  padding:20px 64px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+#ovClose{position:absolute;top:14px;right:18px;z-index:2;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;color:#9fb4d2;
+  background:rgba(5,13,28,.7);border:1px solid rgba(255,255,255,.14);cursor:pointer;backdrop-filter:blur(6px)}
+#ovClose:hover{color:#fff;border-color:var(--cyan)}
 #ovHead .hl{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.3px}
 #ovHead .hl b{color:var(--cyan)}
 #ovHead .hs{font-size:12.5px;color:#9fb4d2;font-weight:500;margin-top:2px}
@@ -1300,16 +1321,17 @@ document.querySelector('.hud').addEventListener('click',e=>{
 });
 
 // overview — topic-colored slide map (topics read from each slide's kicker)
+// [topic, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
 const TOPICS=[
-  ['Agentic Engineering','#2E6FB8'],
-  ['Course info','#5B7DA8'],
-  ['Claude Code','#00A6DC'],
-  ['Prompt Engineering','#1FA97A'],
-  ['Prompting Best Practices','#15B3A6'],
-  ['Context Ceiling','#DC4B3E'],
-  ['Context Engineering','#FF7A00'],
-  ['Graphify','#6E6BF2'],
-  ['Wrap-up','#7C8AA3'],
+  ['Agentic Engineering','#2E6FB8','#5AA6F0'],
+  ['Course info','#5B7DA8','#93B4DD'],
+  ['Claude Code','#00A6DC','#36C8F4'],
+  ['Prompt Engineering','#1FA97A','#34D89E'],
+  ['Prompting Best Practices','#15B3A6','#2FD9C9'],
+  ['Context Ceiling','#DC4B3E','#FF7A6B'],
+  ['Context Engineering','#FF7A00','#FFA445'],
+  ['Graphify','#6E6BF2','#9D9BFF'],
+  ['Wrap-up','#7C8AA3','#AAB8CC'],
 ];
 const TCOLOR=Object.fromEntries(TOPICS);
 const ov=document.getElementById('overview');
@@ -1317,8 +1339,10 @@ ov.innerHTML='<div id="ovHead">'
   +'<div><div class="hl">Session 1 · <b>Foundations</b></div>'
   +'<div class="hs">'+slides.length+' slides · click a card to jump · O / Esc to close</div></div>'
   +'<div id="ovLegend">'+TOPICS.map(([t,c])=>'<span style="--c:'+c+'"><i></i>'+t+'</span>').join('')
-  +'</div></div><div id="ovGrid"></div>';
+  +'</div></div><div id="ovGrid"></div>'
+  +'<button id="ovClose" aria-label="Close overview" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 const ovGrid=document.getElementById('ovGrid');
+document.getElementById('ovClose').onclick=()=>ov.classList.remove('open');
 slides.forEach((s,i)=>{
   const topic=s.querySelector('.s-kicker')?.textContent.trim()||'';
   const title=(s.querySelector('.s-title')?.textContent||s.querySelector('h1,h2')?.textContent||'Slide').trim();
@@ -1331,6 +1355,14 @@ slides.forEach((s,i)=>{
   d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+label+'</div><div class="tt">'+title+'</div>';
   d.onclick=()=>{goto(i);ov.classList.remove('open');};
   ovGrid.appendChild(d);
+});
+
+// topic stepper — inject all topics across the top of every content slide, the slide's own topic lit
+slides.forEach(s=>{
+  const topic=s.querySelector('.s-kicker')?.textContent.trim();
+  if(!topic||!TCOLOR[topic])return;                 // skip cover & closing slide (no topic)
+  const steps=TOPICS.map(([t,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+t+'</span>').join('');
+  s.insertAdjacentHTML('afterbegin','<div class="topicbar">'+steps+'</div>');
 });
 
 // init from hash or ?slide=N (?all reveals every fragment — for QA / PDF export)

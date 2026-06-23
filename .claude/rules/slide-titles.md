@@ -28,7 +28,17 @@ The **cover** (first slide, `.hero`) and the **closing** section slide (`.sectio
 The overview slide-map (toggled with `O`) is **data-driven**: each card reads its Topic from `.s-kicker` and its Subtopic from `.s-title`, and is color-coded by Topic via the `TOPICS` array in the deck's `<script>`. Therefore:
 
 - **Never hardcode titles into the overview** — let it read from the slides, so reordering and retitling stay automatically in sync.
-- Adding a new Topic means adding a `['Topic','#color']` entry to `TOPICS` (otherwise it falls back to grey).
+- Adding a new Topic means adding a `['Topic','#lightBgColor','#darkBgColor']` entry to `TOPICS` (otherwise it falls back to grey). The overview uses the **light-bg color** (`[1]`, on white cards); the stepper uses both (see below).
+
+## Topic stepper (always on, every content slide)
+
+Every **content slide** shows a **topic stepper** across the very top: **all** of the deck's topics, in deck order, with **the current slide's topic highlighted** and the rest muted (faded colored dot + grey label). This gives a persistent "you are here / how far along" progress cue as the deck advances.
+
+- It is **JS-injected**, not hand-written per slide: a `slides.forEach` reads each slide's Topic from `.s-kicker` and builds a `.topicbar` (a `.tstep` per topic, `is-now` on the match) from the **same `TOPICS` array** the overview uses. Each `.tstep` carries both colors as CSS vars: `--c` (light-bg) and `--cd` (dark-bg). **Never hardcode the stepper into slide markup.**
+- The `TOPICS` array (deck `<script>`) is the **single source of truth** for topic **order + colors**, consumed by *both* the overview map and the stepper — edit it in one place.
+- **The active pill must stay readable on every background.** On **light** slides it's the mid color (`--c`) + white text. On **dark / hero / section** slides it switches to the **bright variant** (`--cd`) + **navy ink** (`#0a1f3d`) so it pops off the navy background instead of blending in — never leave a dark-blue/grey pill on a navy slide. Inactive dots also use `--cd` on dark slides for visibility.
+- **Exempt:** the cover and closing slide (no `.s-kicker`/Topic) get **no** stepper — the injector skips any slide whose kicker isn't a known Topic.
+- Keep it **compact** (one row, no wrap, `justify-content:space-between`); after adding/renaming topics, confirm it still fits 1280px wide with no overflow and doesn't clip dense slides.
 
 ## Markup skeleton
 
