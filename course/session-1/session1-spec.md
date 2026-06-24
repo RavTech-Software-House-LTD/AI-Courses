@@ -18,6 +18,14 @@
 **Preserved assets:** `assets/context-screenshots/context-shot-1.jpeg`, `-2.png`, `-3.png`
 — the real `/context` shots → slide 26.
 
+**Demo sandbox (separate repo):** the live coding sandbox is a **standalone git repo**,
+`demo-billing-api` (local `~/repos/demo-project`) — kept **outside** this content repo so its
+uv/FastAPI build and its `/context` readout stay clean (in-tree, this repo's `CLAUDE.md` +
+`@`-imported slide rules would bleed into the demo's window). It mirrors the slide examples:
+`validateToken()` across 5 callers (slide-24 tree), slide-30 `CLAUDE.md`. Live scripts live in
+the repo — `DEMOS.md` (small-repo concepts) + `SCALE-DEMOS.md` (Graphify on a large OSS repo).
+Session-1 baseline tagged `session-1`; add the GitHub URL here once pushed.
+
 ---
 
 ## Topics (the `TOPICS` array — single source of truth for stepper + overview)
