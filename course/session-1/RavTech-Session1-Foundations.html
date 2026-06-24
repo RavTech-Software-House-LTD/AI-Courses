@@ -1079,7 +1079,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src"><code>CLAUDE.md</code> = קובץ markdown בשורש הריפו ש<b>נטען אוטומטית לכל סשן</b> ומוזרק מחדש אחרי כל compaction — הארטיפקט הכי ממונף שתכתבו. README מסביר את ה<b>"מה"</b> לבני אדם; CLAUDE.md מתאר את ה<b>"איך"</b> כהוראות לאג'נט. כי נטען בכל תור — <b>תמציתי מנצח את מלא</b>. הקובץ משמאל הוא CLAUDE.md אמיתי של שירות תשלומים, ו<b>נגלל</b> כדי שתראו את כולו. המבנה מסודר מהקריטי לפחות-קריטי: (1) <b>אסור</b> — מונע טעויות חוזרות לפני שקורות; (2) קונבנציות-ליבה; (3) stack וארכיטקטורה; (4) פקודות; (5) רקע/שאלות פתוחות. למה הסדר? <b>אפקט ה-primacy</b> — 500 הטוקנים הראשונים מקבלים יותר תשומת לב מ-500 האחרונים. שתי הסקציות הכי מוחמצות: "אסור" ו"שאלות פתוחות".</div>
     </section>
 
-    <!-- 30 · RULES -->
+    <!-- 29 · RULES -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Rules (scope)</h2>
@@ -1120,7 +1120,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>.claude/rules/</code> (צוות, מוקומט ל-git) או <code>~/.claude/rules/</code> (גלובלי). הדוגמה היא קובץ אמיתי מהפרויקט הזה — <code>slide-theme.md</code> — מוצג פעמיים: <b>אותו קובץ, אותו גוף</b>, וההבדל היחיד הוא ה-frontmatter. בלי בלוק <code>---/paths:</code> (משמאל) זה <b>always-on</b> — נטען בכל סשן כמו CLAUDE.md, גם כשעובדים על סילבוס או סקריפט. כשמוסיפים <code>paths: ["api/**/*.py"]</code> (מימין) זה <b>path-scoped</b> — נטען <b>רק כשנקרא קובץ תואם</b>, כלומר רק כשפותחים דק. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים: חוק העיצוב לא תופס מקום בקונטקסט עד שבאמת נוגעים בשקופיות. תחביר מאומת מהדוקס: המפתח הוא <code>paths:</code>, מערך glob; בלי frontmatter = נטען תמיד.</div>
     </section>
 
-    <!-- 31 · MEMORY HIERARCHY -->
+    <!-- 30 · MEMORY HIERARCHY -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Memory hierarchy</h2>
@@ -1138,7 +1138,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">היררכיית הזיכרון. Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. שלוש שכבות נטענות ב-launch, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים מעל ה-cwd, נקרא אחרון. השכבה הרביעית שונה: (4) <b>Subfolder</b> — <code>sub/CLAUDE.md</code> מתחת ל-cwd <b>לא נטען ב-launch</b>, אלא רק כש-Claude קורא קובץ בתיקייה ההיא (טעינה עצלה, כמו path-scoped rules). הנקודה: שכבות 1–3 <b>לא דורסות</b> זו את זו — הן <b>נערמות</b>, והקרוב-לעבודה נקרא אחרון ומקבל משקל recency. רק managed policy באמת נאכף. הערה: <code>CLAUDE.local.md</code> עדיין קיים (פרסונלי, gitignored) אבל auto-memory תפס את מקומו לרוב — לכן הושמט.</div>
     </section>
 
-    <!-- 32 · AUTO-MEMORY + /memory -->
+    <!-- 31 · AUTO-MEMORY + /memory -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Auto-memory</h2>
@@ -1167,7 +1167,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">Auto-memory (מתוקן!). Claude כותב לעצמו הערות תוך כדי לימוד הפרויקט — קונבנציות שגילה, תיקונים שלכם, מוזרויות — וטוען אותן מחדש בסשן הבא. <b>דלוק כברירת מחדל</b>. המיקום האמיתי: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code> (200 השורות הראשונות / 25KB נטענים אוטומטית) — <b>לא</b> <code>.claude/auto/</code> כמו בטיוטה. הפקודה <code>/memory</code> מציגה את כל קבצי ה-CLAUDE.md והחוקים הטעונים, ומדליקה/מכבה auto-memory. trade-off: זה יכול לסטות — בדקו מדי פעם, נסו שבועיים לפני שפוסלים.</div>
     </section>
 
-    <!-- 33 · SKILLS -->
+    <!-- 32 · SKILLS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Skills</h2>
@@ -1200,7 +1200,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">Skill = תיקייה עם <code>SKILL.md</code>, workflow לשימוש חוזר. החוכמה ב<b>אופן הטעינה</b>: ה<b>שם+תיאור</b> זעירים ונמצאים בהקשר מההתחלה; ה<b>גוף המלא</b> נטען <b>רק כשמפעילים</b>. לכן אפשר עשרות skills מותקנים ולשלם כמעט כלום עד שמשתמשים. ראינו את זה ב-<code>/context</code> — קטגוריית Skills. טיפ: skill שאף פעם לא בשימוש אוטומטי? <code>disable-model-invocation: true</code> מוריד גם את התיאור מההקשר.</div>
     </section>
 
-    <!-- 34 · MCP -->
+    <!-- 33 · MCP -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">MCP</h2>
@@ -1237,7 +1237,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">MCP (Model Context Protocol) = שרתים שמוסיפים כלים חדשים — מסד נתונים, Jira, API של תיעוד. נרחיב בסשן 3. כאן הזווית של הקשר: הם צורכים הקשר באותו אופן עצל — <b>שמות הכלים</b> נטענים בהתחלה (זול), ה<b>סכמות המלאות נשארות deferred</b> עד שצריך. קונפיג ב-<code>.mcp.json</code> (פרויקט) או <code>~/.claude.json</code> (משתמש), ניהול עם <code>/mcp</code>. בדוגמה שני סוגי שרתים: <b>stdio</b> (תהליך מקומי — <code>command</code>+<code>args</code>, כאן <code>postgres-mcp</code> של crystaldba/Postgres MCP Pro דרך <code>uvx</code>; חיבור ב-<code>DATABASE_URI</code>, <code>--access-mode=restricted</code> לקריאה-בלבד) ו<b>HTTP מרוחק</b> (<code>type:"http"</code>+<code>url</code>+<code>headers</code>, כאן GitHub). הערה: שרת ה-Postgres הרשמי הישן (<code>@modelcontextprotocol/server-postgres</code>) הוצא משימוש ב-2025. סודות לא נשמרים בקובץ — <code>${PGPASSWORD}</code> ו-<code>${GITHUB_TOKEN}</code> מתרחבים מה-env, כך שאפשר לקמט את הקובץ ל-git. אזהרה: שרת MCP "פטפטן" יכול להוסיף אלפי טוקנים — <code>/mcp</code> מראה עלות לכל שרת, <code>/context</code> את הסך.</div>
     </section>
 
-    <!-- 35 · SUBAGENTS -->
+    <!-- 34 · SUBAGENTS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Subagents</h2>
@@ -1283,7 +1283,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">Subagents = מנוף בידוד ההקשר האולטימטיבי. כששולחים subagent הוא מקבל <b>חלון הקשר מבודד משלו</b>. הוא עושה את הקריאה הכבדה — ורק <b>הסיכום הקצר</b> חוזר אליכם. אז חקירה של 50 קבצים, סריקת לוג ענקית, חיפוש בתיעוד — כלום מזה לא מציף את החלון הראשי. בונים את הדיאגרמה מימין: סשן ראשי → שיגור → subagent בחלון טרי קורא 50 קבצים → חוזר רק סיכום של 5 שורות. נרחיב על תזמור subagents בסשן 5.</div>
     </section>
 
-    <!-- 36 · CUSTOM AGENTS -->
+    <!-- 35 · CUSTOM AGENTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Custom agents</h2>
@@ -1300,7 +1300,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">Custom agents = subagents מותאמים שאתם מגדירים. קובץ markdown ב-<code>.claude/agents/</code> = מומחה עם system prompt משלו, כלים מותרים משלו, וחלון טרי משלו. השמות+תיאורים עולים קצת הקשר (ראינו אותם תחת "Custom agents" ב-<code>/context</code>) — אז להתקין את מה שמשתמשים בו, לא הכל. מתאים ל: code-reviewer, test-writer, security-auditor — משימות חוזרות ומתמחות. <b>בנייה ותזמור צוותים — סשן 5.</b> כאן רק להכיר שהם קיימים וצורכים הקשר.</div>
     </section>
 
-    <!-- 37 · /compact -->
+    <!-- 36 · /compact -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title"><code>/compact</code></h2>
@@ -1319,26 +1319,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src"><code>/compact</code> = לדחוס בלי לאבד את החוט. הוא <b>מסכם</b> את ההיסטוריה הישנה לתקציר, שומר את התורים האחרונים, ומזריק מחדש את CLAUDE.md מהדיסק. שני מצבים: <b>אוטומטי</b> ליד הגבול + <b>ידני</b> בכל milestone. אפשר לכוון: <code>/compact focus on the API work</code>. ההבדל מ-<code>/clear</code>: compact <b>שומר</b> את החוט (מסוכם), clear <b>מוחק</b> להתחלה נקייה. compact מוחבא מדי — סשנים ארוכים מתדרדרים כי האג'נט מבזבז טוקנים על היסטוריה ישנה.</div>
     </section>
 
-    <!-- 38 · MANAGE — DECISION -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
-      <h2 class="s-title">What to add &amp; cut</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/context</div><p style="font-size:14px">Monitor — run it when the agent feels off.</p></div>
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/compact</div><p style="font-size:14px">At each milestone, and on long sessions.</p></div>
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/clear</div><p style="font-size:14px">Between unrelated tasks — start clean.</p></div>
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">paths:</div><p style="font-size:14px">Scope noisy rules so they load only when relevant.</p></div>
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">disable-model-invocation</div><p style="font-size:14px">Hide skills you don't auto-use.</p></div>
-          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">subagent</div><p style="font-size:14px">Offload heavy reads to a fresh window.</p></div>
-        </div>
-        <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center">Three commands you run · three habits you build. Together they keep the window <b>lean by default.</b></p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
-      <div class="notes-src">סיכום מעשי — שישה מנופים לניהול החלון. שלוש <b>פקודות</b>: <code>/context</code> (לנטר כשמשהו מרגיש לא בסדר), <code>/compact</code> (בכל milestone וסשנים ארוכים), <code>/clear</code> (בין משימות לא קשורות). ושלושה <b>הרגלי אִפיון</b>: <code>paths:</code> לחוקים רועשים, <code>disable-model-invocation</code> ל-skills שלא בשימוש אוטומטי, ו-<b>subagent</b> להעמסת קריאה כבדה לחלון טרי. יחד הם שומרים את החלון רזה כברירת מחדל.</div>
-    </section>
-
-    <!-- 39 · ANTI-PATTERNS + RULE TESTS -->
+    <!-- 37 · ANTI-PATTERNS + RULE TESTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Anti-patterns &amp; tests</h2>
@@ -1365,7 +1346,26 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">איך כותבים חוקים שעובדים. אנטי-פטרנים: CLAUDE.md של 500 שורות (← תמציתי, לפצל ל-rules); "תהיה מועיל ונקי" (← "השתמש ב-Pydantic, לא dataclasses"); חוקים בלי דוגמאות (← שורת good/bad לכל אחד). #1 מקור הבעיות הוא <b>נפיחות</b>. שלושת המבחנים שכל חוק חייב לעבור: <b>ספציפי?</b> (שם של ספרייה/קובץ/פונקציה), <b>יש דוגמה?</b> (good מול bad), <b>מונע טעות אמיתית שראיתם?</b> כל "לא" → כללי מדי, לשפר או למחוק.</div>
     </section>
 
-    <!-- 40 · COMPOUND RULES → S2 -->
+    <!-- 38 · MANAGE — DECISION -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
+      <h2 class="s-title">What to add &amp; cut</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/context</div><p style="font-size:14px">Monitor — run it when the agent feels off.</p></div>
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/compact</div><p style="font-size:14px">At each milestone, and on long sessions.</p></div>
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">/clear</div><p style="font-size:14px">Between unrelated tasks — start clean.</p></div>
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">paths:</div><p style="font-size:14px">Scope noisy rules so they load only when relevant.</p></div>
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">disable-model-invocation</div><p style="font-size:14px">Hide skills you don't auto-use.</p></div>
+          <div class="card fragment"><div class="cmd mono" style="color:var(--navy);font-weight:700">subagent</div><p style="font-size:14px">Offload heavy reads to a fresh window.</p></div>
+        </div>
+        <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center">Three commands you run · three habits you build. Together they keep the window <b>lean by default.</b></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
+      <div class="notes-src">סיכום מעשי — שישה מנופים לניהול החלון. שלוש <b>פקודות</b>: <code>/context</code> (לנטר כשמשהו מרגיש לא בסדר), <code>/compact</code> (בכל milestone וסשנים ארוכים), <code>/clear</code> (בין משימות לא קשורות). ושלושה <b>הרגלי אִפיון</b>: <code>paths:</code> לחוקים רועשים, <code>disable-model-invocation</code> ל-skills שלא בשימוש אוטומטי, ו-<b>subagent</b> להעמסת קריאה כבדה לחלון טרי. יחד הם שומרים את החלון רזה כברירת מחדל.</div>
+    </section>
+
+    <!-- 39 · COMPOUND RULES → S2 -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Rules compound (→ S2)</h2>
@@ -1388,7 +1388,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ §7 · GRAPHIFY ════════ -->
 
-    <!-- 41 · THE PROBLEM -->
+    <!-- 40 · THE PROBLEM -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">The problem (beyond grep)</h2>
@@ -1414,7 +1414,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">הבעיה ש-Graphify פותר. גם עם Read/Grep/Glob, האג'נט מנווט <b>קובץ-אחר-קובץ בלי מפה מבנית</b>. grep לא מתכרגל: על 100K+ שורות הוא מחזיר אלפי התאמות — האג'נט דוגם כמה ומפספס את המבנה (ראינו בדיוק את זה בדוגמת ה-Context Ceiling!). ושום דבר לא נשמר — כל סשן מגלה מחדש את ה-codebase. מצביעים על הטרמינל: 3,412 התאמות ב-280 קבצים — אילו באמת חשובות? אין דרך לדעת בלי מפה.</div>
     </section>
 
-    <!-- 42 · HOW IT WORKS -->
+    <!-- 41 · HOW IT WORKS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">How it works</h2>
@@ -1445,7 +1445,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">איך Graphify עובד. הוא בונה <b>גרף ידע מטיפוס</b> מניתוח סטטי — מודולים, פונקציות, imports, calls. שני מושגי-מפתח: <b>god nodes</b> (צמתים מחוברים-מאוד כמו <code>auth</code> בכתום — לשנות בזהירות, הם משפיעים על הרבה) ו-<b>communities</b> (אשכולות שמשתנים יחד). אפשר לשאול את הגרף כמו כלי: "מה קורא ל-X?", "מה תלוי ב-auth?". והכי חשוב: <b>persistent</b> — שורד בין סשנים ומתעדכן אינקרמנטלית על שינוי קובץ. מצביעים על הגרף — auth הוא ה-god node.</div>
     </section>
 
-    <!-- 43 · INSTALL & USE -->
+    <!-- 42 · INSTALL & USE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">Install &amp; use</h2>
@@ -1472,7 +1472,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">התקנה ושימוש (העובדות המתוקנות!). זה <b>חבילת Python</b> בשם <code>graphifyy</code> (עם שני y) — <code>uv tool install graphifyy</code> או <code>pip install graphifyy</code>. <b>לא npm.</b> אחר כך <code>graphify .</code> בונה את הגרף ל-<code>graphify-out/</code> (graph.html אינטראקטיבי, GRAPH_REPORT.md, graph.json). שואלים מה-CLI (<code>graphify query/explain</code>) או פשוט בתוך Claude Code. Polyglot — תומך בהרבה שפות. הריפו: github.com/safishamsi/graphify.</div>
     </section>
 
-    <!-- 44 · WHEN IT PAYS OFF -->
+    <!-- 43 · WHEN IT PAYS OFF -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Graphify</span></div>
       <h2 class="s-title">When it pays off</h2>
@@ -1495,7 +1495,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ §8 · WRAP ════════ -->
 
-    <!-- 45 · KEY TAKEAWAYS -->
+    <!-- 44 · KEY TAKEAWAYS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Key takeaways</h2>
@@ -1513,7 +1513,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">ששת ה-takeaways, מיושרים לששת הנושאים. (1) אג'נטיקה = AI כשותף בזמן ריצה, בלולאה; (2) פרומפטינג = מיומנות הליבה הניידת, כל משפט מסיר ניחוש שגוי; (3) Claude Code מריץ את הלולאה, Plan Mode שומר על שינויים מסוכנים; (4) ה-Context Ceiling הוא הכשל המרכזי של רמות 1–2; (5) <b>הנדסת הקשר</b> = לראות, לאתר, לתזמן, לנהל — הלב של היום; (6) Graphify = זיכרון מבני מתמשך שמנצח את grep בקנה מידה. נותנים לכל אחד לשקוע רגע.</div>
     </section>
 
-    <!-- 46 · HOMEWORK -->
+    <!-- 45 · HOMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Homework <span style="font-size:18px;color:var(--text-muted);font-weight:500">· ~3–4 hours</span></h2>
@@ -1532,7 +1532,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">שיעורי בית — בערך 3–4 שעות, על פרויקט אמיתי. (1) להתקין Claude Code ולשמור את פלט <code>claude doctor</code>; (2) <code>/init</code> ולחדד CLAUDE.md עם 3 קונבנציות אמיתיות; (3) להוסיף חוק <b>path-scoped</b> אחד; (4) refactor אחד ב-<b>Plan Mode</b>, לשמור תוכנית + diff; (5) <code>/context</code> ולרשום מה ממלא את החלון; (6) להתקין Graphify ולהריץ 3 שאילתות. <b>להביא לסשן 2:</b> CLAUDE.md מחודד, תוכנית+diff, 3 רגעי context-ceiling, וסיכום של עמוד.</div>
     </section>
 
-    <!-- 47 · RESOURCES & NEXT -->
+    <!-- 46 · RESOURCES & NEXT -->
     <section class="slide section">
       <div class="s-body" style="align-items:center;text-align:center">
         <span class="pill" style="margin:0 auto">See you next session</span>
