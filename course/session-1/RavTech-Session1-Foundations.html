@@ -125,6 +125,85 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 }
 @media(prefers-reduced-motion:reduce){.climber{opacity:0}}
 
+/* ── slide 22 · context-window round-trip: the agent's memory travels to the model and back ──
+   Animate left/top (layout props) only — NOT transform — so it stays crisp under the scaled #stage (see climber note). */
+.ctxrt{position:relative;width:100%;height:300px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+/* shared context-window card — styled IDENTICALLY docked-in-the-computer and in-flight, so students see the SAME object travel to the model */
+.cw{background:var(--surface);border:1.5px solid var(--cyan);border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(10,31,61,.12)}
+.cw .hd{display:flex;align-items:center;gap:5px;background:rgba(0,200,255,.20);padding:5px 8px;font-size:10px;font-weight:800;color:#062a3a;letter-spacing:.02em;white-space:nowrap}
+.cw .bd{padding:6px 9px;font-size:9.5px;line-height:1.55;color:var(--navy);min-height:104px}
+.cw .bd .fl{color:var(--text-soft)}
+.cw .bd .r{border-radius:4px;padding:0 4px;margin:0 -4px}
+.cw .bd .r-add{color:#1a8f5b;font-weight:700;background:rgba(43,189,126,.16)}
+.cw .bd .r-chg{color:#b06f00;font-weight:700;background:rgba(255,122,0,.16)}
+.cw .bd .r-del{color:#c63d31;text-decoration:line-through;background:rgba(220,75,62,.13)}
+/* position (left) + header colour + contents are driven from JS (see the slide-22 timeline near the end of <script>) — a scripted agent loop the CSS keyframes couldn't express. left is a layout prop, so it stays crisp under the scaled stage. */
+.ctxrt .pkt{position:absolute;left:33%;top:50%;width:160px;margin:-56px 0 0 -80px;z-index:3}
+.ctxrt .pkt .hd{transition:background .4s ease}
+/* data-center server rack — blinking activity LEDs (animate background-color only, safe under the scaled stage) */
+.dc-rack{background:#0b2548;border:1px solid #163460;border-radius:8px;padding:6px}
+.dc-unit{display:flex;align-items:center;gap:4px;background:#12325c;border:1px solid #1e4d8b;border-radius:4px;padding:4px 6px;margin-bottom:4px}
+.dc-unit:last-child{margin-bottom:0}
+.dc-led{width:5px;height:5px;border-radius:50%;flex:none;background:#39d98a;box-shadow:0 0 5px rgba(57,217,138,.9)}
+.dc-led.cy{background:#00c8ff;box-shadow:0 0 5px rgba(0,200,255,.85)}
+.dc-vents{margin-left:auto;display:flex;flex-direction:column;gap:2px;width:42%}
+.dc-vents span{height:2px;background:#27477a;border-radius:2px}
+.slide.active .dc-led:not(.cy){animation:dcblink 1.9s ease-in-out infinite}
+@keyframes dcblink{0%,100%{background:#39d98a}45%{background:#155f3d}}
+@media(prefers-reduced-motion:reduce){.slide .dc-led{animation:none}}
+
+/* ── slide 35 · subagent dispatch: the heavy reading — and a token counter racing into the tens of
+   thousands — stay sealed inside the subagent's fresh window; only a tiny 5-line summary escapes back
+   up and lands in the main session's context. Animate top/width/background/opacity + an @property
+   integer counter — NOT transform — to stay crisp under the scaled #stage (see .ctxrt / .climber notes). */
+.subq{position:relative;width:100%;height:376px;font-size:13px}
+.subq .sn{position:absolute;left:50%;margin-left:-132px;width:264px;box-sizing:border-box;border-radius:12px}
+/* main session — a persistent panel showing its own token count + the 5 summary lines it gains */
+.sub-main{top:0;padding:10px 13px 11px;background:rgba(0,200,255,.1);border:1px solid var(--cyan);transition:box-shadow .25s}
+.sub-main.glow{box-shadow:0 0 0 3px rgba(0,200,255,.4)}
+.sub-main .mhd{display:flex;align-items:center;gap:7px;font-weight:700;color:#cfeeff;font-size:13px;margin-bottom:8px}
+.sub-main .mhd .mdot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.sub-main .mhd .mtok{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:#bfe6ff;display:flex;align-items:baseline;gap:6px}
+.sub-main .mhd .mtok b{min-width:46px;text-align:right;display:inline-block}
+.sub-main .mhd .mtok .mdelta{font-size:10px;font-weight:800;color:#062a3a;background:var(--cyan);border-radius:10px;padding:1px 7px;visibility:hidden}
+.sub-main .mctx{border-top:1px solid rgba(0,200,255,.22);padding-top:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.55}
+.sub-main .mctx .base{color:#6f86a8}
+.sub-main .mctx .add{color:#cdeeff;visibility:hidden}
+.sub-main .mctx .add b{color:var(--cyan);font-weight:800}
+.sub-disp{position:absolute;left:0;width:100%;top:156px;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.sub-agent{top:194px;padding:0;overflow:hidden;background:rgba(255,122,0,.07);border:1.5px dashed var(--accent);box-shadow:inset 0 0 22px rgba(255,122,0,.07)}
+.sub-agent .ah{display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(255,122,0,.14);color:#ffd9a8;font-weight:800;font-size:12px;border-bottom:1px dashed rgba(255,122,0,.4)}
+.sub-agent .ah .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.sub-agent .ah .aphase{margin-left:auto;font-weight:700;font-size:10.5px;color:#ffd9a8}
+.sub-scan{position:relative;padding:9px 12px 10px}
+.sub-scan .row{display:flex;align-items:center;gap:7px;padding:1.5px 0;color:#9fb4d2;font-family:'JetBrains Mono',monospace;font-size:11px}
+.sub-scan .row .led{width:5px;height:5px;border-radius:50%;flex:none;background:#39d98a;box-shadow:0 0 5px rgba(57,217,138,.9)}
+.sub-sweep{position:absolute;left:7px;right:7px;height:18px;top:8px;border-radius:5px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,200,255,0),rgba(0,200,255,.14),rgba(0,200,255,0))}
+.sub-prog{margin-top:8px;height:5px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.sub-prog>i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--accent),#ffb060)}
+/* the racing token counter — JS-driven (see #subq controller), climbs into the tens of thousands, trapped here */
+.sub-tok{margin-top:9px;display:flex;align-items:baseline;gap:8px}
+.sub-tok b{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:19px;color:#ffb060;line-height:1;min-width:74px}
+.sub-tok span{font-size:10px;color:#ffd9a8}
+/* the tiny summary token that escapes the chamber and rises into main's context */
+.sub-ret{position:absolute;left:50%;margin-left:-82px;width:164px;top:182px;padding:6px 10px;border-radius:9px;
+  text-align:center;font-size:11px;font-weight:800;color:#062a3a;background:var(--cyan);
+  box-shadow:0 5px 16px rgba(0,200,255,.45);visibility:hidden;z-index:6}
+/* ambient activity (sweep + blinking LEDs) — runs only WHILE reading; the JS adds .done when the scan
+   finishes, calming the chamber so the eye moves to main's gain. */
+.slide.active .sub-agent:not(.done) .sub-sweep{animation:subsweep 3s ease-in-out infinite}
+.slide.active .sub-agent:not(.done) .sub-scan .led{animation:subled 1.5s ease-in-out infinite}
+.slide.active .sub-agent:not(.done) .row:nth-child(3) .led{animation-delay:.3s}
+.slide.active .sub-agent:not(.done) .row:nth-child(4) .led{animation-delay:.6s}
+.slide.active .sub-agent:not(.done) .row:nth-child(5) .led{animation-delay:.9s}
+.slide.active .sub-agent:not(.done) .row:nth-child(6) .led{animation-delay:.45s}
+.sub-agent.done .sub-sweep{visibility:hidden}
+@keyframes subsweep{0%{top:8px}100%{top:66px}}
+/* blink via background-color, NOT opacity — opacity would composite the scaled #stage and blur it (see .climber/.dc-led notes) */
+@keyframes subled{0%,100%{background:#39d98a}50%{background:#1c5236}}
+@media(prefers-reduced-motion:reduce){.slide .sub-sweep,.slide .sub-scan .led{animation:none}}
+
 /* ===== Claude chat-window component — canonical chat-box design (see .claude/rules/chat-window.md) ===== */
 .cwin{background:#faf9f5;border:1px solid #e6e1d6;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(10,31,61,.18)}
 .cwin-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#fff;border-bottom:1px solid #ece7dc}
@@ -207,6 +286,16 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .ov.special{background:linear-gradient(135deg,#103057,#0a1f3d);border-color:rgba(255,255,255,.12)}
 .ov.special .tt{color:#fff}
 .ov.special .n{color:#7c93b5}
+
+/* ===== scrollable real CLAUDE.md panel (slide 28 — merged constitution+structure) ===== */
+.cmdfile{position:relative;background:#0c2244;border:1px solid #173455;border-radius:14px}
+.cmdfile-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #173455;font-size:12px;color:#8fb0d6}
+.cmdfile-bar .dot{width:9px;height:9px;border-radius:50%;background:#2a4d75}
+.cmdfile-bar .nm{margin-left:auto;color:#bcd0e8;font-weight:600}
+/* No overflow scroll: a scroll container composites to its own layer that the scaled #stage
+   rasterizes at 1x then upscales → blurry text. Sized to show the whole file crisply instead. */
+.cmdfile-scroll{padding:11px 16px;font-size:11.5px;line-height:1.42;color:#d7e7f7}
+.cmdfile-scroll .ln{display:block}
 
 @media print{
   @page{size:1280px 720px;margin:0}
@@ -753,23 +842,54 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Context Ceiling</span></div>
       <h2 class="s-title">The core problem</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center">
-          <div>
-            <p class="lead" style="margin-bottom:16px">The agent's context window is finite (~200K–1M tokens). Any code beyond it is <b style="color:var(--red)">invisible</b>.</p>
-            <div class="card fragment" style="border-left:4px solid var(--red);margin-bottom:12px"><p style="color:var(--navy);font-weight:600">Worse: it doesn't know what it doesn't know.</p></div>
-            <p class="fragment" style="font-size:17px;color:var(--text-soft)">The failure pattern: <b>confident, wrong answers</b> about code the agent never saw. Everything we learn today exists to defeat this ceiling.</p>
+        <p class="lead" style="margin:0 0 13px">The context window is finite (~200K–1M tokens) and the model is <b>stateless</b> — so the agent's <b>whole memory</b> ships to the model every turn, and the reply comes back. Only a <b style="color:var(--red)">slice</b> of your project fits; the rest is <b style="color:var(--red)">invisible</b>.</p>
+        <div class="ctxrt">
+          <!-- YOUR COMPUTER: a framed device holding the whole project on disk + the context-window slice that gets sent -->
+          <div style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:33%;border:1px solid #c4d3e6;border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 12px 30px rgba(10,31,61,.16);z-index:2">
+            <div style="display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.04em">
+              <span style="display:flex;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:#ff5f57"></span><span style="width:8px;height:8px;border-radius:50%;background:#febc2e"></span><span style="width:8px;height:8px;border-radius:50%;background:#28c840"></span></span>
+              💻 YOUR COMPUTER · the agent
+            </div>
+            <div style="padding:11px 12px">
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px 10px;margin-bottom:10px">
+                <div style="font-size:10px;font-weight:800;color:var(--navy);margin-bottom:3px">📁 your project · millions of tokens</div>
+                <div class="mono" style="font-size:9.5px;color:var(--text-soft);line-height:1.6">auth.py<br>api/users.py<br>billing/api.py<br>admin/users.py<br><span style="color:var(--text-muted)">+ 240 more files…</span></div>
+              </div>
+              <div class="cw">
+                <div class="hd"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#00c8ff"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#062a3a"/><g stroke="#00c8ff" stroke-width="1.7" stroke-linecap="round"><path d="M9 6V3.2M12 6V3.2M15 6V3.2M9 20.8V18M12 20.8V18M15 20.8V18M6 9H3.2M6 12H3.2M6 15H3.2M20.8 9H18M20.8 12H18M20.8 15H18"/></g></svg>context window <span style="font-weight:600;color:var(--text-soft)">· its memory</span></div>
+                <div class="bd" id="cwHome">system prompt<br>CLAUDE.md<br>rules<br><span class="fl">auth.py</span><br><span class="fl">api/users.py</span></div>
+              </div>
+            </div>
           </div>
-          <div style="position:relative;aspect-ratio:1;background:var(--surface-2);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;padding:18px">
-            <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#e4ecf6,#e4ecf6 9px,#dce6f1 9px,#dce6f1 18px)"></div>
-            <div style="position:absolute;top:16px;left:16px;font-size:12px;font-weight:700;color:var(--text-muted)">YOUR CODEBASE · millions of tokens</div>
-            <div style="position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:60%;height:42%;background:rgba(0,200,255,.16);border:2px solid var(--cyan);border-radius:12px;display:grid;place-items:center;text-align:center">
-              <span style="font-size:13px;font-weight:700;color:#0784a8;line-height:1.3">context<br>window</span></div>
-            <div style="position:absolute;bottom:14px;right:16px;font-size:11px;color:var(--red);font-weight:700">everything else → invisible</div>
+          <!-- the model, hosted in Anthropic's data center -->
+          <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:21%;background:var(--navy);border:1px solid #1e4d8b;border-radius:12px;padding:11px 11px 12px;color:#fff;z-index:2;box-shadow:0 12px 30px rgba(10,31,61,.28)">
+            <div style="font-size:10px;font-weight:800;color:var(--cyan-soft);letter-spacing:.05em;text-align:center;margin-bottom:8px">ANTHROPIC API · DATA CENTER</div>
+            <div class="dc-rack">
+              <div class="dc-unit"><span class="dc-led" style="animation-delay:0s"></span><span class="dc-led cy"></span><span class="dc-vents"><span></span><span></span><span></span></span></div>
+              <div class="dc-unit"><span class="dc-led" style="animation-delay:.5s"></span><span class="dc-led cy"></span><span class="dc-vents"><span></span><span></span><span></span></span></div>
+              <div class="dc-unit"><span class="dc-led" style="animation-delay:1s"></span><span class="dc-led cy"></span><span class="dc-vents"><span></span><span></span><span></span></span></div>
+              <div class="dc-unit"><span class="dc-led" style="animation-delay:.3s"></span><span class="dc-led cy"></span><span class="dc-vents"><span></span><span></span><span></span></span></div>
+            </div>
+            <div style="text-align:center;margin-top:9px">
+              <div style="font-size:13px;font-weight:800">the model runs here</div>
+              <div style="font-size:11px;color:#9fb4d2;margin-top:1px">Opus 4.8</div>
+            </div>
+          </div>
+          <!-- always-visible directional captions (carry the meaning when motion is reduced) -->
+          <div style="position:absolute;left:35%;right:21%;top:7%;text-align:center;font-size:11.5px;font-weight:700;color:#0784a8">the whole context window is sent every turn&nbsp;▶</div>
+          <div style="position:absolute;left:35%;right:21%;bottom:7%;text-align:center;font-size:11.5px;font-weight:700;color:var(--accent)">◀&nbsp;the model's reply returns</div>
+          <!-- the travelling context window — same .cw card as the one docked in the computer -->
+          <div class="pkt" aria-hidden="true">
+            <div class="cw">
+              <div class="hd"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#00c8ff"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#062a3a"/><g stroke="#00c8ff" stroke-width="1.7" stroke-linecap="round"><path d="M9 6V3.2M12 6V3.2M15 6V3.2M9 20.8V18M12 20.8V18M15 20.8V18M6 9H3.2M6 12H3.2M6 15H3.2M20.8 9H18M20.8 12H18M20.8 15H18"/></g></svg>context window</div>
+              <div class="bd" id="cwTrip">system prompt<br>CLAUDE.md<br>rules<br><span class="fl">auth.py</span><br><span class="fl">api/users.py</span></div>
+            </div>
           </div>
         </div>
+        <p class="fragment" style="margin:12px 0 0;font-size:14.5px;color:var(--text-soft)">Each turn the window changes — items <b style="color:#1a8f5b">＋ added</b>, <b style="color:#b06f00">～ changed</b>, <b style="color:#c63d31">－ removed</b> — and your computer's copy stays in sync. The model only sees this window; miss a file → <b style="color:var(--navy)">confident, wrong answers</b> about code it never saw.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Ceiling</span></div>
-      <div class="notes-src">עד כאן ראינו פרומפטים, את <b>Claude Code</b> ואת ה-best practices. עכשיו פוגשים את המגבלה המבנית שמתחת לכל זה — ה<b>"נבל"</b> של המפגש. חלון ההקשר סופי; מה שמעבר לו פשוט לא קיים מבחינת האג'נט. הנקודה החזקה ביותר: האג'נט <b>לא יודע שהוא לא יודע</b> — תשובות בטוחות אך שגויות על קוד שמעולם לא ראה. החלק הבא — <b>הנדסת הקשר</b> — הוא ארגז הכלים שמביס את התקרה הזו.</div>
+      <div class="notes-src">עד כאן ראינו פרומפטים, את <b>Claude Code</b> ואת ה-best practices. עכשיו פוגשים את המגבלה המבנית שמתחת לכל זה — ה<b>"נבל"</b> של המפגש. חלון ההקשר סופי; מה שמעבר לו פשוט לא קיים מבחינת האג'נט. האנימציה מסבירה <b>למה</b>: על המחשב יושב כל ה<b>פרויקט</b> (מיליוני טוקנים), אבל ל<b>חלון ההקשר</b> (ה<b>זיכרון</b>) נכנס רק נתח — system prompt, <code>CLAUDE.md</code>, rules וכמה קבצים פתוחים. המודל <b>חסר זיכרון</b> (stateless): בכל תור חלון ההקשר כולו נשלח מהמחשב דרך ה-Anthropic API למודל (שרץ ב<b>חוות שרתים</b> של Anthropic), והתשובה חוזרת. באנימציה רואים את הלולאה צעד-צעד: חלון ההקשר <b>מתמלא</b> במחשב ונשלח למודל; שם <b>נוספת תשובת המודל</b> — אבל רק לעותק <b>הנוסע</b> (העותק שבמחשב עדיין בלעדיה); הוא חוזר, והתשובה <b>נכנסת</b> גם לחלון שעל המחשב; אז הסוכן <b>עורך קבצים</b> — <span style="color:#1a8f5b">מוסיף</span>, <span style="color:#b06f00">משנה</span> ו<span style="color:#c63d31">מוחק</span> — וזה משתקף מיד בעותק הנוסע; ורק אז נשלח שוב (התשובה הקודמת ממשיכה לנסוע איתו). כך 2–3 תורות. נכנס רק נתח אחד בכל תור → <b>זו התקרה</b>. הנקודה החזקה ביותר: האג'נט <b>לא יודע שהוא לא יודע</b> — תשובות בטוחות אך שגויות על קוד שמעולם לא ראה. החלק הבא — <b>הנדסת הקשר</b> — הוא ארגז הכלים שמביס את התקרה הזו.</div>
     </section>
 
     <!-- 23 · CONTEXT CEILING — EXAMPLE -->
@@ -878,13 +998,28 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
           <div style="background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.3);border-radius:14px;padding:20px">
             <div class="h" style="color:var(--cyan);font-size:18px;margin-bottom:4px">⬇︎ At session start</div>
-            <div style="color:#9fb4d2;font-size:13px;margin-bottom:12px">you pay every turn — even after /compact</div>
-            <div style="color:#dce7f4;font-size:14.5px;line-height:2">system prompt · CLAUDE.md (global+project) · always-on rules · MEMORY.md (first 200 lines) · skill names+descriptions · agent names · MCP tool names</div>
+            <div style="color:#9fb4d2;font-size:13px;margin-bottom:14px">you pay every turn — even after /compact</div>
+            <ul style="list-style:none;margin:0;padding:0;color:#dce7f4;font-size:14px">
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">system</span><span>Claude Code's own instructions + tool definitions</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">CLAUDE.md</span><span>global + project, concatenated</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">rules</span><span>always-on rule files (no <code>paths:</code>)</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">MEMORY.md</span><span>auto-memory — first 200 lines</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">skills</span><span>names + descriptions of every enabled skill</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(0,200,255,.12)"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">agents</span><span>names + descriptions of custom agents</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0"><span class="mono" style="color:var(--cyan);flex:none;min-width:108px">mcp</span><span>MCP tool names (schemas stay deferred)</span></li>
+            </ul>
           </div>
           <div style="background:rgba(255,122,0,.1);border:1px solid rgba(255,122,0,.3);border-radius:14px;padding:20px">
             <div class="h" style="color:#ffb877;font-size:18px;margin-bottom:4px">⚡ On demand</div>
-            <div style="color:#9fb4d2;font-size:13px;margin-bottom:12px">free until something triggers it</div>
-            <div style="color:#dce7f4;font-size:14.5px;line-height:2">path-scoped rules (on file match) · a skill's body (on invoke) · MCP tool schemas (on use) · file reads · subagent summaries · nested CLAUDE.md</div>
+            <div style="color:#9fb4d2;font-size:13px;margin-bottom:14px">free until something triggers it</div>
+            <ul style="list-style:none;margin:0;padding:0;color:#dce7f4;font-size:14px">
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,122,0,.12)"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">paths:</span><span>path-scoped rules — when a matching file is read</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,122,0,.12)"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">SKILL.md</span><span>a skill's full body — when it's invoked</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,122,0,.12)"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">schema</span><span>an MCP tool's full schema — when that tool is used</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,122,0,.12)"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">Read()</span><span>file reads &amp; command output — when the tool runs</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,122,0,.12)"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">↳ summary</span><span>a subagent's result — after it finishes</span></li>
+              <li style="display:flex;gap:11px;align-items:baseline;padding:8px 0"><span class="mono" style="color:#ffb877;flex:none;min-width:108px">nested</span><span>a deeper <code>CLAUDE.md</code> — on file read in that subtree</span></li>
+            </ul>
           </div>
         </div>
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center;color:#bcd0e8">Cheap context engineering = push as much as possible into the <b style="color:#ffb877">right-hand column.</b></p>
@@ -893,46 +1028,55 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">המודל המנטלי הכי שימושי: מה נטען <b>בתחילת הסשן</b> (משלמים עליו כל תור — system prompt, CLAUDE.md, חוקים always-on, MEMORY.md, שמות+תיאורי skills, שמות agents, שמות כלי MCP) מול מה שנטען <b>לפי דרישה</b> (חוקים path-scoped כשנוגעים בקובץ תואם, גוף של skill כשמפעילים, סכמות MCP כשמשתמשים, קריאות קבצים, סיכומי subagents). הנדסת הקשר זולה = לדחוף כמה שיותר לטור הימני.</div>
     </section>
 
-    <!-- 28 · CLAUDE.md CONSTITUTION -->
+    <!-- 28 · CLAUDE.md — the constitution (merged: identity + structure + a real, scrollable file) -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
-      <h2 class="s-title"><code>CLAUDE.md</code> (constitution)</h2>
+      <h2 class="s-title"><code>CLAUDE.md</code> (the constitution)</h2>
       <div class="s-body">
-        <p class="lead" style="margin-bottom:18px">A markdown file at the repo root, <b>auto-loaded into every session</b> and re-injected after every compaction. The single highest-leverage artifact you'll write.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-          <div class="card fragment"><div class="h">📖 README</div><p>Explains the <b>"what"</b> — written for humans onboarding to the project.</p></div>
-          <div class="card fragment" style="border-color:var(--cyan);background:#f4fbff"><div class="h">🤖 CLAUDE.md</div><p>Prescribes the <b>"how"</b> — optimized as <i>instructions for the agent</i>. Concise wins; verbose loses.</p></div>
-        </div>
-        <p class="lead fragment" style="font-size:15px;margin-top:16px">Contains: overview · conventions · <b>forbidden patterns</b> · command cheatsheet · open questions. Loaded every turn — so concise &gt; complete.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
-      <div class="notes-src"><code>CLAUDE.md</code> = קובץ markdown בשורש הריפו ש<b>נטען אוטומטית לכל סשן</b> ומוזרק מחדש אחרי כל compaction. זה הארטיפקט הכי ממונף שתכתבו. ההבדל מ-README: README מסביר את ה<b>"מה"</b> לבני אדם; CLAUDE.md מתאר את ה<b>"איך"</b> כהוראות לאג'נט. כי הוא נטען בכל תור — <b>תמציתי מנצח את מלא</b>. מכיל: סקירה, קונבנציות, <b>דפוסים אסורים</b>, פקודות, שאלות פתוחות.</div>
-    </section>
-
-    <!-- 29 · CLAUDE.md STRUCTURE & ORDER -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
-      <h2 class="s-title"><code>CLAUDE.md</code> structure</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center">
-          <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:14px;padding:18px;font-size:13px;line-height:1.7;color:#d7e7f7">
-            <div style="color:var(--accent)"># Forbidden</div>
-            <div>- No <code style="background:none;color:#ffd9a8">float</code> for money — use Decimal</div>
-            <div>- No <code style="background:none;color:#ffd9a8">requests</code> — use httpx</div>
-            <div style="color:var(--cyan);margin-top:6px"># Conventions</div>
-            <div>- All endpoints async</div>
-            <div style="color:#8fb0d6;margin-top:6px"># Stack · Commands · Open questions</div>
-            <div>Python 3.12 · FastAPI · make test</div>
+        <p class="lead" style="margin-bottom:10px;font-size:18px;max-width:none">A markdown file at the repo root, <b>auto-loaded every session</b> and re-injected after every compaction — your highest-leverage artifact. README explains the <b>"what"</b> to humans; CLAUDE.md prescribes the <b>"how"</b> to the agent. Loaded every turn, so <b>concise &gt; complete</b>.</p>
+        <div style="display:grid;grid-template-columns:1.06fr .94fr;gap:30px;align-items:start">
+          <!-- left: a real CLAUDE.md, scrollable -->
+          <div class="cmdfile">
+            <div class="cmdfile-bar"><span class="dot"></span><span>CLAUDE.md</span><span class="nm">payments-api</span></div>
+            <div class="mono cmdfile-scroll">
+              <span class="ln" style="color:var(--accent);font-weight:700"># Forbidden</span>
+              <span class="ln">- Never use <code style="background:none;color:#ffd9a8">float</code> for money — use <code style="background:none;color:#ffd9a8">Decimal</code>, store cents as <code style="background:none;color:#ffd9a8">int</code></span>
+              <span class="ln">- No <code style="background:none;color:#ffd9a8">requests</code> — the stack is async, use <code style="background:none;color:#ffd9a8">httpx.AsyncClient</code></span>
+              <span class="ln">- Never add a dependency without asking — everything is pinned</span>
+              <span class="ln">- Secrets load from env via <code style="background:none;color:#ffd9a8">Settings</code>; never hard-code them</span>
+              <span class="ln" style="color:var(--cyan);font-weight:700;margin-top:7px"># Conventions</span>
+              <span class="ln">- Every route handler is <code style="background:none;color:#9fe0ff">async def</code> — no blocking I/O on the loop</span>
+              <span class="ln">- One Pydantic schema per endpoint; never return ORM models directly</span>
+              <span class="ln">- Services raise <code style="background:none;color:#9fe0ff">AppError(code)</code>, never <code style="background:none;color:#9fe0ff">HTTPException</code></span>
+              <span class="ln">- Tests sit beside code as <code style="background:none;color:#9fe0ff">test_*.py</code>; mock the DB with the <code style="background:none;color:#9fe0ff">db</code> fixture</span>
+              <span class="ln" style="color:#8fb0d6;font-weight:700;margin-top:7px"># Stack &amp; architecture</span>
+              <span class="ln">- Python 3.12 · FastAPI · SQLAlchemy 2 (async) · Postgres 16 · Alembic</span>
+              <span class="ln">- Flow: <code style="background:none;color:#cfe0f2">routers/ → services/ → repositories/</code> — routers never touch the DB</span>
+              <span class="ln" style="color:#8fb0d6;font-weight:700;margin-top:7px"># Commands</span>
+              <span class="ln">- <code style="background:none;color:#cfe0f2">make test</code> — pytest + 90% coverage gate</span>
+              <span class="ln">- <code style="background:none;color:#cfe0f2">make lint</code> — ruff + mypy --strict</span>
+              <span class="ln">- <code style="background:none;color:#cfe0f2">make migrate m="…"</code> — autogenerate an Alembic revision</span>
+              <span class="ln" style="color:#7c8aa3;font-weight:700;margin-top:7px"># Open questions</span>
+              <span class="ln">- Rate-limiting: Redis token bucket vs. nginx? (#214)</span>
+              <span class="ln">- Webhook idempotency — service layer or repository layer?</span>
+            </div>
           </div>
+          <!-- right: ordering + primacy -->
           <div>
-            <div class="fragment" style="margin-bottom:8px"><b style="color:var(--navy)">Order most → least critical:</b></div>
-            <div class="fragment" style="font-size:15px;color:var(--text-soft);line-height:1.9">1. Forbidden (must-not-do)<br>2. Core conventions (must-do)<br>3. Stack &amp; architecture<br>4. Command cheatsheet<br>5. Background / nice-to-have</div>
-            <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:14px;padding:12px 14px"><p style="font-size:14px"><b>Primacy effect:</b> the first 500 tokens outweigh the last 500. Lead with what must never happen.</p></div>
+            <div class="fragment" style="margin-bottom:10px"><b style="color:var(--navy);font-size:17px">Order most → least critical:</b></div>
+            <div class="fragment" style="font-size:14.5px;color:var(--text-soft);line-height:2">
+              <span style="color:var(--accent);font-weight:800">1.</span> <b>Forbidden</b> — the must-not-do's<br>
+              <span style="color:var(--cyan);font-weight:800">2.</span> Core conventions — the must-do's<br>
+              <span style="color:#5b85bd;font-weight:800">3.</span> Stack &amp; architecture<br>
+              <span style="color:#5b85bd;font-weight:800">4.</span> Command cheatsheet<br>
+              <span style="color:#7c8aa3;font-weight:800">5.</span> Background / open questions
+            </div>
+            <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:16px;padding:13px 15px"><p style="font-size:13.5px"><b>Primacy effect:</b> the first 500 tokens outweigh the last 500 — lead with what must <i>never</i> happen. The two most-skipped sections are <b>Forbidden</b> and <b>Open questions</b>.</p></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
-      <div class="notes-src">מבנה ש"מצדיק את הטוקנים שלו". סדר מהקריטי לפחות-קריטי: (1) <b>אסור</b> — מונע טעויות חוזרות לפני שהן קורות; (2) קונבנציות-ליבה; (3) stack וארכיטקטורה; (4) פקודות; (5) רקע. למה הסדר חשוב? <b>אפקט ה-primacy</b> — 500 הטוקנים הראשונים מקבלים יותר תשומת לב מ-500 האחרונים. אז פותחים במה ש<b>אסור</b> שיקרה. שתי הסקציות הכי מוחמצות: "אסור" ו"שאלות פתוחות".</div>
+      <div class="notes-src"><code>CLAUDE.md</code> = קובץ markdown בשורש הריפו ש<b>נטען אוטומטית לכל סשן</b> ומוזרק מחדש אחרי כל compaction — הארטיפקט הכי ממונף שתכתבו. README מסביר את ה<b>"מה"</b> לבני אדם; CLAUDE.md מתאר את ה<b>"איך"</b> כהוראות לאג'נט. כי נטען בכל תור — <b>תמציתי מנצח את מלא</b>. הקובץ משמאל הוא CLAUDE.md אמיתי של שירות תשלומים, ו<b>נגלל</b> כדי שתראו את כולו. המבנה מסודר מהקריטי לפחות-קריטי: (1) <b>אסור</b> — מונע טעויות חוזרות לפני שקורות; (2) קונבנציות-ליבה; (3) stack וארכיטקטורה; (4) פקודות; (5) רקע/שאלות פתוחות. למה הסדר? <b>אפקט ה-primacy</b> — 500 הטוקנים הראשונים מקבלים יותר תשומת לב מ-500 האחרונים. שתי הסקציות הכי מוחמצות: "אסור" ו"שאלות פתוחות".</div>
     </section>
 
     <!-- 30 · RULES -->
@@ -940,16 +1084,40 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">Rules (scope)</h2>
       <div class="s-body">
-        <p class="lead" style="margin-bottom:16px">Beyond CLAUDE.md: drop topic-specific rule files in <code>~/.claude/rules/</code> (global) or <code>.claude/rules/</code> (team). Two loading modes:</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-          <div class="card fragment"><div class="h">🔵 Always-on</div><p><b>No <code>paths:</code> frontmatter</b> → loaded every session, exactly like CLAUDE.md. For cross-cutting rules.</p></div>
-          <div class="card fragment" style="border-color:var(--accent)"><div class="h">🟠 Path-scoped</div><p>Add <code>paths: ["src/api/**"]</code> → loads <b>only when a matching file is read.</b> The biggest token-saving lever.</p></div>
+        <p class="lead" style="margin-bottom:16px">Beyond CLAUDE.md: drop topic-specific rule files in <code>.claude/rules/</code> (team) or <code>~/.claude/rules/</code> (global). The <b style="color:var(--accent)">same file</b> loads two ways — the frontmatter decides:</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start">
+          <div class="fragment">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span class="tag" style="background:var(--cyan);color:#06243f">🔵 ALWAYS-ON</span><span style="font-size:12.5px;color:var(--text-soft)">no <code>paths:</code> → every session</span></div>
+            <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:12px;font-size:12.5px;line-height:1.65;color:#d7e7f7">
+              <div style="padding:8px 14px;border-bottom:1px solid #173455;color:#8fb0d6;font-size:11.5px">.claude/rules/<b style="color:#bcd0e8">slide-theme.md</b></div>
+              <div style="padding:12px 14px">
+                <span style="color:var(--cyan)"># Slide theme consistency</span><br>
+                - Palette: navy <code style="background:none;color:#ffd9a8">#0A1F3D</code> · cyan <code style="background:none;color:#ffd9a8">#00C8FF</code><br>
+                - Headings <b>Trebuchet</b> · code <b>Consolas</b><br>
+                - Never introduce new colors or fonts
+              </div>
+            </div>
+          </div>
+          <div class="fragment">
+            <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span class="tag" style="background:var(--accent);color:#fff">🟠 PATH-SCOPED</span><span style="font-size:12.5px;color:var(--text-soft)">loads <b>only</b> on a matching read</span></div>
+            <div class="mono" style="background:#0c2244;border:1px solid var(--accent);border-radius:12px;font-size:12.5px;line-height:1.65;color:#d7e7f7">
+              <div style="padding:8px 14px;border-bottom:1px solid #173455;color:#8fb0d6;font-size:11.5px">.claude/rules/<b style="color:#bcd0e8">slide-theme.md</b></div>
+              <div style="padding:12px 14px">
+                <span style="color:#6e8aad">---</span><br>
+                <span style="color:var(--accent)">paths:</span><br>
+                &nbsp;&nbsp;- <code style="background:none;color:#ffd9a8">"api/**/*.py"</code><br>
+                <span style="color:#6e8aad">---</span><br>
+                <span style="color:var(--cyan)"># Slide theme consistency</span><br>
+                <span style="color:#6e8aad"># …same body — skipped while editing</span><br>
+                <span style="color:#6e8aad"># a syllabus, README or script</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="mono fragment" style="background:#0c2244;color:#d7e7f7;border-radius:10px;padding:12px 16px;font-size:13px;margin-top:16px;line-height:1.6">
-          <span style="color:#6e8aad">--- # .claude/rules/api.md</span><br><span style="color:var(--cyan)">paths:</span> [<span style="color:#ffd9a8">"src/api/**/*.ts"</span>]  <span style="color:#6e8aad"># backend rules stay out of frontend work</span></div>
+        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:14px;padding:11px 14px"><p style="font-size:14px"><b>The biggest token-saving lever.</b> Same rule, same body — the <code>paths:</code> block alone keeps the theme rule out of context until you actually open a deck.</p></div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
-      <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>~/.claude/rules/</code> (גלובלי) או <code>.claude/rules/</code> (צוות). שני מצבי טעינה: <b>always-on</b> (בלי frontmatter של <code>paths:</code>) — נטען בכל סשן כמו CLAUDE.md, לחוקים רוחביים; ו<b>path-scoped</b> (עם <code>paths: ["src/api/**"]</code>) — נטען <b>רק כשנקרא קובץ תואם</b>. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים — חוקי backend לא נטענים בעבודת frontend. דוגמה אמיתית: ה-rules בפרויקט הזה.</div>
+      <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>.claude/rules/</code> (צוות, מוקומט ל-git) או <code>~/.claude/rules/</code> (גלובלי). הדוגמה היא קובץ אמיתי מהפרויקט הזה — <code>slide-theme.md</code> — מוצג פעמיים: <b>אותו קובץ, אותו גוף</b>, וההבדל היחיד הוא ה-frontmatter. בלי בלוק <code>---/paths:</code> (משמאל) זה <b>always-on</b> — נטען בכל סשן כמו CLAUDE.md, גם כשעובדים על סילבוס או סקריפט. כשמוסיפים <code>paths: ["api/**/*.py"]</code> (מימין) זה <b>path-scoped</b> — נטען <b>רק כשנקרא קובץ תואם</b>, כלומר רק כשפותחים דק. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים: חוק העיצוב לא תופס מקום בקונטקסט עד שבאמת נוגעים בשקופיות. תחביר מאומת מהדוקס: המפתח הוא <code>paths:</code>, מערך glob; בלי frontmatter = נטען תמיד.</div>
     </section>
 
     <!-- 31 · MEMORY HIERARCHY -->
@@ -978,7 +1146,16 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
             <p class="lead" style="font-size:17px;margin-bottom:14px">Claude writes notes as it learns — discovered conventions, your corrections, quirks — and reloads them next session. <b>On by default.</b></p>
-            <div class="mono" style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--navy);line-height:1.6">~/.claude/projects/&lt;slug&gt;/<br>&nbsp;&nbsp;memory/<b>MEMORY.md</b> <span style="color:var(--text-muted)">← first 200 lines / 25KB auto-load</span></div>
+            <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:12px;font-size:11.5px;line-height:1.55;color:#d7e7f7">
+              <div style="padding:7px 13px;border-bottom:1px solid #173455;color:#8fb0d6;font-size:10px">~/.claude/projects/<b style="color:#bcd0e8">-Users-dev-repos-orders-api</b>/memory/MEMORY.md</div>
+              <div style="padding:11px 13px">
+                <span style="color:var(--cyan)"># Project Memory — Orders API</span><br>
+                - Money in <b>cents (int)</b>, never float <span style="color:#6e8aad">— see billing/</span><br>
+                - Every route needs the <code style="background:none;color:#ffd9a8">verify_jwt</code> dependency<br>
+                - DB writes go through the repository layer, not raw SQL<br>
+                <span style="color:#6e8aad">↑ first 200 lines / 25 KB auto-load each session</span>
+              </div>
+            </div>
           </div>
           <div>
             <div class="fragment" style="margin-bottom:10px"><code>/memory</code> <span style="color:var(--text-soft)">— lists every loaded CLAUDE.md &amp; rules file, and toggles auto-memory on/off</span></div>
@@ -998,8 +1175,20 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center">
           <div>
             <p class="lead" style="font-size:17px;margin-bottom:14px">A skill is a folder with a <code>SKILL.md</code> — a reusable workflow. The clever part is <b>how it loads.</b></p>
-            <div class="fragment" style="display:flex;gap:12px;align-items:center;margin-bottom:10px;background:rgba(0,200,255,.08);border:1px solid var(--border);border-radius:11px;padding:12px 16px"><span class="tag b-start" style="background:rgba(0,200,255,.16);color:#0784a8">ALWAYS</span><span style="font-size:15px;color:var(--navy)"><b>name + description</b> — tiny, in context from start</span></div>
-            <div class="fragment" style="display:flex;gap:12px;align-items:center;background:rgba(255,122,0,.08);border:1px solid var(--border);border-radius:11px;padding:12px 16px"><span class="tag" style="background:rgba(255,122,0,.16);color:#b5560a">ON CALL</span><span style="font-size:15px;color:var(--navy)"><b>full SKILL.md body</b> — loads only when invoked</span></div>
+            <div class="mono fragment" style="background:#0c2244;border:1px solid #173455;border-radius:12px;font-size:11.5px;line-height:1.55;color:#d7e7f7">
+              <div style="padding:7px 13px;border-bottom:1px solid #173455;color:#8fb0d6;font-size:10.5px">.claude/skills/<b style="color:#bcd0e8">new-endpoint</b>/SKILL.md</div>
+              <div style="padding:11px 13px">
+                <span class="tag" style="background:rgba(0,200,255,.16);color:#86dcff;font-size:9.5px;padding:1px 7px">ALWAYS IN CONTEXT</span><br>
+                <span style="color:#6e8aad">---</span><br>
+                <span style="color:var(--accent)">name:</span> new-endpoint<br>
+                <span style="color:var(--accent)">description:</span> <span style="color:#ffd9a8">"scaffold a REST route + handler + test…"</span><br>
+                <span style="color:#6e8aad">---</span>
+                <div style="margin-top:9px"><span class="tag" style="background:rgba(255,122,0,.18);color:#ffc08a;font-size:9.5px;padding:1px 7px">LOADS ON CALL</span></div>
+                <span style="color:var(--cyan)"># new-endpoint</span><br>
+                <span style="color:#6e8aad"># Generates api/&lt;name&gt;.py + tests,</span><br>
+                <span style="color:#6e8aad"># wires the router… (full body)</span>
+              </div>
+            </div>
           </div>
           <div>
             <div class="card fragment"><p style="font-size:15px"><b>Why it matters:</b> you can have <b>dozens</b> of skills installed and pay almost nothing until you use one.</p></div>
@@ -1016,15 +1205,36 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
       <h2 class="s-title">MCP</h2>
       <div class="s-body">
-        <p class="lead" style="margin-bottom:18px">MCP servers plug in new tools — a database, Jira, a docs API. They consume context the same lazy way:</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-          <div class="card fragment"><div class="h">📇 Names up front</div><p>Tool <b>names</b> load at start (cheap). Full input <b>schemas stay deferred</b> until Claude actually needs a tool.</p></div>
-          <div class="card fragment"><div class="h">⚙️ Configured in files</div><p><code>.mcp.json</code> (project, committed) or <code>~/.claude.json</code> (user). Manage with <code>/mcp</code>.</p></div>
+        <p class="lead" style="margin-bottom:16px">MCP servers plug in new tools — a database, GitHub, a docs API. Configure them in <code>.mcp.json</code> (project, committed) or <code>~/.claude.json</code> (user); manage with <code>/mcp</code>.</p>
+        <div style="display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:start">
+          <div class="mono fragment" style="background:#0c2244;border:1px solid #173455;border-radius:12px;font-size:11px;line-height:1.5;color:#d7e7f7">
+            <div style="padding:7px 13px;border-bottom:1px solid #173455;color:#8fb0d6;font-size:10.5px"><b style="color:#bcd0e8">.mcp.json</b> <span style="color:#6e8aad">— one local, one remote</span></div>
+            <div style="padding:11px 14px">
+              { <span style="color:var(--cyan)">"mcpServers"</span>: {<br>
+              &nbsp;&nbsp;<span style="color:#ffd9a8">"postgres"</span>: {  <span style="color:#6e8aad"># stdio — local process</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"command"</span>: "uvx",<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"args"</span>: ["postgres-mcp", "--access-mode=restricted"],<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"env"</span>: { "DATABASE_URI":<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"postgresql://orders:<span style="color:#7fe0a8">${PGPASSWORD}</span>@localhost:5432/orders" }<br>
+              &nbsp;&nbsp;},<br>
+              &nbsp;&nbsp;<span style="color:#ffd9a8">"github"</span>: {  <span style="color:#6e8aad"># remote HTTP</span><br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"type"</span>: "http",<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"url"</span>: "https://api.githubcopilot.com/mcp/",<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent)">"headers"</span>: { "Authorization":<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"Bearer <span style="color:#7fe0a8">${GITHUB_TOKEN}</span>" }<br>
+              &nbsp;&nbsp;}<br>
+              } }
+            </div>
+          </div>
+          <div>
+            <div class="card fragment"><div class="h">📇 Lazy, like the rest</div><p>Tool <b>names</b> load at start (cheap); full input <b>schemas stay deferred</b> until Claude needs a tool.</p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:12px"><p style="font-size:14px"><b>Watch the cost:</b> a chatty server adds thousands of tokens. <code>/mcp</code> shows per-server cost; <code>/context</code> the total.</p></div>
+            <div class="card fragment" style="margin-top:12px"><p style="font-size:13.5px"><code>${PGPASSWORD}</code> &amp; <code>${GITHUB_TOKEN}</code> expand from your env — commit the file, keep secrets out.</p></div>
+          </div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:16px"><p style="font-size:15px"><b>Watch the cost:</b> a chatty MCP server can add thousands of tokens. <code>/mcp</code> shows per-server cost; <code>/context</code> shows the total.</p></div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Context Engineering</span></div>
-      <div class="notes-src">MCP (Model Context Protocol) = שרתים שמוסיפים כלים חדשים — מסד נתונים, Jira, API של תיעוד. נרחיב בסשן 3. כאן הזווית של הקשר: הם צורכים הקשר באותו אופן עצל — <b>שמות הכלים</b> נטענים בהתחלה (זול), ה<b>סכמות המלאות נשארות deferred</b> עד שצריך. קונפיג ב-<code>.mcp.json</code> (פרויקט) או <code>~/.claude.json</code> (משתמש), ניהול עם <code>/mcp</code>. אזהרה: שרת MCP "פטפטן" יכול להוסיף אלפי טוקנים — <code>/mcp</code> מראה עלות לכל שרת, <code>/context</code> את הסך.</div>
+      <div class="notes-src">MCP (Model Context Protocol) = שרתים שמוסיפים כלים חדשים — מסד נתונים, Jira, API של תיעוד. נרחיב בסשן 3. כאן הזווית של הקשר: הם צורכים הקשר באותו אופן עצל — <b>שמות הכלים</b> נטענים בהתחלה (זול), ה<b>סכמות המלאות נשארות deferred</b> עד שצריך. קונפיג ב-<code>.mcp.json</code> (פרויקט) או <code>~/.claude.json</code> (משתמש), ניהול עם <code>/mcp</code>. בדוגמה שני סוגי שרתים: <b>stdio</b> (תהליך מקומי — <code>command</code>+<code>args</code>, כאן <code>postgres-mcp</code> של crystaldba/Postgres MCP Pro דרך <code>uvx</code>; חיבור ב-<code>DATABASE_URI</code>, <code>--access-mode=restricted</code> לקריאה-בלבד) ו<b>HTTP מרוחק</b> (<code>type:"http"</code>+<code>url</code>+<code>headers</code>, כאן GitHub). הערה: שרת ה-Postgres הרשמי הישן (<code>@modelcontextprotocol/server-postgres</code>) הוצא משימוש ב-2025. סודות לא נשמרים בקובץ — <code>${PGPASSWORD}</code> ו-<code>${GITHUB_TOKEN}</code> מתרחבים מה-env, כך שאפשר לקמט את הקובץ ל-git. אזהרה: שרת MCP "פטפטן" יכול להוסיף אלפי טוקנים — <code>/mcp</code> מראה עלות לכל שרת, <code>/context</code> את הסך.</div>
     </section>
 
     <!-- 35 · SUBAGENTS -->
@@ -1037,12 +1247,35 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
             <p class="lead">Dispatch a subagent and it gets its <b style="color:#fff">own isolated context window.</b> It does the heavy reading — and only its <b style="color:var(--cyan)">short summary</b> comes back to you.</p>
             <p class="lead fragment" style="font-size:16px;margin-top:14px;color:#bcd0e8">So a 50-file investigation, a giant log scan, a docs trawl — none of it floods your main window. The ultimate context-isolation lever.</p>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-            <div class="fragment" style="background:rgba(0,200,255,.12);border:1px solid var(--cyan);border-radius:11px;padding:12px 22px;color:#cfeeff;font-weight:600">Main session</div>
-            <div class="fragment" style="color:var(--accent);font-size:22px">↓ dispatch</div>
-            <div class="fragment" style="background:rgba(255,122,0,.1);border:1px dashed var(--accent);border-radius:11px;padding:14px 22px;color:#ffd9a8;text-align:center;font-size:14px">Subagent · fresh window<br><span style="color:#9fb4d2">reads 50 files, scans logs…</span></div>
-            <div class="fragment" style="color:var(--cyan);font-size:22px">↑ returns only</div>
-            <div class="fragment" style="background:rgba(0,200,255,.12);border:1px solid var(--cyan);border-radius:11px;padding:10px 22px;color:#cfeeff;font-size:14px">a 5-line summary</div>
+          <div class="subq" id="subq">
+            <div class="sn sub-main" id="subMain">
+              <div class="mhd"><span class="mdot"></span>Main session
+                <span class="mtok"><b id="subMainTok">8,000</b> tok<span class="mdelta" id="subMainDelta">+120</span></span>
+              </div>
+              <div class="mctx">
+                <div class="base">…your conversation so far</div>
+                <div class="add"><b>+</b> auth uses JWT · 24h expiry</div>
+                <div class="add"><b>+</b> login bug = missing refresh</div>
+                <div class="add"><b>+</b> 3 callers of verifyToken()</div>
+                <div class="add"><b>+</b> fix lives in middleware.ts</div>
+                <div class="add"><b>+</b> tests cover happy path only</div>
+              </div>
+            </div>
+            <div class="sub-disp">↓ dispatch the task</div>
+            <div class="sn sub-agent" id="subAgent">
+              <div class="ah"><span class="dot"></span>Subagent<span class="aphase" id="subPhase">spawning fresh window…</span></div>
+              <div class="sub-scan">
+                <div class="sub-sweep"></div>
+                <div class="row"><span class="led"></span>src/auth/login.ts</div>
+                <div class="row"><span class="led"></span>config/server.yaml</div>
+                <div class="row"><span class="led"></span>logs/prod-2406.log</div>
+                <div class="row"><span class="led"></span>docs/api-reference.md</div>
+                <div class="row"><span class="led"></span>…46 more files</div>
+                <div class="sub-prog"><i id="subProg"></i></div>
+                <div class="sub-tok"><b id="subAgentTok">0</b><span>tokens read — trapped in this window</span></div>
+              </div>
+            </div>
+            <div class="sub-ret" id="subRet">↑ 5-line summary · 120 tok</div>
           </div>
         </div>
       </div>
@@ -1427,6 +1660,129 @@ const _p=new URLSearchParams(location.search);
 const _n=Number.parseInt(_p.get('slide'))||Number.parseInt(location.hash.replace('#',''))||1;
 si=Math.min(slides.length,Math.max(1,_n))-1;
 fi=slides[si].querySelectorAll('.fragment').length; render();
+
+// slide 22 — scripted agent-loop timeline. The traveling card (#cwTrip) and the computer's card (#cwHome) are driven
+// SEPARATELY so they can diverge mid-trip: the model's reply is added to #cwTrip at the data center, and only lands in
+// #cwHome when the card returns. Then the agent edits files at home (del/chg/add) and both reflect it before the next send.
+(function(){
+  const ctxrt=document.querySelector('.ctxrt'); if(!ctxrt) return;
+  const pkt=ctxrt.querySelector('.pkt'), hdEl=pkt.querySelector('.hd');
+  const home=document.getElementById('cwHome'), trip=document.getElementById('cwTrip');
+  const slideEl=ctxrt.closest('.slide');
+  const M={add:'＋ ',chg:'～ ',del:'－ '};
+  const row=(t,f)=> f
+    ? '<div class="r r-'+f+'">'+M[f]+t+'</div>'
+    : '<div class="r"'+(/\.py$|^↳/.test(t)?' style="color:var(--text-soft)"':'')+'>'+t+'</div>';
+  const paint=(el,arr)=>{ if(el) el.innerHTML=arr.map(r=>row(r[0],r[1])).join(''); };
+  const HD={cy:'rgba(0,200,255,.20)',or:'rgba(255,122,0,.26)'};
+  // content states — config rows are always present; the ↳ model reply line, once added, PERSISTS and rides along
+  const F=a=>[['system prompt',0],['CLAUDE.md',0],['rules',0]].concat(a);
+  const B0=F([['auth.py',0],['api/users.py',0]]);
+  const B0ra=F([['auth.py',0],['api/users.py',0],['↳ model reply','add']]);
+  const B0r=F([['auth.py',0],['api/users.py',0],['↳ model reply',0]]);
+  const E0=F([['auth.py','chg'],['api/users.py','del'],['billing/api.py','add'],['↳ model reply',0]]);
+  const B1r=F([['auth.py',0],['billing/api.py',0],['↳ model reply',0]]);
+  const B1rc=F([['auth.py',0],['billing/api.py',0],['↳ model reply','chg']]);
+  const E1=F([['auth.py','del'],['billing/api.py','chg'],['webhooks/stripe.py','add'],['↳ model reply',0]]);
+  const B2r=F([['billing/api.py',0],['webhooks/stripe.py',0],['↳ model reply',0]]);
+  const B2rc=F([['billing/api.py',0],['webhooks/stripe.py',0],['↳ model reply','chg']]);
+  const HOMEX=33, MODELX=74;
+  // each step: d=ms, a→b = card left%, hd colour, and optional content for home / trip (fill = reveal trip row-by-row)
+  const S=[
+    {d:1300,a:HOMEX,b:HOMEX,hd:'cy',home:B0,fill:B0},        // assemble & FILL the context window
+    {d:1300,a:HOMEX,b:MODELX,hd:'cy',trip:B0},               // turn 1 · send to the model
+    {d:1200,a:MODELX,b:MODELX,hd:'or',trip:B0ra},            // at model · reply added to the TRAVELLING card only
+    {d:1300,a:MODELX,b:HOMEX,hd:'or',trip:B0r},              // travel back carrying the reply
+    {d:1100,a:HOMEX,b:HOMEX,hd:'cy',home:B0ra},              // home · the reply lands in your context window
+    {d:850,a:HOMEX,b:HOMEX,hd:'cy',home:E0,trip:E0},         // agent edits files (del / chg / add) — both reflect it
+    {d:950,a:HOMEX,b:HOMEX,hd:'cy',home:B1r,trip:B1r},       // settled
+    {d:1300,a:HOMEX,b:MODELX,hd:'cy',trip:B1r},              // turn 2 · send (reply from turn 1 still rides along)
+    {d:1200,a:MODELX,b:MODELX,hd:'or',trip:B1rc},            // at model · new reply
+    {d:1300,a:MODELX,b:HOMEX,hd:'or',trip:B1r},
+    {d:1100,a:HOMEX,b:HOMEX,hd:'cy',home:B1rc},              // reply lands
+    {d:850,a:HOMEX,b:HOMEX,hd:'cy',home:E1,trip:E1},         // agent edits again
+    {d:950,a:HOMEX,b:HOMEX,hd:'cy',home:B2r,trip:B2r},
+    {d:1300,a:HOMEX,b:MODELX,hd:'cy',trip:B2r},              // turn 3 · send
+    {d:1200,a:MODELX,b:MODELX,hd:'or',trip:B2rc},
+    {d:1300,a:MODELX,b:HOMEX,hd:'or',trip:B2r},
+    {d:1100,a:HOMEX,b:HOMEX,hd:'cy',home:B2rc},
+    {d:1100,a:HOMEX,b:HOMEX,hd:'cy',home:B0,tripClear:true}  // new task → clear & loop back to FILL
+  ];
+  const TOT=S.reduce((s,x)=>s+x.d,0);
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const initState=()=>{ paint(home,B0); if(trip) trip.innerHTML=''; pkt.style.left=HOMEX+'%'; hdEl.style.background=HD.cy; };
+  initState();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ paint(home,B1r); paint(trip,B1r); pkt.style.left='53%'; return; }
+  let prevIdx=-1, elapsed=0, last=null;
+  const onEnter=seg=>{ hdEl.style.background=HD[seg.hd];
+    if(seg.home) paint(home,seg.home);
+    if(seg.tripClear){ if(trip) trip.innerHTML=''; } else if(seg.trip&&!seg.fill) paint(trip,seg.trip); };
+  (function frame(ts){
+    if(last==null) last=ts; const dt=ts-last; last=ts;
+    if(!slideEl.classList.contains('active')){ elapsed=0; prevIdx=-1; initState(); requestAnimationFrame(frame); return; }
+    elapsed=(elapsed+dt)%TOT;
+    let acc=0, idx=0, local=0;
+    for(let k=0;k<S.length;k++){ if(elapsed<acc+S[k].d){ idx=k; local=(elapsed-acc)/S[k].d; break; } acc+=S[k].d; }
+    const seg=S[idx];
+    if(idx!==prevIdx){ onEnter(seg); prevIdx=idx; }
+    pkt.style.left=(seg.a+(seg.b-seg.a)*ease(local))+'%';
+    if(seg.fill){ const n=Math.max(1,Math.ceil(local*seg.fill.length)); paint(trip,seg.fill.slice(0,n)); }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+// slide 35 · subagent dispatch lifecycle — plays ONCE per slide entry then holds the final contrast frame
+// (looping read as confusing). Story: spawn fresh window → read 50 files (counter races to ~47k) →
+// return a 5-line summary → main's own token count ticks up only ~120 → subagent discarded.
+// JS-driven (a CSS @property counter doesn't re-render mid-animation in every browser); replays on re-entry.
+(function(){
+  const q=document.getElementById('subq'); if(!q) return;
+  const slide=q.closest('.slide'); if(!slide) return;
+  const el={
+    aTok:document.getElementById('subAgentTok'), mTok:document.getElementById('subMainTok'),
+    mDelta:document.getElementById('subMainDelta'), prog:document.getElementById('subProg'),
+    phase:document.getElementById('subPhase'), ret:document.getElementById('subRet'),
+    agent:document.getElementById('subAgent'), main:document.getElementById('subMain'),
+    adds:[...q.querySelectorAll('.mctx .add')]
+  };
+  const MAIN0=8000, AGENT_MAX=47000, DELTA=120;
+  // phase boundaries in ms: spawn → read → summarize → token rises → merge → hold
+  const T_SPAWN=400, T_READ=4200, T_SUM=4900, T_RISE=5700, T_MERGE=6400, DUR=6400;
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  const lerp=(a,b,t)=>a+(b-a)*t, clamp=t=>t<0?0:t>1?1:t, seg=(e,a,b)=>clamp((e-a)/(b-a));
+  const easeOut=t=>1-(1-t)*(1-t);
+
+  function paint(e){                                  // e = ms since slide entry (0..DUR)
+    const reading=easeOut(seg(e,T_SPAWN,T_READ));
+    // NOTE: only layout/paint props are animated (width, top, text, background, box-shadow) — never opacity/
+    // transform/filter. Those composite the scaled #stage and blur the whole screen mid-animation (see .climber
+    // note ~line 117). Reveals use discrete `visibility`, which is paint-only and stays crisp.
+    el.aTok.textContent=fmt(AGENT_MAX*reading);
+    el.prog.style.width=(reading*100)+'%';
+    el.agent.classList.toggle('done', e>=T_READ);     // calm the chamber once the scan completes
+    const rise=seg(e,T_SUM,T_RISE);
+    el.ret.style.top=lerp(182,96,rise)+'px';
+    el.ret.style.visibility = (e>=T_SUM && e<T_MERGE) ? 'visible' : 'hidden';
+    const merge=seg(e,T_RISE,T_MERGE);
+    const shown=Math.floor(merge*el.adds.length+1e-6);                       // 5 lines pop in one-by-one
+    el.adds.forEach((a,i)=>a.style.visibility=i<shown?'visible':'hidden');
+    el.mTok.textContent=fmt(MAIN0+DELTA*merge);
+    el.mDelta.style.visibility = merge>0.05?'visible':'hidden';
+    el.main.classList.toggle('glow', e>=T_RISE);
+    el.phase.textContent = e<T_SPAWN?'spawning fresh window…' : e<T_READ?'reading 50 files…' : e<T_SUM?'writing summary…'
+      : e<T_RISE?'↑ returning summary' : '✓ done · discarded';
+  }
+  let raf=0, t0=0;
+  function tick(now){ if(!t0){t0=now;} const e=now-t0; if(e>=DUR){paint(DUR);raf=0;return;} paint(e); raf=requestAnimationFrame(tick); }
+  function stop(){ if(raf){cancelAnimationFrame(raf);raf=0;} }
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function sync(){
+    if(slide.classList.contains('active')){ if(reduce){paint(DUR);return;} stop(); t0=0; raf=requestAnimationFrame(tick); }
+    else { stop(); paint(0); }                         // reset to frame 0 so re-entry replays from the start
+  }
+  new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class']});
+  sync();
+})();
 </script>
 </body>
 </html>
