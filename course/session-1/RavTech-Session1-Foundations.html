@@ -793,8 +793,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment"><div class="h" style="font-size:17px">🏷 XML structure</div><p style="font-size:14px"><code>&lt;context&gt;</code>, <code>&lt;task&gt;</code> tags remove ambiguity about what's what.</p></div>
           <div class="card fragment"><div class="h" style="font-size:17px">🧠 Let it think</div><p style="font-size:14px">Ask for reasoning before the answer on hard, multi-step tasks.</p></div>
           <div class="card fragment"><div class="h" style="font-size:17px">🔗 Chain prompts</div><p style="font-size:14px">Break big tasks into steps you can inspect and branch on.</p></div>
+          <div class="card fragment" style="grid-column:1/-1"><div class="h" style="font-size:17px">📄 Data first</div><p style="font-size:14px">Long context? Put the <b>data first</b>, your question last — up to a 30% lift on long docs.</p></div>
         </div>
-        <p class="lead fragment" style="font-size:15px;margin-top:16px;text-align:center">7️⃣ <b>Long context? Put the data first</b>, your question last — up to a 30% lift on long docs.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Prompting Best Practices</span></div>
       <div class="notes-src">שבע טכניקות מתוך מדריך ה-prompt engineering הרשמי של Anthropic. עוברים עליהן: <b>ספציפיות</b> (כמו עובד חדש מבריק — אומרים בדיוק); <b>דוגמאות</b> (3–5 ב-<code>&lt;example&gt;</code>); <b>תפקיד</b> (system prompt); <b>תיוג XML</b> (להסיר עמימות); <b>לתת לחשוב</b> (reasoning לפני תשובה); <b>שרשור פרומפטים</b>. והשביעית בתחתית: בהקשר ארוך — שמים את <b>המידע ראשון</b> והשאלה אחרונה (עד 30% שיפור). אלה מצטברים — כל אחת מוסיפה.</div>
@@ -979,7 +979,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
               .claude/rules/ <span style="color:var(--text-muted)">— team rules</span><br>
               .claude/skills/ · agents/ <span style="color:var(--text-muted)">— shared</span><br>
               .mcp.json <span style="color:var(--text-muted)">— MCP servers</span><br>
-              .claude/settings.local.json <span style="color:var(--text-muted)">— local</span><br>
+              .claude/settings.json <span style="color:var(--text-muted)">— shared config (not context)</span><br>
+              .claude/settings.local.json <span style="color:var(--text-muted)">— local, git-ignored</span><br>
               <span style="color:var(--text-muted)">nested */CLAUDE.md — on demand</span>
             </div>
           </div>
