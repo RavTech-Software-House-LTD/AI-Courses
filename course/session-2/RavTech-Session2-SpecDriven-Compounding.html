@@ -314,6 +314,69 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .mode-slide .fmeta,.mode-slide .fnote{display:none}
 .mode-slide .fnode{flex-wrap:nowrap}
 
+/* ---- overlay flowchart (mirrors the reference "BMAD + WDS Combined Flow" diagram) ---- */
+.fchart{display:flex;flex-direction:column;align-items:center;gap:11px;padding:2px 0 24px;color:#dce8f6}
+.fc-top{display:flex;align-items:center;gap:11px}
+.fc-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Heebo';font-weight:800;font-size:13px;padding:8px 17px;border-radius:22px;border:1px solid;white-space:nowrap;line-height:1.2}
+.fc-pill.start{background:linear-gradient(135deg,#1e4d8b,#00c8ff);color:#06243f;border-color:#7fe1ff}
+.fc-pill.q{background:#241a45;color:#c9b8ff;border-color:#6e6bf2}
+.fc-pill.done{background:#10362a;color:#34d89e;border-color:#2bbd7e}
+.fc-no{font-size:9px;color:#ff8f80;font-weight:700;margin-top:1px}
+.fc-sub{font-size:11px;color:#8aa2c4;font-weight:700;margin-top:-4px}
+.fc-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 18px}
+.fc-legend .lg{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#bcd0e8}
+.fc-legend .lg::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--lc,#888)}
+.fc-legend .lg.or,.fc-legend .lg.req{color:#cfe0f2}
+.fc-legend .lg.or::before,.fc-legend .lg.req::before{display:none}
+.fc-subtitle{font-size:11.5px;color:#9fb4d2;text-align:center;max-width:880px;line-height:1.4;margin:-2px auto 2px}
+.fc-note{font-size:11px;color:#ffcf9e;background:rgba(255,122,0,.1);border:1px solid rgba(255,122,0,.34);border-radius:10px;padding:8px 15px;max-width:880px;text-align:center}
+.fc-note b{color:#ffb877}
+.fc-row{display:flex;align-items:flex-start;gap:7px;justify-content:center;max-width:100%}
+.fc-arrow{color:#5a6f8f;font-size:15px;font-weight:800}
+.fc-arrow.big{align-self:flex-start;margin-top:64px}
+.fc-col{flex:0 0 auto;width:212px;display:flex;flex-direction:column;gap:0;border:1.5px solid var(--pc);border-radius:14px;padding:12px 12px 15px;background:rgba(255,255,255,.018)}
+.fc-col.is-dim{opacity:.34}
+.fc-col.is-lit{box-shadow:0 0 0 2px var(--pc),0 0 26px -6px var(--pc)}
+.fc-phead{font-size:13px;font-weight:800;color:#fff;text-align:center}
+.fc-pdesc{font-size:10px;font-style:italic;color:#9fb4d2;text-align:center;margin:3px 2px 9px;line-height:1.35}
+.fc-optlbl{font-size:9px;font-weight:800;color:#8aa2c4}
+.fc-lane{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#8aa2c4;text-align:center;margin:4px 0 5px}
+.fc-or-div{font-size:9px;font-weight:800;color:#ffb877;background:rgba(255,122,0,.12);border:1px solid rgba(255,122,0,.4);border-radius:13px;padding:3px 10px;text-align:center;margin:9px auto 4px;width:fit-content}
+.fc-conn{font-size:12px;color:#5a6f8f;text-align:center;line-height:1;margin:3px 0}
+.fc-conn::before{content:"↓"}
+.fc-conn.dot::before{content:"⋮";font-size:13px;opacity:.65}
+.fc-card{display:block;background:#0d2240;border:1px solid var(--lc);border-left:3px solid var(--lc);border-radius:9px;padding:7px 9px;text-align:center;box-shadow:none}
+.fc-card.is-opt{opacity:.6;border-style:dashed}
+.fc-card.is-now{box-shadow:0 0 0 2px var(--lc),0 8px 22px rgba(0,0,0,.5);background:#123056}
+.fn-t{font-size:11.5px;font-weight:800;color:#eaf2fb;line-height:1.25}
+.fn-ic{margin-right:2px}
+.fn-star{color:#ffd24a}
+.fn-or{font-size:8px;font-weight:800;color:#ffb877;background:rgba(255,122,0,.18);border:1px solid rgba(255,122,0,.4);border-radius:5px;padding:0 4px}
+.fn-a{font-size:10px;color:#bcd0e8;margin-top:2px}
+.fn-r{color:#8aa2c4}
+.fn-d{font-size:9px;font-style:italic;color:#86a0c0;margin-top:1px}
+.fc-converge{font-size:9.5px;font-weight:800;color:#9d9bff;background:rgba(157,155,255,.12);border:1px solid rgba(157,155,255,.4);border-radius:13px;padding:3px 10px;text-align:center;margin:0 auto 7px;width:fit-content}
+.fc-box-or{margin:2px 0;align-self:center;flex:1 0 100%}
+.fc-cc{margin-top:7px}
+.fc-cc-l{font-size:10px;font-weight:800;color:#ffb877}
+.fc-p4{width:auto;max-width:1000px;margin-top:4px}
+.fc-sprint{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:7px 0}
+.fc-box{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 11px 11px;margin:9px 0;background:rgba(255,255,255,.02)}
+.fc-box-h{font-size:11px;font-weight:800;color:#cfe0f2;text-align:center;margin-bottom:9px}
+.fc-box-b{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.fc-sprint .fc-card,.fc-box-b .fc-card,.fc-loop .fc-card{width:155px}
+.fc-loop{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:9px}
+.fc-card{cursor:help}
+/* hover popup (reference-style command tooltip) */
+#fcTip{position:fixed;z-index:90;display:none;max-width:300px;background:#0b1a33;border:1px solid #2a4c79;border-radius:11px;padding:11px 13px;box-shadow:0 18px 50px rgba(0,0,0,.62);pointer-events:none}
+#fcTip .ft-h{font-size:13px;font-weight:800;color:#fff}
+#fcTip .ft-role{color:#8aa2c4;font-weight:600}
+#fcTip .ft-row{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px}
+#fcTip .ft-row b{color:#8aa2c4;font-weight:700;white-space:nowrap}
+#fcTip .ft-row code{font-family:'JetBrains Mono','Courier New',monospace;font-size:10px;color:#7fd9ff;background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.25);border-radius:6px;padding:2px 7px}
+#fcTip .ft-d{margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;line-height:1.45;color:#c6d6ea}
+#fcTip .ft-d b{display:block;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#7c93b5;margin-bottom:3px}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -1627,7 +1690,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
-  else if(e.key==='m'||e.key==='M'){document.getElementById('flowmap').classList.toggle('open');}
+  else if(e.key==='m'||e.key==='M'){toggleFlowmap();}
   else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');document.getElementById('flowmap').classList.remove('open');document.getElementById('lightbox').classList.remove('open');}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
@@ -1641,7 +1704,7 @@ document.querySelector('.hud').addEventListener('click',e=>{
   const a=e.target.dataset.act; if(!a)return;
   if(a==='notes')document.getElementById('notes').classList.toggle('open');
   if(a==='overview')document.getElementById('overview').classList.toggle('open');
-  if(a==='flowmap')document.getElementById('flowmap').classList.toggle('open');
+  if(a==='flowmap')toggleFlowmap();
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 
@@ -1705,6 +1768,7 @@ const FLOW=[
     {id:'document-project',lane:'bmad',label:'document-project',agent:'Mary',module:'brownfield',opt:true},
     {id:'generate-context',lane:'bmad',label:'generate-context',agent:'Mary'},
     {id:'brainstorming',lane:'bmad',label:'brainstorming',agent:'Mary',opt:true},
+    {id:'forge-idea',lane:'bmad',label:'forge-idea',agent:'Mary',opt:true},
     {id:'market-research',lane:'bmad',label:'market-research',agent:'Mary',opt:true},
     {id:'domain-research',lane:'bmad',label:'domain-research',agent:'Mary',opt:true},
     {id:'technical-research',lane:'bmad',label:'technical-research',agent:'Mary',opt:true},
@@ -1751,6 +1815,7 @@ const FLOW=[
     {id:'correct-course',lane:'bmad',label:'correct-course',agent:'Amelia',note:'on scope change',group:'loop'},
   ]},
 ];
+const FLOW_BY_ID={}; FLOW.forEach(p=>p.steps.forEach(s=>{FLOW_BY_ID[s.id]=s;}));
 function flowNode(s){
   const badges=(s.req?'<b class="fb-req" title="Required">★'+(s.reqIf?' '+s.reqIf:'')+'</b>':'')
     +(s.opt?'<b class="fb-opt">opt</b>':'')+(s.orGroup?'<b class="fb-or">OR</b>':'');
@@ -1796,16 +1861,130 @@ function setFlowActive(root,opt){
     p.classList.toggle('is-dim',lit===false);
   });
 }
-// build the M overlay (mirrors the overview shell)
+// ---- overlay = a flowchart that mirrors the reference "BMAD + WDS Combined Flow" diagram ----
+// (the compact in-slide map slides keep flowMarkup('slide'); only the M overlay uses this richer view)
+const FLOW_ROLE={Mary:'Analyst',John:'PM',Winston:'Architect',Sally:'UX Designer',Amelia:'Developer',Murat:'Test Architect',Saga:'Analyst',Freya:'UX Designer',Mimir:'Builder'};
+const FLOW_IC={'document-project':'📑','generate-context':'📋','brainstorming':'🧠','forge-idea':'🔨','market-research':'🔬','domain-research':'🔬','technical-research':'🔬','project-setup':'📦','alignment-signoff':'✅','product-brief':'📄','wds-project-brief':'📄','trigger-mapping':'🎯','prfaq':'📝','prd':'📝','scenarios':'📋','ux':'🎨','wds-ux':'🎨','architecture':'🏛️','test-design':'🧪','test-framework':'🧪','ci':'🧪','create-epics':'📚','check-readiness':'✅','sprint-planning':'📅','sprint-status':'📊','epic-test-design':'🧪','create-story':'📝','validate-story':'✅','atdd':'🧪','dev-story':'💻','agentic-development':'🤖','asset-generation':'📦','design-system':'🎨','checkpoint-preview':'🔎','code-review':'🔍','qa-e2e':'🧪','automate':'🧪','test-review':'🧪','nfr':'🧪','trace':'🧪','retrospective':'📈','correct-course':'🔄'};
+// overlay-only: Title Case names (the reference uses these; map chips keep the slug `label`)
+const FLOW_TITLE={'document-project':'Document Project','generate-context':'Generate Context','brainstorming':'Brainstorming','forge-idea':'Forge Idea','market-research':'Market Research','domain-research':'Domain Research','technical-research':'Technical Research','project-setup':'Project Setup','alignment-signoff':'Alignment Sign-off','product-brief':'Product Brief','wds-project-brief':'WDS Project Brief','trigger-mapping':'Trigger Mapping','prfaq':'PRFAQ','prd':'PRD','scenarios':'Scenarios','ux':'UX','wds-ux':'WDS UX Design','architecture':'Architecture','test-design':'Test Design','test-framework':'Test Framework','ci':'CI Setup','create-epics':'Create Epics & Stories','check-readiness':'Check Readiness','sprint-planning':'Sprint Planning','sprint-status':'Sprint Status','epic-test-design':'Test Design (Epic-Level, per epic)','create-story':'Create Story','validate-story':'Validate Story','atdd':'TEA ATDD','dev-story':'Dev Story','agentic-development':'Agentic Development','asset-generation':'Asset Generation','design-system':'Design System','checkpoint-preview':'Checkpoint Preview','code-review':'Code Review','qa-e2e':'QA E2E Tests','automate':'TEA Automate','test-review':'TEA Test Review','nfr':'TEA NFR','trace':'TEA Trace','retrospective':'Retrospective','correct-course':'Correct Course'};
+// overlay-only: exact reference parenthetical descriptor (id-keyed; empty string = no descriptor row)
+const FLOW_OD={'document-project':'Brownfield','generate-context':'LLM Context','brainstorming':'Optional','forge-idea':'Optional','market-research':'Optional','domain-research':'Optional','technical-research':'Optional','project-setup':'Routing','alignment-signoff':'Optional','product-brief':'BMAD path','wds-project-brief':'WDS path','trigger-mapping':'Required if WDS','prfaq':'Optional','prd':'Create / Update / Validate','scenarios':'Required if WDS','ux':'','wds-ux':'','architecture':'','test-design':'Optional','test-framework':'Optional','ci':'Optional','create-epics':'','check-readiness':'','sprint-planning':'','sprint-status':'','epic-test-design':'Optional','create-story':'','validate-story':'','atdd':'Optional','dev-story':'','agentic-development':'','asset-generation':'Optional','design-system':'Optional','checkpoint-preview':'Optional','code-review':'','qa-e2e':'not needed if TEA','automate':'','test-review':'Optional','nfr':'Optional','trace':'Optional','retrospective':'','correct-course':''};
+const PHASE_C={1:'#34D89E',2:'#2FD9C9',3:'#9D9BFF',4:'#FFA445'};
+const PHASE_IC={1:'📊',2:'📋',3:'🏛️',4:'🔧'};
+const PHASE_DESC={1:'Optional phase for brainstorming, research, and project setup',2:'Required phase for PRD creation and UX design',3:'Required phase for architecture, epics/stories, and readiness validation',4:'Sprint execution with story development, code review, and retrospectives'};
+// hover-popup data (workflow command, description, agent command) — descriptions taken verbatim from the reference bmad-documentation.html
+const FLOW_WF={'document-project':"/bmad-document-project",'generate-context':"/bmad-generate-project-context",'brainstorming':"/bmad-brainstorming",'forge-idea':"/bmad-forge-idea",'market-research':"/bmad-market-research",'domain-research':"/bmad-domain-research",'technical-research':"/bmad-technical-research",'project-setup':"/wds-0-project-setup",'alignment-signoff':"/wds-0-alignment-signoff",'product-brief':"/bmad-product-brief",'wds-project-brief':"/wds-1-project-brief",'trigger-mapping':"/wds-2-trigger-mapping",'prfaq':"/bmad-prfaq",'prd':"/bmad-prd",'scenarios':"/wds-3-scenarios",'ux':"/bmad-ux",'wds-ux':"/wds-4-ux-design",'architecture':"/bmad-architecture",'test-design':"/bmad-testarch-test-design",'test-framework':"/bmad-testarch-framework",'ci':"/bmad-testarch-ci",'create-epics':"/bmad-create-epics-and-stories",'check-readiness':"/bmad-check-implementation-readiness",'sprint-planning':"/bmad-sprint-planning",'sprint-status':"/bmad-sprint-status",'epic-test-design':"/bmad-testarch-test-design",'create-story':"/bmad-create-story",'validate-story':"/bmad-create-story validate",'atdd':"/bmad-testarch-atdd",'dev-story':"/bmad-dev-story",'agentic-development':"/wds-5-agentic-development",'asset-generation':"/wds-6-asset-generation",'design-system':"/wds-7-design-system",'checkpoint-preview':"/bmad-checkpoint-preview",'code-review':"/bmad-code-review",'qa-e2e':"/bmad-qa-generate-e2e-tests",'automate':"/bmad-testarch-automate",'test-review':"/bmad-testarch-test-review",'nfr':"/bmad-testarch-nfr",'trace':"/bmad-testarch-trace",'retrospective':"/bmad-retrospective",'correct-course':"/bmad-correct-course"};
+const FLOW_DESC={'document-project':"Analyzes and documents brownfield projects by scanning codebase, architecture, and patterns",'generate-context':"Creates lean, LLM-optimized project-context.md with critical rules for AI agents",'brainstorming':"Facilitate brainstorming using diverse creative techniques (catalog expanded to 108). Three facilitation modes (Facilitator / Creative Partner / Ideate-for-me).",'forge-idea':"Pressure-test and harden an idea via Socratic questioning and an adversarial attack mode.",'market-research':"Conduct market research covering market size, growth, competition, and customer insights using current web data and verified sources",'domain-research':"Conduct domain research covering industry analysis, regulations, technology trends, and ecosystem dynamics",'technical-research':"Conduct technical research covering technology evaluation, architecture decisions, and implementation approaches",'project-setup':"Project initialization and setup",'alignment-signoff':"Alignment validation and stakeholder approval",'product-brief':"Create or update product briefs through guided or autonomous discovery",'wds-project-brief':"Create WDS project brief",'trigger-mapping':"Map workflow triggers and entry points",'prfaq':"Working Backwards PRFAQ challenge to forge product concepts using Amazon's methodology",'prd':"Unified PRD facilitator with three intents (Create / Update / Validate). Essential Spine template, PRD Quality Rubric validation, memlog audit trail.",'scenarios':"Design workflow scenarios",'ux':"Two-spine UX skill. Produces DESIGN.md (visual identity) + EXPERIENCE.md (behavior, flow, IA) with token references.",'wds-ux':"UX/UI design for workflows",'architecture':"Ground-up lean-spine rewrite. Produces ARCHITECTURE-SPINE.md as the source of truth (SPEC.md derived), with intent-based routing.",'test-design':"Dual-mode: System-level testability review (Solutioning) OR Epic-level test planning (Implementation)",'test-framework':"Initialize production-ready test framework (Playwright/Cypress) with fixtures, helpers, and config",'ci':"Scaffold CI/CD quality pipeline with test execution, burn-in loops, and artifact collection",'create-epics':"Transform PRD requirements and Architecture into implementation-ready stories, with a design-completeness gate.",'check-readiness':"Critical validation assessing PRD, Architecture, and Stories for completeness",'sprint-planning':"Generate and manage the sprint status tracking file",'sprint-status':"Summarize sprint-status.yaml, surface risks, and route to next workflow",'epic-test-design':"Dual-mode: System-level testability review (Solutioning) OR Epic-level test planning (Implementation)",'create-story':"Create the next user story from epics with enhanced context analysis",'validate-story':"Validate story readiness and completeness before development begins",'atdd':"Generate failing acceptance tests before implementation using TDD red-green-refactor cycle",'dev-story':"Execute a story by implementing tasks/subtasks and validating",'agentic-development':"Work-order driven atomic build — turn Work Orders into working, verified code one task at a time",'asset-generation':"Generate workflow assets and artifacts",'design-system':"Create and manage design systems",'checkpoint-preview':"Preview the current implementation checkpoint before continuing the story",'code-review':"ADVERSARIAL Senior Developer code review with git-integrated validation",'qa-e2e':"Generate end-to-end automated tests for existing features",'automate':"Expand test automation coverage or analyze existing codebase for a comprehensive test suite",'test-review':"Review test quality using a comprehensive knowledge base and best practices",'nfr':"Assess non-functional requirements (performance, security, reliability) before release",'trace':"Generate requirements-to-tests traceability matrix and make the quality gate decision",'retrospective':"Review epic completion, extract lessons learned",'correct-course':"Navigate significant changes during sprint execution"};
+const AGENT_CMD={Mary:'/bmad-agent-analyst',John:'/bmad-agent-pm',Winston:'/bmad-agent-architect',Sally:'/bmad-agent-ux-designer',Amelia:'/bmad-agent-dev',Murat:'/bmad-tea',Saga:'/wds-agent-saga-analyst',Freya:'/wds-agent-freya-ux',Mimir:'/wds-agent-mimir-builder'};
+// ---- overlay layout: explicit, ordered, overlay-ONLY positioning (replaces the generic lane reorder) ----
+// rows: a node-id string => render that node's card; {lane:'…'} => centered lane label; {or:'…'} => amber OR-divider.
+// Card *position* comes from here; card *color* still comes from FLOW_LANE[node.lane] (so product-brief/ux stay cyan under a WDS lane).
+const OVERLAY_LAYOUT={
+  1:{rows:[ {lane:'BMAD lane'},'document-project','generate-context','brainstorming','forge-idea',
+            'market-research','domain-research','technical-research',
+            {or:'🔀 OR — WDS-only setup'},{lane:'WDS lane (Design-First)'},
+            'project-setup','alignment-signoff','product-brief',{or:'🔀 OR — pick one Brief'},
+            'wds-project-brief','trigger-mapping' ]},
+  2:{rows:[ {lane:'BMAD lane'},'prfaq','prd',
+            {or:'🔀 OR — WDS-only steps'},{lane:'WDS lane'},
+            'scenarios','ux',{or:'🔀 OR — pick one UX'},'wds-ux' ]},
+  3:{rows:[ 'architecture','test-design','test-framework','ci','create-epics','check-readiness' ]},
+};
+function fcCard(id){
+  const s=FLOW_BY_ID[id]; if(!s) return '';
+  const role=FLOW_ROLE[s.agent]?' <span class="fn-r">('+FLOW_ROLE[s.agent]+')</span>':'';
+  const od=(FLOW_OD[id]!=null?FLOW_OD[id]:(s.module||s.note||(s.opt?'optional':'')));
+  return '<div class="fnode fc-card '+FLOW_LANE[s.lane].cls+(s.opt?' is-opt':'')+'" data-id="'+s.id+'">'
+    +'<div class="fn-t"><span class="fn-ic">'+(FLOW_IC[s.id]||'•')+'</span>'+(FLOW_TITLE[s.id]||s.label)
+      +(s.req?' <span class="fn-star">⭐</span>':'')+'</div>'
+    +'<div class="fn-a">'+(s.agent||'')+role+'</div>'
+    +(od?'<div class="fn-d">('+od+')</div>':'')+'</div>';
+}
+// walk a layout rows[]: connector before a node card is dotted (⋮) when that node is opt, solid (↓) otherwise;
+// no connector after a lane/or marker or as the column's first element.
+function fcRows(rows){
+  let out='',prevNode=false;
+  rows.forEach(r=>{
+    if(typeof r==='string'){
+      if(prevNode) out+='<div class="fc-conn'+(FLOW_BY_ID[r]&&FLOW_BY_ID[r].opt?' dot':'')+'"></div>';
+      out+=fcCard(r); prevNode=true;
+    } else if(r.lane){ out+='<div class="fc-lane">'+r.lane+'</div>'; prevNode=false; }
+    else if(r.or){ out+='<div class="fc-or-div">'+r.or+'</div>'; prevNode=false; }
+  });
+  return out;
+}
+function fcPhaseCol(p){
+  const lay=OVERLAY_LAYOUT[p.id];
+  const inner=lay?fcRows(lay.rows):fcRows(p.steps.map(s=>s.id));
+  return '<div class="fphase fc-col" data-phase="'+p.id+'" style="--pc:'+PHASE_C[p.id]+'">'
+    +'<div class="fc-phead">'+PHASE_IC[p.id]+' Phase '+p.id+': '+p.name+'</div>'
+    +'<div class="fc-pdesc">'+PHASE_DESC[p.id]+'</div>'
+    +(p.id===3?'<div class="fc-converge">↕ Both methodologies converge here</div>':'')
+    +inner+'</div>';
+}
+// box variant: render an ordered list of ids, splicing an OR-divider before the id named in orBefore (story-cycle's OR / BOTH)
+function fcBox(title,ids,orBefore,orLabel){
+  const b=ids.map(id=>(id===orBefore?'<div class="fc-or-div fc-box-or">'+orLabel+'</div>':'')+fcCard(id)).join('');
+  return '<div class="fc-box"><div class="fc-box-h">'+title+'</div><div class="fc-box-b">'+b+'</div></div>';
+}
+function flowMarkupOverlay(){
+  const P=id=>FLOW.find(p=>p.id===id), g=k=>P(4).steps.filter(s=>s.group===k).map(s=>s.id);
+  const loop=g('loop').filter(id=>id!=='correct-course');
+  return '<div class="fchart">'
+    +'<div class="fc-subtitle">Engineering-first BMAD overlaid with design-first WDS — 🔀 OR badges mark either/or choices, optional steps are labeled, and complementary WDS workflows sit in their own purple lane</div>'
+    +'<div class="fc-top"><span class="fc-pill start">🚀 Start</span><span class="fc-arrow">→</span><span class="fc-pill q">Project Complexity?</span></div>'
+    +'<div class="fc-sub">↓ Complex / Full Method</div>'
+    +'<div class="fc-legend"><span class="lg ln-bmad">BMAD (Engineering-First)</span><span class="lg ln-wds">WDS (Design-First)</span>'
+      +'<span class="lg ln-tea">TEA / Optional</span><span class="lg or">🔀 OR Either/or choice</span><span class="lg req">⭐ Required</span></div>'
+    +'<div class="fc-note">🏠 Brownfield? Start with <b>document-project</b> in Phase 1. <b>WDS</b> brownfield: see the dedicated WDS Brownfield Flow (skips Phases 1-7, uses Phase 8 loop).</div>'
+    +'<div class="fc-row">'+fcPhaseCol(P(1))+'<div class="fc-arrow big">→</div>'+fcPhaseCol(P(2))
+      +'<div class="fc-arrow big">→</div>'+fcPhaseCol(P(3))
+      +'<div class="fc-arrow big">→</div><span class="fc-pill q ready">Ready?<span class="fc-no">No ↩</span></span></div>'
+    +'<div class="fphase fc-col fc-p4" data-phase="4" style="--pc:'+PHASE_C[4]+'">'
+      +'<div class="fc-phead">'+PHASE_IC[4]+' Phase 4: IMPLEMENTATION</div><div class="fc-pdesc">'+PHASE_DESC[4]+'</div>'
+      +'<div class="fc-sprint">'+g('sprint').map(fcCard).join('')+'</div>'
+      +fcBox('🔄 Story Cycle',g('story'),'agentic-development','🔀 OR / BOTH')
+      +fcBox('🧪 TEA Quality Gates · Murat',g('gates'))
+      +'<div class="fc-loop"><span class="fc-pill q">More Stories?<span class="fc-no">Yes ↩</span></span><span class="fc-arrow">→</span><span class="fc-pill q">Epic Done?</span>'
+        +'<span class="fc-arrow">→</span>'+loop.map(fcCard).join('')
+        +'<span class="fc-arrow">→</span><span class="fc-pill q">More Epics?<span class="fc-no">Yes ↩</span></span><span class="fc-arrow">→</span><span class="fc-pill done">✅ Done</span></div>'
+      +'<div class="fc-loop fc-cc"><span class="fc-cc-l">← Scope Change →</span>'+fcCard('correct-course')+'<span class="fc-cc-l">sprint-status</span></div>'
+    +'</div></div>';
+}
+
+// build the M overlay (a flowchart mirroring the reference combined-flow diagram)
 const fm=document.getElementById('flowmap');
-fm.innerHTML='<div id="fmHead"><div><div class="hl">BMAD + WDS · <b>Combined flow</b></div>'
-  +'<div class="hs">where this slide sits in the method · press M / Esc to close</div></div>'
-  +'<div id="fmLegend"><span style="--c:var(--cyan)"><i></i>BMAD</span>'
-  +'<span style="--c:#C2569C"><i></i>WDS</span><span style="--c:#FF9B2E"><i></i>TEA / optional</span>'
-  +'<span style="--c:#caa300"><i></i>★ required</span><span style="--c:#a23d86"><i></i>OR either/or</span></div></div>'
+fm.innerHTML='<div id="fmHead"><div><div class="hl">BMAD + WDS · <b>Combined Flow</b></div>'
+  +'<div class="hs">where this slide sits in the method · press M / Esc to close</div></div></div>'
   +'<button id="fmClose" aria-label="Close flow map" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
-  +'<div id="fmBody">'+flowMarkup('overlay')+'</div>';
+  +'<div id="fmBody">'+flowMarkupOverlay()+'</div>';
 document.getElementById('fmClose').onclick=()=>fm.classList.remove('open');
+// open/close the flow overlay; on open, scroll the current step/phase into view (the chart is tall)
+function toggleFlowmap(){
+  const f=document.getElementById('flowmap');
+  if(f.classList.toggle('open')){
+    const lit=f.querySelector('.fc-card.is-now')||f.querySelector('.fphase.is-lit');
+    if(lit) lit.scrollIntoView({block:'center'}); else document.getElementById('fmBody').scrollTop=0;
+  }
+}
+// hover popup on overlay command nodes (mirrors the reference's Radix tooltips): agent + agent cmd + workflow cmd + description
+const fcTip=document.createElement('div'); fcTip.id='fcTip'; fm.appendChild(fcTip);
+function fcShowTip(card){
+  const s=FLOW_BY_ID[card.dataset.id]; if(!s){fcTip.style.display='none';return;}
+  const ag=s.agent||'', em=FLOW_AG[ag]||'', role=FLOW_ROLE[ag]?' <span class="ft-role">('+FLOW_ROLE[ag]+')</span>':'';
+  fcTip.innerHTML='<div class="ft-h">'+em+' '+ag+role+'</div>'
+    +(AGENT_CMD[ag]?'<div class="ft-row"><b>🤖 Agent</b><code>'+AGENT_CMD[ag]+'</code></div>':'')
+    +(FLOW_WF[s.id]?'<div class="ft-row"><b>⚡ Workflow</b><code>'+FLOW_WF[s.id]+'</code></div>':'')
+    +(FLOW_DESC[s.id]?'<div class="ft-d"><b>Description</b>'+FLOW_DESC[s.id]+'</div>':'');
+  fcTip.style.display='block';
+  const r=card.getBoundingClientRect(), t=fcTip.getBoundingClientRect();
+  let top=r.top-t.height-9; if(top<6) top=r.bottom+9;
+  const left=Math.max(8,Math.min(r.left+r.width/2-t.width/2, innerWidth-t.width-8));
+  fcTip.style.top=top+'px'; fcTip.style.left=left+'px';
+}
+fm.addEventListener('mouseover',e=>{ const c=e.target.closest&&e.target.closest('.fc-card'); if(c) fcShowTip(c); });
+fm.addEventListener('mouseout',e=>{ const c=e.target.closest&&e.target.closest('.fc-card'); if(c&&!c.contains(e.relatedTarget)) fcTip.style.display='none'; });
+
 // fill each in-slide map mount, statically lighting its own phase
 document.querySelectorAll('.flowmap-mount').forEach(m=>{
   m.innerHTML=flowMarkup('slide');
