@@ -243,6 +243,77 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .ov.special .tt{color:#fff}
 .ov.special .n{color:#7c93b5}
 
+/* ===== combined BMAD + WDS flow — overlay (#flowmap, M key) + in-slide maps (.flowmap-mount) ===== */
+/* Lane identity is by COLOR (left border + dot), not three fixed swimlane rows (a sparse 3x4 grid
+   wastes the empty TEA cells in P1-2 and WDS cells in P3-4). TEA/optional uses amber --lc —
+   intentionally NOT the deck's RED 'Test Architect' topic color; do not "fix" it to red.
+   Highlight is STATIC is-lit/is-dim/is-now classes, never an animation (the scaled #stage blurs
+   animated opacity/transform — same reason slide 37 dims phase tiles with a static opacity). */
+#flowmap{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;
+  background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%)}
+#flowmap.open{display:flex}
+#fmHead{flex:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:18px 64px 13px;border-bottom:1px solid rgba(255,255,255,.08)}
+#fmHead .hl{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#fmHead .hl b{color:var(--cyan)}
+#fmHead .hs{font-size:12px;color:#9fb4d2;font-weight:500;margin-top:2px}
+#fmLegend{display:flex;flex-wrap:wrap;gap:7px 13px;margin-left:auto;max-width:60%}
+#fmLegend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#bcd0e8}
+#fmLegend i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+#fmClose{position:absolute;top:14px;right:18px;z-index:2;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;color:#9fb4d2;
+  background:rgba(5,13,28,.7);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+#fmClose:hover{color:#fff;border-color:var(--cyan)}
+#fmBody{flex:1;overflow:auto;padding:20px 40px 30px}
+
+.flowmap{display:flex;gap:11px;align-items:stretch}
+.fphase{flex:var(--w,1) 1 130px;min-width:128px;display:flex;flex-direction:column;gap:6px;
+  border-radius:12px;padding:8px 8px 10px}
+.fphase[data-phase="4"]{min-width:268px}
+.fphase.is-dim{opacity:.32}                  /* static opacity — safe under scaled stage (slide-37 precedent) */
+.fphase.is-lit{box-shadow:0 0 0 1px rgba(0,200,255,.28)}
+.mode-slide .fphase.is-lit{background:#eef5fc;box-shadow:0 0 0 1px rgba(0,200,255,.45)}
+.fph-head{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  display:flex;align-items:center;gap:5px}
+.fph-head b{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;opacity:.85}
+.mode-overlay .fph-head{color:#cfe0f2}
+.mode-slide .fph-head{color:var(--navy)}
+.fcluster{display:flex;flex-direction:column;gap:5px;margin-top:3px}
+.fcl-head{font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);opacity:.85}
+.fphase[data-phase="4"] .fcluster{flex-flow:row wrap;gap:5px}   /* Story Cycle/Gates wrap 2-wide so the 19-node column halves in height (both surfaces) */
+.fphase[data-phase="4"] .fcl-head{flex:1 0 100%}
+.fphase[data-phase="4"] .fcluster .fnode{flex:1 1 45%}
+.fnode{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;
+  background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--lc,var(--cyan));
+  border-radius:8px;padding:5px 8px;box-shadow:0 1px 2px rgba(10,31,61,.06)}
+.fnode.is-now{border-color:var(--lc);box-shadow:0 0 0 2px var(--lc),0 7px 17px rgba(10,31,61,.22)}
+.ln-bmad{--lc:var(--cyan)} .ln-wds{--lc:#C2569C} .ln-tea{--lc:#FF9B2E}
+.fdot{width:7px;height:7px;border-radius:50%;background:var(--lc,var(--cyan));flex:none}
+.flabel{font-family:'JetBrains Mono','Courier New',monospace;font-weight:700;font-size:10px;color:var(--navy);line-height:1.2}
+.fag{font-size:11px;flex:none;line-height:1}   /* per-node agent emoji — keeps agents visible on the compact in-slide chips */
+.mode-overlay .fag{font-size:13px}
+.fmeta{font-size:9px;color:var(--text-muted);font-weight:700}
+.fnote{flex:1 0 100%;font-size:8.5px;color:var(--accent);font-weight:700;margin-top:1px}
+.fb-req,.fb-opt,.fb-or{font-size:8px;font-weight:800;border-radius:5px;padding:1px 4px;line-height:1.4;white-space:nowrap}
+.fb-req{color:#9a7d00;background:#fdf2c8}
+.fb-opt{color:var(--text-muted);background:var(--surface-2)}
+.fb-or{color:#a23d86;background:#fbeaf5}
+.fph-head .fb-req{background:none;color:#caa300;padding:0}.fph-head .fb-opt{background:none;padding:0}
+.mode-overlay .fnode{padding:7px 11px;gap:4px 7px}
+.mode-overlay .flabel{font-size:12px}
+.mode-overlay .fmeta{font-size:10.5px}
+.mode-overlay .fnote{font-size:10px}
+.floops{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+.floops b{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--text-muted)}
+.floops span{font-family:'JetBrains Mono','Courier New',monospace;font-size:9.5px;font-weight:700;
+  color:var(--blue);background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:3px 9px}
+.floops.mode-overlay span{color:#bcd0e8;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.floops.mode-overlay b{color:#8aa2c4}
+.floops.mode-slide{display:none}   /* loop legend lives in the M overlay; the Phase-4 map already shows the Loop cluster nodes (compound selector: floops IS the mode-slide element, not a descendant) */
+/* in-slide maps are compact chips (label + badges only) so the whole 41-node flow fits one slide without 2-line node wrap; agent/role/notes stay rich in the M overlay */
+.mode-slide .fmeta,.mode-slide .fnote{display:none}
+.mode-slide .fnode{flex-wrap:nowrap}
+
 @media print{
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:#fff}
@@ -250,7 +321,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   #stage{transform:none!important;width:1280px;height:auto;box-shadow:none;border-radius:0}
   .slide{display:flex!important;position:relative;inset:auto;page-break-after:always;width:1280px;height:720px;overflow:hidden}
   .fragment{opacity:1!important;transform:none!important}
-  #progress,#counter,.hud,#notes,#overview{display:none!important}
+  #progress,#counter,.hud,#notes,#overview,#flowmap{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;cursor:zoom-out}
@@ -647,8 +718,17 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ ANALYSIS ════════ -->
 
+    <!-- ░░ MAP · PHASE 1 — whole combined flow, Analysis lit (rest dimmed) ░░ -->
+    <section class="slide" data-phase="1">
+      <div class="s-head"><span class="s-kicker">Analysis</span></div>
+      <h2 class="s-title">The combined flow — Phase 1 in focus</h2>
+      <div class="s-body"><div class="flowmap-mount" data-phase="1"></div></div>
+      <div class="s-foot"><span>DDoS &amp; RavTech · Agentic Engineering</span><span><b>Session 2</b> · Analysis</span></div>
+      <div class="notes-src">מפת הזרימה המשולבת — תמונת-על של כל המתודולוגיה (BMAD כחול · WDS סגול · TEA כתום). <b>שלב 1 · Analysis</b> מואר: כאן ממסגרים את הבעיה (<code>brief</code>). שאר השלבים מעומעמים — נגיע אליהם בזה אחר זה. טיפ: בכל שקופית אפשר ללחוץ <b>M</b> כדי לפתוח את המפה המלאה ולראות "איפה אנחנו".</div>
+    </section>
+
     <!-- 17 · ANALYSIS OVERVIEW -->
-    <section class="slide">
+    <section class="slide" data-phase="1">
       <div class="s-head"><span class="s-kicker">Analysis</span></div>
       <h2 class="s-title">Explore the problem before committing</h2>
       <div class="s-body">
@@ -670,7 +750,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 18 · ANALYSIS WORKFLOWS -->
-    <section class="slide">
+    <section class="slide" data-phase="1">
       <div class="s-head"><span class="s-kicker">Analysis</span></div>
       <h2 class="s-title">Workflows &amp; skills</h2>
       <div class="s-body">
@@ -687,7 +767,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 19 · WORKED brief.md -->
-    <section class="slide">
+    <section class="slide" data-phase="1" data-step="product-brief">
       <div class="s-head"><span class="s-kicker">Analysis</span></div>
       <h2 class="s-title">Worked output — <code>brief.md</code></h2>
       <div class="s-body">
@@ -720,8 +800,17 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ PLANNING ════════ -->
 
+    <!-- ░░ MAP · PHASE 2 — whole combined flow, Planning lit ░░ -->
+    <section class="slide" data-phase="2">
+      <div class="s-head"><span class="s-kicker">Planning</span></div>
+      <h2 class="s-title">The combined flow — Phase 2 in focus</h2>
+      <div class="s-body"><div class="flowmap-mount" data-phase="2"></div></div>
+      <div class="s-foot"><span>DDoS &amp; RavTech · Agentic Engineering</span><span><b>Session 2</b> · Planning</span></div>
+      <div class="notes-src"><b>שלב 2 · Planning</b> מואר: ה-<code>PRD</code> (חובה) ותרחישי ה-UX. שימו לב לתגי <b>OR</b> — מסלול BMAD מול מסלול WDS לאותו תוצר. שאר השלבים מעומעמים. <b>M</b> לפתיחת המפה המלאה.</div>
+    </section>
+
     <!-- 20 · PLANNING OVERVIEW -->
-    <section class="slide">
+    <section class="slide" data-phase="2">
       <div class="s-head"><span class="s-kicker">Planning</span></div>
       <h2 class="s-title">Define what to build, and for whom</h2>
       <div class="s-body">
@@ -740,7 +829,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 21 · PRD WORKFLOW -->
-    <section class="slide">
+    <section class="slide" data-phase="2" data-step="prd">
       <div class="s-head"><span class="s-kicker">Planning</span></div>
       <h2 class="s-title">The PRD workflow (<code>bmad-prd</code>)</h2>
       <div class="s-body">
@@ -766,7 +855,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 22 · WORKED prd.md -->
-    <section class="slide">
+    <section class="slide" data-phase="2" data-step="prd">
       <div class="s-head"><span class="s-kicker">Planning</span></div>
       <h2 class="s-title">Worked output — <code>prd.md</code></h2>
       <div class="s-body">
@@ -799,7 +888,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 23 · DOCUMENT SHARDING [ANIMATION 2] -->
-    <section class="slide dark">
+    <section class="slide dark" data-phase="2">
       <div class="s-head"><span class="s-kicker">Planning</span></div>
       <h2 class="s-title">Document sharding</h2>
       <div class="s-body">
@@ -835,8 +924,17 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ SOLUTIONING ════════ -->
 
+    <!-- ░░ MAP · PHASE 3 — whole combined flow, Solutioning lit ░░ -->
+    <section class="slide" data-phase="3">
+      <div class="s-head"><span class="s-kicker">Solutioning</span></div>
+      <h2 class="s-title">The combined flow — Phase 3 in focus</h2>
+      <div class="s-body"><div class="flowmap-mount" data-phase="3"></div></div>
+      <div class="s-foot"><span>DDoS &amp; RavTech · Agentic Engineering</span><span><b>Session 2</b> · Solutioning</span></div>
+      <div class="notes-src"><b>שלב 3 · Solutioning</b> מואר: ארכיטקטורה, אפיקים/סטוריז, ושער המוכנות (<code>check-readiness</code>). כאן שני המסלולים — BMAD ו-WDS — <b>מתכנסים</b>. TEA (כתום) נכנס כאן עם <code>test-design</code>. <b>M</b> למפה.</div>
+    </section>
+
     <!-- 24 · SOLUTIONING OVERVIEW -->
-    <section class="slide">
+    <section class="slide" data-phase="3">
       <div class="s-head"><span class="s-kicker">Solutioning</span></div>
       <h2 class="s-title">Decide how to build it — then gate</h2>
       <div class="s-body">
@@ -860,12 +958,12 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 25 · ARCHITECTURE + EPICS -->
-    <section class="slide">
+    <section class="slide" data-phase="3" data-step="architecture,create-epics">
       <div class="s-head"><span class="s-kicker">Solutioning</span></div>
       <h2 class="s-title">Architecture, epics &amp; stories</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:18px">
-          <div class="card fragment" style="border-top:4px solid var(--cyan)"><div class="h"><span class="codechip" style="margin:0">CA</span> Architecture</div><p><code>bmad-create-architecture</code> → <code>ARCHITECTURE-SPINE.md</code>. Winston chooses technologies, patterns &amp; integration points — grounded in the PRD's non-functional reqs.</p></div>
+          <div class="card fragment" style="border-top:4px solid var(--cyan)"><div class="h"><span class="codechip" style="margin:0">CA</span> Architecture</div><p><code>bmad-architecture</code> → <code>ARCHITECTURE-SPINE.md</code>. Winston chooses technologies, patterns &amp; integration points — grounded in the PRD's non-functional reqs.</p></div>
           <div class="card fragment" style="border-top:4px solid var(--cyan)"><div class="h"><span class="codechip" style="margin:0">CE</span> Epics &amp; stories</div><p><code>bmad-create-epics-and-stories</code>. PM (John) decomposes the PRD into epics, each broken into right-sized stories the dev can pick up one at a time.</p></div>
         </div>
         <div class="card fragment" style="margin-top:16px;border-left:4px solid var(--accent);padding:14px 18px">
@@ -874,11 +972,11 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Solutioning</span></div>
-      <div class="notes-src">שתי פעולות: <b>CA</b> = <code>bmad-create-architecture</code> → <code>ARCHITECTURE-SPINE.md</code> (Winston בוחר טכנולוגיות, דפוסים, נקודות אינטגרציה — מעוגן בדרישות הלא-פונקציונליות של ה-PRD), ו-<b>CE</b> = <code>bmad-create-epics-and-stories</code> (John מפרק את ה-PRD לאפיקים, כל אחד ל-stories בגודל מתאים). למה "spine"? הארכיטקטורה היא החוזה הנושא שכל story יורש — ה-stories מפנים אליה במקום לגזור עיצוב מחדש. כך כל קובץ story נשאר עצמאי אך עקבי.</div>
+      <div class="notes-src">שתי פעולות: <b>CA</b> = <code>bmad-architecture</code> → <code>ARCHITECTURE-SPINE.md</code> (Winston בוחר טכנולוגיות, דפוסים, נקודות אינטגרציה — מעוגן בדרישות הלא-פונקציונליות של ה-PRD), ו-<b>CE</b> = <code>bmad-create-epics-and-stories</code> (John מפרק את ה-PRD לאפיקים, כל אחד ל-stories בגודל מתאים). למה "spine"? הארכיטקטורה היא החוזה הנושא שכל story יורש — ה-stories מפנים אליה במקום לגזור עיצוב מחדש. כך כל קובץ story נשאר עצמאי אך עקבי.</div>
     </section>
 
     <!-- 26 · READINESS GATE [ANIMATION 3] -->
-    <section class="slide dark">
+    <section class="slide dark" data-phase="3" data-step="check-readiness">
       <div class="s-head"><span class="s-kicker">Solutioning</span></div>
       <h2 class="s-title">The readiness gate (<code>IR</code>)</h2>
       <div class="s-body">
@@ -907,7 +1005,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 27 · WORKED ARCHITECTURE + EPICS -->
-    <section class="slide">
+    <section class="slide" data-phase="3" data-step="architecture,create-epics">
       <div class="s-head"><span class="s-kicker">Solutioning</span></div>
       <h2 class="s-title">Worked output — architecture &amp; epics</h2>
       <div class="s-body">
@@ -949,8 +1047,17 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ IMPLEMENTATION ════════ -->
 
+    <!-- ░░ MAP · PHASE 4 — whole combined flow, Implementation lit ░░ -->
+    <section class="slide" data-phase="4">
+      <div class="s-head"><span class="s-kicker">Implementation</span></div>
+      <h2 class="s-title">The combined flow — Phase 4 in focus</h2>
+      <div class="s-body"><div class="flowmap-mount" data-phase="4"></div></div>
+      <div class="s-foot"><span>DDoS &amp; RavTech · Agentic Engineering</span><span><b>Session 2</b> · Implementation</span></div>
+      <div class="notes-src"><b>שלב 4 · Implementation</b> מואר — הצפוף ביותר: <b>Sprint</b> (planning/status), <b>מחזור ה-Story</b> (create → validate → atdd → dev → review), <b>שערי האיכות של TEA</b> (automate/nfr/trace), ולולאות החזרה. כל העבודה מנוהלת ע"י <b>Amelia</b> (ב-v6 ה-Scrum Master וה-QA קופלו אליה). <b>M</b> למפה.</div>
+    </section>
+
     <!-- 28 · IMPLEMENTATION OVERVIEW -->
-    <section class="slide">
+    <section class="slide" data-phase="4">
       <div class="s-head"><span class="s-kicker">Implementation</span></div>
       <h2 class="s-title">Amelia owns the loop</h2>
       <div class="s-body">
@@ -975,7 +1082,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 29 · SPRINT PLANNING -->
-    <section class="slide">
+    <section class="slide" data-phase="4" data-step="sprint-planning,sprint-status">
       <div class="s-head"><span class="s-kicker">Implementation</span></div>
       <h2 class="s-title">Sprint planning → <code>sprint-status.yaml</code></h2>
       <div class="s-body">
@@ -1003,7 +1110,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 30 · THE PER-STORY LOOP [ANIMATION 4] -->
-    <section class="slide dark">
+    <section class="slide dark" data-phase="4" data-step="create-story,dev-story,code-review,correct-course">
       <div class="s-head"><span class="s-kicker">Implementation</span></div>
       <h2 class="s-title">The per-story loop</h2>
       <div class="s-body">
@@ -1033,7 +1140,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 31 · STORY FILE ANATOMY -->
-    <section class="slide">
+    <section class="slide" data-phase="4" data-step="create-story">
       <div class="s-head"><span class="s-kicker">Implementation</span></div>
       <h2 class="s-title">Story file anatomy (<code>story-*.md</code>)</h2>
       <div class="s-body">
@@ -1066,7 +1173,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 32 · QUICK FLOW SHORTCUT -->
-    <section class="slide">
+    <section class="slide" data-phase="4">
       <div class="s-head"><span class="s-kicker">Implementation</span></div>
       <h2 class="s-title">Quick Flow shortcut (<code>quick-dev</code>)</h2>
       <div class="s-body">
@@ -1086,7 +1193,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     <!-- ════════ TEST ARCHITECT ════════ -->
 
     <!-- 33 · TEA / MURAT -->
-    <section class="slide">
+    <section class="slide" data-step="test-design,test-framework,ci,epic-test-design,atdd,automate,test-review,nfr,trace">
       <div class="s-head"><span class="s-kicker">Test Architect</span></div>
       <h2 class="s-title">Meet the Test Architect (Murat)</h2>
       <div class="s-body">
@@ -1104,7 +1211,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 34 · MURAT'S COMMANDS -->
-    <section class="slide">
+    <section class="slide" data-step="test-design,test-framework,ci,epic-test-design,atdd,automate,test-review,nfr,trace">
       <div class="s-head"><span class="s-kicker">Test Architect</span></div>
       <h2 class="s-title">What Murat does</h2>
       <div class="s-body">
@@ -1125,7 +1232,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 35 · ATDD RED-GREEN-REFACTOR [ANIMATION 5] -->
-    <section class="slide dark">
+    <section class="slide dark" data-step="atdd">
       <div class="s-head"><span class="s-kicker">Test Architect</span></div>
       <h2 class="s-title">ATDD — red, green, refactor</h2>
       <div class="s-body">
@@ -1150,7 +1257,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 36 · QUALITY GATES -->
-    <section class="slide">
+    <section class="slide" data-step="automate,test-review,nfr,trace">
       <div class="s-head"><span class="s-kicker">Test Architect</span></div>
       <h2 class="s-title">Quality gates — four verdicts</h2>
       <div class="s-body">
@@ -1170,7 +1277,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 37 · WHERE TEA PLUGS IN -->
-    <section class="slide">
+    <section class="slide" data-step="test-design,test-framework,ci,epic-test-design,atdd,automate,test-review,nfr,trace">
       <div class="s-head"><span class="s-kicker">Test Architect</span></div>
       <h2 class="s-title">Where TEA plugs into the phases</h2>
       <div class="s-body">
@@ -1193,7 +1300,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     <!-- ════════ DESIGN (WDS) ════════ -->
 
     <!-- 38 · WDS INTRO -->
-    <section class="slide">
+    <section class="slide" data-step="project-setup,alignment-signoff,wds-project-brief,trigger-mapping,scenarios,wds-ux,agentic-development,asset-generation,design-system">
       <div class="s-head"><span class="s-kicker">Design (WDS)</span></div>
       <h2 class="s-title">Whiteport Design Studio</h2>
       <div class="s-body">
@@ -1210,13 +1317,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     </section>
 
     <!-- 39 · WDS AGENTS & ARTIFACTS -->
-    <section class="slide">
+    <section class="slide" data-step="project-setup,alignment-signoff,wds-project-brief,trigger-mapping,scenarios,wds-ux,agentic-development,asset-generation,design-system">
       <div class="s-head"><span class="s-kicker">Design (WDS)</span></div>
       <h2 class="s-title">Agents &amp; artifacts</h2>
       <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px">
           <div class="persona" style="border-color:#e0a8cf"><div class="av" style="background:#fbeef6">🛡️</div><div><div class="nm">Saga</div><div class="ro">Business &amp; Product Analyst</div><div class="ph" style="color:#C2569C;margin-top:3px">strategy · early phases</div></div></div>
-          <div class="persona" style="border-color:#e0a8cf"><div class="av" style="background:#fbeef6">🎨</div><div><div class="nm">Freya</div><div class="ro">UX/UI Designer &amp; Developer</div><div class="ph" style="color:#C2569C;margin-top:3px">design + execution</div></div></div>
+          <div class="persona" style="border-color:#e0a8cf"><div class="av" style="background:#fbeef6">🎨</div><div><div class="nm">Freya</div><div class="ro">UX/UI Designer</div><div class="ph" style="color:#C2569C;margin-top:3px">design + execution</div></div></div>
+          <div class="persona" style="border-color:#e0a8cf"><div class="av" style="background:#fbeef6">🛠</div><div><div class="nm">Mimir</div><div class="ro">Builder &amp; Developer</div><div class="ph" style="color:#C2569C;margin-top:3px">agentic build</div></div></div>
         </div>
         <div style="font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px">What it produces</div>
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
@@ -1225,14 +1333,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="card fragment" style="padding:11px 15px"><b style="color:var(--navy)">🎛 Design system</b> <span style="color:var(--text-soft);font-size:13.5px">— components &amp; tokens</span></div>
           <div class="card fragment" style="padding:11px 15px"><b style="color:var(--navy)">📦 Asset packages</b> <span style="color:var(--text-soft);font-size:13.5px">— developer-ready handoff</span></div>
         </div>
-        <p class="lead fragment" style="font-size:13.5px;margin-top:16px;text-align:center">Note the Norse-themed cast — Saga &amp; Freya are WDS's own agents, <b>not</b> BMM's Sally.</p>
+        <p class="lead fragment" style="font-size:13.5px;margin-top:16px;text-align:center">Note the Norse-themed cast — Saga, Freya &amp; Mimir are WDS's own agents, <b>not</b> BMM's Sally.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Design (WDS)</span></div>
-      <div class="notes-src">WDS מגיע עם אג'נטים משלו (תמה נורדית): <b>Saga 🛡️</b> (Business &amp; Product Analyst, אסטרטגיה, שלבים מוקדמים) ו-<b>Freya 🎨</b> (UX/UI Designer &amp; Developer, עיצוב+ביצוע). מה זה מייצר: <b>trigger maps</b> (מודלי מוטיבציה פסיכולוגיים), <b>page specifications</b> מפורטים, <b>design system</b> (קומפוננטות וטוקנים), ו-<b>asset packages</b> מוכנים למפתח. חשוב: Saga ו-Freya הם אג'נטי WDS — <b>לא</b> Sally של BMM.</div>
+      <div class="notes-src">WDS מגיע עם אג'נטים משלו (תמה נורדית): <b>Saga 🛡️</b> (Business &amp; Product Analyst, אסטרטגיה), <b>Freya 🎨</b> (UX/UI Designer, עיצוב), ו-<b>Mimir 🛠</b> (Builder &amp; Developer, בנייה אג'נטית). מה זה מייצר: <b>trigger maps</b> (מודלי מוטיבציה פסיכולוגיים), <b>page specifications</b> מפורטים, <b>design system</b> (קומפוננטות וטוקנים), ו-<b>asset packages</b> מוכנים למפתח. חשוב: Saga ו-Freya הם אג'נטי WDS — <b>לא</b> Sally של BMM.</div>
     </section>
 
     <!-- 40 · WDS vs CORE UX -->
-    <section class="slide">
+    <section class="slide" data-step="ux,wds-ux">
       <div class="s-head"><span class="s-kicker">Design (WDS)</span></div>
       <h2 class="s-title">WDS vs the core UX workflow</h2>
       <div class="s-body">
@@ -1476,11 +1584,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   <div class="hud">
     <button data-act="notes">🎙 Notes (N)</button>
     <button data-act="overview">▦ Overview (O)</button>
+    <button data-act="flowmap">🗺 Flow (M)</button>
     <button data-act="full">⛶ Full (F)</button>
   </div>
 </div>
 <div id="notes"><h4>🎙 Notes</h4><div class="body" id="notesBody"></div></div>
 <div id="overview"></div>
+<div id="flowmap"></div>
 <div id="lightbox"><img id="lbImg" src="" alt=""></div>
 
 <script>
@@ -1504,6 +1614,8 @@ function render(){
   document.getElementById('notesBody').innerHTML=note?note.innerHTML:'<i style="opacity:.5">—</i>';
   if(location.hash!=='#'+(si+1)) history.replaceState(null,'','#'+(si+1));
   document.querySelectorAll('#overview .ov').forEach((o,i)=>o.classList.toggle('cur',i===si));
+  const _cur=slides[si];
+  setFlowActive(document.getElementById('flowmap'),{phase:_cur.dataset.phase||null,steps:_cur.dataset.step?_cur.dataset.step.split(','):null});
 }
 function next(){ if(si<slides.length-1){si++;fi=frags().length;render();} }
 function prev(){ if(si>0){si--;fi=frags().length;render();} }
@@ -1515,7 +1627,8 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
-  else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');document.getElementById('lightbox').classList.remove('open');}
+  else if(e.key==='m'||e.key==='M'){document.getElementById('flowmap').classList.toggle('open');}
+  else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');document.getElementById('flowmap').classList.remove('open');document.getElementById('lightbox').classList.remove('open');}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 // lightbox
@@ -1528,6 +1641,7 @@ document.querySelector('.hud').addEventListener('click',e=>{
   const a=e.target.dataset.act; if(!a)return;
   if(a==='notes')document.getElementById('notes').classList.toggle('open');
   if(a==='overview')document.getElementById('overview').classList.toggle('open');
+  if(a==='flowmap')document.getElementById('flowmap').classList.toggle('open');
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 
@@ -1575,6 +1689,127 @@ slides.forEach(s=>{
   if(!topic||!TCOLOR[topic])return;                 // skip cover & closing slide (no topic)
   const steps=TOPICS.map(([t,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+t+'</span>').join('');
   s.insertAdjacentHTML('afterbegin','<div class="topicbar">'+steps+'</div>');
+});
+
+// ===== combined BMAD + WDS flow — one source of truth for the M overlay + the in-slide map slides =====
+// ROSTER reconciled to BMAD v6.9.0 (current): v6.3.0 retired the Bob (Scrum Master) & Quinn (QA)
+// personas — their workflows are now owned by Amelia (Dev). Do NOT re-add Bob/Quinn here.
+// Mimir is the WDS Builder (not BMB). Slugs corrected: architecture (was create-architecture),
+// ci (ci-setup), nfr (nfr-assess); validate-story is the `validate` intent of create-story.
+// Lanes are by COLOUR; TEA/optional is amber, intentionally NOT the red 'Test Architect' topic.
+const FLOW_LANE={bmad:{cls:'ln-bmad'},wds:{cls:'ln-wds'},tea:{cls:'ln-tea'}};
+// per-node agent emoji (matches the deck's persona avatars) — keeps agents visible on the compact map chips, like the screenshots
+const FLOW_AG={Mary:'📊',John:'📋',Sally:'🎨',Winston:'🏗️',Amelia:'💻',Murat:'🧪',Saga:'🛡️',Freya:'🎨',Mimir:'🛠'};
+const FLOW=[
+  {id:1,name:'ANALYSIS',opt:true,steps:[
+    {id:'document-project',lane:'bmad',label:'document-project',agent:'Mary',module:'brownfield',opt:true},
+    {id:'generate-context',lane:'bmad',label:'generate-context',agent:'Mary'},
+    {id:'brainstorming',lane:'bmad',label:'brainstorming',agent:'Mary',opt:true},
+    {id:'market-research',lane:'bmad',label:'market-research',agent:'Mary',opt:true},
+    {id:'domain-research',lane:'bmad',label:'domain-research',agent:'Mary',opt:true},
+    {id:'technical-research',lane:'bmad',label:'technical-research',agent:'Mary',opt:true},
+    {id:'project-setup',lane:'wds',label:'project-setup',agent:'Saga',module:'routing'},
+    {id:'alignment-signoff',lane:'wds',label:'alignment-sign-off',agent:'Saga',opt:true},
+    {id:'product-brief',lane:'bmad',label:'product-brief',agent:'Mary',orGroup:'p1brief'},
+    {id:'wds-project-brief',lane:'wds',label:'WDS project-brief',agent:'Saga',orGroup:'p1brief'},
+    {id:'trigger-mapping',lane:'wds',label:'trigger-mapping',agent:'Saga',req:true,reqIf:'if WDS'},
+  ]},
+  {id:2,name:'PLANNING',req:true,steps:[
+    {id:'prfaq',lane:'bmad',label:'PRFAQ',agent:'John',opt:true},
+    {id:'prd',lane:'bmad',label:'PRD',agent:'John',req:true,note:'create · update · validate'},
+    {id:'scenarios',lane:'wds',label:'scenarios',agent:'Freya',req:true,reqIf:'if WDS'},
+    {id:'ux',lane:'bmad',label:'UX',agent:'Sally',orGroup:'p2ux'},
+    {id:'wds-ux',lane:'wds',label:'WDS UX design',agent:'Freya',orGroup:'p2ux'},
+  ]},
+  {id:3,name:'SOLUTIONING',req:true,steps:[
+    {id:'architecture',lane:'bmad',label:'architecture',agent:'Winston',req:true},
+    {id:'test-design',lane:'tea',label:'test-design',agent:'Murat',opt:true},
+    {id:'test-framework',lane:'tea',label:'test-framework',agent:'Murat',opt:true},
+    {id:'ci',lane:'tea',label:'ci',agent:'Murat',opt:true},
+    {id:'create-epics',lane:'bmad',label:'create-epics-and-stories',agent:'John',req:true},
+    {id:'check-readiness',lane:'bmad',label:'check-readiness',agent:'Winston',req:true},
+  ]},
+  {id:4,name:'IMPLEMENTATION',steps:[
+    {id:'sprint-planning',lane:'bmad',label:'sprint-planning',agent:'Amelia',req:true,group:'sprint'},
+    {id:'sprint-status',lane:'bmad',label:'sprint-status',agent:'Amelia',group:'sprint'},
+    {id:'epic-test-design',lane:'tea',label:'epic test-design',agent:'Murat',opt:true,group:'sprint'},
+    {id:'create-story',lane:'bmad',label:'create-story',agent:'Amelia',req:true,group:'story'},
+    {id:'validate-story',lane:'bmad',label:'validate-story',agent:'Amelia',note:'create-story · validate',group:'story'},
+    {id:'atdd',lane:'tea',label:'atdd',agent:'Murat',opt:true,group:'story'},
+    {id:'dev-story',lane:'bmad',label:'dev-story',agent:'Amelia',req:true,orGroup:'p4dev',group:'story'},
+    {id:'agentic-development',lane:'wds',label:'agentic-development',agent:'Mimir',orGroup:'p4dev',group:'story'},
+    {id:'asset-generation',lane:'wds',label:'asset-generation',agent:'Freya',opt:true,group:'story'},
+    {id:'design-system',lane:'wds',label:'design-system',agent:'Freya',opt:true,group:'story'},
+    {id:'checkpoint-preview',lane:'bmad',label:'checkpoint-preview',agent:'Amelia',opt:true,group:'story'},
+    {id:'code-review',lane:'bmad',label:'code-review',agent:'Amelia',group:'story'},
+    {id:'qa-e2e',lane:'bmad',label:'QA E2E',agent:'Amelia',note:'not needed if TEA',group:'story'},
+    {id:'automate',lane:'tea',label:'automate',agent:'Murat',group:'gates'},
+    {id:'test-review',lane:'tea',label:'test-review',agent:'Murat',opt:true,group:'gates'},
+    {id:'nfr',lane:'tea',label:'nfr',agent:'Murat',opt:true,group:'gates'},
+    {id:'trace',lane:'tea',label:'trace',agent:'Murat',opt:true,group:'gates'},
+    {id:'retrospective',lane:'bmad',label:'retrospective',agent:'Amelia',group:'loop'},
+    {id:'correct-course',lane:'bmad',label:'correct-course',agent:'Amelia',note:'on scope change',group:'loop'},
+  ]},
+];
+function flowNode(s){
+  const badges=(s.req?'<b class="fb-req" title="Required">★'+(s.reqIf?' '+s.reqIf:'')+'</b>':'')
+    +(s.opt?'<b class="fb-opt">opt</b>':'')+(s.orGroup?'<b class="fb-or">OR</b>':'');
+  const meta=[s.agent,s.module].filter(Boolean).join(' · ');
+  const ag=FLOW_AG[s.agent]||'';
+  return '<div class="fnode '+FLOW_LANE[s.lane].cls+'" data-id="'+s.id+'">'
+    +'<i class="fdot"></i><span class="flabel">'+s.label+'</span>'+badges
+    +(ag?'<span class="fag" title="'+(s.agent||'')+'">'+ag+'</span>':'')
+    +(meta?'<span class="fmeta">'+meta+'</span>':'')
+    +(s.note?'<span class="fnote">'+s.note+'</span>':'')+'</div>';
+}
+function groupP4(steps){
+  const order=['sprint','story','gates','loop'],title={sprint:'Sprint',story:'Story Cycle',gates:'TEA Quality Gates',loop:'Loop'};
+  return order.map(k=>({title:title[k],steps:steps.filter(s=>s.group===k)})).filter(g=>g.steps.length);
+}
+function flowMarkup(mode){
+  const phases=FLOW.map(ph=>{
+    const groups=ph.id===4?groupP4(ph.steps):[{steps:ph.steps}];
+    const phBadge=ph.req?' <i class="fb-req">★</i>':ph.opt?' <i class="fb-opt">opt</i>':'';
+    return '<div class="fphase" data-phase="'+ph.id+'" style="--w:'+ph.steps.length+'">'
+      +'<div class="fph-head"><b>'+ph.id+'</b> '+ph.name+phBadge+'</div>'
+      +groups.map(g=>'<div class="fcluster">'+(g.title?'<div class="fcl-head">'+g.title+'</div>':'')
+        +g.steps.map(flowNode).join('')+'</div>').join('')
+      +'</div>';
+  }).join('');
+  return '<div class="flowmap mode-'+mode+'">'+phases+'</div>'
+    +'<div class="floops mode-'+mode+'"><b>loops</b>'
+    +'<span>readiness gate → No ↺</span><span>more stories? → Yes ↺</span>'
+    +'<span>more epics? → Yes ↺</span><span>correct-course on scope change</span></div>';
+}
+// toggle-only; never re-renders. phase => light a whole phase; steps => spotlight nodes (is-now) and
+// light the phases that contain them; neither => full undimmed flow.
+function setFlowActive(root,opt){
+  if(!root)return; opt=opt||{};
+  const stepSet=opt.steps&&opt.steps.length?new Set(opt.steps):null;
+  const phase=opt.phase!=null&&opt.phase!==''?+opt.phase:null;
+  const full=phase==null&&!stepSet;
+  root.querySelectorAll('.fnode').forEach(n=>n.classList.toggle('is-now',stepSet?stepSet.has(n.dataset.id):false));
+  root.querySelectorAll('.fphase').forEach(p=>{
+    const pn=+p.dataset.phase;
+    const lit=full?null:(phase!=null?pn===phase:!!p.querySelector('.fnode.is-now'));
+    p.classList.toggle('is-lit',lit===true);
+    p.classList.toggle('is-dim',lit===false);
+  });
+}
+// build the M overlay (mirrors the overview shell)
+const fm=document.getElementById('flowmap');
+fm.innerHTML='<div id="fmHead"><div><div class="hl">BMAD + WDS · <b>Combined flow</b></div>'
+  +'<div class="hs">where this slide sits in the method · press M / Esc to close</div></div>'
+  +'<div id="fmLegend"><span style="--c:var(--cyan)"><i></i>BMAD</span>'
+  +'<span style="--c:#C2569C"><i></i>WDS</span><span style="--c:#FF9B2E"><i></i>TEA / optional</span>'
+  +'<span style="--c:#caa300"><i></i>★ required</span><span style="--c:#a23d86"><i></i>OR either/or</span></div></div>'
+  +'<button id="fmClose" aria-label="Close flow map" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
+  +'<div id="fmBody">'+flowMarkup('overlay')+'</div>';
+document.getElementById('fmClose').onclick=()=>fm.classList.remove('open');
+// fill each in-slide map mount, statically lighting its own phase
+document.querySelectorAll('.flowmap-mount').forEach(m=>{
+  m.innerHTML=flowMarkup('slide');
+  setFlowActive(m,{phase:m.dataset.phase});
 });
 
 // init from hash or ?slide=N
