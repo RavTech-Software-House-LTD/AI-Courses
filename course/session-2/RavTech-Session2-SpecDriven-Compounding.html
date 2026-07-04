@@ -836,19 +836,20 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center">
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="dot" style="background:#4a76a8"></span><span class="nm">_bmad/output/brief.md</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="dot" style="background:#4a76a8"></span><span class="nm">_bmad-output/planning-artifacts/briefs/…/brief.md</span></div>
             <div class="body" style="font-size:11.5px;line-height:1.62">
-              <div class="h"># Product Brief: session-timeout &amp; renewal</div>
-              <div style="margin-top:6px"><span class="k">## The problem</span></div>
-              <div>Users abandon sessions mid-form. Telemetry:</div>
-              <div><span class="o">8%</span> of submissions are preceded by session loss.</div>
-              <div style="margin-top:6px"><span class="k">## Constraints</span></div>
-              <div>- Cannot change auth provider (<span class="o">Auth0</span>)</div>
-              <div>- Must work in Safari (no SharedWorker)</div>
-              <div>- Compliance: no server-side draft persistence</div>
-              <div style="margin-top:6px"><span class="k">## Success criteria</span></div>
-              <div>- Form-abandonment drops <span class="a">&gt;= 50%</span></div>
-              <div>- No security regression (pen-test pass)</div>
+              <div class="h"># Product Brief: Personal Habit Tracker</div>
+              <div style="margin-top:6px"><span class="k">## The Problem</span></div>
+              <div>A daily habit lives or dies on follow-through, and…</div>
+              <div>But that only works while the number is trustworthy.…</div>
+              <div style="color:#5b7da8">…</div>
+              <div>- Day boundaries are computed in the user's <span class="o">IANA timezone</span>…</div>
+              <div>- Completing a habit twice on the same day <span class="o">counts once</span>…</div>
+              <div style="color:#5b7da8">…</div>
+              <div><span class="k">**In (MVP fence):**</span></div>
+              <div style="margin-top:6px"><span class="k">## Success Criteria</span></div>
+              <div>- `npm test` green, including the <span class="a">streak edge-case matrix</span>…</div>
+              <div>- Streak state is legible at a glance via icon + color + text…</div>
             </div>
           </div>
           <div>
@@ -858,7 +859,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Analysis</span></div>
-      <div class="notes-src">התוצר בפועל — <code>brief.md</code> לפיצ'ר שלנו. שלושה חלקים: <b>הבעיה</b> (עם טלמטריה — 8% מהשליחות מלוות באובדן סשן), <b>אילוצים</b> (Auth0 קבוע, Safari ללא SharedWorker, ללא שמירת טיוטה בצד שרת), ו<b>קריטריוני הצלחה</b> מדידים (נטישה ↓50%, ללא רגרסיית אבטחה). שימו לב — <b>אין עדיין פתרון</b>. ה-brief הזה הופך לקלט של John ל-PRD בשלב 2. ה-hand-off הוא הארטיפקט.</div>
+      <div class="notes-src">התוצר בפועל — <code>brief.md</code> <b>אמיתי</b> מההרצה שלנו (קטעים מצוטטים, השמטות מסומנות ב-…). שלושה חלקים: <b>הבעיה</b> (רצף שאינו אמין מפסיק להניע — כשל המקור: גבול חצות/אזור-זמן), <b>אילוצים</b> (גבולות יום ב-IANA timezone של המשתמש; השלמה כפולה באותו יום נספרת פעם אחת), <b>גדר ה-MVP</b> ו<b>קריטריוני הצלחה</b> (npm test ירוק כולל מטריצת מקרי-הקצה; מצב הרצף קריא במבט). שימו לב — <b>אין עדיין פתרון</b>. ה-brief הזה הופך לקלט של John ל-PRD בשלב 2. ה-hand-off הוא הארטיפקט.</div>
     </section>
 
     <!-- ════════ PLANNING ════════ -->
