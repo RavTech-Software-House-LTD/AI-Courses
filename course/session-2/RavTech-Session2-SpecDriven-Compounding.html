@@ -1044,28 +1044,29 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Solutioning</span></div>
       <h2 class="s-title">The readiness gate (<code>IR</code>)</h2>
       <div class="s-body">
-        <p class="lead" style="font-size:15.5px;margin-bottom:18px;color:#bcd0e8"><code>bmad-check-implementation-readiness</code> is the checkpoint between planning and building. It returns one verdict — and only <b style="color:#fff">PASS</b> opens the door to implementation.</p>
+        <p class="lead" style="font-size:15.5px;margin-bottom:18px;color:#bcd0e8"><code>bmad-check-implementation-readiness</code> is the checkpoint between planning and building. It audits every artifact and returns a verdict — only <b style="color:#fff">READY</b> opens the door to implementation.</p>
         <!-- gate meter -->
         <div style="max-width:760px;margin:0 auto;width:100%">
           <div style="position:relative;height:54px;border-radius:12px;overflow:hidden;display:flex;border:1px solid #1b3a63">
-            <div style="flex:1;background:rgba(220,75,62,.32);display:flex;align-items:center;justify-content:center;font-weight:800;color:#ff9b90;font-size:14px">❌ FAIL</div>
-            <div style="flex:1;background:rgba(255,170,68,.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#ffd08a;font-size:14px">⚠️ CONCERNS</div>
-            <div style="flex:1;background:rgba(52,216,158,.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7ef0bd;font-size:14px">✅ PASS</div>
+            <div style="flex:1;background:rgba(220,75,62,.32);display:flex;align-items:center;justify-content:center;font-weight:800;color:#ff9b90;font-size:14px">❌ NOT READY</div>
+            <div style="flex:1;background:rgba(255,170,68,.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#ffd08a;font-size:14px">🟡 READY + advisories</div>
+            <div style="flex:1;background:rgba(52,216,158,.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:#7ef0bd;font-size:14px">✅ READY</div>
             <!-- sweeping needle -->
             <div class="anim-needle" style="position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.8);z-index:3"></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7c93b5">
-            <span>missing reqs · undefined deps</span><span>risks noted, proceed w/ care</span><span>complete &amp; consistent</span>
+            <span>critical / major findings</span><span>minor findings — resolve during build</span><span>complete &amp; consistent</span>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px">
-          <div class="card fragment" style="text-align:center"><span class="gate fail">❌ FAIL</span><p style="font-size:13px;margin-top:9px">Go back — the plan has gaps. No code yet.</p></div>
-          <div class="card fragment" style="text-align:center"><span class="gate concerns">⚠️ CONCERNS</span><p style="font-size:13px;margin-top:9px">Proceed deliberately; log the risks.</p></div>
-          <div class="card fragment" style="text-align:center"><span class="gate pass">✅ PASS</span><p style="font-size:13px;margin-top:9px">Cleared for Implementation.</p></div>
+          <div class="card fragment" style="text-align:center"><span class="gate fail">❌ NOT READY</span><p style="font-size:13px;margin-top:9px">Go back — the plan has gaps. No code yet.</p></div>
+          <div class="card fragment" style="text-align:center"><span class="gate concerns">🟡 ADVISORIES</span><p style="font-size:13px;margin-top:9px">Proceed; resolve minors during the build.</p></div>
+          <div class="card fragment" style="text-align:center"><span class="gate pass">✅ READY</span><p style="font-size:13px;margin-top:9px">Cleared for Implementation.</p></div>
         </div>
+        <p class="lead fragment" style="font-size:13.5px;margin-top:16px;text-align:center;color:#bcd0e8">Our run: <b style="color:#7ef0bd">✅ READY</b> — 0 critical · 0 major · 3 minor advisories (e.g. <i>"Story 1.1 is oversized (11 ACs, ~60% of test effort)"</i>).</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Solutioning</span></div>
-      <div class="notes-src"><b>שער המוכנות</b> (<code>IR</code> = <code>bmad-check-implementation-readiness</code>) — נקודת הבקרה בין תכנון לבנייה. מחזיר פסק-דין אחד; רק <b>PASS</b> פותח את הדלת ל-implementation. האנימציה: המחט סורקת FAIL → CONCERNS → PASS. <b>FAIL</b> = חזרה אחורה, יש פערים, אין קוד; <b>CONCERNS</b> = להמשיך בזהירות ולתעד סיכונים; <b>PASS</b> = אישור ל-Implementation. זה מונע "לקפוץ לקוד" עם תכנון חסר.</div>
+      <div class="notes-src"><b>שער המוכנות</b> (<code>IR</code> = <code>bmad-check-implementation-readiness</code>) — נקודת הבקרה בין תכנון לבנייה. סורק את כל הארטיפקטים ומדרג ממצאים: קריטי/מז'ורי (→ <b>NOT READY</b>, חוזרים לתכנון) מול מינורי (→ READY עם advisories, פותרים תוך כדי בנייה). <b>בהרצה שלנו</b>: READY — 0 קריטי, 0 מז'ורי, 3 מינוריים (Story 1.1 גדול מדי; סף NFR-1 לא כומת; ה-test-design עדיין Draft). הדגש לתלמידים: השער מונע "לקפוץ לקוד" עם תכנון חסר — ושימו לב שהוא נתן לנו לעבור עם הערות, לא דרש שלמות.</div>
     </section>
 
     <!-- 27 · WORKED ARCHITECTURE + EPICS -->
