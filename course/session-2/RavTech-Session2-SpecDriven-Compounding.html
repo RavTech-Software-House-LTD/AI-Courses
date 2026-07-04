@@ -925,20 +925,20 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center">
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="dot" style="background:#4a76a8"></span><span class="nm">_bmad/output/prd.md</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="dot" style="background:#4a76a8"></span><span class="nm">_bmad-output/planning-artifacts/prds/…/prd.md</span></div>
             <div class="body" style="font-size:11.5px;line-height:1.6">
-              <div class="h"># PRD: session-timeout &amp; renewal</div>
-              <div style="margin-top:5px"><span class="k">## Requirements (EARS)</span></div>
-              <div>- While a session is active, the system shall</div>
-              <div style="padding-left:10px">refresh the token every <span class="o">5 min</span>.</div>
-              <div>- When within 5 min of expiry, the system</div>
-              <div style="padding-left:10px">shall show a renewal banner.</div>
-              <div>- When renew is clicked, extend by <span class="o">60 min</span>.</div>
-              <div style="margin-top:5px"><span class="k">## Story 1 — Server-side renewal</span> <span class="o">(8 pts)</span></div>
-              <div>Acceptance: POST /auth/renew <span class="a">&lt; 200ms p99</span>;</div>
-              <div style="padding-left:10px">idempotent; each renewal audited.</div>
-              <div style="margin-top:5px"><span class="k">## Out of scope</span></div>
-              <div>- "Remember me" → defer to v2</div>
+              <div class="h"># PRD: Personal Habit Tracker</div>
+              <div style="margin-top:5px"><span class="k">#### FR-12: Day boundaries in the user's IANA Timezone <span class="o">(EARS: ubiquitous)</span></span></div>
+              <div>The system shall compute all day boundaries, "today", and</div>
+              <div style="padding-left:10px">"yesterday" in the <span class="o">IANA Timezone</span>…</div>
+              <div style="margin-top:5px"><span class="k">#### FR-15: At Risk state <span class="o">(EARS: state-driven)</span></span></div>
+              <div>While a Habit has a Completion for yesterday's Local Date but</div>
+              <div style="padding-left:10px">none for today's, the system shall report <span class="a">Streak State At Risk</span>…</div>
+              <div style="margin-top:5px"><span class="k">#### FR-16: Broken state and missed-day reset <span class="o">(EARS: +unwanted)</span></span></div>
+              <div>…If a day is missed, then the system shall <span class="a">never repair,</span></div>
+              <div style="padding-left:10px"><span class="a">adjust, or partially credit</span> the streak…</div>
+              <div style="margin-top:5px"><span class="k">## Non-Functional Requirements</span></div>
+              <div>- <span class="k">NFR-5 Determinism:</span> …pure function with an <span class="o">injectable clock</span>…</div>
             </div>
           </div>
           <div>
@@ -948,7 +948,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Planning</span></div>
-      <div class="notes-src">התוצר — <code>prd.md</code>. הדרישות ב-<b>EARS</b> (While active → refresh /5min; When 5min to expiry → banner; When renew → +60min), <b>stories</b> עם קריטריוני קבלה מדידים (POST /auth/renew &lt;200ms p99, אידמפוטנטי, מתועד), ו-<b>Out of scope</b> מפורש (Remember me → v2) שגודר feature-creep. דרישות לא-פונקציונליות (ביצועים, אבטחה, p99) שייכות גם הן כאן — הן מניעות את הארכיטקטורה בשלב הבא.</div>
+      <div class="notes-src">התוצר — <code>prd.md</code> <b>אמיתי</b> (23 דרישות FR, כל אחת מתויגת בתבנית EARS שלה). בשקף: FR-12 (גבולות יום ב-IANA Timezone — ubiquitous), FR-15 (מצב At Risk — state-driven), FR-16 (איפוס יום-שהוחמץ — unwanted-behavior: "never repair, adjust, or partially credit"), ו-NFR-5 (דטרמיניזם — פונקציה טהורה עם שעון מוזרק). ה-PRD גם מנהל <b>שאלות פתוחות</b> עם בעלים (OQ-2/OQ-3 → UX, OQ-1 → ארכיטקטורה). דרישות לא-פונקציונליות מניעות את הארכיטקטורה בשלב הבא.</div>
     </section>
 
     <!-- 23 · DOCUMENT SHARDING [ANIMATION 2] -->
