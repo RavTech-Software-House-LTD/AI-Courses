@@ -1075,38 +1075,39 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">ARCHITECTURE-SPINE.md</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">architecture/…/ARCHITECTURE-SPINE.md</span></div>
             <div class="body" style="font-size:11px;line-height:1.6">
-              <div class="h"># Architecture: session timeout</div>
-              <div style="margin-top:4px"><span class="k">## Backend</span></div>
-              <div>- POST /auth/renew on existing FastAPI</div>
-              <div>- Redis <span class="o">SETEX</span> + idempotency-key header</div>
-              <div>- audit via existing <span class="o">audit_logger</span></div>
-              <div style="margin-top:4px"><span class="k">## Frontend</span></div>
-              <div>- <span class="o">useSessionTimer()</span> React hook</div>
-              <div>- reuse existing &lt;Toast&gt; for the banner</div>
-              <div style="margin-top:4px"><span class="k">## Risks</span></div>
-              <div>- two tabs renew at once → idempotent token</div>
+              <div style="margin-top:2px"><span class="k">### AD-1 — Fixed stack and monorepo fence</span> <span class="o">[ADOPTED]</span></div>
+              <div>- <span class="k">Rule:</span> React + Vite (Vitest) in <span class="o">web/</span>; Node.js + Express</div>
+              <div style="padding-left:10px">JSON API in <span class="o">api/</span>; SQLite via better-sqlite3, …</div>
+              <div style="margin-top:4px"><span class="k">### AD-3 — Deterministic streak signature</span> <span class="o">[ADOPTED]</span></div>
+              <div>- <span class="k">Rule:</span> Exactly one canonical streak implementation:</div>
+              <div style="padding-left:10px"><span class="a">computeStreak(completionDates, timezone, now)</span> …</div>
+              <div style="margin-top:4px"><span class="k">### AD-5 — Completions are immutable date facts</span></div>
+              <div>- <span class="k">Rule:</span> A Completion is the pair <span class="o">(habit_id, local_date)</span> …</div>
+              <div style="margin-top:4px"><span class="k">### AD-13 — TypeScript strict; types cross the</span></div>
+              <div><span class="k">boundary, runtime never does</span></div>
             </div>
           </div>
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">prd/epic-1.md</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">planning-artifacts/epics.md</span></div>
             <div class="body" style="font-size:11px;line-height:1.6">
-              <div class="h"># Epic 1: Server-side renewal</div>
-              <div style="margin-top:4px"><span class="k">## Story 1.1</span> — POST /auth/renew</div>
-              <div>idempotent · &lt;200ms p99 · audited</div>
-              <div style="margin-top:4px"><span class="k">## Story 1.2</span> — extend /auth/status</div>
-              <div>add <span class="o">seconds_until_expiry</span></div>
-              <div style="margin-top:4px"><span class="k">## Story 1.3</span> — useSessionTimer hook</div>
-              <div>fires banner at 5-min mark</div>
-              <div style="margin-top:4px"><span class="k">## Story 1.4</span> — wire &lt;RenewalBanner&gt;</div>
+              <div class="h">### Epic 1: Trustworthy Daily Habit Tracking (MVP)</div>
+              <div style="margin-top:4px"><span class="k">### Story 1.1:</span> Streak Core Vertical Slice</div>
+              <div style="padding-left:10px">with <span class="o">Project Scaffold</span> <span class="a">← Amelia implements this one</span></div>
+              <div style="margin-top:4px"><span class="k">### Story 1.2:</span> Manage Habits on the Daily List</div>
+              <div style="margin-top:4px"><span class="k">### Story 1.3:</span> One-Tap Check-in and Undo</div>
+              <div style="margin-top:4px"><span class="k">### Story 1.4:</span> Streak States You Can Read</div>
+              <div style="padding-left:10px">at a Glance</div>
+              <div style="margin-top:6px;color:#5b7da8">1 epic · 4 stories — deliberately unpadded:</div>
+              <div style="color:#5b7da8">one screen, five routes, two tables.</div>
             </div>
           </div>
         </div>
-        <p class="lead fragment" style="font-size:14px;margin-top:14px;text-align:center">Architecture reuses what exists (FastAPI, Redis, <code>&lt;Toast&gt;</code>); epics slice into atomic stories. <b>IR → PASS.</b> Now Amelia builds.</p>
+        <p class="lead fragment" style="font-size:14px;margin-top:14px;text-align:center">Numbered <b>architecture decisions</b> (AD-1…AD-17) stories can cite; epics slice into atomic stories. <b>IR → READY</b> (0 critical · 0 major · 3 minor). Now Amelia builds.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Solutioning</span></div>
-      <div class="notes-src">התוצרים: <code>ARCHITECTURE-SPINE.md</code> (backend: POST /auth/renew על FastAPI קיים, Redis SETEX + idempotency-key, audit קיים; frontend: hook + reuse &lt;Toast&gt;; risks: שתי טאבים מחדשים יחד → טוקן אידמפוטנטי) ו-<code>epic-1.md</code> (Stories 1.1–1.4). שימו לב — הארכיטקטורה <b>משתמשת מחדש</b> במה שקיים; האפיקים נחתכים ל-stories אטומיים. <b>IR → PASS</b>. עכשיו Amelia בונה.</div>
+      <div class="notes-src">התוצרים האמיתיים: <code>ARCHITECTURE-SPINE.md</code> — החלטות ממוספרות [ADOPTED]: AD-1 (סטאק קבוע: React+Vite ב-web/, Express ב-api/, better-sqlite3), AD-3 (חתימה דטרמיניסטית אחת: computeStreak(dates, timezone, now) — פונקציה טהורה), AD-5 (Completion = זוג בלתי-משתנה (habit_id, local_date)), AD-13 (TypeScript strict). ו-<code>epics.md</code> — אפיק אחד, 4 סיפורים, במכוון ללא ריפוד ("מסך אחד, חמישה ראוטים, שתי טבלאות"). Story 1.1 = פרוסת הרצפים + השלד — זה מה ש-Amelia תממש. <b>IR → READY</b> (0 קריטי · 0 מז'ורי · 3 מינוריים). עכשיו Amelia בונה.</div>
     </section>
 
     <!-- ════════ IMPLEMENTATION ════════ -->
