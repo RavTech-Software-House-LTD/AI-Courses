@@ -1158,21 +1158,22 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
             <div class="card fragment" style="padding:13px 16px;border-left:4px solid var(--cyan)"><span style="color:var(--text-soft);font-size:14px">It's a real file in your repo — diff it, review it in PRs, and you always know exactly where the agent is.</span></div>
           </div>
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">sprint-status.yaml</span></div>
-            <div class="body" style="font-size:11.5px;line-height:1.7">
-              <div><span class="k">sprint:</span> 1</div>
-              <div><span class="k">epic:</span> "Server-side renewal"</div>
-              <div><span class="k">stories:</span></div>
-              <div style="padding-left:12px">- id: 1.1 &nbsp;<span class="a">status: done</span></div>
-              <div style="padding-left:12px">- id: 1.2 &nbsp;<span class="o">status: in_progress</span></div>
-              <div style="padding-left:12px">- id: 1.3 &nbsp;<span class="d">status: todo</span></div>
-              <div style="padding-left:12px">- id: 1.4 &nbsp;<span class="d">status: todo</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">implementation-artifacts/sprint-status.yaml</span></div>
+            <div class="body" style="font-size:11px;line-height:1.7">
+              <div><span class="k">development_status:</span></div>
+              <div style="padding-left:12px"><span class="k">epic-1:</span> <span class="o">in-progress</span></div>
+              <div style="padding-left:12px"><span class="k">1-1-streak-core-vertical-slice-with-project-scaffold:</span></div>
+              <div style="padding-left:24px"><span class="a">review</span></div>
+              <div style="padding-left:12px"><span class="k">1-2-manage-habits-on-the-daily-list:</span> <span class="d">backlog</span></div>
+              <div style="padding-left:12px"><span class="k">1-3-one-tap-check-in-and-undo:</span> <span class="d">backlog</span></div>
+              <div style="padding-left:12px"><span class="k">1-4-streak-states-you-can-read-at-a-glance:</span> <span class="d">backlog</span></div>
+              <div style="padding-left:12px"><span class="k">epic-1-retrospective:</span> <span class="d">optional</span></div>
             </div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Implementation</span></div>
-      <div class="notes-src"><b>Sprint planning</b>: <code>SP → bmad-sprint-planning</code> רץ פעם אחת לספרינט וכותב <code>sprint-status.yaml</code> — ה<b>דופק</b> של הפרויקט. כל workflow מאוחר קורא ומעדכן אותו כדי לדעת מה נעשה / בתהליך / חסום. זה <b>קובץ אמיתי</b> בריפו — אפשר לעשות לו diff, לסקור ב-PR, ותמיד לדעת בדיוק איפה האג'נט. בדוגמה: story 1.1 done, 1.2 in_progress, 1.3–1.4 todo.</div>
+      <div class="notes-src"><b>Sprint planning</b>: <code>SP → bmad-sprint-planning</code> רץ פעם אחת לספרינט וכותב <code>sprint-status.yaml</code> — ה<b>דופק</b> של הפרויקט. כל workflow מאוחר קורא ומעדכן אותו כדי לדעת מה נעשה / בתהליך / חסום. זה <b>קובץ אמיתי</b> בריפו — אפשר לעשות לו diff, לסקור ב-PR, ותמיד לדעת בדיוק איפה האג'נט. בשקף: הקובץ <b>האמיתי</b> מההרצה — story 1.1 (פרוסת הרצפים) ב-<b>review</b> אחרי ש-Amelia סיימה, 1.2–1.4 ב-backlog. שימו לב למחזור הסטטוסים של v6: backlog → ready-for-dev → in-progress → review → done.</div>
     </section>
 
     <!-- 30 · THE PER-STORY LOOP [ANIMATION 4] -->
@@ -1212,20 +1213,21 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center">
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">stories/story-1.1.md</span></div>
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="nm">1-1-streak-core-vertical-slice-with-project-scaffold.md</span></div>
             <div class="body" style="font-size:11px;line-height:1.55">
-              <div class="h"># Story 1.1: POST /auth/renew</div>
+              <div class="h"># Story 1.1: Streak Core Vertical Slice with Project Scaffold</div>
+              <div><span class="k">Status:</span> <span class="a">review</span></div>
               <div style="margin-top:4px"><span class="k">## Story</span></div>
-              <div>As a logged-in user, I want my session</div>
-              <div>extended on activity, so I don't lose work.</div>
-              <div style="margin-top:4px"><span class="k">## Acceptance criteria</span></div>
-              <div>- &lt; 200ms p99 · idempotent (2 = 1 extension)</div>
-              <div>- each renewal written to audit log</div>
-              <div style="margin-top:4px"><span class="k">## Architecture context</span> <span class="d">(inlined)</span></div>
-              <div>Redis SETEX, idempotency-key header,</div>
-              <div>existing audit_logger — see SPINE §Backend</div>
-              <div style="margin-top:4px"><span class="k">## Tasks</span></div>
-              <div>[ ] endpoint [ ] idempotency [ ] tests</div>
+              <div>As a habit tracker user,</div>
+              <div>I want to mark a habit done today via the API and read back</div>
+              <div style="padding-left:10px">a correct Current Streak,…</div>
+              <div style="margin-top:4px"><span class="k">## Acceptance Criteria</span></div>
+              <div><span class="k">### AC 1.1.3</span> — computeStreak(completionDates, <span class="o">timezone, now</span>)…</div>
+              <div><span class="k">### AC 1.1.9</span> — Two-date window and <span class="o">timezone validation</span></div>
+              <div style="margin-top:4px"><span class="k">## Tasks / Subtasks</span></div>
+              <div><span class="a">[x]</span> 1.1 Create root package.json with "workspaces"…</div>
+              <div><span class="a">[x]</span> 1.2 Create api/package.json … <span class="o">better-sqlite3@12.6</span>…</div>
+              <div style="margin-top:4px"><span class="k">## Dev Agent Record</span> <span class="d">· 68 tests passing</span></div>
             </div>
           </div>
           <div>
@@ -1235,7 +1237,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Implementation</span></div>
-      <div class="notes-src">אנטומיה של קובץ <code>story-*.md</code> — <b>עצמאי</b>: ה-user story (As a / I want / So that), קריטריוני קבלה (&lt;200ms p99, אידמפוטנטי, מתועד), <b>הקשר ארכיטקטורה משובץ פנימה</b> (Redis SETEX, idempotency-key, audit_logger — הפניה ל-SPINE), ורשימת tasks. זו הנדסת הקשר פרוגרסיבית: אג'נט הפיתוח פותח קובץ אחד ויש לו <b>כל מה שצריך</b> — ולא יותר.</div>
+      <div class="notes-src">אנטומיה של קובץ ה-story <b>האמיתי</b> (שם הקובץ = slug מלא, לא story-1.1.md): Status בראש (review — כך sprint-status יודע), ה-user story (As a / I want / So that), 11 קריטריוני קבלה בפורמט Given/When/Then (AC 1.1.3 = הפונקציה הטהורה computeStreak; AC 1.1.9 = ולידציית timezone וחלון שני-תאריכים), רשימת tasks עם צ'קבוקסים ש-Amelia סימנה תוך כדי עבודה, ו-<b>Dev Agent Record</b> (68 בדיקות עוברות). זו הנדסת הקשר פרוגרסיבית: אג'נט הפיתוח פותח קובץ אחד ויש לו <b>כל מה שצריך</b> — ולא יותר.</div>
     </section>
 
     <!-- 32 · QUICK FLOW SHORTCUT -->
