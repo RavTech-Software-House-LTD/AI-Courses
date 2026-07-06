@@ -1,0 +1,38 @@
+# demo-billing-api
+
+A deliberately small **multi-tenant SaaS billing API** (FastAPI) used as the live
+demo project for the RavTech course *Agentic Engineering with Claude Code*. It
+mirrors the running example in the Session-1 slides so each demo *is* the slide,
+made real.
+
+> **README vs CLAUDE.md (slide 29):** this file explains *what* the project is, for
+> humans. [`CLAUDE.md`](CLAUDE.md) prescribes *how* the agent should work here, and
+> is the file Claude loads every turn.
+
+## What's inside
+- `src/auth.py` — `validateToken()`, called from five other modules
+  (`middleware`, `api/users`, `billing`, `admin`, `webhooks`). That fan-out is the
+  slide-24 "missed callers" example.
+- `src/db.py`, `src/cache.py` — import hubs ("god nodes") for the Graphify demo.
+- `.claude/` — the real point of the project: a full context-engineering layer
+  (`CLAUDE.md`, always-on + path-scoped rules, a skill, a custom agent, a command,
+  `settings.json`, `.mcp.json`) plus a nested `src/billing/CLAUDE.md`.
+
+## Run it
+```bash
+uv sync
+uv run uvicorn src.main:app --reload   # then open http://127.0.0.1:8000/docs
+```
+
+## Demos
+- [`DEMOS.md`](DEMOS.md) — per-concept live scripts for everything reproducible on
+  this small repo (prompt engineering, Plan Mode, `/context`, rules, skills, MCP,
+  subagents, `/compact`).
+- [`SCALE-DEMOS.md`](SCALE-DEMOS.md) — the two demos that need a *large* repo:
+  slide-24 missed-callers (narrated) and Graphify (live, on a big OSS checkout).
+
+## Growth across the course (not built yet)
+- **S2 (spec-driven):** add a feature (e.g. coupons) from a written spec.
+- **S3 (MCP / skills / plugins):** flesh out the MCP server + project skills.
+- **S4 (harness / governance):** add tests, CI, pre-commit hooks — money code needs them.
+- **S5 (workflows / agent teams):** parallel work across auth / billing / admin / webhooks.

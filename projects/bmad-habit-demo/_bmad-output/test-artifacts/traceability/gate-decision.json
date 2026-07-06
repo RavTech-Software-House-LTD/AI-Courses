@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "evaluated_at": "2026-07-05T00:00:00.000Z",
+  "repo": "bmad-habit-demo",
+  "target": {
+    "type": "story",
+    "id": "1.1",
+    "label": "Story 1.1 — Streak Core Vertical Slice with Project Scaffold"
+  },
+  "collection_status": "COLLECTED",
+  "gate_basis": "priority_thresholds",
+  "gate_status": "CONCERNS",
+  "rationale": "P0 coverage is 100% and overall coverage is 97% (minimum: 80%), but P1 coverage is 89% (target: 90%). The single partially-covered P1 scenario (1.1-UNIT-018: 1,000+ consecutive dates with sane duration) is missing its stress/duration assertion. Risk R13 scores 2 (probability 1 × impact 2) — lowest in the risk register. Resolution: add one 15-minute test to streak.test.ts to reach PASS.",
+  "p0_status": "MET",
+  "p1_status": "PARTIAL",
+  "overall_status": "MET",
+  "critical_open": 0,
+  "gap_detail": {
+    "scenario_id": "1.1-UNIT-018",
+    "description": "1,000+ consecutive dates: correct length, sane duration",
+    "coverage": "PARTIAL",
+    "risk_id": "R13",
+    "risk_score": 2,
+    "missing": "Stress test with >=1,000 consecutive YYYY-MM-DD strings asserting length and sub-50ms execution",
+    "effort_to_fix": "~15 minutes"
+  },
+  "links": {
+    "trace_report_path": "_bmad-output/test-artifacts/traceability/traceability-matrix.md",
+    "e2e_summary_path": "_bmad-output/test-artifacts/traceability/e2e-trace-summary.json"
+  }
+}

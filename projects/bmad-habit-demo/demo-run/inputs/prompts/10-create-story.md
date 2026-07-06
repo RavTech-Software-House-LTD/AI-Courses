@@ -1,0 +1,3 @@
+Use the bmad-create-story skill. Run fully autonomously: this is a non-interactive runner — whenever the workflow presents a menu, elicitation option, or confirmation, choose the recommended/default option and continue; never wait for user input.
+
+Create the story file for Story 1.1 — the streaks vertical slice including the minimal project scaffold — as defined in the epics document and tracked in sprint-status.yaml (discover exact paths under _bmad-output/). Pull acceptance criteria from the PRD's streak requirements (timezone day-boundary, missed-day reset, at-risk state, same-day idempotency) and the architectural constraints (npm workspaces api/+web/, injectable clock, better-sqlite3), plus the Epic-1 test design from _bmad-output/test-artifacts/.

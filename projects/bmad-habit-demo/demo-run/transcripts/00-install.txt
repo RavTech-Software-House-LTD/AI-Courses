@@ -1,0 +1,173 @@
+^D\[1G[0K|[1G[0K│ [33m╭[39m[33m─[39mUpdate Available[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m╮[39m
+│ [33m│[39m  You are using version 6.9.0 but 6.10.0 is available.                                                              [33m│[39m
+│ [33m│[39m                                                                                                                    [33m│[39m
+│ [33m│[39m  To update, exit and first run:                                                                                    [33m│[39m
+│ [33m│[39m    npm cache clean --force && npx bmad-method@latest install                                                       [33m│[39m
+│ [33m╰[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m─[39m[33m╯[39m
+│ [34m╭[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m╮[39m
+│ [34m│[39m           [34m ██████╗ ███╗   ███╗ █████╗ ██████╗     ███╗   ███╗███████╗████████╗██╗  ██╗ ██████╗ ██████╗ ™[39m           [34m│[39m
+│ [34m│[39m            [34m██╔══██╗████╗ ████║██╔══██╗██╔══██╗    ████╗ ████║██╔════╝╚══██╔══╝██║  ██║██╔═══██╗██╔══██╗[39m            [34m│[39m
+│ [34m│[39m            [34m██████╔╝██╔████╔██║███████║██║  ██║    ██╔████╔██║█████╗     ██║   ███████║██║   ██║██║  ██║[39m            [34m│[39m
+│ [34m│[39m            [34m██╔══██╗██║╚██╔╝██║██╔══██║██║  ██║    ██║╚██╔╝██║██╔══╝     ██║   ██╔══██║██║   ██║██║  ██║[39m            [34m│[39m
+│ [34m│[39m            [34m██████╔╝██║ ╚═╝ ██║██║  ██║██████╔╝    ██║ ╚═╝ ██║███████╗   ██║   ██║  ██║╚██████╔╝██████╔╝[39m            [34m│[39m
+│ [34m│[39m            [34m╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚═════╝     ╚═╝     ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ [39m            [34m│[39m
+│ [34m│[39m                                          [37m    Build More, Architect Dreams                                          [34m│[39m
+│ [34m│[39m                                                      © BMad Code[39m                                                   [34m│[39m
+│ [34m╰[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m─[39m[34m╯[39m
+│
+●  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│  Agile AI-Driven Development. Powered by BMad Core and a growing module ecosystem.
+│  Install official and community modules during setup to customize your experience.
+│
+│  🌟 100% free. 100% open source. Always.
+│     No paywalls. No gated content. Knowledge shared, not sold.
+│
+│  🐍 HEADS UP: uv (https://docs.astral.sh/uv/) is becoming the de facto standard
+│     for running the Python scripts BMAD workflows rely on (`uv run <script>`).
+│     If it's not set up yet, ask your AI agent to "install and set up uv for me".
+│
+│  🌐 CONNECT:
+│    Website:   https://bmadcode.com/
+│    Discord:   https://discord.gg/gk8jAdXWmj
+│    YouTube:   https://www.youtube.com/@BMadCode
+│    X:         https://x.com/BMadCode
+│    Facebook:  https://facebook.com/@BMadCode
+│
+│  ⭐ SUPPORT THE PROJECT:
+│    Star us:   https://github.com/bmad-code-org/BMAD-METHOD/
+│    Donate:    https://buymeacoffee.com/bmad
+│    Corporate sponsorship and speaking inquiries: contact@bmadcode.com
+│
+│  Docs, blog, and latest updates: https://bmadcode.com/
+│
+│  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│
+◆  uv 0.11.26 detected — ready to run BMAD's Python-powered scripts via `uv run`.
+│
+●  Using directory from command-line: /Users/netanele/repos/bmad-habit-demo
+│
+●  Using modules from command-line: bmm, tea
+│
+●  Using tools from command-line: claude-code
+│
+│  Selected tools:
+│    • Claude Code ⭐
+│
+●  Using default configuration (--yes flag)
+│
+●  Using default configuration for BMM Module
+│
+●  Using default configuration for Test Architect: quality strategy, automation, and release gates
+│
+●  [1mStack Auto-Detection:[22m
+│
+●  [1mTEA will detect your project type from manifest files:[22m
+│
+│  [2m  - Frontend: package.json with react/vue/angular, playwright.config.*, vite.config.*[22m
+│
+│  [2m  - Backend: pyproject.toml, pom.xml, go.mod, *.csproj, Gemfile, Cargo.toml[22m
+│
+│  [2m  - Full-stack: both frontend and backend indicators present[22m
+│
+│  [2m  Existing installations without test_stack_type default to "auto" (detects frontend).[22m
+│
+│
+│
+●  [1mCI Platform Auto-Detection:[22m
+│
+●  [1mTEA will detect your CI platform from repository files:[22m
+│
+│  [2m  - GitHub Actions: .github/workflows/[22m
+│
+│  [2m  - GitLab CI: .gitlab-ci.yml[22m
+│
+│  [2m  - Jenkins: Jenkinsfile[22m
+│
+│  [2m  - Azure DevOps: azure-pipelines.yml[22m
+│
+│  [2m  - Harness: .harness/[22m
+│
+│  [2m  - CircleCI: .circleci/config.yml[22m
+│
+│  [2m  Existing installations without ci_platform default to "auto".[22m
+│
+│
+│
+●  [1mPlaywright CLI Setup:[22m
+│
+│  [2m  npm install -g @playwright/cli@latest[22m
+│
+│  [2m  playwright-cli install --skills    # Run from project root[22m
+│
+│  [2m  Node.js 18+ required.[22m
+│
+│  [2m  [22m
+│
+●  [1mPlaywright MCP Setup (two servers):[22m
+│
+│  [2m  1. playwright    — npx @playwright/mcp@latest[22m
+│
+│  [2m  2. playwright-test — npx playwright run-test-mcp-server[22m
+│
+│  [2m  Configure both MCP servers in your IDE settings.[22m
+│
+│  [2m  See: https://github.com/microsoft/playwright-mcp[22m
+│
+│
+│
+●  [1mExecution Mode (Auto):[22m
+│
+│  [2m  TEA probes runtime capabilities at orchestration steps.[22m
+│
+●  [1mSelection order:[22m
+│
+│  [2m  1. agent-team (if supported)[22m
+│
+│  [2m  2. subagent (if supported)[22m
+│
+│  [2m  3. sequential (fallback)[22m
+│
+│  [2m  This keeps behavior portable across Codex, Claude Code, and other runtimes.[22m
+[?25l│
+◇  Shared scripts installed
+[?25h[?25l│
+◒  Installing tea[1G[J◐  Installing tea[1G[J◇  3 module(s) installed
+[?25h[?25l│
+◇  Module directories created
+[?25h│
+│  [33mCreated directories:
+│    planning artifacts: _bmad-output/planning-artifacts
+│    implementation artifacts: _bmad-output/implementation-artifacts
+│    project knowledge: docs
+│    test artifacts: _bmad-output/test-artifacts[39m
+[?25l│
+◇  Configurations generated
+[?25h│
+●  Setting up claude-code...
+│
+◆  claude-code configured: 56 skills → .claude/skills
+│ [32m╭[39m[32m─[39mBMAD is ready to use![32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m╮[39m
+│ [32m│[39m    [32m✓[39m  Shared scripts                                                                                               [32m│[39m
+│ [32m│[39m    [32m✓[39m  BMad Core Module (v6.9.0, installed)                                                                         [32m│[39m
+│ [32m│[39m    [32m✓[39m  BMad Method (v6.9.0, installed)                                                                              [32m│[39m
+│ [32m│[39m    [32m✓[39m  Test Architect (v1.19.0, installed)                                                                          [32m│[39m
+│ [32m│[39m    [32m✓[39m  Module directories                                                                                           [32m│[39m
+│ [32m│[39m    [32m✓[39m  Configurations (generated)                                                                                   [32m│[39m
+│ [32m│[39m    [32m✓[39m  Help catalog                                                                                                 [32m│[39m
+│ [32m│[39m    [32m✓[39m  claude-code (56 skills → .claude/skills)                                                                     [32m│[39m
+│ [32m│[39m                                                                                                                    [32m│[39m
+│ [32m│[39m    Installed to: /Users/netanele/repos/bmad-habit-demo/_bmad                                                       [32m│[39m
+│ [32m│[39m                                                                                                                    [32m│[39m
+│ [32m│[39m    Get started:                                                                                                    [32m│[39m
+│ [32m│[39m      1. Launch your AI agent from your project folder                                                              [32m│[39m
+│ [32m│[39m      2. Not sure what to do? Invoke the [36mbmad-help[39m skill and ask it what to do!                                     [32m│[39m
+│ [32m│[39m                                                                                                                    [32m│[39m
+│ [32m│[39m      [36mTip:[39m BMAD workflows increasingly run Python scripts via [36muv run[39m — uv is                                        [32m│[39m
+│ [32m│[39m      becoming the de facto standard. If you don't have it yet, ask your agent to set it up.                        [32m│[39m
+│ [32m│[39m                                                                                                                    [32m│[39m
+│ [32m│[39m      Blog, Docs and Guides: [34mhttps://bmadcode.com/[39m                                                                  [32m│[39m
+│ [32m│[39m      Community: [34mhttps://discord.gg/gk8jAdXWmj[39m                                                                      [32m│[39m
+│ [32m╰[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m─[39m[32m╯[39m
+\[1G[0K

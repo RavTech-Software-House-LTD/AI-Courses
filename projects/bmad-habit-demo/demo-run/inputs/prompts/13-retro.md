@@ -1,0 +1,3 @@
+Use the bmad-retrospective skill. Run fully autonomously: this is a non-interactive runner — whenever the workflow presents a menu, elicitation option, or confirmation, choose the recommended/default option and continue; never wait for user input.
+
+Run the retrospective for the first implementation increment of bmad-habit-demo: Story 1.1 (streaks vertical slice) is implemented and gated. Inputs to discover under _bmad-output/: sprint-status.yaml, the Story 1.1 file (Dev Agent Record included), and the quality-gate/traceability output. Capture lessons that should feed the next stories (what worked in the story shaping, what the gate flagged, what to codify for future runs).

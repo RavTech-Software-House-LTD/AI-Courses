@@ -1,0 +1,31 @@
+{
+  "model": "opus",
+  "effortLevel": "high",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(uv run *)",
+      "Bash(uv sync)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'edited a file - reminder: money is Decimal, never float (see CLAUDE.md)'"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {},
+  "env": {
+    "DEMO_BILLING_ENV": "local"
+  }
+}
