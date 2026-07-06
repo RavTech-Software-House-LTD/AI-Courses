@@ -1484,7 +1484,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-head"><span class="s-kicker">Compounding</span></div>
       <h2 class="s-title">PLAN → DELEGATE → ASSESS → CODIFY</h2>
       <div class="s-body">
-        <p class="lead" style="font-size:15px;margin-bottom:16px;color:#bcd0e8">The loop is the unit of improvement — each pass starts the next session smarter. Watch the lit step travel, and the quality bar ratchet up with every cycle.</p>
+        <p class="lead" style="font-size:15px;margin-bottom:16px;color:#bcd0e8">The loop is the unit of improvement — and you just ran a full turn of it today. Each pass starts the next session smarter; watch the quality bar ratchet up with every cycle.</p>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px">
           <div class="lit-node" style="--lit:#5AA6F0;--dim:#0e2748;animation:litstep 5s linear infinite;animation-delay:0s;border:1px solid #1b3a63;border-radius:14px;padding:16px 18px;text-align:center;min-width:158px">
             <div style="font-size:22px">🧭</div><div style="font-weight:800;font-size:15px;margin-top:4px">PLAN</div><div style="font-size:11px;color:#9ab3d4;margin-top:2px">Plan Mode · spec · BMAD</div>
@@ -1502,7 +1502,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
             <div style="font-size:22px">📝</div><div style="font-weight:800;font-size:15px;margin-top:4px">CODIFY</div><div style="font-size:11px;color:#9ab3d4;margin-top:2px">CLAUDE.md · Skills · rules</div>
           </div>
         </div>
-        <div style="text-align:center;margin-top:8px;color:#7fd9ff;font-weight:700;font-size:12.5px">↺ &nbsp;each loop feeds the next</div>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:#9ab3d4;line-height:1.5">Today's run <em>was</em> one turn of this loop: <b style="color:#cfe4ff">PLAN</b> = the 4 phases &amp; spec · <b style="color:#cfe4ff">DELEGATE</b> = the 6 BMM agents · <b style="color:#cfe4ff">ASSESS</b> = the TEA gates · <b style="color:#cfe4ff">CODIFY</b> = retro → next-story Dev Notes</div>
+        <div style="text-align:center;margin-top:9px;color:#7fd9ff;font-weight:700;font-size:12.5px">↺ &nbsp;each loop feeds the next</div>
         <!-- ratchet quality bar -->
         <div style="max-width:620px;width:100%;margin:18px auto 0">
           <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#7c93b5;margin-bottom:5px"><span>session quality</span><span>over loops →</span></div>
@@ -1512,27 +1513,10 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Compounding</span></div>
-      <div class="notes-src"><b>הלולאה: PLAN → DELEGATE → ASSESS → CODIFY</b> (אנימציה). הלולאה היא יחידת השיפור — כל מעבר מתחיל את הסשן הבא חכם יותר. <b>PLAN</b> (Plan Mode/spec/BMAD), <b>DELEGATE</b> (אג'נטים/Task tool/מקבילי), <b>ASSESS</b> (בדיקות/סקירה/שערים), <b>CODIFY</b> (CLAUDE.md/Skills/hooks). הצעד המואר נע; פס האיכות מטפס כל מחזור. ↺ כל לולאה מזינה את הבאה.</div>
+      <div class="notes-src"><b>הלולאה: PLAN → DELEGATE → ASSESS → CODIFY</b> (אנימציה). הלולאה היא יחידת השיפור — כל מעבר מתחיל את הסשן הבא חכם יותר. <b>נקודת החיבור:</b> את כל הסבב הזה כבר הרצנו היום — <b>PLAN</b> = ארבעת השלבים והמפרט, <b>DELEGATE</b> = ששת אג'נטי BMM, <b>ASSESS</b> = שערי TEA, <b>CODIFY</b> = הרטרו של epic-1. השלבים: <b>PLAN</b> (Plan Mode/spec/BMAD), <b>DELEGATE</b> (אג'נטים/Task tool/מקבילי), <b>ASSESS</b> (בדיקות/סקירה/שערים), <b>CODIFY</b> (CLAUDE.md/Skills/hooks). הצעד המואר נע; פס האיכות מטפס כל מחזור. ↺ כל לולאה מזינה את הבאה.</div>
     </section>
 
-    <!-- 43 · HOW BMAD COMPOUNDS -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Compounding</span></div>
-      <h2 class="s-title">How BMAD compounds</h2>
-      <div class="s-body">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px">🏗 BMB — build your own leverage</div><p style="font-size:14px"><code>create-agent</code> · <code>create-workflow</code> · <code>create-module</code> — turn a rough idea into a reusable agent skill. Each one stacks on the installed base.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px">🧩 Modules &amp; expansion packs</div><p style="font-size:14px">v4 "expansion packs" are now <b>modules</b>; a module can declare itself an expansion of a parent — literal modular composition.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px">🎚 <code>customize.toml</code> layering</div><p style="font-size:14px">Re-skin an agent's persona, name &amp; language (base → team → user) <b>without forking</b> the module.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px">🔁 Retrospectives + context</div><p style="font-size:14px">The epic retrospective captures lessons that feed the next stories. Ours produced real ones: <em>"add the missing stress test (~15 min → gate flips to PASS)"</em>, <em>"codify the Express 5 <code>unknown</code>-param pattern into the dev template"</em>.</p></div>
-        </div>
-        <p class="lead fragment" style="font-size:14.5px;margin-top:16px;text-align:center"><b>Web bundles</b> even package your planning skills as reusable Gemini Gems / ChatGPT GPTs — the same artifacts compound across web <em>and</em> IDE.</p>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Compounding</span></div>
-      <div class="notes-src">איך BMAD מצטבר: <b>BMB</b> (<code>create-agent/workflow/module</code> — הופך רעיון ל-skill חוזר, כל אחד נערם על הבסיס), <b>מודולים/expansion packs</b> (ה-packs של v4 הם מודולים; מודול יכול להכריז על עצמו הרחבה של הורה — קומפוזיציה מודולרית), <b><code>customize.toml</code></b> (re-skin של פרסונה/שם/שפה base→team→user <b>בלי fork</b>), ו<b>רטרוספקטיבות + context</b> — הרטרו <b>האמיתי</b> שלנו (<code>epic-1-retro-2026-07-05.md</code>) הפיק בדיוק את זה: "הוסף את בדיקת העומס החסרה (~רבע שעה → השער עובר ל-PASS)" ו"קדד את דפוס ה-unknown של Express 5 לתבנית הפיתוח" — לקח שנלמד פעם אחת ומשרת כל story הבא. <b>Web bundles</b> אורזים skills כ-Gemini Gems / ChatGPT GPTs — אותם ארטיפקטים מצטברים גם בווב וגם ב-IDE.</div>
-    </section>
-
-    <!-- 44 · CODIFY — THE CRITICAL STEP -->
+    <!-- 43 · CODIFY — THE CRITICAL STEP -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Compounding</span></div>
       <h2 class="s-title">CODIFY — the critical step</h2>
@@ -1559,40 +1543,36 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
             </div>
           </div>
         </div>
-      </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Compounding</span></div>
-      <div class="notes-src"><b>CODIFY — הצעד הקריטי</b>. תהליך: <b>תצפית → אבחון → כתיבה → אימות</b> שהכלל באמת נורה. לקדד כשלים <b>ספציפיים</b>, עם תאריך וסיבה. דוגמה: מ"use modern Python" ל-"Python 3.12, async funcs תמיד <code>async def</code>" עם Bad/Good וסיבה (קודד 2026-05-14, &gt;40% error). אנטי-דפוסים: דילוג על ASSESS (מקדדים רעש), קידוד-יתר (אף כלל לא מקבל תשומת לב), כללים גנריים, וכללים מיושנים (לגזום חודשי).</div>
-    </section>
-
-    <!-- 45 · ULTRAPLAN -->
-    <section class="slide">
-      <div class="s-head"><span class="s-kicker">Compounding</span></div>
-      <h2 class="s-title">Ultraplan — cloud planning</h2>
-      <div class="s-body">
-        <p class="lead" style="font-size:16px;margin-bottom:16px">Cloud-hosted Plan Mode for the work that's too big to plan inline — a deep, multi-file analysis that runs while your terminal stays free. It's the same <b>PLAN</b> step of the loop, lifted to the cloud for heavy cases.</p>
-        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center">
-          <div style="display:flex;flex-direction:column;gap:11px">
-            <div class="card" style="border-left:4px solid var(--cyan);padding:13px 16px"><b style="color:var(--navy)">What</b> <span style="color:var(--text-soft);font-size:14.5px">— submit a plan request; it runs a deep multi-file analysis (~tens of minutes) and notifies you when ready.</span></div>
-            <div class="card fragment" style="border-left:4px solid var(--cyan);padding:13px 16px"><b style="color:var(--navy)">Why</b> <span style="color:var(--text-soft);font-size:14.5px">— complex plans take 20–60 min; your terminal never blocks, so you keep coding while it thinks.</span></div>
-            <div class="card fragment" style="border-left:4px solid var(--cyan);padding:13px 16px"><b style="color:var(--navy)">When</b> <span style="color:var(--text-soft);font-size:14.5px">— large refactors · multi-service migrations · architecture changes.</span></div>
-          </div>
-          <!-- flow: your terminal → cloud → notify -->
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px">
-            <div class="term" style="width:100%;font-size:12px;padding:13px 15px"><div><span class="p">$</span> <span class="c">claude</span></div><div><span class="d">&gt;</span> <span class="c">/plan-cloud</span> <span class="o">"refactor billing to async"</span></div><div style="color:#6b7686;margin-top:4px">↪ submitted · terminal stays free</div></div>
-            <div style="color:var(--cyan);font-weight:800;font-size:20px">↓</div>
-            <div class="card" style="text-align:center;padding:13px 18px;border:1px solid var(--cyan);background:#f4fbff;width:100%"><div style="font-size:22px">☁️</div><div style="font-weight:800;color:var(--navy);font-size:15px;margin-top:3px">Ultraplan</div><div style="font-size:12px;color:var(--text-soft)">deep multi-file analysis</div></div>
-            <div style="color:var(--cyan);font-weight:800;font-size:20px">↓</div>
-            <div class="card" style="text-align:center;padding:11px 18px;width:100%"><b style="color:var(--navy)">🔔 plan ready</b> <span style="color:var(--text-soft);font-size:13px">— review &amp; execute</span></div>
-          </div>
+        <div style="margin-top:16px;background:#f4fbff;border:1px solid #bce6ff;border-radius:12px;padding:11px 15px;display:flex;gap:11px;align-items:flex-start">
+          <span style="font-size:17px;line-height:1.2">🎯</span>
+          <div style="font-size:12.5px;color:var(--text-soft);line-height:1.5"><b style="color:var(--navy)">In BMAD, the same step lands elsewhere.</b> The retro's lessons are codified into the <b>next story's Dev Notes</b>, the <b>dev template</b> &amp; the <b>architecture spine</b> (its <code>AD-*</code> decisions) — which every future story inherits — <em>not</em> a global <code>CLAUDE.md</code>. Same principle: write the lesson where it auto-loads.</div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Compounding</span></div>
-      <div class="notes-src"><b>Ultraplan</b> — Plan Mode בענן לעבודה גדולה מכדי לתכנן inline. שולחים בקשת תכנון, היא רצה <b>ניתוח רב-קבצי עמוק</b> (~עשרות דקות) ומודיעה כשמוכן — הטרמינל <b>לא נחסם</b>, אפשר להמשיך לקודד תוך כדי. זה אותו צעד <b>PLAN</b> של הלולאה, מורם לענן למקרים הכבדים. מתי: refactors גדולים, מיגרציות רב-שירות, שינויי ארכיטקטורה. (נרחיב במפגשים הבאים.)</div>
+      <div class="notes-src"><b>CODIFY — הצעד הקריטי</b>. תהליך: <b>תצפית → אבחון → כתיבה → אימות</b> שהכלל באמת נורה. לקדד כשלים <b>ספציפיים</b>, עם תאריך וסיבה. דוגמה: מ"use modern Python" ל-"Python 3.12, async funcs תמיד <code>async def</code>" עם Bad/Good וסיבה (קודד 2026-05-14, &gt;40% error). אנטי-דפוסים: דילוג על ASSESS (מקדדים רעש), קידוד-יתר (אף כלל לא מקבל תשומת לב), כללים גנריים, וכללים מיושנים (לגזום חודשי). <b>שים לב:</b> דוגמת ה-<code>CLAUDE.md</code> היא המנגנון הגנרי של Claude Code; ב-<b>BMAD</b> אותו צעד נוחת ב-<b>Dev Notes של ה-story הבא</b>, ב<b>תבנית הפיתוח</b> וב-<b>architecture spine</b> (<code>ARCHITECTURE-SPINE.md</code>, החלטות <code>AD-*</code>) — שכל story עתידי יורש — לא ב-<code>CLAUDE.md</code> גלובלי. זו הסיבה שבזרימת BMAD לא נכתב שום CLAUDE.md.</div>
+    </section>
+
+    <!-- 44 · HOW BMAD COMPOUNDS — the loop, made first-class -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Compounding</span></div>
+      <h2 class="s-title">BMAD makes the loop first-class</h2>
+      <div class="s-body">
+        <p class="lead" style="font-size:15px;margin:2px 0 16px;text-align:center">The same loop — but BMAD turns each step into <b>reusable tooling</b> instead of leaving it to habit, so its artifacts <em>stack</em> across projects instead of evaporating.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px"><span class="tag" style="font-size:9px;padding:2px 7px;background:var(--surface-2);color:var(--blue);margin-right:7px;vertical-align:middle">DELEGATE</span>🏗 BMB — build your own leverage</div><p style="font-size:14px"><code>create-agent</code> · <code>create-workflow</code> · <code>create-module</code> — turn a rough idea into a reusable agent skill. Each one stacks on the installed base.</p></div>
+          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px"><span class="tag" style="font-size:9px;padding:2px 7px;background:var(--surface-2);color:var(--blue);margin-right:7px;vertical-align:middle">PLAN</span>🧩 Modules &amp; expansion packs</div><p style="font-size:14px">v4 "expansion packs" are now <b>modules</b>; a module can declare itself an expansion of a parent — literal modular composition.</p></div>
+          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px"><span class="tag" style="font-size:9px;padding:2px 7px;background:var(--surface-2);color:var(--blue);margin-right:7px;vertical-align:middle">DELEGATE</span>🎨 <code>customize.toml</code> layering</div><p style="font-size:14px">Re-skin an agent's persona, name &amp; language (base → team → user) <b>without forking</b> the module.</p></div>
+          <div class="card fragment" style="border-left:4px solid var(--cyan)"><div class="h" style="font-size:16px"><span class="tag" style="font-size:9px;padding:2px 7px;background:var(--surface-2);color:var(--blue);margin-right:7px;vertical-align:middle">CODIFY</span>🔁 Retrospectives + context</div><p style="font-size:14px">The epic retrospective <b>is the loop's CODIFY</b> — it captures lessons that feed the next stories. Ours produced real ones: <em>"add the missing stress test (~15 min → gate flips to PASS)"</em>, <em>"codify the Express 5 <code>unknown</code>-param pattern into the dev template"</em>.</p></div>
+        </div>
+        <p class="lead fragment" style="font-size:14.5px;margin-top:16px;text-align:center"><b>Web bundles</b> even package your planning skills as reusable Gemini Gems / ChatGPT GPTs — the same artifacts compound across web <em>and</em> IDE.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 2</b> · Compounding</span></div>
+      <div class="notes-src"><b>אותה לולאה — אבל BMAD הופך כל צעד לכלי חוזר</b> (במקום להשאיר להרגל), ולכן הארטיפקטים <b>נערמים</b> בין פרויקטים במקום להתאדות: <b>BMB</b> (<code>create-agent/workflow/module</code> — הופך רעיון ל-skill חוזר, כל אחד נערם על הבסיס), <b>מודולים/expansion packs</b> (ה-packs של v4 הם מודולים; מודול יכול להכריז על עצמו הרחבה של הורה — קומפוזיציה מודולרית), <b><code>customize.toml</code></b> (re-skin של פרסונה/שם/שפה base→team→user <b>בלי fork</b>), ו<b>רטרוספקטיבות + context</b> — הרטרו הוא ה-<b>CODIFY</b> של הלולאה. הרטרו <b>האמיתי</b> שלנו (<code>epic-1-retro-2026-07-05.md</code>) הפיק בדיוק את זה: "הוסף את בדיקת העומס החסרה (~רבע שעה → השער עובר ל-PASS)" ו"קדד את דפוס ה-unknown של Express 5 לתבנית הפיתוח" — לקח שנלמד פעם אחת ומשרת כל story הבא. <b>Web bundles</b> אורזים skills כ-Gemini Gems / ChatGPT GPTs — אותם ארטיפקטים מצטברים גם בווב וגם ב-IDE.</div>
     </section>
 
     <!-- ════════ WRAP-UP ════════ -->
 
-    <!-- 46 · DECISION FRAMEWORK -->
+    <!-- 45 · DECISION FRAMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Spec Kit vs BMAD — when to use which</h2>
@@ -1611,7 +1591,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src"><b>מתי מה</b>: <b>Spec Kit</b> — סולו/צוות קטן, תרבות תיעוד, overhead קל, כותבי-מפרט חזקים, greenfield פשוט. <b>BMAD</b> — עבודה רב-תפקידית (PM/עיצוב/הנדסה/QA), תרבות agile/scrum, רצף תפקידים ושערים מפורשים, רוצים שהפרסונות יפיקו פלט באיכות-תפקיד, יוזמה חוצת-צוותים. <b>לא בלעדיים</b> — הרבה צוותים: Spec Kit ליומיום, BMAD ליוזמות גדולות.</div>
     </section>
 
-    <!-- 47 · TAKEAWAYS + HOMEWORK -->
+    <!-- 46 · TAKEAWAYS + HOMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Takeaways &amp; homework</h2>
@@ -1645,7 +1625,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src"><b>תובנות מפתח</b>: (1) vibe coding לפרוטוטייפ, SDD לסקייל; (2) BMAD = צוות אג'נטים שמריץ 4 שלבים מעל מסמכים עצמאיים; (3) להתאים מסלול לעבודה, שער לפני בנייה, test-first תוך כדי; (4) PLAN→DELEGATE→ASSESS→CODIFY מצטבר. <b>שיעורי בית</b>: התקינו BMAD בריפו אמיתי (bmm+tea), הריצו 4 שלבים על פיצ'ר אחד ושמרו תוצרים, השתמשו ב-<code>atdd</code> לבדיקות-תחילה ל-story אחד, קדדו 3 שגיאות חוזרות ל-CLAUDE.md (תאריך+סיבה), והריצו לולאת PLAN→DELEGATE→ASSESS→CODIFY מלאה על משימה אחת. ~4–5 שעות. להביא את ארבעת התוצרים.</div>
     </section>
 
-    <!-- 48 · RESOURCES & SOURCES -->
+    <!-- 47 · RESOURCES & SOURCES -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Resources &amp; sources</h2>
