@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDoS & RavTech · Session 5 — Workflows & Agent Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#050d1c;
+  font-family:'Heebo',system-ui,-apple-system,sans-serif;color:var(--text)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);
+  padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+
+/* ===== deck / stage scaling ===== */
+#deck{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(130% 130% at 50% 0%,#0c2244,#050d1c 70%)}
+#stage{width:1280px;height:720px;position:relative;transform:scale(var(--scale,1));
+  transform-origin:center center;box-shadow:0 30px 90px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+.slide{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;
+  padding:54px 64px 58px;overflow:hidden}
+.slide.active{display:flex}
+.slide.dark{background:var(--navy);color:#fff}
+.slide.hero{background:radial-gradient(120% 130% at 80% 0%,#13325c,var(--navy) 45%,var(--navy-deep));color:#fff;justify-content:center}
+.slide.section{background:radial-gradient(120% 130% at 15% 50%,#15355f,var(--navy-deep));color:#fff;justify-content:center}
+
+/* ===== slide chrome ===== */
+.s-head{display:flex;align-items:center;gap:13px;margin-bottom:24px;flex:none}
+.s-head .mk{width:24px;height:24px;flex:none}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.slide.dark .s-kicker{color:var(--cyan)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);flex:none}
+.slide.dark .s-title{color:#fff}
+.s-foot{position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;
+  font-size:13px;color:var(--text-muted);flex:none}
+.slide.dark .s-foot,.slide.hero .s-foot,.slide.section .s-foot{color:#7c93b5}
+.s-foot b{color:var(--blue);font-weight:700}
+.slide.dark .s-foot b{color:var(--cyan)}
+.s-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+
+/* ===== topic stepper (all topics across the top; current one highlighted) ===== */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none;
+  margin:-8px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.slide.dark .topicbar,.slide.hero .topicbar,.slide.section .topicbar{border-color:rgba(255,255,255,.12)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.2px;
+  color:var(--text-muted);white-space:nowrap;padding:4px 6px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.slide.dark .tstep,.slide.hero .tstep,.slide.section .tstep{color:#8ba0bd}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.slide.dark .tstep i,.slide.hero .tstep i,.slide.section .tstep i{background:var(--cd)}
+.slide.dark .tstep.is-now,.slide.hero .tstep.is-now,.slide.section .tstep.is-now{background:var(--cd);color:#0a1f3d;box-shadow:0 3px 13px rgba(0,0,0,.42)}
+.slide.dark .tstep.is-now i,.slide.hero .tstep.is-now i,.slide.section .tstep.is-now i{background:#0a1f3d;opacity:.9}
+
+/* numbered legend (lifecycle / ordered lists) */
+.olist{display:flex;flex-direction:column;gap:13px}
+.orow{display:grid;grid-template-columns:38px 1fr;align-items:start;gap:16px}
+.orow .otx{font-size:17.5px;color:var(--text-soft);line-height:1.4;align-self:center}
+.orow .otx b{color:var(--navy)}
+.slide.dark .orow .otx{color:#bcd0e8}.slide.dark .orow .otx b{color:#fff}
+
+/* ===== reusable bits ===== */
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead[style*="text-align:center"]{margin-left:auto;margin-right:auto}
+.slide.dark .lead{color:#bcd0e8}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--cyan);background:rgba(0,200,255,.1);border:1px solid rgba(0,200,255,.25);
+  padding:6px 15px;border-radius:30px}
+.pill.orange{color:var(--accent);background:rgba(255,122,0,.12);border-color:rgba(255,122,0,.32)}
+.grad-txt{background:linear-gradient(120deg,var(--cyan),var(--cyan-soft) 40%,var(--accent));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cols{display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.slide.dark .card{background:#0e2a4e;border-color:#1c3f68}
+.slide.dark .card .h{color:#fff}.slide.dark .card p{color:#a9c2e0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;
+  font-weight:800;font-size:17px;color:#fff;background:var(--grad);flex:none}
+.tag{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.callout{border-left:5px solid var(--cyan);padding:6px 0 6px 24px}
+.callout p{font-size:20px;color:var(--navy);line-height:1.4;font-weight:600}
+.slide.dark .callout p{color:#eaf3ff}
+
+/* big stat trio (case studies) */
+.stats{display:flex;gap:18px;justify-content:center}
+.stat{flex:1;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:22px 14px}
+.slide:not(.dark) .stat{background:var(--surface);border-color:var(--border);box-shadow:var(--sh-sm)}
+.stat .big{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1;
+  background:linear-gradient(120deg,var(--cyan),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lb{font-size:14px;color:#9fb4d2;margin-top:9px;font-weight:600}
+.slide:not(.dark) .stat .lb{color:var(--text-soft)}
+
+/* warning / anti-pattern card */
+.warn{background:#fff5f4;border:1px solid #f3c7c1;border-left:5px solid var(--red);border-radius:12px;padding:14px 18px}
+.warn .h{color:var(--red);font-weight:800;font-size:17px;display:flex;align-items:center;gap:9px}
+.warn p{color:#7a3b34;font-size:15px;margin-top:3px;line-height:1.4}
+.slide.dark .warn{background:rgba(220,75,62,.1);border-color:rgba(220,75,62,.4)}
+.slide.dark .warn p{color:#f2b8b0}
+
+/* ===== dark terminal / code panel (CLI · config · code — NOT a chat box) ===== */
+.term{background:#0c2244;border:1px solid #173455;border-radius:14px;overflow:hidden;
+  font-family:'JetBrains Mono',monospace;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.term .tbar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:#0a1c38;border-bottom:1px solid #173455;
+  font-size:12px;color:#8fb0d6}
+.term .tbar .dot{width:9px;height:9px;border-radius:50%;background:#2a4d75}
+.term .tbar .nm{margin-left:auto;color:#bcd0e8;font-weight:600}
+.term .bd{padding:16px 20px;font-size:14.5px;line-height:1.85;color:#d7e7f7}
+.term .bd .cm{color:#6e8aad}
+.term .bd .cy{color:var(--cyan)}
+.term .bd .gn{color:#5fd6a0}
+.term .bd .or{color:#ffb060}
+.term .bd .kw{color:#7aa2ff}
+.term .bd .st{color:#e3c07a}
+
+/* ===== Claude chat-window component — canonical chat-box design (.claude/rules/chat-window.md) ===== */
+.cwin{background:#faf9f5;border:1px solid #e6e1d6;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(10,31,61,.18)}
+.cwin-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#fff;border-bottom:1px solid #ece7dc}
+.cwin-bar .nm{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;color:#1f1d1a}
+.cwin-pill{margin-left:auto;font-size:11.5px;color:#6f6a5e;background:#f4f1ea;border:1px solid #e6e1d6;border-radius:20px;padding:3px 11px}
+.cwin-body{padding:15px 16px}
+.cwin-field{border:1px solid #e6e1d6;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(10,31,61,.05)}
+.cwin-prompt{padding:14px 16px 4px;color:#2b2a27;white-space:pre-wrap}
+.cwin-tools{display:flex;align-items:center;gap:11px;padding:9px 12px 10px}
+.cwin-plus{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;border:1px solid #e6e1d6;color:#a39a86;font-size:16px;line-height:1}
+.cwin-hint{font-size:11.5px;color:#b3ab9a}
+.cwin-send{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#d97757;flex:none}
+
+/* comparison table */
+.cmp{display:grid;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.cmp>div{padding:13px 20px;background:var(--surface);border-bottom:1px solid var(--border)}
+.cmp .ch{font-weight:800;font-size:16px;color:#fff;padding:13px 20px}
+.cmp .ch.a{background:linear-gradient(135deg,#51637c,#3a4a63)}
+.cmp .ch.b{background:var(--grad)}
+.cmp .a-cell{color:var(--text-soft);font-size:15.5px}
+.cmp .b-cell{color:var(--navy);font-weight:600;font-size:15.5px;background:#f4f9ff}
+
+/* generic data table (N columns) */
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm)}
+.tbl th{background:var(--grad);color:#fff;font-size:14px;font-weight:800;text-align:left;padding:12px 18px;letter-spacing:.3px}
+.tbl td{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 18px;font-size:15px;color:var(--text-soft)}
+.tbl td:first-child{font-weight:700;color:var(--navy)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .ok{color:var(--green);font-weight:800}.tbl .no{color:var(--red);font-weight:800}.tbl .mid{color:var(--accent);font-weight:700}
+.tbl code{background:#eef3f9}
+
+/* simple flow node (diagrams) */
+.node{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px 18px;box-shadow:var(--sh-sm);text-align:center}
+.node .t{font-weight:800;color:var(--navy);font-size:16px}
+.node .s{font-size:13px;color:var(--text-muted);margin-top:3px}
+.slide.dark .node{background:#0e2a4e;border-color:#1c3f68}.slide.dark .node .t{color:#fff}.slide.dark .node .s{color:#8ba7c9}
+.node.lead-n{border-color:var(--cyan);background:rgba(0,200,255,.08)}
+.node.eval-n{border-color:var(--accent);background:rgba(255,122,0,.08)}
+.arrow{color:var(--text-muted);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.slide.dark .arrow{color:#5f7ba0}
+
+/* fragments */
+.fragment{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.fragment.shown{opacity:1;transform:none}
+
+/* ===== deck-level chrome (outside scaled stage) ===== */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--cyan),var(--accent));transition:width .3s}
+#counter{position:fixed;top:13px;left:18px;z-index:60;font-family:'JetBrains Mono',monospace;
+  font-size:13.5px;font-weight:600;color:var(--cyan);background:rgba(5,13,28,.92);padding:6px 13px;border-radius:20px;
+  border:1px solid rgba(0,200,255,.35);box-shadow:0 4px 14px rgba(5,13,28,.35);backdrop-filter:blur(6px)}
+.hud{position:fixed;top:13px;right:18px;z-index:60;display:flex;gap:8px}
+.hud button{font-family:'Heebo';font-size:12.5px;font-weight:700;color:#e8f1fb;background:rgba(5,13,28,.92);
+  border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(5,13,28,.35);backdrop-filter:blur(6px)}
+.hud button:hover{color:#fff;border-color:var(--cyan);background:rgba(8,22,46,.96)}
+
+/* presenter notes */
+#notes{position:fixed;inset:auto 0 0 0;z-index:70;background:rgba(6,16,33,.97);color:#dbe7f5;
+  border-top:2px solid var(--cyan);padding:20px 28px 26px;max-height:42vh;overflow:auto;
+  transform:translateY(101%);transition:transform .3s;backdrop-filter:blur(8px)}
+#notes.open{transform:none}
+#notes h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;font-family:'Heebo'}
+#notes .body{font-size:18px;line-height:1.7;direction:rtl;text-align:right;font-weight:300}
+#notes .body b{color:#fff;font-weight:600}
+#notes .body code{background:rgba(255,255,255,.12);color:#bfe9ff}
+.notes-src{display:none}
+
+/* ===== overview (topic-colored slide map) ===== */
+#overview{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;
+  background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%)}
+#overview.open{display:flex}
+#ovHead{flex:none;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:20px 64px 15px;border-bottom:1px solid rgba(255,255,255,.08)}
+#ovClose{position:absolute;top:14px;right:18px;z-index:2;width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;color:#9fb4d2;
+  background:rgba(5,13,28,.7);border:1px solid rgba(255,255,255,.14);cursor:pointer;backdrop-filter:blur(6px)}
+#ovClose:hover{color:#fff;border-color:var(--cyan)}
+#ovHead .hl{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#ovHead .hl b{color:var(--cyan)}
+#ovHead .hs{font-size:12.5px;color:#9fb4d2;font-weight:500;margin-top:2px}
+#ovLegend{display:flex;flex-wrap:wrap;gap:7px 13px;margin-left:auto;max-width:62%}
+#ovLegend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#bcd0e8}
+#ovLegend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#ovGrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:13px;padding:22px 40px 40px;align-content:start}
+.ov{position:relative;cursor:pointer;background:#fff;border-radius:12px;
+  border:1px solid var(--border);border-top:4px solid var(--c);min-height:92px;
+  padding:13px 14px;overflow:hidden;box-shadow:0 2px 9px rgba(0,0,0,.22);
+  transition:transform .15s ease,box-shadow .15s ease}
+.ov:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(0,0,0,.42)}
+.ov .n{position:absolute;top:9px;right:12px;font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:700;color:#b3c0d2}
+.ov .tp{font-size:9.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--c)}
+.ov .tt{margin-top:6px;font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.22;max-width:88%}
+.ov.cur{outline:2px solid var(--cyan);outline-offset:2px;
+  box-shadow:0 0 0 4px rgba(0,200,255,.18),0 14px 32px rgba(0,0,0,.45)}
+.ov.cur .tt{color:#0784a8}
+.ov.special{background:linear-gradient(135deg,#103057,#0a1f3d);border-color:rgba(255,255,255,.12)}
+.ov.special .tt{color:#fff}
+.ov.special .n{color:#7c93b5}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #deck{position:static;display:block}
+  #stage{transform:none!important;width:1280px;height:auto;box-shadow:none;border-radius:0}
+  .slide{display:flex!important;position:relative;inset:auto;page-break-after:always;width:1280px;height:720px;overflow:hidden}
+  .fragment{opacity:1!important;transform:none!important}
+  #progress,#counter,.hud,#notes,#overview{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox.open{display:flex}
+#lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="deck">
+  <div id="stage">
+
+    <!-- ════════ COVER ════════ -->
+
+    <!-- 1 · TITLE -->
+    <section class="slide hero">
+      <svg viewBox="0 0 1280 720" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.4" aria-hidden="true">
+        <g stroke="#2a4d7a" stroke-width="1" fill="none"><path d="M160,150 L360,250 L300,470 M360,250 L640,180 L900,340 M640,180 L740,440 M900,340 L1120,240 M900,340 L980,520"/></g>
+        <g fill="#00c8ff"><circle cx="160" cy="150" r="5"/><circle cx="360" cy="250" r="7"/><circle cx="640" cy="180" r="6"/><circle cx="900" cy="340" r="9"/><circle cx="1120" cy="240" r="5"/><circle cx="300" cy="470" r="5"/><circle cx="740" cy="440" r="5"/><circle cx="980" cy="520" r="6"/></g>
+      </svg>
+      <div class="s-body" style="position:relative">
+        <span class="pill">DDoS & RavTech · Agentic Engineering Course</span>
+        <h1 style="font-size:56px;font-weight:800;letter-spacing:-1.5px;line-height:1.06;margin:24px 0 16px;max-width:20ch">
+          Dynamic Workflows, Background Agents &amp; <span class="grad-txt">Agent Teams</span></h1>
+        <p style="font-size:22px;color:#c7d6ea;font-weight:300;max-width:62ch">
+          Session 5 of 5 · The Finale — the frontier of 2026, Levels 7–8</p>
+        <div style="margin-top:38px;display:flex;gap:26px;font-size:16px;color:#9fb4d2">
+          <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span><span>📅 July 2026</span><span>⏱ 120 minutes</span>
+        </div>
+      </div>
+      <div class="notes-src">ברוכים הבאים ל<b>מפגש החמישי והאחרון</b> של הקורס — הפיינלה. עד עכשיו בנינו את היסודות: הקשר, מפרטים, כלים ורתמת בטיחות. היום אנחנו <b>קמים מהכיסא</b>: אג'נטים שרצים ברקע, אינטגרציה עם CI, וורקפלואוז דינמיים שמריצים צי סוכנים במקביל, וצוותי סוכנים. זה <b>התוכן הכי חדשני בקורס</b> — רמות 7–8, החזית של 2026. חלק מהפיצ'רים בני פחות מחודש, אז הכל עלול להשתנות מהר. 120 דקות, כולל דמו חי בסוף.</div>
+    </section>
+
+    <!-- 2 · RECAP -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Recap</span></div>
+      <h2 class="s-title">Where we left off</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center">
+          <div>
+            <div class="tag" style="background:rgba(0,200,255,.14);color:var(--cyan);display:inline-block;margin-bottom:14px">Sessions 1–4</div>
+            <p style="font-size:20px;color:#cfe0f5;line-height:1.5;margin-bottom:18px">We built the <b style="color:#fff">foundation</b> — everything an agent needs to run well.</p>
+            <div class="olist" style="gap:10px">
+              <div class="orow"><span class="num" style="background:#274a73">1</span><span class="otx">Context, plans &amp; specs — to <b>think</b> well</span></div>
+              <div class="orow"><span class="num" style="background:#274a73">2</span><span class="otx">Tools, MCP, Skills &amp; Plugins — to <b>act</b></span></div>
+              <div class="orow"><span class="num" style="background:#274a73">3</span><span class="otx">A safety harness — to run <b>unsupervised</b></span></div>
+            </div>
+          </div>
+          <div class="card" style="background:linear-gradient(135deg,#0f3a5f,#0a1f3d);border-color:rgba(0,200,255,.3)">
+            <div class="tag orange" style="background:rgba(255,122,0,.16);color:var(--accent);display:inline-block;margin-bottom:10px">Now: let it run</div>
+            <p style="font-size:26px;font-weight:800;color:#fff;line-height:1.3">Out of the chair.<br>Async. At scale.</p>
+            <p style="font-size:15px;color:#a9c2e0;margin-top:12px;line-height:1.5">Today is the most novel content of the entire course — the frontier of 2026.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Recap</span></div>
+      <div class="notes-src">רגע לחבר את הנקודות. בארבעת המפגשים הקודמים בנינו את כל מה שצריך כדי שאג'נט יעבוד <b>טוב</b>: <b>הקשר, תוכניות ומפרטים</b> כדי לחשוב; <b>כלים, MCP, Skills ו-Plugins</b> כדי לפעול; ו<b>רתמת בטיחות</b> (hooks, modes, governance) כדי לרוץ בלי פיקוח צמוד. כל זה היה כדי שהיום נוכל לעשות את הצעד הבא — <b>לקום מהכיסא</b>. מכאן זה אסינכרוני, בקנה מידה. שימו לב: בלי השכבות הקודמות, מה שנלמד היום מסוכן — הרתמה היא תנאי מקדים.</div>
+    </section>
+
+    <!-- 3 · AGENDA -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Course info</span></div>
+      <h2 class="s-title">Today's agenda</h2>
+      <div class="s-body">
+        <div class="olist">
+          <div class="orow"><span class="num">1</span><span class="otx"><b>Background agents</b> — <code>/goal</code> · <code>/loop</code> · headless mode</span></div>
+          <div class="orow"><span class="num">2</span><span class="otx"><b>GitHub Actions integration</b> — Claude Code in CI</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#b85400,var(--accent))">3</span><span class="otx"><b>★ Dynamic Workflows</b> — Opus 4.8's parallel orchestration <span style="color:var(--accent);font-weight:700">(2026's marquee feature)</span></span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#4b48c9,#6E6BF2)">4</span><span class="otx"><b>Agent Teams</b> — peer-to-peer coordination (Level 8)</span></div>
+          <div class="orow"><span class="num">5</span><span class="otx"><b>Adoption strategy</b> — taking this back to your team</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#b3392e,var(--red))">6</span><span class="otx"><b>Live demo</b> — across all four paradigms</span></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Course info</span></div>
+      <div class="notes-src">ששת השלבים של היום. מתחילים ב<b>אג'נטים ברקע</b> — הפקודות <code>/goal</code> ו-<code>/loop</code> ומצב headless. משם ל<b>אינטגרציה עם GitHub Actions</b> (Claude בתוך ה-CI). הלב של המפגש: <b>Dynamic Workflows</b> — הפיצ'ר החדש של 2026, תזמור מקבילי. אחר כך <b>צוותי סוכנים</b> (רמה 8), <b>אסטרטגיית אימוץ</b> לארגון, ולסיום <b>דמו חי</b> על כל ארבעת הפרדיגמות. שימו לב איך כל נושא בונה על הקודם — מסינגל-אג'נט לתזמור לצוותים.</div>
+    </section>
+
+    <!-- 4 · OUT OF THE CHAIR -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">The "out of the chair" concept</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px">
+          <div class="card" style="border-top:4px solid #51637c"><div class="tag" style="background:var(--surface-2);color:var(--text-muted)">2024</div><p style="font-size:20px;color:var(--navy);font-weight:600;margin-top:9px">the agent runs while you <b>watch</b>.</p></div>
+          <div class="card fragment" style="border-top:4px solid var(--cyan);background:#eef9ff"><div class="tag" style="background:rgba(0,200,255,.14);color:#0784a8">2026</div><p style="font-size:20px;color:var(--navy);font-weight:600;margin-top:9px">the agent runs while you <b>sleep</b>.</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--accent)"><span style="font-size:20px;color:var(--navy);font-weight:600">The agent's 8 hours of work fit inside your 8 hours of sleep.</span></p>
+        <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:22px">
+          <div class="card fragment"><div class="h">🌙 Background agent</div><p>An autonomous agent operating without continuous user attention.</p></div>
+          <div class="card fragment"><div class="h">⏳ Async by default</div><p>Tasks that take hours or days are kicked off, then checked later.</p></div>
+          <div class="card fragment"><div class="h">🚀 The productivity leap</div><p>You stop being the bottleneck.</p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">הרעיון המכונן של היום. עד 2024, אג'נט רץ <b>בזמן שאתה צופה</b> — אתה בכיסא, מאשר כל צעד. ב-2026 האג'נט רץ <b>בזמן שאתה ישן</b>. שמונה שעות העבודה שלו נכנסות לתוך שמונה שעות השינה שלך. שלושה מושגים: <b>אג'נט רקע</b> — אוטונומי, בלי תשומת לב רציפה; <b>אסינכרוני כברירת מחדל</b> — מפעילים משימה ובודקים אחר כך; וה<b>קפיצה בפרודוקטיביות</b> — אתה מפסיק להיות צוואר הבקבוק. זו הפעם הראשונה שהאדם יוצא מהלולאה הפנימית לגמרי.</div>
+    </section>
+
+    <!-- 5 · /goal OVERVIEW -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">The <code>/goal</code> command — overview</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center">
+          <div class="cwin">
+            <div class="cwin-bar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#d97757" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g><circle cx="12" cy="12" r="3.3" fill="#d97757"/></svg>
+              <span class="nm">Claude</span><span class="cwin-pill">Opus 4.8 ▾</span>
+            </div>
+            <div class="cwin-body"><div class="cwin-field">
+              <div class="mono cwin-prompt">&gt; /goal "Migrate auth module from sync to
+          async, ensuring all tests pass"</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span>
+                <span class="cwin-send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div></div>
+          </div>
+          <div class="olist" style="gap:12px">
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Syntax</b> — <code>/goal "natural-language goal"</code></span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Behavior</b> — the agent works in a loop: execute → evaluate → continue or finish</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Stops when</b> — the evaluator confirms the condition holds (or you run <code>/goal clear</code>)</span></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:22px">"Set it and forget it" — for any goal with a <b>verifiable completion criterion</b>. <span style="color:var(--text-muted)">Requires Claude Code v2.1.139+.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">הפקודה הראשונה: <code>/goal</code>. התחביר פשוט — <code>/goal "מטרה בשפה טבעית"</code>. ההתנהגות: האג'נט עובד <b>בלולאה</b> — מבצע איטרציה, מעריך אם הגיע למטרה, ממשיך או מסיים. הוא <b>עוצר</b> כשמעריך פנימי מאשר שהמטרה הושגה, או כשנגמר התקציב/הזמן. זה "הגדר ושכח" — אבל <b>רק</b> למטרות עם קריטריון סיום שאפשר לאמת ("כל הטסטים עוברים", "PR מוזג"). בלי קריטריון ברור, האג'נט לא יודע מתי לעצור. שימו לב: זה חלון הצ'אט של Claude — פרומפט אמיתי שנשלח.</div>
+    </section>
+
+    <!-- 6 · /goal EVALUATOR ARCHITECTURE -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title"><code>/goal</code> architecture — the evaluator</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center">
+          <div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div class="node lead-n" style="flex:1"><div class="t">Worker</div><div class="s">your session model · runs one turn</div></div>
+              <div class="arrow">→</div>
+              <div class="node eval-n" style="flex:1"><div class="t">Evaluator</div><div class="s">small fast model (Haiku) · "condition met?"</div></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;padding:0 6px">
+              <span style="font-size:13px;color:#8ba7c9">↺ <b style="color:#ffb060">no</b> + a reason → next turn</span>
+              <span style="font-size:13px;color:#8ba7c9"><b style="color:#5fd6a0">yes</b> → goal clears ✓</span>
+            </div>
+            <div style="margin-top:14px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--accent),var(--green));opacity:.55"></div>
+          </div>
+          <div class="cols" style="gap:12px">
+            <div class="card fragment"><div class="h" style="font-size:16px">⚖️ Separation prevents bias</div><p style="font-size:14px">Completion is decided by a <b>fresh model</b>, not the one doing the work. (It's a session-scoped Stop hook.)</p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px">💸 Economical</div><p style="font-size:14px">The evaluator runs on the small fast model — cost is <b>negligible</b> vs main-turn spend.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">איך <code>/goal</code> עובד מבפנים. טכנית זו <b>עטיפה סביב Stop hook</b> ברמת הסשן. שני תפקידים: <b>Worker</b> — מודל הסשן שלכם, מריץ תור אחד; ו-<b>Evaluator</b> — ה"מודל הקטן והמהיר" (ברירת מחדל <b>Haiku</b>) ששואל "האם התנאי מתקיים?" ומחזיר כן/לא + סיבה. אם לא — התור הבא מתחיל עם הסיבה כהכוונה; אם כן — המטרה מתנקה אוטומטית. שתי נקודות מפתח: <b>הפרדה מונעת הטיה</b> — ההשלמה נקבעת ע"י מודל <b>טרי</b>, לא זה שעושה את העבודה. ו<b>חסכוני</b> — המעריך רץ על המודל הקטן; עלותו <b>זניחה</b> ביחס לתור הראשי (הדוקומנטציה: "typically negligible"). הערה: המעריך שופט רק את מה שכבר עלה לשיחה — הוא לא מריץ כלים בעצמו.</div>
+    </section>
+
+    <!-- 7 · /goal LIFECYCLE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title"><code>/goal</code> lifecycle</h2>
+      <div class="s-body">
+        <div class="olist">
+          <div class="orow"><span class="num">1</span><span class="otx"><b>Set</b> — <code>/goal &lt;condition&gt;</code>; a turn starts immediately, the condition as the directive</span></div>
+          <div class="orow"><span class="num">2</span><span class="otx"><b>Evaluate</b> — after each turn, the small fast model checks the condition, returns yes/no + a reason</span></div>
+          <div class="orow"><span class="num">3</span><span class="otx"><b>Continue</b> — on "no", Claude starts another turn, using the reason as guidance</span></div>
+          <div class="orow"><span class="num">4</span><span class="otx"><b>Stop</b> — on "yes" the goal clears automatically; or <code>/goal clear</code>; or an in-condition clause ("or stop after 20 turns")</span></div>
+          <div class="orow"><span class="num">5</span><span class="otx"><b>Status</b> — <code>/goal</code> with no args shows turns + tokens spent; a live goal survives <code>--resume</code></span></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:22px"><span style="font-size:18px;color:var(--navy);font-weight:600">Wire a <b>Notification hook</b> (it fires on <code>agent_completed</code> / needs-input) to Slack — so you know when a <code>/goal</code> finishes or stalls.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">מחזור החיים של <code>/goal</code>, חמישה שלבים. <b>Set</b> — <code>/goal &lt;תנאי&gt;</code>; תור מתחיל <b>מיד</b>, כשהתנאי עצמו הוא ההנחיה. <b>Evaluate</b> — אחרי כל תור, המודל הקטן והמהיר בודק את התנאי ומחזיר כן/לא + סיבה. <b>Continue</b> — על "לא", Claude מתחיל תור נוסף כשהסיבה משמשת כהכוונה. <b>Stop</b> — על "כן" המטרה מתנקה אוטומטית; או <code>/goal clear</code>; או סעיף בתוך התנאי ("עצור אחרי 20 תורים"). <b>Status</b> — <code>/goal</code> בלי ארגומנטים מציג תורים וטוקנים; מטרה פעילה שורדת <code>--resume</code>. הטיפ: חברו <b>Notification hook</b> (יורה על <code>agent_completed</code> / צורך-בקלט) ל-Slack כדי לדעת מתי מטרה הסתיימה או נתקעה. הערה: תיקנתי — אין "התראות ב-5/25/50/100%", זה לא פיצ'ר אמיתי.</div>
+    </section>
+
+    <!-- 8 · WHEN TO USE /goal -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">When to use <code>/goal</code></h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+          <div class="cols" style="gap:12px">
+            <div class="card"><div class="h" style="font-size:16px">✅ Verifiable completion</div><p style="font-size:14px">"all tests pass" · "PR merged" · "no lint errors"</p></div>
+            <div class="card"><div class="h" style="font-size:16px">🎯 Bounded scope</div><p style="font-size:14px">single module, single feature</p></div>
+            <div class="card"><div class="h" style="font-size:16px">⏱ Tolerant of duration</div><p style="font-size:14px">hours to days is fine</p></div>
+          </div>
+          <div class="card fragment" style="background:#0c2244;border-color:#173455">
+            <div class="tag" style="background:rgba(0,200,255,.14);color:var(--cyan);display:inline-block;margin-bottom:12px">Good examples</div>
+            <div class="mono" style="font-size:14px;line-height:2;color:#d7e7f7">
+              <div>› Migrate <span style="color:var(--cyan)">payments/</span> from sync to async</div>
+              <div>› Fix all flaky tests in <span style="color:var(--cyan)">tests/integration/</span></div>
+              <div>› Upgrade deps to latest minor; tests pass</div>
+            </div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:22px">Great for <b>tedious, well-defined work</b> — exactly the kind humans put off.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">מתי להשתמש ב-<code>/goal</code>? שלושה תנאים: <b>סיום שניתן לאימות</b> ("כל הטסטים עוברים", "PR מוזג", "אין שגיאות lint"); <b>היקף תחום</b> — מודול אחד, פיצ'ר אחד; ו<b>סובלנות למשך זמן</b> — שעות עד ימים זה בסדר. דוגמאות טובות: להעביר את <code>payments/</code> מסינכרוני לאסינכרוני, לתקן את כל הטסטים ה"רועדים" ב-<code>tests/integration/</code>, לשדרג תלויות לגרסה מינורית אחרונה. המכנה המשותף: <b>עבודה מייגעת ומוגדרת היטב</b> — בדיוק מה שאנשים דוחים. זו הנקודה המתוקה של אג'נט רקע.</div>
+    </section>
+
+    <!-- 9 · /loop OVERVIEW -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">The <code>/loop</code> command — overview</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center">
+          <div class="cwin">
+            <div class="cwin-bar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#d97757" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g><circle cx="12" cy="12" r="3.3" fill="#d97757"/></svg>
+              <span class="nm">Claude</span><span class="cwin-pill">Opus 4.8 ▾</span>
+            </div>
+            <div class="cwin-body"><div class="cwin-field">
+              <div class="mono cwin-prompt">&gt; /loop 5m check if the deploy of v1.4.0
+          finished; alert if the status changes</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span>
+                <span class="cwin-send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div></div>
+          </div>
+          <div class="olist" style="gap:12px">
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Syntax</b> — <code>/loop [interval] &lt;prompt&gt;</code>, e.g. <code>/loop 5m …</code> (units <code>s/m/h/d</code>)</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Behavior</b> — re-runs the prompt each interval while the session stays open</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Omit the interval</b> — Claude self-paces (a delay of 1 min–1 hr)</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Stops when</b> — you stop it; recurring tasks expire after 7 days. Alias <code>/proactive</code></span></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:22px"><code>/loop</code> is for <b>vigilance</b>, not for completing work. Use <code>/goal</code> for completion; <code>/loop</code> to watch.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">הפקודה השנייה: <code>/loop</code> (skill מובנה). התחביר האמיתי — <code>/loop [interval] &lt;prompt&gt;</code>, למשל <code>/loop 5m check if the deploy finished</code>; האינטרוול הוא <b>מיקום ראשון</b> (יחידות s/m/h/d), <b>לא</b> דגל <code>--interval</code>. אם <b>משמיטים</b> את האינטרוול — Claude מקצב את עצמו (השהיה של דקה עד שעה). עוצר כשעוצרים אותו; משימות חוזרות פגות אחרי 7 ימים. alias: <code>/proactive</code>. ההבדל מ-<code>/goal</code>: <code>/loop</code> הוא ל<b>ערנות</b> — לצפות במשהו לאורך זמן — לא להשלים עבודה. אם יש קריטריון סיום → <code>/goal</code>; אם צריך לנטר → <code>/loop</code>. חשבו על זה כמו cron חכם. (תיקנתי את התחביר לפי הדוקומנטציה.)</div>
+    </section>
+
+    <!-- 10 · /loop USE CASES -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title"><code>/loop</code> use cases</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🚦 Monitor deploy status</div><p style="font-size:14px">alert when complete</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔧 Watch CI</div><p style="font-size:14px">auto-fix on failure</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">💬 Poll Slack for support questions</div><p style="font-size:14px">pre-draft replies</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔍 Check competitor sites</div><p style="font-size:14px">detect changes</p></div>
+        </div>
+        <div class="warn" style="margin-top:22px">
+          <div class="h">⛔ Anti-use case</div>
+          <p>Anything with a clear completion goal — use <code>/goal</code> instead. Treat <code>/loop</code> like <code>cron</code>: for things that run forever.</p>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">מקרי שימוש ל-<code>/loop</code>: <b>ניטור סטטוס deploy</b> והתראה כשמסתיים; <b>מעקב אחרי CI</b> ותיקון אוטומטי בכישלון; <b>סקירת Slack</b> לשאלות תמיכה וטיוטת תשובות מראש; <b>בדיקת אתרי מתחרים</b> לזיהוי שינויים. הכלל השלילי החשוב: <b>אל תשתמשו ב-<code>/loop</code> למשהו עם מטרת סיום ברורה</b> — לזה יש <code>/goal</code>. <code>/loop</code> הוא כמו cron: לדברים שרצים לנצח. אם אתם מוצאים את עצמכם כותבים "עד ש..." — זה <code>/goal</code>, לא <code>/loop</code>.</div>
+    </section>
+
+    <!-- 11 · /goal vs /loop DECISION -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title"><code>/goal</code> vs <code>/loop</code> — decision framework</h2>
+      <div class="s-body">
+        <p style="text-align:center;font-size:20px;color:#cfe0f5;font-weight:600;margin-bottom:22px">Does the task have a definite <b style="color:#fff">completion criterion</b>?</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto">
+          <div class="card" style="border-color:var(--cyan);background:rgba(0,200,255,.07)">
+            <div class="h" style="color:var(--cyan)">YES → <code style="background:rgba(0,200,255,.16);color:#bfeeff">/goal</code></div>
+            <p>Completion-oriented — <b style="color:#fff">terminates</b>.</p>
+            <p class="mono" style="margin-top:8px;color:#8fbfe0;font-size:13px">"migrate until tests pass"</p>
+          </div>
+          <div class="card" style="border-color:var(--accent);background:rgba(255,122,0,.07)">
+            <div class="h" style="color:var(--accent)">NO → <code style="background:rgba(255,122,0,.16);color:#ffcf9e">/loop</code></div>
+            <p>Monitor-oriented — <b style="color:#fff">persists</b>.</p>
+            <p class="mono" style="margin-top:8px;color:#e0b98f;font-size:13px">"monitor every 5 min"</p>
+          </div>
+        </div>
+        <p class="callout" style="border-color:var(--green);margin-top:24px;max-width:900px;margin-left:auto;margin-right:auto"><span style="font-size:18px;color:#eaf3ff;font-weight:600">They compose: a <code style="color:#ffcf9e">/loop</code> watches for CI failures and kicks off a <code style="color:#bfeeff">/goal</code> to fix when one occurs.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">מסגרת ההחלטה בשקופית אחת. השאלה היחידה: <b>יש קריטריון סיום מוגדר?</b> אם <b>כן</b> → <code>/goal</code>, מכוון-סיום, מסתיים ("להעביר עד שהטסטים עוברים"). אם <b>לא</b> → <code>/loop</code>, מכוון-ניטור, מתמיד ("לנטר כל 5 דקות"). והנקודה היפה: הם <b>מתחברים</b>. <code>/loop</code> יכול לצפות בכשלונות CI ולהפעיל <code>/goal</code> שיתקן כשקורה כשל. זה דפוס ה-react — ניטור מתמשך שמפעיל השלמה חד-פעמית. שילוב שני הפרימיטיבים נותן אוטומציה מלאה.</div>
+    </section>
+
+    <!-- 12 · HEADLESS MODE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">Headless mode</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center">
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">terminal</span></div>
+            <div class="bd">
+              <div class="cm"># Run Claude Code in one shot, no interactivity</div>
+              <div><span class="cy">claude</span> -p <span class="st">"Fix the lint errors in src/api/"</span> \</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--output-format json</div>
+              <div class="cm" style="margin-top:8px"># Or in a script</div>
+              <div>RESULT=$(<span class="cy">claude</span> -p <span class="st">"Summarize CHANGELOG.md"</span>)</div>
+              <div><span class="cy">echo</span> "$RESULT" | <span class="gn">jq</span> .</div>
+            </div>
+          </div>
+          <div class="olist" style="gap:11px">
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><code>claude -p "…"</code> runs a single turn and exits</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><b>Output formats</b> — text (default) · JSON · stream-json</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><b>Used in</b> — CI · cron jobs · automation scripts</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><b>No human in the loop</b> — combine with strict hooks for safety</span></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:20px">Headless mode is the <b>building block for automation</b> — wrap it in shell scripts; chain it with other tools.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">מצב headless — הבסיס לכל האוטומציה. <code>claude -p "..."</code> (ה-p מ-print) מריץ <b>תור אחד ויוצא</b> — בלי אינטראקטיביות. פורמטי פלט: טקסט (ברירת מחדל), JSON, או stream-json — כדי שסקריפט יוכל לפרסר את התוצאה. משתמשים בזה ב-CI, ב-cron, ובסקריפטי אוטומציה. <b>אין אדם בלולאה</b> — ולכן חובה לשלב עם hooks נוקשים לבטיחות (מה שראינו במפגש 4). זה לב העניין: כל מה שנבנה מכאן — GitHub Actions, Workflows — יושב מעל ה-primitive הזה. שימו לב שזה טרמינל, לא צ'אט — פקודת CLI.</div>
+    </section>
+
+    <!-- 13 · SAFETY IN BACKGROUND OPS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Background Agents</span></div>
+      <h2 class="s-title">Safety in background operations</h2>
+      <div class="s-body">
+        <div class="olist">
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">✓</span><span class="otx"><b>Budget cap</b> — <code>claude -p --max-budget-usd &lt;n&gt;</code> stops at a dollar limit</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">✓</span><span class="otx"><b>Turn limit</b> — <code>--max-turns N</code> bounds iterations (with <code>-p</code>)</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">✓</span><span class="otx"><b>Kill switch</b> — <code>claude kill &lt;id&gt;</code> (alias for <code>claude stop</code>) aborts a background session</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">✓</span><span class="otx"><b>Notification hook</b> — fires on <code>agent_completed</code> / needs-input events</span></div>
+        </div>
+        <div class="warn" style="margin-top:20px">
+          <div class="h">⚠️ <code>--dangerously-skip-permissions</code></div>
+          <p>Only with a very strong harness — <b>not recommended</b>. The biggest risk is forgetting they're running; Notification hooks keep you informed.</p>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
+      <div class="notes-src">בטיחות בפעולות רקע — קריטי, כי אין אדם שצופה. ארבעה מנגנונים (מתוקנים לדגלים האמיתיים): <b>תקרת תקציב</b> — <code>claude -p --max-budget-usd &lt;n&gt;</code> עוצר בסכום דולרי; <b>הגבלת תורים</b> — <code>--max-turns N</code> (אין דגל <code>--timeout</code>); <b>מתג הרג</b> — <code>claude kill &lt;id&gt;</code> (alias ל-<code>claude stop</code>) עוצר סשן רקע; ו-<b>Notification hook</b> שיורה על אירועי <code>agent_completed</code> / צורך-בקלט. אזהרה: <code>--dangerously-skip-permissions</code> — רק עם רתמה חזקה מאוד, ולא מומלץ. הסיכון הכי גדול הוא <b>לשכוח שהם רצים</b>. (תיקנתי: אין <code>--timeout 8h</code> ואין התראות מבוססות-אחוזים.)</div>
+    </section>
+
+    <!-- 14 · CLAUDE IN CI — WHY -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
+      <h2 class="s-title">Claude Code in CI — why</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🔧 PR auto-fix</div><p style="font-size:14px">Claude responds to "@claude fix this" in PR comments</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🏷 Issue triage</div><p style="font-size:14px">auto-label · suggest owner · write an initial PR</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">📦 Release automation</div><p style="font-size:14px">generate CHANGELOG · bump versions · write release notes</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🧪 Test repair</div><p style="font-size:14px">when CI fails, attempt a fix and re-push</p></div>
+        </div>
+        <p class="lead" style="font-size:18px;text-align:center;margin-top:22px">CI integration is where Claude Code transitions from <b>IDE tool</b> to <b>team member</b>.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
+      <div class="notes-src">למה להריץ את Claude Code בתוך ה-CI? ארבעה שימושים: <b>תיקון PR אוטומטי</b> — Claude מגיב ל-"@claude fix this" בתגובות PR; <b>מיון issues</b> — תיוג אוטומטי, הצעת אחראי, כתיבת PR ראשוני; <b>אוטומציית release</b> — CHANGELOG, העלאת גרסאות, release notes; ו<b>תיקון טסטים</b> — כשה-CI נכשל, לנסות תיקון ולדחוף מחדש. המסר הגדול: אינטגרציה עם CI היא המקום שבו Claude Code עובר מ<b>כלי ב-IDE</b> ל<b>חבר צוות</b> — הוא מגיב לאירועים, לא רק לפרומפטים שלכם.</div>
+    </section>
+
+    <!-- 15 · GITHUB ACTION SETUP -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
+      <h2 class="s-title">GitHub Action setup</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center">
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.github/workflows/claude.yml</span></div>
+            <div class="bd" style="font-size:13.5px;line-height:1.7">
+              <div><span class="kw">name</span>: Claude Code</div>
+              <div><span class="kw">on</span>:</div>
+              <div>&nbsp;&nbsp;<span class="kw">issue_comment</span>: { types: [created] }</div>
+              <div>&nbsp;&nbsp;<span class="kw">pull_request</span>: { types: [opened, synchronize] }</div>
+              <div><span class="kw">jobs</span>:</div>
+              <div>&nbsp;&nbsp;<span class="kw">claude</span>:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">runs-on</span>: ubuntu-latest</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">steps</span>:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="kw">uses</span>: actions/checkout@v4</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- <span class="kw">uses</span>: <span class="gn">anthropics/claude-code-action@v1</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">with</span>:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">anthropic_api_key</span>: ${{ secrets.ANTHROPIC_API_KEY }}</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">claude_args</span>: <span class="st">"--model claude-opus-4-8"</span></div>
+            </div>
+          </div>
+          <div class="olist" style="gap:11px">
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:14.5px"><b>Official action</b> — <code>anthropics/claude-code-action@v1</code></span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:14.5px"><b>Triggers</b> — issues · PRs · schedule · manual dispatch</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:14.5px"><b>Isolation</b> — fresh container per job; inherits repo perms</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:14.5px">Setup is ~10 min. Test on a non-critical repo first.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
+      <div class="notes-src">ההתקנה בפועל — קובץ YAML אחד. ה-action הרשמי הוא <code>anthropics/claude-code-action@v1</code>. מגדירים <code>on:</code> — כאן הפעלה על תגובות issue ועל PRs; אפשר גם schedule או הפעלה ידנית. ב-<code>with:</code>: הקלט הוא <code>anthropic_api_key</code> (בקו-תחתון!), והמודל עובר דרך <code>claude_args: "--model ..."</code> — <b>אין קלט <code>model:</code> נפרד ב-v1</b> (כל דגלי ה-CLI עוברים דרך <code>claude_args</code>). הבידוד: <b>קונטיינר טרי לכל job</b>, שיורש את הרשאות הריפו. טיפ ההתקנה: <code>/install-github-app</code> עושה את זה אינטראקטיבית; נסו קודם על ריפו לא-קריטי. זה קובץ קונפיג, לא צ'אט; לכן הפאנל הכהה. (תיקנתי: <code>anthropic-api-key</code> → <code>anthropic_api_key</code>, ו-<code>model:</code> → <code>claude_args</code>.)</div>
+    </section>
+
+    <!-- 16 · COMMON GITHUB ACTION PATTERNS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
+      <h2 class="s-title">Common Action patterns</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">💬 @claude mention</div><p style="font-size:14px">user comments "@claude fix the lint issue" → Claude responds with a PR</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">👀 PR auto-review</div><p style="font-size:14px">every new PR gets a Claude review comment</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🎫 Issue → PR</div><p style="font-size:14px">new issue labelled <code>claude-fix</code> triggers PR creation</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🌙 Nightly tech debt</div><p style="font-size:14px">scheduled scan for code smells; reports as issues</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:22px"><span style="font-size:18px;color:var(--navy);font-weight:600">Start with one pattern. <b>PR auto-review</b> is the most universally valuable.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
+      <div class="notes-src">ארבעה דפוסים נפוצים. <b>@claude mention</b> — מישהו כותב בתגובה "@claude תקן את ה-lint" ו-Claude מחזיר PR. <b>ביקורת PR אוטומטית</b> — כל PR חדש מקבל תגובת ביקורת. <b>Issue ← PR</b> — issue חדש עם תווית <code>claude-fix</code> מפעיל יצירת PR. <b>חוב טכני לילי</b> — סריקה מתוזמנת לריחות קוד, מדווחת כ-issues. ההמלצה: <b>התחילו מדפוס אחד</b>, ו<b>ביקורת PR אוטומטית</b> היא הכי בעלת ערך אוניברסלי — כל צוות מרוויח ממנה מיד, והסיכון נמוך כי זו תגובה, לא שינוי קוד.</div>
+    </section>
+
+    <!-- 17 · LINEAR / SLACK TRIGGERS -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
+      <h2 class="s-title">Linear / Slack triggers</h2>
+      <div class="s-body">
+        <div style="display:flex;align-items:center;justify-content:center;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:10px;flex:none">
+            <div class="tag" style="background:rgba(255,255,255,.08);color:#9fb4d2;text-align:center;margin-bottom:2px">Event sources</div>
+            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Linear</div><div class="s">new issue</div></div>
+            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Slack</div><div class="s">support message</div></div>
+            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Webhooks</div><div class="s">any custom event</div></div>
+          </div>
+          <div class="arrow" style="flex-direction:column;gap:2px"><span>→</span></div>
+          <div class="node lead-n" style="padding:20px 22px;flex:none">
+            <div class="t" style="font-size:18px">Claude Code</div>
+            <div class="s" style="color:var(--cyan)">headless mode</div>
+            <div style="margin-top:8px;font-size:12px;color:#8ba7c9"><code style="background:rgba(0,200,255,.14);color:#bfeeff">claude -p "…"</code></div>
+          </div>
+          <div class="arrow"><span>→</span></div>
+          <div class="node eval-n" style="padding:20px 22px;flex:none">
+            <div class="t" style="font-size:18px">Action</div>
+            <div class="s" style="color:var(--accent)">PR · reply · label</div>
+          </div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:30px;max-width:1000px;margin-left:auto;margin-right:auto"><span style="font-size:18px;color:#eaf3ff;font-weight:600">General pattern: <b>any event source → trigger Claude Code via headless mode</b>. This is how it joins the team's event-driven nervous system.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
+      <div class="notes-src">לא רק GitHub. הדפוס הכללי: <b>כל מקור אירוע → מפעיל את Claude Code דרך headless</b>. מקורות אירוע: <b>Linear</b> (issue חדש), <b>Slack</b> (הודעת תמיכה), <b>Webhooks</b> (כל אירוע מותאם). כולם מפעילים <code>claude -p "..."</code>, וה<b>פעולה</b> חוזרת: PR, תשובה, תיוג. כך Claude Code מתחבר ל<b>מערכת העצבים מבוססת-האירועים</b> של הצוות — הוא לא מחכה שתפנו אליו, הוא מגיב לזרימת העבודה הקיימת. זה ה-primitive של headless שראינו, עכשיו מחובר לעולם האמיתי.</div>
+    </section>
+
+    <!-- 18 · MULTI-MODEL ORCHESTRATION IN CI -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
+      <h2 class="s-title">Multi-model orchestration in CI</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center">
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">claude.yml</span></div>
+            <div class="bd" style="font-size:13.5px;line-height:1.8">
+              <div class="cm"># Haiku for cheap triage</div>
+              <div>- <span class="kw">name</span>: Triage</div>
+              <div>&nbsp;&nbsp;<span class="kw">run</span>: <span class="cy">claude</span> -p <span class="st">"Is this a bug or feature?"</span> --model <span class="or">haiku</span></div>
+              <div class="cm" style="margin-top:6px"># Sonnet for implementation</div>
+              <div>- <span class="kw">name</span>: Fix</div>
+              <div>&nbsp;&nbsp;<span class="kw">run</span>: <span class="cy">claude</span> -p <span class="st">"Fix the issue"</span> --model <span class="or">sonnet</span></div>
+              <div class="cm" style="margin-top:6px"># Opus for security review</div>
+              <div>- <span class="kw">name</span>: Security Review</div>
+              <div>&nbsp;&nbsp;<span class="kw">run</span>: <span class="cy">claude</span> -p <span class="st">"/security-review"</span> --model <span class="or">opus</span></div>
+            </div>
+          </div>
+          <div class="cols" style="gap:12px">
+            <div class="card fragment"><div class="h" style="font-size:16px">🎚 Different models per stage</div><p style="font-size:14px">match model to the stakes of the step</p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px">💰 ~70% cost reduction</div><p style="font-size:14px">vs Opus-throughout</p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px">✅ Comparable quality</div><p style="font-size:14px">for well-defined tasks</p></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:20px">Match model to stakes: <b>Haiku</b> for "is this a bug?"; <b>Opus</b> for "is this secure?"</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
+      <div class="notes-src">תזמור רב-מודלי ב-CI — טכניקת חיסכון מרכזית. שלבים שונים, מודלים שונים: <b>Haiku</b> למיון זול ("זה באג או פיצ'ר?"), <b>Sonnet</b> למימוש ("תקן את הבעיה"), <b>Opus</b> לביקורת אבטחה ("/security-review"). התוצאה: <b>הפחתה של ~70% בעלות</b> לעומת שימוש ב-Opus לכל השלבים, עם <b>איכות דומה</b> למשימות מוגדרות היטב. הכלל: <b>התאם מודל לסיכון</b>. שאלת מיון פשוטה לא צריכה את המודל היקר; ביקורת אבטחה כן. זה קובץ CI, לכן טרמינל כהה.</div>
+    </section>
+
+    <!-- 19 · DYNAMIC WORKFLOWS — THE REVEAL -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title" style="font-size:46px">Dynamic Workflows</h2>
+      <div class="s-body">
+        <span class="pill orange" style="align-self:flex-start">★ Released May 2026 · alongside Opus 4.8</span>
+        <p style="font-size:26px;color:#eaf3ff;font-weight:600;line-height:1.4;max-width:26ch;margin:18px 0 26px">
+          Claude writes a <span class="grad-txt">JavaScript orchestration script</span> on the fly — and spins up a fleet of parallel subagents.</p>
+        <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+          <div class="card fragment"><div class="h" style="font-size:16px">🆕 A new top-level capability</div><p style="font-size:14px">not a plugin — built into Claude Code (v2.1.154+)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">✅ Generally available</div><p style="font-size:14px">GA, not a preview — May 2026</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔑 Access</div><p style="font-size:14px">all paid plans (Pro enables in <code>/config</code>) · API · Bedrock/Vertex/Foundry</p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">הלב של המפגש — <b>Dynamic Workflows</b>, הפיצ'ר הבולט של 2026, שיצא לצד <b>Opus 4.8</b>. הרעיון: Claude <b>כותב סקריפט תזמור ב-JavaScript תוך כדי תנועה</b>, ומריץ צי של תתי-סוכנים במקביל. זו <b>יכולת ברמה העליונה</b> — לא פלאגין, מובנית ב-Claude Code. הסטטוס: <b>Generally Available</b> (לא preview) מ-v2.1.154, מאי 2026. הגישה: <b>כל התוכניות בתשלום</b> (ב-Pro מפעילים ב-<code>/config</code>) + API + Bedrock/Vertex/Foundry. זכרו: בניגוד ל-<code>/goal</code> שהוא ליניארי, workflow הוא <b>תזמור מקבילי שניתן לתכנות</b>. עכשיו נבין למה זה משנה משחק. (תיקנתי: זה GA, לא "research preview", וזמין גם ב-Pro.)</div>
+    </section>
+
+    <!-- 20 · WHY WORKFLOWS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Why workflows?</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th>Capability</th><th>/goal</th><th>Agent Teams</th><th>Dynamic Workflow</th></tr></thead>
+          <tbody>
+            <tr><td>Linear, single-track</td><td class="ok">✓</td><td class="no">✗</td><td class="ok">✓</td></tr>
+            <tr><td>Parallel subagents</td><td class="mid">limited</td><td>✓ manual</td><td class="ok">✓ programmatic</td></tr>
+            <tr><td>Conditional branches</td><td class="no">✗</td><td class="mid">limited</td><td class="ok">✓ plain JS</td></tr>
+            <tr><td>Loops, retries, schemas</td><td class="no">✗</td><td class="no">✗</td><td class="ok">✓</td></tr>
+            <tr><td>Fan-out scale</td><td>1</td><td>a handful</td><td class="ok">~16 concurrent · 1000 lifetime</td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--accent);margin-top:20px"><span style="font-size:18px;color:var(--navy);font-weight:600">Workflows fill the gap between linear <code>/goal</code> and ad-hoc Agent Teams — <b>programmable orchestration</b> that fans out across many subagents.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">למה workflows? הטבלה משווה שלוש פרדיגמות. <code>/goal</code> ליניארי ופשוט; Agent Teams מקבילי אבל ידני; <b>Dynamic Workflow</b> נותן מקביליות <b>שניתנת לתכנות</b>, הסתעפויות מותנות, לולאות, retries וסכמות. נקודת דיוק חשובה על ה-fan-out: המספר "1000" שמסתובב הוא <b>תקרת חיים</b> — סך הסוכנים לאורך כל הריצה, כבלם-בטיחות נגד בריחה. <b>במקביל</b> רצים רק כ-16 בו-זמנית (min(16, cores-2)); היתר ממתינים בתור. אז לא "1000 במקביל" אלא "עד 16 בו-זמנית, 1000 לאורך הריצה". workflows ממלאים את הפער בין <code>/goal</code> הליניארי ל-Agent Teams האד-הוק.</div>
+    </section>
+
+    <!-- 21 · INVOCATION — THE workflow KEYWORD -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Invocation — the "workflow" keyword</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center">
+          <div class="cwin">
+            <div class="cwin-bar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#d97757" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g><circle cx="12" cy="12" r="3.3" fill="#d97757"/></svg>
+              <span class="nm">Claude</span><span class="cwin-pill">Opus 4.8 ▾</span>
+            </div>
+            <div class="cwin-body"><div class="cwin-field">
+              <div class="mono cwin-prompt">&gt; Build a workflow to upgrade all
+          microservices to FastAPI 0.110</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span>
+                <span class="cwin-send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div></div>
+          </div>
+          <div class="olist" style="gap:11px">
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px">Ask in <b>natural language</b> ("use a workflow"), or use the <code>ultracode</code> keyword</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px">Claude <b>generates</b> a JavaScript orchestration script</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><b>You approve it</b> — a Plan-Mode-like checkpoint (view the raw script)</span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:15px"><b>On approve</b> — it runs in the background; watch with <code>/workflows</code></span></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:20px">The triggering is intentionally <b>lightweight</b> — you don't have to memorize a syntax.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">איך מפעילים workflow? <b>בכוונה קל</b> — מבקשים ב<b>שפה טבעית</b> ("use a workflow" / "run a workflow"), או משתמשים במילת-המפתח <code>ultracode</code>. Claude <b>מייצר סקריפט תזמור ב-JavaScript</b>, ואתם <b>מאשרים אותו</b> — נקודת ביקורת בסגנון Plan Mode, עם אפשרות לראות את הסקריפט הגולמי. באישור — הוא רץ <b>ברקע</b> וצופים בו עם <code>/workflows</code>. הנקודה: אין תחביר לשנן; מתארים בשפה טבעית. זה פרומפט אמיתי ל-Claude, לכן חלון הצ'אט. הסקירה לפני ההרצה קריטית — מאשרים <b>מה</b> ירוץ לפני שהצי יוצא. (תיקון: לפני v2.1.160 מילת הטריגר הייתה "workflow"; היום זה <code>ultracode</code> או שפה טבעית — <b>אין</b> פקודת <code>/workflow "..."</code>.)</div>
+    </section>
+
+    <!-- 22 · WORKFLOW ANATOMY — JAVASCRIPT -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Workflow anatomy — JavaScript</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:26px;align-items:center">
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">workflow — generated by Claude</span></div>
+            <div class="bd" style="font-size:13px;line-height:1.62">
+              <div><span class="kw">export const</span> meta = { name: <span class="st">'upgrade-services'</span>,</div>
+              <div>&nbsp;&nbsp;phases: [{ title: <span class="st">'Upgrade'</span> }, { title: <span class="st">'Review'</span> }] }</div>
+              <div>&nbsp;</div>
+              <div><span class="kw">const</span> SERVICES = [<span class="st">'billing'</span>,<span class="st">'auth'</span>,<span class="st">'users'</span>,<span class="st">'search'</span>]</div>
+              <div class="cm">// pipeline: each service upgrades, THEN its PR is</div>
+              <div class="cm">// reviewed — no barrier, so items overlap stages</div>
+              <div><span class="kw">const</span> out = <span class="kw">await</span> <span class="gn">pipeline</span>(SERVICES,</div>
+              <div>&nbsp;&nbsp;svc =&gt; <span class="gn">agent</span>(<span class="st">`Upgrade ${svc} to FastAPI 0.110.</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">Ensure tests pass, open a PR.`</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;{ model: <span class="st">'sonnet'</span>, phase: <span class="st">'Upgrade'</span> }),</div>
+              <div>&nbsp;&nbsp;(_, svc) =&gt; <span class="gn">agent</span>(<span class="st">`Review the ${svc} PR.</span></div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">Run /security-review.`</span>,</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;{ model: <span class="st">'opus'</span>, phase: <span class="st">'Review'</span> }))</div>
+              <div><span class="kw">return</span> out</div>
+            </div>
+          </div>
+          <div class="cols" style="gap:9px">
+            <div class="card fragment" style="padding:13px 16px"><div class="h" style="font-size:15px"><code style="background:var(--surface-2)">pipeline</code></div><p style="font-size:13px">each item flows through stages — no barrier</p></div>
+            <div class="card fragment" style="padding:13px 16px"><div class="h" style="font-size:15px"><code style="background:var(--surface-2)">agent</code></div><p style="font-size:13px">one subagent · per-agent model</p></div>
+            <div class="card fragment" style="padding:13px 16px"><div class="h" style="font-size:15px"><code style="background:var(--surface-2)">phase</code></div><p style="font-size:13px">groups progress in the live view</p></div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:15px;text-align:center;margin-top:16px">Real, runnable code — retries &amp; branches are just plain JavaScript (<code>while</code>, <code>if</code>).</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">אנטומיה של workflow — קוד JavaScript אמיתי. שימו לב לפרימיטיבים <b>האמיתיים</b>: הסקריפט מתחיל ב-<code>export const meta</code>, ומשתמש בגלובלים <code>agent()</code>, <code>parallel()</code>, <code>pipeline()</code>, <code>phase()</code>, <code>log()</code> — <b>אין import מ-"@claude/workflow"</b>. כאן <code>pipeline</code> מריץ כל שירות דרך שני שלבים (שדרוג ואז ביקורת) <b>בלי מחסום</b> — כך "auth" יכול להיות בביקורת בזמן ש"search" עדיין משדרג. כל <code>agent</code> מקבל <b>מודל משלו</b> (Sonnet לשדרוג, Opus לביקורת). <b>retries והסתעפויות הם פשוט JavaScript</b> — <code>while</code>, <code>if</code>, <code>for</code>. זה קובץ קוד, לכן פאנל כהה. (תיקנתי כאן את ה-API לפרימיטיבים האמיתיים של הכלי.)</div>
+    </section>
+
+    <!-- 23 · WORKFLOW BUILDING BLOCKS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Workflow building blocks</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th style="width:34%">Primitive</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent(prompt, opts)</code></td><td>Spawn one Claude Code subagent — <code>opts</code>: model · schema · effort · isolation</td></tr>
+            <tr><td><code>parallel([…thunks])</code></td><td>Run agents concurrently — a barrier: awaits all before returning</td></tr>
+            <tr><td><code>pipeline(items, …stages)</code></td><td>Each item flows through stages independently — no barrier</td></tr>
+            <tr><td><code>phase(t)</code> · <code>log(m)</code></td><td>Group progress · narrate to the live view</td></tr>
+            <tr><td><code>schema:</code> option</td><td>Validate structured output (JSON Schema) — model retries on mismatch</td></tr>
+            <tr><td><code>if</code> · <code>while</code> · <code>for</code></td><td>Branches, loops &amp; retries — <b>just JavaScript</b></td></tr>
+          </tbody>
+        </table>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:18px">A tiny API — <b>everything else is plain JavaScript</b>. These primitives compose to express most patterns.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">אבני הבניין של workflow — API קטן במכוון. <code>agent(prompt, opts)</code> יוצר תת-סוכן אחד (opts: model, schema, effort, isolation). <code>parallel([...])</code> מריץ סוכנים במקביל — <b>מחסום</b>: ממתין לכולם. <code>pipeline(items, ...stages)</code> — כל פריט זורם דרך השלבים <b>בלי מחסום</b>. <code>phase()</code> ו-<code>log()</code> לקיבוץ התקדמות ונרטיב. אופציית <code>schema:</code> מאמתת פלט מובנה מול <b>JSON Schema</b> — המודל מנסה שוב אם לא תואם. הסתעפויות, לולאות ו-retries — <b>פשוט JavaScript</b> (<code>if</code>, <code>while</code>, <code>for</code>). זה כל ה-API. (שימו לב: בגרסת ה-pptx היו פרימיטיבים כמו <code>sequence/retry/branch/forEach</code> — הפרימיטיבים האמיתיים של הכלי הם אלו שלמעלה, והשאר מבוטא ב-JS.)</div>
+    </section>
+
+    <!-- 24 · ADVANCED FEATURES -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Advanced features</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">📐 Schemas</div><p style="font-size:14px">validate agent output against <b>JSON Schema</b>; the model auto-retries on mismatch</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">⚙️ Arguments</div><p style="font-size:14px">workflows accept typed inputs via <code>args</code> (services list, branch names…)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">💰 Budgets</div><p style="font-size:14px">per-agent &amp; per-workflow token / cost caps (<code>budget</code>, <code>maxCostUsd</code>)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔁 Retry / branch / loop</div><p style="font-size:14px">expressed in plain JS — <code>while</code>, <code>try/catch</code>, backoff</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">📊 Observability</div><p style="font-size:14px"><code>phase()</code> + <code>log()</code> emit live progress; resume a run via its <code>runId</code></p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🧩 Composition</div><p style="font-size:14px">run another workflow inline as a sub-step</p></div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:18px">The most "production engineering" feature in Claude Code — <b>treat workflows like microservices</b>.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">פיצ'רים מתקדמים. <b>סכמות</b> — אימות פלט הסוכן מול <b>JSON Schema</b> (לא Zod — תיקנתי); המודל מנסה שוב אוטומטית אם לא תואם. <b>ארגומנטים</b> — workflows מקבלים קלט טיפוסי דרך <code>args</code>. <b>תקציבים</b> — תקרות עלות/טוקנים לכל סוכן ולכל workflow. <b>Retry/branch/loop</b> — ב-JS רגיל (<code>while</code>, <code>try/catch</code>, backoff). <b>Observability</b> — <code>phase()</code> ו-<code>log()</code> משדרים התקדמות חיה, ואפשר לחדש ריצה לפי <code>runId</code>. <b>הרכבה</b> — להריץ workflow אחר כתת-שלב. המסר: זה הפיצ'ר הכי "הנדסת פרודקשן" ב-Claude Code — התייחסו ל-workflows כמו למיקרו-שירותים.</div>
+    </section>
+
+    <!-- 25 · REAL-WORLD PATTERN — BULK PORT AT SCALE -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Real-world pattern — bulk port at scale</h2>
+      <div class="s-body">
+        <div class="callout" style="border-color:var(--accent)">
+          <p style="font-size:22px;color:#eaf3ff">Port a large codebase file-by-file with a Dynamic Workflow — <b style="color:#fff">one subagent per file</b>, fanned out, each porting independently, each adversarially verified.</p>
+        </div>
+        <p style="font-size:14px;color:#8ba7c9;margin:14px 0 20px">A documented workflow shape — the docs cite a 500-file migration and cross-checked audits as canonical use cases.</p>
+        <div class="stats">
+          <div class="stat fragment"><div class="big">1 / file</div><div class="lb">one subagent per file — <code>pipeline</code> over the file list</div></div>
+          <div class="stat fragment"><div class="big">~16</div><div class="lb">porting concurrently at any moment; the rest queue</div></div>
+          <div class="stat fragment"><div class="big">verify</div><div class="lb">a second agent checks each port before it lands</div></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">דוגמה מהעולם האמיתי — <b>הדפוס</b> של פורט בקנה מידה. הרעיון: להעביר קוד-בייס גדול <b>קובץ-קובץ</b> עם Dynamic Workflow — <b>תת-סוכן אחד לכל קובץ</b>, פרוס במניפה, כל אחד מפייר עצמאית, וכל אחד <b>מאומת אדוורסרית</b> על-ידי סוכן שני לפני שהוא נכנס. שלוש נקודות: <code>pipeline</code> על רשימת הקבצים; ~16 רצים בו-זמנית והיתר בתור; וסוכן-מאמת לכל פורט. <b>הבהרה</b>: זהו <b>דפוס מתועד</b> — הדוקומנטציה הרשמית נותנת "מיגרציה של 500 קבצים" ו"אודיט חוצה-בדיקות" כדוגמאות קנוניות. הסרתי את סיפור ה-Bun Zig→Rust ואת המספרים (750K/11 ימים/99.8%) כי לא יכולתי לאמת אותם.</div>
+    </section>
+
+    <!-- 26 · WORKFLOW vs /goal vs AGENT TEAM -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Workflow vs <code>/goal</code> vs Agent Team</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th style="width:38%">Situation</th><th style="width:22%">Best fit</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Single goal, linear path</td><td><code>/goal</code></td><td>Simplest; lowest overhead</td></tr>
+            <tr><td>Many parallel subtasks, structured</td><td class="mid">Workflow</td><td>Programmable; fans out wide</td></tr>
+            <tr><td>Cross-functional, dynamic collaboration</td><td>Agent Team</td><td>Peer-to-peer; agents coordinate</td></tr>
+            <tr><td>Monitor + react</td><td><code>/loop</code></td><td>Periodic; not completion</td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--cyan);margin-top:20px"><span style="font-size:18px;color:var(--navy);font-weight:600">When in doubt, <b>start with <code>/goal</code></b>. Graduate to a Workflow for parallel structure; Agent Teams for the most fluid scenarios.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">איך בוחרים בין הפרדיגמות? <b>מטרה בודדת, מסלול ליניארי</b> → <code>/goal</code>, הכי פשוט. <b>הרבה תת-משימות מקביליות ומובנות</b> → Workflow, ניתן לתכנות ומתפרס רחב. <b>שיתוף פעולה חוצה-תחומים ודינמי</b> → Agent Team, עמית-לעמית. <b>ניטור ותגובה</b> → <code>/loop</code>. הכלל הזהב: <b>בספק, התחילו מ-<code>/goal</code></b>. עלו ל-Workflow כשצריך מבנה מקבילי, ול-Agent Teams לתרחישים הכי נזילים. אל תתחילו מהכלי הכי מורכב — התחילו מהפשוט ועלו לפי הצורך.</div>
+    </section>
+
+    <!-- 27 · WORKFLOW PATTERNS LIBRARY -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Workflow patterns library</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🔨 Bulk refactor</div><p style="font-size:14px">one subagent per file / module, parallel</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">⬆️ Dependency upgrade</div><p style="font-size:14px">one per service, sequenced by test order</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🚚 Multi-service migration</div><p style="font-size:14px">parallel + retry + per-service budget</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🧪 Parallel testing</div><p style="font-size:14px">one agent per test suite; aggregate results</p></div>
+          <div class="card fragment" style="grid-column:span 2"><div class="h" style="font-size:16px">🗂 PR triage</div><p style="font-size:14px">per-PR workflow; parallel security / perf / style checks</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--accent);margin-top:20px"><span style="font-size:17px;color:var(--navy);font-weight:600">Claude Code ships <code>/deep-research</code> as a bundled workflow — and any run you like, you <b>save as a reusable <code>/command</code></b> (<code>/workflows</code> → <code>s</code>).</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">ספריית דפוסים ל-workflows. <b>Refactor המוני</b> — תת-סוכן לכל קובץ/מודול, במקביל. <b>שדרוג תלויות</b> — אחד לכל שירות, לפי סדר טסטים. <b>מיגרציה רב-שירותית</b> — מקבילי + retry + תקציב לכל שירות. <b>טסטים מקביליים</b> — סוכן לכל suite, אגרגציה של תוצאות. <b>מיון PRs</b> — workflow לכל PR, בדיקות אבטחה/ביצועים/סגנון במקביל. הטיפ: Claude Code כולל את <code>/deep-research</code> כ-workflow מובנה, וכל ריצה שאהבתם אפשר <b>לשמור כפקודה <code>/</code> לשימוש חוזר</b> (<code>/workflows</code> ואז <code>s</code>) — נשמר ב-<code>.claude/workflows/</code> או <code>~/.claude/workflows/</code>. (תיקנתי: החלפתי את הפניה ל-<code>shinpr/claude-code-workflows</code> במנגנון המתועד הרשמי.)</div>
+    </section>
+
+    <!-- 28 · WORKFLOW COSTS & LIMITS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
+      <h2 class="s-title">Workflow costs &amp; limits</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🔢 Concurrency</div><p style="font-size:14px"><b>~16 run at once</b> — <code>min(16, cores−2)</code>; the rest queue. Lifetime cap <b>1000 agents</b> (runaway backstop)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">💵 Cost</div><p style="font-size:14px">sum of all subagents + orchestration overhead (~10%)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">⏱ Time</div><p style="font-size:14px">a parallel section is bounded by the <b>slowest</b> subagent</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🧠 Memory</div><p style="font-size:14px">each subagent isolated; no shared state without explicit pass-through</p></div>
+        </div>
+        <div class="warn" style="margin-top:20px">
+          <div class="h">💸 Cost monitoring is essential</div>
+          <p>A large fan-out can rack up <b>$50–$500</b> quickly. Set a <code>budget</code> target; agents throw once it's exhausted.</p>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
+      <div class="notes-src">עלויות ומגבלות — קריטי להבין לפני שמריצים. <b>מקביליות</b>: רצים כ-<b>16 בו-זמנית</b> (<code>min(16, cores-2)</code>), היתר בתור; תקרת חיים של <b>1000 סוכנים</b> כבלם נגד בריחה (תיקנתי — לא "1000 במקביל"). <b>עלות</b>: סכום כל תתי-הסוכנים + כ-10% תקורת תזמור. <b>זמן</b>: קטע מקבילי חסום על-ידי הסוכן ה<b>איטי ביותר</b>. <b>זיכרון</b>: כל תת-סוכן מבודד, בלי מצב משותף אלא אם מעבירים במפורש. אזהרה: <b>ניטור עלויות הוא הכרחי</b> — פריסה גדולה יכולה להגיע ל-50–500$ מהר. הגדירו <code>budget</code>; הסוכנים נעצרים כשהתקציב נגמר.</div>
+    </section>
+
+    <!-- 29 · LEVEL 8 — AGENT TEAMS REVEAL -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title" style="font-size:42px">Level 8 — autonomous agent teams</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center">
+          <div>
+            <span class="pill orange" style="margin-bottom:16px">The frontier</span>
+            <p style="font-size:22px;color:#eaf3ff;font-weight:600;line-height:1.4;margin-bottom:16px">Agents coordinate <b style="color:#fff">peer-to-peer</b> — not through a central human.</p>
+            <p style="font-size:16px;color:#a9c2e0;line-height:1.5">Architecture: a <b style="color:#fff">Lead</b> + specialized <b style="color:#fff">Teammates</b>. Status: <b style="color:#ffb060">experimental</b>, disabled by default — enable with the <code style="background:rgba(255,255,255,.1);color:#ffcf9e">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code> env var.</p>
+          </div>
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">settings.json</span></div>
+            <div class="bd" style="font-size:13px">
+              <div class="cm">// enable the experiment (env var)</div>
+              <div>{</div>
+              <div>&nbsp;&nbsp;<span class="kw">"env"</span>: {</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"</span>:</div>
+              <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">"1"</span></div>
+              <div>&nbsp;&nbsp;}</div>
+              <div>}</div>
+            </div>
+          </div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:26px"><b>Not for production yet</b> — but it's the direction of travel. Understand it now.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">רמה 8 — <b>צוותי סוכנים אוטונומיים</b>, החזית. עד עכשיו כל הפרדיגמות עברו דרך <b>אדם מרכזי</b> או תזמור מרכזי. כאן הסוכנים <b>מתאמים עמית-לעמית</b> — לא דרך אדם. הארכיטקטורה: <b>Lead</b> אחד + <b>Teammates</b> מומחים. הסטטוס: <b>ניסיוני, כבוי כברירת מחדל</b> — מפעילים עם משתנה הסביבה <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS</code> (בשל, ב-<code>settings.json</code> תחת <code>"env"</code>, או ב-shell). <b>עדיין לא לפרודקשן</b>, אבל זה כיוון ההתפתחות. חשוב להבין את זה עכשיו. זה קובץ קונפיג, לכן טרמינל כהה. (תיקנתי: המנגנון הוא <b>משתנה סביבה</b>, לא <code>"experimental": {"agentTeams": true}</code> — המפתח הזה לא קיים.)</div>
+    </section>
+
+    <!-- 30 · AGENT TEAM ARCHITECTURE -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Agent team architecture</h2>
+      <div class="s-body">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+          <div class="node lead-n" style="padding:14px 26px"><div class="t" style="font-size:17px">Lead Agent</div><div class="s" style="color:var(--cyan)">Opus 4.8 · receives the prompt · orchestrates</div></div>
+          <div class="arrow" style="font-size:22px">↓</div>
+          <div style="display:flex;gap:16px;width:100%;justify-content:center">
+            <div class="node" style="flex:1;max-width:250px"><div class="t" style="font-size:15px">Backend Specialist</div><div class="s">Sonnet · <code style="background:rgba(255,255,255,.08);color:#9fd">src/api/</code></div></div>
+            <div class="node" style="flex:1;max-width:250px"><div class="t" style="font-size:15px">Frontend Specialist</div><div class="s">Sonnet · <code style="background:rgba(255,255,255,.08);color:#9fd">src/web/</code></div></div>
+            <div class="node" style="flex:1;max-width:250px"><div class="t" style="font-size:15px">QA Specialist</div><div class="s">Sonnet · <code style="background:rgba(255,255,255,.08);color:#9fd">tests/</code></div></div>
+          </div>
+          <div class="arrow" style="font-size:22px">↕</div>
+          <div class="node eval-n" style="padding:12px 26px"><div class="t" style="font-size:15px">Shared task list + Mailbox</div><div class="s" style="color:var(--accent)"><code style="background:rgba(255,122,0,.14);color:#ffcf9e">~/.claude/tasks/</code> · direct <code style="background:rgba(255,122,0,.14);color:#ffcf9e">SendMessage</code></div></div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:20px">The lead delegates, but teammates <b>message each other directly</b> — the peer-to-peer aspect.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">הארכיטקטורה של צוות סוכנים. בראש: <b>Lead Agent</b> (הסשן הראשי; כל מודל, כאן Opus 4.8) — מקבל את הפרומפט ומתזמר. מתחתיו <b>Teammates</b> — כל אחד <b>סשן Claude Code עצמאי</b> עם חלון הקשר משלו, ואפשר לתת לכל אחד תחום (Backend, Frontend, QA). המצע המשותף: <b>רשימת משימות משותפת</b> (ב-<code>~/.claude/tasks/</code>) ו-<b>Mailbox</b> — הודעות ישירות בין סוכנים דרך הכלי <code>SendMessage</code>, במסירה אוטומטית. הנקודה: ה-Lead <b>מאציל</b>, אבל ה-Teammates <b>מתקשרים ישירות ביניהם</b> — עמית-לעמית. (תיקנתי: התיאום הוא רשימת משימות + Mailbox תחת <code>~/.claude/</code>, <b>לא</b> קבצי <code>TASKS.md</code>/<code>.messages/</code> בריפו.)</div>
+    </section>
+
+    <!-- 31 · COORDINATION MECHANISMS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Coordination mechanisms</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🗂 Shared task list</div><p style="font-size:14px">items with <b>pending / in-progress / completed</b> states + dependencies; the lead assigns, teammates self-claim</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">✉️ Mailbox messaging</div><p style="font-size:14px">teammates message each other <b>by name</b> via <code>SendMessage</code> — delivered automatically, no polling</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔀 Independent sessions</div><p style="font-size:14px">each teammate has its own context window; <b>not</b> worktree-isolated, so partition files per teammate</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🔒 Task claiming</div><p style="font-size:14px"><b>file locking</b> prevents races when two teammates claim the same task; avoid file conflicts by partitioning ownership</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:20px"><span style="font-size:18px;color:var(--navy);font-weight:600">A <b>shared task list + mailbox</b> — the lead assigns, teammates self-claim and talk peer-to-peer, no central human in the loop.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">מנגנוני התיאום (מתוקנים לפי הדוקומנטציה). <b>רשימת משימות משותפת</b>: פריטים במצבים pending/in-progress/completed + תלויות; ה-Lead מקצה וה-Teammates <b>תופסים בעצמם</b>. <b>Mailbox</b>: סוכנים שולחים הודעות זה לזה <b>לפי שם</b> דרך הכלי <code>SendMessage</code> — מסירה אוטומטית, בלי polling. <b>סשנים עצמאיים</b>: לכל teammate חלון הקשר משלו; הם <b>לא</b> מבודדים ב-worktrees, אז חלקו קבצים כך שכל אחד יחזיק סט אחר. <b>תפיסת משימות</b>: file locking מונע מרוץ כששניים תופסים אותה משימה. המסר: <b>רשימת משימות + Mailbox</b> — ה-Lead מאציל, וה-Teammates תופסים ומדברים עמית-לעמית. (תיקנתי: לא <code>TASKS.md</code>/<code>.locks/</code>/<code>.messages/</code> — אלה שמות שהומצאו.)</div>
+    </section>
+
+    <!-- 32 · MULTI-AGENT PATTERNS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Multi-agent patterns</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th style="width:22%">Pattern</th><th style="width:30%">Use case</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Specialization</td><td>Different roles, parallel</td><td>Backend + Frontend + QA</td></tr>
+            <tr><td>Voting / Debate</td><td>Hard decisions</td><td>3 agents propose; the lead picks the best</td></tr>
+            <tr><td>Pipeline</td><td>Sequential stages</td><td>Spec → Plan → Code → Review</td></tr>
+            <tr><td>Swarm</td><td>Many small, parallel</td><td>one agent per file in a large audit (→ a Workflow)</td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--accent);margin-top:20px"><span style="font-size:18px;color:var(--navy);font-weight:600"><b>Specialization</b> is the most common starting point. <b>Voting</b> is research-territory.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">ארבעה דפוסים רב-סוכניים. <b>התמחות</b> — תפקידים שונים במקביל (Backend+Frontend+QA); הכי נפוץ להתחיל ממנו. <b>הצבעה/דיבייט</b> — להחלטות קשות: 3 סוכנים מציעים, ה-Lead בוחר את הטוב; עדיין טריטוריית מחקר. <b>Pipeline</b> — שלבים סדרתיים (Spec → Plan → Code → Review). <b>נחיל (Swarm)</b> — הרבה קטנים במקביל, כמו N סוכנים שבונים קומפיילר. ההמלצה: התחילו מ<b>התמחות</b> — הכי אינטואיטיבי ובטוח. הצבעה נשמעת מגניב אבל עדיין לא בשל לפרודקשן.</div>
+    </section>
+
+    <!-- 33 · AGENT TEAM SETUP -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Agent team setup</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center">
+          <div class="cwin">
+            <div class="cwin-bar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="#d97757" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g><circle cx="12" cy="12" r="3.3" fill="#d97757"/></svg>
+              <span class="nm">Claude</span><span class="cwin-pill">Opus 4.8 ▾</span>
+            </div>
+            <div class="cwin-body"><div class="cwin-field">
+              <div class="mono cwin-prompt">&gt; Start an agent team with:
+  - Lead (Opus)
+  - Backend specialist (Sonnet, src/api/)
+  - Frontend specialist (Sonnet, src/web/)
+  - QA specialist (Sonnet, tests/)
+  Implement: session-timeout warning banner.</div>
+              <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span>
+                <span class="cwin-send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+            </div></div>
+          </div>
+          <div>
+            <div class="term" style="margin-bottom:16px">
+              <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">settings.json</span></div>
+              <div class="bd" style="font-size:12.5px"><div>{ <span class="kw">"env"</span>: {</div><div>&nbsp;&nbsp;<span class="kw">"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS"</span>:</div><div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="st">"1"</span> } }</div></div>
+            </div>
+            <div class="card fragment" style="border-left:4px solid var(--cyan)"><p style="color:var(--navy)"><b>Setup is intentionally light</b> — describe the team in natural language; Claude provisions it.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">איך מקימים צוות סוכנים? שני חלקים. קודם מפעילים את משתנה הסביבה <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> (ב-<code>settings.json</code> תחת <code>"env"</code>). ואז — פשוט <b>מתארים בשפה טבעית</b>: "התחל צוות עם Lead (Opus), מומחה Backend (Sonnet, src/api/), Frontend (src/web/), QA (tests/), ומַמֵש: באנר אזהרה על timeout של session". Claude <b>מקצה את הצוות</b> (מ-v2.1.178 בלי שלב TeamCreate). ההקמה <b>קלה במכוון</b> — מתארים ו-Claude בונה. שימו לב: התיאור בצ'אט הוא פרומפט אמיתי (חלון clay), וההפעלה ב-env היא קונפיג (פאנל כהה). (תיקנתי את הדגל.)</div>
+    </section>
+
+    <!-- 34 · RISKS & WHEN NOT TO USE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Risks &amp; when NOT to use</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div class="cols" style="gap:11px">
+            <div class="warn" style="padding:11px 15px"><div class="h" style="font-size:15px">⚠️ Over-coordination</div><p style="font-size:13px">agents may slow progress coordinating</p></div>
+            <div class="warn" style="padding:11px 15px"><div class="h" style="font-size:15px">⚠️ Churn</div><p style="font-size:13px">agents disagree, oscillating between approaches</p></div>
+            <div class="warn" style="padding:11px 15px"><div class="h" style="font-size:15px">⚠️ Conflicts</div><p style="font-size:13px">locks help, but merge conflicts still possible</p></div>
+            <div class="warn" style="padding:11px 15px"><div class="h" style="font-size:15px">⚠️ Infinite loops</div><p style="font-size:13px">kill switches are mandatory</p></div>
+          </div>
+          <div class="card" style="background:#0c2244;border-color:#173455">
+            <div class="tag" style="background:rgba(220,75,62,.18);color:#ff9a8f;display:inline-block;margin-bottom:12px">Don't use when</div>
+            <div class="olist" style="gap:12px">
+              <div class="orow"><span class="num" style="width:26px;height:26px;font-size:12px;background:#3a2b4e">✕</span><span class="otx" style="color:#cfe0f5;font-size:15px"><b style="color:#fff">Simple linear task</b> — use <code style="background:rgba(255,255,255,.1);color:#bfeeff">/goal</code></span></div>
+              <div class="orow"><span class="num" style="width:26px;height:26px;font-size:12px;background:#3a2b4e">✕</span><span class="otx" style="color:#cfe0f5;font-size:15px"><b style="color:#fff">Structured parallel</b> — use a Workflow</span></div>
+              <div class="orow"><span class="num" style="width:26px;height:26px;font-size:12px;background:#3a2b4e">✕</span><span class="otx" style="color:#cfe0f5;font-size:15px"><b style="color:#fff">Production-critical</b> — still too experimental</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">סיכונים ומתי <b>לא</b> להשתמש. ארבעה סיכונים: <b>תיאום-יתר</b> — סוכנים מאטים כשהם מתאמים יותר מדי; <b>churn</b> — סוכנים חלוקים, מתנדנדים בין גישות; <b>קונפליקטים</b> — locks עוזרים אבל merge conflicts עדיין אפשריים; <b>לולאות אינסופיות</b> — מתגי הרג הם חובה. מתי <b>לא</b>: משימה ליניארית פשוטה → <code>/goal</code>; מקבילי מובנה → Workflow; קריטי-לפרודקשן → עדיין ניסיוני מדי. המסר: Agent Teams הוא הכלי הכי חזק אבל גם הכי לא-בשל. אל תשלפו אותו כשכלי פשוט יותר יעשה את העבודה בבטחה.</div>
+    </section>
+
+    <!-- 35 · CASE STUDY — 16-AGENT C COMPILER -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Case study — competing hypotheses</h2>
+      <div class="s-body">
+        <div class="callout" style="border-color:var(--accent)">
+          <p style="font-size:21px;color:#eaf3ff">A bug with no clear cause: spawn <b style="color:#fff">5 teammates</b>, each chasing a different hypothesis — and have them <b style="color:#fff">message each other to disprove</b> the others' theories, like a scientific debate.</p>
+        </div>
+        <p style="font-size:14px;color:#8ba7c9;margin:14px 0 20px">A documented agent-teams use case — the debate structure fights the anchoring bias a single agent falls into.</p>
+        <div class="stats">
+          <div class="stat fragment"><div class="big">5</div><div class="lb">teammates, one hypothesis each, in parallel</div></div>
+          <div class="stat fragment"><div class="big">debate</div><div class="lb">peer-to-peer messaging — each tries to refute the others</div></div>
+          <div class="stat fragment"><div class="big">✓</div><div class="lb">the surviving theory is far likelier to be the real root cause</div></div>
+        </div>
+        <p class="lead" style="font-size:17px;text-align:center;margin-top:20px;color:#cfe0f5"><b style="color:#fff">Lesson:</b> parallel adversarial investigation beats one agent that finds a plausible answer and stops.</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">מקרה בוחן <b>מתועד</b> — היפותזות מתחרות. באג שהשורש שלו לא ברור: מפעילים <b>5 teammates</b>, כל אחד חוקר היפותזה אחרת, ו<b>מדברים ביניהם כדי להפריך</b> את התיאוריות של האחרים — כמו דיבייט מדעי. שלוש נקודות: 5 חוקרים במקביל, אחד לכל היפותזה; <b>debate</b> — הודעות עמית-לעמית, כל אחד מנסה להפריך את האחרים; והתיאוריה ש<b>שורדת</b> הרבה יותר סבירה להיות השורש האמיתי. הלקח: חקירה אדוורסרית מקבילית מנצחת סוכן בודד שמוצא תשובה סבירה ונעצר (הטיית עיגון). <b>הבהרה</b>: החלפתי את "קומפיילר C עם 16 סוכנים / 3 שבועות" (לא ניתן לאימות) בדוגמה <b>המתועדת רשמית</b> הזו.</div>
+    </section>
+
+    <!-- 36 · HUMAN-IN-THE-LOOP CHECKPOINTS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Human-in-the-loop checkpoints</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+          <div class="card fragment"><div class="h" style="font-size:16px">🔁 Patterns</div><p style="font-size:14px">Lead summary every N minutes · escalation on conflict · daily check-in</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">🛠 Tools</div><p style="font-size:14px"><code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> hooks · the agent panel (stop / steer) · plan-approval gate</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">👥 Cultural</div><p style="font-size:14px">Weekly review of team-generated PRs · trust, but verify</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:24px"><span style="font-size:18px;color:var(--navy);font-weight:600">Treat Agent Teams like <b>junior engineers</b>: frequent check-ins early; less frequent as confidence grows.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">נקודות ביקורת אנושיות. שלושה סוגים: <b>דפוסים</b> — סיכום מה-Lead כל N דקות, הסלמה בקונפליקט, צ'ק-אין יומי. <b>כלים</b> — hooks ייעודיים לצוות: <code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> (יציאה בקוד 2 = משוב שמחזיר את הסוכן לעבודה), פאנל הסוכנים לעצירה/הכוונה, ושער אישור-תוכנית ל-teammate. <b>תרבותי</b> — סקירה שבועית של PRs שהצוות ייצר; "סמוך, אבל אמת". האנלוגיה המנחה: <b>התייחסו לצוותי סוכנים כמו למהנדסים ג'וניורים</b> — צ'ק-אינים תכופים בהתחלה, ופחות תכופים ככל שהביטחון גדל. אתם לא זונחים אותם לגמרי, אבל גם לא עומדים מעליהם כל שנייה. זה מאזן שמתכייל עם הזמן והניסיון.</div>
+    </section>
+
+    <!-- 37 · PILOT → ROLLOUT → SCALE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
+      <h2 class="s-title">Pilot → Rollout → Scale</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
+          <div class="card" style="border-top:4px solid var(--cyan)">
+            <div class="h" style="font-size:18px">Pilot <span style="font-size:13px;color:var(--text-muted);font-weight:600">· 1–3 months</span></div>
+            <p style="font-size:14px;margin-top:6px">1 champion + 2 devs · single project · track everything · calibrate ROI</p>
+          </div>
+          <div class="card fragment" style="border-top:4px solid var(--blue)">
+            <div class="h" style="font-size:18px">Rollout <span style="font-size:13px;color:var(--text-muted);font-weight:600">· 3–6 months</span></div>
+            <p style="font-size:14px;margin-top:6px">1 team end-to-end · multiple projects · standards emerge · skeptics convinced</p>
+          </div>
+          <div class="card fragment" style="border-top:4px solid var(--accent)">
+            <div class="h" style="font-size:18px">Scale <span style="font-size:13px;color:var(--text-muted);font-weight:600">· 6+ months</span></div>
+            <p style="font-size:14px;margin-top:6px">Org-wide standards · internal plugin · adoption training · cost governance</p>
+          </div>
+        </div>
+        <div class="warn" style="margin-top:22px">
+          <div class="h">🚫 Failure mode</div>
+          <p>Skipping the pilot → premature standardization → backlash. <b>Patience pays.</b></p>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Adoption &amp; ROI</span></div>
+      <div class="notes-src">איך מאמצים את זה בארגון — שלושה שלבים. <b>Pilot</b> (1–3 חודשים): champion אחד + 2 מפתחים, פרויקט בודד, מודדים הכל, מכיילים ROI. <b>Rollout</b> (3–6 חודשים): צוות אחד מקצה-לקצה, כמה פרויקטים, סטנדרטים מתגבשים, הספקנים משתכנעים. <b>Scale</b> (6+ חודשים): סטנדרטים ארגוניים, פלאגין פנימי, הדרכות אימוץ, ממשל עלויות. מצב הכישלון הקלאסי: <b>לדלג על ה-Pilot</b> → סטנדרטיזציה מוקדמת מדי → backlash. סבלנות משתלמת. אל תכפו על כל הארגון לפני שהוכחתם ערך על קבוצה קטנה.</div>
+    </section>
+
+    <!-- 38 · ROI MEASUREMENT -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
+      <h2 class="s-title">ROI measurement</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th style="width:24%">Metric</th><th>Definition</th><th style="width:22%">Target</th></tr></thead>
+          <tbody>
+            <tr><td>Lead time</td><td>issue created → PR merged</td><td class="ok">↓ 30–50%</td></tr>
+            <tr><td>Cycle time</td><td>PR opened → merged</td><td class="ok">↓ 20–40%</td></tr>
+            <tr><td>Defect rate</td><td>bugs per KLOC</td><td class="mid">hold or improve</td></tr>
+            <tr><td>Cost per feature</td><td>Claude Code spend / features shipped</td><td>track</td></tr>
+            <tr><td>Dev satisfaction</td><td>survey quarterly</td><td>track</td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--accent);margin-top:18px"><span style="font-size:17px;color:var(--navy);font-weight:600"><b>Hidden value:</b> cognitive-load reduction · onboarding speed · knowledge codification. Track both quantitative and qualitative.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Adoption &amp; ROI</span></div>
+      <div class="notes-src">איך מודדים ROI. מדדים כמותיים: <b>Lead time</b> (issue → PR merged) — יעד ירידה של 30–50%; <b>Cycle time</b> (PR פתוח → מוזג) — 20–40%; <b>שיעור פגמים</b> (באגים ל-KLOC) — לשמור או לשפר; <b>עלות לפיצ'ר</b> (הוצאת Claude / פיצ'רים) — לעקוב; <b>שביעות רצון מפתחים</b> — סקר רבעוני. אבל אל תשכחו את ה<b>ערך הנסתר</b>: הפחתת עומס קוגניטיבי, מהירות onboarding, קודיפיקציה של ידע. <b>עקבו אחרי שניהם</b> — כמותי ואיכותי — שניהם חשובים לאימוץ בר-קיימא. בלי מספרים אי אפשר להצדיק את ההשקעה לאורך זמן.</div>
+    </section>
+
+    <!-- 39 · ADOPTION ANTI-PATTERNS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
+      <h2 class="s-title">Adoption anti-patterns</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ Mandate before pilot</div><p style="font-size:13px">backlash; lost trust</p></div>
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ Ignore cost</div><p style="font-size:13px">surprise bills kill enthusiasm</p></div>
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ No internal champions</div><p style="font-size:13px">adoption stalls at "I tried it once"</p></div>
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ No codification</div><p style="font-size:13px">every dev reinvents wheels</p></div>
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ Hype without harness</div><p style="font-size:13px">Auto Mode without hooks = production incidents</p></div>
+          <div class="warn fragment" style="padding:12px 16px"><div class="h" style="font-size:15px">✕ Skip ROI tracking</div><p style="font-size:13px">can't sustain investment without evidence</p></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Adoption &amp; ROI</span></div>
+      <div class="notes-src">אנטי-דפוסים באימוץ — שישה מלכודות. <b>לכפות לפני Pilot</b> → backlash, איבוד אמון. <b>להתעלם מעלות</b> → חשבונות מפתיעים הורגים התלהבות. <b>בלי champions פנימיים</b> → האימוץ נתקע ב"ניסיתי פעם אחת". <b>בלי קודיפיקציה</b> → כל מפתח ממציא את הגלגל מחדש. <b>הייפ בלי רתמה</b> → Auto Mode בלי hooks = תקריות פרודקשן. <b>לדלג על מדידת ROI</b> → אי אפשר לקיים השקעה בלי ראיות. שימו לב איך אלו הם ה<b>היפוך</b> של השלבים והמדדים שדיברנו עליהם — כל אנטי-דפוס הוא כשל בעיקרון שכבר למדנו.</div>
+    </section>
+
+    <!-- 40 · LIVE DEMO -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Live Demo</span></div>
+      <h2 class="s-title">All four paradigms <span style="font-size:20px;color:#8ba7c9;font-weight:600">· ~35 min</span></h2>
+      <div class="s-body">
+        <div class="olist" style="gap:10px">
+          <div class="orow"><span class="num">1</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff"><code style="background:rgba(0,200,255,.14);color:#bfeeff">/goal</code> for a long async task</b> — show the notification arriving <span style="color:#7c93b5;float:right">5 min</span></span></div>
+          <div class="orow"><span class="num">2</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff"><code style="background:rgba(0,200,255,.14);color:#bfeeff">/loop</code> polling a deploy status</b> <span style="color:#7c93b5;float:right">3 min</span></span></div>
+          <div class="orow"><span class="num">3</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff">GitHub Action</b> responding to an <code style="background:rgba(0,200,255,.14);color:#bfeeff">@claude</code> mention <span style="color:#7c93b5;float:right">5 min</span></span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#b85400,var(--accent))">4</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff">Build a Dynamic Workflow</b> — parallel + retry + budget <span style="color:#7c93b5;float:right">12 min</span></span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#4b48c9,#6E6BF2)">5</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff">Agent Team</b> — 3 specialists implement a feature <span style="color:#7c93b5;float:right">8 min</span></span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">6</span><span class="otx" style="color:#cfe0f5"><b style="color:#fff">Cost comparison</b> across all 4 paradigms <span style="color:#7c93b5;float:right">2 min</span></span></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Live Demo</span></div>
+      <div class="notes-src">הדמו החי — כ-35 דקות על כל ארבע הפרדיגמות. (1) <code>/goal</code> למשימה אסינכרונית ארוכה, ומראים את ההתראה מגיעה — 5 דקות. (2) <code>/loop</code> שמסקר סטטוס deploy — 3 דקות. (3) GitHub Action שמגיב ל-<code>@claude</code> mention — 5 דקות. (4) <b>בונים Dynamic Workflow</b> — מקבילי + retry + תקציב — 12 דקות, הלב של הדמו. (5) <b>Agent Team</b> — 3 מומחים מממשים פיצ'ר — 8 דקות. (6) <b>השוואת עלויות</b> על כל ה-4 — 2 דקות. מטרת הדמו: לראות במו-עיניים את ההבדל בין הפרדיגמות ואת שיקולי העלות. הכינו את הסביבה מראש כדי לא לבזבז זמן.</div>
+    </section>
+
+    <!-- 41 · KEY TAKEAWAYS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
+      <h2 class="s-title">Today's key takeaways</h2>
+      <div class="s-body">
+        <div class="olist" style="gap:11px">
+          <div class="orow"><span class="num">1</span><span class="otx"><code>/goal</code> = <b>"set it and forget it"</b> for completable work</span></div>
+          <div class="orow"><span class="num">2</span><span class="otx"><code>/loop</code> = <b>ongoing monitoring</b>; combine with <code>/goal</code> for react patterns</span></div>
+          <div class="orow"><span class="num">3</span><span class="otx"><b>GitHub Actions</b> = Claude Code as a team member in CI</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#b85400,var(--accent))">4</span><span class="otx"><b>Dynamic Workflows</b> = programmable parallel orchestration; 2026's marquee feature</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#4b48c9,#6E6BF2)">5</span><span class="otx"><b>Agent Teams</b> = experimental but powerful; treat like junior engineers</span></div>
+          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#0e6b46,var(--green))">6</span><span class="otx"><b>Adoption</b> = pilot → rollout → scale; track ROI; codify lessons</span></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Wrap-up</span></div>
+      <div class="notes-src">שש נקודות המפתח של היום. (1) <code>/goal</code> — "הגדר ושכח" לעבודה שניתן להשלים. (2) <code>/loop</code> — ניטור מתמשך; שלבו עם <code>/goal</code> לדפוסי תגובה. (3) <b>GitHub Actions</b> — Claude כחבר צוות ב-CI. (4) <b>Dynamic Workflows</b> — תזמור מקבילי שניתן לתכנות; הפיצ'ר הבולט של 2026. (5) <b>Agent Teams</b> — ניסיוני אבל חזק; התייחסו כמו לג'וניורים. (6) <b>אימוץ</b> — pilot → rollout → scale, מדדו ROI, קודפו לקחים. אם לוקחים דבר אחד: יש עכשיו <b>ספקטרום</b> של כלים אוטונומיים, מהפשוט למורכב — בחרו את הכי פשוט שעושה את העבודה.</div>
+    </section>
+
+    <!-- 42 · COURSE SYNTHESIS — 5-SESSION ARC -->
+    <section class="slide dark">
+      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
+      <h2 class="s-title">Course synthesis — the 5-session arc</h2>
+      <div class="s-body">
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div class="card" style="flex:1;border-top:4px solid #5AA6F0"><div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:#5AA6F0">SESSION 1</div><div class="t" style="font-size:19px;font-weight:800;color:#fff;margin:5px 0">Context</div><p style="font-size:12.5px">install · plan · CLAUDE.md · Graphify</p></div>
+          <div class="card" style="flex:1;border-top:4px solid #36C8F4"><div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:#36C8F4">SESSION 2</div><div class="t" style="font-size:19px;font-weight:800;color:#fff;margin:5px 0">Specs</div><p style="font-size:12.5px">SDD · BMAD · compounding loop</p></div>
+          <div class="card" style="flex:1;border-top:4px solid #34D89E"><div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:#34D89E">SESSION 3</div><div class="t" style="font-size:19px;font-weight:800;color:#fff;margin:5px 0">Tools</div><p style="font-size:12.5px">MCP · Skills · Plugins</p></div>
+          <div class="card" style="flex:1;border-top:4px solid #FFA445"><div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:#FFA445">SESSION 4</div><div class="t" style="font-size:19px;font-weight:800;color:#fff;margin:5px 0">Harness</div><p style="font-size:12.5px">hooks · modes · governance</p></div>
+          <div class="card" style="flex:1;border-top:4px solid #9D9BFF;background:linear-gradient(135deg,#1a2f5a,#0a1f3d)"><div style="font-size:12px;font-weight:800;letter-spacing:.5px;color:#9D9BFF">SESSION 5</div><div class="t" style="font-size:19px;font-weight:800;color:#fff;margin:5px 0">Scale</div><p style="font-size:12.5px">workflows · agent teams · adoption</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:26px"><span style="font-size:18px;color:#eaf3ff;font-weight:600">Each session adds a layer — without the earlier layers, the later ones are <b>unsafe</b>. The 8 levels are not skippable.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Wrap-up</span></div>
+      <div class="notes-src">סינתזה של כל הקורס — הקשת בת 5 המפגשים. <b>מפגש 1: הקשר</b> (התקנה, תכנון, CLAUDE.md, Graphify). <b>מפגש 2: מפרטים</b> (SDD, BMAD, לולאת הקומפאונדינג). <b>מפגש 3: כלים</b> (MCP, Skills, Plugins). <b>מפגש 4: רתמה</b> (hooks, modes, ממשל). <b>מפגש 5: קנה מידה</b> (workflows, agent teams, אימוץ). המסר המכונן: <b>כל מפגש מוסיף שכבה</b>, ובלי השכבות המוקדמות — המאוחרות <b>מסוכנות</b>. אי אפשר להריץ Agent Teams בלי רתמה; אי אפשר רתמה בלי הקשר. שמונה הרמות אינן ניתנות לדילוג. זה הרעיון שחוזר לאורך כל הקורס.</div>
+    </section>
+
+    <!-- 43 · FINAL HOMEWORK -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
+      <h2 class="s-title">Final homework — the capstone</h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.4fr .6fr;gap:26px;align-items:center">
+          <div class="olist" style="gap:9px">
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">1</span><span class="otx" style="font-size:15.5px">Run a real <code>/goal</code> session on a project task; document the experience</span></div>
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">2</span><span class="otx" style="font-size:15.5px">Author a <b>Dynamic Workflow</b> for a real parallel task in your stack</span></div>
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">3</span><span class="otx" style="font-size:15.5px">Set up Claude Code <b>in CI</b> on at least one repo</span></div>
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">4</span><span class="otx" style="font-size:15.5px">Run an <b>Agent Team</b> on a small feature; document coordination</span></div>
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">5</span><span class="otx" style="font-size:15.5px">Draft a 2-page <b>adoption plan</b>: pilot scope, success criteria, timeline</span></div>
+            <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">6</span><span class="otx" style="font-size:15.5px">Submit a final summary + the artifacts above</span></div>
+          </div>
+          <div>
+            <div class="card" style="text-align:center;background:var(--grad);border:0;margin-bottom:14px"><div style="font-size:34px;font-weight:900;color:#fff">6–8h</div><div style="font-size:13px;color:#dbeafe;margin-top:4px">estimated time</div></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="color:var(--navy);font-size:14px"><b>The capstone:</b> put all 8 levels into practice on real work — then bring your adoption plan to your team.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Wrap-up</span></div>
+      <div class="notes-src">שיעורי הבית הסופיים — ה-capstone. שש משימות: (1) להריץ <code>/goal</code> אמיתי על משימת פרויקט ולתעד. (2) לכתוב <b>Dynamic Workflow</b> למשימה מקבילית אמיתית בסטאק שלכם. (3) להקים את Claude Code <b>ב-CI</b> על ריפו אחד לפחות. (4) להריץ <b>Agent Team</b> על פיצ'ר קטן ולתעד דפוסי תיאום. (5) לנסח <b>תוכנית אימוץ</b> בת 2 עמודים: היקף pilot, קריטריוני הצלחה, לוח זמנים. (6) להגיש סיכום סופי + הארטיפקטים. זמן משוער: 6–8 שעות. זה ה-<b>capstone</b> — ליישם את כל 8 הרמות על עבודה אמיתית, ואז להביא את תוכנית האימוץ לצוות שלכם. זה לא תרגיל — זו התחלה של שינוי אמיתי בארגון.</div>
+    </section>
+
+    <!-- 44 · COURSE COMPLETE — CLOSING -->
+    <section class="slide section">
+      <div class="s-body" style="align-items:center;text-align:center">
+        <span class="pill" style="margin:0 auto">Course complete 🎓</span>
+        <h2 style="font-size:44px;font-weight:800;color:#fff;margin:22px 0 8px;letter-spacing:-1px">Where to go <span class="grad-txt">from here</span></h2>
+        <p style="font-size:18px;color:#bcd0e8;font-weight:300;max-width:64ch;margin:0 auto 30px">The course is just the beginning — the most important thing now is to <b style="color:#fff;font-weight:600">use what you've learned</b>. The compounding starts now.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:1000px;margin:0 auto;text-align:left">
+          <div class="card" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)"><div class="h" style="color:var(--cyan);font-size:16px">📚 Keep learning</div><p style="color:#a9c2e0;font-size:13.5px">docs.anthropic.com · code.claude.com/blog · awesome-claude-code</p></div>
+          <div class="card" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)"><div class="h" style="color:var(--cyan);font-size:16px">🏢 Internal</div><p style="color:#a9c2e0;font-size:13.5px">90-day review with your team · keep iterating on CLAUDE.md · share your adoption plan</p></div>
+          <div class="card" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)"><div class="h" style="color:var(--cyan);font-size:16px">🔄 Stay current</div><p style="color:#a9c2e0;font-size:13.5px">AI tooling moves monthly · subscribe to release notes · codify as you go</p></div>
+        </div>
+        <p style="margin-top:34px;font-size:24px;color:#fff;font-weight:600">Thank you 🙏</p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · 44 / 44</span></div>
+      <div class="notes-src">סוגרים את הקורס כולו. תודה ענקית לכולכם! לאן ממשיכים מכאן? <b>המשך למידה</b>: docs.anthropic.com, code.claude.com/blog, ו-awesome-claude-code. <b>פנימי</b>: סקירת 90 יום עם הצוות, המשיכו לשפר את CLAUDE.md, שתפו את תוכנית האימוץ. <b>להישאר עדכני</b>: הכלים ב-AI זזים מדי חודש — הירשמו ל-release notes, קודפו תוך כדי תנועה. המסר הסוגר: <b>הקורס הוא רק ההתחלה</b>. הדבר הכי חשוב עכשיו הוא <b>להשתמש</b> במה שלמדתם — הקומפאונדינג מתחיל עכשיו. תודה! 🙏</div>
+    </section>
+
+  </div><!-- /stage -->
+
+  <div id="counter">1 / 44</div>
+  <div class="hud">
+    <button data-act="notes">🎙 Notes (N)</button>
+    <button data-act="overview">▦ Overview (O)</button>
+    <button data-act="full">⛶ Full (F)</button>
+  </div>
+</div>
+<div id="notes"><h4>🎙 Notes</h4><div class="body" id="notesBody"></div></div>
+<div id="overview"></div>
+<div id="lightbox"><img id="lbImg" src="" alt=""></div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+let si=0, fi=0;
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720);
+  stage.style.setProperty('--scale', s);
+}
+addEventListener('resize',fit); fit();
+
+function frags(){ return [...slides[si].querySelectorAll('.fragment')]; }
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===si));
+  frags().forEach((f,i)=>f.classList.toggle('shown',i<fi));
+  document.getElementById('progress').style.width=(si/(slides.length-1)*100)+'%';
+  document.getElementById('counter').textContent=(si+1)+' / '+slides.length;
+  const note=slides[si].querySelector('.notes-src');
+  document.getElementById('notesBody').innerHTML=note?note.innerHTML:'<i style="opacity:.5">—</i>';
+  if(location.hash!=='#'+(si+1)) history.replaceState(null,'','#'+(si+1));
+  document.querySelectorAll('#overview .ov').forEach((o,i)=>o.classList.toggle('cur',i===si));
+}
+function next(){ if(si<slides.length-1){si++;fi=frags().length;render();} }
+function prev(){ if(si>0){si--;fi=frags().length;render();} }
+function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].querySelectorAll('.fragment').length; render(); }
+
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
+  else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
+  else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
+  else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');document.getElementById('lightbox').classList.remove('open');}
+  else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+});
+// lightbox
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+document.addEventListener('click',e=>{
+  if(e.target.dataset.zoom!==undefined){lbImg.src=e.target.src;lbImg.alt=e.target.alt;lb.classList.add('open');return;}
+  if(e.target===lb||e.target===lbImg){lb.classList.remove('open');}
+});
+document.querySelector('.hud').addEventListener('click',e=>{
+  const a=e.target.dataset.act; if(!a)return;
+  if(a==='notes')document.getElementById('notes').classList.toggle('open');
+  if(a==='overview')document.getElementById('overview').classList.toggle('open');
+  if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+});
+
+// overview — topic-colored slide map (topics read from each slide's kicker)
+// [topic, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
+const TOPICS=[
+  ['Recap','#5B7DA8','#93B4DD'],
+  ['Course info','#2E6FB8','#5AA6F0'],
+  ['Background Agents','#00A6DC','#36C8F4'],
+  ['GitHub Actions','#1FA97A','#34D89E'],
+  ['Dynamic Workflows','#FF7A00','#FFA445'],
+  ['Agent Teams','#6E6BF2','#9D9BFF'],
+  ['Adoption & ROI','#15B3A6','#2FD9C9'],
+  ['Live Demo','#DC4B3E','#FF7A6B'],
+  ['Wrap-up','#7C8AA3','#AAB8CC'],
+];
+const TCOLOR=Object.fromEntries(TOPICS);
+const ov=document.getElementById('overview');
+ov.innerHTML='<div id="ovHead">'
+  +'<div><div class="hl">Session 5 · <b>The Finale</b></div>'
+  +'<div class="hs">'+slides.length+' slides · click a card to jump · O / Esc to close</div></div>'
+  +'<div id="ovLegend">'+TOPICS.map(([t,c])=>'<span style="--c:'+c+'"><i></i>'+t+'</span>').join('')
+  +'</div></div><div id="ovGrid"></div>'
+  +'<button id="ovClose" aria-label="Close overview" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+const ovGrid=document.getElementById('ovGrid');
+document.getElementById('ovClose').onclick=()=>ov.classList.remove('open');
+slides.forEach((s,i)=>{
+  const topic=s.querySelector('.s-kicker')?.textContent.trim()||'';
+  const title=(s.querySelector('.s-title')?.textContent||s.querySelector('h1,h2')?.textContent||'Slide').trim();
+  const special=!topic;                       // cover & closer carry no kicker
+  const label=special?(i===0?'Cover':'Up next'):topic;
+  const color=special?'#00C8FF':(TCOLOR[topic]||'#7C8AA3');
+  const d=document.createElement('div');
+  d.className='ov'+(special?' special':'');
+  d.style.setProperty('--c',color);
+  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+label+'</div><div class="tt">'+title+'</div>';
+  d.onclick=()=>{goto(i);ov.classList.remove('open');};
+  ovGrid.appendChild(d);
+});
+
+// topic stepper — inject all topics across the top of every content slide, the slide's own topic lit
+slides.forEach(s=>{
+  const topic=s.querySelector('.s-kicker')?.textContent.trim();
+  if(!topic||!TCOLOR[topic])return;                 // skip cover & closing slide (no topic)
+  const steps=TOPICS.map(([t,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+t+'</span>').join('');
+  s.insertAdjacentHTML('afterbegin','<div class="topicbar">'+steps+'</div>');
+});
+
+// init from hash or ?slide=N (?all reveals every fragment — for QA / PDF export)
+const _p=new URLSearchParams(location.search);
+const _n=Number.parseInt(_p.get('slide'))||Number.parseInt(location.hash.replace('#',''))||1;
+si=Math.min(slides.length,Math.max(1,_n))-1;
+fi=slides[si].querySelectorAll('.fragment').length; render();
+</script>
+</body>
+</html>
