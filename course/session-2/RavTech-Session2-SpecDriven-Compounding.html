@@ -368,7 +368,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .fc-loop{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:9px}
 .fc-card{cursor:help}
 /* hover popup (reference-style command tooltip) */
-#fcTip{position:fixed;z-index:90;display:none;max-width:300px;background:#0b1a33;border:1px solid #2a4c79;border-radius:11px;padding:11px 13px;box-shadow:0 18px 50px rgba(0,0,0,.62);pointer-events:none}
+#fcTip{position:fixed;z-index:90;display:none;max-width:300px;background:#0b1a33;border:1px solid #2a4c79;border-radius:11px;padding:11px 13px;box-shadow:0 18px 50px rgba(0,0,0,.62);pointer-events:auto;user-select:text;cursor:auto}
 #fcTip .ft-h{font-size:13px;font-weight:800;color:#fff}
 #fcTip .ft-role{color:#8aa2c4;font-weight:600}
 #fcTip .ft-row{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px}
@@ -2001,6 +2001,12 @@ fm.innerHTML='<div id="fmHead"><div class="hs">📍 where this slide sits in the
   +'<div id="fmBody" style="padding:0;overflow:hidden;display:flex"><iframe id="bmwfFrame" title="BMAD + WDS Combined Flow" style="flex:1;width:100%;border:0;background:#0a0e1a"></iframe></div>';
 document.getElementById('fmClose').onclick=()=>fm.classList.remove('open');
 const fcTip=document.createElement('div'); fcTip.id='fcTip'; fm.appendChild(fcTip);
+// keep the tooltip alive while the mouse is on it so its text can be selected/copied
+let _fcHideT=null;
+function fcCancelHide(){ if(_fcHideT){clearTimeout(_fcHideT);_fcHideT=null;} }
+function fcHideTipSoon(){ fcCancelHide(); _fcHideT=setTimeout(()=>{fcTip.style.display='none';},260); }
+fcTip.addEventListener('mouseenter',fcCancelHide);
+fcTip.addEventListener('mouseleave',()=>{fcTip.style.display='none';});
 // reverse map: normalized reference title -> FLOW id. Allow-list keeps only chars that appear in
 // FLOW_TITLE values (letters/digits/space/()&/,-), dropping all emoji, ⭐, arrows, variation selectors.
 const _norm=t=>t.replace(/&amp;/g,'&').replace(/[^A-Za-z0-9 ()&/,-]/g,'').replace(/\s+/g,' ').trim();
@@ -2017,8 +2023,10 @@ ifr.addEventListener('load',()=>{
     const card=t.parentElement; card.setAttribute('data-id',id); _bmwfCards[id]=card;
   });
   // hover popups (the reference's Radix tooltips aren't in the static snapshot; rebuild #fcTip from deck data)
-  d.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('[data-id]'); if(c) fcShowTipFrame(c);});
-  d.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('[data-id]'); if(c&&!c.contains(e.relatedTarget)) fcTip.style.display='none';});
+  // Delay the hide so the mouse can travel off the card into the tooltip (which lives in the parent
+  // doc, outside this iframe) to select/copy text; entering the tooltip cancels the pending hide.
+  d.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('[data-id]'); if(c){fcCancelHide();fcShowTipFrame(c);}});
+  d.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('[data-id]'); if(c&&!c.contains(e.relatedTarget)) fcHideTipSoon();});
   d.addEventListener('scroll',()=>{fcTip.style.display='none';},true);
   if(_pendingSteps!==null){flowOverlaySetActive(_pendingSteps);_pendingSteps=null;}
 });
