@@ -938,24 +938,21 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">Marketplaces — איך מגלים ומפיצים plugins. marketplace הוא פשוט <b>ריפו git</b> שמכיל רשימת plugins — "חנות אפליקציות" משוכפלת, וכל אחד יכול לפרסם אחת. מוסיפים אותה עם <code>/plugin marketplace add &lt;repo&gt;</code>. הפקודה <code>/plugin</code> נותנת <b>חיפוש מובנה</b> על כל ה-marketplaces שנרשמתם אליהם. מתקינים עם <code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code> — ה-<code>@marketplace</code> מבהיר איזה, כששניים חולקים שם. (יש גם CLI מקביל, <code>claude plugin …</code>.) רוב הצוותים: Anthropic + awesome-claude-code + marketplace פנימי. <b>תיקון מהמקור:</b> הפקודות המתועדות הן <code>/plugin</code>, לא <code>claude plugin marketplace add</code> בלבד.</div>
     </section>
 
-    <!-- 28 · 2026 ECOSYSTEM SNAPSHOT -->
+    <!-- 28 · WHAT A REAL SETUP LOOKS LIKE -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">The ecosystem, today</h2>
+      <h2 class="s-title">What a real setup looks like</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big">1</div><div class="lbl" style="color:#bcd0e8">official curated directory<br><span class="mono" style="font-size:11px">anthropics/claude-plugins-official</span></div><div class="sub" style="color:#7c93b5">the trusted anchor</div></div>
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">100s</div><div class="lbl" style="color:#bcd0e8">community plugins across independent marketplaces</div><div class="sub" style="color:#7c93b5">self-reported · uneven</div></div>
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#ff7a00,#ffb060);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">5–15</div><div class="lbl" style="color:#bcd0e8">plugins a healthy team actually runs</div><div class="sub" style="color:#7c93b5">curate ruthlessly</div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big">20</div><div class="lbl" style="color:#bcd0e8">plugins enabled<br>(across 7 marketplaces)</div><div class="sub" style="color:#7c93b5">plugins are cheap · add freely</div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">1</div><div class="lbl" style="color:#bcd0e8">direct MCP server<br>(Context7)</div><div class="sub" style="color:#7c93b5">MCPs you starve, not feast</div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#ff7a00,#ffb060);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">CLI</div><div class="lbl" style="color:#bcd0e8">browser automation<br>(Playwright, not an MCP)</div><div class="sub" style="color:#7c93b5">some tools stay off-protocol</div></div>
         </div>
-        <div style="margin-top:22px">
-          <div class="pill" style="margin-bottom:12px">Common categories</div>
-          <div><span class="codechip">testing</span><span class="codechip">DB tooling</span><span class="codechip">framework-specific (React · Spring · Django)</span><span class="codechip">code review</span><span class="codechip">documentation</span></div>
-        </div>
-        <div class="callout" style="margin-top:18px">There's <b>no official headline count</b> — third-party marketplaces self-report in the hundreds each. <b>Prefer Anthropic's curated directory</b>; audit community plugins before installing — a plugin runs with your agent's tools.</div>
+        <div class="callout" style="margin-top:20px"><b>Why 20 plugins but only 1 MCP?</b> A plugin ships skills/commands that load on demand — nearly free. But <b>every MCP tool sits in the agent's tool list all session</b>, crowding its attention. So you add plugins freely and <b>ration MCP servers hard</b>.</div>
+        <div class="callout" style="margin-top:12px;background:rgba(255,122,0,.08)"><b>The lesson:</b> a mature setup isn't "install everything" — it's a deliberately small MCP footprint plus a handful of plugins that earn their place. Prefer Anthropic's official directory; audit community plugins — each runs with your agent's tools.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
-      <div class="notes-src">תמונת מצב של האקוסיסטם. <b>שקיפות חשובה:</b> אין ספירה רשמית של כמות ה-plugins. מה שכן ידוע: יש <b>directory רשמי אחד</b> ומאוצר של Anthropic (<code>anthropics/claude-plugins-official</code>) — זו העוגן המהימן; ו-<b>מאות</b> plugins קהילתיים ב-marketplaces עצמאיים, שכל אחד מדווח על עצמו (לא אחיד). צוות בריא מריץ <b>5–15</b> בלבד — אצרו באכזריות. הקטגוריות הנפוצות: בדיקות, כלי DB, ספציפי-פריימוורק, code review, תיעוד. המסר: העדיפו את ה-directory הרשמי, ובדקו כל plugin קהילתי לפני התקנה — הוא רץ עם הכלים של האג'נט. <b>תיקון מהמקור:</b> המספרים "9,000+" ו-"~150 מאומתים" לא ניתנים לאימות — הוסרו.</div>
+      <div class="notes-src">במקום לנחש כמה plugins יש בעולם (אין ספירה רשמית), בואו נסתכל על <b>setup אמיתי ובוגר</b> אחד. המספרים: <b>20 plugins</b> פעילים (מ-7 marketplaces), אבל רק <b>שרת MCP אחד</b> ישיר (Context7), ואוטומציית דפדפן נשארת <b>CLI בלבד</b> (Playwright) — במכוון לא MCP. למה הפער? plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות, ומקצצים MCP באגרסיביות. המסר: setup בוגר הוא לא "התקן הכל" — הוא <b>טביעת-רגל קטנה של MCP</b> ועוד חופן plugins שמצדיקים את מקומם. (זהו setup אמיתי אחד — לא ממוצע; מובא אנונימית.)</div>
     </section>
 
     <!-- 29 · BUILDING AN INTERNAL TEAM PLUGIN -->
