@@ -34,10 +34,14 @@ uv run uvicorn src.main:app --reload   # then open http://127.0.0.1:8000/docs
   the custom `billing-data` MCP server (+ raw JSON-RPC smoke test), `billing-audit` skill,
   arg-driven slash commands, the `bmad-autopilot` plugin + `agentnet-marketplace`, and the
   deck's slide corrections.
+- [`SESSION4-WALKTHROUGH.md`](SESSION4-WALKTHROUGH.md) — the Session-4 harness tour:
+  backpressure gates (pytest · ruff · mypy), the `.claude/hooks/` scripts, permissions,
+  `CONTRACT.md`, audit log, CI.
 
 ## Growth across the course
-- **S2 (spec-driven):** add a feature (e.g. coupons) from a written spec.
+- **S2 (spec-driven):** add a feature (e.g. coupons) from a written spec. *(not built yet)*
 - **S3 (MCP / skills / plugins):** ✅ built — custom MCP server, project skill, arg-driven
   commands, plugin + local marketplace (see `SESSION3-WALKTHROUGH.md`).
-- **S4 (harness / governance):** add tests, CI, pre-commit hooks — money code needs them.
+- **S4 (harness / governance):** ✅ built — tests, hooks, permissions, audit trail, CI
+  (see `SESSION4-WALKTHROUGH.md`).
 - **S5 (workflows / agent teams):** parallel work across auth / billing / admin / webhooks.

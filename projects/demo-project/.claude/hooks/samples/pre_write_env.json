@@ -1,0 +1,12 @@
+{
+  "session_id": "demo-session-0001",
+  "transcript_path": "~/.claude/projects/demo/transcript.jsonl",
+  "cwd": ".",
+  "permission_mode": "acceptEdits",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": ".env",
+    "content": "STRIPE_SECRET_KEY=sk_test_something_new"
+  }
+}

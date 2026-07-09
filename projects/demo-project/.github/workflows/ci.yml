@@ -1,0 +1,25 @@
+# CI = the same backpressure, one ring further out (Session 4, slide 20):
+# the identical three gates the agent runs locally, re-run on every push,
+# where no local setting can skip them.
+#
+# TEACHING ARTIFACT — this demo currently lives *nested inside* the AI-Courses
+# content repo, and GitHub Actions only reads workflows from the repository
+# root. This file executes only when demo-project is pushed as its own
+# repository (which is how the course presents it). Until then it documents
+# the exact pipeline; every step below can be run locally as-is.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -q

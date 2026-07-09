@@ -1,0 +1,33 @@
+Red-path demo patch (Session 4 — backpressure, slides 7-8).
+
+Plants two failures in src/api/users.py: an inverted auth check (2 pytest
+failures in tests/test_users.py) and an unused `import os` (ruff F401).
+mypy stays green on purpose — see SESSION4-WALKTHROUGH.md for the mypy red.
+
+Apply:   patch -p1 < demo/red-path.patch
+Revert:  patch -p1 -R < demo/red-path.patch
+(Use `patch`, not `git apply`: this folder is nested inside the AI-Courses
+repo, and `git apply` resolves paths against the repo root — it silently
+skips the file with exit 0.)
+
+diff --git a/src/api/users.py b/src/api/users.py
+index 20a48f7..d75f890 100644
+--- a/src/api/users.py
++++ b/src/api/users.py
+@@ -4,6 +4,8 @@ Slide-24 status: ✓ FOUND (an obvious api/ caller).
+ """
+ from __future__ import annotations
+ 
++import os
++
+ from fastapi import APIRouter
+ 
+ from src.auth import validateToken
+@@ -15,6 +17,6 @@ router = APIRouter(prefix="/users", tags=["users"])
+ @router.get("/me")
+ async def me(token: str) -> dict:
+     principal = validateToken(token)
+-    if principal is None:
++    if principal is not None:
+         return {"error": "unauthorized"}
+     return {"user": get_user(principal.subject)}

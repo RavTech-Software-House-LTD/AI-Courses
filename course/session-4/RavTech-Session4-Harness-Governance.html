@@ -512,7 +512,7 @@ console.log(JSON.stringify({ ts: <span class="fn">Date.now</span>() }));</div>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center">
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">Stop</div><p>Fires when a turn ends normally (success or a plain stop).</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">Stop</div><p>Fires when a turn ends normally — and <b>can block</b> the stop. The payload's <code>stop_hook_active</code> flag guards the loop (hard cap: 8 blocks in a row).</p></div>
             <div class="card fragment"><div class="h" style="font-size:17px">StopFailure</div><p>Fires when a turn ends on an <b>API error</b> — payload carries <code>error_type</code> (rate_limit, overloaded…).</p></div>
           </div>
           <div class="fragment">
@@ -531,7 +531,7 @@ echo <span class="st">"{\"ts\":\"$(date -u +%FT%TZ)\",</span>
         <div class="card fragment" style="border-left:4px solid var(--cyan);margin-top:16px"><p style="font-size:15.5px"><b>Even with no other hooks, install Stop for telemetry.</b> It's a free per-turn heartbeat — pair it with <code>/usage</code> or OpenTelemetry metrics for real cost data.</p></div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
-      <div class="notes-src">Stop רץ בסוף תור רגיל; StopFailure רץ כשהתור נגמר על <b>שגיאת API</b> (ה-payload נושא <code>error_type</code>: rate_limit, overloaded וכו'). <b>תיקון חשוב מול הטיוטה:</b> עלות/טוקנים <b>לא</b> נמצאים ב-payload של ה-hook. ה-Stop מקבל <code>transcript_path</code> — אפשר לפרסר אותו, אבל למספרי-עלות אמיתיים משתמשים ב-<code>/usage</code> או במטריקות OpenTelemetry. גם בלי שום hook אחר — התקינו Stop כ<b>פעימת-לב</b> חינמית לכל תור.</div>
+      <div class="notes-src">Stop רץ בסוף תור רגיל; StopFailure רץ כשהתור נגמר על <b>שגיאת API</b> (ה-payload נושא <code>error_type</code>: rate_limit, overloaded וכו'). <b>תיקון חשוב מול הטיוטה:</b> עלות/טוקנים <b>לא</b> נמצאים ב-payload של ה-hook. ה-Stop מקבל <code>transcript_path</code> — אפשר לפרסר אותו, אבל למספרי-עלות אמיתיים משתמשים ב-<code>/usage</code> או במטריקות OpenTelemetry. גם בלי שום hook אחר — התקינו Stop כ<b>פעימת-לב</b> חינמית לכל תור. Stop גם יכול <b>לחסום</b> את סיום התור (<code>{"decision":"block"}</code> או exit 2) — אבל חובה לבדוק את <code>stop_hook_active</code> ב-payload (true = אנחנו כבר ממשיכים בגלל חסימה קודמת) כדי לא להיתקע בלולאה; Claude Code כופה סיום אחרי 8 חסימות רצופות.</div>
     </section>
 
     <!-- ════════ 14 · PreToolUse (dark) ════════ -->
@@ -683,7 +683,9 @@ e = json.load(sys.stdin)
           <div class="fragment">
             <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Outputs · exit code + stdout JSON</p>
             <div class="code" style="font-size:12px"><span class="ok">exit 0</span>   → allow / continue
-<span class="er">exit 2</span>   → block (stderr → the agent)
+<span class="er">exit 2</span>   → block, where the event <i>can</i> block
+         <span class="cm"># Pre/prompt/Stop yes — PostToolUse</span>
+         <span class="cm"># can't: tool already ran (stderr → agent)</span>
 other ≠0 → non-blocking error (tool proceeds)
 
 <span class="cm"># or structured JSON on stdout:</span>
@@ -691,13 +693,13 @@ other ≠0 → non-blocking error (tool proceeds)
 
 <span class="cm"># PreToolUse fine-grained control:</span>
 { <span class="ky">"hookSpecificOutput"</span>: {
-    <span class="ky">"permissionDecision"</span>: <span class="st">"allow|deny|ask"</span> }}</div>
+    <span class="ky">"permissionDecision"</span>: <span class="st">"allow|deny|ask|defer"</span> }}</div>
           </div>
         </div>
         <p class="lead fragment" style="font-size:16px;text-align:center;margin-top:16px">Master this contract <b style="color:#fff">once</b> — then you can write any hook in any language.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
-      <div class="notes-src">החוזה — למדו אותו פעם אחת. <b>קלט:</b> JSON ב-stdin עם <code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>, <code>permission_mode</code>, ולפי האירוע: <code>tool_name</code>/<code>tool_input</code>, <code>prompt</code>, <code>tool_response</code>, <code>transcript_path</code>. <b>שימו לב — זה לא משתני-סביבה כמו CLAUDE_TOOL_NAME; זה stdin JSON.</b> <b>פלט:</b> exit 0 = מותר, <b>exit 2 = חסום</b> (stderr לאג'נט), כל non-zero אחר = שגיאה לא-חוסמת. או JSON מובנה ב-stdout: <code>{"decision":"block"}</code>, ול-PreToolUse שליטה עדינה <code>permissionDecision: allow|deny|ask</code>. מכאן כותבים כל hook בכל שפה.</div>
+      <div class="notes-src">החוזה — למדו אותו פעם אחת. <b>קלט:</b> JSON ב-stdin עם <code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>, <code>permission_mode</code>, ולפי האירוע: <code>tool_name</code>/<code>tool_input</code>, <code>prompt</code>, <code>tool_response</code>, <code>transcript_path</code>. <b>שימו לב — זה לא משתני-סביבה כמו CLAUDE_TOOL_NAME; זה stdin JSON.</b> <b>פלט:</b> exit 0 = מותר, <b>exit 2 = חסום — רק באירועים שיכולים לחסום</b> (PreToolUse, UserPromptSubmit, Stop, SubagentStop; ב-PostToolUse הכלי כבר רץ — ה-stderr רק חוזר לאג'נט), כל non-zero אחר = שגיאה לא-חוסמת. או JSON מובנה ב-stdout: <code>{"decision":"block"}</code>, ול-PreToolUse שליטה עדינה <code>permissionDecision: allow|deny|ask|defer</code> (defer = נפילה חזרה למנגנון ההרשאות הרגיל; יש גם <code>updatedInput</code> לשכתוב ארגומנטים). מכאן כותבים כל hook בכל שפה.</div>
     </section>
 
     <!-- ════════ 19 · Common Hook Patterns ════════ -->
@@ -837,7 +839,7 @@ other ≠0 → non-blocking error (tool proceeds)
         <p class="lead fragment" style="font-size:15.5px;margin-top:14px"><b>Lock down <code>deny</code> aggressively for production;</b> open up <code>allow</code> as you build trust.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
-      <div class="notes-src"><b>תיקון חשוב מול הטיוטה:</b> אין מפתח <b>top-level</b> <code>"permissionMode"</code> ב-settings.json. יש אובייקט <code>permissions</code> עם: <code>allow</code> (אישור אוטומטי), <code>deny</code> (חסימה קשה, גובר על הכול), <code>ask</code> (תמיד שואל, גם ב-Auto), ומצב-הפתיחה תחת <code>permissions.defaultMode</code>. את המצב <b>תוך-כדי</b> מחליפים עם Shift+Tab / <code>/config</code> / <code>--permission-mode</code>. מדיניות מנוהלת נועלת את Auto עם <code>disableAutoMode</code>. לייצור: נעלו את <code>deny</code> אגרסיבית, ופתחו את <code>allow</code> ככל שנבנה אמון.</div>
+      <div class="notes-src"><b>תיקון חשוב מול הטיוטה:</b> אין מפתח <b>top-level</b> <code>"permissionMode"</code> ב-settings.json. יש אובייקט <code>permissions</code> עם: <code>allow</code> (אישור אוטומטי), <code>deny</code> (חסימה קשה, גובר על הכול), <code>ask</code> (תמיד שואל, גם ב-Auto), ומצב-הפתיחה תחת <code>permissions.defaultMode</code>. את המצב <b>תוך-כדי</b> מחליפים עם Shift+Tab / <code>/config</code> / <code>--permission-mode</code>. מדיניות מנוהלת נועלת את Auto עם <code>disableAutoMode</code>. ועוד גדר (מ-v2.1.142): <code>defaultMode: "auto"</code> <b>מתעלמים ממנו</b> ב-settings של פרויקט/local — ריפו לא יכול להעניק לעצמו אוטונומיה; זה עובד רק ב-settings של המשתמש או המנוהל. לייצור: נעלו את <code>deny</code> אגרסיבית, ופתחו את <code>allow</code> ככל שנבנה אמון.</div>
     </section>
 
     <!-- ════════ 25 · Plan Mode ════════ -->

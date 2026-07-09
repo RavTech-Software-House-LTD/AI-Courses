@@ -4,3 +4,7 @@ __pycache__/
 *.db
 graphify-out/
 .claude/settings.local.json
+logs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

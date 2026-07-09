@@ -1,0 +1,13 @@
+{
+  "session_id": "demo-session-0001",
+  "transcript_path": "~/.claude/projects/demo/transcript.jsonl",
+  "cwd": ".",
+  "permission_mode": "acceptEdits",
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Edit",
+  "tool_input": {
+    "file_path": "src/api/users.py",
+    "old_string": "return {\"user\": get_user(principal.subject)}",
+    "new_string": "return {\"user\": get_user(principal.subject)}"
+  }
+}
