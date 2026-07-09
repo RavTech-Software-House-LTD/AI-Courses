@@ -103,7 +103,8 @@
     "bmad-autopilot@agentnet-marketplace": true
   },
   "env": {
-    "DEMO_BILLING_ENV": "local"
+    "DEMO_BILLING_ENV": "local",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "enableAllProjectMcpServers": true,
   "extraKnownMarketplaces": {

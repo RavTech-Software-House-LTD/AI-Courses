@@ -18,6 +18,8 @@ Session-3 concepts (MCP · skills · slash commands · plugins) live in
 > **Planted states (don't "fix" before demoing):**
 > - `src/auth.py` → `validateToken()` returns `None` on expiry instead of raising (slide-19 target).
 > - `src/webhooks/stripe.py` → money as `float` (the `money-reviewer` target).
+> - `tests/money_goal_demo.py` → **red by design** (Session-5 `/goal` target); excluded from
+>   bare `uv run pytest`, so it never reddens the Session-4 gates. Leave it failing.
 
 ### Setup (once)
 ```bash

@@ -37,6 +37,10 @@ uv run uvicorn src.main:app --reload   # then open http://127.0.0.1:8000/docs
 - [`SESSION4-WALKTHROUGH.md`](SESSION4-WALKTHROUGH.md) — the Session-4 harness tour:
   backpressure gates (pytest · ruff · mypy), the `.claude/hooks/` scripts, permissions,
   `CONTRACT.md`, audit log, CI.
+- [`SESSION5-WALKTHROUGH.md`](SESSION5-WALKTHROUGH.md) — the Session-5 tour: `/goal` on a
+  planted-red test, `/loop` + `.claude/loop.md`, headless scripts (`scripts/money-audit*.sh`),
+  Claude GitHub Actions, the `/money-sweep` dynamic workflow, agent-team roles + prompts,
+  and the deck's slide corrections.
 
 ## Growth across the course
 - **S2 (spec-driven):** add a feature (e.g. coupons) from a written spec. *(not built yet)*
@@ -44,4 +48,5 @@ uv run uvicorn src.main:app --reload   # then open http://127.0.0.1:8000/docs
   commands, plugin + local marketplace (see `SESSION3-WALKTHROUGH.md`).
 - **S4 (harness / governance):** ✅ built — tests, hooks, permissions, audit trail, CI
   (see `SESSION4-WALKTHROUGH.md`).
-- **S5 (workflows / agent teams):** parallel work across auth / billing / admin / webhooks.
+- **S5 (workflows / agent teams):** ✅ built — `/goal`/`/loop` demos, headless scripts,
+  Claude GitHub Actions, the `/money-sweep` workflow, team agents (see `SESSION5-WALKTHROUGH.md`).
