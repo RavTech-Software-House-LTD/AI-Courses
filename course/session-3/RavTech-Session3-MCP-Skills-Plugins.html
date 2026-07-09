@@ -371,13 +371,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <tr><th style="width:16%">Transport</th><th style="width:34%">Use case</th><th style="width:28%">Lifecycle</th><th style="width:22%">Auth</th></tr>
           <tr><td class="k mono">stdio</td><td>Local servers (filesystem, git, sqlite) you run yourself</td><td>Spawned per session</td><td>Inherits OS user</td></tr>
           <tr><td class="k mono">HTTP</td><td>Remote / cloud servers (GitHub, Slack) — most popular; a.k.a. <span class="mono">streamable-http</span></td><td>Long-lived, per call</td><td>OAuth / token</td></tr>
-          <tr><td class="k mono">WebSocket</td><td>Persistent bidirectional remote servers (push events)</td><td>Persistent connection</td><td>Header token only (no OAuth)</td></tr>
+          <tr><td class="k mono">WebSocket</td><td>Persistent bidirectional remote servers (push events) — config-file only, not in <code>claude mcp add</code></td><td>Persistent connection</td><td>Header token</td></tr>
           <tr><td class="k mono">SSE <span style="color:var(--red);font-weight:800">⚠ deprecated</span></td><td>Older streaming remote transport — superseded by HTTP</td><td>Server-pushed stream</td><td>OAuth</td></tr>
         </table>
-        <div class="callout" style="margin-top:18px"><b>HTTP</b> is what you'll use for nearly every hosted server. <b>stdio</b> is for local-only servers you write. <b>SSE</b> is legacy — new servers use streamable HTTP.</div>
+        <div class="callout" style="margin-top:18px"><b>HTTP</b> is what you'll use for nearly every hosted server. <b>stdio</b> is for local-only servers you write. <b>SSE</b> is legacy — new servers use streamable HTTP. <code>claude mcp add --transport</code> accepts <b>http · sse · stdio</b> only; WebSocket is configured via JSON (<code>add-json</code> / <code>.mcp.json</code>).</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
-      <div class="notes-src">שלושה סוגי חיבור שתפגשו בפועל, ואחד שכבר בדרך החוצה. <b>stdio</b> — שרת מקומי שרץ כתת-תהליך על המכונה שלכם (filesystem, git). <b>HTTP</b> — שרתים מרוחקים בענן (GitHub, Slack); זה הנפוץ ביותר, כמעט כל שרת מתארח מדבר HTTP. <b>WebSocket</b> — חיבור דו-כיווני מתמשך. <b>SSE</b> — הטרנספורט הישן לזרימה, כבר <b>deprecated</b> ומוחלף ב-streamable HTTP. הכלל הפשוט: מרוחק = HTTP, מקומי-משלכם = stdio.</div>
+      <div class="notes-src">שלושה סוגי חיבור שתפגשו בפועל, ואחד שכבר בדרך החוצה. <b>stdio</b> — שרת מקומי שרץ כתת-תהליך על המכונה שלכם (filesystem, git). <b>HTTP</b> — שרתים מרוחקים בענן (GitHub, Slack); זה הנפוץ ביותר, כמעט כל שרת מתארח מדבר HTTP. <b>WebSocket</b> — חיבור דו-כיווני מתמשך; שימו לב: מוגדר רק דרך קובץ קונפיג/<code>add-json</code> — הדגל <code>--transport</code> מקבל רק http·sse·stdio. <b>SSE</b> — הטרנספורט הישן לזרימה, כבר <b>deprecated</b> ומוחלף ב-streamable HTTP. הכלל הפשוט: מרוחק = HTTP, מקומי-משלכם = stdio.</div>
     </section>
 
     <!-- 6 · JSON-RPC UNDER THE HOOD -->
@@ -438,14 +438,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 } }</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">📍 Where it lives</div><p style="font-size:14px"><code>.mcp.json</code> = project (committed &amp; shared). <code>~/.claude.json</code> = your personal, cross-project servers.</p></div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">🔑 Secrets stay out</div><p style="font-size:14px"><code>${SLACK_TOKEN}</code> interpolates from the environment — never hard-code secrets.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">📍 Three scopes</div><p style="font-size:14px"><b>project</b> = <code>.mcp.json</code> (committed &amp; shared; needs one-time approval). <b>local</b> (default) &amp; <b>user</b> = <code>~/.claude.json</code>.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">🔑 Secrets stay out</div><p style="font-size:14px"><code>${SLACK_TOKEN}</code> interpolates from the environment (<code>${VAR:-default}</code> for fallbacks) — never hard-code secrets.</p></div>
             <div class="warn fragment"><span class="x">!</span><div class="t"><b>Never commit tokens.</b> Use env vars + <code>.gitignore</code>; project config can be shared safely only when it holds no secrets.</div></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
-      <div class="notes-src">איפה מגדירים שרתים? שני קבצים: <b><code>.mcp.json</code></b> בשורש הריפו — נכנס ל-git ומשותף לכל הצוות; ו-<b><code>~/.claude.json</code></b> — האישי שלכם, חוצה-פרויקטים. תחת המפתח <code>mcpServers</code>, כל שרת מקבל <code>type</code> ו-<code>url</code> (או <code>command</code>+<code>args</code> ל-stdio). קריטי: <b>אף פעם לא לשים סודות בקובץ</b>. משתמשים ב-<code>${SLACK_TOKEN}</code> שנשאב ממשתני הסביבה, ו-<code>.gitignore</code> על מה שרגיש. <b>שימו לב — זה השתנה:</b> בעבר זה היה <code>settings.json</code>; היום הקבצים הם <code>.mcp.json</code> ו-<code>~/.claude.json</code>.</div>
+      <div class="notes-src">איפה מגדירים שרתים? <b>שלושה scopes</b>: <b>project</b> — <code>.mcp.json</code> בשורש הריפו, נכנס ל-git ומשותף לצוות (שרת project דורש <b>אישור חד-פעמי</b> בשימוש ראשון; איפוס עם <code>claude mcp reset-project-choices</code>); <b>local</b> (ברירת המחדל) ו-<b>user</b> — שניהם ב-<code>~/.claude.json</code> (local מפוצל לפי נתיב הפרויקט). תחת המפתח <code>mcpServers</code>, כל שרת מקבל <code>type</code> ו-<code>url</code> (או <code>command</code>+<code>args</code> ל-stdio). קריטי: <b>אף פעם לא לשים סודות בקובץ</b>. משתמשים ב-<code>${SLACK_TOKEN}</code> ממשתני הסביבה — ואפשר גם ברירת מחדל: <code>${VAR:-default}</code>. <b>שימו לב — זה השתנה:</b> בעבר זה היה <code>settings.json</code>; היום הקבצים הם <code>.mcp.json</code> ו-<code>~/.claude.json</code>.</div>
     </section>
 
     <!-- 8 · POPULAR MCPs — SOURCE CONTROL -->
@@ -529,8 +529,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   <span class="c">✓ github</span>      <span class="d">http  · 14 tools · connected</span>
   <span class="c">✓ slack</span>       <span class="d">http  ·  8 tools · connected</span>
   <span class="c">✓ filesystem</span>  <span class="d">stdio ·  6 tools · connected</span>
-<span class="d"># in-session actions:</span>
-  /mcp <span class="m">enable</span> · <span class="m">disable</span> · <span class="m">reconnect</span> &lt;server&gt;</div>
+<span class="d"># /mcp is an interactive menu:</span>
+  <span class="d">inspect tools · authenticate · clear auth</span></div>
           <div class="term"><span class="d"># outside a session — the CLI manages config</span>
 <span class="p">$</span> claude mcp <span class="m">list</span>
 <span class="p">$</span> claude mcp <span class="m">get</span> github
@@ -538,12 +538,14 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   <span class="d">github_list_prs(repo, state?)</span>
   <span class="d">github_create_pr(repo, title, body, …)</span>
 <span class="p">$</span> claude mcp <span class="m">add</span> --transport http sentry &lt;url&gt;
-<span class="p">$</span> claude mcp <span class="m">remove</span> sentry</div>
+<span class="p">$</span> claude mcp <span class="m">add-json</span> grafana '&lt;json&gt;'
+<span class="p">$</span> claude mcp <span class="m">remove</span> sentry
+<span class="p">$</span> claude mcp <span class="m">reset-project-choices</span></div>
         </div>
-        <div class="callout" style="margin-top:16px">Tool you expect isn't firing? <code>claude mcp get &lt;server&gt;</code> reveals whether it's even <b>registered</b> — and <code>/mcp reconnect</code> fixes a dropped connection without a restart.</div>
+        <div class="callout" style="margin-top:16px">Tool you expect isn't firing? <code>claude mcp get &lt;server&gt;</code> reveals whether it's even <b>registered</b> — and the <code>/mcp</code> menu shows connection + auth status without a restart.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
-      <div class="notes-src">איך מנהלים שרתים? שני מקומות. <b>בתוך סשן</b>: הפקודה <code>/mcp</code> מציגה את סטטוס השרתים (מספר כלים, מחובר/ממתין) ומאפשרת <code>enable</code>, <code>disable</code>, ו-<code>reconnect &lt;server&gt;</code>. <b>מחוץ לסשן</b>: ה-CLI <code>claude mcp</code> — <code>list</code>, <code>get &lt;server&gt;</code> (מראה את הכלים והסכמות), <code>add --transport http &lt;name&gt; &lt;url&gt;</code>, <code>remove</code>. טיפ דיבוג: כלי לא נורה? <code>claude mcp get</code> מגלה אם הוא בכלל רשום. <b>תיקון מהקלטת ה-PPTX:</b> list/get/add/remove הם <b>CLI</b> (<code>claude mcp …</code>), לא תת-פקודות של <code>/mcp</code>.</div>
+      <div class="notes-src">איך מנהלים שרתים? שני מקומות. <b>בתוך סשן</b>: הפקודה <code>/mcp</code> פותחת <b>תפריט אינטראקטיבי</b> — סטטוס השרתים (מספר כלים, מחובר/ממתין), חקירת כלים, ואימות OAuth (אין תת-פקודות enable/disable). <b>מחוץ לסשן</b>: ה-CLI <code>claude mcp</code> — <code>list</code>, <code>get &lt;server&gt;</code> (מראה את הכלים והסכמות), <code>add --transport http &lt;name&gt; &lt;url&gt;</code>, <code>add-json</code> (שרת מ-JSON גולמי), <code>remove</code>, ו-<code>reset-project-choices</code> (איפוס אישורי שרתי project). טיפ דיבוג: כלי לא נורה? <code>claude mcp get</code> מגלה אם הוא בכלל רשום. <b>תיקון מהקלטת ה-PPTX:</b> list/get/add/remove הם <b>CLI</b> (<code>claude mcp …</code>), לא תת-פקודות של <code>/mcp</code>.</div>
     </section>
 
     <!-- 13 · OAUTH FLOWS -->
@@ -552,7 +554,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <h2 class="s-title">OAuth flows</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 30px">
-          <div class="nrow"><span class="num">1</span><div class="nt">First-time setup<span class="sub">run <code>/mcp</code> → a browser opens → OAuth 2.0 consent</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt">First-time setup<span class="sub">run <code>/mcp</code> (or <code>claude mcp login &lt;server&gt;</code>) → browser → OAuth 2.0 consent</span></div></div>
           <div class="nrow"><span class="num">2</span><div class="nt">Token storage<span class="sub">macOS Keychain · Linux/Windows <code>~/.claude/.credentials.json</code> (mode 0600) — never in <code>.mcp.json</code></span></div></div>
           <div class="nrow"><span class="num">3</span><div class="nt">Refresh<span class="sub">automatic, in the background — you re-consent rarely</span></div></div>
           <div class="nrow"><span class="num">4</span><div class="nt">Revocation<span class="sub">"Clear authentication" in the <code>/mcp</code> menu, or <code>claude mcp logout &lt;server&gt;</code></span></div></div>
@@ -560,7 +562,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div class="callout" style="margin-top:22px"><b>Don't put OAuth tokens in <code>.mcp.json</code>.</b> Claude Code stores and refreshes them in the OS keychain / a protected credentials file — config files get committed, credential stores don't.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
-      <div class="notes-src">שרתים מרוחקים דורשים אימות, ורובם משתמשים ב-<b>OAuth 2.0</b>. הזרימה: מריצים <code>/mcp</code>, נפתח דפדפן, מאשרים הרשאות. ה-token נשמר ב-<b>Keychain</b> (macOS) או בקובץ מוגן <code>~/.claude/.credentials.json</code> (Linux/Windows, הרשאות 0600) — <b>לא</b> בקבצי הקונפיג. הרענון אוטומטי ברקע; לביטול: "Clear authentication" בתפריט <code>/mcp</code> או <code>claude mcp logout &lt;server&gt;</code>. הכלל: <b>לא לשים tokens ב-<code>.mcp.json</code></b> — קבצי קונפיג נכנסים ל-git, מאגרי אישורים לא.</div>
+      <div class="notes-src">שרתים מרוחקים דורשים אימות, ורובם משתמשים ב-<b>OAuth 2.0</b>. הזרימה: מריצים <code>/mcp</code> (או מה-CLI: <code>claude mcp login &lt;server&gt;</code> — שימושי להתקנות headless), נפתח דפדפן, מאשרים הרשאות. ה-token נשמר ב-<b>Keychain</b> (macOS) או בקובץ מוגן <code>~/.claude/.credentials.json</code> (Linux/Windows, הרשאות 0600) — <b>לא</b> בקבצי הקונפיג. הרענון אוטומטי ברקע; לביטול: "Clear authentication" בתפריט <code>/mcp</code> או <code>claude mcp logout &lt;server&gt;</code>. הכלל: <b>לא לשים tokens ב-<code>.mcp.json</code></b> — קבצי קונפיג נכנסים ל-git, מאגרי אישורים לא.</div>
     </section>
 
     <!-- 14 · SECURITY CONSIDERATIONS -->
@@ -671,15 +673,15 @@ When reviewing a PR, follow this process:
 2. Check security, performance, then style</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🏷 Frontmatter</div><p style="font-size:13.5px"><code>name</code> · <code>description</code> · <code>allowed-tools</code>. This is the <b>always-loaded</b> part.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🏷 Frontmatter</div><p style="font-size:13.5px"><code>name</code> · <code>description</code> · <code>allowed-tools</code> — all optional. The <b>always-loaded</b> part; the invocation name comes from the <b>directory name</b>.</p></div>
             <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">📝 Body</div><p style="font-size:13.5px">The skill's "system prompt" — loaded <b>on activation</b>.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:15px">🔐 <code>allowed-tools</code></div><p style="font-size:13.5px">Restricts the skill's tool access — a security boundary, scoped to the task.</p></div>
+            <div class="card fragment"><div class="h" style="font-size:15px">🔓 <code>allowed-tools</code></div><p style="font-size:13.5px"><b>Pre-approves</b> tools while the skill runs — no permission prompts. To <i>restrict</i>, use <code>disallowed-tools</code>.</p></div>
           </div>
         </div>
         <div class="callout" style="margin-top:14px">The <b>frontmatter</b> makes a Skill loadable; the <b>body</b> makes it effective.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
-      <div class="notes-src">מבנה <code>SKILL.md</code>: <b>frontmatter</b> ב-YAML למעלה — <code>name</code>, <code>description</code>, ו-<code>allowed-tools</code>; זה החלק ש<b>תמיד טעון</b>. ה-<b>body</b> למטה הוא ה"system prompt" של ה-skill — נטען רק בהפעלה. <code>allowed-tools</code> הוא גבול אבטחה: מגביל אילו כלים ה-skill יכול לגעת בהם. המשפט לזכור: ה-frontmatter הופך skill ל<b>ניתן לטעינה</b>, ה-body הופך אותו ל<b>אפקטיבי</b>.</div>
+      <div class="notes-src">מבנה <code>SKILL.md</code>: <b>frontmatter</b> ב-YAML למעלה — <code>name</code>, <code>description</code>, ו-<code>allowed-tools</code>, וכולם <b>אופציונליים</b>; זה החלק ש<b>תמיד טעון</b>. שימו לב: שם ההפעלה (<code>/name</code>) מגיע מ<b>שם התיקייה</b>, לא משדה ה-name. ה-<b>body</b> למטה הוא ה"system prompt" של ה-skill — נטען רק בהפעלה. <b>תיקון חשוב:</b> <code>allowed-tools</code> <b>מאשר מראש</b> כלים בזמן שה-skill רץ (בלי הנחיות הרשאה) — הוא <b>לא</b> מגביל; להגבלה יש <code>disallowed-tools</code>. וסדר הקדימויות: deny &gt; ask &gt; allow — כלל ask ב-settings גובר על אישור מראש של skill. המשפט לזכור: ה-frontmatter הופך skill ל<b>ניתן לטעינה</b>, ה-body הופך אותו ל<b>אפקטיבי</b>.</div>
     </section>
 
     <!-- 18 · TRIGGERING ALGORITHM -->
@@ -688,10 +690,10 @@ When reviewing a PR, follow this process:
       <h2 class="s-title">How Skills get loaded</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 34px">
-          <div class="nrow"><span class="num">1</span><div class="nt">User prompt arrives<span class="sub">"review this PR for security issues"</span></div></div>
-          <div class="nrow"><span class="num">2</span><div class="nt">Match against every Skill's <b>description</b><span class="sub">similarity(prompt, skill.description)</span></div></div>
-          <div class="nrow"><span class="num">3</span><div class="nt">Top matches loaded into context<span class="sub">only their bodies — not all skills</span></div></div>
-          <div class="nrow"><span class="num">4</span><div class="nt">Agent picks the best-matching skill<span class="sub">— or none, if nothing fits</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt">Session starts<span class="sub">every Skill's name + <b>description</b> loads into context — all of them</span></div></div>
+          <div class="nrow"><span class="num">2</span><div class="nt">User prompt arrives<span class="sub">"review this PR for security issues"</span></div></div>
+          <div class="nrow"><span class="num">3</span><div class="nt">Claude picks by <b>description</b><span class="sub">no similarity ranking — the model reads them and chooses (or none)</span></div></div>
+          <div class="nrow"><span class="num">4</span><div class="nt">Only the chosen skill's <b>body</b> loads<span class="sub">then stays in context for the rest of the session</span></div></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
           <div class="card" style="background:rgba(43,189,126,.12);border-color:rgba(43,189,126,.4)"><div class="h" style="color:#7ff0bf">✓ Great description</div><p style="color:#d7e3f2">= high activation accuracy = high value. The skill fires exactly when it should.</p></div>
@@ -699,7 +701,7 @@ When reviewing a PR, follow this process:
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
-      <div class="notes-src">אלגוריתם הטריגר — למה זה עובד. פרומפט מגיע; המערכת <b>משווה אותו לתיאור</b> של כל skill; הטובים ביותר נטענים להקשר (רק ה-body שלהם, לא כולם); והאג'נט בוחר את המתאים — או כלום. המסקנה המעשית: <b>שדה ה-description הוא הכל</b>. תיאור טוב = דיוק הפעלה גבוה = ערך. תיאור מעורפל = ה-skill אף פעם לא נטען = השקעה מבוזבזת. זה מוביל ישר לשקופית הבאה.</div>
+      <div class="notes-src">איך הטעינה באמת עובדת (תיקון מהמקור: <b>אין</b> דירוג similarity). בתחילת הסשן, <b>כל</b> התיאורים של כל ה-skills נטענים להקשר — תמיד. כשמגיע פרומפט, קלוד עצמו קורא את התיאורים ובוחר skill מתאים — או אף אחד. רק אז נטען ה-body של ה-skill <b>הנבחר בלבד</b>, והוא נשאר בהקשר עד סוף הסשן. המסקנה המעשית זהה: <b>שדה ה-description הוא הכל</b> — הוא מה שקלוד רואה כשהוא מחליט. תיאור מעורפל = ה-skill אף פעם לא נבחר = השקעה מבוזבזת. זה מוביל ישר לשקופית הבאה.</div>
     </section>
 
     <!-- 19 · WRITING EFFECTIVE DESCRIPTIONS -->
@@ -736,10 +738,10 @@ When reviewing a PR, follow this process:
             <div class="lbl" style="color:#f0cfca">100 skills × ~2,000 tokens<br>impossible to always-load</div>
           </div>
         </div>
-        <div class="callout" style="margin-top:20px">The math <b>is why conditional loading exists</b> — and why the frontmatter description matters so much. It's the entry point for the whole loading decision. This is <b>progressive disclosure</b>: pay for a skill's body only when you use it.</div>
+        <div class="callout" style="margin-top:20px">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: descriptions are capped at <b>1,536 chars</b>, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
-      <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. (מקור: <code>docs/claude-code.md:60</code>.)</div>
+      <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. המספרים להמחשה; במסמכים הרשמיים: תיאור נחתך ב-<b>1,536 תווים</b>, תקציב הרשימה ≈<b>1% מחלון ההקשר</b>, ו-<code>/doctor</code> מראה את העלות בפועל. (מקור: <code>docs/claude-code.md:60</code>.)</div>
     </section>
 
     <!-- 21 · AUTHORING A SKILL -->
@@ -831,7 +833,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
 3. Run the linter and fix any issues
 
 <span class="k"># named:   arguments: [file_path] → $file_path</span>
-<span class="k"># generic: $ARGUMENTS (all) · $1 $2 … (positional)</span></div>
+<span class="k"># generic: $ARGUMENTS (all) · $0 $1 … (0-based)</span></div>
           </div>
           <div>
             <div class="term" style="margin-bottom:14px"><span class="d"># usage</span>
@@ -840,10 +842,10 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
             <div class="card fragment"><div class="h" style="font-size:16px">🎯 Reusable for any target</div><p style="font-size:14px">Reach for arguments whenever the command points at a specific <b>file, service, or ticket</b>. <code>argument-hint</code> shows the expected shape in the picker.</p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">Name your args with <code>arguments: [file_path]</code> → use <code>$file_path</code>. Or use <code>$ARGUMENTS</code> (all) and <code>$1 $2 …</code> (positional).</div>
+        <div class="callout" style="margin-top:14px">Name your args with <code>arguments: [file_path]</code> → use <code>$file_path</code>. Or use <code>$ARGUMENTS</code> (all) and <code>$0 $1 …</code> — positional args are <b>0-based</b>: <code>$0</code> is the <i>first</i> argument (shorthand for <code>$ARGUMENTS[0]</code>).</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Slash Commands</span></div>
-      <div class="notes-src">פקודות עם ארגומנטים הופכות אותן לרב-פעמיות. שלוש דרכים: <b>ארגומנטים בשם</b> — ב-frontmatter כותבים <code>arguments: [file_path]</code> (רשימת שמות), ואז <code>$file_path</code> מתמלא בארגומנט הראשון; <b>גנרי</b> — <code>$ARGUMENTS</code> (כל המחרוזת) או <code>$1 $2</code> (מיקומי). ה-frontmatter <code>argument-hint</code> מראה את הצורה הצפויה בבורר. שימוש: <code>/onboard src/payment/processor.py</code>. מתי? כשהפקודה מכוונת לקובץ/שירות/טיקט ספציפי. (הערה: הרשימה <code>arguments</code> היא <b>רשימת שמות</b> כמו <code>[file_path]</code>, לא רשימת אובייקטים — זה התיקון היחיד מול המקור.)</div>
+      <div class="notes-src">פקודות עם ארגומנטים הופכות אותן לרב-פעמיות. שלוש דרכים: <b>ארגומנטים בשם</b> — ב-frontmatter כותבים <code>arguments: [file_path]</code> (רשימת שמות), ואז <code>$file_path</code> מתמלא בארגומנט הראשון; <b>גנרי</b> — <code>$ARGUMENTS</code> (כל המחרוזת) או מיקומי. <b>תיקון קריטי, אומת בפועל:</b> המיקומיים הם <b>0-based</b> — <code>$0</code> הוא הארגומנט <b>הראשון</b>, <code>$1</code> השני (קיצור של <code>$ARGUMENTS[N]</code>); לא <code>$1 $2</code> כמו ב-shell. ה-frontmatter <code>argument-hint</code> מראה את הצורה הצפויה בבורר. שימוש: <code>/onboard src/payment/processor.py</code>. מתי? כשהפקודה מכוונת לקובץ/שירות/טיקט ספציפי. (והרשימה <code>arguments</code> היא <b>רשימת שמות</b> כמו <code>[file_path]</code>, לא רשימת אובייקטים.)</div>
     </section>
 
     <!-- 25 · PLUGINS — WHAT THEY ARE -->
@@ -890,7 +892,8 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
   <span class="h">"name"</span>: <span class="a">"mycorp-toolkit"</span>,
   <span class="h">"version"</span>: <span class="a">"1.2.0"</span>,
   <span class="h">"description"</span>: <span class="a">"MyCorp coding standards &amp; tools"</span>,
-  <span class="h">"author"</span>: <span class="a">"platform-team@mycorp.com"</span>,
+  <span class="h">"author"</span>: { <span class="h">"name"</span>: <span class="a">"Platform Team"</span>,
+              <span class="h">"email"</span>: <span class="a">"platform-team@mycorp.com"</span> },
   <span class="h">"homepage"</span>: <span class="a">"https://git.mycorp.com/claude-toolkit"</span>,
   <span class="h">"license"</span>: <span class="a">"MIT"</span>
 }
@@ -898,14 +901,14 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
 <span class="k">// .mcp.json) are auto-discovered from their folders</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🪪 Standard metadata</div><p style="font-size:13.5px"><code>name</code> (required) · <code>version</code> · <code>description</code> · <code>author</code>.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🪪 Standard metadata</div><p style="font-size:13.5px"><code>name</code> (the only required field) · <code>version</code> · <code>description</code> · <code>author</code> (an object). The manifest itself is optional.</p></div>
             <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🧩 Convention over config</div><p style="font-size:13.5px">Components are discovered from their folders — you don't list every file by hand.</p></div>
             <div class="card fragment"><div class="h" style="font-size:15px">🔢 Version it</div><p style="font-size:13.5px">Semantic versions let a team pin and roll back safely.</p></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
-      <div class="notes-src">ה-manifest — <code>plugin.json</code> תחת <code>.claude-plugin/</code>. מטא-דאטה סטנדרטי: <code>name</code> (חובה), <code>version</code>, <code>description</code>, <code>author</code>, ואופציונלית <code>homepage</code>/<code>license</code>. נקודה חשובה: הרכיבים עצמם (commands, skills, agents, hooks, <code>.mcp.json</code>) <b>מתגלים אוטומטית מהתיקיות</b> — לא צריך לרשום כל קובץ. גרסון סמנטי מאפשר לצוות להצמיד גרסה ולחזור אחורה בבטחה. (הערה: תיקנתי מהמקור — הרכיבים נלמדים מהתיקיות, לא נדרש בלוק <code>components</code> ידני.)</div>
+      <div class="notes-src">ה-manifest — <code>plugin.json</code> תחת <code>.claude-plugin/</code>. מטא-דאטה סטנדרטי: <code>name</code> (השדה היחיד שחובה — וה-manifest עצמו בכלל אופציונלי), <code>version</code>, <code>description</code>, <code>author</code> (שימו לב: <b>אובייקט</b> — <code>{name, email}</code> — לא מחרוזת), ואופציונלית <code>homepage</code>/<code>license</code>. נקודה חשובה: הרכיבים עצמם (commands, skills, agents, hooks, <code>.mcp.json</code>) <b>מתגלים אוטומטית מהתיקיות</b> — לא צריך לרשום כל קובץ, והם יושבים ב<b>שורש ה-plugin</b>, לא בתוך <code>.claude-plugin/</code> (טעות נפוצה). גרסון סמנטי מאפשר לצוות להצמיד גרסה ולחזור אחורה בבטחה.</div>
     </section>
 
     <!-- 27 · MARKETPLACES — DISCOVERY & DISTRIBUTION -->
@@ -988,14 +991,14 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
         <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:12px">
           <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">1</span><div class="h" style="font-size:15px;justify-content:center">Install</div><p style="font-size:12.5px">download · validate manifest · register</p></div>
           <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">2</span><div class="h" style="font-size:15px;justify-content:center">Enable</div><p style="font-size:12.5px">components active in sessions</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">3</span><div class="h" style="font-size:15px;justify-content:center">Update</div><p style="font-size:12.5px">pull new version; old cached for rollback</p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">3</span><div class="h" style="font-size:15px;justify-content:center">Update</div><p style="font-size:12.5px">pull new version; roll back by pinning a version</p></div>
           <div class="card" style="text-align:center;padding:16px 12px;border-color:var(--accent)"><span class="num" style="margin-bottom:8px;background:linear-gradient(135deg,#b85410,#ff7a00)">4</span><div class="h" style="font-size:15px;justify-content:center">Disable</div><p style="font-size:12.5px">inactive, but remains installed</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">5</span><div class="h" style="font-size:15px;justify-content:center">Uninstall</div><p style="font-size:12.5px">remove; cached version deleted</p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">5</span><div class="h" style="font-size:15px;justify-content:center">Uninstall</div><p style="font-size:12.5px">remove (<code>--keep-data</code> preserves plugin data)</p></div>
         </div>
-        <div class="callout" style="margin-top:22px"><b>Disable is your friend during debugging.</b> Don't uninstall to test whether a plugin is the culprit — <b>disable, test, re-enable</b>. It keeps the cached version and your config intact.</div>
+        <div class="callout" style="margin-top:22px"><b>Disable is your friend during debugging.</b> Don't uninstall to test whether a plugin is the culprit — <b>disable, test, re-enable</b>. Mid-session, <code>/reload-plugins</code> applies changes; while <i>developing</i> a plugin, skip installing entirely: <code>claude --plugin-dir &lt;path&gt;</code>.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
-      <div class="notes-src">מחזור החיים של plugin: <b>Install</b> (הורדה, אימות manifest, רישום) → <b>Enable</b> (רכיבים פעילים בסשנים) → <b>Update</b> (גרסה חדשה, הישנה נשמרת ל-rollback) → <b>Disable</b> (לא פעיל, אבל עדיין מותקן) → <b>Uninstall</b> (הסרה מלאה). הטיפ המעשי: <b>Disable הוא החבר שלכם בדיבוג</b>. חושדים ש-plugin מסוים גורם לבעיה? אל תסירו — <b>Disable, בדקו, Enable</b> חזרה. זה משאיר את הגרסה ב-cache ואת הקונפיג שלם.</div>
+      <div class="notes-src">מחזור החיים של plugin: <b>Install</b> (הורדה, אימות manifest, רישום) → <b>Enable</b> (רכיבים פעילים בסשנים) → <b>Update</b> (גרסה חדשה; חזרה אחורה = הצמדת גרסה ב-marketplace, אין cache-rollback אוטומטי) → <b>Disable</b> (לא פעיל, אבל עדיין מותקן) → <b>Uninstall</b> (הסרה; <code>--keep-data</code> שומר את נתוני ה-plugin). הטיפ המעשי: <b>Disable הוא החבר שלכם בדיבוג</b> — Disable, בדקו, Enable חזרה. ועוד שניים ששווים זהב: <code>/reload-plugins</code> מחיל שינויים באמצע סשן, ו-<code>claude --plugin-dir &lt;path&gt;</code> טוען plugin בפיתוח בלי להתקין בכלל.</div>
     </section>
 
     <!-- 31 · DECISION FRAMEWORK -->

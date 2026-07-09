@@ -5,6 +5,14 @@
       "command": "uvx",
       "args": ["mcp-server-sqlite", "--db-path", "./billing.db"]
     },
+    "billing-data": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "mcp_servers/billing_data.py"],
+      "env": {
+        "BILLING_DB_PATH": "${BILLING_DB_PATH:-./billing.db}"
+      }
+    },
     "context7": {
       "type": "http",
       "url": "https://mcp.context7.com/mcp"

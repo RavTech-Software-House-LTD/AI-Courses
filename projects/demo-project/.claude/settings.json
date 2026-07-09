@@ -24,8 +24,19 @@
       }
     ]
   },
-  "enabledPlugins": {},
+  "enabledPlugins": {
+    "bmad-autopilot@agentnet-marketplace": true
+  },
   "env": {
     "DEMO_BILLING_ENV": "local"
+  },
+  "enableAllProjectMcpServers": true,
+  "extraKnownMarketplaces": {
+    "agentnet-marketplace": {
+      "source": {
+        "source": "directory",
+        "path": "/Users/netanele/repos/AI-Courses/projects/demo-project/agentnet-marketplace"
+      }
+    }
   }
 }

@@ -30,9 +30,14 @@ uv run uvicorn src.main:app --reload   # then open http://127.0.0.1:8000/docs
   subagents, `/compact`).
 - [`SCALE-DEMOS.md`](SCALE-DEMOS.md) — the two demos that need a *large* repo:
   slide-24 missed-callers (narrated) and Graphify (live, on a big OSS checkout).
+- [`SESSION3-WALKTHROUGH.md`](SESSION3-WALKTHROUGH.md) — the Session-3 ecosystem tour:
+  the custom `billing-data` MCP server (+ raw JSON-RPC smoke test), `billing-audit` skill,
+  arg-driven slash commands, the `bmad-autopilot` plugin + `agentnet-marketplace`, and the
+  deck's slide corrections.
 
-## Growth across the course (not built yet)
+## Growth across the course
 - **S2 (spec-driven):** add a feature (e.g. coupons) from a written spec.
-- **S3 (MCP / skills / plugins):** flesh out the MCP server + project skills.
+- **S3 (MCP / skills / plugins):** ✅ built — custom MCP server, project skill, arg-driven
+  commands, plugin + local marketplace (see `SESSION3-WALKTHROUGH.md`).
 - **S4 (harness / governance):** add tests, CI, pre-commit hooks — money code needs them.
 - **S5 (workflows / agent teams):** parallel work across auth / billing / admin / webhooks.
