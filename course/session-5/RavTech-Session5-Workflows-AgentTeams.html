@@ -461,13 +461,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
             <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Syntax</b> — <code>/loop [interval] &lt;prompt&gt;</code>, e.g. <code>/loop 5m …</code> (units <code>s/m/h/d</code>)</span></div>
             <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Behavior</b> — re-runs the prompt each interval while the session stays open</span></div>
             <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Omit the interval</b> — Claude self-paces (a delay of 1 min–1 hr)</span></div>
-            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Stops when</b> — you stop it; recurring tasks expire after 7 days. Alias <code>/proactive</code></span></div>
+            <div class="orow"><span class="num" style="width:28px;height:28px;font-size:13px">▸</span><span class="otx" style="font-size:16px"><b>Stops when</b> — you stop it (<code>Esc</code>); recurring tasks expire after 7 days</span></div>
           </div>
         </div>
         <p class="lead" style="font-size:17px;text-align:center;margin-top:22px"><code>/loop</code> is for <b>vigilance</b>, not for completing work. Use <code>/goal</code> for completion; <code>/loop</code> to watch.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
-      <div class="notes-src">הפקודה השנייה: <code>/loop</code> (skill מובנה). התחביר האמיתי — <code>/loop [interval] &lt;prompt&gt;</code>, למשל <code>/loop 5m check if the deploy finished</code>; האינטרוול הוא <b>מיקום ראשון</b> (יחידות s/m/h/d), <b>לא</b> דגל <code>--interval</code>. אם <b>משמיטים</b> את האינטרוול — Claude מקצב את עצמו (השהיה של דקה עד שעה). עוצר כשעוצרים אותו; משימות חוזרות פגות אחרי 7 ימים. alias: <code>/proactive</code>. ההבדל מ-<code>/goal</code>: <code>/loop</code> הוא ל<b>ערנות</b> — לצפות במשהו לאורך זמן — לא להשלים עבודה. אם יש קריטריון סיום → <code>/goal</code>; אם צריך לנטר → <code>/loop</code>. חשבו על זה כמו cron חכם. (תיקנתי את התחביר לפי הדוקומנטציה.)</div>
+      <div class="notes-src">הפקודה השנייה: <code>/loop</code> (skill מובנה). התחביר האמיתי — <code>/loop [interval] &lt;prompt&gt;</code>, למשל <code>/loop 5m check if the deploy finished</code>; האינטרוול הוא <b>מיקום ראשון</b> (יחידות s/m/h/d), <b>לא</b> דגל <code>--interval</code>. אם <b>משמיטים</b> את האינטרוול — Claude מקצב את עצמו (השהיה של דקה עד שעה). עוצר כשעוצרים אותו (Esc); משימות חוזרות פגות אחרי 7 ימים. (תיקון: אין alias בשם <code>/proactive</code> — לא קיים בדוקומנטציה.) ההבדל מ-<code>/goal</code>: <code>/loop</code> הוא ל<b>ערנות</b> — לצפות במשהו לאורך זמן — לא להשלים עבודה. אם יש קריטריון סיום → <code>/goal</code>; אם צריך לנטר → <code>/loop</code>. חשבו על זה כמו cron חכם. (תיקנתי את התחביר לפי הדוקומנטציה.)</div>
     </section>
 
     <!-- 10 · /loop USE CASES -->
@@ -561,7 +561,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Background Agents</span></div>
-      <div class="notes-src">בטיחות בפעולות רקע — קריטי, כי אין אדם שצופה. ארבעה מנגנונים (מתוקנים לדגלים האמיתיים): <b>תקרת תקציב</b> — <code>claude -p --max-budget-usd &lt;n&gt;</code> עוצר בסכום דולרי; <b>הגבלת תורים</b> — <code>--max-turns N</code> (אין דגל <code>--timeout</code>); <b>מתג הרג</b> — <code>claude kill &lt;id&gt;</code> (alias ל-<code>claude stop</code>) עוצר סשן רקע; ו-<b>Notification hook</b> שיורה על אירועי <code>agent_completed</code> / צורך-בקלט. אזהרה: <code>--dangerously-skip-permissions</code> — רק עם רתמה חזקה מאוד, ולא מומלץ. הסיכון הכי גדול הוא <b>לשכוח שהם רצים</b>. (תיקנתי: אין <code>--timeout 8h</code> ואין התראות מבוססות-אחוזים.)</div>
+      <div class="notes-src">בטיחות בפעולות רקע — קריטי, כי אין אדם שצופה. ארבעה מנגנונים (מתוקנים לדגלים האמיתיים): <b>תקרת תקציב</b> — <code>claude -p --max-budget-usd &lt;n&gt;</code> עוצר בסכום דולרי; <b>הגבלת תורים</b> — <code>--max-turns N</code> (אין דגל <code>--timeout</code>); <b>מתג הרג</b> — <code>claude kill &lt;id&gt;</code> (alias ל-<code>claude stop</code>) עוצר סשן רקע; ו-<b>Notification hook</b> שיורה על אירועי <code>agent_completed</code> / צורך-בקלט. אזהרה: <code>--dangerously-skip-permissions</code> — רק עם רתמה חזקה מאוד, ולא מומלץ. הסיכון הכי גדול הוא <b>לשכוח שהם רצים</b>. (תיקנתי: אין <code>--timeout 8h</code> ואין התראות מבוססות-אחוזים.) שתי הערות גרסה (נבדק על v2.1.205, יולי 2026): <code>--max-budget-usd</code> <b>קיים ועובד</b> (נורה לנו בבדיקה חיה) אבל עדיין חסר בדפי הדוקומנטציה — צפו שסטודנט שבודק בדוקס יאתגר; <code>claude kill</code>/<code>claude stop</code> מתועדים ב-agent-view אבל <b>לא חשופים</b> ב-build הנוכחי — בפועל מנהלים סשני רקע דרך <code>claude agents</code> (ו-<code>--json</code> לסקריפטים). בדמו חי — להשתמש ב-<code>claude agents</code>.</div>
     </section>
 
     <!-- 14 · CLAUDE IN CI — WHY -->
@@ -637,13 +637,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
     <!-- 17 · LINEAR / SLACK TRIGGERS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">GitHub Actions</span></div>
-      <h2 class="s-title">Linear / Slack triggers</h2>
+      <h2 class="s-title">Slack &amp; webhook triggers</h2>
       <div class="s-body">
         <div style="display:flex;align-items:center;justify-content:center;gap:22px">
           <div style="display:flex;flex-direction:column;gap:10px;flex:none">
             <div class="tag" style="background:rgba(255,255,255,.08);color:#9fb4d2;text-align:center;margin-bottom:2px">Event sources</div>
-            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Linear</div><div class="s">new issue</div></div>
-            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Slack</div><div class="s">support message</div></div>
+            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Slack</div><div class="s">native: @Claude mention</div></div>
+            <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Issue tracker</div><div class="s">webhook on new issue (e.g. Linear)</div></div>
             <div class="node" style="padding:11px 16px"><div class="t" style="font-size:15px">Webhooks</div><div class="s">any custom event</div></div>
           </div>
           <div class="arrow" style="flex-direction:column;gap:2px"><span>→</span></div>
@@ -661,7 +661,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <p class="callout" style="border-color:var(--cyan);margin-top:30px;max-width:1000px;margin-left:auto;margin-right:auto"><span style="font-size:18px;color:#eaf3ff;font-weight:600">General pattern: <b>any event source → trigger Claude Code via headless mode</b>. This is how it joins the team's event-driven nervous system.</span></p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
-      <div class="notes-src">לא רק GitHub. הדפוס הכללי: <b>כל מקור אירוע → מפעיל את Claude Code דרך headless</b>. מקורות אירוע: <b>Linear</b> (issue חדש), <b>Slack</b> (הודעת תמיכה), <b>Webhooks</b> (כל אירוע מותאם). כולם מפעילים <code>claude -p "..."</code>, וה<b>פעולה</b> חוזרת: PR, תשובה, תיוג. כך Claude Code מתחבר ל<b>מערכת העצבים מבוססת-האירועים</b> של הצוות — הוא לא מחכה שתפנו אליו, הוא מגיב לזרימת העבודה הקיימת. זה ה-primitive של headless שראינו, עכשיו מחובר לעולם האמיתי.</div>
+      <div class="notes-src">לא רק GitHub. הדפוס הכללי: <b>כל מקור אירוע → מפעיל את Claude Code דרך headless</b>. מקורות אירוע: <b>Slack</b> — טריגר <b>מובנה</b> (מתייגים @Claude ב-Slack ומקבלים PR, דף /en/slack; יש גם Channels — Telegram/Discord/webhooks — שדוחפים אירועים לסשן); <b>Issue tracker</b> — דרך webhook (תיקון: Linear <b>אינו</b> טריגר מובנה — הוא רק מחבר MCP; הניסוח הנכון: issue חדש → webhook → headless); <b>Webhooks</b> — כל אירוע מותאם. כולם מפעילים <code>claude -p "..."</code>, וה<b>פעולה</b> חוזרת: PR, תשובה, תיוג. כך Claude Code מתחבר ל<b>מערכת העצבים מבוססת-האירועים</b> של הצוות — הוא לא מחכה שתפנו אליו, הוא מגיב לזרימת העבודה הקיימת. זה ה-primitive של headless שראינו, עכשיו מחובר לעולם האמיתי.</div>
     </section>
 
     <!-- 18 · MULTI-MODEL ORCHESTRATION IN CI -->
@@ -833,7 +833,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
           <div class="card fragment"><div class="h" style="font-size:16px">📐 Schemas</div><p style="font-size:14px">validate agent output against <b>JSON Schema</b>; the model auto-retries on mismatch</p></div>
           <div class="card fragment"><div class="h" style="font-size:16px">⚙️ Arguments</div><p style="font-size:14px">workflows accept typed inputs via <code>args</code> (services list, branch names…)</p></div>
-          <div class="card fragment"><div class="h" style="font-size:16px">💰 Budgets</div><p style="font-size:14px">per-agent &amp; per-workflow token / cost caps (<code>budget</code>, <code>maxCostUsd</code>)</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px">💰 Budgets</div><p style="font-size:14px">a <b>token</b> <code>budget</code> target (agents throw when spent) + size guideline in <code>/config</code> — USD caps are headless-only</p></div>
           <div class="card fragment"><div class="h" style="font-size:16px">🔁 Retry / branch / loop</div><p style="font-size:14px">expressed in plain JS — <code>while</code>, <code>try/catch</code>, backoff</p></div>
           <div class="card fragment"><div class="h" style="font-size:16px">📊 Observability</div><p style="font-size:14px"><code>phase()</code> + <code>log()</code> emit live progress; resume a run via its <code>runId</code></p></div>
           <div class="card fragment"><div class="h" style="font-size:16px">🧩 Composition</div><p style="font-size:14px">run another workflow inline as a sub-step</p></div>
@@ -841,7 +841,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <p class="lead" style="font-size:17px;text-align:center;margin-top:18px">The most "production engineering" feature in Claude Code — <b>treat workflows like microservices</b>.</p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Dynamic Workflows</span></div>
-      <div class="notes-src">פיצ'רים מתקדמים. <b>סכמות</b> — אימות פלט הסוכן מול <b>JSON Schema</b> (לא Zod — תיקנתי); המודל מנסה שוב אוטומטית אם לא תואם. <b>ארגומנטים</b> — workflows מקבלים קלט טיפוסי דרך <code>args</code>. <b>תקציבים</b> — תקרות עלות/טוקנים לכל סוכן ולכל workflow. <b>Retry/branch/loop</b> — ב-JS רגיל (<code>while</code>, <code>try/catch</code>, backoff). <b>Observability</b> — <code>phase()</code> ו-<code>log()</code> משדרים התקדמות חיה, ואפשר לחדש ריצה לפי <code>runId</code>. <b>הרכבה</b> — להריץ workflow אחר כתת-שלב. המסר: זה הפיצ'ר הכי "הנדסת פרודקשן" ב-Claude Code — התייחסו ל-workflows כמו למיקרו-שירותים.</div>
+      <div class="notes-src">פיצ'רים מתקדמים. <b>סכמות</b> — אימות פלט הסוכן מול <b>JSON Schema</b> (לא Zod — תיקנתי); המודל מנסה שוב אוטומטית אם לא תואם. <b>ארגומנטים</b> — workflows מקבלים קלט טיפוסי דרך <code>args</code>. <b>תקציבים</b> — יעד <b>טוקנים</b> (<code>budget</code>; סוכנים זורקים שגיאה כשנגמר) + הנחיית גודל ב-<code>/config</code>. (תיקון: אין אופציה <code>maxCostUsd</code> — תקרה דולרית קיימת רק ב-headless, <code>--max-budget-usd</code>.) <b>Retry/branch/loop</b> — ב-JS רגיל (<code>while</code>, <code>try/catch</code>, backoff). <b>Observability</b> — <code>phase()</code> ו-<code>log()</code> משדרים התקדמות חיה, ואפשר לחדש ריצה לפי <code>runId</code>. <b>הרכבה</b> — להריץ workflow אחר כתת-שלב. המסר: זה הפיצ'ר הכי "הנדסת פרודקשן" ב-Claude Code — התייחסו ל-workflows כמו למיקרו-שירותים.</div>
     </section>
 
     <!-- 25 · REAL-WORLD PATTERN — BULK PORT AT SCALE -->
