@@ -491,7 +491,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
           <div class="srv b"><div class="nm">Snowflake</div><div class="ds">+ warehouse cost tracking</div></div>
           <div class="srv b"><div class="nm">BigQuery</div><div class="ds">+ partitioning &amp; clustering</div></div>
           <div class="srv o"><div class="nm">Redis</div><div class="ds">keys · TTLs · structures</div></div>
-          <div class="srv o" style="grid-column:span 2"><div class="nm">ElasticSearch</div><div class="ds">search · index management</div></div>
+          <div class="srv o" style="grid-column:span 2"><div class="nm">Elasticsearch</div><div class="ds">search · index management</div></div>
         </div>
         <div class="warn" style="margin-top:20px"><span class="x">🔒</span><div class="t"><b>Run database MCPs read-only.</b> The reference Postgres server is read-only; enforce it at the <b>DB role</b> level (a <code>SELECT</code>-only user) — that's the only real guarantee. Enable writes only with an explicit allowlist.</div></div>
       </div>
@@ -775,7 +775,7 @@ When reviewing a PR, follow this process:
           <tr><td class="k">Size</td><td>&lt; 100 tokens</td><td>1,000–5,000 tokens</td></tr>
           <tr><td class="k">Examples</td><td>Inline, brief</td><td>Multiple, detailed</td></tr>
           <tr><td class="k">Sub-files</td><td>No</td><td>Yes — <code>references/</code> · <code>examples/</code></td></tr>
-          <tr><td class="k">Allowed tools</td><td>Inherited</td><td>Restricted via frontmatter</td></tr>
+          <tr><td class="k">Allowed tools</td><td>Inherited</td><td>Pre-approved via frontmatter</td></tr>
           <tr><td class="k">Best for</td><td>Conventions, prohibitions</td><td>Capabilities, workflows</td></tr>
         </table>
         <div class="callout" style="margin-top:14px">A rule is <b>"always remember"</b>; a Skill is <b>"when this comes up, here's the playbook."</b> Use both — they complement each other.</div>
@@ -1175,7 +1175,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
             <div class="pill" style="margin-bottom:12px">Session 4</div>
             <div class="card" style="background:var(--grad);border:0">
               <div class="h" style="color:#fff">Harness &amp; Governance</div>
-              <p style="color:#eaf3ff">Level 6 — letting the agent run <b style="color:#fff">safely</b>: hooks, permission modes, <code style="background:rgba(255,255,255,.15);color:#fff">/review</code>, and cost budgets.</p>
+              <p style="color:#eaf3ff">Level 6 — letting the agent run <b style="color:#fff">safely</b>: hooks, permission modes, <code style="background:rgba(255,255,255,.15);color:#fff">/code-review</code>, and cost budgets.</p>
             </div>
             <p style="margin-top:24px;font-size:22px;color:#fff;font-weight:600">Thank you 🙏 — see you next session.</p>
           </div>

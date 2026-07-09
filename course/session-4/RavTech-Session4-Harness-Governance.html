@@ -381,7 +381,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
           <div class="card fragment"><div class="h">🔤 Type checkers <code>mypy</code> · <code>tsc</code></div><p>Catch whole classes of error <b>before runtime</b> — machine-readable, so the agent uses the message to self-correct.</p></div>
-          <div class="card fragment"><div class="h">🧹 Linters <code>ruff</code> · <code>eslint</code></div><p>Catch style and bug patterns — <code>golangci-lint</code>, and friends. Fast, deterministic feedback the agent can act on.</p></div>
+          <div class="card fragment"><div class="h">🧹 Linters <code>ruff</code> · <code>eslint</code></div><p>Catch style and bug patterns — <code>golangci-lint</code> and friends. Fast, deterministic feedback the agent can act on.</p></div>
         </div>
         <div class="card fragment" style="border-left:4px solid var(--cyan);margin-bottom:12px"><p style="font-size:16px"><b>Wire them into pre-commit hooks</b> — the agent learns to satisfy them the same way it learns to pass tests. Machine-readable feedback is the whole trick.</p></div>
         <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:16px;color:#fff"><b>Strict typing pays off triple in agentic workflows</b> — turn on <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. Every invariant you encode in the type system is one fewer thing the agent can get wrong.</p></div>
@@ -588,14 +588,14 @@ e = json.load(sys.stdin)
             <span class="st">"input"</span>: e[<span class="st">"tool_input"</span>] }) + <span class="st">"\n"</span>)</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Fires <b>after every tool call</b> — success or failure (there's a sibling <code>PostToolUseFailure</code>).</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Fires <b>after a tool call succeeds</b> — a sibling <code>PostToolUseFailure</code> fires when it fails.</p></div>
             <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Powers <b>log · transform output · retry · notify.</b></p></div>
             <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Audit logging is required for SOC 2</b> and most compliance regimes. Set it up once; reap it forever.</p></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
-      <div class="notes-src">PostToolUse רץ <b>אחרי כל קריאת כלי</b> (יש גם PostToolUseFailure לכשלים). מפעיל תיעוד, המרת-פלט, retry, התראה. שוב — האירוע מגיע כ-JSON ב-stdin עם <code>tool_name</code> ו-<code>tool_input</code>. שימוש הדגל: <b>audit logging</b> — לתעד כל כתיבת-קובץ ל-JSONL. זה <b>נדרש ל-SOC 2</b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</div>
+      <div class="notes-src">PostToolUse רץ <b>רק אחרי הצלחת קריאת כלי</b> (ויש sibling נפרד, PostToolUseFailure, לכשלים). מפעיל תיעוד, המרת-פלט, retry, התראה. שוב — האירוע מגיע כ-JSON ב-stdin עם <code>tool_name</code> ו-<code>tool_input</code>. שימוש הדגל: <b>audit logging</b> — לתעד כל כתיבת-קובץ ל-JSONL. זה <b>נדרש ל-SOC 2</b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</div>
     </section>
 
     <!-- ════════ 16 · SubagentStop & Notification ════════ -->
@@ -653,7 +653,7 @@ e = json.load(sys.stdin)
           <div>
             <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Declared in <code>settings.json</code> — user- or project-level.</p></div>
             <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><code>matcher</code>: regex over tool names — filter <em>which</em> tools trigger the hook.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Chained</b> — many per event; on a blocker, the first non-zero (exit 2) stops it.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Chained</b> — many per event; on a blocker, the first <b>exit 2</b> stops it.</p></div>
             <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px">Any language — bash · python · node.</p></div>
           </div>
         </div>
