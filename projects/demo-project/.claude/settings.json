@@ -111,7 +111,7 @@
     "agentnet-marketplace": {
       "source": {
         "source": "directory",
-        "path": "/Users/netanele/repos/AI-Courses/projects/demo-project/agentnet-marketplace"
+        "path": "./agentnet-marketplace"
       }
     }
   }

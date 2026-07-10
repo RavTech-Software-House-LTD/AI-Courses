@@ -271,11 +271,11 @@ system prompt):
 | `money-reviewer` (Session 1!) | — read-only | everything |
 
 Teammates share one working tree — **no worktree isolation** — so the ownership contract
-written into each agent's body is the collision-avoidance mechanism (slide 31's point,
+written into each agent's body is the collision-avoidance mechanism (slide 32's point,
 made concrete). Shared "god" files (`src/auth.py`, `src/db.py`, `src/main.py`) belong to
 the lead.
 
-**Team demo paste-block** (slide 33) — a real, well-partitioned task on this repo
+**Team demo paste-block** (slide 34 — the same prompt now shown on the slide's chat window) — a real, well-partitioned task on this repo
 (expired tokens currently produce `{"error": …}` with HTTP 200):
 
 ```
@@ -294,7 +294,7 @@ polling). Coordination state lives under `~/.claude/teams/{session-name}/` and
 `~/.claude/tasks/{session-name}/` — session-derived, auto-generated, don't hand-edit.
 Task claiming is file-locked.
 
-**Competing hypotheses paste-block** (slide 35):
+**Competing hypotheses paste-block** (slide 36):
 
 ```
 Invoice totals are off by fractions of a cent for some tenants. Spawn 3 teammates to
@@ -307,12 +307,12 @@ other's theories, like a scientific debate. Report whatever consensus survives.
 Expected survivor: hypothesis 1 — the float-tax intermediate at `src/billing/api.py:32`
 (the sweep's verifier already proved the fraction-of-a-cent drift empirically).
 
-**HITL checkpoints (slide 36), all docs-verified:** `TeammateIdle` / `TaskCreated` /
+**HITL checkpoints (slide 37), all docs-verified:** `TeammateIdle` / `TaskCreated` /
 `TaskCompleted` hooks — **exit code 2 sends feedback and keeps the teammate working /
 blocks the transition**; the agent panel steers or stops any teammate; per-teammate plan
 approval (demoed above). Treat teammates like junior engineers: review everything.
 
-**Risks (slide 34):** each teammate is a full session — token cost scales linearly
+**Risks (slide 35):** each teammate is a full session — token cost scales linearly
 (docs guidance: keep teams at 3–5, use Sonnet teammates); no session resumption of
 in-process teammates; task status can lag. Not for production-critical work yet.
 
@@ -321,14 +321,14 @@ in-process teammates; task status can lag. Not for production-critical work yet.
 > class). Everything else in this walkthrough (headless scripts, workflow run, red→green
 > `/goal` cycle) executed for real on this repo.
 
-## Adoption & ROI (slides 37–39) — narration only
+## Adoption & ROI (slides 38–40) — narration only
 
 Org-level content with no repo artifact, by nature. Anchor it to this project's arc:
 **Pilot** = what this demo repo *is* (one project, everything tracked, S1→S5 layers
 accreted honestly); **Rollout** = the `.claude/` layer as the transferable standard —
 clone it into a second repo; **Scale** = the layer becomes an internal plugin. ROI
 metrics (lead time ↓30–50%, cycle time ↓20–40%) are targets to *measure against the
-pilot*, not promises — the anti-pattern list (slide 39) starts with skipping exactly
+pilot*, not promises — the anti-pattern list (slide 40) starts with skipping exactly
 that measurement.
 
 ---

@@ -17,7 +17,11 @@ SECRET_PATTERNS = [
 
 
 def main() -> int:
-    event = json.load(sys.stdin)
+    try:
+        event = json.load(sys.stdin)
+    except json.JSONDecodeError:
+        print("BLOCKED by prompt_guard hook: malformed hook input (failing closed).", file=sys.stderr)
+        return 2  # a security guard fails CLOSED on bad input
     prompt = event.get("prompt", "")
     for pattern, label in SECRET_PATTERNS:
         if re.search(pattern, prompt):

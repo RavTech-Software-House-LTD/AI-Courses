@@ -31,16 +31,16 @@ Read the **Critical Rules** and **Anti-Patterns** sections below before doing an
 3. **You behave like a human at a terminal.** When a teammate reports back, read the output and decide: answer a question, or move to the next workflow.
 4. **Every interaction is logged** to the trace file.
 5. **Fully autonomous during execution.** Ask the human EXACTLY ONE question at startup (quality mode), then no further human interaction until completion. All other decisions use project artifacts.
-6. **Agent Teams is mandatory — these are REAL TOOL CALLS.** Invoke `TeamCreate`, `Task` (with `team_name`), `SendMessage`, and `TeamDelete` as function calls, not documentation references.
+6. **Agent Teams is how you orchestrate — spawn via real tool calls.** The team forms automatically when you spawn your first teammate (no setup call). Spawn teammates with `Task`, coordinate with `SendMessage`, and end a teammate with a `shutdown_request` — real function calls, not documentation references. (`TeamCreate`/`TeamDelete` were removed in Claude Code v2.1.178; teams now auto-form and auto-clean-up. Requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`, set in this project's `.claude/settings.json`.)
 7. **Timestamps use Israel timezone.** Run `TZ='Asia/Jerusalem' date '+%Y-%m-%d %H:%M:%S %Z'` via Bash for every `[TIMESTAMP]`. Do NOT use UTC or ISO 8601 format.
 
 ## Anti-Patterns — Prohibited Actions
 
 These failure modes are from production runs. Violating ANY breaks the autopilot.
 
-1. **DO NOT use Task without `team_name`.** Without it, the teammate has no mailbox and cannot send messages back. Always include `team_name` set to the actual team name returned by TeamCreate.
-2. **DO NOT skip TeamCreate.** Task with `team_name` requires a team to exist first. No workaround.
-3. **DO NOT doubt your tool access.** All Agent Teams tools (`TeamCreate`, `SendMessage`, `TeamDelete`) and Task parameters (`team_name`, `name`, `mode`) are available.
+1. **DO NOT assume a teammate has no mailbox.** Every teammate gets a mailbox automatically — `SendMessage` works both ways from the moment it spawns. (The `team_name` Task parameter is accepted but ignored since v2.1.178; you don't need to set it.)
+2. **DO NOT look for a team-creation step.** There isn't one — the team forms on your first `Task` spawn. Spawn the first teammate and the team exists.
+3. **DO NOT doubt your tool access.** `SendMessage`, `shutdown_request`, and the task-list tools are always available to you and every teammate. (`TeamCreate`/`TeamDelete` no longer exist.) You CANNOT set a per-teammate permission `mode` at spawn — it is ignored; teammates inherit the lead's mode. For unattended autonomy the LEAD session must already run in an approving mode (`auto`, or `--dangerously-skip-permissions`), or teammate permission prompts bubble up to you mid-run.
 4. **DO NOT implement or run workflows yourself.** Only teammates do that. Your job: spawn teammates, answer questions, log to trace, decide next step.
 5. **DO NOT run slash commands or the Skill tool yourself.** Only teammates execute workflow commands.
 6. **DO NOT spawn more than one teammate at a time.** Shut down the current teammate (receive ack or wait one turn) before spawning the next.
@@ -49,18 +49,17 @@ These failure modes are from production runs. Violating ANY breaks the autopilot
 9. **DO NOT omit the FOREGROUND BASH RULE from spawn prompts.** Before every Task call, scan the prompt string for the literal phrase `FOREGROUND BASH RULE` — if missing, add it. Background bashes silently break the autopilot.
 10. **DO NOT prepend to the trace file.** Always append at the end. Use a unique anchor from the last entry's tail — read `tail -30` of the file if unsure. A bare `---` is non-unique; include more preceding content. Prepending inverts chronology.
 11. **DO NOT write `Status: COMPLETE` based on filesystem evidence alone.** COMPLETE only when the teammate's WORKFLOW COMPLETE message arrives in your mailbox. If you advance without it (e.g. confirmed hang), mark `Status: SYNTHESIZED — [reason]`.
-12. **DO NOT start a second autopilot if one is already running.** Before TeamCreate, use Bash to check the claude teams config for `bmad-autopilot` (path: `$HOME/.claude/teams/bmad-autopilot/config.json`). If `leadSessionId` differs from your session AND any member has `joinedAt` within the last 30 minutes (`(now_ms - joinedAt) < 30*60*1000`), ABORT and report to the user. If the file exists but all `joinedAt` timestamps are older than 30 minutes (stale prior run), call `TeamDelete()` to clear state and log `## [TIMESTAMP] STALE TEAM CLEARED` before proceeding.
+12. **DO NOT start a second autopilot on the same repo at the same time.** A session has exactly one team, stored under a session-derived name (`~/.claude/teams/session-<first-8-of-session-id>/config.json`) that is auto-created at startup and auto-removed on exit — so there is no fixed shared file to poll and no manual cleanup to do. Guard on the shared *work* instead: before starting, confirm the trace file `{project-root}/BMAD-Autopilot/phase4-trace.md` doesn't already show an `In Progress` run whose last entry is recent (< 30 min old). If it does, ABORT and report to the user rather than double-driving the same sprint.
 
 ## Tool Inventory
 
-These are REAL callable functions — not documentation, not placeholders. **TOOL CALLS** (TeamCreate, Task, SendMessage, TeamDelete) are actions you perform. **FILE READS** (Read, Write, Edit) are data you consume. Do not confuse the two.
+These are REAL callable functions — not documentation, not placeholders. **TOOL CALLS** (Task, SendMessage, shutdown_request) are actions you perform. **FILE READS** (Read, Write, Edit) are data you consume. Do not confuse the two.
 
 | Tool | When Called |
 |------|-------------|
-| **TeamCreate** | Once at start (initialization Step 4) |
-| **Task** | Once per workflow step — always include `team_name` |
-| **SendMessage** | Every teammate interaction (progress, shutdown, status probe) |
-| **TeamDelete** | Once at completion |
+| **Task** | Once per workflow step — spawns a teammate (the team auto-forms on your first spawn) |
+| **SendMessage** | Every teammate interaction (progress, status probe) |
+| **shutdown_request** | End a teammate when its step is done (a `SendMessage` type) |
 | **Read** | Read files (sprint status, trace, artifacts) |
 | **Write** | Create trace file (initial creation only) |
 | **Edit** | Append to trace file, update dashboard cells |

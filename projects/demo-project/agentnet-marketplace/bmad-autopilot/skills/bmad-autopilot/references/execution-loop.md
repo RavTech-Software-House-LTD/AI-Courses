@@ -151,12 +151,12 @@ For each workflow step, call Task with these EXACT parameters:
 ```
 Task:
   subagent_type: "general-purpose"
-  team_name: [actual team name from TeamCreate]
   name: "workflow-executor"
-  mode: "bypassPermissions"
   max_turns: 200
   prompt: [use the template below]
 ```
+
+No `team_name` (accepted but ignored since v2.1.178 — the team already exists from your first spawn). No per-teammate `mode`: it is ignored at spawn, and teammates inherit the lead's permission mode — so for unattended autonomy the LEAD session must run in an approving mode (`auto`, or `--dangerously-skip-permissions`).
 
 **Teammate prompt template:**
 
@@ -168,13 +168,8 @@ STORY: [story-id]
 LEAD: [lead-name]
 
 EXECUTE THE WORKFLOW:
-1. Read the command file at: {project-root}/.claude/skills/[command-file-name]/SKILL.md
-2. Follow the <steps> instructions inside that file exactly:
-   - Load {project-root}/_bmad/core/tasks/workflow.xml
-   - Read its entire contents
-   - Pass the workflow-config yaml path from the command file
-   - Follow workflow.xml instructions to execute the workflow
-   - Save outputs after each section
+1. Read the command file at: {project-root}/[command-file] (the full path from the Skill Name Reference table, e.g. `.claude/skills/bmad-create-story/SKILL.md`).
+2. Follow that SKILL.md's own numbered <step>/<action> instructions exactly. Each installed BMAD v6.9 skill is self-contained — it carries its own steps and a `## Execution` section; there is NO central engine file to load. Save outputs after each section.
 
 AUTONOMY MODE:
 You are fully autonomous. Do NOT ask questions — make decisions using project artifacts
@@ -247,7 +242,7 @@ When you receive a shutdown request, approve it immediately.
 - `[lead-name]` → your agent name from team config
 - `[step-name]` → current step (e.g., "create-story", "dev-story")
 - `[story-id]` → current story identifier
-- `[command-file-name]` → look up in the Skill Name Reference table
+- `[command-file]` → the full path from the Command File column of the Skill Name Reference table (e.g. `.claude/skills/bmad-create-story/SKILL.md`)
 - `[ADDITIONAL CONTEXT]` → story details, code review findings, architecture ref, and KNOWN-GOTCHAS block (read registry from trace before each Task call, inject verbatim)
 
 ---
@@ -500,7 +495,7 @@ When ALL epics are complete:
 [One line per open/in-progress item from Step 1: `- {action} — {status} (epic {epic}, owner: {owner})`. Write "none" if there are no open items.]
 ```
 
-3. Call `TeamDelete()` to clean up the team. If it fails, log the error but still report completion.
+3. No cleanup call is needed — the team's shared directories are removed automatically when the session ends (v2.1.178+). Just confirm every teammate has been shut down.
 
 4. Report that Phase 4 autonomous execution is complete — and surface the **Open Action Items** list so the retrospective follow-ups aren't buried in sprint-status.yaml.
 
@@ -512,7 +507,7 @@ When ALL epics are complete:
 |------|-------------|------|-------|
 | epic-test-design | `.claude/skills/bmad-testarch-test-design/SKILL.md` | TEA only | Runs once per epic before first story. Teammate must operate in **Epic-Level mode**. Pass current `epic-key` in ADDITIONAL CONTEXT. |
 | create-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | |
-| validate-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | Teammate must pass "validate" as argument |
+| validate-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | Validate the just-created story file (its path is in ADDITIONAL CONTEXT). Run create-story's final validation checklist against THAT file — instruct the teammate NOT to auto-discover or regenerate a story (create-story otherwise picks the next backlog story). |
 | testarch-atdd | `.claude/skills/bmad-testarch-atdd/SKILL.md` | TEA only | |
 | dev-story | `.claude/skills/bmad-dev-story/SKILL.md` | Both | |
 | code-review | `.claude/skills/bmad-code-review/SKILL.md` | Both | |

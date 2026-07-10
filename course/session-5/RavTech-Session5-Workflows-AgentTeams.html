@@ -661,7 +661,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <p class="callout" style="border-color:var(--cyan);margin-top:30px;max-width:1000px;margin-left:auto;margin-right:auto"><span style="font-size:18px;color:#eaf3ff;font-weight:600">General pattern: <b>any event source → trigger Claude Code via headless mode</b>. This is how it joins the team's event-driven nervous system.</span></p>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · GitHub Actions</span></div>
-      <div class="notes-src">לא רק GitHub. הדפוס הכללי: <b>כל מקור אירוע → מפעיל את Claude Code דרך headless</b>. מקורות אירוע: <b>Slack</b> — טריגר <b>מובנה</b> (מתייגים @Claude ב-Slack ומקבלים PR, דף /en/slack; יש גם Channels — Telegram/Discord/webhooks — שדוחפים אירועים לסשן); <b>Issue tracker</b> — דרך webhook (תיקון: Linear <b>אינו</b> טריגר מובנה — הוא רק מחבר MCP; הניסוח הנכון: issue חדש → webhook → headless); <b>Webhooks</b> — כל אירוע מותאם. כולם מפעילים <code>claude -p "..."</code>, וה<b>פעולה</b> חוזרת: PR, תשובה, תיוג. כך Claude Code מתחבר ל<b>מערכת העצבים מבוססת-האירועים</b> של הצוות — הוא לא מחכה שתפנו אליו, הוא מגיב לזרימת העבודה הקיימת. זה ה-primitive של headless שראינו, עכשיו מחובר לעולם האמיתי.</div>
+      <div class="notes-src">לא רק GitHub. הדפוס הכללי: <b>כל מקור אירוע → מפעיל את Claude Code דרך headless</b>. מקורות אירוע: <b>Slack</b> — טריגר <b>מובנה</b> (מתייגים @Claude ב-Slack ומקבלים PR, דף /en/slack; יש גם Channels — Telegram/Discord/webhooks — שדוחפים אירועים לסשן); <b>Issue tracker</b> — דרך webhook (תיקון: Linear <b>אינו</b> טריגר מובנה — הוא רק מחבר MCP; הניסוח הנכון: issue חדש → webhook → headless); <b>Webhooks</b> — כל אירוע מותאם. רובם מפעילים <code>claude -p "..."</code>, וה<b>פעולה</b> חוזרת: PR, תשובה, תיוג. כך Claude Code מתחבר ל<b>מערכת העצבים מבוססת-האירועים</b> של הצוות — הוא לא מחכה שתפנו אליו, הוא מגיב לזרימת העבודה הקיימת. זה ה-primitive של headless שראינו, עכשיו מחובר לעולם האמיתי. (דיוק: הטריגר המובנה של Slack מנתב לסשן ענן של Claude, לא בהכרח <code>claude -p</code> מקומי.)</div>
     </section>
 
     <!-- 18 · MULTI-MODEL ORCHESTRATION IN CI -->
@@ -973,7 +973,32 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">הארכיטקטורה של צוות סוכנים. בראש: <b>Lead Agent</b> (הסשן הראשי; כל מודל, כאן Opus 4.8) — מקבל את הפרומפט ומתזמר. מתחתיו <b>Teammates</b> — כל אחד <b>סשן Claude Code עצמאי</b> עם חלון הקשר משלו, ואפשר לתת לכל אחד תחום (Backend, Frontend, QA). המצע המשותף: <b>רשימת משימות משותפת</b> (ב-<code>~/.claude/tasks/</code>) ו-<b>Mailbox</b> — הודעות ישירות בין סוכנים דרך הכלי <code>SendMessage</code>, במסירה אוטומטית. הנקודה: ה-Lead <b>מאציל</b>, אבל ה-Teammates <b>מתקשרים ישירות ביניהם</b> — עמית-לעמית. (תיקנתי: התיאום הוא רשימת משימות + Mailbox תחת <code>~/.claude/</code>, <b>לא</b> קבצי <code>TASKS.md</code>/<code>.messages/</code> בריפו.)</div>
     </section>
 
-    <!-- 31 · COORDINATION MECHANISMS -->
+    <!-- 31 · SUBAGENTS VS TEAMMATES -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Subagents vs teammates</h2>
+      <div class="s-body">
+        <table class="tbl">
+          <thead><tr><th style="width:15%"></th><th style="width:41%">Subagent</th><th>Teammate</th></tr></thead>
+          <tbody>
+            <tr><td>Lifecycle</td><td>Per-task — spawns, works, returns, gone</td><td>Persistent session — takes more work until shut down</td></tr>
+            <tr><td>Result</td><td>Final output <b>returns to the caller</b>, summarized</td><td><b>Nothing returns</b> — reports via <code>SendMessage</code>; the lead synthesizes</td></tr>
+            <tr><td>Peers</td><td>Reports only to its spawner</td><td>Teammates message each other directly</td></tr>
+            <tr><td>Coordination</td><td>The main agent manages all the work</td><td>Shared task list — self-claimed, file-locked</td></tr>
+            <tr><td>Cost</td><td class="ok">Lower — a summary rejoins one context</td><td class="mid">Higher — each is a full independent session</td></tr>
+          </tbody>
+        </table>
+        <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+          <div class="card fragment"><div class="h" style="font-size:15px">🎭 One <code>.md</code>, two modes</div><p style="font-size:13.5px">The same <code>.claude/agents/*.md</code> runs as either — "spawn a teammate using the <code>billing-dev</code> agent type". <code>tools</code> + <code>model</code> are honored in both.</p></div>
+          <div class="card fragment"><div class="h" style="font-size:15px">📝 Body semantics differ</div><p style="font-size:13.5px">Subagent: the body <b>is</b> its system prompt. Teammate: body is <b>appended</b> to the teammate prompt; <code>skills:</code> / <code>mcpServers:</code> frontmatter is ignored.</p></div>
+        </div>
+        <p class="callout" style="border-color:var(--cyan);margin-top:16px"><span style="font-size:17px;color:var(--navy);font-weight:600">Only the <b>result</b> matters → subagent. Needs <b>discussion or a shared work queue</b> → teammates.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">אותו קובץ הגדרה — זמן-ריצה שונה לגמרי. <b>Subagent</b> = קריאת פונקציה: נוצר למשימה, עובד בחלון הקשר משלו, <b>מחזיר תקציר למי שקרא לו</b> ונעלם; מדבר רק עם המפעיל שלו. <b>Teammate</b> = סשן מלא ומתמשך: <b>שום דבר לא "חוזר"</b> — הוא מדווח ב-<code>SendMessage</code>, תופס משימות מהרשימה המשותפת (file-locked), ומדבר ישירות עם עמיתיו; ועולה יותר — כל teammate הוא סשן עצמאי מלא. הנקודה המעשית: <b>אותו <code>.claude/agents/*.md</code> רץ בשני המצבים</b> — מבקשים "spawn a teammate using the billing-dev agent type"; <code>tools</code> ו-<code>model</code> מכובדים בשניהם, אבל סמנטיקת ה-body שונה: ב-subagent ה-body הוא ה-system prompt; ב-teammate הוא <b>מצורף</b> לפרומפט הצוותי, ו-<code>skills:</code>/<code>mcpServers:</code> שב-frontmatter לא חלים (teammate טוען אותם מהגדרות הפרויקט, כמו סשן רגיל). כלל האצבע: רק ה<b>תוצאה</b> חשובה → subagent; צריך <b>דיון או תור עבודה משותף</b> → team. (מקור: docs/agent-teams — "Compare with subagents" ו-"Use subagent definitions for teammates".)</div>
+    </section>
+
+    <!-- 32 · COORDINATION MECHANISMS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Coordination mechanisms</h2>
@@ -990,7 +1015,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">מנגנוני התיאום (מתוקנים לפי הדוקומנטציה). <b>רשימת משימות משותפת</b>: פריטים במצבים pending/in-progress/completed + תלויות; ה-Lead מקצה וה-Teammates <b>תופסים בעצמם</b>. <b>Mailbox</b>: סוכנים שולחים הודעות זה לזה <b>לפי שם</b> דרך הכלי <code>SendMessage</code> — מסירה אוטומטית, בלי polling. <b>סשנים עצמאיים</b>: לכל teammate חלון הקשר משלו; הם <b>לא</b> מבודדים ב-worktrees, אז חלקו קבצים כך שכל אחד יחזיק סט אחר. <b>תפיסת משימות</b>: file locking מונע מרוץ כששניים תופסים אותה משימה. המסר: <b>רשימת משימות + Mailbox</b> — ה-Lead מאציל, וה-Teammates תופסים ומדברים עמית-לעמית. (תיקנתי: לא <code>TASKS.md</code>/<code>.locks/</code>/<code>.messages/</code> — אלה שמות שהומצאו.)</div>
     </section>
 
-    <!-- 32 · MULTI-AGENT PATTERNS -->
+    <!-- 33 · MULTI-AGENT PATTERNS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Multi-agent patterns</h2>
@@ -1010,7 +1035,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">ארבעה דפוסים רב-סוכניים. <b>התמחות</b> — תפקידים שונים במקביל (Backend+Frontend+QA); הכי נפוץ להתחיל ממנו. <b>הצבעה/דיבייט</b> — להחלטות קשות: 3 סוכנים מציעים, ה-Lead בוחר את הטוב; עדיין טריטוריית מחקר. <b>Pipeline</b> — שלבים סדרתיים (Spec → Plan → Code → Review). <b>נחיל (Swarm)</b> — הרבה קטנים במקביל, כמו N סוכנים שבונים קומפיילר. ההמלצה: התחילו מ<b>התמחות</b> — הכי אינטואיטיבי ובטוח. הצבעה נשמעת מגניב אבל עדיין לא בשל לפרודקשן.</div>
     </section>
 
-    <!-- 33 · AGENT TEAM SETUP -->
+    <!-- 34 · AGENT TEAM SETUP -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Agent team setup</h2>
@@ -1022,12 +1047,12 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
               <span class="nm">Claude</span><span class="cwin-pill">Opus 4.8 ▾</span>
             </div>
             <div class="cwin-body"><div class="cwin-field">
-              <div class="mono cwin-prompt">&gt; Start an agent team with:
-  - Lead (Opus)
-  - Backend specialist (Sonnet, src/api/)
-  - Frontend specialist (Sonnet, src/web/)
-  - QA specialist (Sonnet, tests/)
-  Implement: session-timeout warning banner.</div>
+              <div class="mono cwin-prompt">&gt; Spawn an agent team: one teammate using the
+  billing-dev agent type, one api-dev, one qa-tester.
+  Task — expired tokens must return proper HTTP 401s.
+  src/auth.py, src/db.py, src/main.py are mine —
+  message me instead of editing them. Require plan
+  approval for billing-dev before it edits anything.</div>
               <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span>
                 <span class="cwin-send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
             </div></div>
@@ -1042,10 +1067,10 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
-      <div class="notes-src">איך מקימים צוות סוכנים? שני חלקים. קודם מפעילים את משתנה הסביבה <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> (ב-<code>settings.json</code> תחת <code>"env"</code>). ואז — פשוט <b>מתארים בשפה טבעית</b>: "התחל צוות עם Lead (Opus), מומחה Backend (Sonnet, src/api/), Frontend (src/web/), QA (tests/), ומַמֵש: באנר אזהרה על timeout של session". Claude <b>מקצה את הצוות</b> (מ-v2.1.178 בלי שלב TeamCreate). ההקמה <b>קלה במכוון</b> — מתארים ו-Claude בונה. שימו לב: התיאור בצ'אט הוא פרומפט אמיתי (חלון clay), וההפעלה ב-env היא קונפיג (פאנל כהה). (תיקנתי את הדגל.)</div>
+      <div class="notes-src">איך מקימים צוות סוכנים? שני חלקים. קודם מפעילים את משתנה הסביבה <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> (ב-<code>settings.json</code> תחת <code>"env"</code>). ואז — פשוט <b>מתארים בשפה טבעית</b>. שימו לב מה הפרומפט הזה עושה: הוא מאייש את הצוות מ<b>הגדרות הסוכנים של הפרויקט</b> ("using the billing-dev agent type" — <code>.claude/agents/</code> של פרויקט הדמו: billing-dev, api-dev, qa-tester — שקופית "Subagents vs teammates": אותו md, שני מצבים); נותן משימה אמיתית (401 על טוקן פג); משאיר את הקבצים המשותפים בבעלות ה-Lead ("message me instead of editing them" — חוזה הבעלות שמונע התנגשויות); ודורש <b>plan approval</b> ל-billing-dev — השער שנפגוש בשקופית ה-HITL. Claude <b>מקצה את הצוות</b> (מ-v2.1.178 בלי שלב TeamCreate). ההקמה <b>קלה במכוון</b>. שימו לב: התיאור בצ'אט הוא פרומפט אמיתי (חלון clay), וההפעלה ב-env היא קונפיג (פאנל כהה). זה אותו פרומפט שמורץ בדמו החי (SESSION5-WALKTHROUGH). (תיקנתי את הדגל.)</div>
     </section>
 
-    <!-- 34 · RISKS & WHEN NOT TO USE -->
+    <!-- 35 · RISKS & WHEN NOT TO USE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Risks &amp; when NOT to use</h2>
@@ -1071,7 +1096,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">סיכונים ומתי <b>לא</b> להשתמש. ארבעה סיכונים: <b>תיאום-יתר</b> — סוכנים מאטים כשהם מתאמים יותר מדי; <b>churn</b> — סוכנים חלוקים, מתנדנדים בין גישות; <b>קונפליקטים</b> — locks עוזרים אבל merge conflicts עדיין אפשריים; <b>לולאות אינסופיות</b> — מתגי הרג הם חובה. מתי <b>לא</b>: משימה ליניארית פשוטה → <code>/goal</code>; מקבילי מובנה → Workflow; קריטי-לפרודקשן → עדיין ניסיוני מדי. המסר: Agent Teams הוא הכלי הכי חזק אבל גם הכי לא-בשל. אל תשלפו אותו כשכלי פשוט יותר יעשה את העבודה בבטחה.</div>
     </section>
 
-    <!-- 35 · CASE STUDY — 16-AGENT C COMPILER -->
+    <!-- 36 · CASE STUDY — 16-AGENT C COMPILER -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Case study — competing hypotheses</h2>
@@ -1091,7 +1116,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">מקרה בוחן <b>מתועד</b> — היפותזות מתחרות. באג שהשורש שלו לא ברור: מפעילים <b>5 teammates</b>, כל אחד חוקר היפותזה אחרת, ו<b>מדברים ביניהם כדי להפריך</b> את התיאוריות של האחרים — כמו דיבייט מדעי. שלוש נקודות: 5 חוקרים במקביל, אחד לכל היפותזה; <b>debate</b> — הודעות עמית-לעמית, כל אחד מנסה להפריך את האחרים; והתיאוריה ש<b>שורדת</b> הרבה יותר סבירה להיות השורש האמיתי. הלקח: חקירה אדוורסרית מקבילית מנצחת סוכן בודד שמוצא תשובה סבירה ונעצר (הטיית עיגון). <b>הבהרה</b>: החלפתי את "קומפיילר C עם 16 סוכנים / 3 שבועות" (לא ניתן לאימות) בדוגמה <b>המתועדת רשמית</b> הזו.</div>
     </section>
 
-    <!-- 36 · HUMAN-IN-THE-LOOP CHECKPOINTS -->
+    <!-- 37 · HUMAN-IN-THE-LOOP CHECKPOINTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
       <h2 class="s-title">Human-in-the-loop checkpoints</h2>
@@ -1107,7 +1132,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">נקודות ביקורת אנושיות. שלושה סוגים: <b>דפוסים</b> — סיכום מה-Lead כל N דקות, הסלמה בקונפליקט, צ'ק-אין יומי. <b>כלים</b> — hooks ייעודיים לצוות: <code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> (יציאה בקוד 2 = משוב שמחזיר את הסוכן לעבודה), פאנל הסוכנים לעצירה/הכוונה, ושער אישור-תוכנית ל-teammate. <b>תרבותי</b> — סקירה שבועית של PRs שהצוות ייצר; "סמוך, אבל אמת". האנלוגיה המנחה: <b>התייחסו לצוותי סוכנים כמו למהנדסים ג'וניורים</b> — צ'ק-אינים תכופים בהתחלה, ופחות תכופים ככל שהביטחון גדל. אתם לא זונחים אותם לגמרי, אבל גם לא עומדים מעליהם כל שנייה. זה מאזן שמתכייל עם הזמן והניסיון.</div>
     </section>
 
-    <!-- 37 · PILOT → ROLLOUT → SCALE -->
+    <!-- 38 · PILOT → ROLLOUT → SCALE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
       <h2 class="s-title">Pilot → Rollout → Scale</h2>
@@ -1135,7 +1160,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">איך מאמצים את זה בארגון — שלושה שלבים. <b>Pilot</b> (1–3 חודשים): champion אחד + 2 מפתחים, פרויקט בודד, מודדים הכל, מכיילים ROI. <b>Rollout</b> (3–6 חודשים): צוות אחד מקצה-לקצה, כמה פרויקטים, סטנדרטים מתגבשים, הספקנים משתכנעים. <b>Scale</b> (6+ חודשים): סטנדרטים ארגוניים, פלאגין פנימי, הדרכות אימוץ, ממשל עלויות. מצב הכישלון הקלאסי: <b>לדלג על ה-Pilot</b> → סטנדרטיזציה מוקדמת מדי → backlash. סבלנות משתלמת. אל תכפו על כל הארגון לפני שהוכחתם ערך על קבוצה קטנה.</div>
     </section>
 
-    <!-- 38 · ROI MEASUREMENT -->
+    <!-- 39 · ROI MEASUREMENT -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
       <h2 class="s-title">ROI measurement</h2>
@@ -1156,7 +1181,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">איך מודדים ROI. מדדים כמותיים: <b>Lead time</b> (issue → PR merged) — יעד ירידה של 30–50%; <b>Cycle time</b> (PR פתוח → מוזג) — 20–40%; <b>שיעור פגמים</b> (באגים ל-KLOC) — לשמור או לשפר; <b>עלות לפיצ'ר</b> (הוצאת Claude / פיצ'רים) — לעקוב; <b>שביעות רצון מפתחים</b> — סקר רבעוני. אבל אל תשכחו את ה<b>ערך הנסתר</b>: הפחתת עומס קוגניטיבי, מהירות onboarding, קודיפיקציה של ידע. <b>עקבו אחרי שניהם</b> — כמותי ואיכותי — שניהם חשובים לאימוץ בר-קיימא. בלי מספרים אי אפשר להצדיק את ההשקעה לאורך זמן.</div>
     </section>
 
-    <!-- 39 · ADOPTION ANTI-PATTERNS -->
+    <!-- 40 · ADOPTION ANTI-PATTERNS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
       <h2 class="s-title">Adoption anti-patterns</h2>
@@ -1174,7 +1199,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">אנטי-דפוסים באימוץ — שישה מלכודות. <b>לכפות לפני Pilot</b> → backlash, איבוד אמון. <b>להתעלם מעלות</b> → חשבונות מפתיעים הורגים התלהבות. <b>בלי champions פנימיים</b> → האימוץ נתקע ב"ניסיתי פעם אחת". <b>בלי קודיפיקציה</b> → כל מפתח ממציא את הגלגל מחדש. <b>הייפ בלי רתמה</b> → Auto Mode בלי hooks = תקריות פרודקשן. <b>לדלג על מדידת ROI</b> → אי אפשר לקיים השקעה בלי ראיות. שימו לב איך אלו הם ה<b>היפוך</b> של השלבים והמדדים שדיברנו עליהם — כל אנטי-דפוס הוא כשל בעיקרון שכבר למדנו.</div>
     </section>
 
-    <!-- 40 · LIVE DEMO -->
+    <!-- 41 · LIVE DEMO -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Live Demo</span></div>
       <h2 class="s-title">All four paradigms <span style="font-size:20px;color:#8ba7c9;font-weight:600">· ~35 min</span></h2>
@@ -1192,7 +1217,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">הדמו החי — כ-35 דקות על כל ארבע הפרדיגמות. (1) <code>/goal</code> למשימה אסינכרונית ארוכה, ומראים את ההתראה מגיעה — 5 דקות. (2) <code>/loop</code> שמסקר סטטוס deploy — 3 דקות. (3) GitHub Action שמגיב ל-<code>@claude</code> mention — 5 דקות. (4) <b>בונים Dynamic Workflow</b> — מקבילי + retry + תקציב — 12 דקות, הלב של הדמו. (5) <b>Agent Team</b> — 3 מומחים מממשים פיצ'ר — 8 דקות. (6) <b>השוואת עלויות</b> על כל ה-4 — 2 דקות. מטרת הדמו: לראות במו-עיניים את ההבדל בין הפרדיגמות ואת שיקולי העלות. הכינו את הסביבה מראש כדי לא לבזבז זמן.</div>
     </section>
 
-    <!-- 41 · KEY TAKEAWAYS -->
+    <!-- 42 · KEY TAKEAWAYS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Today's key takeaways</h2>
@@ -1210,7 +1235,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">שש נקודות המפתח של היום. (1) <code>/goal</code> — "הגדר ושכח" לעבודה שניתן להשלים. (2) <code>/loop</code> — ניטור מתמשך; שלבו עם <code>/goal</code> לדפוסי תגובה. (3) <b>GitHub Actions</b> — Claude כחבר צוות ב-CI. (4) <b>Dynamic Workflows</b> — תזמור מקבילי שניתן לתכנות; הפיצ'ר הבולט של 2026. (5) <b>Agent Teams</b> — ניסיוני אבל חזק; התייחסו כמו לג'וניורים. (6) <b>אימוץ</b> — pilot → rollout → scale, מדדו ROI, קודפו לקחים. אם לוקחים דבר אחד: יש עכשיו <b>ספקטרום</b> של כלים אוטונומיים, מהפשוט למורכב — בחרו את הכי פשוט שעושה את העבודה.</div>
     </section>
 
-    <!-- 42 · COURSE SYNTHESIS — 5-SESSION ARC -->
+    <!-- 43 · COURSE SYNTHESIS — 5-SESSION ARC -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Course synthesis — the 5-session arc</h2>
@@ -1228,7 +1253,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">סינתזה של כל הקורס — הקשת בת 5 המפגשים. <b>מפגש 1: הקשר</b> (התקנה, תכנון, CLAUDE.md, Graphify). <b>מפגש 2: מפרטים</b> (SDD, BMAD, לולאת הקומפאונדינג). <b>מפגש 3: כלים</b> (MCP, Skills, Plugins). <b>מפגש 4: רתמה</b> (hooks, modes, ממשל). <b>מפגש 5: קנה מידה</b> (workflows, agent teams, אימוץ). המסר המכונן: <b>כל מפגש מוסיף שכבה</b>, ובלי השכבות המוקדמות — המאוחרות <b>מסוכנות</b>. אי אפשר להריץ Agent Teams בלי רתמה; אי אפשר רתמה בלי הקשר. שמונה הרמות אינן ניתנות לדילוג. זה הרעיון שחוזר לאורך כל הקורס.</div>
     </section>
 
-    <!-- 43 · FINAL HOMEWORK -->
+    <!-- 44 · FINAL HOMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
       <h2 class="s-title">Final homework — the capstone</h2>
@@ -1252,7 +1277,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">שיעורי הבית הסופיים — ה-capstone. שש משימות: (1) להריץ <code>/goal</code> אמיתי על משימת פרויקט ולתעד. (2) לכתוב <b>Dynamic Workflow</b> למשימה מקבילית אמיתית בסטאק שלכם. (3) להקים את Claude Code <b>ב-CI</b> על ריפו אחד לפחות. (4) להריץ <b>Agent Team</b> על פיצ'ר קטן ולתעד דפוסי תיאום. (5) לנסח <b>תוכנית אימוץ</b> בת 2 עמודים: היקף pilot, קריטריוני הצלחה, לוח זמנים. (6) להגיש סיכום סופי + הארטיפקטים. זמן משוער: 6–8 שעות. זה ה-<b>capstone</b> — ליישם את כל 8 הרמות על עבודה אמיתית, ואז להביא את תוכנית האימוץ לצוות שלכם. זה לא תרגיל — זו התחלה של שינוי אמיתי בארגון.</div>
     </section>
 
-    <!-- 44 · COURSE COMPLETE — CLOSING -->
+    <!-- 45 · COURSE COMPLETE — CLOSING -->
     <section class="slide section">
       <div class="s-body" style="align-items:center;text-align:center">
         <span class="pill" style="margin:0 auto">Course complete 🎓</span>

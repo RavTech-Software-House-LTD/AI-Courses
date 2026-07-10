@@ -690,7 +690,7 @@ When reviewing a PR, follow this process:
       <h2 class="s-title">How Skills get loaded</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 34px">
-          <div class="nrow"><span class="num">1</span><div class="nt">Session starts<span class="sub">every Skill's name + <b>description</b> loads into context — all of them</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt">Session starts<span class="sub">every Skill's name loads — always; its <b>description</b> too, up to a ~1% budget</span></div></div>
           <div class="nrow"><span class="num">2</span><div class="nt">User prompt arrives<span class="sub">"review this PR for security issues"</span></div></div>
           <div class="nrow"><span class="num">3</span><div class="nt">Claude picks by <b>description</b><span class="sub">no similarity ranking — the model reads them and chooses (or none)</span></div></div>
           <div class="nrow"><span class="num">4</span><div class="nt">Only the chosen skill's <b>body</b> loads<span class="sub">then stays in context for the rest of the session</span></div></div>
@@ -701,7 +701,7 @@ When reviewing a PR, follow this process:
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
-      <div class="notes-src">איך הטעינה באמת עובדת (תיקון מהמקור: <b>אין</b> דירוג similarity). בתחילת הסשן, <b>כל</b> התיאורים של כל ה-skills נטענים להקשר — תמיד. כשמגיע פרומפט, קלוד עצמו קורא את התיאורים ובוחר skill מתאים — או אף אחד. רק אז נטען ה-body של ה-skill <b>הנבחר בלבד</b>, והוא נשאר בהקשר עד סוף הסשן. המסקנה המעשית זהה: <b>שדה ה-description הוא הכל</b> — הוא מה שקלוד רואה כשהוא מחליט. תיאור מעורפל = ה-skill אף פעם לא נבחר = השקעה מבוזבזת. זה מוביל ישר לשקופית הבאה.</div>
+      <div class="notes-src">איך הטעינה באמת עובדת (תיקון מהמקור: <b>אין</b> דירוג similarity). בתחילת הסשן, השמות של כל ה-skills נטענים תמיד, והתיאורים עד תקציב של כ-1% מחלון ההקשר. כשמגיע פרומפט, קלוד עצמו קורא את התיאורים ובוחר skill מתאים — או אף אחד. רק אז נטען ה-body של ה-skill <b>הנבחר בלבד</b>, והוא נשאר בהקשר עד סוף הסשן. המסקנה המעשית זהה: <b>שדה ה-description הוא הכל</b> — הוא מה שקלוד רואה כשהוא מחליט. תיאור מעורפל = ה-skill אף פעם לא נבחר = השקעה מבוזבזת. זה מוביל ישר לשקופית הבאה.</div>
     </section>
 
     <!-- 19 · WRITING EFFECTIVE DESCRIPTIONS -->
@@ -738,10 +738,10 @@ When reviewing a PR, follow this process:
             <div class="lbl" style="color:#f0cfca">100 skills × ~2,000 tokens<br>impossible to always-load</div>
           </div>
         </div>
-        <div class="callout" style="margin-top:20px">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: descriptions are capped at <b>1,536 chars</b>, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</div>
+        <div class="callout" style="margin-top:20px">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: the description + when-to-use text is capped at <b>1,536 chars</b> combined, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
-      <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. המספרים להמחשה; במסמכים הרשמיים: תיאור נחתך ב-<b>1,536 תווים</b>, תקציב הרשימה ≈<b>1% מחלון ההקשר</b>, ו-<code>/doctor</code> מראה את העלות בפועל. (מקור: <code>docs/claude-code.md:60</code>.)</div>
+      <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. המספרים להמחשה; במסמכים הרשמיים: התיאור (יחד עם טקסט when-to-use) נחתך ב-<b>1,536 תווים</b> יחד, תקציב הרשימה ≈<b>1% מחלון ההקשר</b>, ו-<code>/doctor</code> מראה את העלות בפועל. (מקור: <code>docs/claude-code.md:60</code>.)</div>
     </section>
 
     <!-- 21 · AUTHORING A SKILL -->
@@ -951,11 +951,11 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
           <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">1</div><div class="lbl" style="color:#bcd0e8">direct MCP server<br>(Context7)</div><div class="sub" style="color:#7c93b5">MCPs you starve, not feast</div></div>
           <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#ff7a00,#ffb060);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">CLI</div><div class="lbl" style="color:#bcd0e8">browser automation<br>(Playwright, not an MCP)</div><div class="sub" style="color:#7c93b5">some tools stay off-protocol</div></div>
         </div>
-        <div class="callout" style="margin-top:20px"><b>Why 20 plugins but only 1 MCP?</b> A plugin ships skills/commands that load on demand — nearly free. But <b>every MCP tool sits in the agent's tool list all session</b>, crowding its attention. So you add plugins freely and <b>ration MCP servers hard</b>.</div>
+        <div class="callout" style="margin-top:20px"><b>Why 20 plugins but only 1 MCP?</b> A plugin ships skills/commands that load on demand — nearly free. But <b>every MCP tool's name sits in the agent's tool list all session</b> (schemas load on demand), crowding its attention. So you add plugins freely and <b>ration MCP servers hard</b>.</div>
         <div class="callout" style="margin-top:12px;background:rgba(255,122,0,.08)"><b>The lesson:</b> a mature setup isn't "install everything" — it's a deliberately small MCP footprint plus a handful of plugins that earn their place. Prefer Anthropic's official directory; audit community plugins — each runs with your agent's tools.</div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
-      <div class="notes-src">במקום לנחש כמה plugins יש בעולם (אין ספירה רשמית), בואו נסתכל על <b>setup אמיתי ובוגר</b> אחד. המספרים: <b>20 plugins</b> פעילים (מ-7 marketplaces), אבל רק <b>שרת MCP אחד</b> ישיר (Context7), ואוטומציית דפדפן נשארת <b>CLI בלבד</b> (Playwright) — במכוון לא MCP. למה הפער? plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות, ומקצצים MCP באגרסיביות. המסר: setup בוגר הוא לא "התקן הכל" — הוא <b>טביעת-רגל קטנה של MCP</b> ועוד חופן plugins שמצדיקים את מקומם. (זהו setup אמיתי אחד — לא ממוצע; מובא אנונימית.)</div>
+      <div class="notes-src">במקום לנחש כמה plugins יש בעולם (אין ספירה רשמית), בואו נסתכל על <b>setup אמיתי ובוגר</b> אחד. המספרים: <b>20 plugins</b> פעילים (מ-7 marketplaces), אבל רק <b>שרת MCP אחד</b> ישיר (Context7), ואוטומציית דפדפן נשארת <b>CLI בלבד</b> (Playwright) — במכוון לא MCP. למה הפער? plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>השם של כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> (הסכמות נטענות לפי דרישה) ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות, ומקצצים MCP באגרסיביות. המסר: setup בוגר הוא לא "התקן הכל" — הוא <b>טביעת-רגל קטנה של MCP</b> ועוד חופן plugins שמצדיקים את מקומם. (זהו setup אמיתי אחד — לא ממוצע; מובא אנונימית.)</div>
     </section>
 
     <!-- 29 · BUILDING AN INTERNAL TEAM PLUGIN -->

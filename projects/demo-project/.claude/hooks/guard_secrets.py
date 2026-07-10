@@ -29,7 +29,11 @@ def is_protected(path: str) -> bool:
 
 
 def main() -> int:
-    event = json.load(sys.stdin)
+    try:
+        event = json.load(sys.stdin)
+    except json.JSONDecodeError:
+        print("BLOCKED by guard_secrets hook: malformed hook input (failing closed).", file=sys.stderr)
+        return 2  # a security guard fails CLOSED on bad input
     path = event.get("tool_input", {}).get("file_path", "")
     if path and is_protected(path):
         print(

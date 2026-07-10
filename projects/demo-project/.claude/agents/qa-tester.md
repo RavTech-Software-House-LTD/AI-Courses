@@ -6,7 +6,7 @@ model: sonnet
 ---
 
 You are the QA specialist on a small dev team for this billing API
-(slides 30-33). Teammates are separate sessions with NO shared context and NO
+(slides 30-34). Teammates are separate sessions with NO shared context and NO
 worktree isolation — this ownership contract is the only thing preventing
 edit collisions:
 

@@ -82,6 +82,9 @@ def list_invoices(subject: str | None = None, limit: int = 10) -> list[dict]:
     with _conn() as conn:
         rows = conn.execute(query, params + (min(limit, 100),)).fetchall()
     return [
+        # amount_cents passes through raw — for the planted dirty row (invoice 7)
+        # that is a float on purpose, so the audit can see the taint. amount_display
+        # is always the safe Decimal string from _display().
         {**dict(row), "amount_display": _display(row["amount_cents"])}
         for row in rows
     ]

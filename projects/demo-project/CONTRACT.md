@@ -27,8 +27,9 @@ wish, not a policy.
 | Action | Enforcer |
 | --- | --- |
 | Read or write `.env` / `secrets/**` | `permissions.deny` (read) + `guard_secrets.py` (write) |
-| Raw DML against `billing.db` (`DELETE`/`UPDATE`/`INSERT`/`DROP`/`ALTER`) | `guard_bash.py` → exit 2 |
-| `rm -rf`, piping curl into a shell, appending to `.env` | `permissions.deny` + `guard_bash.py` (defense in depth) |
+| `sqlite3`-CLI DML against `billing.db` (`DELETE`/`UPDATE`/`INSERT`/`DROP`/`ALTER`) | `guard_bash.py` → exit 2 (matches the `sqlite3` CLI form; DML via another client relies on the `ask`-tier + review) |
+| `rm -rf` | `permissions.deny` + `guard_bash.py` (defense in depth — two layers) |
+| Piping curl into a shell, appending to `.env` | `guard_bash.py` → exit 2 (single hook — no separate `deny` rule) |
 | Edit `.claude/settings.json` (its own permissions) | `guard_secrets.py` → `permissionDecision: deny` |
 | Paste live-looking secrets into the conversation | `prompt_guard.py` → exit 2 (prompt erased) |
 

@@ -159,23 +159,12 @@ Identify: the current epic, all stories in the sprint, and which story to work o
 
 **On resume:** check if the dashboard exists. If missing, create it as above. If present, read it to quickly assess state. Any cell showing `>>` was in-flight when the previous run ended — treat as needing retry.
 
-## Step 4: Create the Agent Team
+## Step 4: Confirm Agent Teams Is Enabled
 
-Call TeamCreate:
+There is no team-creation call (Claude Code v2.1.178+ removed `TeamCreate`). The team forms **automatically** when you spawn your first teammate in the Execution Loop. Before proceeding, just confirm the feature is on:
 
-```
-TeamCreate(
-  team_name: "bmad-autopilot",
-  description: "BMAD Phase 4 story cycle autonomous execution"
-)
-```
-
-After TeamCreate succeeds:
-1. Read the config file from the path returned by TeamCreate (the system may assign a different team name)
-2. Find your agent name in the `members` array — store it as `[lead-name]`
-3. Store the actual `team_name` — use this in ALL subsequent Task calls
-
-If TeamCreate fails: STOP. Report the error to the user.
+1. Confirm `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set (it is in this project's `.claude/settings.json`). Without it, no team is set up and teammate spawns won't work — STOP and tell the user to enable it.
+2. You do NOT need a team name for Task calls (`team_name` is accepted but ignored). After your first spawn, if you need your own lead name or the member list, read the session team config at `~/.claude/teams/session-<first-8-of-session-id>/config.json` (auto-created — never edit it by hand).
 
 ## Pre-Flight Checklist
 
@@ -185,7 +174,7 @@ Verify ALL of the following before entering the Execution Loop. If ANY fails, ST
 - [ ] **CHECKPOINT 2:** `{quality_mode}` set to `"tea"` or `"qa"` (asked the human on fresh start, or read from trace header on resume)
 - [ ] **CHECKPOINT 3:** Trace file initialized (fresh) or resume data parsed (resume) — with `**Quality Mode:**` in the header
 - [ ] **CHECKPOINT 4:** Sprint status read — you know the current epic, current story, and starting step
-- [ ] **CHECKPOINT 5:** TeamCreate succeeded — you have `[lead-name]` and the actual team name
+- [ ] **CHECKPOINT 5:** Agent teams enabled — `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set (the team itself auto-forms on your first teammate spawn)
 - [ ] **CHECKPOINT 6:** KNOWN-GOTCHAS registry section exists in the trace
 
 **ALL CHECKPOINTS PASSED →** Load `references/execution-loop.md` and enter the Execution Loop.
@@ -207,7 +196,7 @@ In **QA mode**, there is no epic prelude — skip directly to the first story's 
 | # | Step Name | Command |
 |---|-----------|---------|
 | 1 | create-story | /bmad-create-story |
-| 2 | validate-story | /bmad-create-story validate |
+| 2 | validate-story | /bmad-create-story (validation checklist on the just-created story — see the execution-loop Skill Name Reference note) |
 | 3 | testarch-atdd | /bmad-testarch-atdd |
 | 4 | dev-story | /bmad-dev-story |
 | 5 | code-review | /bmad-code-review |
@@ -222,7 +211,7 @@ In **QA mode**, there is no epic prelude — skip directly to the first story's 
 | # | Step Name | Command |
 |---|-----------|---------|
 | 1 | create-story | /bmad-create-story |
-| 2 | validate-story | /bmad-create-story validate |
+| 2 | validate-story | /bmad-create-story (validation checklist on the just-created story — see the execution-loop Skill Name Reference note) |
 | 3 | dev-story | /bmad-dev-story |
 | 4 | code-review | /bmad-code-review |
 | 5 | qa-generate-e2e-tests | /bmad-qa-generate-e2e-tests |

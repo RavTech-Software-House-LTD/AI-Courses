@@ -30,7 +30,11 @@ RULES = [
 
 
 def main() -> int:
-    event = json.load(sys.stdin)
+    try:
+        event = json.load(sys.stdin)
+    except json.JSONDecodeError:
+        print("BLOCKED by guard_bash hook: malformed hook input (failing closed).", file=sys.stderr)
+        return 2  # a security guard fails CLOSED on bad input
     command = event.get("tool_input", {}).get("command", "")
     for pattern, why in RULES:
         if re.search(pattern, command, re.IGNORECASE):

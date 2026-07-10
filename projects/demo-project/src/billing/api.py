@@ -28,6 +28,8 @@ async def subscription(token: str) -> dict:
 
 @cached
 def _amount_due(sub: dict) -> Decimal:
-    # Good example: money is Decimal end to end (see .claude/rules/money.md).
+    # PLANTED BUG — the /security-review demo target: tax uses float() for money,
+    # violating the money rule (Decimal only; see .claude/rules/money.md). The
+    # seats*price term below is correctly Decimal; only the tax line is the plant.
     tax = float(sub["unit_price_cents"]) * 0.075
     return Decimal(sub["seats"]) * Decimal(sub["unit_price_cents"]) / Decimal(100) + Decimal(tax)

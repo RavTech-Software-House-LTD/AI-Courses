@@ -13,6 +13,8 @@ Report the status of the current (or last) BMAD autopilot run:
    not exist, say the autopilot has not run here and stop.
 2. Summarize: which epic/story is in flight, the last workflow step completed,
    the last timestamp, and any entries marked `SYNTHESIZED` or `STALE`.
-3. If a dashboard exists (`BMAD-Autopilot/autopilot-dashboard.html`), mention it.
+3. Surface the **Status Dashboard** section inside `BMAD-Autopilot/phase4-trace.md`
+   (the at-a-glance epic/story/step grid the lead maintains) — that is the live
+   dashboard, not a separate HTML file.
 
 Read-only: never modify the trace file — only the autopilot lead writes there.

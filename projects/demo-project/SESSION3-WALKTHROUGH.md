@@ -362,8 +362,12 @@ Expected: `✔ Successfully installed plugin: bmad-autopilot@agentnet-marketplac
 Then show [`.claude/settings.json`](.claude/settings.json): the install wrote
 `"enabledPlugins": {"bmad-autopilot@agentnet-marketplace": true}` and registered the
 marketplace under `extraKnownMarketplaces`. (Caveat for committing: the CLI records
-the marketplace directory as an **absolute path** — fine on one machine; team-wide
-you'd use a git source instead. Files also get cached under `~/.claude/plugins/`.)
+the marketplace directory as an **absolute path** — fine on one machine, broken for
+anyone else who clones. The committed `settings.json` therefore hand-edits it to a
+repo-relative `"./agentnet-marketplace"`; if a given CLI build doesn't resolve the
+committed relative path, just re-run `claude plugin marketplace add ./agentnet-marketplace
+--scope project` locally. For true team-wide distribution, use a git source. Files also
+get cached under `~/.claude/plugins/`.)
 
 Verify discovery — all three component types, now namespaced:
 
