@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BMAD Autopilot — Live Dashboard</title>
-<!-- Self-contained: no CDN fonts (a plugin asset should not phone home). Inter /
-     JetBrains Mono fall back to the system-ui / monospace stacks declared below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ── CSS Custom Properties ────────────────────────────── */
 :root {
@@ -863,7 +864,7 @@ body::before {
     <div class="drop-zone-icon">📄</div>
     <h2>Load a phase4-trace.md file</h2>
     <p>Drag &amp; drop your trace file here, or click to browse.<br>
-    The dashboard auto-refreshes every 15 seconds.</p>
+    The dashboard auto-refreshes every 5 seconds.</p>
     <button class="btn" id="btn-browse">Browse Files</button>
   </div>
 </div>
@@ -1275,7 +1276,7 @@ function showWaiting() {
     <div class="epic-card" style="text-align:center;padding:40px;">
       <p style="color:var(--text-muted);font-size:0.9rem;">Waiting for Status Dashboard data...</p>
       <p style="color:var(--text-muted);font-size:0.75rem;margin-top:8px;">
-        The file will be re-read every 15 seconds.
+        The file will be re-read every 5 seconds.
       </p>
     </div>`;
 }
@@ -1418,13 +1419,13 @@ function renderEpicCard(epic, qualityMode) {
   }
 
   // Retrospective
-  const retroStatus = STATUS_MAP[epic.retrospective] || 'pending';
+  const retroStatus = epic.retrospective === '>>' ? 'active' : (epic.retrospective === 'DONE' ? 'done' : 'pending');
   const retroLabel = epic.retrospective === '>>' ? 'In Progress' : epic.retrospective;
   html += `
     <div class="retro-row">
       <div class="retro-diamond ${retroStatus}"></div>
       <span class="retro-label">Retrospective:</span>
-      <span class="retro-status" style="color:var(${retroStatus === 'done' ? '--accent-green' : retroStatus === 'active' ? '--accent-cyan' : retroStatus === 'fail' ? '--accent-red' : retroStatus === 'hang' ? '--accent-orange' : '--text-muted'})">${escHtml(retroLabel)}</span>
+      <span class="retro-status" style="color:var(${retroStatus === 'done' ? '--accent-green' : retroStatus === 'active' ? '--accent-cyan' : '--text-muted'})">${escHtml(retroLabel)}</span>
     </div>`;
 
   html += '</div>';

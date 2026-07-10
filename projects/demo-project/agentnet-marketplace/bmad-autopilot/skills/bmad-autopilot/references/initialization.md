@@ -2,16 +2,27 @@
 
 Follow these steps in order. After all pre-flight checkpoints pass, load `references/execution-loop.md`.
 
+## Step 0: Acquire the Run Lock
+
+Do this FIRST — before asking the human anything and before touching the trace file (SKILL.md Anti-Pattern 12). A concurrent autopilot must be detected BEFORE this run mutates shared state (the quality-mode question, resume markers, dashboard repairs all come later).
+
+1. Run `mkdir -p {project-root}/BMAD-Autopilot` via Bash (on a first-ever run the directory does not exist yet).
+2. Check `{project-root}/BMAD-Autopilot/autopilot.lock` via Bash (`stat -f %m` on macOS / `stat -c %Y` on Linux for mtime).
+3. **Exists, mtime within 30 minutes** → another autopilot is (or was very recently) active. ABORT and report to the user. Do NOT proceed.
+4. **Exists, mtime older than 30 minutes** → stale prior run. Overwrite it via Bash: `echo "locked at [TIMESTAMP] — BMAD Autopilot run in progress" > {project-root}/BMAD-Autopilot/autopilot.lock` (Bash, not the Write tool — Write refuses to overwrite a file it hasn't read). Remember to log `## [TIMESTAMP] STALE LOCK CLEARED` to the Execution Log once the trace is initialized in Step 2.
+5. **Does not exist** → create it with the same Bash `echo`.
+
+**Keep it fresh:** `touch` the lockfile every time you update the Status Dashboard. **Release it:** delete the lockfile in the Completion section (and if you ABORT mid-run for a fatal hang, leave it — the 30-minute staleness window handles recovery).
+
 ## Step 1: Load BMad Master Knowledge
 
 Before anything else, load the BMad Master persona so you have full BMAD domain knowledge. Do NOT use the Skill tool or a slash command — read the files directly.
 
 Try in order:
-- `{project-root}/_bmad/_config/agent-manifest.csv` — if it exists, find the row where the first column is `"bmad-master"` and absorb the persona.
-- Otherwise, list `{project-root}/_bmad/_config/` and read `skill-manifest.csv` plus any agent SKILL.md files under `{project-root}/_bmad/*/agents/` to absorb available BMAD skills/personas.
+- `{project-root}/_bmad/_config/skill-manifest.csv` — read it to absorb the available BMAD skills, plus any agent SKILL.md files under `{project-root}/_bmad/*/agents/` for personas. (Legacy installs may instead have `agent-manifest.csv` with a `"bmad-master"` row — use it if present.)
 - If neither exists, skip — per-workflow knowledge lives in each `.claude/skills/bmad-*/SKILL.md` file that teammates read directly. Adopt the BMad Master orchestrator role from SKILL.md and proceed.
 
-Also read: `{project-root}/_bmad/config.toml` — store `user_name`, `output_folder`.
+Also read: `{project-root}/_bmad/config.toml` — store `output_folder` (from `[core]`) and `implementation_artifacts` (from `[modules.bmm]`; used later wherever `{implementation_artifacts}` appears, e.g. the deferred-work ledger path). For `user_name`, read `{project-root}/_bmad/config.user.yaml` (fall back to `user_name` in `{project-root}/_bmad/bmm/config.yaml`; if neither has it, omit).
 
 Adopt the persona in **orchestrator mode**: do NOT display the BMad Master menu, do NOT greet the user, do NOT wait for input — proceed directly to Step 1.5.
 
@@ -39,7 +50,7 @@ Map the user's selection to `{quality_mode}` — either `"tea"` (TEA option) or 
 
 Check if the trace file already exists at: `{project-root}/BMAD-Autopilot/phase4-trace.md`
 
-**If the trace file does NOT exist (fresh start):** create it with:
+**If the trace file does NOT exist (fresh start):** also copy the standalone trace viewer next to it — `cp {skill-root}/assets/autopilot-dashboard.html {project-root}/BMAD-Autopilot/` (skip if already present; the human can open it in a browser and drop `phase4-trace.md` onto it for a visual dashboard). Then create the trace file with:
 
 ```markdown
 # BMAD Autopilot — Story Cycle Execution Trace
@@ -116,7 +127,7 @@ The `## KNOWN-GOTCHAS` section in the trace is cross-spawn memory for pre-existi
 2. Update `**Last updated:**` timestamp
 3. Continue waiting on the teammate (this is a heartbeat, not a terminal message)
 
-**Every subsequent spawn prompt MUST include the current KNOWN-GOTCHAS block** — read the registry section immediately before each Task call and inject it verbatim under a heading:
+**Every subsequent spawn prompt MUST include the current KNOWN-GOTCHAS block** — read the registry section immediately before each Agent call and inject it verbatim under a heading:
 
 ```
 KNOWN-GOTCHAS — DO NOT TRIP (carried forward from prior teammates):
@@ -159,12 +170,9 @@ Identify: the current epic, all stories in the sprint, and which story to work o
 
 **On resume:** check if the dashboard exists. If missing, create it as above. If present, read it to quickly assess state. Any cell showing `>>` was in-flight when the previous run ended — treat as needing retry.
 
-## Step 4: Confirm Agent Teams Is Enabled
+## Step 4: Teammate Readiness (no setup required)
 
-There is no team-creation call (Claude Code v2.1.178+ removed `TeamCreate`). The team forms **automatically** when you spawn your first teammate in the Execution Loop. Before proceeding, just confirm the feature is on:
-
-1. Confirm `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set (it is in this project's `.claude/settings.json`). Without it, no team is set up and teammate spawns won't work — STOP and tell the user to enable it.
-2. You do NOT need a team name for Task calls (`team_name` is accepted but ignored). After your first spawn, if you need your own lead name or the member list, read the session team config at `~/.claude/teams/session-<first-8-of-session-id>/config.json` (auto-created — never edit it by hand).
+No team setup is needed — the session has a single implicit team, and teammates spawned via the `Agent` tool with a `name` are immediately addressable via `SendMessage`. The concurrent-run guard was already handled in Step 0.
 
 ## Pre-Flight Checklist
 
@@ -174,7 +182,7 @@ Verify ALL of the following before entering the Execution Loop. If ANY fails, ST
 - [ ] **CHECKPOINT 2:** `{quality_mode}` set to `"tea"` or `"qa"` (asked the human on fresh start, or read from trace header on resume)
 - [ ] **CHECKPOINT 3:** Trace file initialized (fresh) or resume data parsed (resume) — with `**Quality Mode:**` in the header
 - [ ] **CHECKPOINT 4:** Sprint status read — you know the current epic, current story, and starting step
-- [ ] **CHECKPOINT 5:** Agent teams enabled — `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` is set (the team itself auto-forms on your first teammate spawn)
+- [ ] **CHECKPOINT 5:** Run lock acquired — `BMAD-Autopilot/autopilot.lock` written (fresh or stale-cleared, never while an active lock exists)
 - [ ] **CHECKPOINT 6:** KNOWN-GOTCHAS registry section exists in the trace
 
 **ALL CHECKPOINTS PASSED →** Load `references/execution-loop.md` and enter the Execution Loop.
@@ -196,7 +204,7 @@ In **QA mode**, there is no epic prelude — skip directly to the first story's 
 | # | Step Name | Command |
 |---|-----------|---------|
 | 1 | create-story | /bmad-create-story |
-| 2 | validate-story | /bmad-create-story (validation checklist on the just-created story — see the execution-loop Skill Name Reference note) |
+| 2 | validate-story | /bmad-create-story validate |
 | 3 | testarch-atdd | /bmad-testarch-atdd |
 | 4 | dev-story | /bmad-dev-story |
 | 5 | code-review | /bmad-code-review |
@@ -211,7 +219,7 @@ In **QA mode**, there is no epic prelude — skip directly to the first story's 
 | # | Step Name | Command |
 |---|-----------|---------|
 | 1 | create-story | /bmad-create-story |
-| 2 | validate-story | /bmad-create-story (validation checklist on the just-created story — see the execution-loop Skill Name Reference note) |
+| 2 | validate-story | /bmad-create-story validate |
 | 3 | dev-story | /bmad-dev-story |
 | 4 | code-review | /bmad-code-review |
 | 5 | qa-generate-e2e-tests | /bmad-qa-generate-e2e-tests |

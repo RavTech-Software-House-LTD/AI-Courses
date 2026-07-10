@@ -146,30 +146,34 @@ OUTER LOOP — EPICS:
 
 ## Spawn Teammate
 
-For each workflow step, call Task with these EXACT parameters:
+For each workflow step, call the `Agent` tool with these EXACT parameters:
 
 ```
-Task:
+Agent:
   subagent_type: "general-purpose"
   name: "workflow-executor"
-  max_turns: 200
+  mode: "bypassPermissions"
+  description: "[step-name] for [story-id]"
   prompt: [use the template below]
 ```
 
-No `team_name` (accepted but ignored since v2.1.178 — the team already exists from your first spawn). No per-teammate `mode`: it is ignored at spawn, and teammates inherit the lead's permission mode — so for unattended autonomy the LEAD session must run in an approving mode (`auto`, or `--dangerously-skip-permissions`).
+Teammates run in the background by default — the Agent call returns immediately, the teammate's `SendMessage` reports are delivered to you automatically, and you are notified when it completes. Do NOT pass `run_in_background: false`. Note: reusing the name `workflow-executor` for each spawn is intentional — the latest spawn owns the name.
 
 **Teammate prompt template:**
 
 ```
-You are a BMAD workflow executor on the "bmad-autopilot" team.
+You are a BMAD workflow executor teammate. Your lead is the main conversation — send ALL reports via SendMessage with to="main".
 
 STEP: [step-name]
 STORY: [story-id]
-LEAD: [lead-name]
 
 EXECUTE THE WORKFLOW:
-1. Read the command file at: {project-root}/[command-file] (the full path from the Skill Name Reference table, e.g. `.claude/skills/bmad-create-story/SKILL.md`).
-2. Follow that SKILL.md's own numbered <step>/<action> instructions exactly. Each installed BMAD v6.9 skill is self-contained — it carries its own steps and a `## Execution` section; there is NO central engine file to load. Save outputs after each section.
+1. Read the skill file at: {project-root}/[skill-file-path]
+2. Follow it exactly as written: execute its "On Activation" steps in order (customization
+   resolution, config load, step files), then the workflow steps themselves. The skill is
+   self-contained — do NOT look for a workflow engine or workflow.xml; everything you need
+   is in the SKILL.md and the files it references.
+3. Save all outputs to the paths the skill specifies, as you go — not at the end.
 
 AUTONOMY MODE:
 You are fully autonomous. Do NOT ask questions — make decisions using project artifacts
@@ -179,14 +183,14 @@ Auto-complete all workflow sections that request user input.
 FOREGROUND BASH RULE — NON-NEGOTIABLE:
 Run all bash commands in the FOREGROUND with a long `timeout` (e.g., `timeout=600000` for
 10 min). DO NOT use `run_in_background=true` for ANY verification, test, build, lint, or
-gate run. Reason: when you call SendMessage to report progress, your turn ends — a
-background bash keeps running in the OS but you are never woken to read the result, so
-the lead sees an indistinguishable "hang" and must probe with STATUS_REQUEST to recover.
-Foreground bashes block your turn until they exit, so you can immediately send the result
-in the same turn. Background bashes are ONLY acceptable for genuinely long-lived processes
-you intend to monitor across multiple turns (dev servers, watch modes) — never for one-shot
-verification commands. If a one-shot verification genuinely exceeds 10 min, split it into
-smaller foreground runs (e.g., run test shards sequentially) rather than backgrounding it.
+gate run. Reason: a foreground bash blocks until it exits, so the result and your report
+to the lead land in the same turn — one command, one heartbeat, deterministic. A background
+bash re-invokes you when it exits, but that decouples the result from your reporting flow
+and multiplies silent-gap windows the lead may read as a hang. Background bashes are ONLY
+acceptable for genuinely long-lived processes you intend to monitor across multiple turns
+(dev servers, watch modes) — never for one-shot verification commands. If a one-shot
+verification genuinely exceeds 10 min, split it into smaller foreground runs (e.g., run
+test shards sequentially) rather than backgrounding it.
 
 **Auto-background backstop:** if a command is auto-backgrounded by the harness:
   1. Send a HEARTBEAT WORKFLOW PROGRESS immediately with the bash id + estimated remaining time
@@ -199,21 +203,21 @@ Send a message to the lead at least every 5 minutes of wall-clock time. The lead
 
 Three scenarios:
 1. **Finished a section / milestone** → send WORKFLOW PROGRESS:
-     SendMessage(type="message", recipient="[lead-name]",
-       content="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: [section name]\nSTATUS: [brief description]",
-       summary="Progress: [step-name] - [section name]")
+     SendMessage(to="main",
+       summary="Progress: [step-name] - [section name]",
+       message="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: [section name]\nSTATUS: [brief description]")
    Send one after your FIRST completed section to confirm you started.
 
 2. **About to start a long operation (estimated >5 min)** → send PRE-FLIGHT heartbeat BEFORE starting:
-     SendMessage(type="message", recipient="[lead-name]",
-       content="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: [name]\nSTATUS: HEARTBEAT — about to run [operation], estimated [duration]; will report result",
-       summary="Heartbeat: starting [operation]")
+     SendMessage(to="main",
+       summary="Heartbeat: starting [operation]",
+       message="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: [name]\nSTATUS: HEARTBEAT — about to run [operation], estimated [duration]; will report result")
    If the operation exceeds your estimate, kill at minute 5 of overage, send a follow-up heartbeat, then split into shorter shards.
 
 3. **Discovered a pre-existing infra issue** → send KNOWN-GOTCHA notice:
-     SendMessage(type="message", recipient="[lead-name]",
-       content="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: known-gotcha-discovery\nSTATUS: KNOWN-GOTCHA: [one-line title]\nDETAILS: [what breaks, how to avoid, workaround if any]",
-       summary="KNOWN-GOTCHA: [title]")
+     SendMessage(to="main",
+       summary="KNOWN-GOTCHA: [title]",
+       message="WORKFLOW PROGRESS\nSTEP: [step-name]\nSTORY: [story-id]\nSECTION: known-gotcha-discovery\nSTATUS: KNOWN-GOTCHA: [one-line title]\nDETAILS: [what breaks, how to avoid, workaround if any]")
    Then continue your work.
 
 [ADDITIONAL CONTEXT — story file path, code review findings, architecture ref, KNOWN-GOTCHAS block]
@@ -226,24 +230,24 @@ WORKFLOW ERROR message. Never stop silently.
 Your text output is NOT visible to the lead. You MUST use SendMessage.
 
 When done:
-  SendMessage(type="message", recipient="[lead-name]",
-    content="WORKFLOW COMPLETE\nSTEP: [step-name]\nSTORY: [story-id]\nARTIFACTS: [files created/modified]\nSUMMARY: [what was done]",
-    summary="[step-name] complete for [story-id]")
+  SendMessage(to="main",
+    summary="[step-name] complete for [story-id]",
+    message="WORKFLOW COMPLETE\nSTEP: [step-name]\nSTORY: [story-id]\nARTIFACTS: [files created/modified]\nSUMMARY: [what was done]")
 
 On error:
-  SendMessage(type="message", recipient="[lead-name]",
-    content="WORKFLOW ERROR\nSTEP: [step-name]\nSTORY: [story-id]\nERROR: [details]",
-    summary="[step-name] error for [story-id]")
+  SendMessage(to="main",
+    summary="[step-name] error for [story-id]",
+    message="WORKFLOW ERROR\nSTEP: [step-name]\nSTORY: [story-id]\nERROR: [details]")
 
-When you receive a shutdown request, approve it immediately.
+If you receive a shutdown_request message, approve it immediately: reply with
+SendMessage(to="main", message={type: "shutdown_response", request_id: [echo it], approve: true}).
 ```
 
 **Fill these placeholders before spawning:**
-- `[lead-name]` → your agent name from team config
 - `[step-name]` → current step (e.g., "create-story", "dev-story")
 - `[story-id]` → current story identifier
-- `[command-file]` → the full path from the Command File column of the Skill Name Reference table (e.g. `.claude/skills/bmad-create-story/SKILL.md`)
-- `[ADDITIONAL CONTEXT]` → story details, code review findings, architecture ref, and KNOWN-GOTCHAS block (read registry from trace before each Task call, inject verbatim)
+- `[skill-file-path]` → the full "Command File" path from the Skill Name Reference table (e.g. `.claude/skills/bmad-create-story/SKILL.md`)
+- `[ADDITIONAL CONTEXT]` → story details, code review findings, architecture ref, and KNOWN-GOTCHAS block (read registry from trace before each Agent call, inject verbatim)
 
 ---
 
@@ -280,9 +284,8 @@ After each teammate completes (WORKFLOW COMPLETE or terminal ERROR):
 
 ```
 SendMessage:
-  type: "shutdown_request"
-  recipient: "workflow-executor"
-  content: "Workflow step complete, shutting down"
+  to: "workflow-executor"
+  message: { type: "shutdown_request", reason: "Workflow step complete, shutting down" }
 ```
 
 Wait for acknowledgment. If no ack after one turn, assume terminated and proceed. Do NOT wait indefinitely. NEVER spawn a new teammate while the previous one is still active.
@@ -293,11 +296,11 @@ Wait for acknowledgment. If no ack after one turn, assume terminated and proceed
 
 A teammate is **non-responsive** if EITHER holds:
 - 10+ wall-clock minutes since their last message of ANY type
-- You receive an idle notification AND the most recent message was not WORKFLOW COMPLETE / ERROR
+- You receive a completion notification for the teammate AND its most recent message was not WORKFLOW COMPLETE / ERROR
 
-**STEP 1 — KILL STUCK CHILDREN FIRST** (drains a queue-blocked mailbox):
+**STEP 1 — KILL STUCK CHILDREN FIRST** (unblocks a stalled teammate):
 
-The teammate's mailbox can be blocked behind a deadlocked child bash. Killing the child often releases the queue and produces a delayed WORKFLOW COMPLETE/PROGRESS/ERROR.
+The teammate can be stalled behind a deadlocked child bash. Killing the child often unblocks it and produces a delayed WORKFLOW COMPLETE/PROGRESS/ERROR.
 
 Identify suspects:
 ```
@@ -310,14 +313,16 @@ pkill -f "pytest -m dbintegration"
 pkill -f "alembic upgrade head"
 ```
 
-Wait one turn. If a queued message arrives → handle normally and reset. If still silent → Step 2.
+Wait one turn. If a delayed message arrives → handle normally and reset. If still silent → Step 2.
 
 **STEP 2 — PROBE ONCE:**
 ```
-SendMessage(type="message", recipient="workflow-executor",
-  content="STATUS_REQUEST: 10+ min silence. Send WORKFLOW PROGRESS / COMPLETE / ERROR within 3 min or you will be force-shut down.",
-  summary="Final status probe")
+SendMessage(to="workflow-executor",
+  summary="Final status probe",
+  message="STATUS_REQUEST: 10+ min silence. Send WORKFLOW PROGRESS / COMPLETE / ERROR within 3 min or you will be force-shut down.")
 ```
+
+Note: sending to a teammate's name resumes it from its transcript even if it already completed — a probe cannot be lost; even a finished teammate is revived to answer it.
 
 Wait up to 3 minutes. If a message arrives → handle it. If still silent → Step 3.
 
@@ -347,48 +352,62 @@ e. Wait for human instruction before continuing
 
 ## Handle Code Review Retry Loop
 
+The v6.10 `bmad-code-review` workflow triages findings itself — severity is **low / medium / high** (there is NO "Critical" tier), and each finding lands in one of: **`patch`** (clear fix), **`decision-needed`** (correct fix is ambiguous without a human call), **`defer`** (pre-existing / out of scope — auto-appended to `{implementation_artifacts}/deferred-work.md`), or dismissed as noise. At the end it presents an action menu.
+
 If a code-review teammate applies fixes that break tests, this is still a code-review retry — NOT a reason for the lead to fix code directly. Spawn a new dev-story teammate with broken test details.
 
-**Step 1: Classify Issues**
+**Step 0: Spawn instructions** — every code-review teammate's ADDITIONAL CONTEXT must include:
 
-Read code review output and separate into:
-- **Critical / High** — MUST be fixed, no exceptions
-- **Medium / Low** — orchestrator decides whether to fix or defer
+```
+CODE REVIEW AUTONOMY RULES:
+The workflow stops for user input at up to THREE points. Handle each exactly as follows
+(these override the general "auto-complete all user-input sections" rule):
+1. Decision-needed resolution: do NOT decide these yourself and do NOT reclassify them
+   as defer — the lead adjudicates them. Leave them as unchecked [Review][Decision] items
+   in the story file, skip past this stop, and list each one verbatim (finding, severity,
+   options) in your WORKFLOW COMPLETE message.
+2. Patch action menu: choose "Apply every patch" (no per-finding walkthrough).
+3. Final "What would you like to do next?" menu: choose "Done — end the workflow".
+   NEVER pick "Start the next story" — the lead owns story sequencing.
+Also:
+- Let defer findings flow to the deferred-work ledger as the workflow specifies; do not fix them.
+- Include in your WORKFLOW COMPLETE message: counts per bucket, all high-severity findings,
+  and whether tests still pass after patches were applied.
+```
 
-**Step 2: Handle Critical and High Issues**
+**Step 1: Adjudicate `decision-needed` findings.** You are the human stand-in. The teammate left them unresolved in the story file and listed them in its WORKFLOW COMPLETE message. Decide each one using project artifacts (story acceptance criteria, architecture spine, PRD) and log the decision + rationale to the trace. Never leave one undecided.
 
-If any Critical or High issues exist:
+**Step 2: Classify the outcome** (after adjudication):
+- **Needs a fix pass** — any of: a high-severity finding was NOT resolved by an applied patch; applied patches broke tests; an adjudicated `decision-needed` resolution requires code changes
+- **Clean** — everything else (patches applied, tests green, only defer/dismissed remain)
+
+**Step 3: Fix pass (if needed):**
 1. Log findings to trace
 2. Shut down the code-review teammate
 3. Spawn a NEW dev-story teammate with ADDITIONAL CONTEXT:
 ```
 ADDITIONAL CONTEXT — CODE REVIEW FINDINGS (MUST FIX):
-The previous code review identified the following Critical/High issues
-that MUST be fixed:
-[paste the Critical and High findings here]
+The code review identified the following issues that MUST be fixed
+(high-severity findings, broken tests from applied patches, and
+adjudicated decision-needed items with the lead's chosen resolution):
+[paste them here]
 
 Focus on fixing these specific issues during the dev-story workflow.
 ```
-4. After dev-story completes, spawn another code-review teammate
-5. Repeat until all Critical/High issues are resolved, up to **5 retry cycles**. If Critical/High persist after 5 cycles, log unresolved issues and proceed — do NOT loop forever.
+4. After dev-story completes, spawn another code-review teammate (same autonomy rules)
+5. Repeat until the report is Clean, up to **5 retry cycles**. If issues persist after 5 cycles, log unresolved issues and proceed — do NOT loop forever.
 
-**Step 3: Handle Medium and Low Issues**
-
-Evaluate whether to fix now or defer:
-- **Fix now** if: the fix is small, in code already being touched, or could cause later problems
-- **Defer** if: cosmetic, low-risk, or requires significant rework unrelated to the story
-
-Log each deferred issue:
+**Step 4: Log deferred work.** Don't duplicate the ledger — add one trace line pointing at it:
 ```
-### Deferred Issues (Medium/Low)
-- [Issue description] — Deferred because: [rationale]
+### Deferred Findings
+- [N] findings deferred to {implementation_artifacts}/deferred-work.md (see "Deferred from: code review" heading)
 ```
 
 ---
 
 ## Handle Story Cycle Loop
 
-After testarch-trace completes for a story:
+After the mode's final data step completes for a story (TEA: `testarch-trace` / QA: `qa-generate-e2e-tests`):
 1. Run commit-and-push (orchestrator handles directly)
 2. Read `sprint-status.yaml`
 3. If more stories remain in current epic → loop back to `create-story` for the next story
@@ -449,7 +468,7 @@ Log every step with structured metadata. Every step gets an entry — even retri
 
 **Status:** COMPLETE / ERROR / RETRYING / SYNTHESIZED — [reason]
 **Artifacts:** [files created or modified]
-**Findings:** [if applicable — e.g., "7 Critical / 4 Enhancement / 2 Optimization"]
+**Findings:** [if applicable — e.g., "2 high / 3 medium / 1 low — 4 patch (applied), 1 decision-needed (adjudicated), 1 defer"]
 **Test Results:** [if applicable — e.g., "34/34 pass, BUILD SUCCESS"]
 **Next action:** [what happens next]
 
@@ -495,9 +514,9 @@ When ALL epics are complete:
 [One line per open/in-progress item from Step 1: `- {action} — {status} (epic {epic}, owner: {owner})`. Write "none" if there are no open items.]
 ```
 
-3. No cleanup call is needed — the team's shared directories are removed automatically when the session ends (v2.1.178+). Just confirm every teammate has been shut down.
+3. Release the run lock: delete `{project-root}/BMAD-Autopilot/autopilot.lock` via Bash. If it fails, log the error but still report completion.
 
-4. Report that Phase 4 autonomous execution is complete — and surface the **Open Action Items** list so the retrospective follow-ups aren't buried in sprint-status.yaml.
+4. Report that Phase 4 autonomous execution is complete — surface the **Open Action Items** list so the retrospective follow-ups aren't buried in sprint-status.yaml, and remind the human they can open `BMAD-Autopilot/autopilot-dashboard.html` and drop `phase4-trace.md` onto it for a visual run summary.
 
 ---
 
@@ -507,7 +526,7 @@ When ALL epics are complete:
 |------|-------------|------|-------|
 | epic-test-design | `.claude/skills/bmad-testarch-test-design/SKILL.md` | TEA only | Runs once per epic before first story. Teammate must operate in **Epic-Level mode**. Pass current `epic-key` in ADDITIONAL CONTEXT. |
 | create-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | |
-| validate-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | Validate the just-created story file (its path is in ADDITIONAL CONTEXT). Run create-story's final validation checklist against THAT file — instruct the teammate NOT to auto-discover or regenerate a story (create-story otherwise picks the next backlog story). |
+| validate-story | `.claude/skills/bmad-create-story/SKILL.md` | Both | Teammate must pass "validate" as argument |
 | testarch-atdd | `.claude/skills/bmad-testarch-atdd/SKILL.md` | TEA only | |
 | dev-story | `.claude/skills/bmad-dev-story/SKILL.md` | Both | |
 | code-review | `.claude/skills/bmad-code-review/SKILL.md` | Both | |
