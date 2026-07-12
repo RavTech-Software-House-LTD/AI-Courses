@@ -276,6 +276,8 @@ body.he-mode .t-he{display:inline!important}
 [dir="rtl"] .hud{direction:ltr}
 /* slide counter always reads current / total (LTR), never inverted */
 [dir="rtl"] #counter{direction:ltr}
+/* stat values (numbers + units like "4–5 hrs") read LTR so bidi doesn't reorder them */
+[dir="rtl"] .stat .big{direction:ltr;unicode-bidi:isolate}
 /* terminals, docs & chat boxes never mirror */
 .term,.doc,.cwin,.cwin-field{direction:ltr}
 /* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
