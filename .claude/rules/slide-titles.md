@@ -28,7 +28,7 @@ The **cover** (first slide, `.hero`) and the **closing** section slide (`.sectio
 The overview slide-map (toggled with `O`) is **data-driven**: each card reads its Topic from `.s-kicker` and its Subtopic from `.s-title`, and is color-coded by Topic via the `TOPICS` array in the deck's `<script>`. Therefore:
 
 - **Never hardcode titles into the overview** — let it read from the slides, so reordering and retitling stay automatically in sync.
-- Adding a new Topic means adding a `['Topic','#lightBgColor','#darkBgColor']` entry to `TOPICS` (otherwise it falls back to grey). The overview uses the **light-bg color** (`[1]`, on white cards); the stepper uses both (see below).
+- Adding a new Topic means adding a `['Topic','תווית בעברית','#lightBgColor','#darkBgColor']` entry to `TOPICS` (otherwise it falls back to grey) — index `[1]` is the **Hebrew label** for the EN/HE toggle (repeat the English string when the topic is a product name like `Claude Code`). The overview uses the **light-bg color** (`[2]`, on white cards); the stepper uses both colors (see below). `TCOLOR` is built as `Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]))` — never `fromEntries(TOPICS)` directly, or every color lookup silently maps to the Hebrew label instead.
 
 ## Topic stepper (always on, every content slide)
 
@@ -48,3 +48,12 @@ Every **content slide** shows a **topic stepper** across the very top: **all** o
 …
 <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
 ```
+
+## Bilingual decks (EN/HE toggle)
+
+The session decks are bilingual: every translatable string is authored twice as sibling spans — `<span class="t-en">English</span><span class="t-he">עברית</span>` — toggled by `body.he-mode` (hud button 🌐 / key `L`). For titles/kickers/footers this means:
+
+- **Kicker**: wrap both labels inside `.s-kicker`; the Hebrew label must equal `TOPICS[i][1]` character-for-character. Kickers whose Hebrew equals the English (product names) stay unwrapped — the JS `biText()` helper falls back to the raw text.
+- **Footer right span**: `<span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span>` — wrap on *every* content slide ("Session" itself translates even when the Topic doesn't).
+- **The JS matches topics on the `.t-en` span only** (`biText(...).en`); the overview map and stepper emit both spans so they follow the toggle automatically. Never match on `.s-kicker.textContent` — with two language spans it returns both languages concatenated and every lookup misses.
+- **Always supply both spans in a pair** — a missing twin makes the string vanish in one language. Keep `t-en`/`t-he` counts equal per file.

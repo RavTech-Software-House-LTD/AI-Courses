@@ -16,6 +16,8 @@ This repo backs an **online course on Agentic Engineering with Claude Code** (Ra
 
 Each session folder also keeps a same-named **`.pptx`** as legacy source — kept for reference, **not** the deliverable (see @.claude/rules/course-structure.md). Edit the HTML decks directly; reach for the **pptx** skill only when touching a legacy `.pptx`, and **hebrew-docx** for Hebrew Word documents.
 
+**Sessions 1–3 are bilingual (EN/HE toggle):** every prose string is authored twice as `<span class="t-en">…</span><span class="t-he">…</span>` siblings, toggled by a hud button (🌐 / key `L`) that flips `<html dir>` + `body.he-mode` (shared `rtCourseLang` localStorage key; `?lang=he` URL override). **Always supply both spans** — a missing twin vanishes in one language. Code, terminals, chat boxes, diagrams, and product names stay English and pinned LTR; the Hebrew presenter notes (`.notes-src`) are a separate, notes-only layer — never mix the two. See @.claude/rules/slide-titles.md for the bilingual kicker/footer/TOPICS contract.
+
 This is a *content* repo — there is **no build system or test suite**, and no compile step. The only `npm` footprint is a tooling-only `package.json` pinning **`@playwright/cli`** (used to screenshot / PDF-export the HTML decks); `node_modules/` and `package-lock.json` are gitignored and regenerated with `npm install`. Don't add app dependencies or a build pipeline.
 
 ## Rules (must follow)
