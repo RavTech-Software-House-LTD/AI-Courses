@@ -272,8 +272,12 @@ body.he-mode .t-en{display:none!important}
 body.he-mode .t-he{display:inline!important}
 [dir="rtl"] code,[dir="rtl"] .mono{direction:ltr;unicode-bidi:isolate}
 [dir="rtl"] #ovHead{direction:ltr}
+/* presenter chrome keeps its LTR button order in Hebrew (lang · Notes · Overview · Full) */
+[dir="rtl"] .hud{direction:ltr}
 /* terminals, docs & chat boxes never mirror */
 .term,.doc,.cwin,.cwin-field{direction:ltr}
+/* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
+[dir="rtl"] [class*="anim-"],[dir="rtl"] [class*="lit-"],[dir="rtl"] .s-body > *:has([class*="anim-"],[class*="lit-"]){direction:ltr}
 </style>
 </head>
 <body>
@@ -289,13 +293,13 @@ body.he-mode .t-he{display:inline!important}
         <g fill="#00c8ff"><circle cx="150" cy="150" r="5"/><circle cx="420" cy="240" r="7"/><circle cx="680" cy="180" r="6"/><circle cx="940" cy="330" r="8"/><circle cx="1160" cy="240" r="5"/><circle cx="360" cy="470" r="5"/><circle cx="800" cy="450" r="5"/><circle cx="520" cy="120" r="4"/></g>
       </svg>
       <div class="s-body" style="position:relative">
-        <span class="pill">DDoS & RavTech · Agentic Engineering Course</span>
+        <span class="pill"><span class="t-en">DDoS & RavTech · Agentic Engineering Course</span><span class="t-he">DDoS & RavTech · קורס הנדסה אג׳נטית</span></span>
         <h1 style="font-size:60px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin:26px 0 18px;max-width:19ch">
-          MCP, Skills &amp; <span class="grad-txt">Plugins</span></h1>
+          <span class="t-en">MCP, Skills &amp; <span class="grad-txt">Plugins</span></span><span class="t-he">MCP, Skills ו‑<span class="grad-txt">Plugins</span></span></h1>
         <p style="font-size:23px;color:#c7d6ea;font-weight:300;max-width:64ch">
-          Session 3 of 5 · Level 5 — <b style="color:#eaf3ff;font-weight:600">From Thinking to Acting</b> · the agentic ecosystem</p>
+          <span class="t-en">Session 3 of 5 · Level 5 — <b style="color:#eaf3ff;font-weight:600">From Thinking to Acting</b> · the agentic ecosystem</span><span class="t-he">מפגש 3 מתוך 5 · רמה 5 — <b style="color:#eaf3ff;font-weight:600">מחשיבה לפעולה</b> · האקוסיסטם האג'נטי</span></p>
         <div style="margin-top:40px;display:flex;gap:26px;font-size:16px;color:#9fb4d2">
-          <span>🔌 Give the agent legs</span><span>🎙 Netanel Elbaz</span><span>⏱ 120 minutes</span>
+          <span><span class="t-en">🔌 Give the agent legs</span><span class="t-he">🔌 נותנים לאג'נט רגליים</span></span><span><span class="t-en">🎙 Netanel Elbaz</span><span class="t-he">🎙 נתנאל אלבז</span></span><span><span class="t-en">⏱ 120 minutes</span><span class="t-he">⏱ 120 דקות</span></span>
         </div>
       </div>
       <div class="notes-src">ברוכים הבאים למפגש 3 מתוך 5. עד עכשיו האג'נט עבד <b>בתוך</b> הזמן-ריצה שלו — קורא וכותב קבצים, מריץ קוד. היום נותנים לו <b>רגליים</b>: לגעת בעולם החיצוני. נכסה ארבע הפשטות — <b>MCP</b> (הפרוטוקול האוניברסלי לכלים), <b>Skills</b> (מומחיות ארוזה שנטענת לפי הצורך), <b>Slash commands</b> ו<b>Plugins</b> — ואיך לבחור ביניהן. 120 דקות, כולל דמו של 40 דקות בסוף.</div>
@@ -303,50 +307,50 @@ body.he-mode .t-he{display:inline!important}
 
     <!-- 2 · RECAP -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Recap</span></div>
-      <h2 class="s-title">Where we left off</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Recap</span><span class="t-he">חזרה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Where we left off</span><span class="t-he">איפה עצרנו</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr .85fr;align-items:center">
           <div>
-            <div class="pill" style="margin-bottom:14px">Sessions 1–2</div>
-            <div class="nrow"><span class="num">✓</span><div class="nt">The agent operates inside its own <b>runtime</b><span class="sub">reads &amp; writes files, spawns subagents</span></div></div>
-            <div class="nrow"><span class="num">✓</span><div class="nt">Context Engineering + Compounding make it <b>sharper</b><span class="sub">the loop gets better as your repo teaches it</span></div></div>
-            <div class="nrow"><span class="num" style="background:linear-gradient(135deg,#7a2820,#dc4b3e)">✗</span><div class="nt">But it still can't touch the <b style="color:#ff9d92">outside world</b><span class="sub">no way to open a PR, ping Slack, query a DB</span></div></div>
+            <div class="pill" style="margin-bottom:14px"><span class="t-en">Sessions 1–2</span><span class="t-he">מפגשים 1–2</span></div>
+            <div class="nrow"><span class="num">✓</span><div class="nt"><span class="t-en">The agent operates inside its own <b>runtime</b></span><span class="t-he">האג'נט פועל בתוך <b>זמן-הריצה</b> של עצמו</span><span class="sub"><span class="t-en">reads &amp; writes files, spawns subagents</span><span class="t-he">קורא וכותב קבצים, מפעיל תת-אג'נטים</span></span></div></div>
+            <div class="nrow"><span class="num">✓</span><div class="nt"><span class="t-en">Context Engineering + Compounding make it <b>sharper</b></span><span class="t-he">Context Engineering + Compounding הופכים אותו ל<b>חד יותר</b></span><span class="sub"><span class="t-en">the loop gets better as your repo teaches it</span><span class="t-he">הלולאה משתפרת ככל שהריפו שלכם מלמד אותה</span></span></div></div>
+            <div class="nrow"><span class="num" style="background:linear-gradient(135deg,#7a2820,#dc4b3e)">✗</span><div class="nt"><span class="t-en">But it still can't touch the <b style="color:#ff9d92">outside world</b></span><span class="t-he">אבל הוא עדיין לא יכול לגעת ב<b style="color:#ff9d92">עולם החיצוני</b></span><span class="sub"><span class="t-en">no way to open a PR, ping Slack, query a DB</span><span class="t-he">אין דרך לפתוח PR, לשלוח ב‑Slack, לתשאל DB</span></span></div></div>
           </div>
           <div class="card" style="background:rgba(255,122,0,.1);border-color:rgba(255,122,0,.35)">
-            <div class="h" style="color:#ffb877">⛔ The gap</div>
-            <p style="color:#d7e3f2">The agent has no way to <b style="color:#ffd9a8">act on the outside world</b> — every real workflow crosses that boundary.</p>
-            <p style="margin-top:12px;color:#eaf3ff;font-weight:700;font-size:17px">Today: how to give the agent legs.</p>
+            <div class="h" style="color:#ffb877"><span class="t-en">⛔ The gap</span><span class="t-he">⛔ הפער</span></div>
+            <p style="color:#d7e3f2"><span class="t-en">The agent has no way to <b style="color:#ffd9a8">act on the outside world</b> — every real workflow crosses that boundary.</span><span class="t-he">לאג'נט אין דרך <b style="color:#ffd9a8">לפעול על העולם החיצוני</b> — כל תהליך עבודה אמיתי חוצה את הגבול הזה.</span></p>
+            <p style="margin-top:12px;color:#eaf3ff;font-weight:700;font-size:17px"><span class="t-en">Today: how to give the agent legs.</span><span class="t-he">היום: איך נותנים לאג'נט רגליים.</span></p>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Recap</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Recap</span><span class="t-he"><b>מפגש 3</b> · חזרה</span></span></div>
       <div class="notes-src">תזכורת קצרה. במפגשים 1–2 בנינו אג'נט חזק — אבל הוא חי <b>בתוך ארגז החול</b> שלו: קורא/כותב קבצים, מריץ פקודות, מפעיל תת-אג'נטים. מה שחסר: <b>לפעול על העולם</b>. לפתוח PR ב-GitHub, לשלוח הודעה ב-Slack, לשאול מסד נתונים. כל תהליך עבודה אמיתי חוצה את הגבול הזה. זה מה שנפתור היום.</div>
     </section>
 
     <!-- 3 · AGENDA -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Agenda</span></div>
-      <h2 class="s-title">Today's agenda</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Agenda</span><span class="t-he">סדר יום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Today's agenda</span><span class="t-he">סדר היום</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 34px">
-          <div class="nrow"><span class="num">1</span><div class="nt"><b>MCP</b> — the Model Context Protocol<span class="sub">the universal tool interface</span></div></div>
-          <div class="nrow"><span class="num">2</span><div class="nt"><b>Skills</b><span class="sub">packaged expertise that loads on demand</span></div></div>
-          <div class="nrow"><span class="num">3</span><div class="nt"><b>Slash commands</b><span class="sub">repeatable agent invocations</span></div></div>
-          <div class="nrow"><span class="num">4</span><div class="nt"><b>Plugins</b><span class="sub">combined bundles of capabilities</span></div></div>
-          <div class="nrow"><span class="num">5</span><div class="nt"><b>Marketplaces</b><span class="sub">the growing plugin ecosystem</span></div></div>
-          <div class="nrow"><span class="num">6</span><div class="nt"><b>Decision framework</b><span class="sub">which abstraction for which need</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en"><b>MCP</b> — the Model Context Protocol</span><span class="t-he"><b>MCP</b> — ה‑Model Context Protocol</span><span class="sub"><span class="t-en">the universal tool interface</span><span class="t-he">ממשק הכלים האוניברסלי</span></span></div></div>
+          <div class="nrow"><span class="num">2</span><div class="nt"><b>Skills</b><span class="sub"><span class="t-en">packaged expertise that loads on demand</span><span class="t-he">מומחיות ארוזה שנטענת לפי הצורך</span></span></div></div>
+          <div class="nrow"><span class="num">3</span><div class="nt"><b>Slash commands</b><span class="sub"><span class="t-en">repeatable agent invocations</span><span class="t-he">הפעלות חוזרות של האג'נט</span></span></div></div>
+          <div class="nrow"><span class="num">4</span><div class="nt"><b>Plugins</b><span class="sub"><span class="t-en">combined bundles of capabilities</span><span class="t-he">חבילות משולבות של יכולות</span></span></div></div>
+          <div class="nrow"><span class="num">5</span><div class="nt"><b>Marketplaces</b><span class="sub"><span class="t-en">the growing plugin ecosystem</span><span class="t-he">אקוסיסטם ה‑plugins הצומח</span></span></div></div>
+          <div class="nrow"><span class="num">6</span><div class="nt"><span class="t-en"><b>Decision framework</b></span><span class="t-he"><b>מסגרת החלטה</b></span><span class="sub"><span class="t-en">which abstraction for which need</span><span class="t-he">איזו הפשטה לאיזה צורך</span></span></div></div>
         </div>
-        <div class="callout" style="margin-top:22px">Then a <b>40-minute live demo</b> that wires GitHub + Slack + Postgres together and ships a real change end-to-end.</div>
+        <div class="callout" style="margin-top:22px"><span class="t-en">Then a <b>40-minute live demo</b> that wires GitHub + Slack + Postgres together and ships a real change end-to-end.</span><span class="t-he">ואז <b>דמו חי של 40 דקות</b> שמחבר GitHub + Slack + Postgres יחד ומשחרר שינוי אמיתי מקצה לקצה.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Agenda</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Agenda</span><span class="t-he"><b>מפגש 3</b> · סדר יום</span></span></div>
       <div class="notes-src">מפת הדרך של היום. שש תחנות: <b>MCP</b> (הפרוטוקול), <b>Skills</b>, <b>Slash commands</b>, <b>Plugins</b>, <b>Marketplaces</b>, ומסגרת החלטה שמחברת הכל. חצי מהמפגש הוא תיאוריה, החצי השני — דמו חי של 40 דקות שבו נחבר שלושה MCP-ים ונעביר משימה מקצה לקצה: issue → PR → הודעת Slack.</div>
     </section>
 
     <!-- 4 · MCP — THE BIG PICTURE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">The big picture</h2>
+      <h2 class="s-title"><span class="t-en">The big picture</span><span class="t-he">התמונה הגדולה</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center">
           <div>
@@ -361,38 +365,38 @@ body.he-mode .t-he{display:inline!important}
             </div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h">🔴 Before MCP</div><p>Every agent wrote <b>custom integrations</b> to every tool — <b class="mono">O(N×M)</b> connectors to build and maintain.</p></div>
-            <div class="card fragment" style="border-color:var(--cyan)"><div class="h">🟢 With MCP</div><p>One protocol, many backends — <b class="mono">O(N+M)</b>. One client speaks to many servers, each exposing typed, schema-validated tools.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h"><span class="t-en">🔴 Before MCP</span><span class="t-he">🔴 לפני MCP</span></div><p><span class="t-en">Every agent wrote <b>custom integrations</b> to every tool — <b class="mono">O(N×M)</b> connectors to build and maintain.</span><span class="t-he">כל אג'נט כתב <b>אינטגרציות ייעודיות</b> לכל כלי — <b class="mono">O(N×M)</b> מחברים לבנות ולתחזק.</span></p></div>
+            <div class="card fragment" style="border-color:var(--cyan)"><div class="h"><span class="t-en">🟢 With MCP</span><span class="t-he">🟢 עם MCP</span></div><p><span class="t-en">One protocol, many backends — <b class="mono">O(N+M)</b>. One client speaks to many servers, each exposing typed, schema-validated tools.</span><span class="t-he">פרוטוקול אחד, הרבה backends — <b class="mono">O(N+M)</b>. client אחד מדבר עם הרבה שרתים, שכל אחד חושף כלים מטופסים ומאומתי-סכמה.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:18px">Open standard from <b>Anthropic (Nov 2024)</b>. The analogy: MCP is to tools what <b>LSP</b> is to editors — one protocol, many language backends.</div>
+        <div class="callout" style="margin-top:18px"><span class="t-en">Open standard from <b>Anthropic (Nov 2024)</b>. The analogy: MCP is to tools what <b>LSP</b> is to editors — one protocol, many language backends.</span><span class="t-he">תקן פתוח של <b>Anthropic (נובמבר 2024)</b>. האנלוגיה: MCP הוא לכלים מה ש‑<b>LSP</b> הוא לעורכים — פרוטוקול אחד, הרבה backends של שפות.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">MCP — Model Context Protocol. הבעיה שהוא פותר: לפני MCP, כל אג'נט היה צריך לכתוב אינטגרציה ייעודית לכל כלי — <b>O(N×M)</b> מחברים. עם MCP: פרוטוקול אחד, הרבה שרתים — <b>O(N+M)</b>. <b>Claude Code הוא ה-client</b>; כל שירות חושף <b>MCP server</b> עם כלים מטופסים. אנלוגיה שעוזרת: כמו ש-<b>LSP</b> נתן פרוטוקול אחד לכל שפות התכנות ב-IDE, MCP נותן פרוטוקול אחד לכל הכלים. תקן פתוח של Anthropic מנובמבר 2024.</div>
     </section>
 
     <!-- 5 · THE TRANSPORTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">The transports</h2>
+      <h2 class="s-title"><span class="t-en">The transports</span><span class="t-he">הטרנספורטים</span></h2>
       <div class="s-body">
         <table class="tbl">
-          <tr><th style="width:14%">Transport</th><th style="width:13%">Spec status</th><th style="width:32%">Use case</th><th style="width:22%">Lifecycle</th><th style="width:19%">Auth</th></tr>
-          <tr><td class="k mono">stdio</td><td><b style="color:var(--green)">official</b></td><td>Local servers (filesystem, git, sqlite) you run yourself</td><td>Spawned per session</td><td>Inherits OS user</td></tr>
-          <tr><td class="k mono">HTTP</td><td><b style="color:var(--green)">official</b></td><td>Remote / cloud servers (GitHub, Slack) — most popular; the spec's <span class="mono">streamable-http</span></td><td>Long-lived, per call</td><td>OAuth / token</td></tr>
-          <tr><td class="k mono">SSE <span style="color:var(--red);font-weight:800">⚠</span></td><td><b style="color:var(--red)">deprecated</b></td><td>The old <b>HTTP+SSE</b> transport — superseded by streamable HTTP</td><td>Server-pushed stream</td><td>OAuth</td></tr>
-          <tr><td class="k mono">WebSocket</td><td><b style="color:var(--accent)">custom</b></td><td>Persistent bidirectional push — config-file only, not in <code>claude mcp add</code></td><td>Persistent connection</td><td>Header token</td></tr>
+          <tr><th style="width:14%"><span class="t-en">Transport</span><span class="t-he">טרנספורט</span></th><th style="width:13%"><span class="t-en">Spec status</span><span class="t-he">סטטוס בתקן</span></th><th style="width:32%"><span class="t-en">Use case</span><span class="t-he">תרחיש שימוש</span></th><th style="width:22%"><span class="t-en">Lifecycle</span><span class="t-he">מחזור חיים</span></th><th style="width:19%"><span class="t-en">Auth</span><span class="t-he">אימות</span></th></tr>
+          <tr><td class="k mono">stdio</td><td><b style="color:var(--green)"><span class="t-en">official</span><span class="t-he">רשמי</span></b></td><td><span class="t-en">Local servers (filesystem, git, sqlite) you run yourself</span><span class="t-he">שרתים מקומיים (filesystem, git, sqlite) שאתם מריצים בעצמכם</span></td><td><span class="t-en">Spawned per session</span><span class="t-he">נוצר לכל סשן</span></td><td><span class="t-en">Inherits OS user</span><span class="t-he">יורש את משתמש ה‑OS</span></td></tr>
+          <tr><td class="k mono">HTTP</td><td><b style="color:var(--green)"><span class="t-en">official</span><span class="t-he">רשמי</span></b></td><td><span class="t-en">Remote / cloud servers (GitHub, Slack) — most popular; the spec's <span class="mono">streamable-http</span></span><span class="t-he">שרתים מרוחקים / בענן (GitHub, Slack) — הנפוץ ביותר; ה‑<span class="mono">streamable-http</span> של התקן</span></td><td><span class="t-en">Long-lived, per call</span><span class="t-he">ארוך-חיים, לפי קריאה</span></td><td>OAuth / token</td></tr>
+          <tr><td class="k mono">SSE <span style="color:var(--red);font-weight:800">⚠</span></td><td><b style="color:var(--red)"><span class="t-en">deprecated</span><span class="t-he">הוצא משימוש</span></b></td><td><span class="t-en">The old <b>HTTP+SSE</b> transport — superseded by streamable HTTP</span><span class="t-he">טרנספורט <b>HTTP+SSE</b> הישן — הוחלף ב‑streamable HTTP</span></td><td><span class="t-en">Server-pushed stream</span><span class="t-he">זרם בדחיפת שרת</span></td><td>OAuth</td></tr>
+          <tr><td class="k mono">WebSocket</td><td><b style="color:var(--accent)"><span class="t-en">custom</span><span class="t-he">מותאם אישית</span></b></td><td><span class="t-en">Persistent bidirectional push — config-file only, not in <code>claude mcp add</code></span><span class="t-he">push דו-כיווני מתמשך — דרך קובץ קונפיג בלבד, לא ב‑<code>claude mcp add</code></span></td><td><span class="t-en">Persistent connection</span><span class="t-he">חיבור מתמשך</span></td><td><span class="t-en">Header token</span><span class="t-he">token ב‑header</span></td></tr>
         </table>
-        <div class="callout" style="margin-top:18px">The spec defines <b>two official transports</b> — stdio &amp; streamable HTTP; the rest is legacy or custom. <b>HTTP</b> is what you'll use for nearly every hosted server, <b>stdio</b> for local-only servers you write. <code>claude mcp add --transport</code> accepts <b>http · sse · stdio</b> only; WebSocket is configured via JSON (<code>add-json</code> / <code>.mcp.json</code>).</div>
+        <div class="callout" style="margin-top:18px"><span class="t-en">The spec defines <b>two official transports</b> — stdio &amp; streamable HTTP; the rest is legacy or custom. <b>HTTP</b> is what you'll use for nearly every hosted server, <b>stdio</b> for local-only servers you write. <code>claude mcp add --transport</code> accepts <b>http · sse · stdio</b> only; WebSocket is configured via JSON (<code>add-json</code> / <code>.mcp.json</code>).</span><span class="t-he">התקן מגדיר <b>שני טרנספורטים רשמיים</b> — stdio ו‑streamable HTTP; כל השאר legacy או custom. ב‑<b>HTTP</b> תשתמשו כמעט לכל שרת מתארח, ב‑<b>stdio</b> לשרתים מקומיים שאתם כותבים. <code>claude mcp add --transport</code> מקבל רק <b>http · sse · stdio</b>; את WebSocket מגדירים דרך JSON (<code>add-json</code> / <code>.mcp.json</code>).</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">נקודת פתיחה חשובה: ה-spec של MCP מגדיר <b>רק שני טרנספורטים רשמיים</b> — stdio ו-Streamable HTTP; כל השאר legacy או custom. <b>stdio</b> — שרת מקומי שרץ כתת-תהליך על המכונה שלכם (filesystem, git). <b>HTTP</b> — שרתים מרוחקים בענן (GitHub, Slack); זה הנפוץ ביותר, כמעט כל שרת מתארח מדבר HTTP; בקבצי קונפיג אפשר לכתוב גם <code>streamable-http</code> כשם חלופי. <b>SSE</b> — הטרנספורט הישן HTTP+SSE, כבר <b>deprecated</b> ומוחלף ב-streamable HTTP (הדיוק בשקף הבא). <b>WebSocket</b> — לא בתקן; חיבור דו-כיווני מתמשך שמוגדר רק דרך קובץ קונפיג/<code>add-json</code> — הדגל <code>--transport</code> מקבל רק http·sse·stdio. הכלל הפשוט: מרוחק = HTTP, מקומי-משלכם = stdio.</div>
     </section>
 
     <!-- 6 · SSE & WEBSOCKET — THE FINE PRINT -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">SSE &amp; WebSocket — the fine print</h2>
+      <h2 class="s-title"><span class="t-en">SSE &amp; WebSocket — the fine print</span><span class="t-he">SSE ו‑WebSocket — האותיות הקטנות</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr 1fr;gap:16px">
           <div>
@@ -410,20 +414,20 @@ body.he-mode .t-he{display:inline!important}
             </div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16.5px">📡 SSE isn't dead</div><p style="font-size:14.5px">What's deprecated is the old <b>HTTP+SSE transport</b>. SSE as a <b>technique</b> lives on inside streamable HTTP — it's the optional streaming mode for server → client messages.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:16.5px">🔌 WebSocket = custom transport</div><p style="font-size:14.5px">Not in the official spec. MCP is JSON-RPC and <b>transport-agnostic</b>, so custom transports are allowed — but standard MCP clients won't connect to them automatically.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16.5px"><span class="t-en">📡 SSE isn't dead</span><span class="t-he">📡 SSE לא מת</span></div><p style="font-size:14.5px"><span class="t-en">What's deprecated is the old <b>HTTP+SSE transport</b>. SSE as a <b>technique</b> lives on inside streamable HTTP — it's the optional streaming mode for server → client messages.</span><span class="t-he">מה שהוצא משימוש הוא <b>טרנספורט HTTP+SSE</b> הישן. SSE כ<b>טכניקה</b> חי וקיים בתוך streamable HTTP — מצב ההזרמה האופציונלי להודעות שרת → client.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:16.5px"><span class="t-en">🔌 WebSocket = custom transport</span><span class="t-he">🔌 WebSocket = טרנספורט custom</span></div><p style="font-size:14.5px"><span class="t-en">Not in the official spec. MCP is JSON-RPC and <b>transport-agnostic</b>, so custom transports are allowed — but standard MCP clients won't connect to them automatically.</span><span class="t-he">לא חלק מהתקן הרשמי. MCP מבוסס JSON-RPC ולכן <b>אגנוסטי לטרנספורט</b> — טרנספורטים מותאמים מותרים, אבל clients סטנדרטיים של MCP לא יתחברו אליהם אוטומטית.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:16px">Rule of thumb: remote server → <b>streamable HTTP</b>. Reach for WebSocket only when you control <b>both client and server</b> and need a persistent, bidirectional push connection.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Rule of thumb: remote server → <b>streamable HTTP</b>. Reach for WebSocket only when you control <b>both client and server</b> and need a persistent, bidirectional push connection.</span><span class="t-he">כלל אצבע: שרת מרוחק → <b>streamable HTTP</b>. פנו ל‑WebSocket רק כשאתם שולטים <b>גם ב‑client וגם בשרת</b> וצריכים חיבור push מתמשך ודו-כיווני.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">שני דיוקים שמבלבלים את כולם. <b>אחד — SSE לא מת:</b> מה שהוצא משימוש הוא <b>הטרנספורט</b> הישן HTTP+SSE, שעבד עם שני endpoints נפרדים — GET לזרם SSE ארוך-חיים ו-POST להודעות מהלקוח. ב-Streamable HTTP יש <b>endpoint אחד מאוחד</b>, וכל בקשה יכולה לקבל תשובת JSON רגילה <b>או</b> זרם SSE — כלומר SSE כטכניקה חי וקיים בתוך הטרנספורט החדש, בתור מצב הזרמה אופציונלי. <b>שניים — WebSocket הוא לא חלק מהתקן:</b> MCP מבוסס JSON-RPC ולכן אגנוסטי לטרנספורט — ה-spec מתיר במפורש custom transports — אבל client סטנדרטי לא יתחבר אליו אוטומטית. משתמשים בו רק כששולטים <b>בשני הצדדים</b> וצריכים חיבור דו-כיווני מתמשך (push). כלל אצבע: שרת מרוחק = Streamable HTTP.</div>
     </section>
 
     <!-- 7 · JSON-RPC UNDER THE HOOD -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">JSON-RPC under the hood</h2>
+      <h2 class="s-title"><span class="t-en">JSON-RPC under the hood</span><span class="t-he">JSON-RPC מתחת למכסה המנוע</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
           <div class="doc">
@@ -447,19 +451,19 @@ body.he-mode .t-he{display:inline!important}
           </div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:16px">
-          <div class="card fragment"><div class="h" style="font-size:16px">📮 Boring on purpose</div><p style="font-size:14.5px">Standard JSON-RPC 2.0 over the chosen transport. Boring protocols compose well.</p></div>
-          <div class="card fragment"><div class="h" style="font-size:16px">🔍 Introspectable</div><p style="font-size:14.5px"><code>tools/list</code> returns every tool + its input schema.</p></div>
-          <div class="card fragment"><div class="h" style="font-size:16px">🎯 Self-selecting</div><p style="font-size:14.5px">The agent picks tools by matching descriptions to the task.</p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">📮 Boring on purpose</span><span class="t-he">📮 משעמם בכוונה</span></div><p style="font-size:14.5px"><span class="t-en">Standard JSON-RPC 2.0 over the chosen transport. Boring protocols compose well.</span><span class="t-he">JSON-RPC 2.0 סטנדרטי מעל הטרנספורט הנבחר. פרוטוקולים משעממים מתחברים היטב.</span></p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">🔍 Introspectable</span><span class="t-he">🔍 ניתן לחקירה</span></div><p style="font-size:14.5px"><span class="t-en"><code>tools/list</code> returns every tool + its input schema.</span><span class="t-he"><code>tools/list</code> מחזיר כל כלי + סכמת הקלט שלו.</span></p></div>
+          <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">🎯 Self-selecting</span><span class="t-he">🎯 בחירה עצמית</span></div><p style="font-size:14.5px"><span class="t-en">The agent picks tools by matching descriptions to the task.</span><span class="t-he">האג'נט בוחר כלים לפי התאמת התיאורים למשימה.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">מה קורה מתחת למכסה המנוע? <b>JSON-RPC 2.0</b> — פרוטוקול קריאות פרוצדורה ותיק ומשעמם, וזה יתרון: פרוטוקולים משעממים מתחברים היטב. הלקוח שולח <code>tools/call</code> עם שם הכלי וארגומנטים; השרת מחזיר <code>result</code> עם content. שני דברים חשובים: הכלים <b>ניתנים לחקירה</b> — <code>tools/list</code> מחזיר את כל הכלים והסכמות שלהם; והאג'נט <b>בוחר בעצמו</b> את הכלי הנכון לפי התיאור. אתם כמעט לא תיגעו במפרט ה-200 עמודים.</div>
     </section>
 
     <!-- 8 · CONFIGURATION -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Configuration (<code>.mcp.json</code>)</h2>
+      <h2 class="s-title"><span class="t-en">Configuration (<code>.mcp.json</code>)</span><span class="t-he">קונפיגורציה (<code>.mcp.json</code>)</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.25fr .75fr;align-items:center">
           <div class="doc">
@@ -478,89 +482,89 @@ body.he-mode .t-he{display:inline!important}
 } }</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">📍 Three scopes</div><p style="font-size:14px"><b>project</b> = <code>.mcp.json</code> (committed &amp; shared; needs one-time approval). <b>local</b> (default) &amp; <b>user</b> = <code>~/.claude.json</code>.</p></div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">🔑 Secrets stay out</div><p style="font-size:14px"><code>${SLACK_TOKEN}</code> interpolates from the environment (<code>${VAR:-default}</code> for fallbacks) — never hard-code secrets.</p></div>
-            <div class="warn fragment"><span class="x">!</span><div class="t"><b>Never commit tokens.</b> Use env vars + <code>.gitignore</code>; project config can be shared safely only when it holds no secrets.</div></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px"><span class="t-en">📍 Three scopes</span><span class="t-he">📍 שלושה scopes</span></div><p style="font-size:14px"><span class="t-en"><b>project</b> = <code>.mcp.json</code> (committed &amp; shared; needs one-time approval). <b>local</b> (default) &amp; <b>user</b> = <code>~/.claude.json</code>.</span><span class="t-he"><b>project</b> = <code>.mcp.json</code> (נכנס ל‑git ומשותף; דורש אישור חד-פעמי). <b>local</b> (ברירת המחדל) ו‑<b>user</b> = <code>~/.claude.json</code>.</span></p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px"><span class="t-en">🔑 Secrets stay out</span><span class="t-he">🔑 סודות נשארים בחוץ</span></div><p style="font-size:14px"><span class="t-en"><code>${SLACK_TOKEN}</code> interpolates from the environment (<code>${VAR:-default}</code> for fallbacks) — never hard-code secrets.</span><span class="t-he"><code>${SLACK_TOKEN}</code> נשאב ממשתני הסביבה (<code>${VAR:-default}</code> לברירת מחדל) — אף פעם לא מקדדים סודות בקובץ.</span></p></div>
+            <div class="warn fragment"><span class="x">!</span><div class="t"><span class="t-en"><b>Never commit tokens.</b> Use env vars + <code>.gitignore</code>; project config can be shared safely only when it holds no secrets.</span><span class="t-he"><b>אף פעם לא מקמיטים tokens.</b> השתמשו במשתני סביבה + <code>.gitignore</code>; קונפיג project בטוח לשיתוף רק כשאין בו סודות.</span></div></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">איפה מגדירים שרתים? <b>שלושה scopes</b>: <b>project</b> — <code>.mcp.json</code> בשורש הריפו, נכנס ל-git ומשותף לצוות (שרת project דורש <b>אישור חד-פעמי</b> בשימוש ראשון; איפוס עם <code>claude mcp reset-project-choices</code>); <b>local</b> (ברירת המחדל) ו-<b>user</b> — שניהם ב-<code>~/.claude.json</code> (local מפוצל לפי נתיב הפרויקט). תחת המפתח <code>mcpServers</code>, כל שרת מקבל <code>type</code> ו-<code>url</code> (או <code>command</code>+<code>args</code> ל-stdio). קריטי: <b>אף פעם לא לשים סודות בקובץ</b>. משתמשים ב-<code>${SLACK_TOKEN}</code> ממשתני הסביבה — ואפשר גם ברירת מחדל: <code>${VAR:-default}</code>. <b>שימו לב — זה השתנה:</b> בעבר זה היה <code>settings.json</code>; היום הקבצים הם <code>.mcp.json</code> ו-<code>~/.claude.json</code>.</div>
     </section>
 
     <!-- 9 · POPULAR MCPs — SOURCE CONTROL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Popular servers — source control</h2>
+      <h2 class="s-title"><span class="t-en">Popular servers — source control</span><span class="t-he">שרתים פופולריים — בקרת גרסאות</span></h2>
       <div class="s-body">
         <div style="display:flex;flex-direction:column;gap:12px;max-width:900px;margin-inline:auto;width:100%">
-          <div class="srv"><div class="nm">GitHub</div><div class="ds">PRs · issues · file content · repo search · Actions logs — <b>read + write</b></div></div>
-          <div class="srv b"><div class="nm">GitLab</div><div class="ds">Equivalent coverage for GitLab — MRs, issues, pipelines</div></div>
-          <div class="srv b"><div class="nm">Bitbucket</div><div class="ds">Equivalent coverage for Bitbucket — PRs, pipelines</div></div>
+          <div class="srv"><div class="nm">GitHub</div><div class="ds"><span class="t-en">PRs · issues · file content · repo search · Actions logs — <b>read + write</b></span><span class="t-he">PRs · issues · תוכן קבצים · חיפוש בריפו · לוגים של Actions — <b>קריאה + כתיבה</b></span></div></div>
+          <div class="srv b"><div class="nm">GitLab</div><div class="ds"><span class="t-en">Equivalent coverage for GitLab — MRs, issues, pipelines</span><span class="t-he">כיסוי מקביל ל‑GitLab — MRs, issues, pipelines</span></div></div>
+          <div class="srv b"><div class="nm">Bitbucket</div><div class="ds"><span class="t-en">Equivalent coverage for Bitbucket — PRs, pipelines</span><span class="t-he">כיסוי מקביל ל‑Bitbucket — PRs, pipelines</span></div></div>
         </div>
-        <div class="callout" style="margin-top:20px;max-width:900px;margin-inline:auto"><b>GitHub MCP is the most-used in practice</b> — install it first. It pays for itself within a day: the agent opens PRs, comments, updates labels, and reads Actions logs without you leaving the session.</div>
+        <div class="callout" style="margin-top:20px;max-width:900px;margin-inline:auto"><span class="t-en"><b>GitHub MCP is the most-used in practice</b> — install it first. It pays for itself within a day: the agent opens PRs, comments, updates labels, and reads Actions logs without you leaving the session.</span><span class="t-he"><b>GitHub MCP הוא הנפוץ ביותר בפועל</b> — התקינו אותו ראשון. הוא מחזיר את ההשקעה תוך יום: האג'נט פותח PRs, מגיב, מעדכן labels וקורא לוגים של Actions בלי שתצאו מהסשן.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">נעבור על השרתים הפופולריים לפי קטגוריה — לא כדי לשנן, אלא כדי שתדעו מה קיים. בקרת גרסאות: <b>GitHub</b> הוא המלך — PR-ים, issues, תוכן קבצים, לוגים של Actions, והכל <b>קריאה וכתיבה</b>. אם מתקינים שרת אחד — זה הוא. הוא מחזיר את ההשקעה תוך יום. GitLab ו-Bitbucket עם כיסוי מקביל.</div>
     </section>
 
     <!-- 10 · POPULAR MCPs — COMMUNICATIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Popular servers — communications</h2>
+      <h2 class="s-title"><span class="t-en">Popular servers — communications</span><span class="t-he">שרתים פופולריים — תקשורת</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px">
-          <div class="srv g"><div class="nm">Slack</div><div class="ds">messages · threads · canvas · reactions · search</div></div>
-          <div class="srv"><div class="nm">Linear</div><div class="ds">issues · sprints · comments</div></div>
-          <div class="srv o"><div class="nm">Jira</div><div class="ds">tickets · sprints · transitions</div></div>
-          <div class="srv b"><div class="nm">Discord</div><div class="ds">for community-based teams</div></div>
+          <div class="srv g"><div class="nm">Slack</div><div class="ds"><span class="t-en">messages · threads · canvas · reactions · search</span><span class="t-he">הודעות · שרשורים · canvas · reactions · חיפוש</span></div></div>
+          <div class="srv"><div class="nm">Linear</div><div class="ds"><span class="t-en">issues · sprints · comments</span><span class="t-he">issues · ספרינטים · תגובות</span></div></div>
+          <div class="srv o"><div class="nm">Jira</div><div class="ds"><span class="t-en">tickets · sprints · transitions</span><span class="t-he">טיקטים · ספרינטים · transitions</span></div></div>
+          <div class="srv b"><div class="nm">Discord</div><div class="ds"><span class="t-en">for community-based teams</span><span class="t-he">לצוותים קהילתיים</span></div></div>
         </div>
-        <div class="callout" style="margin-top:20px"><b>Slack is the most-used here</b> — and the <b>canvas</b> integration is underrated: the agent can post a rich, formatted summary straight from a session instead of dumping a wall of text.</div>
+        <div class="callout" style="margin-top:20px"><span class="t-en"><b>Slack is the most-used here</b> — and the <b>canvas</b> integration is underrated: the agent can post a rich, formatted summary straight from a session instead of dumping a wall of text.</span><span class="t-he"><b>Slack הוא הנפוץ ביותר כאן</b> — ואינטגרציית ה‑<b>canvas</b> לא מוערכת מספיק: האג'נט יכול לפרסם סיכום עשיר ומעוצב ישר מהסשן, במקום לזרוק קיר של טקסט.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">תקשורת. <b>Slack</b> הנפוץ ביותר — הודעות, שרשורים, reactions, וחיפוש. הפיצ'ר שלא מנוצל מספיק: <b>canvas</b> — האג'נט יכול לפרסם סיכום מעוצב ועשיר ישר מהסשן, במקום לזרוק קיר טקסט. Linear ו-Jira לניהול משימות וספרינטים; Discord לצוותים קהילתיים.</div>
     </section>
 
     <!-- 11 · POPULAR MCPs — DATA -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Popular servers — data</h2>
+      <h2 class="s-title"><span class="t-en">Popular servers — data</span><span class="t-he">שרתים פופולריים — נתונים</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px">
-          <div class="srv"><div class="nm">Postgres</div><div class="ds">query · schema introspection · <code>EXPLAIN ANALYZE</code></div></div>
-          <div class="srv b"><div class="nm">Snowflake</div><div class="ds">+ warehouse cost tracking</div></div>
-          <div class="srv b"><div class="nm">BigQuery</div><div class="ds">+ partitioning &amp; clustering</div></div>
-          <div class="srv o"><div class="nm">Redis</div><div class="ds">keys · TTLs · structures</div></div>
-          <div class="srv o" style="grid-column:span 2"><div class="nm">Elasticsearch</div><div class="ds">search · index management</div></div>
+          <div class="srv"><div class="nm">Postgres</div><div class="ds"><span class="t-en">query · schema introspection · <code>EXPLAIN ANALYZE</code></span><span class="t-he">שאילתות · חקירת סכמה · <code>EXPLAIN ANALYZE</code></span></div></div>
+          <div class="srv b"><div class="nm">Snowflake</div><div class="ds"><span class="t-en">+ warehouse cost tracking</span><span class="t-he">+ מעקב עלויות warehouse</span></div></div>
+          <div class="srv b"><div class="nm">BigQuery</div><div class="ds"><span class="t-en">+ partitioning &amp; clustering</span><span class="t-he">+ partitioning ו‑clustering</span></div></div>
+          <div class="srv o"><div class="nm">Redis</div><div class="ds"><span class="t-en">keys · TTLs · structures</span><span class="t-he">מפתחות · TTLs · מבנים</span></div></div>
+          <div class="srv o" style="grid-column:span 2"><div class="nm">Elasticsearch</div><div class="ds"><span class="t-en">search · index management</span><span class="t-he">חיפוש · ניהול אינדקסים</span></div></div>
         </div>
-        <div class="warn" style="margin-top:20px"><span class="x">🔒</span><div class="t"><b>Run database MCPs read-only.</b> The reference Postgres server is read-only; enforce it at the <b>DB role</b> level (a <code>SELECT</code>-only user) — that's the only real guarantee. Enable writes only with an explicit allowlist.</div></div>
+        <div class="warn" style="margin-top:20px"><span class="x">🔒</span><div class="t"><span class="t-en"><b>Run database MCPs read-only.</b> The reference Postgres server is read-only; enforce it at the <b>DB role</b> level (a <code>SELECT</code>-only user) — that's the only real guarantee. Enable writes only with an explicit allowlist.</span><span class="t-he"><b>הריצו MCP של מסדי נתונים ב‑read-only.</b> שרת ה‑Postgres הרשמי הוא read-only; אכפו זאת ברמת <b>ה‑role של ה‑DB</b> (משתמש <code>SELECT</code> בלבד) — זו הערובה האמיתית היחידה. כתיבה מפעילים רק עם allowlist מפורש.</span></div></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">נתונים. <b>Postgres</b> — שאילתות, חקירת סכמה, ו-<code>EXPLAIN ANALYZE</code> (האג'נט יכול לאבחן שאילתה איטית ולהציע אינדקס). Snowflake עם מעקב עלויות, BigQuery, Redis, ElasticSearch. נקודת בטיחות קריטית: <b>שרתי DB הם read-only כברירת מחדל</b>. כתיבה מפעילים רק עם allowlist מפורש. אג'נט עם <code>DELETE</code> פתוח = צרות.</div>
     </section>
 
     <!-- 12 · POPULAR MCPs — DEVOPS & OBSERVABILITY -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Popular servers — DevOps &amp; observability</h2>
+      <h2 class="s-title"><span class="t-en">Popular servers — DevOps &amp; observability</span><span class="t-he">שרתים פופולריים — DevOps ותצפיתיות</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px">
-          <div class="srv"><div class="nm">Sentry</div><div class="ds">error tracking · source-map mapping</div></div>
-          <div class="srv b"><div class="nm">Datadog</div><div class="ds">metrics · traces · dashboards</div></div>
-          <div class="srv o"><div class="nm">PagerDuty</div><div class="ds">incidents · on-call</div></div>
-          <div class="srv b"><div class="nm">AWS · GCP · Azure</div><div class="ds">resource introspection (CDK / Terraform)</div></div>
-          <div class="srv g" style="grid-column:span 2"><div class="nm">Playwright</div><div class="ds">browser automation — testing, scraping, screenshotting</div></div>
+          <div class="srv"><div class="nm">Sentry</div><div class="ds"><span class="t-en">error tracking · source-map mapping</span><span class="t-he">מעקב שגיאות · מיפוי source-maps</span></div></div>
+          <div class="srv b"><div class="nm">Datadog</div><div class="ds"><span class="t-en">metrics · traces · dashboards</span><span class="t-he">מטריקות · traces · דשבורדים</span></div></div>
+          <div class="srv o"><div class="nm">PagerDuty</div><div class="ds"><span class="t-en">incidents · on-call</span><span class="t-he">תקריות · on-call</span></div></div>
+          <div class="srv b"><div class="nm">AWS · GCP · Azure</div><div class="ds"><span class="t-en">resource introspection (CDK / Terraform)</span><span class="t-he">חקירת משאבים (CDK / Terraform)</span></div></div>
+          <div class="srv g" style="grid-column:span 2"><div class="nm">Playwright</div><div class="ds"><span class="t-en">browser automation — testing, scraping, screenshotting</span><span class="t-he">אוטומציית דפדפן — בדיקות, סקרייפינג, צילומי מסך</span></div></div>
         </div>
-        <div class="callout" style="margin-top:20px"><b>Sentry MCP is high-value</b> — the agent reads a live stack trace, maps it back through source-maps, and proposes a fix in a single session.</div>
+        <div class="callout" style="margin-top:20px"><span class="t-en"><b>Sentry MCP is high-value</b> — the agent reads a live stack trace, maps it back through source-maps, and proposes a fix in a single session.</span><span class="t-he"><b>Sentry MCP בעל ערך גבוה</b> — האג'נט קורא stack trace חי, ממפה אותו חזרה דרך source-maps, ומציע תיקון בסשן אחד.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">DevOps ותצפיתיות. <b>Sentry</b> בעל ערך גבוה — האג'נט קורא stack trace חי, ממפה אותו דרך source-maps חזרה לקוד המקור, ומציע תיקון בסשן אחד. Datadog למטריקות וטרייסים, PagerDuty לתקריות, ושרתי הענן (AWS/GCP/Azure) לחקירת משאבים. Playwright — אוטומציה של דפדפן לבדיקות וסקרייפינג. שוב: זה בופה, לא רשימת קניות — בוחרים לפי הסטאק שלכם.</div>
     </section>
 
     <!-- 13 · THE /mcp COMMAND & CLI -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Managing servers (<code>/mcp</code> &amp; CLI)</h2>
+      <h2 class="s-title"><span class="t-en">Managing servers (<code>/mcp</code> &amp; CLI)</span><span class="t-he">ניהול שרתים (<code>/mcp</code> ו‑CLI)</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
           <div class="term"><span class="d"># inside a session — status + actions</span>
@@ -582,52 +586,52 @@ body.he-mode .t-he{display:inline!important}
 <span class="p">$</span> claude mcp <span class="m">remove</span> sentry
 <span class="p">$</span> claude mcp <span class="m">reset-project-choices</span></div>
         </div>
-        <div class="callout" style="margin-top:16px">Tool you expect isn't firing? <code>claude mcp get &lt;server&gt;</code> reveals whether it's even <b>registered</b> — and the <code>/mcp</code> menu shows connection + auth status without a restart.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Tool you expect isn't firing? <code>claude mcp get &lt;server&gt;</code> reveals whether it's even <b>registered</b> — and the <code>/mcp</code> menu shows connection + auth status without a restart.</span><span class="t-he">כלי שציפיתם לו לא נורה? <code>claude mcp get &lt;server&gt;</code> מגלה אם הוא בכלל <b>רשום</b> — ותפריט <code>/mcp</code> מראה סטטוס חיבור ואימות בלי restart.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">איך מנהלים שרתים? שני מקומות. <b>בתוך סשן</b>: הפקודה <code>/mcp</code> פותחת <b>תפריט אינטראקטיבי</b> — סטטוס השרתים (מספר כלים, מחובר/ממתין), חקירת כלים, ואימות OAuth (אין תת-פקודות enable/disable). <b>מחוץ לסשן</b>: ה-CLI <code>claude mcp</code> — <code>list</code>, <code>get &lt;server&gt;</code> (מראה את הכלים והסכמות), <code>add --transport http &lt;name&gt; &lt;url&gt;</code>, <code>add-json</code> (שרת מ-JSON גולמי), <code>remove</code>, ו-<code>reset-project-choices</code> (איפוס אישורי שרתי project). טיפ דיבוג: כלי לא נורה? <code>claude mcp get</code> מגלה אם הוא בכלל רשום. <b>תיקון מהקלטת ה-PPTX:</b> list/get/add/remove הם <b>CLI</b> (<code>claude mcp …</code>), לא תת-פקודות של <code>/mcp</code>.</div>
     </section>
 
     <!-- 14 · OAUTH FLOWS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">OAuth flows</h2>
+      <h2 class="s-title"><span class="t-en">OAuth flows</span><span class="t-he">זרימות OAuth</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 30px">
-          <div class="nrow"><span class="num">1</span><div class="nt">First-time setup<span class="sub">run <code>/mcp</code> (or <code>claude mcp login &lt;server&gt;</code>) → browser → OAuth 2.0 consent</span></div></div>
-          <div class="nrow"><span class="num">2</span><div class="nt">Token storage<span class="sub">macOS Keychain · Linux/Windows <code>~/.claude/.credentials.json</code> (mode 0600) — never in <code>.mcp.json</code></span></div></div>
-          <div class="nrow"><span class="num">3</span><div class="nt">Refresh<span class="sub">automatic, in the background — you re-consent rarely</span></div></div>
-          <div class="nrow"><span class="num">4</span><div class="nt">Revocation<span class="sub">"Clear authentication" in the <code>/mcp</code> menu, or <code>claude mcp logout &lt;server&gt;</code></span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en">First-time setup</span><span class="t-he">הגדרה ראשונית</span><span class="sub"><span class="t-en">run <code>/mcp</code> (or <code>claude mcp login &lt;server&gt;</code>) → browser → OAuth 2.0 consent</span><span class="t-he">מריצים <code>/mcp</code> (או <code>claude mcp login &lt;server&gt;</code>) → דפדפן → אישור OAuth 2.0</span></span></div></div>
+          <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en">Token storage</span><span class="t-he">אחסון ה‑token</span><span class="sub"><span class="t-en">macOS Keychain · Linux/Windows <code>~/.claude/.credentials.json</code> (mode 0600) — never in <code>.mcp.json</code></span><span class="t-he">Keychain ב‑macOS · ב‑Linux/Windows <code>~/.claude/.credentials.json</code> (הרשאות 0600) — אף פעם לא ב‑<code>.mcp.json</code></span></span></div></div>
+          <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en">Refresh</span><span class="t-he">רענון</span><span class="sub"><span class="t-en">automatic, in the background — you re-consent rarely</span><span class="t-he">אוטומטי, ברקע — מאשרים מחדש רק לעתים רחוקות</span></span></div></div>
+          <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en">Revocation</span><span class="t-he">ביטול</span><span class="sub"><span class="t-en">"Clear authentication" in the <code>/mcp</code> menu, or <code>claude mcp logout &lt;server&gt;</code></span><span class="t-he">"Clear authentication" בתפריט <code>/mcp</code>, או <code>claude mcp logout &lt;server&gt;</code></span></span></div></div>
         </div>
-        <div class="callout" style="margin-top:22px"><b>Don't put OAuth tokens in <code>.mcp.json</code>.</b> Claude Code stores and refreshes them in the OS keychain / a protected credentials file — config files get committed, credential stores don't.</div>
+        <div class="callout" style="margin-top:22px"><span class="t-en"><b>Don't put OAuth tokens in <code>.mcp.json</code>.</b> Claude Code stores and refreshes them in the OS keychain / a protected credentials file — config files get committed, credential stores don't.</span><span class="t-he"><b>לא שמים tokens של OAuth ב‑<code>.mcp.json</code>.</b> Claude Code שומר ומרענן אותם ב‑keychain של ה‑OS / בקובץ אישורים מוגן — קבצי קונפיג נכנסים ל‑git, מאגרי אישורים לא.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">שרתים מרוחקים דורשים אימות, ורובם משתמשים ב-<b>OAuth 2.0</b>. הזרימה: מריצים <code>/mcp</code> (או מה-CLI: <code>claude mcp login &lt;server&gt;</code> — שימושי להתקנות headless), נפתח דפדפן, מאשרים הרשאות. ה-token נשמר ב-<b>Keychain</b> (macOS) או בקובץ מוגן <code>~/.claude/.credentials.json</code> (Linux/Windows, הרשאות 0600) — <b>לא</b> בקבצי הקונפיג. הרענון אוטומטי ברקע; לביטול: "Clear authentication" בתפריט <code>/mcp</code> או <code>claude mcp logout &lt;server&gt;</code>. הכלל: <b>לא לשים tokens ב-<code>.mcp.json</code></b> — קבצי קונפיג נכנסים ל-git, מאגרי אישורים לא.</div>
     </section>
 
     <!-- 15 · SECURITY CONSIDERATIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Security considerations</h2>
+      <h2 class="s-title"><span class="t-en">Security considerations</span><span class="t-he">שיקולי בטיחות</span></h2>
       <div class="s-body">
         <table class="tbl">
-          <tr><th style="width:38%">Threat</th><th style="width:62%">Mitigation</th></tr>
-          <tr><td class="k">Token leak in logs</td><td>MCP redacts auth headers in logs by default</td></tr>
-          <tr><td class="k">Over-privileged tools</td><td>Server-side scopes — request <code>repo:read</code>, not <code>repo:admin</code></td></tr>
-          <tr><td class="k">Untrusted MCP server</td><td>Pin to specific repos · review the code · prefer first-party servers</td></tr>
-          <tr><td class="k">Prompt injection via tool result</td><td>Only connect servers you <b>trust</b> · treat tool output as untrusted · review actions before they run</td></tr>
-          <tr><td class="k">Cost runaway</td><td>Token budgets per session · cost caps</td></tr>
+          <tr><th style="width:38%"><span class="t-en">Threat</span><span class="t-he">איום</span></th><th style="width:62%"><span class="t-en">Mitigation</span><span class="t-he">מענה</span></th></tr>
+          <tr><td class="k"><span class="t-en">Token leak in logs</span><span class="t-he">דליפת token בלוגים</span></td><td><span class="t-en">MCP redacts auth headers in logs by default</span><span class="t-he">MCP מצנזר headers של אימות בלוגים כברירת מחדל</span></td></tr>
+          <tr><td class="k"><span class="t-en">Over-privileged tools</span><span class="t-he">כלים עם יותר מדי הרשאות</span></td><td><span class="t-en">Server-side scopes — request <code>repo:read</code>, not <code>repo:admin</code></span><span class="t-he">scopes בצד השרת — בקשו <code>repo:read</code>, לא <code>repo:admin</code></span></td></tr>
+          <tr><td class="k"><span class="t-en">Untrusted MCP server</span><span class="t-he">שרת MCP לא מהימן</span></td><td><span class="t-en">Pin to specific repos · review the code · prefer first-party servers</span><span class="t-he">הצמידו לריפו ספציפי · בדקו את הקוד · העדיפו שרתים first-party</span></td></tr>
+          <tr><td class="k"><span class="t-en">Prompt injection via tool result</span><span class="t-he">Prompt injection דרך תוצאת כלי</span></td><td><span class="t-en">Only connect servers you <b>trust</b> · treat tool output as untrusted · review actions before they run</span><span class="t-he">חברו רק שרתים שאתם <b>סומכים עליהם</b> · התייחסו לפלט כלי כאל לא מהימן · בדקו פעולות לפני שהן רצות</span></td></tr>
+          <tr><td class="k"><span class="t-en">Cost runaway</span><span class="t-he">בריחת עלויות</span></td><td><span class="t-en">Token budgets per session · cost caps</span><span class="t-he">תקציבי tokens לסשן · תקרות עלות</span></td></tr>
         </table>
-        <div class="callout" style="margin-top:16px">Treat third-party MCPs like <b>third-party npm packages</b>: pin versions, review code, default to read-only scopes. An MCP tool result is <b>untrusted input</b> — it can carry an injection.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Treat third-party MCPs like <b>third-party npm packages</b>: pin versions, review code, default to read-only scopes. An MCP tool result is <b>untrusted input</b> — it can carry an injection.</span><span class="t-he">התייחסו ל‑MCP צד-שלישי כמו ל<b>חבילות npm צד-שלישי</b>: הצמידו גרסאות, בדקו קוד, וכברירת מחדל scopes של קריאה בלבד. תוצאת כלי MCP היא <b>קלט לא מהימן</b> — היא יכולה לשאת הזרקה.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">בטיחות — קצר אבל קריטי. חמישה איומים ומענים: <b>דליפת token בלוגים</b> → MCP מצנזר headers של אימות. <b>כלים עם יותר מדי הרשאות</b> → scopes בצד השרת, בקשו <code>repo:read</code> ולא <code>repo:admin</code>. <b>שרת לא מהימן</b> → הצמידו לריפו ספציפי, בדקו קוד, העדיפו first-party. <b>Prompt injection דרך תוצאת כלי</b> — זה מסוכן: תוצאת MCP היא <b>קלט לא מהימן</b>, היא יכולה להכיל הזרקה; אמתו לפני שפועלים. <b>עלויות</b> → תקציבי tokens. המסר: התייחסו ל-MCP צד-שלישי כמו לחבילת npm צד-שלישי.</div>
     </section>
 
     <!-- 16 · WRITING A CUSTOM MCP SERVER -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
-      <h2 class="s-title">Writing a custom server</h2>
+      <h2 class="s-title"><span class="t-en">Writing a custom server</span><span class="t-he">כתיבת שרת משלכם</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.35fr .65fr;align-items:center">
           <div class="doc">
@@ -648,20 +652,20 @@ server.registerTool(<span class="a">"lookup_employee"</span>,
 <span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🧰 High-level SDK</div><p style="font-size:13.5px"><code>McpServer</code> + <code>registerTool</code> (TS · Python · Go). <b>stdio</b> for local, <b>HTTP</b> for shared/remote.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">📐 Schema is mandatory</div><p style="font-size:13.5px"><code>inputSchema</code> (a Zod shape) tells the agent how to format calls — no schema, no reliable tool.</p></div>
-            <div class="callout fragment" style="font-size:13.5px">Most teams write <b>one or two</b> internal MCPs wrapping a company API. Small investment, high leverage.</div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">🧰 High-level SDK</span><span class="t-he">🧰 SDK ברמה גבוהה</span></div><p style="font-size:13.5px"><span class="t-en"><code>McpServer</code> + <code>registerTool</code> (TS · Python · Go). <b>stdio</b> for local, <b>HTTP</b> for shared/remote.</span><span class="t-he"><code>McpServer</code> + <code>registerTool</code> (TS · Python · Go). <b>stdio</b> למקומי, <b>HTTP</b> למשותף/מרוחק.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">📐 Schema is mandatory</span><span class="t-he">📐 הסכמה חובה</span></div><p style="font-size:13.5px"><span class="t-en"><code>inputSchema</code> (a Zod shape) tells the agent how to format calls — no schema, no reliable tool.</span><span class="t-he"><code>inputSchema</code> (סכמת Zod) אומר לאג'נט איך לפרמט קריאות — בלי סכמה אין כלי אמין.</span></p></div>
+            <div class="callout fragment" style="font-size:13.5px"><span class="t-en">Most teams write <b>one or two</b> internal MCPs wrapping a company API. Small investment, high leverage.</span><span class="t-he">רוב הצוותים כותבים <b>שרת פנימי אחד או שניים</b> שעוטפים API של החברה. השקעה קטנה, מינוף גבוה.</span></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · MCP</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
       <div class="notes-src">לכתוב שרת MCP משלכם — פשוט יותר ממה שנדמה. יש SDK רשמי ל-TypeScript, Python ו-Go. ה-API המומלץ הוא ה<b>גבוה</b>: יוצרים <code>McpServer</code> ורושמים כלי עם <code>registerTool</code> — שם, תיאור, <code>inputSchema</code> (סכמת Zod), ופונקציה שמקבלת את הארגומנטים כבר מפוענחים. מחברים טרנספורט — <code>stdio</code> למקומי, HTTP למשותף. הכי חשוב: <b>הסכמה חובה</b> — האג'נט משתמש בה כדי לפרמט את הקריאה; בלי סכמה אין כלי אמין. רוב הצוותים כותבים שרת פנימי אחד-שניים שעוטפים API של החברה. <b>תיקון מהמקור:</b> ה-API הישן <code>setRequestHandler("tools/list", …)</code> עם מחרוזת אינו תקין בגרסת ה-SDK היציבה (1.x) — משתמשים ב-<code>McpServer</code>/<code>registerTool</code>, או ב-schema objects ב-API הנמוך.</div>
     </section>
 
     <!-- 17 · WHAT IS A SKILL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">What is a Skill?</h2>
+      <h2 class="s-title"><span class="t-en">What is a Skill?</span><span class="t-he">מה זה Skill?</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:.95fr 1.05fr;align-items:center">
           <div class="doc">
@@ -677,21 +681,21 @@ server.registerTool(<span class="a">"lookup_employee"</span>,
         company-style-guide.md</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px">📦 A packaged capability</div><p style="font-size:14.5px">A directory bundling <b>instructions + examples + references</b> for one capability.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px">⚡ Trigger-based loading</div><p style="font-size:14.5px">Loads <b>only when relevant</b> to the current task — not always-on.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:16px">🪜 Between rule &amp; plugin</div><p style="font-size:14.5px">More structured than a CLAUDE.md rule; lighter than a plugin.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px"><span class="t-en">📦 A packaged capability</span><span class="t-he">📦 יכולת ארוזה</span></div><p style="font-size:14.5px"><span class="t-en">A directory bundling <b>instructions + examples + references</b> for one capability.</span><span class="t-he">תיקייה שאורזת <b>הוראות + דוגמאות + קבצי עזר</b> ליכולת אחת.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px"><span class="t-en">⚡ Trigger-based loading</span><span class="t-he">⚡ טעינה לפי טריגר</span></div><p style="font-size:14.5px"><span class="t-en">Loads <b>only when relevant</b> to the current task — not always-on.</span><span class="t-he">נטען <b>רק כשהוא רלוונטי</b> למשימה הנוכחית — לא תמיד-פעיל.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">🪜 Between rule &amp; plugin</span><span class="t-he">🪜 בין rule ל‑plugin</span></div><p style="font-size:14.5px"><span class="t-en">More structured than a CLAUDE.md rule; lighter than a plugin.</span><span class="t-he">מובנה יותר מכלל CLAUDE.md; קל יותר מ‑plugin.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:16px">Use Skills for capabilities that need <b>significant context</b> to do well — a whole style guide, a multi-step review process, worked examples.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Use Skills for capabilities that need <b>significant context</b> to do well — a whole style guide, a multi-step review process, worked examples.</span><span class="t-he">השתמשו ב‑Skills ליכולות שדורשות <b>הרבה הקשר</b> כדי לעשות אותן טוב — מדריך סגנון שלם, תהליך ביקורת רב-שלבי, דוגמאות עבודה.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">עוברים ל-<b>Skills</b>. Skill הוא <b>תיקייה</b> שאורזת יכולת אחת: הוראות (<code>SKILL.md</code>), דוגמאות, וקבצי עזר (מדריך סגנון, למשל). ההבדל המהותי מ-CLAUDE.md: הוא <b>נטען לפי טריגר</b> — רק כשהוא רלוונטי למשימה, לא תמיד. מבחינת "משקל", הוא באמצע: מובנה יותר מכלל, קל יותר מ-plugin. מתי משתמשים? כשיכולת דורשת <b>הרבה הקשר</b> כדי לעשות אותה טוב — מדריך סגנון שלם, תהליך ביקורת רב-שלבי, דוגמאות.</div>
     </section>
 
     <!-- 18 · SKILL.md FORMAT -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title"><code>SKILL.md</code> format</h2>
+      <h2 class="s-title"><span class="t-en"><code>SKILL.md</code> format</span><span class="t-he">פורמט <code>SKILL.md</code></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr .85fr;align-items:center">
           <div class="doc">
@@ -713,121 +717,121 @@ When reviewing a PR, follow this process:
 2. Check security, performance, then style</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🏷 Frontmatter</div><p style="font-size:13.5px"><code>name</code> · <code>description</code> · <code>allowed-tools</code> — all optional. The <b>always-loaded</b> part; the invocation name comes from the <b>directory name</b>.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">📝 Body</div><p style="font-size:13.5px">The skill's "system prompt" — loaded <b>on activation</b>.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:15px">🔓 <code>allowed-tools</code></div><p style="font-size:13.5px"><b>Pre-approves</b> tools while the skill runs — no permission prompts. To <i>restrict</i>, use <code>disallowed-tools</code>.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🏷 Frontmatter</div><p style="font-size:13.5px"><span class="t-en"><code>name</code> · <code>description</code> · <code>allowed-tools</code> — all optional. The <b>always-loaded</b> part; the invocation name comes from the <b>directory name</b>.</span><span class="t-he"><code>name</code> · <code>description</code> · <code>allowed-tools</code> — כולם אופציונליים. החלק ש<b>תמיד טעון</b>; שם ההפעלה מגיע מ<b>שם התיקייה</b>.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">📝 Body</div><p style="font-size:13.5px"><span class="t-en">The skill's "system prompt" — loaded <b>on activation</b>.</span><span class="t-he">ה"system prompt" של ה‑skill — נטען <b>בהפעלה</b>.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:15px">🔓 <code>allowed-tools</code></div><p style="font-size:13.5px"><span class="t-en"><b>Pre-approves</b> tools while the skill runs — no permission prompts. To <i>restrict</i>, use <code>disallowed-tools</code>.</span><span class="t-he"><b>מאשר מראש</b> כלים בזמן שה‑skill רץ — בלי בקשות הרשאה. כדי <i>להגביל</i>, השתמשו ב‑<code>disallowed-tools</code>.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">The <b>frontmatter</b> makes a Skill loadable; the <b>body</b> makes it effective.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">The <b>frontmatter</b> makes a Skill loadable; the <b>body</b> makes it effective.</span><span class="t-he">ה‑<b>frontmatter</b> הופך Skill לניתן לטעינה; ה‑<b>body</b> הופך אותו לאפקטיבי.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">מבנה <code>SKILL.md</code>: <b>frontmatter</b> ב-YAML למעלה — <code>name</code>, <code>description</code>, ו-<code>allowed-tools</code>, וכולם <b>אופציונליים</b>; זה החלק ש<b>תמיד טעון</b>. שימו לב: שם ההפעלה (<code>/name</code>) מגיע מ<b>שם התיקייה</b>, לא משדה ה-name. ה-<b>body</b> למטה הוא ה"system prompt" של ה-skill — נטען רק בהפעלה. <b>תיקון חשוב:</b> <code>allowed-tools</code> <b>מאשר מראש</b> כלים בזמן שה-skill רץ (בלי הנחיות הרשאה) — הוא <b>לא</b> מגביל; להגבלה יש <code>disallowed-tools</code>. וסדר הקדימויות: deny &gt; ask &gt; allow — כלל ask ב-settings גובר על אישור מראש של skill. המשפט לזכור: ה-frontmatter הופך skill ל<b>ניתן לטעינה</b>, ה-body הופך אותו ל<b>אפקטיבי</b>.</div>
     </section>
 
     <!-- 19 · TRIGGERING ALGORITHM -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">How Skills get loaded</h2>
+      <h2 class="s-title"><span class="t-en">How Skills get loaded</span><span class="t-he">איך Skills נטענים</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 34px">
-          <div class="nrow"><span class="num">1</span><div class="nt">Session starts<span class="sub">every Skill's name loads — always; its <b>description</b> too, up to a ~1% budget</span></div></div>
-          <div class="nrow"><span class="num">2</span><div class="nt">User prompt arrives<span class="sub">"review this PR for security issues"</span></div></div>
-          <div class="nrow"><span class="num">3</span><div class="nt">Claude picks by <b>description</b><span class="sub">no similarity ranking — the model reads them and chooses (or none)</span></div></div>
-          <div class="nrow"><span class="num">4</span><div class="nt">Only the chosen skill's <b>body</b> loads<span class="sub">then stays in context for the rest of the session</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en">Session starts</span><span class="t-he">הסשן מתחיל</span><span class="sub"><span class="t-en">every Skill's name loads — always; its <b>description</b> too, up to a ~1% budget</span><span class="t-he">השם של כל Skill נטען — תמיד; גם ה‑<b>description</b> שלו, עד תקציב של כ‑1%</span></span></div></div>
+          <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en">User prompt arrives</span><span class="t-he">מגיע פרומפט מהמשתמש</span><span class="sub">"review this PR for security issues"</span></div></div>
+          <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en">Claude picks by <b>description</b></span><span class="t-he">קלוד בוחר לפי ה‑<b>description</b></span><span class="sub"><span class="t-en">no similarity ranking — the model reads them and chooses (or none)</span><span class="t-he">אין דירוג similarity — המודל קורא אותם ובוחר (או אף אחד)</span></span></div></div>
+          <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en">Only the chosen skill's <b>body</b> loads</span><span class="t-he">רק ה‑<b>body</b> של ה‑skill הנבחר נטען</span><span class="sub"><span class="t-en">then stays in context for the rest of the session</span><span class="t-he">ואז נשאר בהקשר עד סוף הסשן</span></span></div></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
-          <div class="card" style="background:rgba(43,189,126,.12);border-color:rgba(43,189,126,.4)"><div class="h" style="color:#7ff0bf">✓ Great description</div><p style="color:#d7e3f2">= high activation accuracy = high value. The skill fires exactly when it should.</p></div>
-          <div class="card" style="background:rgba(220,75,62,.12);border-color:rgba(220,75,62,.4)"><div class="h" style="color:#ff9d92">✗ Vague description</div><p style="color:#d7e3f2">= the skill never loads = wasted effort. It's dead weight in the folder.</p></div>
+          <div class="card" style="background:rgba(43,189,126,.12);border-color:rgba(43,189,126,.4)"><div class="h" style="color:#7ff0bf"><span class="t-en">✓ Great description</span><span class="t-he">✓ תיאור מעולה</span></div><p style="color:#d7e3f2"><span class="t-en">= high activation accuracy = high value. The skill fires exactly when it should.</span><span class="t-he">= דיוק הפעלה גבוה = ערך גבוה. ה‑skill נורה בדיוק מתי שצריך.</span></p></div>
+          <div class="card" style="background:rgba(220,75,62,.12);border-color:rgba(220,75,62,.4)"><div class="h" style="color:#ff9d92"><span class="t-en">✗ Vague description</span><span class="t-he">✗ תיאור מעורפל</span></div><p style="color:#d7e3f2"><span class="t-en">= the skill never loads = wasted effort. It's dead weight in the folder.</span><span class="t-he">= ה‑skill אף פעם לא נטען = השקעה מבוזבזת. משקל מת בתיקייה.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">איך הטעינה באמת עובדת (תיקון מהמקור: <b>אין</b> דירוג similarity). בתחילת הסשן, השמות של כל ה-skills נטענים תמיד, והתיאורים עד תקציב של כ-1% מחלון ההקשר. כשמגיע פרומפט, קלוד עצמו קורא את התיאורים ובוחר skill מתאים — או אף אחד. רק אז נטען ה-body של ה-skill <b>הנבחר בלבד</b>, והוא נשאר בהקשר עד סוף הסשן. המסקנה המעשית זהה: <b>שדה ה-description הוא הכל</b> — הוא מה שקלוד רואה כשהוא מחליט. תיאור מעורפל = ה-skill אף פעם לא נבחר = השקעה מבוזבזת. זה מוביל ישר לשקופית הבאה.</div>
     </section>
 
     <!-- 20 · WRITING EFFECTIVE DESCRIPTIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">Writing effective descriptions</h2>
+      <h2 class="s-title"><span class="t-en">Writing effective descriptions</span><span class="t-he">כתיבת תיאורים אפקטיביים</span></h2>
       <div class="s-body">
         <div class="cmp" style="grid-template-columns:.5fr 1.5fr">
-          <div class="ch a">✗ Vague</div><div class="ch b">✓ Specific — what · when · keywords</div>
+          <div class="ch a"><span class="t-en">✗ Vague</span><span class="t-he">✗ מעורפל</span></div><div class="ch b"><span class="t-en">✓ Specific — what · when · keywords</span><span class="t-he">✓ ספציפי — מה · מתי · מילות מפתח</span></div>
           <div class="a-cell mono">"Reviews code"</div><div class="b-cell">"Reviews PRs for security vulnerabilities, performance regressions, and style violations vs the MyCorp guide. <b>Activate when the user asks to review a PR or check a diff.</b>"</div>
           <div class="a-cell mono">"Helps with tests"</div><div class="b-cell">"Generates unit tests for Python services using pytest. <b>Activate when the user asks to write tests, add coverage, or test a function.</b>"</div>
           <div class="a-cell mono" style="border-bottom:0">"Database stuff"</div><div class="b-cell" style="border-bottom:0">"Inspects Postgres schemas, runs <code>EXPLAIN ANALYZE</code>, and proposes indexes. <b>Activate when the user asks about slow queries or schema design.</b>"</div>
         </div>
-        <div class="callout" style="margin-top:16px">Three parts of a strong description: <b>what it does</b> · <b>when to activate</b> · <b>the specific keywords</b> the user will actually type.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Three parts of a strong description: <b>what it does</b> · <b>when to activate</b> · <b>the specific keywords</b> the user will actually type.</span><span class="t-he">שלושה חלקים בתיאור חזק: <b>מה הוא עושה</b> · <b>מתי להפעיל</b> · <b>מילות המפתח הספציפיות</b> שהמשתמש באמת יקליד.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">אם שדה ה-description הוא הכל — איך כותבים אותו טוב? שלושה חלקים: <b>מה הוא עושה</b>, <b>מתי להפעיל</b>, וה<b>מילים הספציפיות</b> שהמשתמש יקליד. תראו את ההבדל: "Reviews code" מול "Reviews PRs for security… Activate when the user asks to review a PR or check a diff". השני מכיל את הטריגרים שהמשתמש באמת יכתוב. זה ההבדל בין skill שנורה תמיד לבין skill מת בתיקייה.</div>
     </section>
 
     <!-- 21 · SKILL TOKEN ECONOMICS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">Token economics</h2>
+      <h2 class="s-title"><span class="t-en">Token economics</span><span class="t-he">כלכלת tokens</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:18px;align-items:stretch">
           <div class="stat" style="background:rgba(43,189,126,.1);border-color:rgba(43,189,126,.4)">
-            <div class="sub" style="color:#7ff0bf">Always-loaded · frontmatter only</div>
+            <div class="sub" style="color:#7ff0bf"><span class="t-en">Always-loaded · frontmatter only</span><span class="t-he">תמיד טעון · frontmatter בלבד</span></div>
             <div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">~5,000</div>
-            <div class="lbl" style="color:#cfe3d8">100 skills × ~50 tokens each<br>every description sits in context</div>
+            <div class="lbl" style="color:#cfe3d8"><span class="t-en">100 skills × ~50 tokens each<br>every description sits in context</span><span class="t-he">100 skills × ~50 tokens כל אחד<br>כל description יושב בהקשר</span></div>
           </div>
           <div class="stat" style="background:rgba(220,75,62,.1);border-color:rgba(220,75,62,.4)">
-            <div class="sub" style="color:#ff9d92">If all bodies loaded</div>
+            <div class="sub" style="color:#ff9d92"><span class="t-en">If all bodies loaded</span><span class="t-he">אם כל ה‑bodies נטענים</span></div>
             <div class="big" style="background:linear-gradient(120deg,#dc4b3e,#ff9d92);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">200,000</div>
-            <div class="lbl" style="color:#f0cfca">100 skills × ~2,000 tokens<br>impossible to always-load</div>
+            <div class="lbl" style="color:#f0cfca"><span class="t-en">100 skills × ~2,000 tokens<br>impossible to always-load</span><span class="t-he">100 skills × ~2,000 tokens<br>בלתי אפשרי לטעון תמיד</span></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:20px">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: the description + when-to-use text is capped at <b>1,536 chars</b> combined, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</div>
+        <div class="callout" style="margin-top:20px"><span class="t-en">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: the description + when-to-use text is capped at <b>1,536 chars</b> combined, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</span><span class="t-he">החשבון (להמחשה) <b>הוא הסיבה שקיימת טעינה מותנית</b> — זהו <b>progressive disclosure</b>: משלמים על ה‑body של skill רק כשמשתמשים בו. במסמכים הנוכחיים: התיאור + טקסט ה‑when-to-use מוגבל ל‑<b>1,536 תווים</b> יחד, הרשימה שתמיד טעונה מתוקצבת ב‑<b>~1% מחלון ההקשר</b>, ו‑<code>/doctor</code> מראה את העלות האמיתית.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. המספרים להמחשה; במסמכים הרשמיים: התיאור (יחד עם טקסט when-to-use) נחתך ב-<b>1,536 תווים</b> יחד, תקציב הרשימה ≈<b>1% מחלון ההקשר</b>, ו-<code>/doctor</code> מראה את העלות בפועל. (מקור: <code>docs/claude-code.md:60</code>.)</div>
     </section>
 
     <!-- 22 · AUTHORING A SKILL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">Authoring a Skill</h2>
+      <h2 class="s-title"><span class="t-en">Authoring a Skill</span><span class="t-he">כתיבת Skill</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 34px">
-          <div class="nrow"><span class="num">1</span><div class="nt">Do the task manually <b>once</b><span class="sub">with Claude, in a normal session — get it right</span></div></div>
-          <div class="nrow"><span class="num">2</span><div class="nt">Validate the result<span class="sub">catch the edge cases and gotchas as they happen</span></div></div>
-          <div class="nrow"><span class="num">3</span><div class="nt">Ask Claude to <b>package</b> it<span class="sub">"turn what we just did into a SKILL.md"</span></div></div>
-          <div class="nrow"><span class="num">4</span><div class="nt">Refine the <b>description</b> + fold in gotchas<span class="sub">so the skill never repeats a mistake</span></div></div>
+          <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en">Do the task manually <b>once</b></span><span class="t-he">בצעו את המשימה ידנית <b>פעם אחת</b></span><span class="sub"><span class="t-en">with Claude, in a normal session — get it right</span><span class="t-he">עם Claude, בסשן רגיל — עד שזה נכון</span></span></div></div>
+          <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en">Validate the result</span><span class="t-he">אמתו את התוצאה</span><span class="sub"><span class="t-en">catch the edge cases and gotchas as they happen</span><span class="t-he">תפסו את ה‑edge cases וה‑gotchas תוך כדי</span></span></div></div>
+          <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en">Ask Claude to <b>package</b> it</span><span class="t-he">בקשו מ‑Claude <b>לארוז</b> את זה</span><span class="sub"><span class="t-en">"turn what we just did into a SKILL.md"</span><span class="t-he">"תארוז את מה שעשינו ל‑SKILL.md"</span></span></div></div>
+          <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en">Refine the <b>description</b> + fold in gotchas</span><span class="t-he">חדדו את ה‑<b>description</b> + הטמיעו gotchas</span><span class="sub"><span class="t-en">so the skill never repeats a mistake</span><span class="t-he">כדי שה‑skill לא יחזור על טעות</span></span></div></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
-          <div class="callout" style="font-size:14.5px">💡 Install the <b>skill-creator</b> plugin from Anthropic's official marketplace to be interviewed and have the folder scaffolded. <code>claude plugin init</code> also scaffolds a plugin (with a skill).</div>
-          <div class="warn"><span class="x">✗</span><div class="t"><b>Don't design skills abstractly.</b> A skill written before you've done the work once tends to miss exactly the edge cases that matter.</div></div>
+          <div class="callout" style="font-size:14.5px"><span class="t-en">💡 Install the <b>skill-creator</b> plugin from Anthropic's official marketplace to be interviewed and have the folder scaffolded. <code>claude plugin init</code> also scaffolds a plugin (with a skill).</span><span class="t-he">💡 התקינו את ה‑plugin‏ <b>skill-creator</b> מה‑marketplace הרשמי של Anthropic כדי שיראיין אתכם ויבנה את שלד התיקייה. גם <code>claude plugin init</code> בונה שלד plugin (עם skill).</span></div>
+          <div class="warn"><span class="x">✗</span><div class="t"><span class="t-en"><b>Don't design skills abstractly.</b> A skill written before you've done the work once tends to miss exactly the edge cases that matter.</span><span class="t-he"><b>אל תעצבו skills באוויר.</b> skill שנכתב לפני שעשיתם את העבודה פעם אחת נוטה לפספס בדיוק את ה‑edge cases שחשובים.</span></div></div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">איך כותבים skill טוב? הכלל הכי חשוב: <b>אל תעצבו skill באוויר</b>. עשו את המשימה <b>ידנית פעם אחת</b> עם Claude בסשן רגיל, ותקנו עד שזה נכון — כך תופסים את ה-edge cases האמיתיים. ואז בקשו מ-Claude "תארוז את מה שעשינו ל-SKILL.md", וחדדו את ה-description והוסיפו את ה-gotchas שנתקלתם בהם, כדי שה-skill לא יחזור על טעות. יש קיצורים: מתקינים את ה-plugin בשם <b>skill-creator</b> מה-marketplace הרשמי של Anthropic — הוא מראיין אתכם ובונה את התיקייה; ו-<code>claude plugin init</code> מקים plugin (עם skill). <b>תיקון מהקלטת ה-PPTX:</b> אין פקודה <code>/skill create</code> — האותנטי הוא ה-plugin‏ skill-creator או כתיבה ידנית. (מקור: מדריך ה-10x, <code>91-104</code>.)</div>
     </section>
 
     <!-- 23 · SKILLS vs CLAUDE.md RULES -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">Skills vs static <code>CLAUDE.md</code> rules</h2>
+      <h2 class="s-title"><span class="t-en">Skills vs static <code>CLAUDE.md</code> rules</span><span class="t-he">Skills מול כללי <code>CLAUDE.md</code> סטטיים</span></h2>
       <div class="s-body">
         <table class="tbl">
-          <tr><th style="width:22%">Aspect</th><th style="width:39%"><code>CLAUDE.md</code> rule</th><th style="width:39%">Skill</th></tr>
-          <tr><td class="k">Loading</td><td>Always</td><td><b>Conditional</b></td></tr>
-          <tr><td class="k">Size</td><td>&lt; 100 tokens</td><td>1,000–5,000 tokens</td></tr>
-          <tr><td class="k">Examples</td><td>Inline, brief</td><td>Multiple, detailed</td></tr>
-          <tr><td class="k">Sub-files</td><td>No</td><td>Yes — <code>references/</code> · <code>examples/</code></td></tr>
-          <tr><td class="k">Allowed tools</td><td>Inherited</td><td>Pre-approved via frontmatter</td></tr>
-          <tr><td class="k">Best for</td><td>Conventions, prohibitions</td><td>Capabilities, workflows</td></tr>
+          <tr><th style="width:22%"><span class="t-en">Aspect</span><span class="t-he">היבט</span></th><th style="width:39%"><span class="t-en"><code>CLAUDE.md</code> rule</span><span class="t-he">כלל <code>CLAUDE.md</code></span></th><th style="width:39%">Skill</th></tr>
+          <tr><td class="k"><span class="t-en">Loading</span><span class="t-he">טעינה</span></td><td><span class="t-en">Always</span><span class="t-he">תמיד</span></td><td><span class="t-en"><b>Conditional</b></span><span class="t-he"><b>מותנית</b></span></td></tr>
+          <tr><td class="k"><span class="t-en">Size</span><span class="t-he">גודל</span></td><td>&lt; 100 tokens</td><td>1,000–5,000 tokens</td></tr>
+          <tr><td class="k"><span class="t-en">Examples</span><span class="t-he">דוגמאות</span></td><td><span class="t-en">Inline, brief</span><span class="t-he">משובצות, קצרות</span></td><td><span class="t-en">Multiple, detailed</span><span class="t-he">מרובות, מפורטות</span></td></tr>
+          <tr><td class="k"><span class="t-en">Sub-files</span><span class="t-he">קבצי‑משנה</span></td><td><span class="t-en">No</span><span class="t-he">לא</span></td><td><span class="t-en">Yes — <code>references/</code> · <code>examples/</code></span><span class="t-he">כן — <code>references/</code> · <code>examples/</code></span></td></tr>
+          <tr><td class="k"><span class="t-en">Allowed tools</span><span class="t-he">כלים מותרים</span></td><td><span class="t-en">Inherited</span><span class="t-he">בירושה</span></td><td><span class="t-en">Pre-approved via frontmatter</span><span class="t-he">מאושרים מראש דרך frontmatter</span></td></tr>
+          <tr><td class="k"><span class="t-en">Best for</span><span class="t-he">מתאים ל‑</span></td><td><span class="t-en">Conventions, prohibitions</span><span class="t-he">מוסכמות, איסורים</span></td><td><span class="t-en">Capabilities, workflows</span><span class="t-he">יכולות, workflows</span></td></tr>
         </table>
-        <div class="callout" style="margin-top:14px">A rule is <b>"always remember"</b>; a Skill is <b>"when this comes up, here's the playbook."</b> Use both — they complement each other.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">A rule is <b>"always remember"</b>; a Skill is <b>"when this comes up, here's the playbook."</b> Use both — they complement each other.</span><span class="t-he">כלל הוא <b>"תמיד תזכור"</b>; Skill הוא <b>"כשזה עולה, הנה ה‑playbook."</b> השתמשו בשניהם — הם משלימים זה את זה.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Skills</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Skills</span><span class="t-he"><b>מפגש 3</b> · Skills</span></span></div>
       <div class="notes-src">Skills מול כללי CLAUDE.md — לא או-או, אלא מתי כל אחד. <b>כלל</b>: תמיד טעון, קטן (&lt;100 tokens), טוב ל<b>מוסכמות ואיסורים</b> ("תמיד השתמש ב-X", "אף פעם אל תעשה Y"). <b>Skill</b>: מותנה, גדול, עם דוגמאות וקבצי עזר, הרשאות כלים מוגבלות, טוב ל<b>יכולות ותהליכים</b>. הניסוח: כלל הוא "תמיד תזכור"; skill הוא "כשזה עולה, הנה ה-playbook". משתמשים בשניהם.</div>
     </section>
 
     <!-- 24 · CUSTOM SLASH COMMANDS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Slash Commands</span></div>
-      <h2 class="s-title">Custom slash commands</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Slash Commands</span><span class="t-he">פקודות Slash</span></span></div>
+      <h2 class="s-title"><span class="t-en">Custom slash commands</span><span class="t-he">פקודות slash מותאמות אישית</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center">
           <div class="doc">
@@ -843,21 +847,21 @@ Run this checklist before deploy:
 5. Confirm with the user before `npm run deploy`</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px">📄 Just a markdown file</div><p style="font-size:14px">A file in <code>.claude/commands/</code> becomes a command.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px">🔤 Filename → name</div><p style="font-size:14px"><code>deploy-check.md</code> → <code>/deploy-check</code>.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:16px">📝 Body = prompt template</div><p style="font-size:14px">Pure text, no logic. The lightest abstraction there is.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px"><span class="t-en">📄 Just a markdown file</span><span class="t-he">📄 סתם קובץ markdown</span></div><p style="font-size:14px"><span class="t-en">A file in <code>.claude/commands/</code> becomes a command.</span><span class="t-he">קובץ ב‑<code>.claude/commands/</code> הופך לפקודה.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:16px"><span class="t-en">🔤 Filename → name</span><span class="t-he">🔤 שם הקובץ → שם</span></div><p style="font-size:14px"><code>deploy-check.md</code> → <code>/deploy-check</code>.</p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">📝 Body = prompt template</span><span class="t-he">📝 Body = תבנית פרומפט</span></div><p style="font-size:14px"><span class="t-en">Pure text, no logic. The lightest abstraction there is.</span><span class="t-he">טקסט טהור, בלי לוגיקה. ההפשטה הקלה ביותר שיש.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">Use them for <b>daily-repeated prompts</b>. Note: commands and skills have converged — <code>.claude/skills/</code> is now the preferred home, but <code>.claude/commands/</code> still works.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">Use them for <b>daily-repeated prompts</b>. Note: commands and skills have converged — <code>.claude/skills/</code> is now the preferred home, but <code>.claude/commands/</code> still works.</span><span class="t-he">השתמשו בהן ל<b>פרומפטים שחוזרים יומיומית</b>. הערה: commands ו‑skills התכנסו — <code>.claude/skills/</code> הוא הבית המועדף היום, אבל <code>.claude/commands/</code> עדיין עובד.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Slash Commands</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Slash Commands</span><span class="t-he"><b>מפגש 3</b> · פקודות Slash</span></span></div>
       <div class="notes-src">Slash commands — ההפשטה הכי קלה. קובץ markdown ב-<code>.claude/commands/</code> הופך לפקודה: <code>deploy-check.md</code> → <code>/deploy-check</code>. ה-body הוא <b>תבנית פרומפט</b> — טקסט טהור, בלי לוגיקה. משתמשים לפרומפטים שחוזרים על עצמם יומיומית: checklist לפני deploy, סקריפט onboarding. הערה: Slash commands ו-skills התכנסו; <code>.claude/skills/</code> הוא הבית המועדף היום, אבל <code>.claude/commands/</code> עדיין עובד.</div>
     </section>
 
     <!-- 25 · SLASH COMMAND WITH ARGUMENTS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Slash Commands</span></div>
-      <h2 class="s-title">Commands with arguments</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Slash Commands</span><span class="t-he">פקודות Slash</span></span></div>
+      <h2 class="s-title"><span class="t-en">Commands with arguments</span><span class="t-he">פקודות עם ארגומנטים</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.1fr .9fr;align-items:center">
           <div class="doc">
@@ -879,19 +883,19 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
             <div class="term" style="margin-bottom:14px"><span class="d"># usage</span>
 <span class="p">&gt;</span> /onboard <span class="m">src/payment/processor.py</span>
 <span class="o">↳ $file_path → src/payment/processor.py</span></div>
-            <div class="card fragment"><div class="h" style="font-size:16px">🎯 Reusable for any target</div><p style="font-size:14px">Reach for arguments whenever the command points at a specific <b>file, service, or ticket</b>. <code>argument-hint</code> shows the expected shape in the picker.</p></div>
+            <div class="card fragment"><div class="h" style="font-size:16px"><span class="t-en">🎯 Reusable for any target</span><span class="t-he">🎯 רב‑פעמי לכל יעד</span></div><p style="font-size:14px"><span class="t-en">Reach for arguments whenever the command points at a specific <b>file, service, or ticket</b>. <code>argument-hint</code> shows the expected shape in the picker.</span><span class="t-he">השתמשו בארגומנטים בכל פעם שהפקודה מכוונת ל<b>קובץ, שירות או טיקט</b> ספציפי. <code>argument-hint</code> מראה את הצורה הצפויה בבורר.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">Name your args with <code>arguments: [file_path]</code> → use <code>$file_path</code>. Or use <code>$ARGUMENTS</code> (all) and <code>$0 $1 …</code> — positional args are <b>0-based</b>: <code>$0</code> is the <i>first</i> argument (shorthand for <code>$ARGUMENTS[0]</code>).</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">Name your args with <code>arguments: [file_path]</code> → use <code>$file_path</code>. Or use <code>$ARGUMENTS</code> (all) and <code>$0 $1 …</code> — positional args are <b>0-based</b>: <code>$0</code> is the <i>first</i> argument (shorthand for <code>$ARGUMENTS[0]</code>).</span><span class="t-he">תנו שם לארגומנטים עם <code>arguments: [file_path]</code> → השתמשו ב‑<code>$file_path</code>. או השתמשו ב‑<code>$ARGUMENTS</code> (הכל) ו‑<code>$0 $1 …</code> — הארגומנטים המיקומיים הם <b>0‑based</b>: <code>$0</code> הוא הארגומנט ה<i>ראשון</i> (קיצור של <code>$ARGUMENTS[0]</code>).</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Slash Commands</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Slash Commands</span><span class="t-he"><b>מפגש 3</b> · פקודות Slash</span></span></div>
       <div class="notes-src">פקודות עם ארגומנטים הופכות אותן לרב-פעמיות. שלוש דרכים: <b>ארגומנטים בשם</b> — ב-frontmatter כותבים <code>arguments: [file_path]</code> (רשימת שמות), ואז <code>$file_path</code> מתמלא בארגומנט הראשון; <b>גנרי</b> — <code>$ARGUMENTS</code> (כל המחרוזת) או מיקומי. <b>תיקון קריטי, אומת בפועל:</b> המיקומיים הם <b>0-based</b> — <code>$0</code> הוא הארגומנט <b>הראשון</b>, <code>$1</code> השני (קיצור של <code>$ARGUMENTS[N]</code>); לא <code>$1 $2</code> כמו ב-shell. ה-frontmatter <code>argument-hint</code> מראה את הצורה הצפויה בבורר. שימוש: <code>/onboard src/payment/processor.py</code>. מתי? כשהפקודה מכוונת לקובץ/שירות/טיקט ספציפי. (והרשימה <code>arguments</code> היא <b>רשימת שמות</b> כמו <code>[file_path]</code>, לא רשימת אובייקטים.)</div>
     </section>
 
     <!-- 26 · PLUGINS — WHAT THEY ARE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">Plugins — what they are</h2>
+      <h2 class="s-title"><span class="t-en">Plugins — what they are</span><span class="t-he">Plugins — מה הם</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center">
           <div class="doc">
@@ -909,21 +913,21 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
     └── pre-tool-use.js</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px">📦 A packaged bundle</div><p style="font-size:13.5px">commands + skills + agents + hooks + MCP servers — one install, many capabilities.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px">🚚 Distributable</div><p style="font-size:13.5px">Shared via marketplaces or plain git URLs.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:15px">🏷 Versioned</div><p style="font-size:13.5px">Roll forward and back — a bad update is reversible.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px"><span class="t-en">📦 A packaged bundle</span><span class="t-he">📦 חבילה ארוזה</span></div><p style="font-size:13.5px"><span class="t-en">commands + skills + agents + hooks + MCP servers — one install, many capabilities.</span><span class="t-he">commands + skills + agents + hooks + MCP servers — התקנה אחת, הרבה יכולות.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px"><span class="t-en">🚚 Distributable</span><span class="t-he">🚚 ניתן להפצה</span></div><p style="font-size:13.5px"><span class="t-en">Shared via marketplaces or plain git URLs.</span><span class="t-he">משותף דרך marketplaces או git URLs פשוטים.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:15px"><span class="t-en">🏷 Versioned</span><span class="t-he">🏷 מגורסן</span></div><p style="font-size:13.5px"><span class="t-en">Roll forward and back — a bad update is reversible.</span><span class="t-he">אפשר להתקדם ולחזור אחורה — עדכון רע הפיך.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">Think "agent extension pack." <b>BMAD</b> and <b>Graphify</b> ship dozens of capabilities together as one plugin.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">Think "agent extension pack." <b>BMAD</b> and <b>Graphify</b> ship dozens of capabilities together as one plugin.</span><span class="t-he">חשבו על זה כ"חבילת הרחבה לאג'נט". <b>BMAD</b> ו‑<b>Graphify</b> מספקים עשרות יכולות יחד ב‑plugin אחד.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">Plugins — ההפשטה הכי כבדה, והיא <b>מאגדת את כל השאר</b>. plugin הוא bundle: slash commands, skills, subagents, hooks, ואפילו שרתי MCP — התקנה אחת, הרבה יכולות. יש manifest ב-<code>.claude-plugin/plugin.json</code> ותיקיות לכל סוג רכיב. הוא <b>ניתן להפצה</b> (marketplace או git URL) ו<b>מגורסן</b> (אפשר לחזור אחורה מעדכון רע). דמיינו "חבילת הרחבה לאג'נט" — BMAD ו-Graphify שהכרתם הם בדיוק זה: עשרות יכולות ב-plugin אחד.</div>
     </section>
 
     <!-- 27 · PLUGIN MANIFEST -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">The manifest (<code>plugin.json</code>)</h2>
+      <h2 class="s-title"><span class="t-en">The manifest (<code>plugin.json</code>)</span><span class="t-he">ה‑manifest (<code>plugin.json</code>)</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;align-items:center">
           <div class="doc">
@@ -941,20 +945,20 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
 <span class="k">// .mcp.json) are auto-discovered from their folders</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🪪 Standard metadata</div><p style="font-size:13.5px"><code>name</code> (the only required field) · <code>version</code> · <code>description</code> · <code>author</code> (an object). The manifest itself is optional.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px">🧩 Convention over config</div><p style="font-size:13.5px">Components are discovered from their folders — you don't list every file by hand.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:15px">🔢 Version it</div><p style="font-size:13.5px">Semantic versions let a team pin and roll back safely.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">🪪 Standard metadata</span><span class="t-he">🪪 מטא‑דאטה סטנדרטי</span></div><p style="font-size:13.5px"><span class="t-en"><code>name</code> (the only required field) · <code>version</code> · <code>description</code> · <code>author</code> (an object). The manifest itself is optional.</span><span class="t-he"><code>name</code> (השדה היחיד שחובה) · <code>version</code> · <code>description</code> · <code>author</code> (אובייקט). ה‑manifest עצמו אופציונלי.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">🧩 Convention over config</span><span class="t-he">🧩 מוסכמה במקום הגדרות</span></div><p style="font-size:13.5px"><span class="t-en">Components are discovered from their folders — you don't list every file by hand.</span><span class="t-he">הרכיבים מתגלים מהתיקיות שלהם — לא צריך לרשום כל קובץ ביד.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:15px"><span class="t-en">🔢 Version it</span><span class="t-he">🔢 גרסנו את זה</span></div><p style="font-size:13.5px"><span class="t-en">Semantic versions let a team pin and roll back safely.</span><span class="t-he">גרסאות סמנטיות מאפשרות לצוות להצמיד ולחזור אחורה בבטחה.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">ה-manifest — <code>plugin.json</code> תחת <code>.claude-plugin/</code>. מטא-דאטה סטנדרטי: <code>name</code> (השדה היחיד שחובה — וה-manifest עצמו בכלל אופציונלי), <code>version</code>, <code>description</code>, <code>author</code> (שימו לב: <b>אובייקט</b> — <code>{name, email}</code> — לא מחרוזת), ואופציונלית <code>homepage</code>/<code>license</code>. נקודה חשובה: הרכיבים עצמם (commands, skills, agents, hooks, <code>.mcp.json</code>) <b>מתגלים אוטומטית מהתיקיות</b> — לא צריך לרשום כל קובץ, והם יושבים ב<b>שורש ה-plugin</b>, לא בתוך <code>.claude-plugin/</code> (טעות נפוצה). גרסון סמנטי מאפשר לצוות להצמיד גרסה ולחזור אחורה בבטחה.</div>
     </section>
 
     <!-- 28 · MARKETPLACES — DISCOVERY & DISTRIBUTION -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">Marketplaces — discovery &amp; distribution</h2>
+      <h2 class="s-title"><span class="t-en">Marketplaces — discovery &amp; distribution</span><span class="t-he">Marketplaces — גילוי והפצה</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center">
           <div class="term"><span class="d"># a marketplace is just a git repo listing plugins</span>
@@ -970,258 +974,258 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
 
 <span class="d"># CLI equivalents exist too: claude plugin …</span></div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px">🏪 A cloned "app store"</div><p style="font-size:13.5px">A marketplace is a git repo hosting a list of plugins — anyone can publish one.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px">🔎 Built-in search</div><p style="font-size:13.5px"><code>/plugin</code> searches across all your subscribed marketplaces at once.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:15px">🏷 Install by <code>name@marketplace</code></div><p style="font-size:13.5px">Disambiguates when two marketplaces ship a same-named plugin.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px"><span class="t-en">🏪 A cloned "app store"</span><span class="t-he">🏪 "חנות אפליקציות" משוכפלת</span></div><p style="font-size:13.5px"><span class="t-en">A marketplace is a git repo hosting a list of plugins — anyone can publish one.</span><span class="t-he">marketplace הוא ריפו git שמכיל רשימת plugins — כל אחד יכול לפרסם אחד.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h" style="font-size:15px"><span class="t-en">🔎 Built-in search</span><span class="t-he">🔎 חיפוש מובנה</span></div><p style="font-size:13.5px"><span class="t-en"><code>/plugin</code> searches across all your subscribed marketplaces at once.</span><span class="t-he"><code>/plugin</code> מחפש בכל ה‑marketplaces שנרשמתם אליהם בבת אחת.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:15px"><span class="t-en">🏷 Install by <code>name@marketplace</code></span><span class="t-he">🏷 התקנה לפי <code>name@marketplace</code></span></div><p style="font-size:13.5px"><span class="t-en">Disambiguates when two marketplaces ship a same-named plugin.</span><span class="t-he">מבהיר כששני marketplaces מספקים plugin עם אותו שם.</span></p></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">Most teams subscribe to a few: <b>Anthropic's</b> + <b>awesome-claude-code</b> + <b>an internal company marketplace</b>.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">Most teams subscribe to a few: <b>Anthropic's</b> + <b>awesome-claude-code</b> + <b>an internal company marketplace</b>.</span><span class="t-he">רוב הצוותים נרשמים לכמה: <b>של Anthropic</b> + <b>awesome-claude-code</b> + <b>marketplace פנימי של החברה</b>.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">Marketplaces — איך מגלים ומפיצים plugins. marketplace הוא פשוט <b>ריפו git</b> שמכיל רשימת plugins — "חנות אפליקציות" משוכפלת, וכל אחד יכול לפרסם אחת. מוסיפים אותה עם <code>/plugin marketplace add &lt;repo&gt;</code>. הפקודה <code>/plugin</code> נותנת <b>חיפוש מובנה</b> על כל ה-marketplaces שנרשמתם אליהם. מתקינים עם <code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code> — ה-<code>@marketplace</code> מבהיר איזה, כששניים חולקים שם. (יש גם CLI מקביל, <code>claude plugin …</code>.) רוב הצוותים: Anthropic + awesome-claude-code + marketplace פנימי. <b>תיקון מהמקור:</b> הפקודות המתועדות הן <code>/plugin</code>, לא <code>claude plugin marketplace add</code> בלבד.</div>
     </section>
 
     <!-- 29 · WHAT A REAL SETUP LOOKS LIKE -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">What a real setup looks like</h2>
+      <h2 class="s-title"><span class="t-en">What a real setup looks like</span><span class="t-he">איך נראה setup אמיתי</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big">20</div><div class="lbl" style="color:#bcd0e8">plugins enabled<br>(across 7 marketplaces)</div><div class="sub" style="color:#7c93b5">plugins are cheap · add freely</div></div>
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">1</div><div class="lbl" style="color:#bcd0e8">direct MCP server<br>(Context7)</div><div class="sub" style="color:#7c93b5">MCPs you starve, not feast</div></div>
-          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#ff7a00,#ffb060);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">CLI</div><div class="lbl" style="color:#bcd0e8">browser automation<br>(Playwright, not an MCP)</div><div class="sub" style="color:#7c93b5">some tools stay off-protocol</div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big">20</div><div class="lbl" style="color:#bcd0e8"><span class="t-en">plugins enabled<br>(across 7 marketplaces)</span><span class="t-he">plugins פעילים<br>(מ‑7 marketplaces)</span></div><div class="sub" style="color:#7c93b5"><span class="t-en">plugins are cheap · add freely</span><span class="t-he">plugins זולים · הוסיפו בחופשיות</span></div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">1</div><div class="lbl" style="color:#bcd0e8"><span class="t-en">direct MCP server<br>(Context7)</span><span class="t-he">שרת MCP ישיר<br>(Context7)</span></div><div class="sub" style="color:#7c93b5"><span class="t-en">MCPs you starve, not feast</span><span class="t-he">MCP מרעיבים, לא מפנקים</span></div></div>
+          <div class="stat" style="background:#0e2748;border-color:#1b3a63"><div class="big" style="background:linear-gradient(120deg,#ff7a00,#ffb060);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">CLI</div><div class="lbl" style="color:#bcd0e8"><span class="t-en">browser automation<br>(Playwright, not an MCP)</span><span class="t-he">אוטומציית דפדפן<br>(Playwright, לא MCP)</span></div><div class="sub" style="color:#7c93b5"><span class="t-en">some tools stay off-protocol</span><span class="t-he">יש כלים שנשארים מחוץ לפרוטוקול</span></div></div>
         </div>
-        <div class="callout" style="margin-top:20px"><b>Why 20 plugins but only 1 MCP?</b> A plugin ships skills/commands that load on demand — nearly free. But <b>every MCP tool's name sits in the agent's tool list all session</b> (schemas load on demand), crowding its attention. So you add plugins freely and <b>ration MCP servers hard</b>.</div>
-        <div class="callout" style="margin-top:12px;background:rgba(255,122,0,.08)"><b>The lesson:</b> a mature setup isn't "install everything" — it's a deliberately small MCP footprint plus a handful of plugins that earn their place. Prefer Anthropic's official directory; audit community plugins — each runs with your agent's tools.</div>
+        <div class="callout" style="margin-top:20px"><span class="t-en"><b>Why 20 plugins but only 1 MCP?</b> A plugin ships skills/commands that load on demand — nearly free. But <b>every MCP tool's name sits in the agent's tool list all session</b> (schemas load on demand), crowding its attention. So you add plugins freely and <b>ration MCP servers hard</b>.</span><span class="t-he"><b>למה 20 plugins אבל רק MCP אחד?</b> plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>השם של כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> (הסכמות נטענות לפי דרישה), ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות ו<b>מקצצים בשרתי MCP באגרסיביות</b>.</span></div>
+        <div class="callout" style="margin-top:12px;background:rgba(255,122,0,.08)"><span class="t-en"><b>The lesson:</b> a mature setup isn't "install everything" — it's a deliberately small MCP footprint plus a handful of plugins that earn their place. Prefer Anthropic's official directory; audit community plugins — each runs with your agent's tools.</span><span class="t-he"><b>הלקח:</b> setup בוגר הוא לא "התקן הכל" — הוא טביעת‑רגל קטנה ומכוונת של MCP ועוד חופן plugins שמצדיקים את מקומם. העדיפו את הספרייה הרשמית של Anthropic; בדקו plugins קהילתיים — כל אחד רץ עם הכלים של האג'נט שלכם.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">במקום לנחש כמה plugins יש בעולם (אין ספירה רשמית), בואו נסתכל על <b>setup אמיתי ובוגר</b> אחד. המספרים: <b>20 plugins</b> פעילים (מ-7 marketplaces), אבל רק <b>שרת MCP אחד</b> ישיר (Context7), ואוטומציית דפדפן נשארת <b>CLI בלבד</b> (Playwright) — במכוון לא MCP. למה הפער? plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>השם של כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> (הסכמות נטענות לפי דרישה) ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות, ומקצצים MCP באגרסיביות. המסר: setup בוגר הוא לא "התקן הכל" — הוא <b>טביעת-רגל קטנה של MCP</b> ועוד חופן plugins שמצדיקים את מקומם. (זהו setup אמיתי אחד — לא ממוצע; מובא אנונימית.)</div>
     </section>
 
     <!-- 30 · BUILDING AN INTERNAL TEAM PLUGIN -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">Building an internal team plugin</h2>
+      <h2 class="s-title"><span class="t-en">Building an internal team plugin</span><span class="t-he">בניית plugin פנימי לצוות</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center">
           <div>
-            <div class="nrow"><span class="num">1</span><div class="nt">Create a private repo<span class="sub">mycorp/claude-toolkit</span></div></div>
-            <div class="nrow"><span class="num">2</span><div class="nt">Add <code>.claude-plugin/plugin.json</code> + components<span class="sub">your team's commands, skills, agents, hooks</span></div></div>
-            <div class="nrow"><span class="num">3</span><div class="nt">Tag releases<span class="sub">v1.0.0, v1.1.0 — semantic versions</span></div></div>
-            <div class="nrow"><span class="num">4</span><div class="nt">Publish an internal marketplace<span class="sub">a repo with <code>.claude-plugin/marketplace.json</code> listing your plugins</span></div></div>
+            <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en">Create a private repo</span><span class="t-he">צרו ריפו פרטי</span><span class="sub">mycorp/claude-toolkit</span></div></div>
+            <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en">Add <code>.claude-plugin/plugin.json</code> + components</span><span class="t-he">הוסיפו <code>.claude-plugin/plugin.json</code> + רכיבים</span><span class="sub"><span class="t-en">your team's commands, skills, agents, hooks</span><span class="t-he">ה‑commands, skills, agents, hooks של הצוות</span></span></div></div>
+            <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en">Tag releases</span><span class="t-he">תייגו releases</span><span class="sub"><span class="t-en">v1.0.0, v1.1.0 — semantic versions</span><span class="t-he">v1.0.0, v1.1.0 — גרסאות סמנטיות</span></span></div></div>
+            <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en">Publish an internal marketplace</span><span class="t-he">פרסמו marketplace פנימי</span><span class="sub"><span class="t-en">a repo with <code>.claude-plugin/marketplace.json</code> listing your plugins</span><span class="t-he">ריפו עם <code>.claude-plugin/marketplace.json</code> שמפרט את ה‑plugins שלכם</span></span></div></div>
           </div>
           <div>
             <div class="term" style="margin-bottom:14px"><span class="d"># the whole team installs the same version</span>
 <span class="p">&gt;</span> /plugin marketplace <span class="m">add</span> github.com/mycorp/claude-toolkit
 <span class="p">&gt;</span> /plugin <span class="m">install</span> mycorp-toolkit@mycorp</div>
-            <div class="warn"><span class="x">!</span><div class="t"><b>Versioning is essential.</b> Without pinning, you can't roll back a bad plugin update across the whole team at once.</div></div>
+            <div class="warn"><span class="x">!</span><div class="t"><span class="t-en"><b>Versioning is essential.</b> Without pinning, you can't roll back a bad plugin update across the whole team at once.</span><span class="t-he"><b>גרסון הוא חובה.</b> בלי הצמדה, אי אפשר לחזור אחורה מעדכון plugin רע לכל הצוות בבת אחת.</span></div></div>
           </div>
         </div>
-        <div class="callout" style="margin-top:14px">This is how a team gets a <b>shared baseline</b> — one plugin encodes your conventions so every engineer's agent behaves the same way.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">This is how a team gets a <b>shared baseline</b> — one plugin encodes your conventions so every engineer's agent behaves the same way.</span><span class="t-he">כך צוות מקבל <b>בסיס משותף</b> — plugin אחד מקודד את המוסכמות שלכם, כך שהאג'נט של כל מהנדס מתנהג אותו דבר.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">בניית plugin פנימי לצוות — הדרך לקבל <b>בסיס משותף</b>. ארבעה צעדים: (1) ריפו פרטי, (2) הוסיפו <code>plugin.json</code> והרכיבים, (3) תייגו releases סמנטיים, (4) פרסמו marketplace פנימי — ריפו עם <code>.claude-plugin/marketplace.json</code> שמצביע על ה-plugins שלכם. אז כל הצוות מתקין את <b>אותה גרסה</b>. הנקודה הקריטית: <b>גרסון הוא חובה</b> — בלי הצמדה אי אפשר לחזור אחורה מעדכון רע לכל הצוות בבת אחת. plugin אחד מקודד את המוסכמות שלכם — כך כל אג'נט של כל מהנדס מתנהג אותו דבר.</div>
     </section>
 
     <!-- 31 · PLUGIN LIFECYCLE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
-      <h2 class="s-title">Plugin lifecycle</h2>
+      <h2 class="s-title"><span class="t-en">Plugin lifecycle</span><span class="t-he">מחזור החיים של plugin</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:repeat(5,1fr);gap:12px">
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">1</span><div class="h" style="font-size:15px;justify-content:center">Install</div><p style="font-size:12.5px">download · validate manifest · register</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">2</span><div class="h" style="font-size:15px;justify-content:center">Enable</div><p style="font-size:12.5px">components active in sessions</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">3</span><div class="h" style="font-size:15px;justify-content:center">Update</div><p style="font-size:12.5px">pull new version; roll back by pinning a version</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px;border-color:var(--accent)"><span class="num" style="margin-bottom:8px;background:linear-gradient(135deg,#b85410,#ff7a00)">4</span><div class="h" style="font-size:15px;justify-content:center">Disable</div><p style="font-size:12.5px">inactive, but remains installed</p></div>
-          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">5</span><div class="h" style="font-size:15px;justify-content:center">Uninstall</div><p style="font-size:12.5px">remove (<code>--keep-data</code> preserves plugin data)</p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">1</span><div class="h" style="font-size:15px;justify-content:center">Install</div><p style="font-size:12.5px"><span class="t-en">download · validate manifest · register</span><span class="t-he">הורדה · אימות manifest · רישום</span></p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">2</span><div class="h" style="font-size:15px;justify-content:center">Enable</div><p style="font-size:12.5px"><span class="t-en">components active in sessions</span><span class="t-he">רכיבים פעילים בסשנים</span></p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">3</span><div class="h" style="font-size:15px;justify-content:center">Update</div><p style="font-size:12.5px"><span class="t-en">pull new version; roll back by pinning a version</span><span class="t-he">משיכת גרסה חדשה; חזרה אחורה על ידי הצמדת גרסה</span></p></div>
+          <div class="card" style="text-align:center;padding:16px 12px;border-color:var(--accent)"><span class="num" style="margin-bottom:8px;background:linear-gradient(135deg,#b85410,#ff7a00)">4</span><div class="h" style="font-size:15px;justify-content:center">Disable</div><p style="font-size:12.5px"><span class="t-en">inactive, but remains installed</span><span class="t-he">לא פעיל, אבל נשאר מותקן</span></p></div>
+          <div class="card" style="text-align:center;padding:16px 12px"><span class="num" style="margin-bottom:8px">5</span><div class="h" style="font-size:15px;justify-content:center">Uninstall</div><p style="font-size:12.5px"><span class="t-en">remove (<code>--keep-data</code> preserves plugin data)</span><span class="t-he">הסרה (<code>--keep-data</code> שומר את נתוני ה‑plugin)</span></p></div>
         </div>
-        <div class="callout" style="margin-top:22px"><b>Disable is your friend during debugging.</b> Don't uninstall to test whether a plugin is the culprit — <b>disable, test, re-enable</b>. Mid-session, <code>/reload-plugins</code> applies changes; while <i>developing</i> a plugin, skip installing entirely: <code>claude --plugin-dir &lt;path&gt;</code>.</div>
+        <div class="callout" style="margin-top:22px"><span class="t-en"><b>Disable is your friend during debugging.</b> Don't uninstall to test whether a plugin is the culprit — <b>disable, test, re-enable</b>. Mid-session, <code>/reload-plugins</code> applies changes; while <i>developing</i> a plugin, skip installing entirely: <code>claude --plugin-dir &lt;path&gt;</code>.</span><span class="t-he"><b>Disable הוא החבר שלכם בדיבוג.</b> אל תסירו כדי לבדוק אם plugin הוא האשם — <b>disable, בדקו, re-enable</b>. באמצע סשן, <code>/reload-plugins</code> מחיל שינויים; בזמן <i>פיתוח</i> plugin, דלגו על ההתקנה לגמרי: <code>claude --plugin-dir &lt;path&gt;</code>.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Plugins & Marketplaces</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Plugins & Marketplaces</span><span class="t-he"><b>מפגש 3</b> · Plugins & Marketplaces</span></span></div>
       <div class="notes-src">מחזור החיים של plugin: <b>Install</b> (הורדה, אימות manifest, רישום) → <b>Enable</b> (רכיבים פעילים בסשנים) → <b>Update</b> (גרסה חדשה; חזרה אחורה = הצמדת גרסה ב-marketplace, אין cache-rollback אוטומטי) → <b>Disable</b> (לא פעיל, אבל עדיין מותקן) → <b>Uninstall</b> (הסרה; <code>--keep-data</code> שומר את נתוני ה-plugin). הטיפ המעשי: <b>Disable הוא החבר שלכם בדיבוג</b> — Disable, בדקו, Enable חזרה. ועוד שניים ששווים זהב: <code>/reload-plugins</code> מחיל שינויים באמצע סשן, ו-<code>claude --plugin-dir &lt;path&gt;</code> טוען plugin בפיתוח בלי להתקין בכלל.</div>
     </section>
 
     <!-- 32 · DECISION FRAMEWORK -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
-      <h2 class="s-title">Skill / Plugin / MCP / Rule — which one?</h2>
-      <div class="s-body">
-        <p class="lead" style="font-size:17px;margin-bottom:14px">Need to extend the agent's capability? Walk down the list — take the <b>first</b> that fits:</p>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Skill / Plugin / MCP / Rule — which one?</span><span class="t-he">Skill / Plugin / MCP / Rule — איזה מהם?</span></h2>
+      <div class="s-body" style="justify-content:flex-start">
+        <p class="lead" style="font-size:17px;margin-bottom:9px"><span class="t-en">Need to extend the agent's capability? Walk down the list — take the <b>first</b> that fits:</span><span class="t-he">צריכים להרחיב את יכולת האג'נט? עברו על הרשימה — קחו את ה<b>ראשונה</b> שמתאימה:</span></p>
         <div class="dflow">
-          <div class="drow"><div class="q">Need an <b>external API or data source</b>?</div><div class="ans">MCP server</div></div>
-          <div class="drow"><div class="q">Need <b>conditional expertise</b> that loads only when relevant?</div><div class="ans">Skill</div></div>
-          <div class="drow"><div class="q">Need a <b>repeatable command shortcut</b>?</div><div class="ans">Slash command</div></div>
-          <div class="drow"><div class="q">Need a <b>bundled multi-capability</b> extension?</div><div class="ans">Plugin</div></div>
-          <div class="drow rule"><div class="q">Need an <b>always-on constraint or convention</b>?</div><div class="ans"><code style="background:transparent;color:#fff">CLAUDE.md</code> rule</div></div>
+          <div class="drow"><div class="q"><span class="t-en">Need an <b>external API or data source</b>?</span><span class="t-he">צריכים <b>API או מקור נתונים חיצוני</b>?</span></div><div class="ans">MCP server</div></div>
+          <div class="drow"><div class="q"><span class="t-en">Need <b>conditional expertise</b> that loads only when relevant?</span><span class="t-he">צריכים <b>מומחיות מותנית</b> שנטענת רק כשרלוונטי?</span></div><div class="ans">Skill</div></div>
+          <div class="drow"><div class="q"><span class="t-en">Need a <b>repeatable command shortcut</b>?</span><span class="t-he">צריכים <b>קיצור פקודה חוזר</b>?</span></div><div class="ans">Slash command</div></div>
+          <div class="drow"><div class="q"><span class="t-en">Need a <b>bundled multi-capability</b> extension?</span><span class="t-he">צריכים הרחבה <b>רב‑יכולתית מאוגדת</b>?</span></div><div class="ans">Plugin</div></div>
+          <div class="drow rule"><div class="q"><span class="t-en">Need an <b>always-on constraint or convention</b>?</span><span class="t-he">צריכים <b>אילוץ או מוסכמה תמידיים</b>?</span></div><div class="ans"><span class="t-en"><code style="background:transparent;color:#fff">CLAUDE.md</code> rule</span><span class="t-he">כלל <code style="background:transparent;color:#fff">CLAUDE.md</code></span></div></div>
         </div>
-        <div class="callout" style="margin-top:14px">Order of weight, lightest first: <b>rule → slash command → skill → plugin → MCP</b>. Reach for the lightest tool that solves the problem.</div>
+        <div class="callout" style="margin-top:10px"><span class="t-en">Order of weight, lightest first: <b>rule → slash command → skill → plugin → MCP</b>. Reach for the lightest tool that solves the problem.</span><span class="t-he">סדר המשקל, מהקל ביותר: <b>rule → slash command → skill → plugin → MCP</b>. השתמשו בכלי הקל ביותר שפותר את הבעיה.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Decision Framework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Decision Framework</span><span class="t-he"><b>מפגש 3</b> · מסגרת החלטה</span></span></div>
       <div class="notes-src">המסגרת שמחברת את הכל — איזו הפשטה מתי. עוברים על הרשימה ולוקחים את ה<b>ראשונה</b> שמתאימה: צריך <b>API או נתונים חיצוניים</b>? → MCP. צריך <b>מומחיות מותנית</b> שנטענת רק כשרלוונטי? → Skill. צריך <b>קיצור פקודה חוזר</b>? → Slash command. צריך <b>חבילה רב-יכולתית</b>? → Plugin. צריך <b>אילוץ תמידי או מוסכמה</b>? → כלל CLAUDE.md. סדר המשקל, מהקל לכבד: <b>rule → slash → skill → plugin → MCP</b>. תמיד את הכלי הקל ביותר שפותר את הבעיה. (זכרו גם: העדיפו Skill על MCP ליכולת עצמאית — מקור <code>docs/claude-code.md:16</code>.)</div>
     </section>
 
     <!-- 33 · RECOMMENDED #1 — GRAPHIFY -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
-      <h2 class="s-title">Recommended #1 — Graphify</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Recommended #1 — Graphify</span><span class="t-he">מומלץ #1 — Graphify</span></h2>
       <div class="s-body">
         <div class="rec">
           <div class="l">
-            <div class="badge">Recommended #1</div>
+            <div class="badge"><span class="t-en">Recommended #1</span><span class="t-he">מומלץ #1</span></div>
             <div class="nm">Graphify</div>
-            <div class="tl">Persistent codebase knowledge graph. If you install nothing else — install this.</div>
+            <div class="tl"><span class="t-en">Persistent codebase knowledge graph. If you install nothing else — install this.</span><span class="t-he">גרף ידע מתמשך של הקוד. אם לא מתקינים כלום אחר — התקינו את זה.</span></div>
           </div>
           <div class="r">
-            <div class="row"><div class="k">Function</div><div class="v">Persistent codebase knowledge graph — modules, calls, schemas, cross-file relationships.</div></div>
-            <div class="row"><div class="k">Why install</div><div class="v">Defeats the context ceiling on large repos — retrieves a scoped subgraph instead of raw grep.</div></div>
-            <div class="row"><div class="k">Install</div><div class="v"><code>uv tool install graphifyy</code> once (or <code>pip install graphifyy</code>).</div></div>
-            <div class="row"><div class="k">Setup</div><div class="v"><code>graphify .</code> per repo builds the graph → <code>graphify-out/</code>; <code>graphify update</code> refreshes. Demoed in Session 1.</div></div>
+            <div class="row"><div class="k"><span class="t-en">Function</span><span class="t-he">פונקציה</span></div><div class="v"><span class="t-en">Persistent codebase knowledge graph — modules, calls, schemas, cross-file relationships.</span><span class="t-he">גרף ידע מתמשך של הקוד — מודולים, קריאות, סכמות, קשרים חוצי‑קבצים.</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Why install</span><span class="t-he">למה להתקין</span></div><div class="v"><span class="t-en">Defeats the context ceiling on large repos — retrieves a scoped subgraph instead of raw grep.</span><span class="t-he">מנצח את תקרת ההקשר בריפו גדול — מחזיר תת‑גרף ממוקד במקום grep גולמי.</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Install</span><span class="t-he">התקנה</span></div><div class="v"><span class="t-en"><code>uv tool install graphifyy</code> once (or <code>pip install graphifyy</code>).</span><span class="t-he"><code>uv tool install graphifyy</code> פעם אחת (או <code>pip install graphifyy</code>).</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Setup</span><span class="t-he">הקמה</span></div><div class="v"><span class="t-en"><code>graphify .</code> per repo builds the graph → <code>graphify-out/</code>; <code>graphify update</code> refreshes. Demoed in Session 1.</span><span class="t-he"><code>graphify .</code> בכל ריפו בונה את הגרף → <code>graphify-out/</code>; <code>graphify update</code> מרענן. הודגם במפגש 1.</span></div></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Decision Framework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Decision Framework</span><span class="t-he"><b>מפגש 3</b> · מסגרת החלטה</span></span></div>
       <div class="notes-src">שלושה plugins מומלצים, ונתחיל בחזק ביותר. <b>Graphify</b> — אם מתקינים דבר אחד, שיהיה זה. הוא בונה <b>גרף ידע מתמשך</b> של הקוד: מודולים, קריאות, סכמות, קשרים חוצי-קבצים. למה זה משנה: הוא <b>מנצח את תקרת ההקשר</b> בריפו גדול — מחזיר תת-גרף ממוקד במקום להציף ב-grep. התקנה: <code>uv tool install graphifyy</code> פעם אחת (או <code>pip install graphifyy</code>), ואז <code>graphify .</code> בכל ריפו בונה את הגרף ל-<code>graphify-out/</code>; <code>graphify update</code> מרענן. הדגמנו אותו במפגש 1. <b>תיקון מהמקור:</b> אין <code>graphify install</code>/<code>graphify build</code> — ההתקנה היא חבילת ה-PyPI‏ <code>graphifyy</code> (שתי y), והבנייה היא <code>graphify .</code>.</div>
     </section>
 
     <!-- 34 · RECOMMENDED #2 — code-review-graph -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
-      <h2 class="s-title">Recommended #2 — code-review-graph</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Recommended #2 — code-review-graph</span><span class="t-he">מומלץ #2 — code-review-graph</span></h2>
       <div class="s-body">
         <div class="rec">
           <div class="l">
-            <div class="badge">Recommended #2</div>
+            <div class="badge"><span class="t-en">Recommended #2</span><span class="t-he">מומלץ #2</span></div>
             <div class="nm" style="font-size:31px">code-review-graph</div>
-            <div class="tl">Structural-aware PR review. Especially valuable in monorepos.</div>
+            <div class="tl"><span class="t-en">Structural-aware PR review. Especially valuable in monorepos.</span><span class="t-he">ביקורת PR מודעת‑מבנה. בעלת ערך במיוחד ב‑monorepo.</span></div>
           </div>
           <div class="r">
-            <div class="row"><div class="k">Function</div><div class="v">Local-first code-intelligence graph (MCP + CLI) — blast-radius tracing over call / import / test edges.</div></div>
-            <div class="row"><div class="k">Why install</div><div class="v">Structural-aware review catches what line-based review misses — ripple effects across the call graph.</div></div>
-            <div class="row"><div class="k">Pairs with</div><div class="v">A code knowledge graph like Graphify — same idea, applied to review.</div></div>
-            <div class="row"><div class="k">Project benchmark</div><div class="v"><b style="color:var(--blue)">~6.8× fewer</b> review tokens (its own benchmark; a community project family).</div></div>
+            <div class="row"><div class="k"><span class="t-en">Function</span><span class="t-he">פונקציה</span></div><div class="v"><span class="t-en">Local-first code-intelligence graph (MCP + CLI) — blast-radius tracing over call / import / test edges.</span><span class="t-he">גרף אינטליגנציית קוד local‑first (MCP + CLI) — מעקב blast‑radius על קשתות call / import / test.</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Why install</span><span class="t-he">למה להתקין</span></div><div class="v"><span class="t-en">Structural-aware review catches what line-based review misses — ripple effects across the call graph.</span><span class="t-he">ביקורת מודעת‑מבנה תופסת מה שביקורת מבוססת‑שורות מפספסת — אפקטי גל לאורך גרף הקריאות.</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Pairs with</span><span class="t-he">משתלב עם</span></div><div class="v"><span class="t-en">A code knowledge graph like Graphify — same idea, applied to review.</span><span class="t-he">גרף ידע של קוד כמו Graphify — אותו רעיון, מיושם על ביקורת.</span></div></div>
+            <div class="row"><div class="k"><span class="t-en">Project benchmark</span><span class="t-he">benchmark של הפרויקט</span></div><div class="v"><span class="t-en"><b style="color:var(--blue)">~6.8× fewer</b> review tokens (its own benchmark; a community project family).</span><span class="t-he"><b style="color:var(--blue)">~6.8× פחות</b> tokens בביקורת (ה‑benchmark שלו עצמו; משפחת פרויקטים קהילתית).</span></div></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Decision Framework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Decision Framework</span><span class="t-he"><b>מפגש 3</b> · מסגרת החלטה</span></span></div>
       <div class="notes-src">המומלץ השני, שנבנה על הראשון. <b>code-review-graph</b> — ביקורת PR <b>מודעת-מבנה</b>, שמשתמשת בגרף הידע של Graphify. במקום להסתכל רק על שורות שהשתנו, הוא מבין את המבנה — אפקטי גל לאורך גרף הקריאות. זה תופס מה שביקורת מבוססת-שורות מפספסת, ובעל ערך במיוחד ב-monorepo. משתלב עם גרף-ידע של הקוד. <b>שקיפות:</b> זהו <b>פרויקט קהילתי</b> (משפחת פורקים סביב אותו רעיון, למשל <code>github.com/tirth8205/code-review-graph</code>), והמספר — כ-<b>6.8× פחות tokens</b> בביקורת — הוא ה-benchmark של הפרויקט עצמו, לא מדד חיצוני. הציגו אותו ככה.</div>
     </section>
 
     <!-- 35 · RECOMMENDED #3 — FRAMEWORK INTEGRATIONS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
-      <h2 class="s-title">Recommended #3 — framework integrations</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Recommended #3 — framework integrations</span><span class="t-he">מומלץ #3 — אינטגרציות פריימוורק</span></h2>
       <div class="s-body">
         <table class="tbl">
-          <tr><th style="width:30%">Plugin</th><th style="width:40%">Function</th><th style="width:30%">Best for</th></tr>
-          <tr><td class="k">BMAD-METHOD</td><td>Spec-driven personas + workflow</td><td>Multi-role teams</td></tr>
-          <tr><td class="k">Spec Kit</td><td>Spec-driven document workflow</td><td>All teams</td></tr>
-          <tr><td class="k">shinpr/claude-code-workflows</td><td>Production-ready workflow library</td><td>Session 5 prep</td></tr>
-          <tr><td class="k">awesome-claude-code</td><td>Discovery list of community plugins</td><td>Browsing</td></tr>
+          <tr><th style="width:30%">Plugin</th><th style="width:40%"><span class="t-en">Function</span><span class="t-he">פונקציה</span></th><th style="width:30%"><span class="t-en">Best for</span><span class="t-he">מתאים ל‑</span></th></tr>
+          <tr><td class="k">BMAD-METHOD</td><td><span class="t-en">Spec-driven personas + workflow</span><span class="t-he">פרסונות מונחות‑מפרט + workflow</span></td><td><span class="t-en">Multi-role teams</span><span class="t-he">צוותים רב‑תפקידיים</span></td></tr>
+          <tr><td class="k">Spec Kit</td><td><span class="t-en">Spec-driven document workflow</span><span class="t-he">workflow מסמכים מונחה‑מפרט</span></td><td><span class="t-en">All teams</span><span class="t-he">כל הצוותים</span></td></tr>
+          <tr><td class="k">shinpr/claude-code-workflows</td><td><span class="t-en">Production-ready workflow library</span><span class="t-he">ספריית workflow מוכנה לפרודקשן</span></td><td><span class="t-en">Session 5 prep</span><span class="t-he">הכנה למפגש 5</span></td></tr>
+          <tr><td class="k">awesome-claude-code</td><td><span class="t-en">Discovery list of community plugins</span><span class="t-he">רשימת גילוי של plugins קהילתיים</span></td><td><span class="t-en">Browsing</span><span class="t-he">עיון</span></td></tr>
         </table>
-        <div class="callout" style="margin-top:16px"><b>BMAD &amp; Spec Kit</b> you already know from Session 2. <b>shinpr workflows</b> is a teaser for Session 5 — multi-agent workflow libraries.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en"><b>BMAD &amp; Spec Kit</b> you already know from Session 2. <b>shinpr workflows</b> is a teaser for Session 5 — multi-agent workflow libraries.</span><span class="t-he"><b>BMAD ו‑Spec Kit</b> אתם כבר מכירים ממפגש 2. <b>shinpr workflows</b> הוא טיזר למפגש 5 — ספריות workflow רב‑אג'נטיות.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Decision Framework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Decision Framework</span><span class="t-he"><b>מפגש 3</b> · מסגרת החלטה</span></span></div>
       <div class="notes-src">המומלצים השלישיים — אינטגרציות פריימוורק ו-workflow. <b>BMAD-METHOD</b> ו-<b>Spec Kit</b> אתם כבר מכירים ממפגש 2 (פיתוח מונחה-מפרט). <b>shinpr/claude-code-workflows</b> — ספריית workflows מוכנה לפרודקשן, טיזר למפגש 5 שכולו על workflows ו-agent teams. ו-<b>awesome-claude-code</b> — רשימת גילוי של plugins קהילתיים, טובה לעיון.</div>
     </section>
 
     <!-- 36 · ANTI-PATTERNS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
-      <h2 class="s-title">Anti-patterns in plugin adoption</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Anti-patterns in plugin adoption</span><span class="t-he">אנטי‑פטרנים באימוץ plugins</span></h2>
       <div class="s-body">
         <div style="display:flex;flex-direction:column;gap:11px">
-          <div class="warn"><span class="x">✕</span><div class="t"><b>MCP pollution</b> — 30+ MCPs installed; the agent gets confused by too many tools.</div></div>
-          <div class="warn"><span class="x">✕</span><div class="t"><b>Skill bloat</b> — generic skills with vague descriptions that never trigger.</div></div>
-          <div class="warn"><span class="x">✕</span><div class="t"><b>Unverified plugins</b> — installing community plugins without a security review.</div></div>
-          <div class="warn"><span class="x">✕</span><div class="t"><b>No internal plugin</b> — everyone maintains their own setup; no shared baseline.</div></div>
-          <div class="warn"><span class="x">✕</span><div class="t"><b>Version chaos</b> — no pinning; a bad update breaks everyone's workflows at once.</div></div>
+          <div class="warn"><span class="x">✕</span><div class="t"><span class="t-en"><b>MCP pollution</b> — 30+ MCPs installed; the agent gets confused by too many tools.</span><span class="t-he"><b>זיהום MCP</b> — 30+ שרתי MCP מותקנים; האג'נט מתבלבל מיותר מדי כלים.</span></div></div>
+          <div class="warn"><span class="x">✕</span><div class="t"><span class="t-en"><b>Skill bloat</b> — generic skills with vague descriptions that never trigger.</span><span class="t-he"><b>נפיחות skills</b> — skills גנריים עם תיאורים מעורפלים שאף פעם לא נורים.</span></div></div>
+          <div class="warn"><span class="x">✕</span><div class="t"><span class="t-en"><b>Unverified plugins</b> — installing community plugins without a security review.</span><span class="t-he"><b>plugins לא מאומתים</b> — התקנת plugins קהילתיים בלי ביקורת אבטחה.</span></div></div>
+          <div class="warn"><span class="x">✕</span><div class="t"><span class="t-en"><b>No internal plugin</b> — everyone maintains their own setup; no shared baseline.</span><span class="t-he"><b>אין plugin פנימי</b> — כל אחד מתחזק setup משלו; אין בסיס משותף.</span></div></div>
+          <div class="warn"><span class="x">✕</span><div class="t"><span class="t-en"><b>Version chaos</b> — no pinning; a bad update breaks everyone's workflows at once.</span><span class="t-he"><b>כאוס גרסאות</b> — אין הצמדה; עדכון רע שובר את ה‑workflows של כולם בבת אחת.</span></div></div>
         </div>
-        <div class="callout" style="margin-top:16px">Most common by far: <b>too many MCPs</b>. A typical team needs <b>4–8</b>, not 30 — curate ruthlessly.</div>
+        <div class="callout" style="margin-top:16px"><span class="t-en">Most common by far: <b>too many MCPs</b>. A typical team needs <b>4–8</b>, not 30 — curate ruthlessly.</span><span class="t-he">הכי נפוץ בהרבה: <b>יותר מדי MCP</b>. צוות טיפוסי צריך <b>4–8</b>, לא 30 — אצרו באכזריות.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Decision Framework</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Decision Framework</span><span class="t-he"><b>מפגש 3</b> · מסגרת החלטה</span></span></div>
       <div class="notes-src">חמישה אנטי-פטרנים לסגירה. <b>זיהום MCP</b> — 30+ שרתים, האג'נט מתבלבל מיותר מדי כלים. <b>נפיחות skills</b> — skills גנריים עם תיאור מעורפל שאף פעם לא נורים. <b>plugins לא מאומתים</b> — התקנה בלי ביקורת אבטחה. <b>אין plugin פנימי</b> — כל אחד עם setup משלו, אין בסיס משותף. <b>כאוס גרסאות</b> — אין הצמדה, עדכון רע שובר את כולם בבת אחת. הכי נפוץ: <b>יותר מדי MCP</b>. צוות טיפוסי צריך <b>4–8</b>, לא 30. אצרו באכזריות.</div>
     </section>
 
     <!-- 37 · LIVE DEMO -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Live Demo</span></div>
-      <h2 class="s-title">The ecosystem, end-to-end</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Live Demo</span><span class="t-he">דמו חי</span></span></div>
+      <h2 class="s-title"><span class="t-en">The ecosystem, end-to-end</span><span class="t-he">המערכת האקולוגית, מקצה לקצה</span></h2>
       <div class="s-body">
         <div style="display:flex;flex-direction:column;gap:9px">
-          <div class="nrow" style="padding:6px 0"><span class="num">1</span><div class="nt" style="font-size:16.5px">Connect GitHub + Slack + Postgres MCPs<span class="sub">the three-legged foundation</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">8 min</span></div>
-          <div class="nrow" style="padding:6px 0"><span class="num">2</span><div class="nt" style="font-size:16.5px">Multi-tool task: issue → PR → Slack notification<span class="sub">one prompt crosses three services</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">8 min</span></div>
-          <div class="nrow" style="padding:6px 0"><span class="num">3</span><div class="nt" style="font-size:16.5px">Build a custom "PR Review Skill" with parallel subagents<span class="sub">authoring the SKILL.md live</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">10 min</span></div>
-          <div class="nrow" style="padding:6px 0"><span class="num">4</span><div class="nt" style="font-size:16.5px">Build a custom slash command <code>/deploy-check</code><span class="sub">the lightest abstraction, in 60 seconds</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">4 min</span></div>
-          <div class="nrow" style="padding:6px 0"><span class="num">5</span><div class="nt" style="font-size:16.5px">Install code-review-graph from the marketplace; demo<span class="sub">discovery → install → run</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">5 min</span></div>
-          <div class="nrow" style="padding:6px 0"><span class="num">6</span><div class="nt" style="font-size:16.5px">Publish a team plugin to an internal marketplace<span class="sub">the shared-baseline payoff</span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)">5 min</span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">1</span><div class="nt" style="font-size:16.5px"><span class="t-en">Connect GitHub + Slack + Postgres MCPs</span><span class="t-he">חברו MCP של GitHub + Slack + Postgres</span><span class="sub"><span class="t-en">the three-legged foundation</span><span class="t-he">הבסיס בעל שלוש הרגליים</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">8 min</span><span class="t-he">8 דק'</span></span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">2</span><div class="nt" style="font-size:16.5px"><span class="t-en">Multi-tool task: issue → PR → Slack notification</span><span class="t-he">משימה רב‑כלית: issue → PR → הודעת Slack</span><span class="sub"><span class="t-en">one prompt crosses three services</span><span class="t-he">פרומפט אחד חוצה שלושה שירותים</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">8 min</span><span class="t-he">8 דק'</span></span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">3</span><div class="nt" style="font-size:16.5px"><span class="t-en">Build a custom "PR Review Skill" with parallel subagents</span><span class="t-he">בנו "PR Review Skill" מותאם עם תת‑אג'נטים מקבילים</span><span class="sub"><span class="t-en">authoring the SKILL.md live</span><span class="t-he">כתיבת ה‑SKILL.md בשידור חי</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">10 min</span><span class="t-he">10 דק'</span></span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">4</span><div class="nt" style="font-size:16.5px"><span class="t-en">Build a custom slash command <code>/deploy-check</code></span><span class="t-he">בנו פקודת slash מותאמת <code>/deploy-check</code></span><span class="sub"><span class="t-en">the lightest abstraction, in 60 seconds</span><span class="t-he">ההפשטה הקלה ביותר, ב‑60 שניות</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">4 min</span><span class="t-he">4 דק'</span></span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">5</span><div class="nt" style="font-size:16.5px"><span class="t-en">Install code-review-graph from the marketplace; demo</span><span class="t-he">התקינו את code-review-graph מה‑marketplace; דמו</span><span class="sub"><span class="t-en">discovery → install → run</span><span class="t-he">גילוי → התקנה → הרצה</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">5 min</span><span class="t-he">5 דק'</span></span></div>
+          <div class="nrow" style="padding:6px 0"><span class="num">6</span><div class="nt" style="font-size:16.5px"><span class="t-en">Publish a team plugin to an internal marketplace</span><span class="t-he">פרסמו plugin צוותי ל‑marketplace פנימי</span><span class="sub"><span class="t-en">the shared-baseline payoff</span><span class="t-he">הגמול של הבסיס המשותף</span></span></div><span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">5 min</span><span class="t-he">5 דק'</span></span></div>
         </div>
-        <div class="callout" style="margin-top:14px">≈ <b>40 minutes</b> · everything from today, wired together into one working pipeline.</div>
+        <div class="callout" style="margin-top:14px"><span class="t-en">≈ <b>40 minutes</b> · everything from today, wired together into one working pipeline.</span><span class="t-he">≈ <b>40 דקות</b> · כל מה שהיום, מחובר יחד לצינור עבודה אחד שעובד.</span></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Live Demo</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Live Demo</span><span class="t-he"><b>מפגש 3</b> · דמו חי</span></span></div>
       <div class="notes-src">עכשיו הדמו החי — 40 דקות שמחברות את הכל. (1) נחבר את שלושת ה-MCP-ים: GitHub, Slack, Postgres. (2) משימה רב-כלית: issue → PR → הודעת Slack, פרומפט אחד שחוצה שלושה שירותים. (3) נבנה "PR Review Skill" חי עם תת-אג'נטים מקבילים. (4) slash command <code>/deploy-check</code> בדקה. (5) נתקין code-review-graph מה-marketplace ונדגים. (6) נפרסם plugin צוותי ל-marketplace פנימי. הכל מהיום, מחובר לצינור עבודה אחד שעובד.</div>
     </section>
 
     <!-- 38 · KEY TAKEAWAYS -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Today's key takeaways</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Today's key takeaways</span><span class="t-he">הנקודות המרכזיות של היום</span></h2>
       <div class="s-body">
-        <div class="nrow"><span class="num">1</span><div class="nt"><b>MCP</b> is the universal protocol<span class="sub">install GitHub MCP today; pick the others by need</span></div></div>
-        <div class="nrow"><span class="num">2</span><div class="nt"><b>Skills</b> load conditionally<span class="sub">invest in the description field — that's what triggers them</span></div></div>
-        <div class="nrow"><span class="num">3</span><div class="nt"><b>Slash commands</b> are the lightest abstraction<span class="sub">use them for daily-repeated prompts</span></div></div>
-        <div class="nrow"><span class="num">4</span><div class="nt"><b>Plugins</b> bundle everything<span class="sub">build a team plugin for shared conventions</span></div></div>
-        <div class="nrow"><span class="num">5</span><div class="nt"><b>Decision framework</b><span class="sub">rule → slash command → skill → plugin → MCP, in order of weight</span></div></div>
+        <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en"><b>MCP</b> is the universal protocol</span><span class="t-he"><b>MCP</b> הוא הפרוטוקול האוניברסלי</span><span class="sub"><span class="t-en">install GitHub MCP today; pick the others by need</span><span class="t-he">התקינו GitHub MCP היום; את השאר בחרו לפי צורך</span></span></div></div>
+        <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en"><b>Skills</b> load conditionally</span><span class="t-he"><b>Skills</b> נטענים מותנה</span><span class="sub"><span class="t-en">invest in the description field — that's what triggers them</span><span class="t-he">השקיעו בשדה ה‑description — זה מה שמפעיל אותם</span></span></div></div>
+        <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en"><b>Slash commands</b> are the lightest abstraction</span><span class="t-he"><b>Slash commands</b> הם ההפשטה הקלה ביותר</span><span class="sub"><span class="t-en">use them for daily-repeated prompts</span><span class="t-he">השתמשו בהם לפרומפטים שחוזרים יומיומית</span></span></div></div>
+        <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en"><b>Plugins</b> bundle everything</span><span class="t-he"><b>Plugins</b> מאגדים הכל</span><span class="sub"><span class="t-en">build a team plugin for shared conventions</span><span class="t-he">בנו plugin צוותי למוסכמות משותפות</span></span></div></div>
+        <div class="nrow"><span class="num">5</span><div class="nt"><span class="t-en"><b>Decision framework</b></span><span class="t-he"><b>מסגרת החלטה</b></span><span class="sub"><span class="t-en">rule → slash command → skill → plugin → MCP, in order of weight</span><span class="t-he">rule → slash command → skill → plugin → MCP, לפי סדר משקל</span></span></div></div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Wrap-up</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Wrap-up</span><span class="t-he"><b>מפגש 3</b> · סיכום</span></span></div>
       <div class="notes-src">חמש נקודות לקחת הביתה. (1) <b>MCP</b> הוא הפרוטוקול האוניברסלי — התקינו GitHub MCP היום, את השאר לפי צורך. (2) <b>Skills</b> נטענים מותנה — השקיעו בשדה ה-description, זה מה שמפעיל אותם. (3) <b>Slash commands</b> ההפשטה הקלה — לפרומפטים יומיומיים. (4) <b>Plugins</b> מאגדים הכל — בנו plugin צוותי למוסכמות משותפות. (5) <b>מסגרת ההחלטה</b>: rule → slash → skill → plugin → MCP, לפי משקל.</div>
     </section>
 
     <!-- 39 · HOMEWORK -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Homework — due before Session 4</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Homework — due before Session 4</span><span class="t-he">שיעורי בית — עד מפגש 4</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.4fr .6fr;align-items:start">
           <div>
-            <div class="nrow"><span class="num">1</span><div class="nt">Configure GitHub MCP + 2 others for your stack<span class="sub">Slack / DB / Sentry / Playwright</span></div></div>
-            <div class="nrow"><span class="num">2</span><div class="nt">Build one custom Skill specific to your project<span class="sub">test-gen / N+1 detector / framework validator</span></div></div>
-            <div class="nrow"><span class="num">3</span><div class="nt">Build one custom slash command your team would use weekly</div></div>
-            <div class="nrow"><span class="num">4</span><div class="nt">Install Graphify + code-review-graph on a real repo<span class="sub">use them on your next PR review</span></div></div>
-            <div class="nrow"><span class="num">5</span><div class="nt">Document your Skill / Plugin / MCP choices in <code>CLAUDE.md</code></div></div>
+            <div class="nrow"><span class="num">1</span><div class="nt"><span class="t-en">Configure GitHub MCP + 2 others for your stack</span><span class="t-he">הגדירו GitHub MCP + 2 נוספים לסטאק שלכם</span><span class="sub">Slack / DB / Sentry / Playwright</span></div></div>
+            <div class="nrow"><span class="num">2</span><div class="nt"><span class="t-en">Build one custom Skill specific to your project</span><span class="t-he">בנו Skill מותאם אחד ספציפי לפרויקט שלכם</span><span class="sub"><span class="t-en">test-gen / N+1 detector / framework validator</span><span class="t-he">test-gen / גלאי N+1 / ולידטור פריימוורק</span></span></div></div>
+            <div class="nrow"><span class="num">3</span><div class="nt"><span class="t-en">Build one custom slash command your team would use weekly</span><span class="t-he">בנו פקודת slash מותאמת אחת שהצוות ישתמש בה שבועית</span></div></div>
+            <div class="nrow"><span class="num">4</span><div class="nt"><span class="t-en">Install Graphify + code-review-graph on a real repo</span><span class="t-he">התקינו Graphify + code-review-graph על ריפו אמיתי</span><span class="sub"><span class="t-en">use them on your next PR review</span><span class="t-he">השתמשו בהם בביקורת ה‑PR הבאה שלכם</span></span></div></div>
+            <div class="nrow"><span class="num">5</span><div class="nt"><span class="t-en">Document your Skill / Plugin / MCP choices in <code>CLAUDE.md</code></span><span class="t-he">תעדו את בחירות ה‑Skill / Plugin / MCP שלכם ב‑<code>CLAUDE.md</code></span></div></div>
           </div>
           <div>
-            <div class="stat" style="margin-bottom:12px"><div class="big" style="font-size:34px">4–5 hrs</div><div class="sub">est. time</div></div>
-            <div class="card" style="padding:16px 18px"><div class="h" style="font-size:14px">🎒 Bring to Session 4</div><p style="font-size:12.5px;line-height:1.6">3 connected MCPs · 1 custom Skill · 1 slash command · graph-based PR review · <code>CLAUDE.md</code> tool choices</p></div>
+            <div class="stat" style="margin-bottom:12px"><div class="big" style="font-size:34px">4–5 hrs</div><div class="sub"><span class="t-en">est. time</span><span class="t-he">זמן משוער</span></div></div>
+            <div class="card" style="padding:16px 18px"><div class="h" style="font-size:14px"><span class="t-en">🎒 Bring to Session 4</span><span class="t-he">🎒 הביאו למפגש 4</span></div><p style="font-size:12.5px;line-height:1.6"><span class="t-en">3 connected MCPs · 1 custom Skill · 1 slash command · graph-based PR review · <code>CLAUDE.md</code> tool choices</span><span class="t-he">3 MCP מחוברים · Skill מותאם 1 · פקודת slash 1 · ביקורת PR מבוססת‑גרף · בחירות כלים ב‑<code>CLAUDE.md</code></span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Wrap-up</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Wrap-up</span><span class="t-he"><b>מפגש 3</b> · סיכום</span></span></div>
       <div class="notes-src">שיעורי בית עד מפגש 4, כ-4–5 שעות. (1) הגדירו GitHub MCP + 2 נוספים לסטאק שלכם. (2) בנו Skill אחד ספציפי לפרויקט — test-gen, גלאי N+1, ולידטור פריימוורק. (3) בנו slash command אחד שהצוות ישתמש בו שבועית. (4) התקינו Graphify + code-review-graph על ריפו אמיתי, ותשתמשו בהם ב-PR הבא. (5) תעדו את בחירות ה-Skill/Plugin/MCP ב-CLAUDE.md. הביאו למפגש 4: 3 MCP מחוברים, Skill, slash command, ביקורת מבוססת-גרף, ותיעוד.</div>
     </section>
 
     <!-- 40 · RESOURCES & NEXT SESSION -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Resources &amp; next session</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Resources &amp; next session</span><span class="t-he">משאבים והמפגש הבא</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:22px;align-items:start">
           <div>
-            <div class="pill" style="margin-bottom:12px">Resources</div>
-            <div class="srv" style="background:#0e2748;border-color:#1b3a63;margin-bottom:9px"><div class="nm" style="color:#fff">MCP spec</div><div class="ds mono" style="color:#8fb0d6">modelcontextprotocol.io</div></div>
-            <div class="srv" style="background:#0e2748;border-color:#1b3a63;margin-bottom:9px"><div class="nm" style="color:#fff">MCP servers</div><div class="ds mono" style="color:#8fb0d6">github.com/modelcontextprotocol/servers</div></div>
-            <div class="srv" style="background:#0e2748;border-color:#1b3a63"><div class="nm" style="color:#fff">Docs</div><div class="ds mono" style="color:#8fb0d6">code.claude.com/docs</div></div>
+            <div class="pill" style="margin-bottom:12px"><span class="t-en">Resources</span><span class="t-he">משאבים</span></div>
+            <div class="srv" style="background:#0e2748;border-color:#1b3a63;margin-bottom:9px"><div class="nm" style="color:#fff"><span class="t-en">MCP spec</span><span class="t-he">מפרט MCP</span></div><div class="ds mono" style="color:#8fb0d6">modelcontextprotocol.io</div></div>
+            <div class="srv" style="background:#0e2748;border-color:#1b3a63;margin-bottom:9px"><div class="nm" style="color:#fff"><span class="t-en">MCP servers</span><span class="t-he">שרתי MCP</span></div><div class="ds mono" style="color:#8fb0d6">github.com/modelcontextprotocol/servers</div></div>
+            <div class="srv" style="background:#0e2748;border-color:#1b3a63"><div class="nm" style="color:#fff"><span class="t-en">Docs</span><span class="t-he">תיעוד</span></div><div class="ds mono" style="color:#8fb0d6">code.claude.com/docs</div></div>
           </div>
           <div>
-            <div class="pill" style="margin-bottom:12px">Session 4</div>
+            <div class="pill" style="margin-bottom:12px"><span class="t-en">Session 4</span><span class="t-he">מפגש 4</span></div>
             <div class="card" style="background:var(--grad);border:0">
-              <div class="h" style="color:#fff">Harness &amp; Governance</div>
-              <p style="color:#eaf3ff">Level 6 — letting the agent run <b style="color:#fff">safely</b>: hooks, permission modes, <code style="background:rgba(255,255,255,.15);color:#fff">/code-review</code>, and cost budgets.</p>
+              <div class="h" style="color:#fff"><span class="t-en">Harness &amp; Governance</span><span class="t-he">Harness וממשל</span></div>
+              <p style="color:#eaf3ff"><span class="t-en">Level 6 — letting the agent run <b style="color:#fff">safely</b>: hooks, permission modes, <code style="background:rgba(255,255,255,.15);color:#fff">/code-review</code>, and cost budgets.</span><span class="t-he">רמה 6 — לתת לאג'נט לרוץ <b style="color:#fff">בבטחה</b>: hooks, מצבי הרשאה, <code style="background:rgba(255,255,255,.15);color:#fff">/code-review</code>, ותקציבי עלות.</span></p>
             </div>
-            <p style="margin-top:24px;font-size:22px;color:#fff;font-weight:600">Thank you 🙏 — see you next session.</p>
+            <p style="margin-top:24px;font-size:22px;color:#fff;font-weight:600"><span class="t-en">Thank you 🙏 — see you next session.</span><span class="t-he">תודה 🙏 — נתראה במפגש הבא.</span></p>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 3</b> · Wrap-up</span></div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · Wrap-up</span><span class="t-he"><b>מפגש 3</b> · סיכום</span></span></div>
       <div class="notes-src">משאבים וסגירה. לעיון: מפרט ה-MCP ב-<code>modelcontextprotocol.io</code>, רשימת השרתים ב-<code>github.com/modelcontextprotocol/servers</code>, והתיעוד ב-<code>code.claude.com/docs</code>. מפגש 4 — <b>Harness &amp; Governance</b>, רמה 6: איך נותנים לאג'נט לרוץ <b>בבטחה</b> — hooks, מצבי הרשאות, <code>/review</code>, ותקציבי עלות. תודה, נתראה במפגש הבא.</div>
     </section>
 
@@ -1264,8 +1268,11 @@ function prev(){ if(si>0){si--;fi=frags().length;render();} }
 function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].querySelectorAll('.fragment').length; render(); }
 
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
-  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
+  const _rtl=document.documentElement.getAttribute('dir')==='rtl';   // in Hebrew/RTL, → goes back and ← goes forward
+  if(e.key==='ArrowRight'){e.preventDefault();_rtl?prev():next();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();_rtl?next():prev();}
+  else if(['PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
+  else if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
