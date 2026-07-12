@@ -310,6 +310,15 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lightbox.open{display:flex}
 #lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
+
+/* ===== i18n — EN/HE toggle (pattern: course/syllabus/RavTech-8-Levels-Overview.html) ===== */
+.t-he{display:none!important}                       /* !important: #ovLegend span (id selector) would otherwise force both languages visible */
+body.he-mode .t-en{display:none!important}
+body.he-mode .t-he{display:inline!important}
+[dir="rtl"] code,[dir="rtl"] .mono{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] #ovHead{direction:ltr}
+/* diagrams, terminals & chat boxes never mirror — physical left-positions and animations are baked in */
+.ctxrt,.subq,.stair-wrap,.tlegbar,.cwin,.cwin-field,.cmdfile,.doc,.term{direction:ltr}
 </style>
 </head>
 <body>
@@ -1558,6 +1567,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
   <div id="counter">1 / 8</div>
   <div class="hud">
+    <button data-act="lang">🌐 עברית (L)</button>
     <button data-act="notes">🎙 Notes (N)</button>
     <button data-act="overview">▦ Overview (O)</button>
     <button data-act="full">⛶ Full (F)</button>
@@ -1601,6 +1611,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
   else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');document.getElementById('lightbox').classList.remove('open');}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  else if(e.key==='l'||e.key==='L'||e.key==='ך'){toggleLang();}   // ך = the L key under the Hebrew layout
 });
 // lightbox
 const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
@@ -1613,50 +1624,75 @@ document.querySelector('.hud').addEventListener('click',e=>{
   if(a==='notes')document.getElementById('notes').classList.toggle('open');
   if(a==='overview')document.getElementById('overview').classList.toggle('open');
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  if(a==='lang')toggleLang();
 });
 
+// ===== language toggle (EN ⇄ HE) — one shared key so the choice follows the presenter deck-to-deck =====
+const LANG_KEY='rtCourseLang';
+const langBtn=document.querySelector('.hud [data-act="lang"]');
+function setLang(l,persist){
+  const he=(l==='he');
+  document.documentElement.setAttribute('dir',he?'rtl':'ltr');
+  document.documentElement.setAttribute('lang',he?'he':'en');
+  document.body.classList.toggle('he-mode',he);
+  if(langBtn) langBtn.textContent=he?'🌐 EN (L)':'🌐 עברית (L)';
+  if(persist){ try{localStorage.setItem(LANG_KEY,l);}catch(e){} }
+}
+function toggleLang(){ setLang(document.body.classList.contains('he-mode')?'en':'he',true); }
+
 // overview — topic-colored slide map (topics read from each slide's kicker)
-// [topic, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
+// [topic (EN — the match key), HE label, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
 const TOPICS=[
-  ['Agentic Engineering','#2E6FB8','#5AA6F0'],
-  ['Course info','#5B7DA8','#93B4DD'],
-  ['Claude Code','#00A6DC','#36C8F4'],
-  ['Prompt Engineering','#1FA97A','#34D89E'],
-  ['Prompting Best Practices','#15B3A6','#2FD9C9'],
-  ['Context Ceiling','#DC4B3E','#FF7A6B'],
-  ['Context Engineering','#FF7A00','#FFA445'],
-  ['Graphify','#6E6BF2','#9D9BFF'],
-  ['Wrap-up','#7C8AA3','#AAB8CC'],
+  ['Agentic Engineering','הנדסה אג׳נטית','#2E6FB8','#5AA6F0'],
+  ['Course info','על הקורס','#5B7DA8','#93B4DD'],
+  ['Claude Code','Claude Code','#00A6DC','#36C8F4'],
+  ['Prompt Engineering','הנדסת פרומפטים','#1FA97A','#34D89E'],
+  ['Prompting Best Practices','שיטות פרומפט מומלצות','#15B3A6','#2FD9C9'],
+  ['Context Ceiling','תקרת ההקשר','#DC4B3E','#FF7A6B'],
+  ['Context Engineering','הנדסת הקשר','#FF7A00','#FFA445'],
+  ['Graphify','Graphify','#6E6BF2','#9D9BFF'],
+  ['Wrap-up','סיכום','#7C8AA3','#AAB8CC'],
 ];
-const TCOLOR=Object.fromEntries(TOPICS);
+const TCOLOR=Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]));   // topic -> light color
+
+// bilingual text helpers — read {en,he} from an element that may or may not carry t-en/t-he spans
+function biText(el){
+  if(!el) return null;
+  const en=el.querySelector('.t-en'), he=el.querySelector('.t-he');
+  const e=(en||el).textContent.trim();
+  return {en:e, he:(he?he.textContent.trim():e)};
+}
+const biSpan=t=>'<span class="t-en">'+t.en+'</span><span class="t-he">'+t.he+'</span>';
 const ov=document.getElementById('overview');
 ov.innerHTML='<div id="ovHead">'
   +'<div><div class="hl">Session 1 · <b>Foundations</b></div>'
   +'<div class="hs">'+slides.length+' slides · click a card to jump · O / Esc to close</div></div>'
-  +'<div id="ovLegend">'+TOPICS.map(([t,c])=>'<span style="--c:'+c+'"><i></i>'+t+'</span>').join('')
+  +'<div id="ovLegend">'+TOPICS.map(([t,h,c])=>'<span style="--c:'+c+'"><i></i>'+biSpan({en:t,he:h})+'</span>').join('')
   +'</div></div><div id="ovGrid"></div>'
   +'<button id="ovClose" aria-label="Close overview" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 const ovGrid=document.getElementById('ovGrid');
 document.getElementById('ovClose').onclick=()=>ov.classList.remove('open');
 slides.forEach((s,i)=>{
-  const topic=s.querySelector('.s-kicker')?.textContent.trim()||'';
-  const title=(s.querySelector('.s-title')?.textContent||s.querySelector('h1,h2')?.textContent||'Slide').trim();
+  const kick=biText(s.querySelector('.s-kicker'));
+  const topic=kick?kick.en:'';                // match on the English label only
+  const title=biText(s.querySelector('.s-title'))||biText(s.querySelector('h1,h2'))||{en:'Slide',he:'Slide'};
   const special=!topic;                       // cover & closer carry no kicker
-  const label=special?(i===0?'Cover':'Up next'):topic;
+  const label=special?{en:(i===0?'Cover':'Up next'),he:(i===0?'Cover':'Up next')}:kick;
   const color=special?'#00C8FF':(TCOLOR[topic]||'#7C8AA3');
   const d=document.createElement('div');
   d.className='ov'+(special?' special':'');
   d.style.setProperty('--c',color);
-  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+label+'</div><div class="tt">'+title+'</div>';
+  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+biSpan(label)+'</div><div class="tt">'+biSpan(title)+'</div>';
   d.onclick=()=>{goto(i);ov.classList.remove('open');};
   ovGrid.appendChild(d);
 });
 
 // topic stepper — inject all topics across the top of every content slide, the slide's own topic lit
 slides.forEach(s=>{
-  const topic=s.querySelector('.s-kicker')?.textContent.trim();
+  const kick=biText(s.querySelector('.s-kicker'));
+  const topic=kick&&kick.en;
   if(!topic||!TCOLOR[topic])return;                 // skip cover & closing slide (no topic)
-  const steps=TOPICS.map(([t,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+t+'</span>').join('');
+  const steps=TOPICS.map(([t,h,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+biSpan({en:t,he:h})+'</span>').join('');
   s.insertAdjacentHTML('afterbegin','<div class="topicbar">'+steps+'</div>');
 });
 
@@ -1664,6 +1700,8 @@ slides.forEach(s=>{
 const _p=new URLSearchParams(location.search);
 const _n=Number.parseInt(_p.get('slide'))||Number.parseInt(location.hash.replace('#',''))||1;
 si=Math.min(slides.length,Math.max(1,_n))-1;
+let _lang=null; try{_lang=localStorage.getItem(LANG_KEY);}catch(e){}
+setLang((_p.get('lang')||_lang)==='he'?'he':'en');   // ?lang=he wins (QA/screenshots); no persist on init
 fi=slides[si].querySelectorAll('.fragment').length; render();
 
 // slide 22 — scripted agent-loop timeline. The traveling card (#cwTrip) and the computer's card (#cwHome) are driven
