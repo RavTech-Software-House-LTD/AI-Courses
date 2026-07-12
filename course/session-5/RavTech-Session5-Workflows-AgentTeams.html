@@ -998,6 +998,27 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="notes-src">אותו קובץ הגדרה — זמן-ריצה שונה לגמרי. <b>Subagent</b> = קריאת פונקציה: נוצר למשימה, עובד בחלון הקשר משלו, <b>מחזיר תקציר למי שקרא לו</b> ונעלם; מדבר רק עם המפעיל שלו. <b>Teammate</b> = סשן מלא ומתמשך: <b>שום דבר לא "חוזר"</b> — הוא מדווח ב-<code>SendMessage</code>, תופס משימות מהרשימה המשותפת (file-locked), ומדבר ישירות עם עמיתיו; ועולה יותר — כל teammate הוא סשן עצמאי מלא. הנקודה המעשית: <b>אותו <code>.claude/agents/*.md</code> רץ בשני המצבים</b> — מבקשים "spawn a teammate using the billing-dev agent type"; <code>tools</code> ו-<code>model</code> מכובדים בשניהם, אבל סמנטיקת ה-body שונה: ב-subagent ה-body הוא ה-system prompt; ב-teammate הוא <b>מצורף</b> לפרומפט הצוותי, ו-<code>skills:</code>/<code>mcpServers:</code> שב-frontmatter לא חלים (teammate טוען אותם מהגדרות הפרויקט, כמו סשן רגיל). כלל האצבע: רק ה<b>תוצאה</b> חשובה → subagent; צריך <b>דיון או תור עבודה משותף</b> → team. (מקור: docs/agent-teams — "Compare with subagents" ו-"Use subagent definitions for teammates".)</div>
     </section>
 
+    <!-- 31b · SPAWN ENVIRONMENT — FRESH CONTEXT, TWO ENVIRONMENTS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
+      <h2 class="s-title">Fresh context, two environments</h2>
+      <div class="s-body">
+        <p class="lead" style="font-size:18.5px;max-width:none;margin-bottom:14px">Both spawn <b>empty</b> — a fresh context window with none of the main agent's conversation, files read, or reasoning. What differs is the <b>environment</b> each boots into:</p>
+        <table class="tbl">
+          <thead><tr><th style="width:15%"></th><th style="width:41%">Subagent</th><th>Teammate</th></tr></thead>
+          <tbody>
+            <tr><td>System prompt</td><td>Custom, task-specific — the agent <code>.md</code> body</td><td>The normal Claude Code session setup</td></tr>
+            <tr><td><code>CLAUDE.md</code> + rules</td><td>Loaded — but built-in <b>Explore</b> &amp; <b>Plan</b> skip it</td><td>Loaded, like any session</td></tr>
+            <tr><td>MCP</td><td>Allowed tools + MCP tools — scopable per agent</td><td>Project <b>and</b> user MCP config, in full</td></tr>
+            <tr><td>Skills</td><td>Discoverable via the <code>Skill</code> tool; <code>skills:</code> frontmatter only <b>preloads</b></td><td>Discovered like a normal session</td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--cyan);margin-top:16px"><span style="font-size:17px;color:var(--navy);font-weight:600">Neither inherits what the main agent already <b>learned</b> — pass key context in the <b>spawn prompt</b>, or the new agent re-discovers it on your tokens.</span></p>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 5</b> · Agent Teams</span></div>
+      <div class="notes-src">מה סוכן חדש טוען ברגע ההקמה? שניהם נולדים <b>ריקים</b> — חלון הקשר טרי, בלי השיחה, הקבצים שנקראו או המסקנות של הסוכן הראשי. ההבדל הוא ה<b>סביבה</b>: <b>Subagent</b> מקבל system prompt מותאם-משימה (ה-body של קובץ ה-agent), טוען <code>CLAUDE.md</code> וחוקי הפרויקט (חריג מתועד: המובנים <b>Explore</b> ו-<b>Plan</b> מדלגים עליהם), ומשתמש בכלים המותרים כולל כלי MCP (ניתן לצמצום per-agent ב-frontmatter). דיוק חשוב ב-skills: הם <b>זמינים</b> לו דרך הכלי <code>Skill</code> כברירת מחדל — שדה <code>skills:</code> רק <b>טוען מראש</b> נבחרים, הוא לא שער גישה. <b>Teammate</b> עולה כמו סשן רגיל: <code>CLAUDE.md</code>, קונפיגורציית MCP של הפרויקט <b>ושל המשתמש</b>, וגילוי skills רגיל. השורה התחתונה: אף אחד מהם לא יורש את מה שהסוכן הראשי כבר <b>למד</b> — הקשר קריטי חייב להיכנס ל<b>פרומפט ההקמה</b>, אחרת הסוכן החדש שורף טוקנים לגלות אותו מחדש. (מקור: docs/sub-agents — "What loads at startup"; docs/agent-teams — teammate טוען הקשר פרויקט אוטומטית, אבל לא את היסטוריית השיחה של ה-Lead.)</div>
+    </section>
+
     <!-- 32 · COORDINATION MECHANISMS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
