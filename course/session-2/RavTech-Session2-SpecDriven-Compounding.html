@@ -400,6 +400,8 @@ body.he-mode .t-he{display:inline!important}
 [dir="rtl"] #fmHead{direction:ltr}
 /* presenter chrome keeps its LTR button order in Hebrew (lang · Notes · Overview · Flow · Full) */
 [dir="rtl"] .hud{direction:ltr}
+/* slide counter always reads current / total (LTR), never inverted */
+[dir="rtl"] #counter{direction:ltr}
 /* diagrams, terminals & chat boxes never mirror — physical left-positions and animations are baked in */
 .flowmap,.flowmap-mount,#flowmap,.cwin,.cwin-field,.doc,.term{direction:ltr}
 /* animations ALWAYS stay LTR (never mirror in RTL): the animated element itself AND its layout

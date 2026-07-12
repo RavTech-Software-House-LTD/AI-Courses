@@ -36,8 +36,9 @@ Pinned unconditionally via `direction:ltr` on their class, plus `unicode-bidi:is
 ## What DOES flip in Hebrew (correct RTL behavior)
 
 - Slide prose: titles, leads, cards, tables, callouts right-align and read right-to-left.
-- The **slide counter** (`#counter`, top-left) inverts with the document — a Hebrew reader reads current-then-total from the right. This is intended; do **not** pin it LTR.
 - **Keyboard arrows swap**: in RTL, **→ goes back** and **← goes forward** (matching the reading direction); in English they're the usual → next / ← back. `PageUp`/`PageDown`/`Space`/`↑`/`↓` are direction-agnostic and unchanged.
+
+The **slide counter** (`#counter`, top-left) is an exception — it is pinned LTR (`[dir="rtl"] #counter{direction:ltr}`) so it always reads `current / total`; inverting it to `total / current` reads like "slide 40 of 37".
 
 ## QA checklist for any RTL change
 
