@@ -402,6 +402,9 @@ body.he-mode .t-he{display:inline!important}
 [dir="rtl"] .hud{direction:ltr}
 /* slide counter always reads current / total (LTR), never inverted */
 [dir="rtl"] #counter{direction:ltr}
+/* footer keeps brand bottom-left, Session·Topic bottom-right — flex would otherwise swap sides in RTL */
+[dir="rtl"] .s-foot{direction:ltr}
+[dir="rtl"] .s-foot>span{direction:rtl}
 /* diagrams, terminals & chat boxes never mirror — physical left-positions and animations are baked in */
 .flowmap,.flowmap-mount,#flowmap,.cwin,.cwin-field,.doc,.term{direction:ltr}
 /* animations ALWAYS stay LTR (never mirror in RTL): the animated element itself AND its layout
@@ -411,6 +414,9 @@ body.he-mode .t-he{display:inline!important}
 /* readiness-gate verdict cards keep their column order aligned with the LTR gate bar above; card text stays RTL */
 [dir="rtl"] .gate-cards{direction:ltr}
 [dir="rtl"] .gate-cards .card{direction:rtl}
+/* EARS table header keeps column order aligned with the LTR .mono data rows below; header cell text stays RTL */
+[dir="rtl"] .ears-head{direction:ltr}
+[dir="rtl"] .ears-hcell{direction:rtl;text-align:right}
 </style>
 </head>
 <body>
@@ -555,8 +561,8 @@ body.he-mode .t-he{display:inline!important}
       <div class="s-body">
         <p class="lead" style="font-size:16px;margin-bottom:14px"><span class="t-en"><b>EARS</b> (Easy Approach to Requirements Syntax) — five sentence templates from aerospace requirements engineering. The restriction <em>is</em> the clarity.</span><span class="t-he"><b>EARS</b> (Easy Approach to Requirements Syntax) — חמש תבניות משפט מהנדסת דרישות בתעופה. ההגבלה <em>היא</em> הבהירות.</span></p>
         <div style="border-radius:var(--r);overflow:hidden;border:1px solid var(--border)">
-          <div style="display:grid;grid-template-columns:.9fr 1.4fr 1.7fr;background:var(--grad);color:#fff;font-weight:800;font-size:14px">
-            <div style="padding:11px 16px"><span class="t-en">Pattern</span><span class="t-he">דפוס</span></div><div style="padding:11px 16px"><span class="t-en">Template</span><span class="t-he">תבנית</span></div><div style="padding:11px 16px"><span class="t-en">Example — real, from our run's <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px">prd.md</span></span><span class="t-he">דוגמה — אמיתית, מ‑<span style="font-family:'JetBrains Mono',monospace;font-size:12.5px">prd.md</span> של ההרצה שלנו</span></div>
+          <div class="ears-head" style="display:grid;grid-template-columns:.9fr 1.4fr 1.7fr;background:var(--grad);color:#fff;font-weight:800;font-size:14px">
+            <div class="ears-hcell" style="padding:11px 16px"><span class="t-en">Pattern</span><span class="t-he">דפוס</span></div><div class="ears-hcell" style="padding:11px 16px"><span class="t-en">Template</span><span class="t-he">תבנית</span></div><div class="ears-hcell" style="padding:11px 16px"><span class="t-en">Example — real, from our run's <span style="font-family:'JetBrains Mono',monospace;font-size:12.5px">prd.md</span></span><span class="t-he">דוגמה — אמיתית, מ‑<span style="font-family:'JetBrains Mono',monospace;font-size:12.5px">prd.md</span> של ההרצה שלנו</span></div>
           </div>
           <div class="mono" style="font-size:13px;color:var(--navy)">
             <div style="display:grid;grid-template-columns:.9fr 1.4fr 1.7fr;border-bottom:1px solid var(--border)"><div style="padding:9px 16px;font-weight:700;color:var(--blue)">Ubiquitous</div><div style="padding:9px 16px;color:var(--text-soft)">The system shall X</div><div style="padding:9px 16px">The system shall record at most one Completion per Habit per Local Date. <span style="color:var(--text-muted)">(FR-8)</span></div></div>
@@ -1637,7 +1643,7 @@ body.he-mode .t-he{display:inline!important}
                 <li><span class="t-en">Codify 3 recurring agent errors into <code>CLAUDE.md</code> (date + reason)</span><span class="t-he">קדדו 3 שגיאות אג'נט חוזרות ל‑<code>CLAUDE.md</code> (תאריך + סיבה)</span></li>
                 <li><span class="t-en">Run a full PLAN→DELEGATE→ASSESS→CODIFY loop on one real task</span><span class="t-he">הריצו לולאת PLAN→DELEGATE→ASSESS→CODIFY מלאה על משימה אמיתית אחת</span></li>
               </ol>
-              <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">⏱ <span class="t-en">Est. 4–5 hours · bring your 4 phase artifacts</span><span class="t-he">הערכה 4–5 שעות · הביאו את 4 תוצרי השלבים שלכם</span></div>
+              <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">⏱ <span class="t-en">Est. 4–5 hours · bring your 4 phase artifacts</span><span class="t-he">הערכה <span style="direction:ltr;unicode-bidi:isolate">4–5</span> שעות · הביאו את 4 תוצרי השלבים שלכם</span></div>
             </div>
           </div>
         </div>

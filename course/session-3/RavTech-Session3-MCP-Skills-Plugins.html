@@ -276,6 +276,9 @@ body.he-mode .t-he{display:inline!important}
 [dir="rtl"] .hud{direction:ltr}
 /* slide counter always reads current / total (LTR), never inverted */
 [dir="rtl"] #counter{direction:ltr}
+/* footer keeps brand bottom-left, Session·Topic bottom-right — flex would otherwise swap sides in RTL */
+[dir="rtl"] .s-foot{direction:ltr}
+[dir="rtl"] .s-foot>span{direction:rtl}
 /* stat values (numbers + units like "4–5 hrs") read LTR so bidi doesn't reorder them */
 [dir="rtl"] .stat .big{direction:ltr;unicode-bidi:isolate}
 /* terminals, docs & chat boxes never mirror */
@@ -778,12 +781,12 @@ When reviewing a PR, follow this process:
           <div class="stat" style="background:rgba(43,189,126,.1);border-color:rgba(43,189,126,.4)">
             <div class="sub" style="color:#7ff0bf"><span class="t-en">Always-loaded · frontmatter only</span><span class="t-he">תמיד טעון · frontmatter בלבד</span></div>
             <div class="big" style="background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">~5,000</div>
-            <div class="lbl" style="color:#cfe3d8"><span class="t-en">100 skills × ~50 tokens each<br>every description sits in context</span><span class="t-he">100 skills × ~50 tokens כל אחד<br>כל description יושב בהקשר</span></div>
+            <div class="lbl" style="color:#cfe3d8"><span class="t-en">100 skills × ~50 tokens each<br>every description sits in context</span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">100 skills × ~50 tokens</span> כל אחד<br>כל description יושב בהקשר</span></div>
           </div>
           <div class="stat" style="background:rgba(220,75,62,.1);border-color:rgba(220,75,62,.4)">
             <div class="sub" style="color:#ff9d92"><span class="t-en">If all bodies loaded</span><span class="t-he">אם כל ה‑bodies נטענים</span></div>
             <div class="big" style="background:linear-gradient(120deg,#dc4b3e,#ff9d92);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">200,000</div>
-            <div class="lbl" style="color:#f0cfca"><span class="t-en">100 skills × ~2,000 tokens<br>impossible to always-load</span><span class="t-he">100 skills × ~2,000 tokens<br>בלתי אפשרי לטעון תמיד</span></div>
+            <div class="lbl" style="color:#f0cfca"><span class="t-en">100 skills × ~2,000 tokens<br>impossible to always-load</span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">100 skills × ~2,000 tokens</span><br>בלתי אפשרי לטעון תמיד</span></div>
           </div>
         </div>
         <div class="callout" style="margin-top:20px"><span class="t-en">The math (illustrative) <b>is why conditional loading exists</b> — this is <b>progressive disclosure</b>: pay for a skill's body only when you use it. In the current docs: the description + when-to-use text is capped at <b>1,536 chars</b> combined, the always-loaded listing is budgeted at <b>~1% of the context window</b>, and <code>/doctor</code> shows your real cost.</span><span class="t-he">החשבון (להמחשה) <b>הוא הסיבה שקיימת טעינה מותנית</b> — זהו <b>progressive disclosure</b>: משלמים על ה‑body של skill רק כשמשתמשים בו. במסמכים הנוכחיים: התיאור + טקסט ה‑when-to-use מוגבל ל‑<b>1,536 תווים</b> יחד, הרשימה שתמיד טעונה מתוקצבת ב‑<b>~1% מחלון ההקשר</b>, ו‑<code>/doctor</code> מראה את העלות האמיתית.</span></div>
@@ -820,7 +823,7 @@ When reviewing a PR, follow this process:
         <table class="tbl">
           <tr><th style="width:22%"><span class="t-en">Aspect</span><span class="t-he">היבט</span></th><th style="width:39%"><span class="t-en"><code>CLAUDE.md</code> rule</span><span class="t-he">כלל <code>CLAUDE.md</code></span></th><th style="width:39%">Skill</th></tr>
           <tr><td class="k"><span class="t-en">Loading</span><span class="t-he">טעינה</span></td><td><span class="t-en">Always</span><span class="t-he">תמיד</span></td><td><span class="t-en"><b>Conditional</b></span><span class="t-he"><b>מותנית</b></span></td></tr>
-          <tr><td class="k"><span class="t-en">Size</span><span class="t-he">גודל</span></td><td>&lt; 100 tokens</td><td>1,000–5,000 tokens</td></tr>
+          <tr><td class="k"><span class="t-en">Size</span><span class="t-he">גודל</span></td><td><span style="direction:ltr;unicode-bidi:isolate">&lt; 100 tokens</span></td><td><span style="direction:ltr;unicode-bidi:isolate">1,000–5,000 tokens</span></td></tr>
           <tr><td class="k"><span class="t-en">Examples</span><span class="t-he">דוגמאות</span></td><td><span class="t-en">Inline, brief</span><span class="t-he">משובצות, קצרות</span></td><td><span class="t-en">Multiple, detailed</span><span class="t-he">מרובות, מפורטות</span></td></tr>
           <tr><td class="k"><span class="t-en">Sub-files</span><span class="t-he">קבצי‑משנה</span></td><td><span class="t-en">No</span><span class="t-he">לא</span></td><td><span class="t-en">Yes — <code>references/</code> · <code>examples/</code></span><span class="t-he">כן — <code>references/</code> · <code>examples/</code></span></td></tr>
           <tr><td class="k"><span class="t-en">Allowed tools</span><span class="t-he">כלים מותרים</span></td><td><span class="t-en">Inherited</span><span class="t-he">בירושה</span></td><td><span class="t-en">Pre-approved via frontmatter</span><span class="t-he">מאושרים מראש דרך frontmatter</span></td></tr>

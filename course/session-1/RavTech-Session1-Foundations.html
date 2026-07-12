@@ -321,6 +321,9 @@ body.he-mode .t-he{display:inline!important}
 [dir="rtl"] .hud{direction:ltr}
 /* slide counter always reads current / total (LTR), never inverted */
 [dir="rtl"] #counter{direction:ltr}
+/* footer keeps brand bottom-left, Session·Topic bottom-right — flex would otherwise swap sides in RTL */
+[dir="rtl"] .s-foot{direction:ltr}
+[dir="rtl"] .s-foot>span{direction:rtl}
 /* diagrams, terminals & chat boxes never mirror — physical left-positions and animations are baked in */
 .ctxrt,.subq,.stair-wrap,.tlegbar,.cwin,.cwin-field,.cmdfile,.doc,.term{direction:ltr}
 /* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
@@ -1325,7 +1328,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="s-head"><span class="s-kicker"><span class="t-en">Context Engineering</span><span class="t-he">הנדסת הקשר</span></span></div>
       <h2 class="s-title"><code>/compact</code></h2>
       <div class="s-body">
-        <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 22px">
+        <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 22px;direction:ltr">
           <div class="mono" style="background:#0c2244;border:1px solid #173455;border-radius:11px;padding:14px 18px;color:#9ab3d4;font-size:13px;text-align:center">120k tokens<br><span style="font-size:11px">of old history</span></div>
           <div class="fragment" style="color:var(--accent);font-size:26px;font-weight:800">→ /compact →</div>
           <div class="fragment mono" style="background:rgba(0,200,255,.1);border:1px solid var(--cyan);border-radius:11px;padding:14px 18px;color:#cfeeff;font-size:13px;text-align:center">a tight summary<br><span style="font-size:11px">+ recent turns + CLAUDE.md</span></div>
