@@ -317,8 +317,12 @@ body.he-mode .t-en{display:none!important}
 body.he-mode .t-he{display:inline!important}
 [dir="rtl"] code,[dir="rtl"] .mono{direction:ltr;unicode-bidi:isolate}
 [dir="rtl"] #ovHead{direction:ltr}
+/* presenter chrome keeps its LTR button order in Hebrew (lang · Notes · Overview · Full) */
+[dir="rtl"] .hud{direction:ltr}
 /* diagrams, terminals & chat boxes never mirror — physical left-positions and animations are baked in */
 .ctxrt,.subq,.stair-wrap,.tlegbar,.cwin,.cwin-field,.cmdfile,.doc,.term{direction:ltr}
+/* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
+[dir="rtl"] [class*="anim-"],[dir="rtl"] [class*="lit-"],[dir="rtl"] .s-body > *:has([class*="anim-"],[class*="lit-"]){direction:ltr}
 </style>
 </head>
 <body>
@@ -1608,8 +1612,11 @@ function prev(){ if(si>0){si--;fi=frags().length;render();} }
 function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].querySelectorAll('.fragment').length; render(); }
 
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
-  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
+  const _rtl=document.documentElement.getAttribute('dir')==='rtl';   // in Hebrew/RTL, → goes back and ← goes forward
+  if(e.key==='ArrowRight'){e.preventDefault();_rtl?prev():next();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();_rtl?next():prev();}
+  else if(['PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
+  else if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}

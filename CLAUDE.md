@@ -29,6 +29,7 @@ These are enforced project rules — read them in full:
 - **Slide title format (Topic / Subtopic)** — @.claude/rules/slide-titles.md
 - **Chat-box design (the Claude window)** — @.claude/rules/chat-window.md
 - **Slide navigation behavior** — @.claude/rules/slide-navigation.md
+- **Bilingual EN/HE decks & RTL behavior (animations always LTR)** — @.claude/rules/bilingual-rtl.md
 - **Verify slide facts** — @.claude/rules/verify-facts.md
 
 ## Demo projects (`projects/` — the theory made runnable)
