@@ -753,31 +753,39 @@ body.he-mode .t-he{display:inline!important}
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.35fr .65fr;align-items:center">
           <div class="doc">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">server.ts</span></div>
-            <div class="body tight"><span class="k">import</span> { McpServer } <span class="k">from</span> <span class="a">"@modelcontextprotocol/sdk/server/mcp.js"</span>;
-<span class="k">import</span> { StdioServerTransport } <span class="k">from</span> <span class="a">"@modelcontextprotocol/sdk/server/stdio.js"</span>;
-<span class="k">import</span> { z } <span class="k">from</span> <span class="a">"zod"</span>;
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">demo-project · mcp_servers/billing_data.py</span></div>
+            <div class="body tight"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
 
-<span class="k">const</span> server = <span class="k">new</span> McpServer({ name: <span class="a">"mycorp-tools"</span>,
-                                version: <span class="a">"1.0.0"</span> });
+mcp = FastMCP(<span class="a">"billing-data"</span>)
 
-server.registerTool(<span class="a">"lookup_employee"</span>,
-  { description: <span class="a">"Look up an employee by id"</span>,
-    inputSchema: { id: z.string() } },
-  <span class="k">async</span> ({ id }) =&gt; ({
-    content: [{ type: <span class="a">"text"</span>, text: <span class="k">await</span> lookup(id) }] }));
+<span class="o">@mcp.tool()</span>
+<span class="k">def</span> <span class="h">get_subscription</span>(subject: str) -&gt; dict:
+    <span class="a">"""Get a tenant's subscription: plan, seats, unit price, and amount due per cycle."""</span>
+    <span class="k">with</span> _conn() <span class="k">as</span> conn:  <span class="g"># sqlite opened read-only (mode=ro)</span>
+        row = conn.execute(
+            <span class="a">"SELECT plan, seats, unit_price_cents FROM subscriptions WHERE subject = ?"</span>,
+            (subject,),
+        ).fetchone()
+    ...
 
-<span class="k">await</span> server.connect(<span class="k">new</span> StdioServerTransport());</div>
+<span class="o">@mcp.resource(<span class="a">"schema://tables"</span>)</span>      <span class="g"># attach with @billing-data:schema://tables</span>
+<span class="k">def</span> <span class="h">schema_tables</span>() -&gt; str: ...
+
+<span class="o">@mcp.prompt()</span>                          <span class="g"># run as /mcp__billing-data__tenant_billing_report</span>
+<span class="k">def</span> <span class="h">tenant_billing_report</span>(subject: str) -&gt; str: ...
+
+<span class="k">if</span> __name__ == <span class="a">"__main__"</span>:
+    mcp.run()  <span class="g"># stdio transport — Claude Code spawns this per session</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">🧰 High-level SDK</span><span class="t-he">🧰 SDK ברמה גבוהה</span></div><p style="font-size:13.5px"><span class="t-en"><code>McpServer</code> + <code>registerTool</code> (TS · Python · Go). <b>stdio</b> for local, <b>HTTP</b> for shared/remote.</span><span class="t-he"><code>McpServer</code> + <code>registerTool</code> (TS · Python · Go). <b>stdio</b> למקומי, <b>HTTP</b> למשותף/מרוחק.</span></p></div>
-            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">📐 Schema is mandatory</span><span class="t-he">📐 הסכמה חובה</span></div><p style="font-size:13.5px"><span class="t-en"><code>inputSchema</code> (a Zod shape) tells the agent how to format calls — no schema, no reliable tool.</span><span class="t-he"><code>inputSchema</code> (סכמת Zod) אומר לאג'נט איך לפרמט קריאות — בלי סכמה אין כלי אמין.</span></p></div>
-            <div class="callout fragment" style="font-size:13.5px"><span class="t-en">Most teams write <b>one or two</b> internal MCPs wrapping a company API. Small investment, high leverage.</span><span class="t-he">רוב הצוותים כותבים <b>שרת פנימי אחד או שניים</b> שעוטפים API של החברה. השקעה קטנה, מינוף גבוה.</span></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">🧰 High-level SDK</span><span class="t-he">🧰 SDK ברמה גבוהה</span></div><p style="font-size:13.5px"><span class="t-en"><code>FastMCP</code> + decorators (Python; TS: <code>McpServer</code> + <code>registerTool</code>). <b>stdio</b> for local, <b>HTTP</b> for shared/remote.</span><span class="t-he"><code>FastMCP</code> + דקורטורים (Python; ב‑TS: <code>McpServer</code> + <code>registerTool</code>). <b>stdio</b> למקומי, <b>HTTP</b> למשותף/מרוחק.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><div class="h" style="font-size:15px"><span class="t-en">📐 Schema is mandatory</span><span class="t-he">📐 הסכמה חובה</span></div><p style="font-size:13.5px"><span class="t-en">Type hints become the <code>inputSchema</code>, the docstring becomes the description — no schema, no reliable tool.</span><span class="t-he">רמזי הטיפוסים הופכים ל‑<code>inputSchema</code>, ה‑docstring הופך לתיאור — בלי סכמה אין כלי אמין.</span></p></div>
+            <div class="callout fragment" style="font-size:13.5px"><span class="t-en">Most teams write <b>one or two</b> internal MCPs wrapping a company API. Small investment, high leverage — this one is the demo repo's <b>real server</b>.</span><span class="t-he">רוב הצוותים כותבים <b>שרת פנימי אחד או שניים</b> שעוטפים API של החברה. השקעה קטנה, מינוף גבוה — זה שעל המסך הוא <b>השרת האמיתי</b> של פרויקט הדמו.</span></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
-      <div class="notes-src">לכתוב שרת MCP משלכם — פשוט יותר ממה שנדמה. יש SDK רשמי ל-TypeScript, Python ו-Go. ה-API המומלץ הוא ה<b>גבוה</b>: יוצרים <code>McpServer</code> ורושמים כלי עם <code>registerTool</code> — שם, תיאור, <code>inputSchema</code> (סכמת Zod), ופונקציה שמקבלת את הארגומנטים כבר מפוענחים. מחברים טרנספורט — <code>stdio</code> למקומי, HTTP למשותף. הכי חשוב: <b>הסכמה חובה</b> — האג'נט משתמש בה כדי לפרמט את הקריאה; בלי סכמה אין כלי אמין. רוב הצוותים כותבים שרת פנימי אחד-שניים שעוטפים API של החברה. <b>תיקון מהמקור:</b> ה-API הישן <code>setRequestHandler("tools/list", …)</code> עם מחרוזת אינו תקין בגרסת ה-SDK היציבה (1.x) — משתמשים ב-<code>McpServer</code>/<code>registerTool</code>, או ב-schema objects ב-API הנמוך.</div>
+      <div class="notes-src">לכתוב שרת MCP משלכם — פשוט יותר ממה שנדמה; יש SDK רשמי ל-Python, TypeScript, Go ועוד. הקוד על המסך הוא <b>הקוד האמיתי</b> מ-<code>mcp_servers/billing_data.py</code> בפרויקט הדמו (מקוצר). ב-Python: יוצרים <code>FastMCP("billing-data")</code> ומסמנים פונקציות בדקורטורים — <code>@mcp.tool()</code>, וגם <code>@mcp.resource</code> ו-<code>@mcp.prompt</code> משקף שלוש היכולות. הקסם: <b>רמזי הטיפוסים נהיים ה-inputSchema וה-docstring נהיה התיאור</b> — בלי סכמה אין כלי אמין. שימו לב ל-<code>mode=ro</code> — least-privilege שנאכף מתחת לאג'נט (שקף האבטחה). <code>mcp.run()</code> = טרנספורט stdio; Claude Code מריץ את התהליך בכל סשן. המקבילה ב-TypeScript: <code>McpServer</code>/<code>registerTool</code> עם סכמות Zod (לא ה-API הישן של <code>setRequestHandler</code> עם מחרוזת — אינו תקין ב-SDK 1.x). רוב הצוותים כותבים שרת פנימי אחד-שניים שעוטפים API של החברה.</div>
     </section>
 
     <!-- 18 · WHAT IS A SKILL -->

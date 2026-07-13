@@ -179,8 +179,8 @@ third-party npm packages.
 
 ## MCP — writing a custom server (slide 17)
 
-The deck shows TypeScript; this repo is Python, so we used the official Python SDK
-(same shape): [`mcp_servers/billing_data.py`](mcp_servers/billing_data.py), ~165
+The deck's snippet **is** this repo's server (Python SDK; the notes give the
+TS equivalent): [`mcp_servers/billing_data.py`](mcp_servers/billing_data.py), ~165
 lines, `uv add mcp`.
 
 ```python
