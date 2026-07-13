@@ -40,6 +40,34 @@ MCP each side implements the protocol once (O(N+M)). The recap's presenter notes
 now pre-empt the sharp student who says "just use `gh`/`curl` from Bash": that
 works, but it's ad-hoc and brittle — no schemas, no discovery, no managed auth.
 
+## MCP — tools, resources & prompts (slide 5)
+
+All three capability types are live on this repo's own server — one demo per
+"who pulls the trigger":
+
+1. **Tools (the model decides)** — `/mcp` → billing-data → 4 tools. The model
+   picks them mid-reasoning (the later demos show this).
+2. **Resource (the app decides)** — type `@`, pick
+   `@billing-data:schema://tables`, then:
+   ```
+   Looking at @billing-data:schema://tables — which columns hold money, and in what unit?
+   ```
+   Expected: the DDL arrives as an attachment (like an @-mentioned file);
+   Claude answers `amount_cents` / `unit_price_cents`, integer cents —
+   **no tool call happened**.
+3. **Prompt (you decide)** — type `/` and run:
+   ```
+   /mcp__billing-data__tenant_billing_report alice
+   ```
+   Expected: the template from `tenant_billing_report()` in
+   [`mcp_servers/billing_data.py`](mcp_servers/billing_data.py) is injected and
+   drives `get_subscription` + `list_invoices`, quoting `*_display` Decimal
+   strings.
+
+Narrate the deliberate twist: the schema is exposed **twice** — as the
+`describe_schema` tool (model-pulled) and as the `schema://tables` resource
+(user-attached). Same data, different trigger — that's the whole slide.
+
 ## MCP — transports (slides 6–7)
 
 `.mcp.json` demonstrates both live transports:
@@ -152,7 +180,7 @@ third-party npm packages.
 ## MCP — writing a custom server (slide 17)
 
 The deck shows TypeScript; this repo is Python, so we used the official Python SDK
-(same shape): [`mcp_servers/billing_data.py`](mcp_servers/billing_data.py), ~130
+(same shape): [`mcp_servers/billing_data.py`](mcp_servers/billing_data.py), ~165
 lines, `uv add mcp`.
 
 ```python

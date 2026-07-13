@@ -13,6 +13,11 @@ by construction —
   - the SQLite connection is opened read-only (mode=ro), so it CANNOT write
   - every query is parameterized; user input never lands in an f-string
 
+Beyond tools, the server exposes the other two MCP capability types (deck
+slide 5 — who pulls the trigger):
+  - one RESOURCE  (app-controlled)  → @billing-data:schema://tables
+  - one PROMPT    (user-controlled) → /mcp__billing-data__tenant_billing_report alice
+
 Run it the way Claude Code does (stdio transport, JSON-RPC on stdin/stdout):
     uv run python mcp_servers/billing_data.py
 Or watch the raw protocol frames:  ./scripts/mcp_smoke.sh
@@ -120,14 +125,42 @@ def revenue_summary() -> dict:
     }
 
 
-@mcp.tool()
-def describe_schema() -> str:
-    """Show the billing database schema (table DDL)."""
+def _schema_ddl() -> str:
     with _conn() as conn:
         rows = conn.execute(
             "SELECT sql FROM sqlite_master WHERE type = 'table' AND sql IS NOT NULL"
         ).fetchall()
     return "\n\n".join(row["sql"] for row in rows)
+
+
+@mcp.tool()
+def describe_schema() -> str:
+    """Show the billing database schema (table DDL)."""
+    return _schema_ddl()
+
+
+# Same DDL as the describe_schema TOOL above, exposed both ways on purpose:
+# a tool is pulled by the MODEL mid-reasoning; a resource is attached by the
+# app/user — in Claude Code, type @ and pick @billing-data:schema://tables.
+@mcp.resource("schema://tables")
+def schema_tables() -> str:
+    """Billing database schema (table DDL) — read-only reference context."""
+    return _schema_ddl()
+
+
+# User-controlled: surfaces in Claude Code as a slash command —
+#   /mcp__billing-data__tenant_billing_report alice
+@mcp.prompt()
+def tenant_billing_report(subject: str) -> str:
+    """Billing report for one tenant: subscription, invoices, anomalies."""
+    return (
+        f"Using only the billing-data MCP tools, produce a billing report for "
+        f"tenant '{subject}':\n"
+        f"1. Subscription: plan, seats, and amount due per cycle.\n"
+        f"2. Recent invoices, newest first.\n"
+        f"3. Flag anomalies: float-typed amounts, unknown subjects, negative cents.\n"
+        f"Quote money as the *_display Decimal strings, never floats."
+    )
 
 
 if __name__ == "__main__":
