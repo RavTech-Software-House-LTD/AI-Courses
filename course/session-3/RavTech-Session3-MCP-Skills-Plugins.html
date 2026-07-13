@@ -148,7 +148,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .stat .lbl{font-size:14px;color:var(--text-soft);margin-top:8px;line-height:1.35}
 .stat .sub{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--text-muted);margin-top:6px}
 
-/* decision-flow rail (slide 31) */
+/* decision-flow rail (slide 36 · Decision framework) */
 .dflow{display:flex;flex-direction:column;gap:9px}
 .drow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;background:var(--surface);
   border:1px solid var(--border);border-radius:14px;padding:11px 20px;box-shadow:var(--sh-sm)}
@@ -458,7 +458,42 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">MCP — Model Context Protocol. הבעיה שהוא פותר: לפני MCP, כל אג'נט היה צריך לכתוב אינטגרציה ייעודית לכל כלי — <b>O(N×M)</b> מחברים. עם MCP: פרוטוקול אחד, הרבה שרתים — <b>O(N+M)</b>. <b>Claude Code הוא ה-client</b>; כל שירות חושף <b>MCP server</b> עם כלים מטופסים. אנלוגיה שעוזרת: כמו ש-<b>LSP</b> נתן פרוטוקול אחד לכל שפות התכנות ב-IDE, MCP נותן פרוטוקול אחד לכל הכלים. תקן פתוח של Anthropic מנובמבר 2024. <b>האנימציה</b> מראה את הלולאה המלאה — וזו הנקודה החשובה: <b>ההיגיון קורה בשרתי Anthropic, לא במחשב שלכם</b>. Claude Code שולח prompt + הגדרות כלים ל-API (1), המודל חושב ומחזיר tool_use (2), ה-MCP client מריץ tools/call מול השרת (3), התוצאה חוזרת (4), נשלחת שוב למודל (5), והמודל מנסח את התשובה (6). שרת ה-MCP אף פעם לא מדבר עם המודל ישירות — Claude Code מתווך הכל.</div>
     </section>
 
-    <!-- 5 · THE TRANSPORTS -->
+    <!-- 5 · TOOLS, RESOURCES & PROMPTS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker">MCP</span></div>
+      <h2 class="s-title"><span class="t-en">Tools, resources &amp; prompts</span><span class="t-he">Tools, Resources ו‑Prompts</span></h2>
+      <div class="s-body">
+        <p class="lead" style="margin-bottom:18px"><span class="t-en">A server can expose <b>three capability types</b> — sorted by who pulls the trigger.</span><span class="t-he">שרת יכול לחשוף <b>שלושה סוגי יכולות</b> — ממוינים לפי מי שלוחץ על ההדק.</span></p>
+        <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+          <div class="card fragment" style="border-top:3px solid var(--cyan);padding:18px 20px">
+            <div class="h" style="font-size:17.5px">🔧 Tools<span class="tag" style="margin-left:auto;background:rgba(0,200,255,.15);color:var(--cyan)"><span class="t-en">the model decides</span><span class="t-he">המודל מחליט</span></span></div>
+            <p style="font-size:14px"><span class="t-en">Executable <b>actions</b> the model calls mid-reasoning — typed functions with a JSON-Schema contract.</span><span class="t-he">פעולות <b>ביצוע</b> שהמודל קורא להן תוך כדי היסק — פונקציות מטופסות עם חוזה JSON-Schema.</span></p>
+            <div style="margin:10px 0 8px"><span class="codechip mono">mcp__github__create_issue</span></div>
+            <p style="font-size:13px"><span class="t-en">In Claude Code: joins the tool list; every call passes the <b>permission gate</b>.</span><span class="t-he">ב‑Claude Code: מצטרף לרשימת הכלים; כל קריאה עוברת את <b>שער ההרשאות</b>.</span></p>
+            <div class="mono" style="font-size:10.5px;color:var(--text-muted);margin-top:8px">tools/list · tools/call</div>
+          </div>
+          <div class="card fragment" style="border-top:3px solid var(--green);padding:18px 20px">
+            <div class="h" style="font-size:17.5px">📚 Resources<span class="tag" style="margin-left:auto;background:rgba(43,189,126,.15);color:var(--green)"><span class="t-en">the app decides</span><span class="t-he">האפליקציה מחליטה</span></span></div>
+            <p style="font-size:14px"><span class="t-en">Read-only <b>data</b> the server exposes as context — files, schemas, docs — each item behind a URI.</span><span class="t-he">מידע <b>לקריאה בלבד</b> שהשרת חושף כהקשר — קבצים, סכמות, דוקומנטציה — כל פריט מאחורי URI.</span></p>
+            <div style="margin:10px 0 8px"><span class="codechip mono">@postgres:schema://users</span></div>
+            <p style="font-size:13px"><span class="t-en">In Claude Code: type <code>@</code> and they appear beside your files; referenced content is attached to the prompt.</span><span class="t-he">ב‑Claude Code: מקלידים <code>@</code> והם מופיעים לצד הקבצים; תוכן מאוזכר מצורף לפרומפט.</span></p>
+            <div class="mono" style="font-size:10.5px;color:var(--text-muted);margin-top:8px">resources/list · resources/read</div>
+          </div>
+          <div class="card fragment" style="border-top:3px solid var(--accent);padding:18px 20px">
+            <div class="h" style="font-size:17.5px">⚡ Prompts<span class="tag" style="margin-left:auto;background:rgba(255,122,0,.15);color:var(--accent)"><span class="t-en">you decide</span><span class="t-he">אתם מחליטים</span></span></div>
+            <p style="font-size:14px"><span class="t-en">Ready-made <b>prompt templates</b> the server ships — parameterized, run only when you invoke them.</span><span class="t-he">תבניות <b>פרומפט מוכנות</b> שהשרת מספק — עם פרמטרים, רצות רק כשאתם מפעילים אותן.</span></p>
+            <div style="margin:10px 0 8px"><span class="codechip mono">/mcp__github__pr_review 456</span></div>
+            <p style="font-size:13px"><span class="t-en">In Claude Code: they show up as <b>slash commands</b>; arguments pass space-separated.</span><span class="t-he">ב‑Claude Code: מופיעות כ<b>פקודות slash</b>; ארגומנטים עוברים מופרדים ברווח.</span></p>
+            <div class="mono" style="font-size:10.5px;color:var(--text-muted);margin-top:8px">prompts/list · prompts/get</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:18px"><span class="t-en">Familiar? It's Claude Code's own trio — <b>tools</b> ≈ built-in tools, <b>resources</b> ≈ <code>@</code> file mentions, <b>prompts</b> ≈ slash commands. In the wild most servers ship <b>only tools</b> — resources &amp; prompts are the underused half of MCP.</span><span class="t-he">נשמע מוכר? זו השלישייה של Claude Code עצמו — <b>tools</b> ≈ הכלים המובנים, <b>resources</b> ≈ אזכורי <code>@</code> של קבצים, <b>prompts</b> ≈ פקודות slash. בשטח רוב השרתים מספקים <b>רק tools</b> — ה‑resources וה‑prompts הם החצי המנוצל‑פחות של MCP.</span></div>
+      </div>
+      <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
+      <div class="notes-src">שקף מושגי חשוב: שרת MCP יכול לחשוף <b>שלושה סוגי יכולות</b>, והמיון הוא לפי <b>מי מחליט להפעיל</b>. <b>Tools</b> — פעולות שהמודל בוחר להפעיל תוך כדי היסק (model-controlled): פונקציות מטופסות עם JSON-Schema; ב-Claude Code הן נכנסות לרשימת הכלים בשם <code>mcp__server__tool</code> וכל קריאה עוברת הרשאות. <b>Resources</b> — מידע לקריאה בלבד מאחורי URI‏ (application-controlled): מאזכרים אותם עם <code>@server:protocol://path</code> בדיוק כמו קבצים, והתוכן מצורף לפרומפט. <b>Prompts</b> — תבניות מוכנות (user-controlled): הופכות לפקודות <code>/mcp__server__prompt</code> עם ארגומנטים מופרדים ברווח. האנלוגיה שסוגרת את השקף: זו בדיוק השלישייה של Claude Code עצמו — כלים / אזכורי @ / פקודות slash. נקודה מהשטח: רוב השרתים מספקים רק tools; שרת ה-billing-data של פרויקט הדמו למשל חושף בדיוק 4 tools ותו לא — נפגוש אותו בשקף השרת המותאם.</div>
+    </section>
+
+    <!-- 6 · THE TRANSPORTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">The transports</span><span class="t-he">הטרנספורטים</span></h2>
@@ -476,7 +511,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">נקודת פתיחה חשובה: ה-spec של MCP מגדיר <b>רק שני טרנספורטים רשמיים</b> — stdio ו-Streamable HTTP; כל השאר legacy או custom. <b>stdio</b> — שרת מקומי שרץ כתת-תהליך על המכונה שלכם (filesystem, git). <b>HTTP</b> — שרתים מרוחקים בענן (GitHub, Slack); זה הנפוץ ביותר, כמעט כל שרת מתארח מדבר HTTP; בקבצי קונפיג אפשר לכתוב גם <code>streamable-http</code> כשם חלופי. <b>SSE</b> — הטרנספורט הישן HTTP+SSE, כבר <b>deprecated</b> ומוחלף ב-streamable HTTP (הדיוק בשקף הבא). <b>WebSocket</b> — לא בתקן; חיבור דו-כיווני מתמשך שמוגדר רק דרך קובץ קונפיג/<code>add-json</code> — הדגל <code>--transport</code> מקבל רק http·sse·stdio. הכלל הפשוט: מרוחק = HTTP, מקומי-משלכם = stdio.</div>
     </section>
 
-    <!-- 6 · SSE & WEBSOCKET — THE FINE PRINT -->
+    <!-- 7 · SSE & WEBSOCKET — THE FINE PRINT -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">SSE &amp; WebSocket — the fine print</span><span class="t-he">SSE ו‑WebSocket — האותיות הקטנות</span></h2>
@@ -507,7 +542,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">שני דיוקים שמבלבלים את כולם. <b>אחד — SSE לא מת:</b> מה שהוצא משימוש הוא <b>הטרנספורט</b> הישן HTTP+SSE, שעבד עם שני endpoints נפרדים — GET לזרם SSE ארוך-חיים ו-POST להודעות מהלקוח. ב-Streamable HTTP יש <b>endpoint אחד מאוחד</b>, וכל בקשה יכולה לקבל תשובת JSON רגילה <b>או</b> זרם SSE — כלומר SSE כטכניקה חי וקיים בתוך הטרנספורט החדש, בתור מצב הזרמה אופציונלי. <b>שניים — WebSocket הוא לא חלק מהתקן:</b> MCP מבוסס JSON-RPC ולכן אגנוסטי לטרנספורט — ה-spec מתיר במפורש custom transports — אבל client סטנדרטי לא יתחבר אליו אוטומטית. משתמשים בו רק כששולטים <b>בשני הצדדים</b> וצריכים חיבור דו-כיווני מתמשך (push). כלל אצבע: שרת מרוחק = Streamable HTTP.</div>
     </section>
 
-    <!-- 7 · JSON-RPC UNDER THE HOOD -->
+    <!-- 8 · JSON-RPC UNDER THE HOOD -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">JSON-RPC under the hood</span><span class="t-he">JSON-RPC מתחת למכסה המנוע</span></h2>
@@ -543,7 +578,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">מה קורה מתחת למכסה המנוע? <b>JSON-RPC 2.0</b> — פרוטוקול קריאות פרוצדורה ותיק ומשעמם, וזה יתרון: פרוטוקולים משעממים מתחברים היטב. הלקוח שולח <code>tools/call</code> עם שם הכלי וארגומנטים; השרת מחזיר <code>result</code> עם content. שני דברים חשובים: הכלים <b>ניתנים לחקירה</b> — <code>tools/list</code> מחזיר את כל הכלים והסכמות שלהם; והאג'נט <b>בוחר בעצמו</b> את הכלי הנכון לפי התיאור. אתם כמעט לא תיגעו במפרט ה-200 עמודים.</div>
     </section>
 
-    <!-- 8 · CONFIGURATION -->
+    <!-- 9 · CONFIGURATION -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Configuration (<code>.mcp.json</code>)</span><span class="t-he">קונפיגורציה (<code>.mcp.json</code>)</span></h2>
@@ -575,7 +610,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">איפה מגדירים שרתים? <b>שלושה scopes</b>: <b>project</b> — <code>.mcp.json</code> בשורש הריפו, נכנס ל-git ומשותף לצוות (שרת project דורש <b>אישור חד-פעמי</b> בשימוש ראשון; איפוס עם <code>claude mcp reset-project-choices</code>); <b>local</b> (ברירת המחדל) ו-<b>user</b> — שניהם ב-<code>~/.claude.json</code> (local מפוצל לפי נתיב הפרויקט). תחת המפתח <code>mcpServers</code>, כל שרת מקבל <code>type</code> ו-<code>url</code> (או <code>command</code>+<code>args</code> ל-stdio). קריטי: <b>אף פעם לא לשים סודות בקובץ</b>. משתמשים ב-<code>${SLACK_TOKEN}</code> ממשתני הסביבה — ואפשר גם ברירת מחדל: <code>${VAR:-default}</code>. <b>שימו לב — זה השתנה:</b> בעבר זה היה <code>settings.json</code>; היום הקבצים הם <code>.mcp.json</code> ו-<code>~/.claude.json</code>.</div>
     </section>
 
-    <!-- 9 · THE /mcp COMMAND & CLI -->
+    <!-- 10 · THE /mcp COMMAND & CLI -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Managing servers (<code>/mcp</code> &amp; CLI)</span><span class="t-he">ניהול שרתים (<code>/mcp</code> ו‑CLI)</span></h2>
@@ -606,7 +641,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">איך מנהלים שרתים? שני מקומות. <b>בתוך סשן</b>: הפקודה <code>/mcp</code> פותחת <b>תפריט אינטראקטיבי</b> — סטטוס השרתים (מספר כלים, מחובר/ממתין), חקירת כלים, ואימות OAuth (אין תת-פקודות enable/disable). <b>מחוץ לסשן</b>: ה-CLI <code>claude mcp</code> — <code>list</code>, <code>get &lt;server&gt;</code> (מראה את הכלים והסכמות), <code>add --transport http &lt;name&gt; &lt;url&gt;</code>, <code>add-json</code> (שרת מ-JSON גולמי), <code>remove</code>, ו-<code>reset-project-choices</code> (איפוס אישורי שרתי project). טיפ דיבוג: כלי לא נורה? <code>claude mcp get</code> מגלה אם הוא בכלל רשום. <b>תיקון מהקלטת ה-PPTX:</b> list/get/add/remove הם <b>CLI</b> (<code>claude mcp …</code>), לא תת-פקודות של <code>/mcp</code>.</div>
     </section>
 
-    <!-- 10 · OAUTH FLOWS -->
+    <!-- 11 · OAUTH FLOWS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">OAuth flows</span><span class="t-he">זרימות OAuth</span></h2>
@@ -623,7 +658,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">שרתים מרוחקים דורשים אימות, ורובם משתמשים ב-<b>OAuth 2.0</b>. הזרימה: מריצים <code>/mcp</code> (או מה-CLI: <code>claude mcp login &lt;server&gt;</code> — שימושי להתקנות headless), נפתח דפדפן, מאשרים הרשאות. ה-token נשמר ב-<b>Keychain</b> (macOS) או בקובץ אישורים מוגן (Linux/Windows) — <b>לא</b> בקבצי הקונפיג. הרענון אוטומטי ברקע; לביטול: "Clear authentication" בתפריט <code>/mcp</code> או <code>claude mcp logout &lt;server&gt;</code>. הכלל: <b>לא לשים tokens ב-<code>.mcp.json</code></b> — קבצי קונפיג נכנסים ל-git, מאגרי אישורים לא.</div>
     </section>
 
-    <!-- 11 · POPULAR MCPs — SOURCE CONTROL -->
+    <!-- 12 · POPULAR MCPs — SOURCE CONTROL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Popular servers — source control</span><span class="t-he">שרתים פופולריים — בקרת גרסאות</span></h2>
@@ -639,7 +674,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">נעבור על השרתים הפופולריים לפי קטגוריה — לא כדי לשנן, אלא כדי שתדעו מה קיים. בקרת גרסאות: <b>GitHub</b> הוא המלך — PR-ים, issues, תוכן קבצים, לוגים של Actions, והכל <b>קריאה וכתיבה</b>. אם מתקינים שרת אחד — זה הוא. הוא מחזיר את ההשקעה תוך יום. GitLab ו-Bitbucket עם כיסוי מקביל.</div>
     </section>
 
-    <!-- 12 · POPULAR MCPs — COMMUNICATIONS -->
+    <!-- 13 · POPULAR MCPs — COMMUNICATIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Popular servers — communications</span><span class="t-he">שרתים פופולריים — תקשורת</span></h2>
@@ -656,7 +691,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">תקשורת. <b>Slack</b> הנפוץ ביותר — הודעות, שרשורים, reactions, וחיפוש. הפיצ'ר שלא מנוצל מספיק: <b>canvas</b> — האג'נט יכול לפרסם סיכום מעוצב ועשיר ישר מהסשן, במקום לזרוק קיר טקסט. Linear ו-Jira לניהול משימות וספרינטים; Discord לצוותים קהילתיים.</div>
     </section>
 
-    <!-- 13 · POPULAR MCPs — DATA -->
+    <!-- 14 · POPULAR MCPs — DATA -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Popular servers — data</span><span class="t-he">שרתים פופולריים — נתונים</span></h2>
@@ -674,7 +709,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">נתונים. <b>Postgres</b> — שאילתות, חקירת סכמה, ו-<code>EXPLAIN ANALYZE</code> (האג'נט יכול לאבחן שאילתה איטית ולהציע אינדקס). Snowflake עם מעקב עלויות, BigQuery, Redis, ElasticSearch. נקודת בטיחות קריטית: <b>שרתי DB הם read-only כברירת מחדל</b>. כתיבה מפעילים רק עם allowlist מפורש. אג'נט עם <code>DELETE</code> פתוח = צרות.</div>
     </section>
 
-    <!-- 14 · POPULAR MCPs — DEVOPS & OBSERVABILITY -->
+    <!-- 15 · POPULAR MCPs — DEVOPS & OBSERVABILITY -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Popular servers — DevOps &amp; observability</span><span class="t-he">שרתים פופולריים — DevOps ותצפיתיות</span></h2>
@@ -692,7 +727,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">DevOps ותצפיתיות. <b>Sentry</b> בעל ערך גבוה — האג'נט קורא stack trace חי, ממפה אותו דרך source-maps חזרה לקוד המקור, ומציע תיקון בסשן אחד. Datadog למטריקות וטרייסים, PagerDuty לתקריות, ושרתי הענן (AWS/GCP/Azure) לחקירת משאבים. Playwright — אוטומציה של דפדפן לבדיקות וסקרייפינג. שוב: זה בופה, לא רשימת קניות — בוחרים לפי הסטאק שלכם.</div>
     </section>
 
-    <!-- 15 · SECURITY CONSIDERATIONS -->
+    <!-- 16 · SECURITY CONSIDERATIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Security considerations</span><span class="t-he">שיקולי בטיחות</span></h2>
@@ -711,7 +746,7 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">בטיחות — קצר אבל קריטי. חמישה איומים ומענים: <b>דליפת token בלוגים</b> → MCP מצנזר headers של אימות. <b>כלים עם יותר מדי הרשאות</b> → scopes בצד השרת, בקשו <code>repo:read</code> ולא <code>repo:admin</code>. <b>שרת לא מהימן</b> → הצמידו לריפו ספציפי, בדקו קוד, העדיפו first-party. <b>Prompt injection דרך תוצאת כלי</b> — זה מסוכן: תוצאת MCP היא <b>קלט לא מהימן</b>, היא יכולה להכיל הזרקה; אמתו לפני שפועלים. <b>עלויות</b> → תקציבי tokens. המסר: התייחסו ל-MCP צד-שלישי כמו לחבילת npm צד-שלישי.</div>
     </section>
 
-    <!-- 16 · WRITING A CUSTOM MCP SERVER -->
+    <!-- 17 · WRITING A CUSTOM MCP SERVER -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title"><span class="t-en">Writing a custom server</span><span class="t-he">כתיבת שרת משלכם</span></h2>
@@ -745,7 +780,7 @@ server.registerTool(<span class="a">"lookup_employee"</span>,
       <div class="notes-src">לכתוב שרת MCP משלכם — פשוט יותר ממה שנדמה. יש SDK רשמי ל-TypeScript, Python ו-Go. ה-API המומלץ הוא ה<b>גבוה</b>: יוצרים <code>McpServer</code> ורושמים כלי עם <code>registerTool</code> — שם, תיאור, <code>inputSchema</code> (סכמת Zod), ופונקציה שמקבלת את הארגומנטים כבר מפוענחים. מחברים טרנספורט — <code>stdio</code> למקומי, HTTP למשותף. הכי חשוב: <b>הסכמה חובה</b> — האג'נט משתמש בה כדי לפרמט את הקריאה; בלי סכמה אין כלי אמין. רוב הצוותים כותבים שרת פנימי אחד-שניים שעוטפים API של החברה. <b>תיקון מהמקור:</b> ה-API הישן <code>setRequestHandler("tools/list", …)</code> עם מחרוזת אינו תקין בגרסת ה-SDK היציבה (1.x) — משתמשים ב-<code>McpServer</code>/<code>registerTool</code>, או ב-schema objects ב-API הנמוך.</div>
     </section>
 
-    <!-- 17 · WHAT IS A SKILL -->
+    <!-- 18 · WHAT IS A SKILL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">What is a Skill?</span><span class="t-he">מה זה Skill?</span></h2>
@@ -775,7 +810,7 @@ server.registerTool(<span class="a">"lookup_employee"</span>,
       <div class="notes-src">עוברים ל-<b>Skills</b>. Skill הוא <b>תיקייה</b> שאורזת יכולת אחת: הוראות (<code>SKILL.md</code>), דוגמאות, וקבצי עזר (מדריך סגנון, למשל). ההבדל המהותי מ-CLAUDE.md: הוא <b>נטען לפי טריגר</b> — רק כשהוא רלוונטי למשימה, לא תמיד. מבחינת "משקל", הוא באמצע: מובנה יותר מכלל, קל יותר מ-plugin. מתי משתמשים? כשיכולת דורשת <b>הרבה הקשר</b> כדי לעשות אותה טוב — מדריך סגנון שלם, תהליך ביקורת רב-שלבי, דוגמאות.</div>
     </section>
 
-    <!-- 18 · SKILL.md FORMAT -->
+    <!-- 19 · SKILL.md FORMAT -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en"><code>SKILL.md</code> format</span><span class="t-he">פורמט <code>SKILL.md</code></span></h2>
@@ -811,7 +846,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">מבנה <code>SKILL.md</code>: <b>frontmatter</b> ב-YAML למעלה — <code>name</code>, <code>description</code>, ו-<code>allowed-tools</code>, וכולם <b>אופציונליים</b>; זה החלק ש<b>תמיד טעון</b>. שימו לב: שם ההפעלה (<code>/name</code>) מגיע מ<b>שם התיקייה</b>, לא משדה ה-name. ה-<b>body</b> למטה הוא ה"system prompt" של ה-skill — נטען רק בהפעלה. <b>תיקון חשוב:</b> <code>allowed-tools</code> <b>מאשר מראש</b> כלים בזמן שה-skill רץ (בלי הנחיות הרשאה) — הוא <b>לא</b> מגביל; להגבלה יש <code>disallowed-tools</code>. וסדר הקדימויות: deny &gt; ask &gt; allow — כלל ask ב-settings גובר על אישור מראש של skill. המשפט לזכור: ה-frontmatter הופך skill ל<b>ניתן לטעינה</b>, ה-body הופך אותו ל<b>אפקטיבי</b>.</div>
     </section>
 
-    <!-- 19 · TRIGGERING ALGORITHM -->
+    <!-- 20 · TRIGGERING ALGORITHM -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">How Skills get loaded</span><span class="t-he">איך Skills נטענים</span></h2>
@@ -831,7 +866,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">איך הטעינה באמת עובדת (תיקון מהמקור: <b>אין</b> דירוג similarity). בתחילת הסשן, השמות של כל ה-skills נטענים תמיד, והתיאורים עד תקציב של כ-1% מחלון ההקשר. כשמגיע פרומפט, קלוד עצמו קורא את התיאורים ובוחר skill מתאים — או אף אחד. רק אז נטען ה-body של ה-skill <b>הנבחר בלבד</b>, והוא נשאר בהקשר עד סוף הסשן. המסקנה המעשית זהה: <b>שדה ה-description הוא הכל</b> — הוא מה שקלוד רואה כשהוא מחליט. תיאור מעורפל = ה-skill אף פעם לא נבחר = השקעה מבוזבזת. בשקף הבא — החשבון שמסביר למה השיטה הזאת בכלל קיימת.</div>
     </section>
 
-    <!-- 20 · SKILL TOKEN ECONOMICS -->
+    <!-- 21 · SKILL TOKEN ECONOMICS -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">Token economics</span><span class="t-he">כלכלת tokens</span></h2>
@@ -854,7 +889,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">למה בכלל טעינה מותנית? חשבון פשוט. 100 skills, רק ה-frontmatter (כ-50 tokens כל אחד) = כ-<b>5,000 tokens</b> — נסבל, יושב תמיד בהקשר. אבל אם היינו טוענים את כל ה-bodies (כ-2,000 tokens כל אחד) = <b>200,000 tokens</b> — בלתי אפשרי. זה <b>progressive disclosure</b>: משלמים על ה-body של skill רק כשמשתמשים בו. וזה בדיוק למה ה-description קריטי — הוא נקודת הכניסה להחלטת הטעינה כולה. המספרים להמחשה; במסמכים הרשמיים: התיאור (יחד עם טקסט when-to-use) נחתך ב-<b>1,536 תווים</b> יחד, תקציב הרשימה ≈<b>1% מחלון ההקשר</b>, ו-<code>/doctor</code> מראה את העלות בפועל. (מקור: <code>docs/claude-code.md:60</code>.)</div>
     </section>
 
-    <!-- 21 · WRITING EFFECTIVE DESCRIPTIONS -->
+    <!-- 22 · WRITING EFFECTIVE DESCRIPTIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">Writing effective descriptions</span><span class="t-he">כתיבת תיאורים אפקטיביים</span></h2>
@@ -871,7 +906,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">אם שדה ה-description הוא הכל — איך כותבים אותו טוב? שלושה חלקים: <b>מה הוא עושה</b>, <b>מתי להפעיל</b>, וה<b>מילים הספציפיות</b> שהמשתמש יקליד. תראו את ההבדל: "Reviews code" מול "Reviews PRs for security… Activate when the user asks to review a PR or check a diff". השני מכיל את הטריגרים שהמשתמש באמת יכתוב. זה ההבדל בין skill שנורה תמיד לבין skill מת בתיקייה.</div>
     </section>
 
-    <!-- 22 · AUTHORING A SKILL -->
+    <!-- 23 · AUTHORING A SKILL -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">Authoring a Skill</span><span class="t-he">כתיבת Skill</span></h2>
@@ -891,7 +926,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">איך כותבים skill טוב? הכלל הכי חשוב: <b>אל תעצבו skill באוויר</b>. עשו את המשימה <b>ידנית פעם אחת</b> עם Claude בסשן רגיל, ותקנו עד שזה נכון — כך תופסים את ה-edge cases האמיתיים. ואז בקשו מ-Claude "תארוז את מה שעשינו ל-SKILL.md", וחדדו את ה-description והוסיפו את ה-gotchas שנתקלתם בהם, כדי שה-skill לא יחזור על טעות. יש קיצורים: מתקינים את ה-plugin בשם <b>skill-creator</b> מה-marketplace הרשמי של Anthropic — הוא מראיין אתכם ובונה את התיקייה; ו-<code>claude plugin init</code> מקים plugin (עם skill). <b>תיקון מהקלטת ה-PPTX:</b> אין פקודה <code>/skill create</code> — האותנטי הוא ה-plugin‏ skill-creator או כתיבה ידנית. (מקור: מדריך ה-10x, <code>91-104</code>.)</div>
     </section>
 
-    <!-- 23 · SKILLS vs CLAUDE.md RULES -->
+    <!-- 24 · SKILLS vs CLAUDE.md RULES -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title"><span class="t-en">Skills vs static <code>CLAUDE.md</code> rules</span><span class="t-he">Skills מול כללי <code>CLAUDE.md</code> סטטיים</span></h2>
@@ -911,7 +946,7 @@ When reviewing a PR, follow this process:
       <div class="notes-src">Skills מול כללי CLAUDE.md — לא או-או, אלא מתי כל אחד. <b>כלל</b>: תמיד טעון, קטן (&lt;100 tokens), טוב ל<b>מוסכמות ואיסורים</b> ("תמיד השתמש ב-X", "אף פעם אל תעשה Y"). <b>Skill</b>: מותנה, גדול, עם דוגמאות וקבצי עזר, הרשאות כלים מוגבלות, טוב ל<b>יכולות ותהליכים</b>. הניסוח: כלל הוא "תמיד תזכור"; skill הוא "כשזה עולה, הנה ה-playbook". משתמשים בשניהם.</div>
     </section>
 
-    <!-- 24 · CUSTOM SLASH COMMANDS -->
+    <!-- 25 · CUSTOM SLASH COMMANDS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Slash Commands</span><span class="t-he">פקודות Slash</span></span></div>
       <h2 class="s-title"><span class="t-en">Custom slash commands</span><span class="t-he">פקודות slash מותאמות אישית</span></h2>
@@ -941,7 +976,7 @@ Run this checklist before deploy:
       <div class="notes-src">Slash commands — ההפשטה הכי קלה. קובץ markdown ב-<code>.claude/commands/</code> הופך לפקודה: <code>deploy-check.md</code> → <code>/deploy-check</code>. ה-body הוא <b>תבנית פרומפט</b> — טקסט טהור, בלי לוגיקה. משתמשים לפרומפטים שחוזרים על עצמם יומיומית: checklist לפני deploy, סקריפט onboarding. הערה: Slash commands ו-skills התכנסו; <code>.claude/skills/</code> הוא הבית המועדף היום, אבל <code>.claude/commands/</code> עדיין עובד.</div>
     </section>
 
-    <!-- 25 · SLASH COMMAND WITH ARGUMENTS -->
+    <!-- 26 · SLASH COMMAND WITH ARGUMENTS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Slash Commands</span><span class="t-he">פקודות Slash</span></span></div>
       <h2 class="s-title"><span class="t-en">Commands with arguments</span><span class="t-he">פקודות עם ארגומנטים</span></h2>
@@ -975,7 +1010,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">פקודות עם ארגומנטים הופכות אותן לרב-פעמיות. שלוש דרכים: <b>ארגומנטים בשם</b> — ב-frontmatter כותבים <code>arguments: [file_path]</code> (רשימת שמות), ואז <code>$file_path</code> מתמלא בארגומנט הראשון; <b>גנרי</b> — <code>$ARGUMENTS</code> (כל המחרוזת) או מיקומי. <b>תיקון קריטי, אומת בפועל:</b> המיקומיים הם <b>0-based</b> — <code>$0</code> הוא הארגומנט <b>הראשון</b>, <code>$1</code> השני (קיצור של <code>$ARGUMENTS[N]</code>); לא <code>$1 $2</code> כמו ב-shell. ה-frontmatter <code>argument-hint</code> מראה את הצורה הצפויה בבורר. שימוש: <code>/onboard src/payment/processor.py</code>. מתי? כשהפקודה מכוונת לקובץ/שירות/טיקט ספציפי. (והרשימה <code>arguments</code> היא <b>רשימת שמות</b> כמו <code>[file_path]</code>, לא רשימת אובייקטים.)</div>
     </section>
 
-    <!-- 26 · PLUGINS — WHAT THEY ARE -->
+    <!-- 27 · PLUGINS — WHAT THEY ARE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Plugins — what they are</span><span class="t-he">Plugins — מה הם</span></h2>
@@ -1007,7 +1042,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">Plugins — ההפשטה הכי כבדה, והיא <b>מאגדת את כל השאר</b>. plugin הוא bundle: slash commands, skills, subagents, hooks, ואפילו שרתי MCP — התקנה אחת, הרבה יכולות. יש manifest ב-<code>.claude-plugin/plugin.json</code> ותיקיות לכל סוג רכיב. הוא <b>ניתן להפצה</b> (marketplace או git URL) ו<b>מגורסן</b> (אפשר לחזור אחורה מעדכון רע). דמיינו "חבילת הרחבה לאג'נט" — BMAD ו-Graphify שהכרתם הם בדיוק זה: עשרות יכולות ב-plugin אחד.</div>
     </section>
 
-    <!-- 27 · PLUGIN MANIFEST -->
+    <!-- 28 · PLUGIN MANIFEST -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">The manifest (<code>plugin.json</code>)</span><span class="t-he">ה‑manifest (<code>plugin.json</code>)</span></h2>
@@ -1038,7 +1073,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">ה-manifest — <code>plugin.json</code> תחת <code>.claude-plugin/</code>. מטא-דאטה סטנדרטי: <code>name</code> (השדה היחיד שחובה — וה-manifest עצמו בכלל אופציונלי), <code>version</code>, <code>description</code>, <code>author</code> (שימו לב: <b>אובייקט</b> — <code>{name, email}</code> — לא מחרוזת), ואופציונלית <code>homepage</code>/<code>license</code>. נקודה חשובה: הרכיבים עצמם (commands, skills, agents, hooks, <code>.mcp.json</code>) <b>מתגלים אוטומטית מהתיקיות</b> — לא צריך לרשום כל קובץ, והם יושבים ב<b>שורש ה-plugin</b>, לא בתוך <code>.claude-plugin/</code> (טעות נפוצה). גרסון סמנטי מאפשר לצוות להצמיד גרסה ולחזור אחורה בבטחה.</div>
     </section>
 
-    <!-- 28 · MARKETPLACES — DISCOVERY & DISTRIBUTION -->
+    <!-- 29 · MARKETPLACES — DISCOVERY & DISTRIBUTION -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Marketplaces — discovery &amp; distribution</span><span class="t-he">Marketplaces — גילוי והפצה</span></h2>
@@ -1068,7 +1103,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">Marketplaces — איך מגלים ומפיצים plugins. marketplace הוא פשוט <b>ריפו git</b> שמכיל רשימת plugins — "חנות אפליקציות" משוכפלת, וכל אחד יכול לפרסם אחת. מוסיפים אותה עם <code>/plugin marketplace add &lt;repo&gt;</code>. הפקודה <code>/plugin</code> נותנת <b>חיפוש מובנה</b> על כל ה-marketplaces שנרשמתם אליהם. מתקינים עם <code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code> — ה-<code>@marketplace</code> מבהיר איזה, כששניים חולקים שם. (יש גם CLI מקביל, <code>claude plugin …</code>.) רוב הצוותים: Anthropic + awesome-claude-code + marketplace פנימי. <b>טיפ לדמו:</b> ה-marketplace הרשמי של Anthropic‏ (<code>claude-plugins-official</code>) כבר רשום אוטומטית בהתקנה — הפקודה שעל השקף מדגימה את התחביר שבו תוסיפו כל marketplace אחר (פנימי או קהילתי).</div>
     </section>
 
-    <!-- 29 · WHAT A REAL SETUP LOOKS LIKE -->
+    <!-- 30 · WHAT A REAL SETUP LOOKS LIKE -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">What a real setup looks like</span><span class="t-he">איך נראה setup אמיתי</span></h2>
@@ -1085,7 +1120,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">במקום לנחש כמה plugins יש בעולם (אין ספירה רשמית), בואו נסתכל על <b>setup אמיתי ובוגר</b> אחד. המספרים: <b>20 plugins</b> פעילים (מ-7 marketplaces), אבל רק <b>שרת MCP אחד</b> ישיר (Context7), ואוטומציית דפדפן נשארת <b>CLI בלבד</b> (Playwright) — במכוון לא MCP. למה הפער? plugin שולח skills/commands שנטענים לפי צורך — כמעט חינם. אבל <b>השם של כל כלי MCP יושב ברשימת הכלים של האג'נט לאורך כל הסשן</b> (הסכמות נטענות לפי דרישה) ומעמיס על תשומת הלב שלו. לכן מוסיפים plugins בחופשיות, ומקצצים MCP באגרסיביות. המסר: setup בוגר הוא לא "התקן הכל" — הוא <b>טביעת-רגל קטנה של MCP</b> ועוד חופן plugins שמצדיקים את מקומם. (זהו setup אמיתי אחד — לא ממוצע; מובא אנונימית.)</div>
     </section>
 
-    <!-- 30 · BUILDING AN INTERNAL TEAM PLUGIN -->
+    <!-- 31 · BUILDING AN INTERNAL TEAM PLUGIN -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Building an internal team plugin</span><span class="t-he">בניית plugin פנימי לצוות</span></h2>
@@ -1110,7 +1145,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">בניית plugin פנימי לצוות — הדרך לקבל <b>בסיס משותף</b>. ארבעה צעדים: (1) ריפו פרטי, (2) הוסיפו <code>plugin.json</code> והרכיבים, (3) תייגו releases סמנטיים, (4) פרסמו marketplace פנימי — ריפו עם <code>.claude-plugin/marketplace.json</code> שמצביע על ה-plugins שלכם. אז כל הצוות מתקין את <b>אותה גרסה</b>. הנקודה הקריטית: <b>גרסון הוא חובה</b> — בלי הצמדה אי אפשר לחזור אחורה מעדכון רע לכל הצוות בבת אחת. plugin אחד מקודד את המוסכמות שלכם — כך כל אג'נט של כל מהנדס מתנהג אותו דבר.</div>
     </section>
 
-    <!-- 31 · PLUGIN LIFECYCLE -->
+    <!-- 32 · PLUGIN LIFECYCLE -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Plugin lifecycle</span><span class="t-he">מחזור החיים של plugin</span></h2>
@@ -1128,7 +1163,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">מחזור החיים של plugin: <b>Install</b> (הורדה, אימות manifest, רישום) → <b>Enable</b> (רכיבים פעילים בסשנים) → <b>Update</b> (גרסה חדשה; חזרה אחורה = הצמדת גרסה ב-marketplace, אין cache-rollback אוטומטי) → <b>Disable</b> (לא פעיל, אבל עדיין מותקן) → <b>Uninstall</b> (הסרה; <code>--keep-data</code> שומר את נתוני ה-plugin). הטיפ המעשי: <b>Disable הוא החבר שלכם בדיבוג</b> — Disable, בדקו, Enable חזרה. ועוד שניים ששווים זהב: <code>/reload-plugins</code> מחיל שינויים באמצע סשן, ו-<code>claude --plugin-dir &lt;path&gt;</code> טוען plugin בפיתוח בלי להתקין בכלל.</div>
     </section>
 
-    <!-- 32 · RECOMMENDED #1 — GRAPHIFY -->
+    <!-- 33 · RECOMMENDED #1 — GRAPHIFY -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Recommended #1 — Graphify</span><span class="t-he">מומלץ #1 — Graphify</span></h2>
@@ -1151,7 +1186,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">שלושה plugins מומלצים, ונתחיל בחזק ביותר. <b>Graphify</b> — אם מתקינים דבר אחד, שיהיה זה. הוא בונה <b>גרף ידע מתמשך</b> של הקוד: מודולים, קריאות, סכמות, קשרים חוצי-קבצים. למה זה משנה: הוא <b>מנצח את תקרת ההקשר</b> בריפו גדול — מחזיר תת-גרף ממוקד במקום להציף ב-grep. התקנה: <code>uv tool install graphifyy</code> פעם אחת (או <code>pip install graphifyy</code>), ואז <code>graphify .</code> בכל ריפו בונה את הגרף ל-<code>graphify-out/</code>; <code>graphify update</code> מרענן. הדגמנו אותו במפגש 1. <b>תיקון מהמקור:</b> אין <code>graphify install</code>/<code>graphify build</code> — ההתקנה היא חבילת ה-PyPI‏ <code>graphifyy</code> (שתי y), והבנייה היא <code>graphify .</code>.</div>
     </section>
 
-    <!-- 33 · RECOMMENDED #2 — code-review-graph -->
+    <!-- 34 · RECOMMENDED #2 — code-review-graph -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Recommended #2 — code-review-graph</span><span class="t-he">מומלץ #2 — code-review-graph</span></h2>
@@ -1174,7 +1209,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">המומלץ השני, שנבנה על הראשון. <b>code-review-graph</b> — ביקורת PR <b>מודעת-מבנה</b>, שמשתמשת בגרף הידע של Graphify. במקום להסתכל רק על שורות שהשתנו, הוא מבין את המבנה — אפקטי גל לאורך גרף הקריאות. זה תופס מה שביקורת מבוססת-שורות מפספסת, ובעל ערך במיוחד ב-monorepo. משתלב עם גרף-ידע של הקוד. <b>שקיפות:</b> זהו <b>פרויקט קהילתי</b> (משפחת פורקים סביב אותו רעיון, למשל <code>github.com/tirth8205/code-review-graph</code>), והמספר — כ-<b>6.8× פחות tokens</b> בביקורת — הוא ה-benchmark של הפרויקט עצמו, לא מדד חיצוני. הציגו אותו ככה.</div>
     </section>
 
-    <!-- 34 · RECOMMENDED #3 — FRAMEWORK INTEGRATIONS -->
+    <!-- 35 · RECOMMENDED #3 — FRAMEWORK INTEGRATIONS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Plugins & Marketplaces</span></div>
       <h2 class="s-title"><span class="t-en">Recommended #3 — framework integrations</span><span class="t-he">מומלץ #3 — אינטגרציות פריימוורק</span></h2>
@@ -1192,7 +1227,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">המומלצים השלישיים — אינטגרציות פריימוורק ו-workflow. <b>BMAD-METHOD</b> ו-<b>Spec Kit</b> אתם כבר מכירים ממפגש 2 (פיתוח מונחה-מפרט). <b>shinpr/claude-code-workflows</b> — ספריית workflows מוכנה לפרודקשן, טיזר למפגש 5 שכולו על workflows ו-agent teams. ו-<b>awesome-claude-code</b> — רשימת גילוי של plugins קהילתיים, טובה לעיון.</div>
     </section>
 
-    <!-- 35 · DECISION FRAMEWORK -->
+    <!-- 36 · DECISION FRAMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
       <h2 class="s-title"><span class="t-en">Skill / Plugin / MCP / Rule — which one?</span><span class="t-he">Skill / Plugin / MCP / Rule — איזה מהם?</span></h2>
@@ -1211,7 +1246,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">המסגרת שמחברת את הכל — איזו הפשטה מתי. עוברים על הרשימה ולוקחים את ה<b>ראשונה</b> שמתאימה: צריך <b>API או נתונים חיצוניים</b>? → MCP. צריך <b>מומחיות מותנית</b> שנטענת רק כשרלוונטי? → Skill. צריך <b>קיצור פקודה חוזר</b>? → Slash command. צריך <b>חבילה רב-יכולתית</b>? → Plugin. צריך <b>אילוץ תמידי או מוסכמה</b>? → כלל CLAUDE.md. סדר המשקל, מהקל לכבד: <b>rule → slash → skill → plugin → MCP</b>. תמיד את הכלי הקל ביותר שפותר את הבעיה. (זכרו גם: העדיפו Skill על MCP ליכולת עצמאית — מקור <code>docs/claude-code.md:16</code>.)</div>
     </section>
 
-    <!-- 36 · ANTI-PATTERNS -->
+    <!-- 37 · ANTI-PATTERNS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Decision Framework</span><span class="t-he">מסגרת החלטה</span></span></div>
       <h2 class="s-title"><span class="t-en">Anti-patterns in plugin adoption</span><span class="t-he">אנטי‑פטרנים באימוץ plugins</span></h2>
@@ -1229,7 +1264,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">חמישה אנטי-פטרנים לסגירה. <b>זיהום MCP</b> — 30+ שרתים, האג'נט מתבלבל מיותר מדי כלים. <b>נפיחות skills</b> — skills גנריים עם תיאור מעורפל שאף פעם לא נורים. <b>plugins לא מאומתים</b> — התקנה בלי ביקורת אבטחה. <b>אין plugin פנימי</b> — כל אחד עם setup משלו, אין בסיס משותף. <b>כאוס גרסאות</b> — אין הצמדה, עדכון רע שובר את כולם בבת אחת. הכי נפוץ: <b>יותר מדי MCP</b>. צוות טיפוסי צריך <b>4–8</b>, לא 30. אצרו באכזריות.</div>
     </section>
 
-    <!-- 37 · LIVE DEMO -->
+    <!-- 38 · LIVE DEMO -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Live Demo</span><span class="t-he">דמו חי</span></span></div>
       <h2 class="s-title"><span class="t-en">The ecosystem, end-to-end</span><span class="t-he">המערכת האקולוגית, מקצה לקצה</span></h2>
@@ -1248,7 +1283,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">עכשיו הדמו החי — 40 דקות שמחברות את הכל. (1) נחבר את שלושת ה-MCP-ים: GitHub, Slack, Postgres. (2) משימה רב-כלית: issue → PR → הודעת Slack, פרומפט אחד שחוצה שלושה שירותים. (3) נבנה "PR Review Skill" חי עם תת-אג'נטים מקבילים. (4) slash command <code>/deploy-check</code> בדקה. (5) נתקין code-review-graph מה-marketplace ונדגים. (6) נפרסם plugin צוותי ל-marketplace פנימי. הכל מהיום, מחובר לצינור עבודה אחד שעובד.</div>
     </section>
 
-    <!-- 38 · KEY TAKEAWAYS -->
+    <!-- 39 · KEY TAKEAWAYS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
       <h2 class="s-title"><span class="t-en">Today's key takeaways</span><span class="t-he">הנקודות המרכזיות של היום</span></h2>
@@ -1263,7 +1298,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">חמש נקודות לקחת הביתה. (1) <b>MCP</b> הוא הפרוטוקול האוניברסלי — התקינו GitHub MCP היום, את השאר לפי צורך. (2) <b>Skills</b> נטענים מותנה — השקיעו בשדה ה-description, זה מה שמפעיל אותם. (3) <b>Slash commands</b> ההפשטה הקלה — לפרומפטים יומיומיים. (4) <b>Plugins</b> מאגדים הכל — בנו plugin צוותי למוסכמות משותפות. (5) <b>מסגרת ההחלטה</b>: rule → slash → skill → plugin → MCP, לפי משקל.</div>
     </section>
 
-    <!-- 39 · HOMEWORK -->
+    <!-- 40 · HOMEWORK -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
       <h2 class="s-title"><span class="t-en">Homework — due before Session 4</span><span class="t-he">שיעורי בית — עד מפגש 4</span></h2>
@@ -1286,7 +1321,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
       <div class="notes-src">שיעורי בית עד מפגש 4, כ-4–5 שעות. (1) הגדירו GitHub MCP + 2 נוספים לסטאק שלכם. (2) בנו Skill אחד ספציפי לפרויקט — test-gen, גלאי N+1, ולידטור פריימוורק. (3) בנו slash command אחד שהצוות ישתמש בו שבועית. (4) התקינו Graphify + code-review-graph על ריפו אמיתי, ותשתמשו בהם ב-PR הבא. (5) תעדו את בחירות ה-Skill/Plugin/MCP ב-CLAUDE.md. הביאו למפגש 4: 3 MCP מחוברים, Skill, slash command, ביקורת מבוססת-גרף, ותיעוד.</div>
     </section>
 
-    <!-- 40 · RESOURCES & NEXT SESSION -->
+    <!-- 41 · RESOURCES & NEXT SESSION -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
       <h2 class="s-title"><span class="t-en">Resources &amp; next session</span><span class="t-he">משאבים והמפגש הבא</span></h2>
@@ -1313,7 +1348,7 @@ Onboard `<span class="o">$file_path</span>` to project conventions:
     </section>
 
   </div>
-  <div id="counter">1 / 40</div>
+  <div id="counter">1 / 41</div>
   <div class="hud">
     <button data-act="lang">🌐 עברית (L)</button>
     <button data-act="notes">🎙 Notes (N)</button>
