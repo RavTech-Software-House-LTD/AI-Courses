@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Session 3 — MCP, Skills &amp; Plugins · Quick Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800&family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1F3D; --deep:#0E2138; --blue:#1E4D8B; --cyan:#00C8FF; --orange:#FF7A00;
+  --g1:#51637C; --g2:#7C8AA3; --l1:#DCE6F1; --l2:#EAF1F9; --l3:#F4F8FC; --red:#DC4B3E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Rubik','Heebo',system-ui,sans-serif;color:#23364F;font-size:8.2pt;line-height:1.36;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;padding:8mm 11mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+b,strong{color:var(--navy)}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:var(--l2);border-radius:3px;padding:0 3px;color:var(--deep);white-space:nowrap}
+h1,h2,h3,h4{font-family:'Heebo','Rubik',sans-serif}
+
+/* page footer */
+.pfoot{position:absolute;left:11mm;right:11mm;bottom:5mm;display:flex;justify-content:space-between;
+  font-size:6.6pt;color:var(--g2);border-top:1px solid var(--l1);padding-top:1.4mm}
+.pfoot b{color:var(--g1);font-weight:600}
+
+/* page-1 banner */
+.banner{background:linear-gradient(120deg,var(--navy) 55%,var(--blue));color:#fff;margin:-8mm -11mm 4mm;padding:6mm 11mm 5.5mm}
+.banner .kick{font-size:7.4pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.banner h1{font-size:18.5pt;font-weight:800;letter-spacing:-.4px;margin:1.3mm 0 .9mm}
+.banner h1 .qr{color:var(--orange)}
+.banner .sub{font-size:8.2pt;color:var(--l1)}
+.banner .chips{display:flex;gap:5px;margin-top:2.6mm;flex-wrap:nowrap}
+.banner .chip{font-size:6.7pt;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:1px 8px;color:#fff;white-space:nowrap}
+.banner .chip b{color:var(--cyan);font-weight:700}
+
+/* page header (pages 2-4) */
+.ptop{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.4mm;border-bottom:2px solid var(--navy);padding-bottom:1.2mm}
+.ptop .l{font-family:'Heebo';font-size:11pt;font-weight:800;color:var(--navy)}
+.ptop .r{font-size:6.9pt;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--g2)}
+
+/* section headers */
+.sech{display:flex;align-items:center;gap:6px;margin:3mm 0 1.6mm}
+.sech:first-of-type{margin-top:0}
+.sech .n{width:14px;height:14px;border-radius:4px;background:var(--navy);color:var(--cyan);font-size:7.6pt;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.sech h2{font-size:10.5pt;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.sech .rule{flex:1;height:1px;background:var(--l1)}
+.sech .tag{font-size:6.4pt;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:var(--l2);border-radius:10px;padding:1px 7px}
+
+/* grids + cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm}
+.card{background:var(--l3);border:1px solid var(--l1);border-radius:7px;padding:1.6mm 2.2mm}
+.card h4{font-size:8.4pt;font-weight:700;color:var(--navy);margin-bottom:.7mm}
+.card h4 .em{font-size:6.8pt;font-weight:600;color:var(--blue)}
+.card p{font-size:7.5pt;color:#33465F}
+.card .mth{display:inline-block;margin-top:1mm;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--blue);background:#fff;border:1px solid var(--l1);border-radius:3px;padding:.5px 4px;white-space:nowrap}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:7.3pt}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:1mm 1.8mm;font-size:7.1pt}
+td{border:1px solid var(--l1);padding:.9mm 1.8mm;vertical-align:top;background:#fff}
+tr:nth-child(even) td{background:var(--l3)}
+td b{white-space:nowrap}
+
+/* terminal / code blocks */
+.term{background:var(--deep);color:var(--l1);font-family:'JetBrains Mono',monospace;font-size:6.8pt;line-height:1.5;
+  border-radius:7px;padding:1.8mm 2.4mm;white-space:pre-wrap}
+.term .c{color:var(--g2)}
+.term .cy{color:var(--cyan)}
+.term .o{color:var(--orange)}
+.term .gr{color:#7BE0AD}
+
+/* callouts */
+.warn,.tip,.note{border-radius:0 6px 6px 0;padding:1.2mm 2.2mm;font-size:7.5pt;margin-top:1.4mm}
+.warn{border-left:3px solid var(--red);background:#FDF1F0}
+.warn b{color:var(--red)}
+.tip{border-left:3px solid var(--orange);background:#FFF6EC}
+.note{border-left:3px solid var(--cyan);background:#EAF7FC}
+
+/* misc */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;align-items:start}
+.steps{counter-reset:st}
+.steps li{list-style:none;position:relative;padding-left:18px;margin-bottom:1mm;font-size:7.6pt}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:13px;height:13px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:700;font-size:6.9pt;display:flex;align-items:center;justify-content:center}
+.xlist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-left:13px;position:relative}
+.xlist li::before{content:'✕';position:absolute;left:0;color:var(--red);font-weight:700}
+.cklist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-left:14px;position:relative}
+.cklist li::before{content:'☐';position:absolute;left:0;color:var(--blue);font-weight:700;font-size:8.6pt;top:-1px}
+
+/* decision ladder */
+.ladder{display:flex;flex-direction:column;gap:1mm}
+.rung{display:flex;align-items:center;gap:2mm;background:var(--l3);border:1px solid var(--l1);border-radius:6px;padding:1.1mm 2mm}
+.rung .w{flex:none;width:80px;font-weight:700;font-size:7.4pt;color:#fff;text-align:center;border-radius:4px;padding:.8mm 0}
+.rung .q{font-size:7.6pt}
+.rung .ex{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--g1);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 — MCP: the protocol ================= -->
+<div class="page">
+  <div class="banner">
+    <div class="kick">DDoS &amp; RavTech · Agentic Engineering Course</div>
+    <h1>Session 3 — MCP, Skills &amp; Plugins <span class="qr">· Quick Reference</span></h1>
+    <div class="sub">Level 5 — From Thinking to Acting · the agentic ecosystem · <b style="color:#fff">“Give the agent legs”</b></div>
+    <div class="chips">
+      <span class="chip"><b>1</b> MCP</span><span class="chip"><b>2</b> Skills</span><span class="chip"><b>3</b> Slash commands</span>
+      <span class="chip"><b>4</b> Plugins</span><span class="chip"><b>5</b> Marketplaces</span><span class="chip"><b>6</b> Decision framework</span>
+    </div>
+  </div>
+
+  <div class="note" style="margin:0 0 2.6mm">
+    <b>Why this session:</b> after Sessions 1–2 the agent runs in its own runtime with engineered context — but it has <b>no first-class interface to the outside world</b> (PRs, Slack, DBs), only brittle ad-hoc shell calls (<code>gh</code>, <code>curl</code>, <code>psql</code>). Session 3 closes that gap.
+  </div>
+
+  <div class="sech"><span class="n">1</span><h2>Three capability types</h2><div class="rule"></div><span class="tag">sorted by who pulls the trigger</span></div>
+  <div class="g3">
+    <div class="card">
+      <h4>🔧 Tools <span class="em">— the model decides</span></h4>
+      <p>Executable actions the model calls mid-reasoning — typed functions with a JSON-Schema contract. Joins the tool list; <b>every call passes the permission gate</b>.</p>
+      <span class="mth">mcp__github__create_issue</span> <span class="mth">tools/list · tools/call</span>
+    </div>
+    <div class="card">
+      <h4>📚 Resources <span class="em">— the app decides</span></h4>
+      <p>Read-only data behind a URI — files, schemas, docs. Type <code>@</code> and they appear beside your files; content attaches to the prompt.</p>
+      <span class="mth">@postgres:schema://users</span> <span class="mth">resources/list · resources/read</span>
+    </div>
+    <div class="card">
+      <h4>⚡ Prompts <span class="em">— you decide</span></h4>
+      <p>Ready-made templates the server ships — parameterized, run only when you invoke them. Show up as slash commands; args pass space-separated.</p>
+      <span class="mth">/mcp__github__pr_review 456</span> <span class="mth">prompts/list · prompts/get</span>
+    </div>
+  </div>
+  <div class="tip">It’s Claude Code’s own trio: tools ≈ built-in tools, resources ≈ <code>@</code> file mentions, prompts ≈ slash commands. Most servers ship <b>only tools</b> — resources &amp; prompts are the underused half of MCP.</div>
+
+  <div class="sech"><span class="n">2</span><h2>Transports</h2><div class="rule"></div><span class="tag">two official — the rest is legacy or custom</span></div>
+  <table>
+    <tr><th style="width:17%">Transport</th><th style="width:13%">Spec status</th><th>Use case</th><th style="width:31%">Notes</th></tr>
+    <tr><td><b>stdio</b></td><td>official</td><td>Local servers you run yourself (filesystem, git, sqlite)</td><td>Spawned per session · inherits OS user</td></tr>
+    <tr><td><b>streamable HTTP</b></td><td>official</td><td>Remote / cloud servers (GitHub, Slack) — <b>most popular</b></td><td>One <code>/mcp</code> endpoint; POST returns JSON or an SSE stream · OAuth / token</td></tr>
+    <tr><td><b>SSE</b> (HTTP+SSE)</td><td style="color:var(--red)">⚠ deprecated</td><td>Old two-endpoint transport, superseded by streamable HTTP</td><td>SSE the <i>technique</i> lives on inside streamable HTTP as its streaming mode</td></tr>
+    <tr><td><b>WebSocket</b></td><td>custom</td><td>Persistent bidirectional push — only when you control both ends</td><td>Not in the spec · config-file only (<code>add-json</code> / <code>.mcp.json</code>)</td></tr>
+  </table>
+  <div class="tip"><b>Rule of thumb:</b> remote server → streamable HTTP · local server you wrote → stdio. <code>claude mcp add --transport</code> accepts <code>http · sse · stdio</code> only.</div>
+
+  <div class="sech"><span class="n">3</span><h2>Configuration &amp; management</h2><div class="rule"></div><span class="tag">.mcp.json · /mcp · claude mcp</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c">// .mcp.json (project root) — project scope, committed</span>
+{ <span class="cy">"mcpServers"</span>: {
+  <span class="cy">"billing-data"</span>: { <span class="cy">"type"</span>: <span class="o">"stdio"</span>, <span class="cy">"command"</span>: <span class="o">"uv"</span>,
+    <span class="cy">"args"</span>: [<span class="o">"run","python","mcp_servers/billing_data.py"</span>],
+    <span class="cy">"env"</span>: { <span class="cy">"BILLING_DB_PATH"</span>: <span class="o">"${BILLING_DB_PATH:-./billing.db}"</span> } },
+  <span class="cy">"context7"</span>: { <span class="cy">"type"</span>: <span class="o">"http"</span>, <span class="cy">"url"</span>: <span class="o">"https://mcp.context7.com/mcp"</span> }
+} }</div>
+      <p style="font-size:7.4pt;margin-top:1.2mm"><b>Three scopes:</b> <b>project</b> = <code>.mcp.json</code> (committed &amp; shared; one-time approval) · <b>local</b> (default) &amp; <b>user</b> = <code>~/.claude.json</code>. Env expansion with a default: <code>${VAR:-fallback}</code>.</p>
+    </div>
+    <div>
+      <div class="term"><span class="c"># inside a session</span>
+<span class="cy">/mcp</span>   <span class="c">status · inspect tools · authenticate · clear auth</span>
+<span class="c"># outside a session</span>
+claude mcp <span class="cy">list</span>              claude mcp <span class="cy">get</span> billing-data
+claude mcp <span class="cy">add</span> --transport http sentry &lt;url&gt;
+claude mcp <span class="cy">add-json</span> grafana '&lt;json&gt;'
+claude mcp <span class="cy">remove</span> sentry     claude mcp <span class="cy">reset-project-choices</span>
+claude mcp <span class="cy">login</span> &lt;server&gt;    claude mcp <span class="cy">logout</span> &lt;server&gt;</div>
+      <div class="warn"><b>Never commit tokens.</b> OAuth tokens live in the macOS Keychain / a protected credentials file — never in <code>.mcp.json</code>. Refresh is automatic; revoke via “Clear authentication” or <code>claude mcp logout</code>.</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:1.6mm"><b>Debug tip:</b> a tool isn’t firing? <code>claude mcp get &lt;server&gt;</code> shows whether it’s even registered; the <code>/mcp</code> menu shows connection + auth status without a restart.</div>
+
+  <div class="pfoot"><span><b>DDoS &amp; RavTech</b> · Agentic Engineering — Session 3 Quick Reference</span><span>Page 1 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 2 — MCP in practice + Skills I ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">MCP in practice → Skills</span><span class="r">Session 3 · Quick Reference</span></div>
+
+  <div class="sech"><span class="n">4</span><h2>Popular servers</h2><div class="rule"></div><span class="tag">pick by need — install GitHub first</span></div>
+  <div class="g4">
+    <div class="card"><h4>Source control</h4><p><b>GitHub</b> — PRs · issues · repo search · Actions logs (read + write). <b>Install it first</b> — it pays for itself within a day. GitLab &amp; Bitbucket: equivalent coverage.</p></div>
+    <div class="card"><h4>Communications</h4><p><b>Slack</b> — messages · threads · canvas · search (canvas is underrated: rich formatted summaries, not walls of text). Also <b>Linear</b>, <b>Jira</b>, <b>Discord</b>.</p></div>
+    <div class="card"><h4>Data</h4><p><b>Postgres</b> — query · schema introspection · <code>EXPLAIN ANALYZE</code>. Also Snowflake (+cost tracking), BigQuery, Redis, Elasticsearch.</p></div>
+    <div class="card"><h4>DevOps &amp; observability</h4><p><b>Sentry</b> — high-value: live stack trace → source-maps → proposed fix in one session. Also Datadog, PagerDuty, AWS/GCP/Azure, Playwright.</p></div>
+  </div>
+  <div class="warn"><b>Run database MCPs read-only.</b> Enforce it at the DB role level (a <code>SELECT</code>-only user) — that’s the only real guarantee. Enable writes only with an explicit allowlist.</div>
+
+  <div class="sech"><span class="n">5</span><h2>Writing a custom server</h2><div class="rule"></div><span class="tag">small investment, high leverage</span></div>
+  <div class="cols">
+    <div class="term"><span class="c"># mcp_servers/billing_data.py — the demo repo’s real server</span>
+<span class="cy">from</span> mcp.server.fastmcp <span class="cy">import</span> FastMCP
+mcp = FastMCP(<span class="o">"billing-data"</span>)
+<span class="gr">@mcp.tool()</span>
+<span class="cy">def</span> get_subscription(subject: str) -&gt; dict:
+    <span class="o">"""Get a tenant's subscription: plan, seats, …"""</span> ...
+<span class="gr">@mcp.resource(<span class="o">"schema://tables"</span>)</span>  <span class="c"># @billing-data:schema://tables</span>
+<span class="gr">@mcp.prompt()</span>  <span class="c"># /mcp__billing-data__tenant_billing_report</span>
+mcp.run()  <span class="c"># stdio — Claude Code spawns this per session</span></div>
+    <div>
+      <div class="card"><h4>High-level SDK</h4><p><b>FastMCP + decorators</b> (Python); TS: <code>McpServer</code> + <code>registerTool</code>. stdio for local, HTTP for shared / remote.</p></div>
+      <div class="card" style="margin-top:1.6mm"><h4>Schema is mandatory</h4><p>Type hints become the <code>inputSchema</code>, the docstring becomes the description — <b>no schema, no reliable tool</b>.</p></div>
+      <p style="font-size:7.5pt;margin-top:1.4mm">Most teams write <b>one or two internal MCPs</b> wrapping a company API.</p>
+    </div>
+  </div>
+
+  <div class="sech"><span class="n">6</span><h2>Skills — packaged expertise</h2><div class="rule"></div><span class="tag">loads on demand</span></div>
+  <div class="g3">
+    <div class="card"><h4>📦 A packaged capability</h4><p>A directory bundling <b>instructions + examples + references</b>: <code>SKILL.md</code> (entry point) + <code>references/</code> + <code>examples/</code> loaded on demand.</p></div>
+    <div class="card"><h4>⚡ Trigger-based loading</h4><p>Loads <b>only when relevant</b> to the current task — not always-on. A lone <code>SKILL.md</code> file is fine when no bundle is needed.</p></div>
+    <div class="card"><h4>🪜 Between rule &amp; plugin</h4><p>More structured than a <code>CLAUDE.md</code> rule; lighter than a plugin. For capabilities needing <b>significant context</b> — a style guide, a multi-step review.</p></div>
+  </div>
+
+  <div class="sech"><span class="n">7</span><h2><span style="font-family:'JetBrains Mono',monospace;font-size:9pt">SKILL.md</span> format</h2><div class="rule"></div><span class="tag">frontmatter makes it loadable · body makes it effective</span></div>
+  <div class="cols">
+    <div class="term"><span class="c"># .claude/skills/billing-audit/SKILL.md</span>
+<span class="cy">---</span>
+<span class="cy">name</span>: billing-audit
+<span class="cy">description</span>: Audit the seeded billing database for
+  money-rule violations — float-tainted amounts, … Use when
+  asked to audit or validate billing DATA. Not for code.
+<span class="cy">argument-hint</span>: <span class="o">"[subject — omit to audit all tenants]"</span>
+<span class="cy">allowed-tools</span>: Read, Bash(sqlite3 *)
+<span class="cy">---</span>
+# Billing data audit
+1. Run each SQL check in `references/audit-checklist.md`
+2. Report findings in `examples/sample-report.md` format</div>
+    <div>
+      <div class="card"><h4>🏷 Frontmatter + 📝 body</h4><p><code>name</code> · <code>description</code> · <code>allowed-tools</code> — all optional; the always-loaded part. The invocation name comes from the <b>directory name</b>. The body is the skill’s “system prompt” — loaded <b>on activation</b>, then stays for the session.</p></div>
+      <div class="warn"><b>allowed-tools gotcha:</b> it pre-approves tools while the skill runs (<code>disallowed-tools</code> restricts) — but a settings.json <code>ask</code> entry <b>outranks the pre-approval</b>, so you may still get one prompt.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>DDoS &amp; RavTech</b> · Agentic Engineering — Session 3 Quick Reference</span><span>Page 2 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 3 — Skills II + slash commands ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Skills → Slash commands → Plugins</span><span class="r">Session 3 · Quick Reference</span></div>
+
+  <div class="sech"><span class="n">8</span><h2>Writing effective descriptions</h2><div class="rule"></div><span class="tag">the description is what triggers the skill</span></div>
+  <div class="cols">
+    <div class="card" style="border-left:3px solid var(--red)"><h4 style="color:var(--red)">✗ Vague — never loads</h4>
+      <p>“Reviews code” · “Helps with tests” · “Audits billing”<br>= the skill never triggers = dead weight in the folder.</p></div>
+    <div class="card" style="border-left:3px solid #1d9e63"><h4 style="color:#1d9e63">✓ Specific — what · when · keywords</h4>
+      <p>“Reviews PRs for security vulnerabilities, performance regressions, and style violations vs the MyCorp guide. <b>Activate when the user asks to review a PR or check a diff.</b>”</p></div>
+  </div>
+  <div class="tip"><b>Four parts of a strong description:</b> what it does · when to activate · the keywords the user will actually type · <b>the negative</b> — what it’s <i>not</i> for (billing-audit: “…validate billing DATA. Not for reviewing code — that’s the money-reviewer agent’s job”), which routes between look-alike capabilities.</div>
+
+  <div class="sech"><span class="n">9</span><h2>Authoring a Skill</h2><div class="rule"></div><span class="tag">never design abstractly</span></div>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th style="width:9%">Step</th><th style="width:42%">Action</th><th>Detail</th></tr>
+        <tr><td>1</td><td><b>Do the task manually once</b></td><td>with Claude, in a normal session — get it right</td></tr>
+        <tr><td>2</td><td><b>Validate the result</b></td><td>catch the edge cases and gotchas as they happen</td></tr>
+        <tr><td>3</td><td><b>Ask Claude to package it</b></td><td>“turn what we just did into a SKILL.md”</td></tr>
+        <tr><td>4</td><td><b>Refine description + fold in gotchas</b></td><td>so the skill never repeats a mistake</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="warn"><b>Don’t design skills abstractly.</b> A skill written before you’ve done the work once tends to miss exactly the edge cases that matter.</div>
+      <p style="font-size:7.5pt;margin-top:1.2mm">💡 The <b>skill-creator</b> plugin (Anthropic’s official marketplace) interviews you and scaffolds the folder; <code>claude plugin init</code> scaffolds a plugin (with a skill).</p>
+    </div>
+  </div>
+
+  <div class="sech"><span class="n">10</span><h2>Custom slash commands</h2><div class="rule"></div><span class="tag">the lightest abstraction — for daily-repeated prompts</span></div>
+  <div class="cols">
+    <div class="term"><span class="c"># .claude/commands/draft-invoice.md  →  /draft-invoice</span>
+<span class="cy">---</span>
+<span class="cy">description</span>: Draft (never insert) a JSON invoice payload…
+<span class="cy">argument-hint</span>: <span class="o">"&lt;subject&gt; &lt;amount_cents&gt;"</span>
+<span class="cy">allowed-tools</span>: Bash(date *), Bash(sqlite3 *)
+<span class="cy">---</span>
+Draft a JSON invoice payload — do NOT insert it — for:
+- subject: <span class="o">$0</span>       - amount_cents: <span class="o">$1</span>
+- Today's date: <span class="o">!`date +%Y-%m-%d`</span>
+- Money rules: <span class="o">@src/billing/CLAUDE.md</span>
+<span class="c"># usage:</span>  &gt; /draft-invoice alice 4500</div>
+    <div>
+      <div class="card"><h4>📄 Just a markdown file</h4><p>A file in <code>.claude/commands/</code> becomes a command; <b>filename → name</b> (<code>ask-billing.md</code> → <code>/ask-billing</code>). Body = prompt template — pure text, no logic: the command is the <i>trigger</i>, an MCP server / skill is the capability.</p></div>
+      <div class="note"><b>Convergence:</b> <code>.claude/skills/</code> is now the preferred home; <code>.claude/commands/</code> still works.</div>
+    </div>
+  </div>
+  <table style="margin-top:1.8mm">
+    <tr><th style="width:16%">Placeholder</th><th>What it becomes</th><th style="width:30%">In <code>/draft-invoice alice 4500</code></th></tr>
+    <tr><td><code>$ARGUMENTS</code></td><td>Everything typed after the command name, as one string</td><td><code>alice 4500</code></td></tr>
+    <tr><td><code>$0</code> · <code>$1</code></td><td>Positional arguments, split on spaces — <b>0-based</b>: the first is <code>$0</code>, not <code>$1</code></td><td><code>$0</code> = <code>alice</code> · <code>$1</code> = <code>4500</code></td></tr>
+    <tr><td><code>$subject</code> (named)</td><td>Declare <code>arguments: [subject, amount]</code> in the frontmatter, then use names instead of numbers</td><td><code>$subject</code> = <code>alice</code> · <code>$amount</code> = <code>4500</code></td></tr>
+    <tr><td><code>!`cmd`</code></td><td>Runs on your machine when you invoke the command; its <b>output</b> is pasted into the prompt — Claude never sees the command itself</td><td><code>!`date +%Y-%m-%d`</code> → <code>2026-07-14</code></td></tr>
+    <tr><td><code>@file</code></td><td>Attaches that file’s content to the prompt</td><td><code>@src/billing/CLAUDE.md</code> → the money rules</td></tr>
+  </table>
+
+  <div class="sech"><span class="n">11</span><h2>Plugins &amp; marketplaces</h2><div class="rule"></div><span class="tag">“agent extension packs”</span></div>
+  <div class="g3">
+    <div class="card"><h4>📦 A packaged bundle</h4><p><b>commands + skills + agents + hooks + MCP servers</b> — one install, many capabilities. Distributed via marketplaces or plain git URLs; versioned, so a bad update is reversible.</p></div>
+    <div class="card"><h4>🪪 The manifest</h4><p><code>.claude-plugin/plugin.json</code> — <b><code>name</code> is the only required field</b>; the manifest itself is optional. <b>Convention over config:</b> components are auto-discovered from their folders.</p></div>
+    <div class="card"><h4>🏪 A marketplace</h4><p>Just a <b>git repo (or local dir)</b> with <code>.claude-plugin/marketplace.json</code> listing plugins — anyone can publish one. <code>/plugin</code> searches all subscribed marketplaces; install by <code>name@marketplace</code>.</p></div>
+  </div>
+  <div class="cols" style="margin-top:1.6mm">
+    <div class="term"><span class="c"># verified end-to-end in the demo repo</span>
+$ claude plugin <span class="cy">validate</span> ./agentnet-marketplace
+$ claude plugin <span class="cy">marketplace add</span> ./agentnet-marketplace
+$ claude plugin <span class="cy">install</span> bmad-autopilot@agentnet-marketplace
+<span class="c"># team plugin: private repo + plugin.json + tagged releases</span>
+&gt; /plugin marketplace add github.com/mycorp/claude-toolkit
+&gt; /plugin install mycorp-toolkit@mycorp</div>
+    <div>
+      <p style="font-size:7.6pt"><b>Lifecycle:</b> install → enable → update (pin a version to roll back) → disable → uninstall (<code>--keep-data</code>).</p>
+      <div class="note" style="margin-top:1.2mm"><b>Debugging: disable is your friend</b> — disable, test, re-enable; don’t uninstall. <code>/reload-plugins</code> applies changes mid-session; while developing, skip installing: <code>claude --plugin-dir &lt;path&gt;</code>.</div>
+      <div class="warn"><b>Versioning is essential.</b> Without pinning you can’t roll back a bad plugin update across the whole team at once.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>DDoS &amp; RavTech</b> · Agentic Engineering — Session 3 Quick Reference</span><span>Page 3 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 4 — Plugins, marketplaces, judgment, wrap-up ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Decision framework → Wrap-up</span><span class="r">Session 3 · Quick Reference</span></div>
+
+  <div class="sech"><span class="n">12</span><h2>Decision framework — which abstraction?</h2><div class="rule"></div><span class="tag">reach for the lightest tool that solves the problem</span></div>
+  <div class="ladder">
+    <div class="rung"><span class="w" style="background:#51637C">Rule</span><span class="q">Always-on <b>constraint or convention</b></span><span class="ex">.claude/rules/money.md</span></div>
+    <div class="rung"><span class="w" style="background:#1E4D8B">Slash command</span><span class="q">Repeatable <b>command shortcut</b></span><span class="ex">/ask-billing</span></div>
+    <div class="rung"><span class="w" style="background:#0A84C1">Skill</span><span class="q"><b>Conditional expertise</b> that loads only when relevant</span><span class="ex">.claude/skills/billing-audit/</span></div>
+    <div class="rung"><span class="w" style="background:#0A1F3D">Plugin</span><span class="q">Bundled <b>multi-capability extension</b></span><span class="ex">bmad-autopilot</span></div>
+    <div class="rung"><span class="w" style="background:#FF7A00">MCP server</span><span class="q"><b>External API or data source</b></span><span class="ex">billing-data</span></div>
+  </div>
+  <div class="cols" style="margin-top:1.6mm">
+    <div>
+      <h4 style="font-size:8.4pt;color:var(--red);margin-bottom:.8mm">Anti-patterns in adoption</h4>
+      <ul class="xlist">
+        <li><b>MCP pollution</b> — 30+ MCPs; the agent gets confused. A typical team needs <b>4–8</b>.</li>
+        <li><b>Skill bloat</b> — vague descriptions that never trigger.</li>
+        <li><b>Unverified plugins</b> — installed without a security review.</li>
+        <li><b>No internal plugin</b> — everyone maintains their own setup; no shared baseline.</li>
+        <li><b>Version chaos</b> — no pinning; a bad update breaks everyone at once.</li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size:8.4pt;color:var(--navy);margin-bottom:.8mm">Recommended installs</h4>
+      <p style="font-size:7.6pt"><b>#1 Graphify</b> — persistent codebase knowledge graph; defeats the context ceiling on large repos. <code>uv tool install graphifyy</code>, then <code>graphify .</code> → <code>graphify-out/</code>; <code>graphify update</code> refreshes.</p>
+      <p style="font-size:7.6pt;margin-top:1mm"><b>#2 code-review-graph</b> — structural-aware PR review (blast-radius over call / import / test edges); ~6.8× fewer review tokens (its own benchmark).</p>
+      <p style="font-size:7.6pt;margin-top:1mm"><b>#3 Framework integrations</b> — BMAD-METHOD · Spec Kit · shinpr/claude-code-workflows (Session 5 teaser) · awesome-claude-code.</p>
+    </div>
+  </div>
+
+  <div class="sech"><span class="n">13</span><h2>Key takeaways · homework · resources</h2><div class="rule"></div></div>
+  <div class="cols">
+    <div>
+      <ol class="steps">
+        <li><b>MCP is the universal protocol</b> — install GitHub MCP today; pick the others by need.</li>
+        <li><b>Skills load conditionally</b> — invest in the description field; that’s what triggers them.</li>
+        <li><b>Slash commands are the lightest abstraction</b> — use for daily-repeated prompts.</li>
+        <li><b>Plugins bundle everything</b> — build a team plugin for shared conventions.</li>
+        <li><b>Decision ladder:</b> rule → slash command → skill → plugin → MCP, in order of weight.</li>
+      </ol>
+      <p style="font-size:7.3pt;color:var(--g1)"><b>Resources:</b> modelcontextprotocol.io · github.com/modelcontextprotocol/servers · code.claude.com/docs<br><b>Next:</b> Session 4 — Harness &amp; Governance (hooks, permission modes, <code>/code-review</code>, cost budgets).</p>
+    </div>
+    <div>
+      <div class="card"><h4>🎒 Homework — due before Session 4 <span class="em">(est. 4–5 hrs)</span></h4>
+      <ul class="cklist" style="margin-top:.8mm">
+        <li>Configure <b>GitHub MCP + 2 others</b> for your stack (Slack / DB / Sentry / Playwright).</li>
+        <li>Build <b>one custom Skill</b> specific to your project (test-gen / N+1 detector / validator).</li>
+        <li>Build <b>one custom slash command</b> your team would use weekly.</li>
+        <li>Install <b>Graphify + code-review-graph</b> on a real repo; use on your next PR review.</li>
+        <li><b>Document your Skill / Plugin / MCP choices</b> in CLAUDE.md.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>DDoS &amp; RavTech</b> · Agentic Engineering — Session 3 Quick Reference</span><span>Page 4 of 4</span></div>
+</div>
+
+</body>
+</html>
