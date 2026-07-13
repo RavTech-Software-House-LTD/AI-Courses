@@ -266,6 +266,67 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
 
+/* ===== MCP loop animation (slide 4) — paint/layout-only, gated on .slide.active.
+   Animate top/background/border-color/box-shadow ONLY — never transform/opacity/filter: a continuously
+   composited layer under the scaled #stage rasterizes at 1x then upscales, blurring the slide (see S2 deck).
+   One 13s cycle = one full agentic loop. The packet rides a single center rail and hides behind the solid
+   actor cards (z-index 1 under z-index 2) during holds — the reasoning happens on Anthropic's servers,
+   Claude Code only brokers, the MCP server only executes. Chips 1–6 are the actual protocol messages;
+   their animation-delay equals each beat's start (beat i × 13s) so everything stays in sync per cycle. ===== */
+.anim-mcpflow{position:relative;height:362px}
+.anim-mcpflow .lane{position:absolute;left:50%;margin-left:-1px;width:0;border-left:2px dashed #c2d3e6;z-index:0}
+.anim-mcpflow .wire{position:absolute;right:2px;z-index:0;font-size:10px;color:var(--text-muted)}
+.anim-mcpflow .pkt{position:absolute;left:50%;margin-left:-7px;top:175px;width:14px;height:14px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45);z-index:1}
+.anim-mcpflow .node{position:absolute;left:0;right:0;z-index:2;border-radius:var(--r-sm)}
+.anim-mcpflow .flow-anthropic{top:0;height:54px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;box-shadow:var(--sh-md)}
+.anim-mcpflow .flow-anthropic .t{font-weight:800;font-size:16.5px;line-height:1.15}
+.anim-mcpflow .flow-anthropic .s{font-size:11.5px;color:#9fc6e8;line-height:1.2}
+.anim-mcpflow .think{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.4px;padding:5px 11px;border-radius:20px;background:rgba(0,200,255,.12);color:#7fd9ff;flex:none}
+.anim-mcpflow .flow-cc{top:150px;height:64px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:17.5px;box-shadow:var(--sh-md)}
+.anim-mcpflow .flow-cc .hosttag{font-weight:500;font-size:13px;color:#cfeaff}
+.anim-mcpflow .flow-cc .cchip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.anim-mcpflow .flow-srvs{position:absolute;left:0;right:0;top:298px;height:64px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;z-index:2}
+.anim-mcpflow .chip{position:absolute;z-index:3;font-size:10.5px;line-height:1;padding:5px 9px;border-radius:20px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-soft);white-space:nowrap;box-shadow:var(--sh-sm)}
+.anim-mcpflow .chip b{font-weight:800}
+/* the packet: up to the model (cyan = Claude API traffic), back down, down to the MCP server
+   (orange = JSON-RPC traffic), back up to the model, answer down. Color morphs happen while
+   hidden behind the Claude Code card. 100% state == 0% state so the loop wraps seamlessly. */
+@keyframes mcpdot{
+  0%,3%{top:175px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+  13%,22%{top:27px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+  31%{top:175px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+  34%{top:175px;background:var(--accent);box-shadow:0 0 12px 3px rgba(255,122,0,.45)}
+  43%,50%{top:323px;background:var(--accent);box-shadow:0 0 12px 3px rgba(255,122,0,.45)}
+  59%{top:175px;background:var(--accent);box-shadow:0 0 12px 3px rgba(255,122,0,.45)}
+  62%{top:175px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+  71%,82%{top:27px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+  91%,100%{top:175px;background:var(--cyan);box-shadow:0 0 12px 3px rgba(0,200,255,.45)}
+}
+/* message chips light while their hop plays (lit window 2–10% ≈ one 1.2s hop; cyan = API, orange = MCP) */
+@keyframes mcpchipc{
+  0%,1%,11%,100%{background:var(--surface);border-color:var(--border);color:var(--text-soft);box-shadow:var(--sh-sm)}
+  3%,9%{background:var(--cyan);border-color:var(--cyan);color:#06243f;box-shadow:0 4px 14px rgba(0,200,255,.4)}}
+@keyframes mcpchipo{
+  0%,1%,11%,100%{background:var(--surface);border-color:var(--border);color:var(--text-soft);box-shadow:var(--sh-sm)}
+  3%,9%{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(255,122,0,.4)}}
+/* Anthropic card + "reasoning" badge pulse twice: after msg 1 (13–22%) and after msg 5 (71–82%) */
+@keyframes mcpthink{0%,11%,24%,69%,84%,100%{background:var(--navy)}15%,20%,73%,80%{background:var(--blue)}}
+@keyframes mcpbadge{0%,11%,24%,69%,84%,100%{background:rgba(0,200,255,.12);color:#7fd9ff}15%,20%,73%,80%{background:var(--cyan);color:#06243f}}
+/* the targeted MCP server glows while it executes tools/call (43–50%) */
+@keyframes mcptarget{0%,41%,52%,100%{background:var(--surface)}44%,49%{background:#ffe3cc}}
+.slide.active .anim-mcpflow .pkt{animation:mcpdot 13s ease-in-out infinite}
+.slide.active .anim-mcpflow .flow-anthropic{animation:mcpthink 13s linear infinite}
+.slide.active .anim-mcpflow .think{animation:mcpbadge 13s linear infinite}
+.slide.active .anim-mcpflow .mcp-target{animation:mcptarget 13s linear infinite}
+.slide.active .anim-mcpflow .c1{animation:mcpchipc 13s linear infinite .39s}
+.slide.active .anim-mcpflow .c2{animation:mcpchipc 13s linear infinite 2.86s}
+.slide.active .anim-mcpflow .c3{animation:mcpchipo 13s linear infinite 4.42s}
+.slide.active .anim-mcpflow .c4{animation:mcpchipo 13s linear infinite 6.5s}
+.slide.active .anim-mcpflow .c5{animation:mcpchipc 13s linear infinite 8.06s}
+.slide.active .anim-mcpflow .c6{animation:mcpchipc 13s linear infinite 10.66s}
+
 /* ===== i18n — EN/HE toggle (pattern: course/syllabus/RavTech-8-Levels-Overview.html) ===== */
 .t-he{display:none!important}                       /* !important: #ovLegend span (id selector) would otherwise force both languages visible */
 body.he-mode .t-en{display:none!important}
@@ -285,6 +346,9 @@ body.he-mode .t-he{display:inline!important}
 .term,.doc,.cwin,.cwin-field{direction:ltr}
 /* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
 [dir="rtl"] [class*="anim-"],[dir="rtl"] [class*="lit-"],[dir="rtl"] .s-body > *:has([class*="anim-"],[class*="lit-"]){direction:ltr}
+/* MCP loop slide: the :has() pin above keeps its .cols LTR so the diagram stays left — re-flip the
+   prose column so the before/after cards keep RTL text (same re-flip idiom as .s-foot>span above) */
+[dir="rtl"] .mcpflow-prose{direction:rtl}
 </style>
 </head>
 <body>
@@ -360,18 +424,30 @@ body.he-mode .t-he{display:inline!important}
       <h2 class="s-title"><span class="t-en">The big picture</span><span class="t-he">התמונה הגדולה</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center">
-          <div>
-            <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
-              <div class="card" style="background:var(--grad);border:0;color:#fff;text-align:center;padding:14px 20px;width:100%"><div style="font-weight:800;font-size:18px">Claude Code <span style="font-weight:500;color:#cfeaff">(MCP client)</span></div></div>
-              <div class="mono" style="font-size:11.5px;color:var(--text-muted)">▲  JSON-RPC · stdio · HTTP · WebSocket  ▼</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%">
-                <div class="srv b" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">GitHub</div><div class="ds" style="font-size:11px">MCP server</div></div>
-                <div class="srv g" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">Slack</div><div class="ds" style="font-size:11px">MCP server</div></div>
-                <div class="srv o" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">Postgres</div><div class="ds" style="font-size:11px">MCP server</div></div>
-              </div>
+          <div class="anim-mcpflow">
+            <div class="node flow-anthropic">
+              <div><div class="t">Anthropic servers</div><div class="s">Claude API — the model reasons here</div></div>
+              <span class="think">🧠 reasoning</span>
+            </div>
+            <div class="lane" style="top:54px;height:96px"></div>
+            <div class="lane" style="top:214px;height:84px"></div>
+            <div class="wire mono" style="top:92px">HTTPS · Claude API</div>
+            <div class="wire mono" style="top:243px">JSON-RPC · stdio / HTTP</div>
+            <div class="pkt"></div>
+            <div class="chip mono c1" style="top:70px;right:calc(50% + 16px)"><b>1</b> prompt + tool defs ▲</div>
+            <div class="chip mono c5" style="top:110px;right:calc(50% + 16px)"><b>5</b> tool_result ▲</div>
+            <div class="chip mono c2" style="top:70px;left:calc(50% + 16px)">▼ <b>2</b> tool_use</div>
+            <div class="chip mono c6" style="top:110px;left:calc(50% + 16px)">▼ <b>6</b> answer</div>
+            <div class="chip mono c4" style="top:245px;right:calc(50% + 16px)"><b>4</b> result ▲</div>
+            <div class="chip mono c3" style="top:245px;left:calc(50% + 16px)">▼ <b>3</b> tools/call</div>
+            <div class="node flow-cc">Claude Code <span class="hosttag">(MCP host)</span><span class="cchip mono">MCP client</span></div>
+            <div class="flow-srvs">
+              <div class="srv b" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">GitHub</div><div class="ds" style="font-size:11px">MCP server</div></div>
+              <div class="srv g mcp-target" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">Slack</div><div class="ds" style="font-size:11px">MCP server</div></div>
+              <div class="srv o" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">Postgres</div><div class="ds" style="font-size:11px">MCP server</div></div>
             </div>
           </div>
-          <div>
+          <div class="mcpflow-prose">
             <div class="card fragment" style="margin-bottom:12px"><div class="h"><span class="t-en">🔴 Before MCP</span><span class="t-he">🔴 לפני MCP</span></div><p><span class="t-en">Every agent wrote <b>custom integrations</b> to every tool — <b class="mono">O(N×M)</b> connectors to build and maintain.</span><span class="t-he">כל אג'נט כתב <b>אינטגרציות ייעודיות</b> לכל כלי — <b class="mono">O(N×M)</b> מחברים לבנות ולתחזק.</span></p></div>
             <div class="card fragment" style="border-color:var(--cyan)"><div class="h"><span class="t-en">🟢 With MCP</span><span class="t-he">🟢 עם MCP</span></div><p><span class="t-en">One protocol, many backends — <b class="mono">O(N+M)</b>. One client speaks to many servers, each exposing typed, schema-validated tools.</span><span class="t-he">פרוטוקול אחד, הרבה backends — <b class="mono">O(N+M)</b>. client אחד מדבר עם הרבה שרתים, שכל אחד חושף כלים מטופסים ומאומתי-סכמה.</span></p></div>
           </div>
@@ -379,7 +455,7 @@ body.he-mode .t-he{display:inline!important}
         <div class="callout" style="margin-top:18px"><span class="t-en">Open standard from <b>Anthropic (Nov 2024)</b>. The analogy: MCP is to tools what <b>LSP</b> is to editors — one protocol, many language backends.</span><span class="t-he">תקן פתוח של <b>Anthropic (נובמבר 2024)</b>. האנלוגיה: MCP הוא לכלים מה ש‑<b>LSP</b> הוא לעורכים — פרוטוקול אחד, הרבה backends של שפות.</span></div>
       </div>
       <div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><span class="t-en"><b>Session 3</b> · MCP</span><span class="t-he"><b>מפגש 3</b> · MCP</span></span></div>
-      <div class="notes-src">MCP — Model Context Protocol. הבעיה שהוא פותר: לפני MCP, כל אג'נט היה צריך לכתוב אינטגרציה ייעודית לכל כלי — <b>O(N×M)</b> מחברים. עם MCP: פרוטוקול אחד, הרבה שרתים — <b>O(N+M)</b>. <b>Claude Code הוא ה-client</b>; כל שירות חושף <b>MCP server</b> עם כלים מטופסים. אנלוגיה שעוזרת: כמו ש-<b>LSP</b> נתן פרוטוקול אחד לכל שפות התכנות ב-IDE, MCP נותן פרוטוקול אחד לכל הכלים. תקן פתוח של Anthropic מנובמבר 2024.</div>
+      <div class="notes-src">MCP — Model Context Protocol. הבעיה שהוא פותר: לפני MCP, כל אג'נט היה צריך לכתוב אינטגרציה ייעודית לכל כלי — <b>O(N×M)</b> מחברים. עם MCP: פרוטוקול אחד, הרבה שרתים — <b>O(N+M)</b>. <b>Claude Code הוא ה-client</b>; כל שירות חושף <b>MCP server</b> עם כלים מטופסים. אנלוגיה שעוזרת: כמו ש-<b>LSP</b> נתן פרוטוקול אחד לכל שפות התכנות ב-IDE, MCP נותן פרוטוקול אחד לכל הכלים. תקן פתוח של Anthropic מנובמבר 2024. <b>האנימציה</b> מראה את הלולאה המלאה — וזו הנקודה החשובה: <b>ההיגיון קורה בשרתי Anthropic, לא במחשב שלכם</b>. Claude Code שולח prompt + הגדרות כלים ל-API (1), המודל חושב ומחזיר tool_use (2), ה-MCP client מריץ tools/call מול השרת (3), התוצאה חוזרת (4), נשלחת שוב למודל (5), והמודל מנסח את התשובה (6). שרת ה-MCP אף פעם לא מדבר עם המודל ישירות — Claude Code מתווך הכל.</div>
     </section>
 
     <!-- 5 · THE TRANSPORTS -->
