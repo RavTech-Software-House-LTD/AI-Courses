@@ -46,7 +46,7 @@ Every **content slide** shows a **topic stepper** across the very top: **all** o
 <div class="s-head"><span class="s-kicker">Claude Code</span></div>
 <h2 class="s-title">Installation</h2>
 …
-<div class="s-foot"><span>DDoS & RavTech · Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
+<div class="s-foot"><span>Agentic Engineering</span><span><b>Session 1</b> · Claude Code</span></div>
 ```
 
 ## Bilingual decks (EN/HE toggle)
