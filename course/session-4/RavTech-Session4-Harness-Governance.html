@@ -218,6 +218,29 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   #progress,#counter,.hud,#notes,#overview{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
+
+/* ===== i18n — EN/HE toggle (pattern: sessions 1–3) ===== */
+.t-he{display:none!important}                       /* !important: #ovLegend span (id selector) would otherwise force both languages visible */
+body.he-mode .t-en{display:none!important}
+body.he-mode .t-he{display:inline!important}
+[dir="rtl"] code,[dir="rtl"] .mono{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] #ovHead{direction:ltr}
+/* presenter chrome keeps its LTR button order in Hebrew (lang · Notes · Overview · Full) */
+[dir="rtl"] .hud{direction:ltr}
+/* slide counter always reads current / total (LTR), never inverted */
+[dir="rtl"] #counter{direction:ltr}
+/* footer keeps brand bottom-left, Session·Topic bottom-right — flex would otherwise swap sides in RTL */
+[dir="rtl"] .s-foot{direction:ltr}
+[dir="rtl"] .s-foot>span{direction:rtl}
+/* stat values (numbers + units) read LTR so bidi doesn't reorder them */
+[dir="rtl"] .stat .big{direction:ltr;unicode-bidi:isolate}
+/* code / terminal panels never mirror */
+.code,.codebar{direction:ltr}
+/* flow diagrams: node order stays L→R (matches the → arrows); each card/node re-flips its text to RTL */
+[dir="rtl"] .flow{direction:ltr}
+[dir="rtl"] .flow .card,[dir="rtl"] .flow .node{direction:rtl}
+/* animations ALWAYS stay LTR (never mirror in RTL) — see .claude/rules/bilingual-rtl.md */
+[dir="rtl"] [class*="anim-"],[dir="rtl"] [class*="lit-"],[dir="rtl"] .s-body > *:has([class*="anim-"],[class*="lit-"]){direction:ltr}
 </style>
 </head>
 <body>
@@ -232,13 +255,13 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
         <g fill="#00c8ff"><circle cx="120" cy="140" r="5"/><circle cx="360" cy="250" r="7"/><circle cx="640" cy="180" r="6"/><circle cx="900" cy="340" r="8"/><circle cx="1140" cy="240" r="5"/><circle cx="300" cy="460" r="5"/><circle cx="740" cy="440" r="5"/></g>
       </svg>
       <div class="s-body" style="position:relative">
-        <span class="pill">Agentic Engineering Course</span>
+        <span class="pill"><span class="t-en">Agentic Engineering Course</span><span class="t-he">קורס הנדסה אג׳נטית</span></span>
         <h1 style="font-size:60px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin:26px 0 18px;max-width:20ch">
-          Harness Engineering &amp; <span class="grad-txt">Production Governance</span></h1>
+          <span class="t-en">Harness Engineering &amp; <span class="grad-txt">Production Governance</span></span><span class="t-he">הנדסת רתמה ו<span class="grad-txt">ממשל ייצור</span></span></h1>
         <p style="font-size:23px;color:#c7d6ea;font-weight:300;max-width:62ch">
-          Session 4 of 5 · Level 6 — letting the agent run · Hooks · Permissions · Cost</p>
+          <span class="t-en">Session 4 of 5 · Level 6 — letting the agent run · Hooks · Permissions · Cost</span><span class="t-he">מפגש 4 מתוך 5 · רמה 6 — נותנים לאג'נט לרוץ · Hooks · הרשאות · עלות</span></p>
         <div style="margin-top:38px;display:flex;gap:26px;font-size:16px;color:#9fb4d2">
-          <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
+          <span><span class="t-en">👤 Developer Track</span><span class="t-he">👤 מסלול מפתחים</span></span><span><span class="t-en">🎙 Netanel Elbaz</span><span class="t-he">🎙 נתנאל אלבז</span></span>
         </div>
       </div>
       <div class="notes-src">ברוכים הבאים ל<b>מפגש 4</b> — הנדסת רתמה וממשל בייצור, רמה 6 במודל הבגרות. בשלושת המפגשים הראשונים <b>אפשרנו לאג'נט</b> לחשוב ולפעול. היום שואלים את השאלה החסרה: <b>איך נותנים לו לרוץ בלי פיקוח?</b> התשובה — <b>רתמת בטיחות</b>: hooks, מצבי הרשאה, ביקורת ועלות. 120 דקות, עם דמו חי של בניית הרתמה מקצה לקצה.</div>
@@ -246,203 +269,203 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 
     <!-- ════════ 2 · RECAP ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Intro</span></div>
-      <h2 class="s-title">Where we left off</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Intro</span><span class="t-he">מבוא</span></span></div>
+      <h2 class="s-title"><span class="t-en">Where we left off</span><span class="t-he">איפה עצרנו</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .95fr;gap:34px;align-items:center">
           <div>
-            <p style="font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px">Sessions 1–3 · we enabled the agent</p>
+            <p style="font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px"><span class="t-en">Sessions 1–3 · we enabled the agent</span><span class="t-he">מפגשים <span style="direction:ltr;unicode-bidi:isolate">1–3</span> · אפשרנו לאג'נט</span></p>
             <div class="cols" style="gap:12px">
-              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">🧠</span><div><div class="h" style="font-size:17px;margin:0 0 2px">Context, plans &amp; specs</div><p style="font-size:14.5px">so it can <b>think</b> well before it acts</p></div></div>
-              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">🛠</span><div><div class="h" style="font-size:17px;margin:0 0 2px">Tools · MCP · Skills · Plugins</div><p style="font-size:14.5px">so it can <b>act</b> in the real world</p></div></div>
-              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">📈</span><div><div class="h" style="font-size:17px;margin:0 0 2px">Compounding engineering</div><p style="font-size:14.5px">so it <b>improves</b> over time</p></div></div>
+              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">🧠</span><div><div class="h" style="font-size:17px;margin:0 0 2px"><span class="t-en">Prompt engineering, context, plans &amp; specs</span><span class="t-he">הנדסת פרומפטים, הקשר, תוכניות ומפרטים</span></div><p style="font-size:14.5px"><span class="t-en">so it can <b>think</b> well before it acts</span><span class="t-he">כדי שיוכל <b>לחשוב</b> היטב לפני שהוא פועל</span></p></div></div>
+              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">📈</span><div><div class="h" style="font-size:17px;margin:0 0 2px"><span class="t-en">Compounding engineering</span><span class="t-he">הנדסה מצטברת</span></div><p style="font-size:14.5px"><span class="t-en">so it <b>improves</b> over time</span><span class="t-he">כדי שי<b>שתפר</b> עם הזמן</span></p></div></div>
+              <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:26px">🛠</span><div><div class="h" style="font-size:17px;margin:0 0 2px"><span class="t-en">Tools · MCP · Skills · Plugins</span><span class="t-he">כלים · MCP · Skills · Plugins</span></div><p style="font-size:14.5px"><span class="t-en">so it can <b>act</b> in the real world</span><span class="t-he">כדי שיוכל <b>לפעול</b> בעולם האמיתי</span></p></div></div>
             </div>
           </div>
           <div class="fragment" style="background:var(--navy);border-radius:18px;padding:26px 26px;color:#fff;box-shadow:var(--sh-lg)">
-            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)">The missing piece</p>
-            <p style="font-size:25px;font-weight:800;line-height:1.3;margin-top:12px">How do we let it run <span class="grad-txt">without supervision?</span></p>
-            <p style="font-size:15.5px;color:#bcd0e8;margin-top:14px;line-height:1.5">Today: the <b style="color:#fff">safety harness</b> that makes autonomy possible.</p>
+            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)"><span class="t-en">The missing piece</span><span class="t-he">החלק החסר</span></p>
+            <p style="font-size:25px;font-weight:800;line-height:1.3;margin-top:12px"><span class="t-en">How do we let it run <span class="grad-txt">without supervision?</span></span><span class="t-he">איך נותנים לו לרוץ <span class="grad-txt">בלי פיקוח?</span></span></p>
+            <p style="font-size:15.5px;color:#bcd0e8;margin-top:14px;line-height:1.5"><span class="t-en">Today: the <b style="color:#fff">safety harness</b> that makes autonomy possible.</span><span class="t-he">היום: <b style="color:#fff">רתמת הבטיחות</b> שהופכת אוטונומיה לאפשרית.</span></p>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Intro</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Intro</span><span class="t-he"><b>מפגש 4</b> · מבוא</span></span></div>
       <div class="notes-src">מזכירים איפה עצרנו. במפגשים 1–3 נתנו לאג'נט את היכולת <b>לחשוב</b> (הקשר, תוכניות, מפרטים), <b>לפעול</b> (כלים, MCP, Skills, פלאגינים), ו<b>להשתפר</b> (הנדסה מצטברת). מה שחסר: <b>איך נותנים לו לרוץ בלי שנעמוד מעליו?</b> זו המשימה של היום — לבנות את רתמת הבטיחות שהופכת אוטונומיה לאפשרית ובטוחה.</div>
     </section>
 
     <!-- ════════ 3 · AGENDA ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Intro</span></div>
-      <h2 class="s-title">Today's agenda</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Intro</span><span class="t-he">מבוא</span></span></div>
+      <h2 class="s-title"><span class="t-en">Today's agenda</span><span class="t-he">סדר היום</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:13px 30px;margin-top:6px">
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">1</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Backpressure philosophy</div><p style="font-size:14.5px">Constraints over checklists</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span class="num">2</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Hooks lifecycle</div><p style="font-size:14.5px">The core mechanism — every hook event</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">3</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Permission modes</div><p style="font-size:14.5px">Ask · Auto · Plan</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">4</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Auto Mode</div><p style="font-size:14.5px">The classifier-based safety layer</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">5</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Production governance</div><p style="font-size:14.5px"><code>/code-review</code> · <code>/security-review</code> · audit</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">6</span><div><div class="h" style="margin:3px 0 2px;font-size:18px">Cost management</div><p style="font-size:14.5px">Budgets · multi-model · caching</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">1</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Backpressure philosophy</span><span class="t-he">פילוסופיית Backpressure</span></div><p style="font-size:14.5px"><span class="t-en">Constraints over checklists</span><span class="t-he">אילוצים על פני צ'קליסטים</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span class="num">2</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Hooks lifecycle</span><span class="t-he">מחזור החיים של Hooks</span></div><p style="font-size:14.5px"><span class="t-en">The core mechanism — every hook event</span><span class="t-he">המנגנון המרכזי — כל אירוע hook</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">3</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Permission modes</span><span class="t-he">מצבי הרשאה</span></div><p style="font-size:14.5px"><span class="t-en">Ask · Auto · Plan</span><span class="t-he">Ask · Auto · Plan</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">4</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Auto Mode</span><span class="t-he">Auto Mode</span></div><p style="font-size:14.5px"><span class="t-en">The classifier-based safety layer</span><span class="t-he">שכבת הבטיחות מבוססת-המסווג</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">5</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Production governance</span><span class="t-he">ממשל ייצור</span></div><p style="font-size:14.5px"><code>/code-review</code> · <code>/security-review</code> · <span class="t-en">audit</span><span class="t-he">ביקורת</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span class="num">6</span><div><div class="h" style="margin:3px 0 2px;font-size:18px"><span class="t-en">Cost management</span><span class="t-he">ניהול עלות</span></div><p style="font-size:14.5px"><span class="t-en">Budgets · multi-model · caching</span><span class="t-he">תקציבים · ריבוי-מודלים · caching</span></p></div></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Intro</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Intro</span><span class="t-he"><b>מפגש 4</b> · מבוא</span></span></div>
       <div class="notes-src">ששת הנושאים. הלב של המפגש הוא <b>נושא 2 — Hooks</b>, המנגנון שבו אוכפים כל מדיניות. נתחיל מהפילוסופיה (backpressure — לחץ-חוזר), נצלול ל-hooks, נעבור למצבי הרשאה ול-Auto Mode, ואז לממשל ייצור (code-review, security-review, audit) ולניהול עלות. בסוף — דמו חי של בניית הרתמה כולה.</div>
     </section>
 
     <!-- ════════ 4 · WHAT IS A HARNESS ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Backpressure</span></div>
-      <h2 class="s-title">What is a “harness”?</h2>
+      <h2 class="s-title"><span class="t-en">What is a “harness”?</span><span class="t-he">מהי “רתמה”?</span></h2>
       <div class="s-body">
         <div style="border-left:5px solid var(--cyan);padding:6px 0 6px 26px;margin:2px 0 24px">
-          <p style="font-size:27px;font-weight:600;color:var(--navy);line-height:1.35">A harness doesn't prevent movement — it prevents <em>fatal</em> movement.</p>
+          <p style="font-size:27px;font-weight:600;color:var(--navy);line-height:1.35"><span class="t-en">A harness doesn't prevent movement — it prevents <em>fatal</em> movement.</span><span class="t-he">רתמה לא מונעת תנועה — היא מונעת תנועה <em>קטלנית</em>.</span></p>
         </div>
-        <p class="lead" style="font-size:17px;margin-bottom:22px">The harness = the set of <b>constraints around an agent</b> that stop a catastrophic failure. Borrowed from rock climbing: without one you climb timidly — or you fall.</p>
-        <p style="font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px">The harness components</p>
+        <p class="lead" style="font-size:17px;margin-bottom:22px"><span class="t-en">The harness = the set of <b>constraints around an agent</b> that stop a catastrophic failure. Borrowed from rock climbing: without one you climb timidly — or you fall.</span><span class="t-he">הרתמה = אוסף ה<b>אילוצים סביב האג'נט</b> שמונעים כשל קטסטרופלי. מושאל מטיפוס הרים: בלעדיה מטפסים בפחד — או נופלים.</span></p>
+        <p style="font-size:14px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px"><span class="t-en">The harness components</span><span class="t-he">רכיבי הרתמה</span></p>
         <div style="display:flex;gap:11px;flex-wrap:nowrap">
           <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🪝</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Hooks</div></div>
-          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">✅</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Tests</div></div>
-          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🔤</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Types</div></div>
+          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">✅</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px"><span class="t-en">Tests</span><span class="t-he">טסטים</span></div></div>
+          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🔤</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px"><span class="t-en">Types</span><span class="t-he">טיפוסים</span></div></div>
           <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🧹</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Linters</div></div>
-          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🔐</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Permissions</div></div>
-          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">📜</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px">Audit logs</div></div>
+          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">🔐</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px"><span class="t-en">Permissions</span><span class="t-he">הרשאות</span></div></div>
+          <div class="card fragment" style="flex:1;text-align:center;padding:16px 8px"><div style="font-size:24px">📜</div><div class="h" style="justify-content:center;font-size:15px;margin-top:5px"><span class="t-en">Audit logs</span><span class="t-he">לוגי ביקורת</span></div></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Backpressure</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
       <div class="notes-src">המטאפורה מדויקת. רתמה בטיפוס הרים לא מונעת ממך לזוז — היא מונעת <b>נפילה קטלנית</b>. בלי רתמה מטפסים בפחד או נופלים; עם רתמה מטפסים בביטחון. הרתמה של האג'נט = אוסף האילוצים שמונעים כשל קטסטרופלי: hooks, טסטים, טיפוסים, linters, מצבי הרשאה ולוגי ביקורת. <b>הרתמה היא מה שהופך את Auto Mode לאפשרי.</b></div>
     </section>
 
     <!-- ════════ 5 · BACKPRESSURE CONCEPT ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Backpressure</span></div>
-      <h2 class="s-title">Backpressure — the concept</h2>
+      <h2 class="s-title"><span class="t-en">Backpressure — the concept</span><span class="t-he">Backpressure — המושג</span></h2>
       <div class="s-body">
-        <p class="lead" style="font-size:19px;margin-bottom:24px"><b>Backpressure:</b> a signal from <em>downstream</em> that constrains <em>upstream</em> behavior.</p>
+        <p class="lead" style="font-size:19px;margin-bottom:24px"><span class="t-en"><b>Backpressure:</b> a signal from <em>downstream</em> that constrains <em>upstream</em> behavior.</span><span class="t-he"><b>Backpressure:</b> אות מ<em>למטה בזרימה</em> שמגביל את ההתנהגות <em>למעלה</em>.</span></p>
         <div class="flow" style="margin-bottom:22px">
-          <div class="card fragment" style="flex:1;background:#eaf6ff;border-color:var(--cyan);text-align:center;padding:18px 16px"><div style="font-size:26px">🤖</div><div class="h" style="justify-content:center;font-size:17px;margin-top:6px">Agent generates code</div></div>
-          <div class="fragment" style="align-self:center;text-align:center;font-size:12px;color:var(--text-muted);font-weight:700">generates →<br><span style="color:var(--accent)">← self-corrects</span></div>
-          <div class="card fragment" style="flex:1;background:#fff4ea;border-color:var(--accent);text-align:center;padding:18px 16px"><div style="font-size:26px">🧱</div><div class="h" style="justify-content:center;font-size:17px;margin-top:6px">Tests · Types · Linters</div><p style="font-size:13.5px">push back when generation is wrong</p></div>
+          <div class="card fragment" style="flex:1;background:#eaf6ff;border-color:var(--cyan);text-align:center;padding:18px 16px"><div style="font-size:26px">🤖</div><div class="h" style="justify-content:center;font-size:17px;margin-top:6px"><span class="t-en">Agent generates code</span><span class="t-he">האג'נט מייצר קוד</span></div></div>
+          <div class="fragment" style="align-self:center;text-align:center;font-size:12px;color:var(--text-muted);font-weight:700"><span class="t-en">generates →<br><span style="color:var(--accent)">← self-corrects</span></span><span class="t-he">מייצר →<br><span style="color:var(--accent)">← מתקן את עצמו</span></span></div>
+          <div class="card fragment" style="flex:1;background:#fff4ea;border-color:var(--accent);text-align:center;padding:18px 16px"><div style="font-size:26px">🧱</div><div class="h" style="justify-content:center;font-size:17px;margin-top:6px">Tests · Types · Linters</div><p style="font-size:13.5px"><span class="t-en">push back when generation is wrong</span><span class="t-he">דוחפים חזרה כשהייצור שגוי</span></p></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:14px">
-          <div class="card fragment"><p style="font-size:15px">The agent <b>generates</b> — the backpressure systems <b>push back</b> when it's wrong.</p></div>
-          <div class="card fragment"><p style="font-size:15px">It <b>self-corrects</b> until the backpressure clears — <b>no human in the inner loop.</b></p></div>
-          <div class="card fragment" style="border-color:#bce6ff;background:#f4fbff"><p style="font-size:15px">Systems <b>with</b> backpressure scale; without it, they crash. Same principle here.</p></div>
+          <div class="card fragment"><p style="font-size:15px"><span class="t-en">The agent <b>generates</b> — the backpressure systems <b>push back</b> when it's wrong.</span><span class="t-he">האג'נט <b>מייצר</b> — ומערכות ה-backpressure <b>דוחפות חזרה</b> כשהוא טועה.</span></p></div>
+          <div class="card fragment"><p style="font-size:15px"><span class="t-en">It <b>self-corrects</b> until the backpressure clears — <b>no human in the inner loop.</b></span><span class="t-he">הוא <b>מתקן את עצמו</b> עד שהלחץ נעלם — <b>בלי אדם בלולאה הפנימית.</b></span></p></div>
+          <div class="card fragment" style="border-color:#bce6ff;background:#f4fbff"><p style="font-size:15px"><span class="t-en">Systems <b>with</b> backpressure scale; without it, they crash. Same principle here.</span><span class="t-he">מערכות <b>עם</b> backpressure מתרחבות; בלעדיו הן קורסות. אותו עיקרון כאן.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Backpressure</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
       <div class="notes-src">מושג מהנדסת מערכות: <b>backpressure</b> = אות מ<b>למטה בזרימה</b> שמגביל את ההתנהגות <b>למעלה</b>. כאן: האג'נט מייצר קוד, וה<b>טסטים/טיפוסים/linters דוחפים חזרה</b> כשהוא טועה. הוא מתקן את עצמו עד שהלחץ נעלם — <b>בלי אדם בלולאה הפנימית</b>. המערכות הן השופט. מערכות עם backpressure מתרחבות; בלעדיו הן קורסות — בדיוק אותו עיקרון.</div>
     </section>
 
     <!-- ════════ 6 · CONSTRAINTS OVER CHECKLISTS ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Backpressure</span></div>
-      <h2 class="s-title">Constraints over checklists</h2>
+      <h2 class="s-title"><span class="t-en">Constraints over checklists</span><span class="t-he">אילוצים על פני צ'ק-ליסטים</span></h2>
       <div class="s-body">
         <div class="cmp" style="grid-template-columns:.8fr 1.1fr 1.1fr">
-          <div class="ch a" style="background:#3a4a63">Approach</div><div class="ch a">Example</div><div class="ch b">Outcome</div>
-          <div class="a-cell" style="font-weight:800;color:var(--navy)">Checklist</div><div class="a-cell">“Do A, then B, then C”</div><div class="b-cell" style="background:#fff0ee;color:var(--red)">Brittle — fails when a step needs adaptation</div>
-          <div class="a-cell" style="font-weight:800;color:var(--navy);border-bottom:0">Constraint</div><div class="a-cell" style="border-bottom:0">“Pass these tests”</div><div class="b-cell" style="border-bottom:0">Resilient — the agent adapts <em>how</em> to satisfy it</div>
+          <div class="ch a" style="background:#3a4a63"><span class="t-en">Approach</span><span class="t-he">גישה</span></div><div class="ch a"><span class="t-en">Example</span><span class="t-he">דוגמה</span></div><div class="ch b"><span class="t-en">Outcome</span><span class="t-he">תוצאה</span></div>
+          <div class="a-cell" style="font-weight:800;color:var(--navy)"><span class="t-en">Checklist</span><span class="t-he">צ'ק-ליסט</span></div><div class="a-cell"><span class="t-en">“Do A, then B, then C”</span><span class="t-he">“עשה A ואז B ואז C”</span></div><div class="b-cell" style="background:#fff0ee;color:var(--red)"><span class="t-en">Brittle — fails when a step needs adaptation</span><span class="t-he">שביר — נשבר כשצריך להסתגל</span></div>
+          <div class="a-cell" style="font-weight:800;color:var(--navy);border-bottom:0"><span class="t-en">Constraint</span><span class="t-he">אילוץ</span></div><div class="a-cell" style="border-bottom:0"><span class="t-en">“Pass these tests”</span><span class="t-he">“תעבור את הטסטים האלה”</span></div><div class="b-cell" style="border-bottom:0"><span class="t-en">Resilient — the agent adapts <em>how</em> to satisfy it</span><span class="t-he">עמיד — האג'נט מסתגל <em>איך</em> לספק זאת</span></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:22px">
-          <div class="card fragment"><p style="font-size:15.5px"><b>Checklists</b> assume you know the right <b>path.</b></p></div>
-          <div class="card fragment"><p style="font-size:15.5px"><b>Constraints</b> assume only the right <b>outcome.</b></p></div>
-          <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:15.5px;color:#fff">Modern AI hits <b>outcomes</b> better than it follows <b>paths.</b> So: define constraints.</p></div>
+          <div class="card fragment"><p style="font-size:15.5px"><span class="t-en"><b>Checklists</b> assume you know the right <b>path.</b></span><span class="t-he"><b>צ'ק-ליסטים</b> מניחים שאתם יודעים את <b>הדרך.</b></span></p></div>
+          <div class="card fragment"><p style="font-size:15.5px"><span class="t-en"><b>Constraints</b> assume only the right <b>outcome.</b></span><span class="t-he"><b>אילוצים</b> מניחים רק את <b>התוצאה.</b></span></p></div>
+          <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:15.5px;color:#fff"><span class="t-en">Modern AI hits <b>outcomes</b> better than it follows <b>paths.</b> So: define constraints.</span><span class="t-he">AI מודרני פוגע ב<b>תוצאות</b> טוב יותר מאשר עוקב אחר <b>דרכים.</b> לכן: הגדירו אילוצים.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Backpressure</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
       <div class="notes-src">השינוי הפילוסופי מאחורי רמה 6. אוטומציה ישנה = <b>צ'ק-ליסטים</b> (“עשה A ואז B ואז C”) — שביר, נשבר כשצריך להסתגל. אג'נטיקה = <b>אילוצים</b> (“תעבור את הטסטים האלה”) — עמיד, האג'נט מסתגל <b>איך</b> לספק. צ'ק-ליסט מניח שאתה יודע את הדרך; אילוץ מניח רק את התוצאה הנכונה. AI מודרני טוב יותר בפגיעה בתוצאות מאשר בעקיבה אחר דרכים — לכן: הגדירו אילוצים, לא צ'ק-ליסטים.</div>
     </section>
 
     <!-- ════════ 7 · TEST AS BACKPRESSURE ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Backpressure</span></div>
-      <h2 class="s-title">The test as backpressure</h2>
+      <h2 class="s-title"><span class="t-en">The test as backpressure</span><span class="t-he">הטסט כ-backpressure</span></h2>
       <div class="s-body">
         <div class="flow" style="margin-bottom:24px">
-          <div class="node fragment"><div class="t">Agent makes<br>a change</div></div>
+          <div class="node fragment"><div class="t"><span class="t-en">Agent makes<br>a change</span><span class="t-he">האג'נט מבצע<br>שינוי</span></div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment"><div class="t">Tests run</div></div>
+          <div class="node fragment"><div class="t"><span class="t-en">Tests run</span><span class="t-he">טסטים רצים</span></div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment" style="background:#fff0ee;border-color:var(--red)"><div class="t" style="color:var(--red)">Tests fail</div></div>
+          <div class="node fragment" style="background:#fff0ee;border-color:var(--red)"><div class="t" style="color:var(--red)"><span class="t-en">Tests fail</span><span class="t-he">טסטים נכשלים</span></div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment"><div class="t">Agent sees<br>the failure</div></div>
+          <div class="node fragment"><div class="t"><span class="t-en">Agent sees<br>the failure</span><span class="t-he">האג'נט רואה<br>את הכישלון</span></div></div>
           <div class="arr fragment" style="color:var(--accent)">↺</div>
-          <div class="node fragment" style="background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b">Agent<br>adjusts</div></div>
+          <div class="node fragment" style="background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b"><span class="t-en">Agent<br>adjusts</span><span class="t-he">האג'נט<br>מתקן</span></div></div>
         </div>
-        <p class="lead fragment" style="text-align:center;font-size:18px;margin-bottom:18px">The test is the <b>judge</b> — not the agent's own self-assessment.</p>
-        <div class="card fragment" style="border-left:4px solid var(--accent);max-width:none"><p style="font-size:16px"><b>Invest heavily in test coverage</b> — it's the agent's accountability. Tests scale better than human review: <b>thousands per session,</b> for free. A team that skimps on tests can't run agents unsupervised.</p></div>
+        <p class="lead fragment" style="text-align:center;font-size:18px;margin-bottom:18px"><span class="t-en">The test is the <b>judge</b> — not the agent's own self-assessment.</span><span class="t-he">הטסט הוא <b>השופט</b> — לא ההערכה-העצמית של האג'נט.</span></p>
+        <div class="card fragment" style="border-left:4px solid var(--accent);max-width:none"><p style="font-size:16px"><span class="t-en"><b>Invest heavily in test coverage</b> — it's the agent's accountability. Tests scale better than human review: <b>thousands per session,</b> for free. A team that skimps on tests can't run agents unsupervised.</span><span class="t-he"><b>השקיעו חזק בכיסוי טסטים</b> — זו האחריותיות של האג'נט. טסטים מתרחבים טוב יותר מביקורת אנושית: <b>אלפים בכל סשן,</b> בחינם. צוות שחוסך בטסטים לא יכול להריץ אג'נטים בלי פיקוח.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Backpressure</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
       <div class="notes-src">הלולאה הקונקרטית: האג'נט משנה → טסטים רצים → נכשלים → האג'נט <b>רואה</b> את הכישלון → מתקן. הטסט הוא <b>השופט</b>, לא ההערכה-העצמית של האג'נט. לכן להשקיע חזק בכיסוי טסטים — זו האחריותיות של האג'נט. טסטים מתרחבים טוב יותר מביקורת אנושית: <b>אלפים בכל סשן</b>. צוות שחוסך בטסטים לא יכול להריץ אג'נטים בלי פיקוח — ברמה 6 טסטים הם הרתמה, לא אופציה.</div>
     </section>
 
     <!-- ════════ 8 · TYPES & LINTERS ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Backpressure</span></div>
-      <h2 class="s-title">Types &amp; linters as backpressure</h2>
+      <h2 class="s-title"><span class="t-en">Types &amp; linters as backpressure</span><span class="t-he">טיפוסים ו-linters כ-backpressure</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
-          <div class="card fragment"><div class="h">🔤 Type checkers <code>mypy</code> · <code>tsc</code></div><p>Catch whole classes of error <b>before runtime</b> — machine-readable, so the agent uses the message to self-correct.</p></div>
-          <div class="card fragment"><div class="h">🧹 Linters <code>ruff</code> · <code>eslint</code></div><p>Catch style and bug patterns — <code>golangci-lint</code> and friends. Fast, deterministic feedback the agent can act on.</p></div>
+          <div class="card fragment"><div class="h"><span class="t-en">🔤 Type checkers <code>mypy</code> · <code>tsc</code></span><span class="t-he">🔤 בודקי-טיפוסים <code>mypy</code> · <code>tsc</code></span></div><p><span class="t-en">Catch whole classes of error <b>before runtime</b> — machine-readable, so the agent uses the message to self-correct.</span><span class="t-he">תופסים מחלקות שלמות של שגיאות <b>לפני זמן ריצה</b> — קריא-מכונה, כך שהאג'נט משתמש בהודעה כדי לתקן את עצמו.</span></p></div>
+          <div class="card fragment"><div class="h"><span class="t-en">🧹 Linters <code>ruff</code> · <code>eslint</code></span><span class="t-he">🧹 Linters <code>ruff</code> · <code>eslint</code></span></div><p><span class="t-en">Catch style and bug patterns — <code>golangci-lint</code> and friends. Fast, deterministic feedback the agent can act on.</span><span class="t-he">תופסים סגנון ותבניות באגים — <code>golangci-lint</code> וחברים. משוב מהיר ודטרמיניסטי שהאג'נט יכול לפעול לפיו.</span></p></div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--cyan);margin-bottom:12px"><p style="font-size:16px"><b>Wire them into pre-commit hooks</b> — the agent learns to satisfy them the same way it learns to pass tests. Machine-readable feedback is the whole trick.</p></div>
-        <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:16px;color:#fff"><b>Strict typing pays off triple in agentic workflows</b> — turn on <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. Every invariant you encode in the type system is one fewer thing the agent can get wrong.</p></div>
+        <div class="card fragment" style="border-left:4px solid var(--cyan);margin-bottom:12px"><p style="font-size:16px"><span class="t-en"><b>Wire them into pre-commit hooks</b> — the agent learns to satisfy them the same way it learns to pass tests. Machine-readable feedback is the whole trick.</span><span class="t-he"><b>חברו אותם ל-pre-commit hooks</b> — האג'נט לומד לספק אותם כמו שהוא לומד לעבור טסטים. משוב קריא-מכונה הוא כל הטריק.</span></p></div>
+        <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:16px;color:#fff"><span class="t-en"><b>Strict typing pays off triple in agentic workflows</b> — turn on <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. Every invariant you encode in the type system is one fewer thing the agent can get wrong.</span><span class="t-he"><b>טיפוסים קפדניים משתלמים פי-שלושה בזרימות אג'נטיות</b> — הפעילו <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. כל אינווריאנט שאתם מקודדים בטיפוסים = דבר אחד פחות שהאג'נט יכול לטעות בו.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Backpressure</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
       <div class="notes-src">טיפוסים ו-linters הם backpressure <b>קריא-מכונה</b>. בודקי-טיפוסים (mypy, tsc) תופסים שגיאות <b>לפני זמן ריצה</b>; linters (ruff, eslint, golangci-lint) תופסים באגים וסגנון. חברו אותם ל-<b>pre-commit hooks</b> — האג'נט לומד לספק אותם כמו שהוא לומד לעבור טסטים. טיפ מפתח: <b>טיפוסים קפדניים משתלמים פי-שלושה</b> בזרימות אג'נטיות — הפעילו mypy strict. כל אינווריאנט שאתם מקודדים בטיפוסים = דבר אחד פחות שהאג'נט יכול לטעות בו.</div>
     </section>
 
     <!-- ════════ 9 · WHAT IS A HOOK ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">What is a hook?</h2>
+      <h2 class="s-title"><span class="t-en">What is a hook?</span><span class="t-he">מה זה hook?</span></h2>
       <div class="s-body">
         <div style="border-left:5px solid var(--cyan);padding:6px 0 6px 26px;margin:2px 0 24px">
-          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4">A <b>hook</b> is a script that runs at a specific point in the agent's lifecycle. Hooks can <em>log · validate · transform · block · notify</em>.</p>
+          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4"><span class="t-en">A <b>hook</b> is a script that runs at a specific point in the agent's lifecycle. Hooks can <em>log · validate · transform · block · notify</em>.</span><span class="t-he"><b>hook</b> הוא סקריפט שרץ בנקודה מסוימת במחזור-החיים של האג'נט. hooks יכולים <em>לתעד · לאמת · להמיר · לחסום · להתריע</em>.</span></p>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="card fragment"><div class="tag" style="background:#e6f6ff;color:#0784a8;margin-bottom:8px">Session-level</div><p style="font-size:15px"><code>SessionStart</code> · <code>SessionEnd</code> — <b>once per session</b></p></div>
-          <div class="card fragment"><div class="tag" style="background:#fff4ea;color:#b45a00;margin-bottom:8px">Turn-level</div><p style="font-size:15px"><code>UserPromptSubmit</code> · <code>Stop</code> — <b>once per turn</b></p></div>
-          <div class="card fragment" style="border-color:#bce6ff;background:#f4fbff"><div class="tag" style="background:var(--cyan);color:#04293a;margin-bottom:8px">Tool-level</div><p style="font-size:15px"><code>PreToolUse</code> · <code>PostToolUse</code> — <b>once per tool call</b></p></div>
+          <div class="card fragment"><div class="tag" style="background:#e6f6ff;color:#0784a8;margin-bottom:8px"><span class="t-en">Session-level</span><span class="t-he">רמת-סשן</span></div><p style="font-size:15px"><span class="t-en"><code>SessionStart</code> · <code>SessionEnd</code> — <b>once per session</b></span><span class="t-he"><code>SessionStart</code> · <code>SessionEnd</code> — <b>פעם בסשן</b></span></p></div>
+          <div class="card fragment"><div class="tag" style="background:#fff4ea;color:#b45a00;margin-bottom:8px"><span class="t-en">Turn-level</span><span class="t-he">רמת-תור</span></div><p style="font-size:15px"><span class="t-en"><code>UserPromptSubmit</code> · <code>Stop</code> — <b>once per turn</b></span><span class="t-he"><code>UserPromptSubmit</code> · <code>Stop</code> — <b>פעם בתור</b></span></p></div>
+          <div class="card fragment" style="border-color:#bce6ff;background:#f4fbff"><div class="tag" style="background:var(--cyan);color:#04293a;margin-bottom:8px"><span class="t-en">Tool-level</span><span class="t-he">רמת-כלי</span></div><p style="font-size:15px"><span class="t-en"><code>PreToolUse</code> · <code>PostToolUse</code> — <b>once per tool call</b></span><span class="t-he"><code>PreToolUse</code> · <code>PostToolUse</code> — <b>פעם בכל קריאת כלי</b></span></p></div>
         </div>
-        <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:24px">Hooks are <b>THE</b> way to enforce policy. Anything you want to be <em>sure</em> of — hook it.</p>
+        <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:24px"><span class="t-en">Hooks are <b>THE</b> way to enforce policy. Anything you want to be <em>sure</em> of — hook it.</span><span class="t-he">hooks הם <b>הדרך</b> לאכוף מדיניות. כל דבר שאתם רוצים להיות <em>בטוחים</em> בו — תחברו אליו hook.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src"><b>Hook</b> = סקריפט שרץ בנקודה מסוימת במחזור-החיים של האג'נט. hooks יכולים לתעד, לאמת, להמיר, <b>לחסום</b> ולהתריע. שלוש קדנציות: <b>רמת-סשן</b> (SessionStart/End — פעם בסשן), <b>רמת-תור</b> (UserPromptSubmit/Stop — פעם בתור), ו<b>רמת-כלי</b> (PreToolUse/PostToolUse — פעם בכל קריאת כלי). הכלל: hooks הם <b>הדרך</b> לאכוף מדיניות. כל דבר שאתם רוצים להיות בטוחים בו — תחברו אליו hook.</div>
     </section>
 
     <!-- ════════ 10 · FULL LIFECYCLE (dark timeline) ════════ -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">The full lifecycle</h2>
+      <h2 class="s-title"><span class="t-en">The full lifecycle</span><span class="t-he">מחזור-החיים המלא</span></h2>
       <div class="s-body">
         <div class="hktl">
           <div class="hkband fragment">
-            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#7fd8ff;display:inline-block"></span>Session <span class="cad">fires once per session</span></div>
+            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#7fd8ff;display:inline-block"></span><span class="t-en">Session</span><span class="t-he">סשן</span> <span class="cad"><span class="t-en">fires once per session</span><span class="t-he">רץ פעם בסשן</span></span></div>
             <div class="hkrow">
-              <div class="hkev"><div class="nm">SessionStart</div><div class="ds">before any prompt — load context, validate tools, set policy</div></div>
-              <div class="hkev"><div class="nm">SessionEnd</div><div class="ds">once at the end — summary, save state, log cost</div></div>
+              <div class="hkev"><div class="nm">SessionStart</div><div class="ds"><span class="t-en">before any prompt — load context, validate tools, set policy</span><span class="t-he">לפני כל פרומפט — לטעון הקשר, לאמת כלים, להגדיר מדיניות</span></div></div>
+              <div class="hkev"><div class="nm">SessionEnd</div><div class="ds"><span class="t-en">once at the end — summary, save state, log cost</span><span class="t-he">פעם בסוף — סיכום, שמירת מצב, לוג עלות</span></div></div>
             </div>
           </div>
           <div class="hkband fragment">
-            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#ffb060;display:inline-block"></span>Turn <span class="cad">fires once per prompt/turn</span></div>
+            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#ffb060;display:inline-block"></span><span class="t-en">Turn</span><span class="t-he">תור</span> <span class="cad"><span class="t-en">fires once per prompt/turn</span><span class="t-he">רץ פעם בכל פרומפט/תור</span></span></div>
             <div class="hkrow">
-              <div class="hkev blk"><div class="nm">UserPromptSubmit</div><div class="ds">when the user submits a prompt</div><span class="bd">can block</span></div>
-              <div class="hkev"><div class="nm">Stop</div><div class="ds">when the turn ends normally</div></div>
-              <div class="hkev"><div class="nm">StopFailure</div><div class="ds">when the turn ends on an API error</div></div>
-              <div class="hkev"><div class="nm">SubagentStop</div><div class="ds">when a subagent finishes</div></div>
+              <div class="hkev blk"><div class="nm">UserPromptSubmit</div><div class="ds"><span class="t-en">when the user submits a prompt</span><span class="t-he">כשהמשתמש שולח פרומפט</span></div><span class="bd"><span class="t-en">can block</span><span class="t-he">יכול לחסום</span></span></div>
+              <div class="hkev"><div class="nm">Stop</div><div class="ds"><span class="t-en">when the turn ends normally</span><span class="t-he">כשהתור מסתיים רגיל</span></div></div>
+              <div class="hkev"><div class="nm">StopFailure</div><div class="ds"><span class="t-en">when the turn ends on an API error</span><span class="t-he">כשהתור מסתיים בשגיאת API</span></div></div>
+              <div class="hkev"><div class="nm">SubagentStop</div><div class="ds"><span class="t-en">when a subagent finishes</span><span class="t-he">כשסאב-אג'נט מסיים</span></div></div>
             </div>
           </div>
           <div class="hkband fragment">
-            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#54e0a0;display:inline-block"></span>Tool <span class="cad">fires once per tool call</span></div>
+            <div class="bl"><span style="width:8px;height:8px;border-radius:50%;background:#54e0a0;display:inline-block"></span><span class="t-en">Tool</span><span class="t-he">כלי</span> <span class="cad"><span class="t-en">fires once per tool call</span><span class="t-he">רץ פעם בכל קריאת כלי</span></span></div>
             <div class="hkrow">
-              <div class="hkev blk"><div class="nm">PreToolUse</div><div class="ds">before a tool call runs</div><span class="bd">can block</span></div>
-              <div class="hkev"><div class="nm">PostToolUse</div><div class="ds">after a tool call succeeds</div></div>
-              <div class="hkev" style="border-style:dashed;opacity:.9"><div class="nm">+ Notification · PreCompact</div><div class="ds">other cadences — alerts · before compaction</div></div>
+              <div class="hkev blk"><div class="nm">PreToolUse</div><div class="ds"><span class="t-en">before a tool call runs</span><span class="t-he">לפני שקריאת כלי רצה</span></div><span class="bd"><span class="t-en">can block</span><span class="t-he">יכול לחסום</span></span></div>
+              <div class="hkev"><div class="nm">PostToolUse</div><div class="ds"><span class="t-en">after a tool call succeeds</span><span class="t-he">אחרי שקריאת כלי מצליחה</span></div></div>
+              <div class="hkev" style="border-style:dashed;opacity:.9"><div class="nm">+ Notification · PreCompact</div><div class="ds"><span class="t-en">other cadences — alerts · before compaction</span><span class="t-he">קדנציות אחרות — התראות · לפני compaction</span></div></div>
             </div>
           </div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:16px">Blocking events (orange) can <b style="color:#ffcb8f">veto</b> — <code>PreToolUse</code> is the gate every governance harness leans on.</p>
+        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:16px"><span class="t-en">Blocking events (orange) can <b style="color:#ffcb8f">veto</b> — <code>PreToolUse</code> is the gate every governance harness leans on.</span><span class="t-he">אירועים חוסמים (בכתום) יכולים <b style="color:#ffcb8f">להטיל וטו</b> — <code>PreToolUse</code> הוא השער שכל רתמת-ממשל נשענת עליו.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">ציר-הזמן המלא, לפי קדנציה. <b>סשן</b>: SessionStart (לפני כל פרומפט) ו-SessionEnd. <b>תור</b>: UserPromptSubmit (יכול לחסום), Stop, StopFailure (על שגיאת API), SubagentStop. <b>כלי</b>: PreToolUse (היחיד שחוסם לפני הרצה), PostToolUse, Notification, PreCompact. יש עוד עשרות אירועים בתיעוד — אלה הליבה. הנקודה: האירועים ה<b>חוסמים</b> (בכתום) יכולים להטיל וטו; <code>PreToolUse</code> הוא השער שכל רתמת-ממשל נשענת עליו.</div>
     </section>
 
@@ -453,8 +476,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1.15fr;gap:26px;align-items:center">
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">▶ SessionStart</div><p>Fires once at the beginning, before any prompt. Load env context · validate tools · set the day's policy.</p></div>
-            <div class="card fragment"><div class="h" style="font-size:17px">■ SessionEnd</div><p>Fires once at the end (normal or kill). Send a summary · save state · log the session cost.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">▶ SessionStart</div><p><span class="t-en">Fires once at the beginning, before any prompt. Load env context · validate tools · set the day's policy.</span><span class="t-he">רץ פעם אחת בהתחלה, לפני כל פרומפט. לטעון הקשר סביבה · לאמת כלים · להגדיר את מדיניות היום.</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:17px">■ SessionEnd</div><p><span class="t-en">Fires once at the end (normal or kill). Send a summary · save state · log the session cost.</span><span class="t-he">רץ פעם בסוף (רגיל או kill). לשלוח סיכום · לשמור מצב · לתעד את עלות הסשן.</span></p></div>
           </div>
           <div class="fragment">
             <div class="codebar"><span class="dot"></span><span class="dot" style="background:#3a5a80"></span><span class="dot" style="background:#4a6a90"></span><span class="nm">.claude/hooks/session-start.sh</span></div>
@@ -469,9 +492,9 @@ psql -c <span class="st">'SELECT 1'</span> || {
 }          <span class="cm"># but a loud failure surfaces the gap</span></div>
           </div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><b>SessionStart is the place for “did I forget something important” checks.</b> Make them fail loud — a quiet setup gap becomes a silent production risk.</p></div>
+        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><span class="t-en"><b>SessionStart is the place for “did I forget something important” checks.</b> Make them fail loud — a quiet setup gap becomes a silent production risk.</span><span class="t-he"><b>SessionStart הוא המקום לבדיקות “שכחתי משהו חשוב?”.</b> תגרמו להן להיכשל בקול — פער-הגדרה שקט הופך לסיכון ייצור שקט.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">SessionStart רץ פעם אחת בהתחלה, <b>לפני כל פרומפט</b> — לטעון הקשר סביבה, לאמת שכלים זמינים, להגדיר מדיניות. SessionEnd רץ בסוף (רגיל או kill) — סיכום, שמירת מצב, לוג עלות. SessionStart הוא המקום לבדיקות “שכחתי משהו חשוב?” — ותגרמו להן <b>להיכשל בקול</b>. פער-הגדרה שקט הופך לסיכון ייצור שקט. (שימו לב: SessionStart לא חוסם קריאת-כלי — אבל כישלון רועש חושף את הפער.)</div>
     </section>
 
@@ -495,13 +518,13 @@ psql -c <span class="st">'SELECT 1'</span> || {
 console.log(JSON.stringify({ ts: <span class="fn">Date.now</span>() }));</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Fires on prompt submit, <b>before</b> the agent acts. Powers <b>modify · block · log</b> the prompt.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Common use: <b>secret-leak detection</b> · policy · audit logging.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Critical for compliance</b> — catch secrets before they hit the model.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Fires on prompt submit, <b>before</b> the agent acts. Powers <b>modify · block · log</b> the prompt.</span><span class="t-he">רץ בעת שליחת פרומפט, <b>לפני</b> שהאג'נט פועל. מפעיל <b>שינוי · חסימה · תיעוד</b> של הפרומפט.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Common use: <b>secret-leak detection</b> · policy · audit logging.</span><span class="t-he">שימוש נפוץ: <b>זיהוי דליפת סודות</b> · מדיניות · לוגי ביקורת.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>Critical for compliance</b> — catch secrets before they hit the model.</span><span class="t-he"><b>קריטי לרגולציה</b> — לתפוס סודות לפני שהם מגיעים למודל.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">UserPromptSubmit רץ בעת שליחת פרומפט, <b>לפני</b> שהאג'נט פועל עליו. מפעיל שינוי / חסימה / תיעוד של הפרומפט. שימו לב לחוזה האמיתי: האירוע מגיע כ-<b>JSON ב-stdin</b> (השדה <code>prompt</code>), ו<b>exit 2 חוסם</b> (לא exit 1!). שימוש נפוץ: <b>זיהוי דליפת סודות</b> — לתפוס מפתח AWS לפני שהוא מגיע למודל. קריטי לרגולציה. exit 0 = מותר.</div>
     </section>
 
@@ -512,8 +535,8 @@ console.log(JSON.stringify({ ts: <span class="fn">Date.now</span>() }));</div>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center">
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">Stop</div><p>Fires when a turn ends normally — and <b>can block</b> the stop. The payload's <code>stop_hook_active</code> flag guards the loop (hard cap: 8 blocks in a row).</p></div>
-            <div class="card fragment"><div class="h" style="font-size:17px">StopFailure</div><p>Fires when a turn ends on an <b>API error</b> — payload carries <code>error_type</code> (rate_limit, overloaded…).</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:17px">Stop</div><p><span class="t-en">Fires when a turn ends normally — and <b>can block</b> the stop. The payload's <code>stop_hook_active</code> flag guards the loop (hard cap: 8 blocks in a row).</span><span class="t-he">רץ בסוף תור רגיל — ו<b>יכול לחסום</b> את הסיום. הדגל <code>stop_hook_active</code> ב-payload שומר על הלולאה (תקרה קשיחה: <span style="direction:ltr;unicode-bidi:isolate">8</span> חסימות רצופות).</span></p></div>
+            <div class="card fragment"><div class="h" style="font-size:17px">StopFailure</div><p><span class="t-en">Fires when a turn ends on an <b>API error</b> — payload carries <code>error_type</code> (rate_limit, overloaded…).</span><span class="t-he">רץ כשהתור נגמר על <b>שגיאת API</b> — ה-payload נושא <code>error_type</code> (rate_limit, overloaded…).</span></p></div>
           </div>
           <div class="fragment">
             <div class="codebar"><span class="dot"></span><span class="dot" style="background:#3a5a80"></span><span class="dot" style="background:#4a6a90"></span><span class="nm">.claude/hooks/telemetry.sh</span></div>
@@ -528,16 +551,16 @@ echo <span class="st">"{\"ts\":\"$(date -u +%FT%TZ)\",</span>
 <span class="st">      \"session\":\"$SID\"}"</span> &gt;&gt; ~/.claude/turns.jsonl</div>
           </div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--cyan);margin-top:16px"><p style="font-size:15.5px"><b>Even with no other hooks, install Stop for telemetry.</b> It's a free per-turn heartbeat — pair it with <code>/usage</code> or OpenTelemetry metrics for real cost data.</p></div>
+        <div class="card fragment" style="border-left:4px solid var(--cyan);margin-top:16px"><p style="font-size:15.5px"><span class="t-en"><b>Even with no other hooks, install Stop for telemetry.</b> It's a free per-turn heartbeat — pair it with <code>/usage</code> or OpenTelemetry metrics for real cost data.</span><span class="t-he"><b>גם בלי שום hook אחר — התקינו Stop לטלמטריה.</b> זו פעימת-לב חינמית לכל תור — שלבו עם <code>/usage</code> או מטריקות OpenTelemetry לנתוני-עלות אמיתיים.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">Stop רץ בסוף תור רגיל; StopFailure רץ כשהתור נגמר על <b>שגיאת API</b> (ה-payload נושא <code>error_type</code>: rate_limit, overloaded וכו'). <b>תיקון חשוב מול הטיוטה:</b> עלות/טוקנים <b>לא</b> נמצאים ב-payload של ה-hook. ה-Stop מקבל <code>transcript_path</code> — אפשר לפרסר אותו, אבל למספרי-עלות אמיתיים משתמשים ב-<code>/usage</code> או במטריקות OpenTelemetry. גם בלי שום hook אחר — התקינו Stop כ<b>פעימת-לב</b> חינמית לכל תור. Stop גם יכול <b>לחסום</b> את סיום התור (<code>{"decision":"block"}</code> או exit 2) — אבל חובה לבדוק את <code>stop_hook_active</code> ב-payload (true = אנחנו כבר ממשיכים בגלל חסימה קודמת) כדי לא להיתקע בלולאה; Claude Code כופה סיום אחרי 8 חסימות רצופות.</div>
     </section>
 
     <!-- ════════ 14 · PreToolUse (dark) ════════ -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">PreToolUse — the most important hook</h2>
+      <h2 class="s-title">PreToolUse — <span class="t-en">the most important hook</span><span class="t-he">ה-hook הכי חשוב</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr .85fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -555,14 +578,14 @@ CMD=$(jq -r <span class="st">'.tool_input.command // ""'</span> &lt;&lt;&lt;<spa
 <span class="ok">exit 0</span>                              <span class="cm"># exit 0 = allow</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Fires <b>before any tool call</b> — the only hook that can <b>block</b>.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Powers <b>allow · deny · ask · defer</b> to an alternate tool.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><code style="background:rgba(255,255,255,.12);color:#bfe9ff">exit 0</code> allow · <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code> deny (stderr → the agent). Other non-zero = a non-blocking error.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Fires <b>before any tool call</b> — the only hook that can <b>block</b>.</span><span class="t-he">רץ <b>לפני כל קריאת כלי</b> — ה-hook היחיד שיכול <b>לחסום</b>.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Powers <b>allow · deny · ask · defer</b> to an alternate tool.</span><span class="t-he">מפעיל <b>אישור · דחייה · שאילה · הפניה</b> לכלי חלופי.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><code style="background:rgba(255,255,255,.12);color:#bfe9ff">exit 0</code> allow · <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code> deny (stderr → the agent). Other non-zero = a non-blocking error.</span><span class="t-he"><code style="background:rgba(255,255,255,.12);color:#bfe9ff">exit 0</code> מותר · <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code> חסימה (stderr → האג'נט). כל non-zero אחר = שגיאה לא-חוסמת.</span></p></div>
           </div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:14px"><b style="color:#fff">Every team needs a PreToolUse hook.</b> “The agent can do anything” is too permissive for production.</p>
+        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:14px"><span class="t-en"><b style="color:#fff">Every team needs a PreToolUse hook.</b> “The agent can do anything” is too permissive for production.</span><span class="t-he"><b style="color:#fff">כל צוות צריך PreToolUse hook.</b> “האג'נט יכול הכול” מתירני מדי לייצור.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">ה-hook החשוב ביותר. PreToolUse רץ <b>לפני כל קריאת כלי</b> — היחיד שיכול <b>לחסום</b>. קורא את האירוע כ-JSON ב-stdin (<code>tool_name</code>, <code>tool_input</code>), ו<b>חוסם עם exit 2</b> (טעות נפוצה: exit 1 הוא שגיאה <b>לא-חוסמת</b> — הכלי היה רץ בכל זאת!). stderr נשלח לאג'נט כהסבר. exit 0 = מותר. כל צוות צריך PreToolUse hook — ברירת-המחדל “האג'נט יכול הכול” מתירנית מדי לייצור.</div>
     </section>
 
@@ -588,13 +611,13 @@ e = json.load(sys.stdin)
             <span class="st">"input"</span>: e[<span class="st">"tool_input"</span>] }) + <span class="st">"\n"</span>)</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Fires <b>after a tool call succeeds</b> — a sibling <code>PostToolUseFailure</code> fires when it fails.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Powers <b>log · transform output · retry · notify.</b></p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Audit logging is required for SOC 2</b> and most compliance regimes. Set it up once; reap it forever.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Fires <b>after a tool call succeeds</b> — a sibling <code>PostToolUseFailure</code> fires when it fails.</span><span class="t-he">רץ <b>רק אחרי הצלחת קריאת כלי</b> — sibling נפרד <code>PostToolUseFailure</code> רץ בכשלון.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Powers <b>log · transform output · retry · notify.</b></span><span class="t-he">מפעיל <b>תיעוד · המרת-פלט · retry · התראה.</b></span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>Audit logging is required for SOC 2</b> and most compliance regimes. Set it up once; reap it forever.</span><span class="t-he"><b>audit logging נדרש ל-<span style="direction:ltr;unicode-bidi:isolate">SOC 2</span></b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">PostToolUse רץ <b>רק אחרי הצלחת קריאת כלי</b> (ויש sibling נפרד, PostToolUseFailure, לכשלים). מפעיל תיעוד, המרת-פלט, retry, התראה. שוב — האירוע מגיע כ-JSON ב-stdin עם <code>tool_name</code> ו-<code>tool_input</code>. שימוש הדגל: <b>audit logging</b> — לתעד כל כתיבת-קובץ ל-JSONL. זה <b>נדרש ל-SOC 2</b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</div>
     </section>
 
@@ -604,31 +627,31 @@ e = json.load(sys.stdin)
       <h2 class="s-title">SubagentStop &amp; Notification</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:22px;margin-top:6px">
-          <div class="card fragment"><div class="h">🧵 SubagentStop</div><p style="margin-bottom:12px">Fires when a subagent (via the <code>Task</code> tool) completes.</p>
+          <div class="card fragment"><div class="h">🧵 SubagentStop</div><p style="margin-bottom:12px"><span class="t-en">Fires when a subagent (via the <code>Task</code> tool) completes.</span><span class="t-he">רץ כשתת-אג'נט (דרך כלי <code>Task</code>) מסיים.</span></p>
             <ul style="font-size:15px;color:var(--text-soft);line-height:1.75;padding-left:20px">
-              <li>Log subagent results</li>
-              <li>Aggregate parallel work</li>
-              <li>Gate on a subagent's verdict (it can block)</li>
+              <li><span class="t-en">Log subagent results</span><span class="t-he">תיעוד תוצאות תת-אג'נט</span></li>
+              <li><span class="t-en">Aggregate parallel work</span><span class="t-he">צבירת עבודה מקבילית</span></li>
+              <li><span class="t-en">Gate on a subagent's verdict (it can block)</span><span class="t-he">שער על סמך הוורדיקט שלו (יכול לחסום)</span></li>
             </ul>
           </div>
-          <div class="card fragment"><div class="h">🔔 Notification</div><p style="margin-bottom:12px">Fires when Claude Code wants to notify you.</p>
+          <div class="card fragment"><div class="h">🔔 Notification</div><p style="margin-bottom:12px"><span class="t-en">Fires when Claude Code wants to notify you.</span><span class="t-he">רץ כש-Claude Code רוצה להתריע.</span></p>
             <ul style="font-size:15px;color:var(--text-soft);line-height:1.75;padding-left:20px">
-              <li>Slack DM · desktop notification</li>
-              <li>SMS / pager for long-running tasks</li>
-              <li>Emits telemetry — never blocks</li>
+              <li><span class="t-en">Slack DM · desktop notification</span><span class="t-he">Slack DM · התראת-דסקטופ</span></li>
+              <li><span class="t-en">SMS / pager for long-running tasks</span><span class="t-he">SMS / pager למשימות ארוכות</span></li>
+              <li><span class="t-en">Emits telemetry — never blocks</span><span class="t-he">פולט טלמטריה — לעולם לא חוסם</span></li>
             </ul>
           </div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><b>Notification hooks are how “your task finished” reaches you.</b> Wire them to Slack or a pager, and you can walk away from a long autonomous run.</p></div>
+        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><span class="t-en"><b>Notification hooks are how “your task finished” reaches you.</b> Wire them to Slack or a pager, and you can walk away from a long autonomous run.</span><span class="t-he"><b>hooks של Notification הם איך ה“המשימה שלך הסתיימה” מגיע אליכם.</b> חברו ל-Slack או pager ואפשר לעזוב ריצה אוטונומית ארוכה ולחזור.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">SubagentStop רץ כשתת-אג'נט (דרך כלי Task) מסיים — לתעד תוצאות, לצבור עבודה מקבילית, ואפילו לחסום על סמך הוורדיקט שלו. Notification רץ כש-Claude Code רוצה להתריע — Slack, התראת-דסקטופ, SMS/pager למשימות ארוכות; רק פולט טלמטריה, לא חוסם. hooks של Notification הם איך ה“המשימה שלך הסתיימה” מגיע אליכם — חברו ל-Slack או pager ואפשר לעזוב ריצה אוטונומית ארוכה ולחזור.</div>
     </section>
 
     <!-- ════════ 17 · Hook Configuration ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">Configuration (<code>settings.json</code>)</h2>
+      <h2 class="s-title"><span class="t-en">Configuration</span><span class="t-he">תצורה</span> (<code>settings.json</code>)</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr .85fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -651,25 +674,25 @@ e = json.load(sys.stdin)
 } }</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px">Declared in <code>settings.json</code> — user- or project-level.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><code>matcher</code>: regex over tool names — filter <em>which</em> tools trigger the hook.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Chained</b> — many per event; on a blocker, the first <b>exit 2</b> stops it.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px">Any language — bash · python · node.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en">Declared in <code>settings.json</code> — user- or project-level.</span><span class="t-he">מוצהרים ב-<code>settings.json</code> — ברמת-משתמש או פרויקט.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><code>matcher</code>: regex over tool names — filter <em>which</em> tools trigger the hook.</span><span class="t-he"><code>matcher</code>: regex על שמות-כלים — סינון <em>אילו</em> כלים מפעילים את ה-hook.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Chained</b> — many per event; on a blocker, the first <b>exit 2</b> stops it.</span><span class="t-he"><b>משורשרים</b> — כמה לכל אירוע; ב-hook חוסם, ה-<b>exit 2</b> הראשון עוצר.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en">Any language — bash · python · node.</span><span class="t-he">כל שפה — bash · python · node.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">hooks מוצהרים ב-<code>settings.json</code> (ברמת-משתמש או פרויקט). המבנה האמיתי: לכל אירוע מערך של אובייקטים עם <code>matcher</code> (regex על שם-הכלי) ומערך <code>hooks</code> פנימי של <code>{type:"command", command:...}</code>. השתמשו ב-<code>matcher</code> אגרסיבית — אל תריצו hook על כל כלי אם הוא נוגע רק ל-Write/Edit. ניתן לשרשר כמה hooks לאירוע; ב-hook חוסם, ה-exit 2 הראשון עוצר. כל שפה — bash, python, node.</div>
     </section>
 
     <!-- ════════ 18 · The Contract (dark) ════════ -->
     <section class="slide dark">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">Inputs &amp; outputs — the contract</h2>
+      <h2 class="s-title"><span class="t-en">Inputs &amp; outputs — the contract</span><span class="t-he">קלט ופלט — החוזה</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:24px;align-items:start">
           <div class="fragment">
-            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px">Inputs · JSON on stdin</p>
+            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px"><span class="t-en">Inputs · JSON on stdin</span><span class="t-he">קלט · JSON ב-stdin</span></p>
             <div class="code" style="font-size:12px"><span class="ky">session_id</span>        <span class="cm"># stable per session</span>
 <span class="ky">cwd</span>               <span class="cm"># working directory</span>
 <span class="ky">hook_event_name</span>   <span class="cm"># "PreToolUse" …</span>
@@ -681,7 +704,7 @@ e = json.load(sys.stdin)
 <span class="ky">transcript_path</span>   <span class="cm"># full session log on disk</span></div>
           </div>
           <div class="fragment">
-            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Outputs · exit code + stdout JSON</p>
+            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px"><span class="t-en">Outputs · exit code + stdout JSON</span><span class="t-he">פלט · exit code + JSON ב-stdout</span></p>
             <div class="code" style="font-size:12px"><span class="ok">exit 0</span>   → allow / continue
 <span class="er">exit 2</span>   → block, where the event <i>can</i> block
          <span class="cm"># Pre/prompt/Stop yes — PostToolUse</span>
@@ -696,34 +719,34 @@ other ≠0 → non-blocking error (tool proceeds)
     <span class="ky">"permissionDecision"</span>: <span class="st">"allow|deny|ask|defer"</span> }}</div>
           </div>
         </div>
-        <p class="lead fragment" style="font-size:16px;text-align:center;margin-top:16px">Master this contract <b style="color:#fff">once</b> — then you can write any hook in any language.</p>
+        <p class="lead fragment" style="font-size:16px;text-align:center;margin-top:16px"><span class="t-en">Master this contract <b style="color:#fff">once</b> — then you can write any hook in any language.</span><span class="t-he">שלטו בחוזה <b style="color:#fff">פעם אחת</b> — ואז תוכלו לכתוב כל hook בכל שפה.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">החוזה — למדו אותו פעם אחת. <b>קלט:</b> JSON ב-stdin עם <code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>, <code>permission_mode</code>, ולפי האירוע: <code>tool_name</code>/<code>tool_input</code>, <code>prompt</code>, <code>tool_response</code>, <code>transcript_path</code>. <b>שימו לב — זה לא משתני-סביבה כמו CLAUDE_TOOL_NAME; זה stdin JSON.</b> <b>פלט:</b> exit 0 = מותר, <b>exit 2 = חסום — רק באירועים שיכולים לחסום</b> (PreToolUse, UserPromptSubmit, Stop, SubagentStop; ב-PostToolUse הכלי כבר רץ — ה-stderr רק חוזר לאג'נט), כל non-zero אחר = שגיאה לא-חוסמת. או JSON מובנה ב-stdout: <code>{"decision":"block"}</code>, ול-PreToolUse שליטה עדינה <code>permissionDecision: allow|deny|ask|defer</code> (defer = נפילה חזרה למנגנון ההרשאות הרגיל; יש גם <code>updatedInput</code> לשכתוב ארגומנטים). מכאן כותבים כל hook בכל שפה.</div>
     </section>
 
     <!-- ════════ 19 · Common Hook Patterns ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">Common patterns</h2>
+      <h2 class="s-title"><span class="t-en">Common patterns</span><span class="t-he">דפוסים נפוצים</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 22px">
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔒</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Allowlist</div><p style="font-size:14.5px">Only permit specific tools/args; deny everything else.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">📜</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Audit</div><p style="font-size:14.5px">Log every tool use; never block.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🧪</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Validation</div><p style="font-size:14.5px">Check args satisfy invariants; block on violation.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔧</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Transform</div><p style="font-size:14.5px">Modify tool args (Pre) or results (Post).</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔔</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Notification</div><p style="font-size:14.5px">Emit telemetry; never block.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span style="font-size:24px">🧱</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Layer them</div><p style="font-size:14.5px">Audit + validation + notification, together.</p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔒</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Allowlist</div><p style="font-size:14.5px"><span class="t-en">Only permit specific tools/args; deny everything else.</span><span class="t-he">התר רק כלים/ארגומנטים מסוימים; חסום את כל השאר.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">📜</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Audit</div><p style="font-size:14.5px"><span class="t-en">Log every tool use; never block.</span><span class="t-he">תעד כל שימוש בכלי; לעולם אל תחסום.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🧪</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Validation</div><p style="font-size:14.5px"><span class="t-en">Check args satisfy invariants; block on violation.</span><span class="t-he">בדוק שהארגומנטים עומדים באינווריאנטים; חסום בהפרה.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔧</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Transform</div><p style="font-size:14.5px"><span class="t-en">Modify tool args (Pre) or results (Post).</span><span class="t-he">שנה ארגומנטים של כלי (Pre) או תוצאות (Post).</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start"><span style="font-size:24px">🔔</span><div><div class="h" style="font-size:17px;margin:0 0 3px">Notification</div><p style="font-size:14.5px"><span class="t-en">Emit telemetry; never block.</span><span class="t-he">שדר טלמטריה; לעולם אל תחסום.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span style="font-size:24px">🧱</span><div><div class="h" style="font-size:17px;margin:0 0 3px"><span class="t-en">Layer them</span><span class="t-he">שכבו אותם</span></div><p style="font-size:14.5px"><span class="t-en">Audit + validation + notification, together.</span><span class="t-he">audit + validation + notification, יחד.</span></p></div></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">חמישה דפוסים חוזרים: <b>Allowlist</b> (רק כלים/ארגומנטים מסוימים, חסום את השאר), <b>Audit</b> (תעד הכול, אל תחסום), <b>Validation</b> (בדוק אינווריאנטים, חסום בהפרה), <b>Transform</b> (שנה ארגומנטים ב-Pre או תוצאות ב-Post), <b>Notification</b> (טלמטריה, לא חוסם). הנקודה המרכזית: <b>שכבו אותם</b> — audit + validation + notification עובדים יחד יפה. לכל דפוס יש שימוש; רתמה טובה משלבת כמה.</div>
     </section>
 
     <!-- ════════ 20 · Hooks & CI ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker">Hooks</span></div>
-      <h2 class="s-title">CI integration</h2>
+      <h2 class="s-title"><span class="t-en">CI integration</span><span class="t-he">אינטגרציה עם CI</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.1fr .9fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -739,80 +762,80 @@ other ≠0 → non-blocking error (tool proceeds)
           <span class="ky">prompt</span>: <span class="st">"Fix CI failure on #${{ ... }}"</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Hooks run in CI</b> the same as locally.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Use case:</b> enforce policies on PRs that Claude Code opens.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Mechanism:</b> ship the hooks via a <b>Plugin</b> installed in the CI session.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px">Covered in depth in <b>Session 5</b> — hooks transfer cleanly to CI.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Hooks run in CI</b> the same as locally.</span><span class="t-he"><b>Hooks רצים ב-CI</b> בדיוק כמו מקומית.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Use case:</b> enforce policies on PRs that Claude Code opens.</span><span class="t-he"><b>שימוש:</b> אכיפת מדיניות על PR-ים ש-Claude Code פותח.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Mechanism:</b> ship the hooks via a <b>Plugin</b> installed in the CI session.</span><span class="t-he"><b>המנגנון:</b> להעביר את ה-hooks דרך <b>Plugin</b> שמותקן בסשן ה-CI.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en">Covered in depth in <b>Session 5</b> — hooks transfer cleanly to CI.</span><span class="t-he">נעמיק בזה ב<b>מפגש 5</b> — hooks עוברים ל-CI בצורה נקייה.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Hooks</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
       <div class="notes-src">hooks רצים ב-CI בדיוק כמו מקומית. שימוש: לאכוף מדיניות על PR-ים ש-Claude Code פותח (דרך <code>claude-code-action</code> ב-GitHub Actions). המנגנון: מתקינים את ה-hooks דרך <b>Plugin</b> בסשן ה-CI, כך שהמדיניות נוסעת יחד עם הריפו. נעמיק בזה במפגש 5 — הנקודה כאן היא ש-hooks עוברים ל-CI בצורה נקייה, ואותה רתמה מגינה גם על עבודה אוטונומית ברקע.</div>
     </section>
 
     <!-- ════════ 21 · Permission Modes (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">Three states you'll live in</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Three states you'll live in</span><span class="t-he">שלושת המצבים שתחיו בהם</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="card fragment" style="text-align:center"><div style="font-size:30px">🙋</div><div class="h" style="justify-content:center;color:#fff">Ask</div><p style="font-size:14.5px">Every tool call needs your approval.</p><div class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan);margin-top:10px">Default · safest</div></div>
-          <div class="card fragment" style="text-align:center;border-color:var(--accent)"><div style="font-size:30px">⚡</div><div class="h" style="justify-content:center;color:#fff">Auto</div><p style="font-size:14.5px">Classifier allows safe calls, asks on risky ones.</p><div class="tag" style="background:rgba(255,122,0,.18);color:#ffb060;margin-top:10px">Earned autonomy</div></div>
-          <div class="card fragment" style="text-align:center"><div style="font-size:30px">👁</div><div class="h" style="justify-content:center;color:#fff">Plan</div><p style="font-size:14.5px">Read-only — no writes, no bash. Explore &amp; review.</p><div class="tag" style="background:rgba(124,138,163,.28);color:#cdd8e8;margin-top:10px">Read-only</div></div>
+          <div class="card fragment" style="text-align:center"><div style="font-size:30px">🙋</div><div class="h" style="justify-content:center;color:#fff">Ask</div><p style="font-size:14.5px"><span class="t-en">Every tool call needs your approval.</span><span class="t-he">כל קריאת-כלי דורשת את אישורכם.</span></p><div class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan);margin-top:10px"><span class="t-en">Default · safest</span><span class="t-he">ברירת-מחדל · הבטוח ביותר</span></div></div>
+          <div class="card fragment" style="text-align:center;border-color:var(--accent)"><div style="font-size:30px">⚡</div><div class="h" style="justify-content:center;color:#fff">Auto</div><p style="font-size:14.5px"><span class="t-en">Classifier allows safe calls, asks on risky ones.</span><span class="t-he">המסווג מתיר קריאות בטוחות, שואל על מסוכנות.</span></p><div class="tag" style="background:rgba(255,122,0,.18);color:#ffb060;margin-top:10px"><span class="t-en">Earned autonomy</span><span class="t-he">אוטונומיה נרכשת</span></div></div>
+          <div class="card fragment" style="text-align:center"><div style="font-size:30px">👁</div><div class="h" style="justify-content:center;color:#fff">Plan</div><p style="font-size:14.5px"><span class="t-en">Read-only — no writes, no bash. Explore &amp; review.</span><span class="t-he">קריאה-בלבד — בלי כתיבה, בלי bash. חקירה וביקורת.</span></p><div class="tag" style="background:rgba(124,138,163,.28);color:#cdd8e8;margin-top:10px"><span class="t-en">Read-only</span><span class="t-he">קריאה-בלבד</span></div></div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:22px"><b style="color:#fff">Shift+Tab</b> cycles Ask → <code style="background:rgba(255,255,255,.12);color:#bfe9ff">acceptEdits</code> → Plan; Auto and <code style="background:rgba(255,255,255,.12);color:#bfe9ff">bypassPermissions</code> join the cycle once enabled. The current mode shows in the status line. Most teams stay in <b style="color:#fff">Ask</b> until they trust their harness — then graduate to <b style="color:#ffb060">Auto</b>.</p>
+        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:22px"><span class="t-en"><b style="color:#fff">Shift+Tab</b> cycles Ask → <code style="background:rgba(255,255,255,.12);color:#bfe9ff">acceptEdits</code> → Plan; Auto and <code style="background:rgba(255,255,255,.12);color:#bfe9ff">bypassPermissions</code> join the cycle once enabled. The current mode shows in the status line. Most teams stay in <b style="color:#fff">Ask</b> until they trust their harness — then graduate to <b style="color:#ffb060">Auto</b>.</span><span class="t-he"><b style="color:#fff">Shift+Tab</b> מחליף במחזור <span style="direction:ltr;unicode-bidi:isolate">Ask → <code style="background:rgba(255,255,255,.12);color:#bfe9ff">acceptEdits</code> → Plan</span>; Auto ו-<code style="background:rgba(255,255,255,.12);color:#bfe9ff">bypassPermissions</code> מצטרפים למחזור לאחר שמפעילים אותם. המצב הנוכחי מוצג ב-status line. רוב הצוותים נשארים ב-<b style="color:#fff">Ask</b> עד שהם סומכים על הרתמה — ואז עוברים ל-<b style="color:#ffb060">Auto</b>.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src">שלושת המצבים שתחיו בהם: <b>Ask</b> (ברירת-מחדל, הבטוח ביותר — כל קריאת-כלי דורשת אישור), <b>Auto</b> (מסווג מתיר בטוח, שואל על מסוכן), <b>Plan</b> (קריאה-בלבד — בלי כתיבה/bash, לחקירה וביקורת). <b>תיקון מול הטיוטה:</b> אין מצב בשם “Deny” — הקריאה-בלבד היא <b>Plan Mode</b>. מחליפים עם Shift+Tab (המחזור המלא כולל גם acceptEdits ו-bypassPermissions), והמצב הנוכחי מופיע ב-status line. רוב הצוותים נשארים ב-Ask עד שהם סומכים על הרתמה, ואז עוברים ל-Auto.</div>
     </section>
 
     <!-- ════════ 22 · Ask Mode ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">Ask mode — when to use</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Ask mode — when to use</span><span class="t-he">מצב Ask — מתי להשתמש</span></h2>
       <div class="s-body">
         <div style="border-left:5px solid var(--cyan);padding:6px 0 6px 26px;margin:2px 0 24px">
-          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4"><b>Default and safest.</b> Every tool call shows you the args; you press <em>Y / N</em>.</p>
+          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4"><span class="t-en"><b>Default and safest.</b> Every tool call shows you the args; you press <em>Y / N</em>.</span><span class="t-he"><b>ברירת-המחדל והבטוח ביותר.</b> כל קריאת-כלי מציגה לכם את הארגומנטים; אתם לוחצים <em>Y / N</em>.</span></p>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="card fragment" style="background:#e9f9f1;border-color:var(--green)"><div class="h" style="font-size:16px;color:#1a8f5b">✔ Best for</div><p style="font-size:14.5px">New projects · exploratory sessions · untrusted areas of the codebase.</p></div>
-          <div class="card fragment" style="background:#fff0ee;border-color:var(--red)"><div class="h" style="font-size:16px;color:var(--red)">✕ Drawback</div><p style="font-size:14.5px">High friction on long sessions — a prompt for every call.</p></div>
-          <div class="card fragment" style="background:var(--grad);border:0"><div class="h" style="font-size:16px;color:#fff">★ Mindset</div><p style="font-size:14.5px;color:#fff">Autonomy is <b>earned</b> by a good harness — not rushed.</p></div>
+          <div class="card fragment" style="background:#e9f9f1;border-color:var(--green)"><div class="h" style="font-size:16px;color:#1a8f5b"><span class="t-en">✔ Best for</span><span class="t-he">✔ הכי מתאים ל</span></div><p style="font-size:14.5px"><span class="t-en">New projects · exploratory sessions · untrusted areas of the codebase.</span><span class="t-he">פרויקטים חדשים · סשנים חוקרים · אזורים לא-מהימנים בקוד.</span></p></div>
+          <div class="card fragment" style="background:#fff0ee;border-color:var(--red)"><div class="h" style="font-size:16px;color:var(--red)"><span class="t-en">✕ Drawback</span><span class="t-he">✕ החיסרון</span></div><p style="font-size:14.5px"><span class="t-en">High friction on long sessions — a prompt for every call.</span><span class="t-he">חיכוך גבוה בסשנים ארוכים — בקשת אישור לכל קריאה.</span></p></div>
+          <div class="card fragment" style="background:var(--grad);border:0"><div class="h" style="font-size:16px;color:#fff"><span class="t-en">★ Mindset</span><span class="t-he">★ הלך-הרוח</span></div><p style="font-size:14.5px;color:#fff"><span class="t-en">Autonomy is <b>earned</b> by a good harness — not rushed.</span><span class="t-he">אוטונומיה <b>מרוויחים</b> דרך רתמה טובה — לא ממהרים אליה.</span></p></div>
         </div>
-        <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:22px">Ask mode is the <b>right default.</b> Don't feel pressure to move past it.</p>
+        <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:22px"><span class="t-en">Ask mode is the <b>right default.</b> Don't feel pressure to move past it.</span><span class="t-he">מצב Ask הוא <b>ברירת-המחדל הנכונה.</b> אל תרגישו לחץ לעבור ממנו.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src">Ask הוא ברירת-המחדל והבטוח ביותר — כל קריאת-כלי מציגה את הארגומנטים ואתם לוחצים Y/N. הכי מתאים לפרויקטים חדשים, סשנים חוקרים, ואזורים לא-מהימנים בקוד. החיסרון: <b>חיכוך גבוה</b> בסשנים ארוכים. המסר: Ask הוא <b>ברירת-המחדל הנכונה</b> — אל תרגישו לחץ לעבור ממנו. אוטונומיה <b>מרוויחים</b> דרך רתמה טובה, לא ממהרים אליה.</div>
     </section>
 
     <!-- ════════ 23 · Auto Mode — how it works (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">Auto mode — how it works</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Auto mode — how it works</span><span class="t-he">מצב Auto — איך זה עובד</span></h2>
       <div class="s-body">
         <div class="flow" style="margin-bottom:20px">
-          <div class="node fragment"><div class="t">Agent proposes<br>a tool call</div></div>
+          <div class="node fragment"><div class="t"><span class="t-en">Agent proposes<br>a tool call</span><span class="t-he">האג'נט מציע<br>קריאת-כלי</span></div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment" style="border-color:var(--cyan)"><div class="t" style="color:#7fd8ff">Classifier reviews</div><p>tool · args · history · trusted infra</p></div>
+          <div class="node fragment" style="border-color:var(--cyan)"><div class="t" style="color:#7fd8ff"><span class="t-en">Classifier reviews</span><span class="t-he">המסווג בודק</span></div><p><span class="t-en">tool · args · history · trusted infra</span><span class="t-he">כלי · ארגומנטים · היסטוריה · תשתית מהימנה</span></p></div>
           <div class="arr fragment">→</div>
           <div style="flex:1.1;display:flex;flex-direction:column;gap:8px">
-            <div class="node fragment" style="background:rgba(43,189,126,.14);border-color:var(--green);padding:9px 12px"><div class="t" style="font-size:14px;color:#54e0a0">Allow → runs silently</div></div>
-            <div class="node fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent);padding:9px 12px"><div class="t" style="font-size:14px;color:#ffb060">Block → denied + reason; Claude adapts</div></div>
+            <div class="node fragment" style="background:rgba(43,189,126,.14);border-color:var(--green);padding:9px 12px"><div class="t" style="font-size:14px;color:#54e0a0"><span class="t-en">Allow → runs silently</span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">Allow →</span> רצה בשקט</span></div></div>
+            <div class="node fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent);padding:9px 12px"><div class="t" style="font-size:14px;color:#ffb060"><span class="t-en">Block → denied + reason; Claude adapts</span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">Block →</span> נדחית + סיבה; Claude מסתגל</span></div></div>
           </div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
-          <div class="card fragment"><p style="font-size:15px">A separate <b>classifier model</b> reviews every action before it runs — blocking anything that escalates beyond your request, targets unknown infrastructure, or looks driven by hostile content. After <b>3 blocks in a row</b> (or 20 total), Auto pauses and hands back to <b>Ask</b>.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Research preview, all plans</b> (Owner-enabled on Team/Enterprise). A <code style="background:rgba(255,255,255,.12);color:#bfe9ff">PermissionDenied</code> hook fires on each block; managed policy locks it off with <code style="background:rgba(255,255,255,.12);color:#bfe9ff">disableAutoMode</code>.</p></div>
+          <div class="card fragment"><p style="font-size:15px"><span class="t-en">A separate <b>classifier model</b> reviews every action before it runs — blocking anything that escalates beyond your request, targets unknown infrastructure, or looks driven by hostile content. After <b>3 blocks in a row</b> (or 20 total), Auto pauses and hands back to <b>Ask</b>.</span><span class="t-he"><b>מודל-מסווג נפרד</b> בודק כל פעולה לפני שהיא רצה — וחוסם כל דבר שמסלים מעבר לבקשה שלכם, פונה לתשתית לא-מוכרת, או נראה מונע מתוכן עוין. אחרי <b>3 חסימות ברצף</b> (או 20 בסה"כ), Auto נעצר ומחזיר ל-<b>Ask</b>.</span></p></div>
+          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>Research preview, all plans</b> (Owner-enabled on Team/Enterprise). A <code style="background:rgba(255,255,255,.12);color:#bfe9ff">PermissionDenied</code> hook fires on each block; managed policy locks it off with <code style="background:rgba(255,255,255,.12);color:#bfe9ff">disableAutoMode</code>.</span><span class="t-he"><b>Research preview, בכל התוכניות</b> (ב-Team/Enterprise ה-Owner מפעיל). hook בשם <code style="background:rgba(255,255,255,.12);color:#bfe9ff">PermissionDenied</code> רץ בכל חסימה; מדיניות מנוהלת נועלת עם <code style="background:rgba(255,255,255,.12);color:#bfe9ff">disableAutoMode</code>.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src">Auto Mode: האג'נט מציע קריאת-כלי → <b>מודל-מסווג נפרד</b> בודק אותה (סוג הכלי, הארגומנטים, ההיסטוריה, ותשתית מהימנה) → <b>Allow</b> (רצה בשקט) או <b>Block</b> (נדחית + סיבה, האג'נט מנסה גישה אחרת). אחרי <b>3 חסימות ברצף</b> (או 20 בסה"כ) Auto נעצר ומחזיר ל-Ask. זה אמיתי — יש hook בשם <code>PermissionDenied</code> שרץ בכל חסימה. <b>תיקון מול הטיוטה:</b> זמין ב<b>כל התוכניות</b> (research preview; ב-Team/Enterprise ה-Owner מפעיל), ולא רק Max/Team/Enterprise. מדיניות מנוהלת נועלת עם <code>disableAutoMode</code>. (הימנעתי מלטעון מודל/אימון ספציפי — לא מתועד.)</div>
     </section>
 
     <!-- ════════ 24 · Auto Mode — configuration ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">Configuring permissions</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Configuring permissions</span><span class="t-he">הגדרת הרשאות</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.1fr .9fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -830,50 +853,50 @@ other ≠0 → non-blocking error (tool proceeds)
 }</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><code>allow</code> — auto-grant (skips the prompt).</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><code>deny</code> — hard block (wins over everything).</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><code>ask</code> — always prompt, even in Auto.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px">Startup mode is <code>defaultMode</code>; switch live with Shift+Tab, <code>/config</code>, or <code>--permission-mode</code>.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en"><code>allow</code> — auto-grant (skips the prompt).</span><span class="t-he"><code>allow</code> — אישור אוטומטי (מדלג על השאלה).</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en"><code>deny</code> — hard block (wins over everything).</span><span class="t-he"><code>deny</code> — חסימה קשה (גובר על הכול).</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en"><code>ask</code> — always prompt, even in Auto.</span><span class="t-he"><code>ask</code> — תמיד שואל, גם ב-Auto.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en">Startup mode is <code>defaultMode</code>; switch live with Shift+Tab, <code>/config</code>, or <code>--permission-mode</code>.</span><span class="t-he">מצב-הפתיחה הוא <code>defaultMode</code>; מחליפים תוך-כדי עם Shift+Tab, <code>/config</code>, או <code>--permission-mode</code>.</span></p></div>
           </div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;margin-top:14px"><b>Lock down <code>deny</code> aggressively for production;</b> open up <code>allow</code> as you build trust.</p>
+        <p class="lead fragment" style="font-size:15.5px;margin-top:14px"><span class="t-en"><b>Lock down <code>deny</code> aggressively for production;</b> open up <code>allow</code> as you build trust.</span><span class="t-he"><b>נעלו את <code>deny</code> אגרסיבית לייצור;</b> פתחו את <code>allow</code> ככל שנבנה אמון.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src"><b>תיקון חשוב מול הטיוטה:</b> אין מפתח <b>top-level</b> <code>"permissionMode"</code> ב-settings.json. יש אובייקט <code>permissions</code> עם: <code>allow</code> (אישור אוטומטי), <code>deny</code> (חסימה קשה, גובר על הכול), <code>ask</code> (תמיד שואל, גם ב-Auto), ומצב-הפתיחה תחת <code>permissions.defaultMode</code>. את המצב <b>תוך-כדי</b> מחליפים עם Shift+Tab / <code>/config</code> / <code>--permission-mode</code>. מדיניות מנוהלת נועלת את Auto עם <code>disableAutoMode</code>. ועוד גדר (מ-v2.1.142): <code>defaultMode: "auto"</code> <b>מתעלמים ממנו</b> ב-settings של פרויקט/local — ריפו לא יכול להעניק לעצמו אוטונומיה; זה עובד רק ב-settings של המשתמש או המנוהל. לייצור: נעלו את <code>deny</code> אגרסיבית, ופתחו את <code>allow</code> ככל שנבנה אמון.</div>
     </section>
 
     <!-- ════════ 25 · Plan Mode ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">Plan mode — read-only</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">Plan mode — read-only</span><span class="t-he">Plan Mode — קריאה בלבד</span></h2>
       <div class="s-body">
         <div style="border-left:5px solid var(--cyan);padding:6px 0 6px 26px;margin:2px 0 24px">
-          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4"><b>Reads only.</b> Claude explores and writes a <em>plan</em>, but makes <b>no edits to your source</b> — approval still gates anything beyond a read.</p>
+          <p style="font-size:24px;font-weight:600;color:var(--navy);line-height:1.4"><span class="t-en"><b>Reads only.</b> Claude explores and writes a <em>plan</em>, but makes <b>no edits to your source</b> — approval still gates anything beyond a read.</span><span class="t-he"><b>קורא בלבד.</b> Claude חוקר וכותב <em>תוכנית</em>, אבל <b>לא עורך את המקור שלכם</b> — אישור עדיין נדרש לכל דבר מעבר לקריאה.</span></p>
         </div>
         <div class="cols" style="grid-template-columns:1.1fr 1fr;gap:24px;align-items:center">
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><p style="font-size:15.5px"><b>Safe by construction</b> — the agent can't mutate your source; it proposes changes for you to approve first.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15.5px">Enter with <b>Shift+Tab</b> or prefix a prompt with <code>/plan</code>. It presents the plan inline; approve to switch into an editing mode.</p></div>
+            <div class="card fragment" style="margin-bottom:12px"><p style="font-size:15.5px"><span class="t-en"><b>Safe by construction</b> — the agent can't mutate your source; it proposes changes for you to approve first.</span><span class="t-he"><b>בטוח מעצם הבנייה</b> — האג'נט לא יכול לשנות את המקור; הוא מציע שינויים לאישורכם תחילה.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15.5px"><span class="t-en">Enter with <b>Shift+Tab</b> or prefix a prompt with <code>/plan</code>. It presents the plan inline; approve to switch into an editing mode.</span><span class="t-he">נכנסים עם <b>Shift+Tab</b> או מקדימים פרומפט ב-<code>/plan</code>. הוא מציג את התוכנית inline; באישור עוברים למצב-עריכה.</span></p></div>
           </div>
           <div class="card fragment">
-            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Use when</p>
+            <p style="font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px"><span class="t-en">Use when</span><span class="t-he">מתי להשתמש</span></p>
             <ul style="font-size:16px;color:var(--text-soft);line-height:1.9;padding-left:20px">
-              <li>Code review</li>
-              <li>Codebase exploration</li>
-              <li>Sensitive-area discovery</li>
-              <li>Learning a new project</li>
+              <li><span class="t-en">Code review</span><span class="t-he">code review</span></li>
+              <li><span class="t-en">Codebase exploration</span><span class="t-he">חקירת קוד</span></li>
+              <li><span class="t-en">Sensitive-area discovery</span><span class="t-he">גילוי אזורים רגישים</span></li>
+              <li><span class="t-en">Learning a new project</span><span class="t-he">לימוד פרויקט חדש</span></li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src">Plan Mode = קריאה-בלבד לפי עיצוב. האג'נט חוקר וכותב <b>תוכנית</b>, אבל <b>לא עורך את הקוד</b> — אישור עדיין נדרש לכל דבר מעבר לקריאה. <b>בטוח מעצם הבנייה</b> — הוא לא יכול לשנות את המקור; מציע שינויים לאישורכם. נכנסים עם Shift+Tab או מקדימים פרומפט ב-<code>/plan</code>; הוא מציג תוכנית inline, ובאישור עוברים למצב-עריכה. מתי: code review, חקירת קוד, גילוי אזורים רגישים, לימוד פרויקט חדש. (זה בדיוק ה-“Deny” מהטיוטה — בשם הנכון.)</div>
     </section>
 
     <!-- ════════ 26 · /hooks command ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
-      <h2 class="s-title">The <code>/hooks</code> command</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></span></div>
+      <h2 class="s-title"><span class="t-en">The <code>/hooks</code> command</span><span class="t-he">פקודת <code>/hooks</code></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -891,20 +914,20 @@ Active hook configuration
 <span class="cm">#  · watch ~/.claude/audit.jsonl fill up live</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><code>/hooks</code> — <b>view</b> the active hook configuration for tool events.</p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><b>Test before trusting:</b> pipe a sample event into the script; tail your audit log.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>A silent hook bug = a silent policy violation.</b> Verify, don't assume.</p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><code>/hooks</code> — <b>view</b> the active hook configuration for tool events.</span><span class="t-he"><code>/hooks</code> — <b>מציג</b> את הקונפיגורציה הפעילה של ה-hooks לאירועי-כלי.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Test before trusting:</b> pipe a sample event into the script; tail your audit log.</span><span class="t-he"><b>בדקו לפני שאתם סומכים:</b> העבירו אירוע-דוגמה לתוך הסקריפט; עקבו אחרי לוג-הביקורת.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>A silent hook bug = a silent policy violation.</b> Verify, don't assume.</span><span class="t-he"><b>באג שקט ב-hook = הפרת-מדיניות שקטה.</b> בדקו, אל תניחו.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Permission Modes</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
       <div class="notes-src"><code>/hooks</code> מציג את <b>הקונפיגורציה הפעילה</b> של ה-hooks לאירועי-כלי. <b>הערה מול הטיוטה:</b> נמנעתי מ-“/hooks test” ו-“/hooks logs” כתת-פקודות כי הן לא מתועדות. הדרך האמיתית לבדוק hook: להריץ את הסקריפט ידנית עם אירוע-דוגמה ב-stdin, ולעקוב אחרי <code>audit.jsonl</code> בזמן אמת. המסר קריטי: <b>באג שקט ב-hook = הפרת-מדיניות שקטה</b> — בדקו לפני שאתם סומכים, אל תניחו.</div>
     </section>
 
     <!-- ════════ 27 · Responsibility Contract (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Governance</span></div>
-      <h2 class="s-title">The Agent Responsibility Contract</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
+      <h2 class="s-title"><span class="t-en">The Agent Responsibility Contract</span><span class="t-he">חוזה-האחריות של האג'נט</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.05fr .95fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -924,19 +947,19 @@ Active hook configuration
 - Modify audit logs · bypass code review</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px">🚦 Escalation rules</div><p style="font-size:14.5px">Escalate if <b>3 consecutive tool calls fail.</b><br>Escalate before any op costing <b>&gt; $5.</b></p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Every team should write one.</b> It's the plain-English contract that hooks + permission modes then encode <b>mechanically.</b></p></div>
+            <div class="card fragment" style="margin-bottom:12px"><div class="h" style="font-size:16px"><span class="t-en">🚦 Escalation rules</span><span class="t-he">🚦 כללי הסלמה</span></div><p style="font-size:14.5px"><span class="t-en">Escalate if <b>3 consecutive tool calls fail.</b><br>Escalate before any op costing <b>&gt; $5.</b></span><span class="t-he">הסלימו אם <b>3 קריאות-כלי רצופות נכשלות.</b><br>הסלימו לפני כל פעולה שעולה <b><span style="direction:ltr;unicode-bidi:isolate">&gt; $5</span>.</b></span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>Every team should write one.</b> It's the plain-English contract that hooks + permission modes then encode <b>mechanically.</b></span><span class="t-he"><b>כל צוות צריך לכתוב אחד.</b> זה החוזה באנגלית פשוטה שה-hooks ומצבי-ההרשאה מקודדים אחר כך <b>מכנית.</b></span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Governance</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
       <div class="notes-src">חוזה-האחריות של האג'נט — מסמך של עמוד-שניים. שלוש קטגוריות: <b>מותר בלי אישור</b> (קריאה, טסטים, ענפים, PR-ים, DB staging), <b>דורש אישור מפורש</b> (push ל-main, כתיבה ל-.env/secrets/CI, מיגרציות), <b>אסור</b> (DELETE על prod, force-push, שינוי לוגי-ביקורת, עקיפת code review). ועוד כללי <b>הסלמה</b>: אם 3 קריאות-כלי רצופות נכשלות, או לפני פעולה שעולה &gt;$5. כל צוות צריך לכתוב אחד — זה החוזה באנגלית פשוטה שה-hooks ומצבי-ההרשאה מקודדים אחר כך <b>מכנית</b>.</div>
     </section>
 
     <!-- ════════ 28 · /code-review ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Governance</span></div>
-      <h2 class="s-title">The <code>/code-review</code> command</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
+      <h2 class="s-title"><span class="t-en">The <code>/code-review</code> command</span><span class="t-he">פקודת <code>/code-review</code></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -954,20 +977,20 @@ Reviewing feat/session-timeout vs main…
 <span class="ok">STYLE: clean     Review: 47s</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px">Built-in review of the <b>current diff</b> — findings categorized by severity.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px">Reads <b>diff + context</b>, not just raw lines. Effort levels <code>low…max</code>; <code>ultra</code> = cloud review.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><b>Run it before opening a PR</b> — it catches most reviewer findings first. <code>--fix</code> applies them.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Built-in review of the <b>current diff</b> — findings categorized by severity.</span><span class="t-he">ביקורת מובנית של ה-<b>diff הנוכחי</b> — ממצאים מסווגים לפי חומרה.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Reads <b>diff + context</b>, not just raw lines. Effort levels <code>low…max</code>; <code>ultra</code> = cloud review.</span><span class="t-he">קוראת <b>diff + הקשר</b>, לא רק שורות גולמיות. רמות-מאמץ <code>low…max</code>; <code>ultra</code> = ביקורת-ענן.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en"><b>Run it before opening a PR</b> — it catches most reviewer findings first. <code>--fix</code> applies them.</span><span class="t-he"><b>הריצו אותה לפני פתיחת PR</b> — היא תופסת מראש את רוב ממצאי-הסוקר. <code>--fix</code> מיישם אותם.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Governance</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
       <div class="notes-src"><b>תיקון מול הטיוטה:</b> הפקודה היא <code>/code-review</code> (לא <code>/review</code>). היא בודקת את ה-<b>diff הנוכחי</b> ומחזירה ממצאים לפי חומרה — נכונות, יעילות, סגנון. היא קוראת diff + הקשר, לא רק שורות גולמיות. יש רמות-מאמץ (<code>low…max</code>), ו-<code>ultra</code> מריץ ביקורת-ענן עמוקה; <code>--fix</code> מיישם, <code>--comment</code> מפרסם כהערות-PR. הריצו אותה <b>לפני</b> פתיחת PR — היא תופסת את רוב ממצאי-הסוקר לפני שאדם רואה אותם.</div>
     </section>
 
     <!-- ════════ 29 · /security-review ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Governance</span></div>
-      <h2 class="s-title">The <code>/security-review</code> command</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
+      <h2 class="s-title"><span class="t-en">The <code>/security-review</code> command</span><span class="t-he">פקודת <code>/security-review</code></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -986,20 +1009,20 @@ Scanning pending changes on this branch…
   admin.py:89 — missing CSRF protection</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><b>Dedicated security pass</b> — injection, auth, data exposure — beyond <code>/code-review</code>.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px">Scans the branch's git diff against <b>OWASP Top 10 + your project rules.</b></p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><b>Your security team's force multiplier</b> — often wired as a CI check on every PR.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en"><b>Dedicated security pass</b> — injection, auth, data exposure — beyond <code>/code-review</code>.</span><span class="t-he"><b>מעבר-אבטחה ייעודי</b> — injection, הרשאה, חשיפת-מידע — מעבר ל-<code>/code-review</code>.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Scans the branch's git diff against <b>OWASP Top 10 + your project rules.</b></span><span class="t-he">סורק את ה-git diff של הענף מול <b>OWASP Top 10 + חוקי-הפרויקט שלכם.</b></span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en"><b>Your security team's force multiplier</b> — often wired as a CI check on every PR.</span><span class="t-he"><b>מכפיל-כוח לצוות-האבטחה שלכם</b> — לרוב מחווט כבדיקת-CI על כל PR.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Governance</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
       <div class="notes-src"><code>/security-review</code> היא ביקורת-אבטחה ייעודית — מנתחת את ה-git diff של הענף ומזהה סיכונים: injection, בעיות-הרשאה, חשיפת-מידע — מעבר למה ש-<code>/code-review</code> תופס. הסטנדרט: OWASP Top 10 <b>ועוד</b> חוקי-הפרויקט שלכם. לרוב מחווטים אותה כ-<b>בדיקת-CI</b> על כל PR. זה מכפיל-כוח לצוות-האבטחה — תופס חלק ניכר מהפגיעויות הנפוצות לפני merge.</div>
     </section>
 
     <!-- ════════ 30 · Audit Trails ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Governance</span></div>
-      <h2 class="s-title">Audit trails</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
+      <h2 class="s-title"><span class="t-en">Audit trails</span><span class="t-he">לוגי ביקורת</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -1012,214 +1035,214 @@ Scanning pending changes on this branch…
  <span class="ky">"approved_by"</span>:<span class="st">"alice"</span>}</div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px">Generated by a <b>PostToolUse hook</b> — the shape is yours to define.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><b>JSON Lines</b> — easy to grep, parse, ship to a SIEM.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px">Required for <b>SOC 2 · ISO 27001 · HIPAA.</b> Retention 1–7 years.</p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px">The hook system makes them <b>trivial</b> — no excuse to skip.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Generated by a <b>PostToolUse hook</b> — the shape is yours to define.</span><span class="t-he">נוצרים על ידי <b>PostToolUse hook</b> — המבנה נתון להגדרתכם.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en"><b>JSON Lines</b> — easy to grep, parse, ship to a SIEM.</span><span class="t-he"><b>JSON Lines</b> — קל ל-grep, לפרסר, ולשלוח ל-SIEM.</span></p></div>
+            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Required for <b>SOC 2 · ISO 27001 · HIPAA.</b> Retention 1–7 years.</span><span class="t-he">נדרש ל-<b>SOC 2 · ISO 27001 · HIPAA.</b> שמירה <span style="direction:ltr;unicode-bidi:isolate">1–7</span> שנים.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en">The hook system makes them <b>trivial</b> — no excuse to skip.</span><span class="t-he">מערכת ה-hooks הופכת אותם ל<b>טריוויאליים</b> — אין תירוץ לדלג.</span></p></div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Governance</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
       <div class="notes-src">לוגי-ביקורת נוצרים על ידי <b>PostToolUse hook</b> — אתם מגדירים את המבנה (מי, מתי, איזה כלי, מי אישר). <b>JSON Lines</b> (שורה לאירוע) — קל ל-grep, לפרסר, ולשלוח ל-SIEM. נדרש ל-<b>SOC 2, ISO 27001, HIPAA</b>, עם שמירה של 1–7 שנים לפי מדיניות. הנקודה: מערכת ה-hooks הופכת את זה ל<b>טריוויאלי</b> — אין תירוץ לדלג עליו בתעשיות מפוקחות.</div>
     </section>
 
     <!-- ════════ 31 · Compliance & Observability (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Governance</span></div>
-      <h2 class="s-title">Compliance &amp; observability</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
+      <h2 class="s-title"><span class="t-en">Compliance &amp; observability</span><span class="t-he">ציות ותצפיתיות</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
-          <div class="card fragment"><div class="h">📤 Ship logs to</div><p style="font-size:14.5px;line-height:1.7">Splunk · Datadog<br>ELK · Sentry<br>a custom SIEM</p></div>
-          <div class="card fragment"><div class="h">📊 Dashboards</div><p style="font-size:14.5px;line-height:1.7">Tool usage by user<br>Cost by team<br>Deny rate · escalation rate</p></div>
-          <div class="card fragment"><div class="h">🚨 Alerts</div><p style="font-size:14.5px;line-height:1.7">Failed hooks<br>Deny spikes<br>Cost anomalies</p></div>
+          <div class="card fragment"><div class="h">📤 <span class="t-en">Ship logs to</span><span class="t-he">שולחים לוגים אל</span></div><p style="font-size:14.5px;line-height:1.7"><span class="t-en">Splunk · Datadog<br>ELK · Sentry<br>a custom SIEM</span><span class="t-he">Splunk · Datadog<br>ELK · Sentry<br>SIEM מותאם</span></p></div>
+          <div class="card fragment"><div class="h">📊 <span class="t-en">Dashboards</span><span class="t-he">דשבורדים</span></div><p style="font-size:14.5px;line-height:1.7"><span class="t-en">Tool usage by user<br>Cost by team<br>Deny rate · escalation rate</span><span class="t-he">שימוש-כלים לפי משתמש<br>עלות לפי צוות<br>שיעור-חסימות · שיעור-הסלמות</span></p></div>
+          <div class="card fragment"><div class="h">🚨 <span class="t-en">Alerts</span><span class="t-he">התראות</span></div><p style="font-size:14.5px;line-height:1.7"><span class="t-en">Failed hooks<br>Deny spikes<br>Cost anomalies</span><span class="t-he">hooks שנכשלו<br>זינוקים בחסימות<br>חריגות-עלות</span></p></div>
         </div>
-        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:20px"><p style="font-size:15.5px">Enable <code style="background:rgba(255,255,255,.12);color:#bfe9ff">CLAUDE_CODE_ENABLE_TELEMETRY=1</code> with an <b>OpenTelemetry</b> exporter, and once you have audit data you can build a <b style="color:#fff">Claude Code adoption dashboard</b> — teams value it for cross-team transparency.</p></div>
+        <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:20px"><p style="font-size:15.5px"><span class="t-en">Enable <code style="background:rgba(255,255,255,.12);color:#bfe9ff">CLAUDE_CODE_ENABLE_TELEMETRY=1</code> with an <b>OpenTelemetry</b> exporter, and once you have audit data you can build a <b style="color:#fff">Claude Code adoption dashboard</b> — teams value it for cross-team transparency.</span><span class="t-he">מפעילים <code style="background:rgba(255,255,255,.12);color:#bfe9ff">CLAUDE_CODE_ENABLE_TELEMETRY=1</code> עם exporter של <b>OpenTelemetry</b>, וברגע שיש נתוני-ביקורת אפשר לבנות <b style="color:#fff">דשבורד-אימוץ ל-Claude Code</b> — צוותים מוצאים בו ערך לשקיפות חוצת-ארגון.</span></p></div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Governance</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
       <div class="notes-src">מהלוגים לתצפיתיות. <b>שולחים</b> ל-Splunk/Datadog/ELK/Sentry/SIEM. <b>דשבורדים:</b> שימוש-כלים לפי משתמש, עלות לפי צוות, שיעור-חסימות, שיעור-הסלמות. <b>התראות:</b> hooks שנכשלו, זינוקים בחסימות, חריגות-עלות. מנגנון אמיתי: <code>CLAUDE_CODE_ENABLE_TELEMETRY=1</code> עם exporter של OpenTelemetry. ברגע שיש נתוני-ביקורת אפשר לבנות <b>דשבורד-אימוץ</b> ל-Claude Code — צוותים מוצאים בו ערך לשקיפות חוצת-ארגון.</div>
     </section>
 
     <!-- ════════ 32 · Cost mechanics ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Cost</span></div>
-      <h2 class="s-title">Cost mechanics — per token</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Cost</span><span class="t-he">עלות</span></span></div>
+      <h2 class="s-title"><span class="t-en">Cost mechanics — per token</span><span class="t-he">מכניקת עלות — לפי טוקן</span></h2>
       <div class="s-body">
         <div class="cmp" style="grid-template-columns:.9fr .7fr .7fr 1.2fr">
-          <div class="ch a" style="background:#3a4a63">Model</div><div class="ch a">Input</div><div class="ch a">Output</div><div class="ch b">Best for</div>
-          <div class="a-cell" style="font-weight:800;color:var(--navy)">Haiku 4.5</div><div class="a-cell mono">$1 / M</div><div class="a-cell mono">$5 / M</div><div class="b-cell">Exploration · planning</div>
-          <div class="a-cell" style="font-weight:800;color:var(--navy)">Sonnet 5</div><div class="a-cell mono">$3 / M</div><div class="a-cell mono">$15 / M</div><div class="b-cell">Daily implementation work</div>
-          <div class="a-cell" style="font-weight:800;color:var(--navy);border-bottom:0">Opus 4.8</div><div class="a-cell mono" style="border-bottom:0">$5 / M</div><div class="a-cell mono" style="border-bottom:0">$25 / M</div><div class="b-cell" style="border-bottom:0">Hard synthesis · security review</div>
+          <div class="ch a" style="background:#3a4a63"><span class="t-en">Model</span><span class="t-he">מודל</span></div><div class="ch a"><span class="t-en">Input</span><span class="t-he">קלט</span></div><div class="ch a"><span class="t-en">Output</span><span class="t-he">פלט</span></div><div class="ch b"><span class="t-en">Best for</span><span class="t-he">מתאים ל-</span></div>
+          <div class="a-cell" style="font-weight:800;color:var(--navy)">Haiku 4.5</div><div class="a-cell mono">$1 / M</div><div class="a-cell mono">$5 / M</div><div class="b-cell"><span class="t-en">Exploration · planning</span><span class="t-he">חקירה · תכנון</span></div>
+          <div class="a-cell" style="font-weight:800;color:var(--navy)">Sonnet 5</div><div class="a-cell mono">$3 / M</div><div class="a-cell mono">$15 / M</div><div class="b-cell"><span class="t-en">Daily implementation work</span><span class="t-he">עבודת-מימוש יומית</span></div>
+          <div class="a-cell" style="font-weight:800;color:var(--navy);border-bottom:0">Opus 4.8</div><div class="a-cell mono" style="border-bottom:0">$5 / M</div><div class="a-cell mono" style="border-bottom:0">$25 / M</div><div class="b-cell" style="border-bottom:0"><span class="t-en">Hard synthesis · security review</span><span class="t-he">סינתזה קשה · ביקורת-אבטחה</span></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
-          <div class="card fragment"><p style="font-size:15px">Priced per <b>input + output</b> token. <span style="color:var(--text-muted)">(Published API list price per M tokens — check your plan/provider for current rates.)</span></p></div>
-          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px">A typical agentic session: <b>100K–500K tokens · $1–$30;</b> $100+ on heavy refactors. A <b>$5</b> session that saves 30 min is a great trade.</p></div>
+          <div class="card fragment"><p style="font-size:15px"><span class="t-en">Priced per <b>input + output</b> token. <span style="color:var(--text-muted)">(Published API list price per M tokens — check your plan/provider for current rates.)</span></span><span class="t-he">מתומחר לפי טוקן <b>קלט + פלט</b>. <span style="color:var(--text-muted)">(מחיר-רשימה רשמי ל-API לכל <span style="direction:ltr;unicode-bidi:isolate">M</span> טוקנים — בדקו אצל הספק/התוכנית שלכם למחיר עדכני.)</span></span></p></div>
+          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en">A typical agentic session: <b>100K–500K tokens · $1–$30;</b> $100+ on heavy refactors. A <b>$5</b> session that saves 30 min is a great trade.</span><span class="t-he">סשן אג'נטי טיפוסי: <b><span style="direction:ltr;unicode-bidi:isolate">100K–500K</span> טוקנים · <span style="direction:ltr;unicode-bidi:isolate">$1–$30</span>;</b> <span style="direction:ltr;unicode-bidi:isolate">$100+</span> בריפקטורים כבדים. סשן של <b><span style="direction:ltr;unicode-bidi:isolate">$5</span></b> שחוסך <span style="direction:ltr;unicode-bidi:isolate">30</span> דקות הוא עסקה מצוינת.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Cost</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
       <div class="notes-src">מכניקת עלות — לפי טוקן. <b>מחירי-רשימה מאומתים (למיליון טוקנים):</b> Haiku 4.5 זול (~$1/$5) — לחקירה ותכנון; Sonnet 5 באמצע (~$3/$15) — לעבודת-מימוש יומית; Opus 4.8 (~$5/$25) — לסינתזה קשה וביקורת-אבטחה. <b>בדקו אצל הספק/התוכנית שלכם למחיר עדכני.</b> סשן אג'נטי טיפוסי: 100K–500K טוקנים, $1–$30; $100+ בריפקטורים כבדים. המסר: סשן של $5 שחוסך 30 דקות הוא עסקה מצוינת — העלות אמיתית אבל קטנה יחסית לשעות-הנדסה.</div>
     </section>
 
     <!-- ════════ 33 · Budgets & limits ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Cost</span></div>
-      <h2 class="s-title">Budgets &amp; spend limits</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Cost</span><span class="t-he">עלות</span></span></div>
+      <h2 class="s-title"><span class="t-en">Budgets &amp; spend limits</span><span class="t-he">תקציבים ומגבלות-הוצאה</span></h2>
       <div class="s-body">
-        <p class="lead fragment" style="font-size:16.5px;margin-bottom:18px">There's no single <code>maxCostUsd</code> setting — budgets are <b>operational:</b> monitor with these, enforce with policy + a Stop hook.</p>
+        <p class="lead fragment" style="font-size:16.5px;margin-bottom:18px"><span class="t-en">There's no single <code>maxCostUsd</code> setting — budgets are <b>operational:</b> monitor with these, enforce with policy + a Stop hook.</span><span class="t-he">אין הגדרת <code>maxCostUsd</code> אחת — תקציבים הם <b>תפעוליים:</b> מנטרים עם אלה, אוכפים עם מדיניות + Stop hook.</span></p>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:14px 20px">
-          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">📟</span><div><div class="h" style="font-size:16px;margin:0 0 2px"><code>/usage</code> · <code>/cost</code></div><p style="font-size:14px">Live session cost, plan limits, breakdown by skill/subagent/plugin/MCP.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">📈</span><div><div class="h" style="font-size:16px;margin:0 0 2px">Statusline</div><p style="font-size:14px">Show live cost every turn — <code>/statusline</code>. Never lose the feedback.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">🛰</span><div><div class="h" style="font-size:16px;margin:0 0 2px">OTEL metrics</div><p style="font-size:14px">Export spend to org dashboards; alert on anomalies.</p></div></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span style="font-size:22px">🛑</span><div><div class="h" style="font-size:16px;margin:0 0 2px">Stop-hook guard + policy</div><p style="font-size:14px">Managed settings + a Stop hook that pauses when a turn-count/threshold is hit.</p></div></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">📟</span><div><div class="h" style="font-size:16px;margin:0 0 2px"><code>/usage</code> · <code>/cost</code></div><p style="font-size:14px"><span class="t-en">Live session cost, plan limits, breakdown by skill/subagent/plugin/MCP.</span><span class="t-he">עלות-סשן חיה, מגבלות-תוכנית, פירוק לפי skill/subagent/plugin/MCP.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">📈</span><div><div class="h" style="font-size:16px;margin:0 0 2px">Statusline</div><p style="font-size:14px"><span class="t-en">Show live cost every turn — <code>/statusline</code>. Never lose the feedback.</span><span class="t-he">מציגים עלות חיה בכל תור — <code>/statusline</code>. לא מאבדים את המשוב.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start"><span style="font-size:22px">🛰</span><div><div class="h" style="font-size:16px;margin:0 0 2px"><span class="t-en">OTEL metrics</span><span class="t-he">מטריקות OTEL</span></div><p style="font-size:14px"><span class="t-en">Export spend to org dashboards; alert on anomalies.</span><span class="t-he">מייצאים הוצאה לדשבורדים ארגוניים; מתריעים על חריגות.</span></p></div></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:flex-start;border-color:#bce6ff;background:#f4fbff"><span style="font-size:22px">🛑</span><div><div class="h" style="font-size:16px;margin:0 0 2px"><span class="t-en">Stop-hook guard + policy</span><span class="t-he">מגן Stop-hook + מדיניות</span></div><p style="font-size:14px"><span class="t-en">Managed settings + a Stop hook that pauses when a turn-count/threshold is hit.</span><span class="t-he">settings מנוהל + Stop hook שמשהה כשמגיעים לסף/מספר-תורים.</span></p></div></div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;margin-top:18px"><code>/usage-credits</code> keeps you working past a plan limit. Together, these stop <b>“$200 surprise sessions.”</b></p>
+        <p class="lead fragment" style="font-size:15.5px;margin-top:18px"><span class="t-en"><code>/usage-credits</code> keeps you working past a plan limit. Together, these stop <b>“$200 surprise sessions.”</b></span><span class="t-he"><code>/usage-credits</code> ממשיך לעבוד מעבר למגבלת-תוכנית. יחד, אלה עוצרים <b>“סשנים של <span style="direction:ltr;unicode-bidi:isolate">$200</span> בהפתעה.”</b></span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Cost</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
       <div class="notes-src"><b>תיקון מהותי מול הטיוטה:</b> אין מפתח <code>budgets{maxCostUsd}</code> ב-settings.json — זה נראה כמו המצאה. תקציבים הם <b>תפעוליים</b>: <b>מנטרים</b> עם <code>/usage</code> (כינוי: <code>/cost</code>) שמראה עלות-סשן חיה ומגבלות-תוכנית עם פירוק לפי skill/subagent/plugin/MCP; מציגים עלות חיה ב-statusline; מייצאים ל-OTEL לדשבורדים והתראות. <b>אוכפים</b> עם מדיניות מנוהלת + Stop hook שמשהה מעל סף. <code>/usage-credits</code> ממשיך לעבוד מעבר למגבלת-תוכנית. יחד — עוצרים “סשנים של $200 בהפתעה”.</div>
     </section>
 
     <!-- ════════ 34 · Multi-model (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Cost</span></div>
-      <h2 class="s-title">Multi-model strategy</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Cost</span><span class="t-he">עלות</span></span></div>
+      <h2 class="s-title"><span class="t-en">Multi-model strategy</span><span class="t-he">אסטרטגיית רב-מודל</span></h2>
       <div class="s-body">
-        <p class="lead fragment" style="font-size:17px;margin-bottom:20px">Task: <em>“Refactor the billing module”</em> — match the model to the sub-task's difficulty.</p>
+        <p class="lead fragment" style="font-size:17px;margin-bottom:20px"><span class="t-en">Task: <em>“Refactor the billing module”</em> — match the model to the sub-task's difficulty.</span><span class="t-he">משימה: <em>“ריפקטור למודול-החיוב”</em> — תואמים מודל לקושי של תת-המשימה.</span></p>
         <div class="flow" style="margin-bottom:20px">
-          <div class="node fragment" style="background:rgba(43,189,126,.14);border-color:var(--green)"><div class="t" style="color:#54e0a0">Haiku</div><p>plan + explore files</p><div style="font-family:'JetBrains Mono';font-weight:800;color:#54e0a0;margin-top:6px">~$0.10</div></div>
+          <div class="node fragment" style="background:rgba(43,189,126,.14);border-color:var(--green)"><div class="t" style="color:#54e0a0">Haiku</div><p><span class="t-en">plan + explore files</span><span class="t-he">תכנון + חקירת קבצים</span></p><div style="font-family:'JetBrains Mono';font-weight:800;color:#54e0a0;margin-top:6px">~$0.10</div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment" style="background:rgba(0,200,255,.12);border-color:var(--cyan)"><div class="t" style="color:#7fd8ff">Sonnet</div><p>implementation</p><div style="font-family:'JetBrains Mono';font-weight:800;color:#7fd8ff;margin-top:6px">~$2.00</div></div>
+          <div class="node fragment" style="background:rgba(0,200,255,.12);border-color:var(--cyan)"><div class="t" style="color:#7fd8ff">Sonnet</div><p><span class="t-en">implementation</span><span class="t-he">מימוש</span></p><div style="font-family:'JetBrains Mono';font-weight:800;color:#7fd8ff;margin-top:6px">~$2.00</div></div>
           <div class="arr fragment">→</div>
-          <div class="node fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent)"><div class="t" style="color:#ffb060">Opus</div><p>final review + security audit</p><div style="font-family:'JetBrains Mono';font-weight:800;color:#ffb060;margin-top:6px">~$5.00</div></div>
+          <div class="node fragment" style="background:rgba(255,122,0,.14);border-color:var(--accent)"><div class="t" style="color:#ffb060">Opus</div><p><span class="t-en">final review + security audit</span><span class="t-he">ביקורת סופית + ביקורת-אבטחה</span></p><div style="font-family:'JetBrains Mono';font-weight:800;color:#ffb060;margin-top:6px">~$5.00</div></div>
           <div class="arr fragment">=</div>
-          <div class="node fragment" style="background:var(--grad);border:0"><div class="t" style="color:#fff">≈ half the cost</div><p style="color:#dbeafe">vs all-Opus · illustrative</p></div>
+          <div class="node fragment" style="background:var(--grad);border:0"><div class="t" style="color:#fff"><span class="t-en">≈ half the cost</span><span class="t-he">≈ חצי מהעלות</span></div><p style="color:#dbeafe"><span class="t-en">vs all-Opus · illustrative</span><span class="t-he">מול Opus לכל אורך · להמחשה</span></p></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:16px">
-          <div class="card fragment"><p style="font-size:15px">Switch with <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/model</code> mid-session; subagents can each run a different model.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><b>Cuts cost substantially</b> with little quality loss — the cheap models do the cheap work. Adopt it by default.</p></div>
+          <div class="card fragment"><p style="font-size:15px"><span class="t-en">Switch with <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/model</code> mid-session; subagents can each run a different model.</span><span class="t-he">מחליפים עם <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/model</code> באמצע סשן; תת-אג'נטים יכולים כל אחד לרוץ במודל אחר.</span></p></div>
+          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en"><b>Cuts cost substantially</b> with little quality loss — the cheap models do the cheap work. Adopt it by default.</span><span class="t-he"><b>חוסך עלות משמעותית</b> באובדן-איכות מזערי — המודלים הזולים עושים את העבודה הזולה. לאמץ כברירת-מחדל.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Cost</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
       <div class="notes-src">אסטרטגיית רב-מודל. משימה: “ריפקטור למודול-החיוב”. תואמים מודל לקושי של תת-המשימה: <b>Haiku</b> לתכנון וחקירה (~$0.10), <b>Sonnet</b> למימוש (~$2), <b>Opus</b> לביקורת-סופית ואבטחה (~$5) — סה”כ ~$7 מול ~$15 עם Opus לכל אורך הדרך. מחליפים עם <code>/model</code> באמצע סשן; תת-אג'נטים יכולים כל אחד לרוץ במודל אחר. <b>40–60% חיסכון</b> באובדן-איכות מזערי — לאמץ כברירת-מחדל.</div>
     </section>
 
     <!-- ════════ 35 · Caching ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Cost</span></div>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Cost</span><span class="t-he">עלות</span></span></div>
       <h2 class="s-title">Prompt caching</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px">
-          <div class="stat fragment"><div class="big">~10%</div><div class="lb">the cost of a <b>cached</b> input token vs a fresh one</div></div>
-          <div class="stat fragment"><div class="big">30–50%</div><div class="lb">input-cost reduction on long sessions with a <b>stable <code>CLAUDE.md</code></b></div></div>
+          <div class="stat fragment"><div class="big">~10%</div><div class="lb"><span class="t-en">the cost of a <b>cached</b> input token vs a fresh one</span><span class="t-he">מהעלות של טוקן-קלט <b>מהמטמון</b> מול טוקן טרי</span></div></div>
+          <div class="stat fragment"><div class="big">30–50%</div><div class="lb"><span class="t-en">input-cost reduction on long sessions with a <b>stable <code>CLAUDE.md</code></b></span><span class="t-he">הפחתה בעלות-הקלט בסשנים ארוכים עם <b><code>CLAUDE.md</code> יציב</b></span></div></div>
         </div>
         <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:14px">
-          <div class="card fragment"><p style="font-size:14.5px">Caches <b>repeated prefixes</b> — <code>CLAUDE.md</code>, system prompt, stable context.</p></div>
-          <div class="card fragment"><p style="font-size:14.5px">Cache <b>TTL ~5 min</b>, renewed on each hit.</p></div>
-          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><b>Automatic in Claude Code</b> — knowing it exists makes your bill make sense.</p></div>
+          <div class="card fragment"><p style="font-size:14.5px"><span class="t-en">Caches <b>repeated prefixes</b> — <code>CLAUDE.md</code>, system prompt, stable context.</span><span class="t-he">שומר במטמון <b>פרֶפיקסים חוזרים</b> — <code>CLAUDE.md</code>, system prompt, הקשר יציב.</span></p></div>
+          <div class="card fragment"><p style="font-size:14.5px"><span class="t-en">Cache <b>TTL ~5 min</b>, renewed on each hit.</span><span class="t-he"><b>TTL של המטמון <span style="direction:ltr;unicode-bidi:isolate">~5 min</span></b>, מתחדש בכל פגיעה.</span></p></div>
+          <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en"><b>Automatic in Claude Code</b> — knowing it exists makes your bill make sense.</span><span class="t-he"><b>אוטומטי ב-Claude Code</b> — עצם הידיעה שזה קיים גורם לחשבון שלכם להתחבר.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Cost</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
       <div class="notes-src">Prompt caching לפרֶפיקסים חוזרים — CLAUDE.md, system prompt, הקשר יציב. טוקן-קלט <b>מהמטמון עולה ~10%</b> מרגיל; ה-TTL בערך 5 דקות, מתחדש בכל פגיעה. בסשנים ארוכים עם CLAUDE.md יציב זה <b>30–50% הפחתה</b> בעלות-הקלט. זה <b>אוטומטי ב-Claude Code</b> — אין מה להגדיר; פשוט לדעת שזה קיים גורם למספרים בחשבון להתחבר. עוד סיבה לשמור CLAUDE.md רזה ויציב.</div>
     </section>
 
     <!-- ════════ 36 · Cost anti-patterns ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Cost</span></div>
-      <h2 class="s-title">Anti-patterns</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Cost</span><span class="t-he">עלות</span></span></div>
+      <h2 class="s-title"><span class="t-en">Anti-patterns</span><span class="t-he">אנטי-דפוסים</span></h2>
       <div class="s-body">
         <div class="cols" style="gap:11px">
-          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><b>Opus for everything</b> — wasteful; reserve it for genuinely hard problems.</p></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><b>No budgets</b> — invites $200+ accidents.</p></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><b>Ignoring the statusline</b> — kills cost feedback; review every session.</p></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><b>Bloated <code>CLAUDE.md</code></b> — multiplies input cost on every single turn.</p></div>
-          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><b>No <code>/compact</code> discipline</b> — long sessions waste tokens on stale history.</p></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><span class="t-en"><b>Opus for everything</b> — wasteful; reserve it for genuinely hard problems.</span><span class="t-he"><b>Opus לכל דבר</b> — בזבזני; שמרו אותו לבעיות קשות באמת.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><span class="t-en"><b>No budgets</b> — invites $200+ accidents.</span><span class="t-he"><b>אין תקציבים</b> — מזמין תאונות של <span style="direction:ltr;unicode-bidi:isolate">$200+</span>.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><span class="t-en"><b>Ignoring the statusline</b> — kills cost feedback; review every session.</span><span class="t-he"><b>התעלמות מה-statusline</b> — הורגת את משוב-העלות; סקרו כל סשן.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><span class="t-en"><b>Bloated <code>CLAUDE.md</code></b> — multiplies input cost on every single turn.</span><span class="t-he"><b><code>CLAUDE.md</code> נפוח</b> — מכפיל עלות-קלט בכל תור.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:14px;align-items:center;border-left:4px solid var(--red)"><span style="font-size:22px;color:var(--red)">✕</span><p style="font-size:15.5px;color:var(--navy)"><span class="t-en"><b>No <code>/compact</code> discipline</b> — long sessions waste tokens on stale history.</span><span class="t-he"><b>חוסר משמעת <code>/compact</code></b> — סשנים ארוכים מבזבזים טוקנים על היסטוריה מיושנת.</span></p></div>
         </div>
-        <p class="lead fragment" style="font-size:16.5px;text-align:center;margin-top:20px">Most cost overruns are <b>operational, not architectural</b> — same workflow, bad habits.</p>
+        <p class="lead fragment" style="font-size:16.5px;text-align:center;margin-top:20px"><span class="t-en">Most cost overruns are <b>operational, not architectural</b> — same workflow, bad habits.</span><span class="t-he">רוב חריגות-העלות הן <b>תפעוליות, לא ארכיטקטוניות</b> — אותה זרימת-עבודה, הרגלים רעים.</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Cost</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
       <div class="notes-src">אנטי-דפוסים בעלות: <b>Opus לכל דבר</b> (בזבזני — שמרו אותו לבעיות קשות באמת); <b>אין תקציבים</b> (מזמין תאונות של $200+); <b>התעלמות מה-statusline</b> (הורגת את משוב-העלות); <b>CLAUDE.md נפוח</b> (מכפיל עלות-קלט בכל תור); <b>חוסר משמעת <code>/compact</code></b> (סשנים ארוכים מבזבזים טוקנים על היסטוריה מיושנת). המסר: רוב חריגות-העלות הן <b>תפעוליות, לא ארכיטקטוניות</b> — אותה זרימת-עבודה, הרגלים רעים. תוקנים בהרגלים, לא בכלים.</div>
     </section>
 
     <!-- ════════ 37 · Live demo (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Live Demo</span></div>
-      <h2 class="s-title">Build the harness, end-to-end</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Live Demo</span><span class="t-he">דמו חי</span></span></div>
+      <h2 class="s-title"><span class="t-en">Build the harness, end-to-end</span><span class="t-he">בונים את הרתמה מקצה לקצה</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px 22px">
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">1</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0">PreToolUse hook blocking dangerous bash</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">6 min</span></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">2</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0">PostToolUse audit hook</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">5 min</span></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">3</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0">Auto Mode on a real feature</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">10 min</span></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">4</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0">Wire hooks into CI (GitHub Actions)</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">6 min</span></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">5</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><code>/code-review</code> + <code>/security-review</code> on a PR</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">8 min</span></div>
-          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">6</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0">Budget monitoring &amp; the spend-stop</div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)">5 min</span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">1</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">PreToolUse hook blocking dangerous bash</span><span class="t-he">hook של PreToolUse שחוסם bash מסוכן</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">6 min</span><span class="t-he">6 דק'</span></span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">2</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">PostToolUse audit hook</span><span class="t-he">hook של PostToolUse ל-audit</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">5 min</span><span class="t-he">5 דק'</span></span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">3</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">Auto Mode on a real feature</span><span class="t-he">Auto Mode על פיצ'ר אמיתי</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">10 min</span><span class="t-he">10 דק'</span></span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">4</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">Wire hooks into CI (GitHub Actions)</span><span class="t-he">חיווט hooks ל-CI (GitHub Actions)</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">6 min</span><span class="t-he">6 דק'</span></span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">5</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en"><code>/code-review</code> + <code>/security-review</code> on a PR</span><span class="t-he"><code>/code-review</code> + <code>/security-review</code> על PR</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">8 min</span><span class="t-he">8 דק'</span></span></div>
+          <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">6</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">Budget monitoring &amp; the spend-stop</span><span class="t-he">ניטור-תקציב ועצירת-הוצאה</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">5 min</span><span class="t-he">5 דק'</span></span></div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:20px">40 minutes · we assemble every piece from today into <b style="color:#fff">one working harness.</b></p>
+        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:20px"><span class="t-en">40 minutes · we assemble every piece from today into <b style="color:#fff">one working harness.</b></span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">40</span> דקות · מרכיבים את כל מה שלמדנו היום ל<b style="color:#fff">רתמה אחת עובדת.</b></span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Live Demo</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Live Demo</span><span class="t-he"><b>מפגש 4</b> · דמו חי</span></span></div>
       <div class="notes-src">דמו חי, 40 דקות — בונים את הרתמה מקצה לקצה: (1) PreToolUse שחוסם bash מסוכן, (2) PostToolUse audit, (3) Auto Mode על פיצ'ר אמיתי, (4) חיווט hooks ל-CI ב-GitHub Actions, (5) <code>/code-review</code> + <code>/security-review</code> על PR, (6) ניטור-תקציב ועצירת-הוצאה. מרכיבים את כל מה שלמדנו היום ל<b>רתמה אחת עובדת</b>. עודדו את המשתתפים לרוץ יחד על הריפו שלהם.</div>
     </section>
 
     <!-- ════════ 38 · Key takeaways (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Today's key takeaways</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Today's key takeaways</span><span class="t-he">עיקרי היום</span></h2>
       <div class="s-body">
         <div class="cols" style="gap:12px">
-          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">1</span><p style="font-size:16.5px;color:#dbe7f5"><b style="color:#fff">Backpressure is the core of Level 6</b> — constraints over checklists.</p></div>
-          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">2</span><p style="font-size:16.5px;color:#dbe7f5"><b style="color:#fff">PreToolUse hooks are your line of defense</b> — install one today (block with <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code>).</p></div>
-          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">3</span><p style="font-size:16.5px;color:#dbe7f5"><b style="color:#fff">Auto Mode + a good harness = productive autonomy</b> — the harness is what makes it safe.</p></div>
-          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">4</span><p style="font-size:16.5px;color:#dbe7f5"><b style="color:#fff"><code>/code-review</code> + <code>/security-review</code></b> belong in every team's pre-PR workflow.</p></div>
-          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">5</span><p style="font-size:16.5px;color:#dbe7f5"><b style="color:#fff">Cost management is operational discipline</b> — monitor, multi-model, cache.</p></div>
+          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">1</span><p style="font-size:16.5px;color:#dbe7f5"><span class="t-en"><b style="color:#fff">Backpressure is the core of Level 6</b> — constraints over checklists.</span><span class="t-he"><b style="color:#fff">Backpressure הוא ליבת רמה 6</b> — אילוצים על צ'ק-ליסטים.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">2</span><p style="font-size:16.5px;color:#dbe7f5"><span class="t-en"><b style="color:#fff">PreToolUse hooks are your line of defense</b> — install one today (block with <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code>).</span><span class="t-he"><b style="color:#fff">PreToolUse hooks הם קו-ההגנה</b> — התקינו אחד היום (חוסמים עם <code style="background:rgba(255,255,255,.12);color:#ffb0a0">exit 2</code>).</span></p></div>
+          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">3</span><p style="font-size:16.5px;color:#dbe7f5"><span class="t-en"><b style="color:#fff">Auto Mode + a good harness = productive autonomy</b> — the harness is what makes it safe.</span><span class="t-he"><b style="color:#fff">Auto Mode + רתמה טובה = אוטונומיה פרודוקטיבית</b> — הרתמה היא מה שהופך אותה לבטוחה.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">4</span><p style="font-size:16.5px;color:#dbe7f5"><span class="t-en"><b style="color:#fff"><code>/code-review</code> + <code>/security-review</code></b> belong in every team's pre-PR workflow.</span><span class="t-he"><b style="color:#fff"><code>/code-review</code> + <code>/security-review</code></b> שייכים לזרימה שלפני-PR של כל צוות.</span></p></div>
+          <div class="card fragment" style="display:flex;gap:16px;align-items:center"><span class="num">5</span><p style="font-size:16.5px;color:#dbe7f5"><span class="t-en"><b style="color:#fff">Cost management is operational discipline</b> — monitor, multi-model, cache.</span><span class="t-he"><b style="color:#fff">ניהול-עלות הוא משמעת תפעולית</b> — ניטור, רב-מודל, מטמון.</span></p></div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Wrap-up</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Wrap-up</span><span class="t-he"><b>מפגש 4</b> · סיכום</span></span></div>
       <div class="notes-src">חמשת עמודי-התווך של מפגש 4: (1) <b>Backpressure</b> הוא ליבת רמה 6 — אילוצים על צ'ק-ליסטים. (2) <b>PreToolUse hooks</b> הם קו-ההגנה — התקינו אחד היום, וחוסמים עם <b>exit 2</b>. (3) <b>Auto Mode + רתמה טובה = אוטונומיה פרודוקטיבית</b> — הרתמה היא מה שהופך אותה לבטוחה. (4) <b><code>/code-review</code> + <code>/security-review</code></b> שייכים לזרימה שלפני-PR של כל צוות. (5) <b>ניהול-עלות הוא משמעת תפעולית</b> — ניטור, רב-מודל, מטמון.</div>
     </section>
 
     <!-- ════════ 39 · Homework ════════ -->
     <section class="slide">
-      <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Homework — due before Session 5</h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></span></div>
+      <h2 class="s-title"><span class="t-en">Homework — due before Session 5</span><span class="t-he">שיעורי בית — עד מפגש 5</span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.35fr .65fr;gap:26px;align-items:center">
           <div class="cols" style="gap:9px">
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">1</span><p style="font-size:14.5px">Author <b>PreToolUse + PostToolUse</b> hooks for your project (use the templates).</p></div>
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">2</span><p style="font-size:14.5px">Reach <b>“harness-ready”</b>: tests + types + linters all green, no flakiness.</p></div>
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">3</span><p style="font-size:14.5px">Run a non-trivial feature in <b>Auto Mode</b>; document the experience.</p></div>
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">4</span><p style="font-size:14.5px">Write your team's <b>Agent Responsibility Contract</b> (1–2 pages).</p></div>
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">5</span><p style="font-size:14.5px">Run <code>/security-review</code>; triage; report the <b>top 3</b> findings.</p></div>
-            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">6</span><p style="font-size:14.5px">Configure <code>/statusline</code> to show cost; monitor a session's spend.</p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">1</span><p style="font-size:14.5px"><span class="t-en">Author <b>PreToolUse + PostToolUse</b> hooks for your project (use the templates).</span><span class="t-he">כתבו hooks של <b>PreToolUse + PostToolUse</b> לפרויקט (השתמשו בתבניות).</span></p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">2</span><p style="font-size:14.5px"><span class="t-en">Reach <b>“harness-ready”</b>: tests + types + linters all green, no flakiness.</span><span class="t-he">הגיעו ל-<b>“harness-ready”</b>: טסטים + טיפוסים + linters ירוקים, בלי flakiness.</span></p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">3</span><p style="font-size:14.5px"><span class="t-en">Run a non-trivial feature in <b>Auto Mode</b>; document the experience.</span><span class="t-he">הריצו פיצ'ר לא-טריוויאלי ב-<b>Auto Mode</b>; תעדו את החוויה.</span></p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">4</span><p style="font-size:14.5px"><span class="t-en">Write your team's <b>Agent Responsibility Contract</b> (1–2 pages).</span><span class="t-he">כתבו את <b>חוזה-אחריות האג'נט</b> של הצוות (<span style="direction:ltr;unicode-bidi:isolate">1–2</span> עמודים).</span></p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">5</span><p style="font-size:14.5px"><span class="t-en">Run <code>/security-review</code>; triage; report the <b>top 3</b> findings.</span><span class="t-he">הריצו <code>/security-review</code>; מיינו; דווחו את <b>3 הממצאים המובילים</b>.</span></p></div>
+            <div class="card fragment" style="display:flex;gap:13px;align-items:center;padding:13px 18px"><span class="num" style="width:28px;height:28px;font-size:14px">6</span><p style="font-size:14.5px"><span class="t-en">Configure <code>/statusline</code> to show cost; monitor a session's spend.</span><span class="t-he">הגדירו <code>/statusline</code> שיציג עלות; נטרו את ההוצאה של סשן.</span></p></div>
           </div>
           <div class="fragment" style="background:var(--navy);border-radius:18px;padding:22px;color:#fff;box-shadow:var(--sh-lg)">
-            <div style="font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent)">Est. time</div>
-            <div style="font-size:34px;font-weight:900;margin:4px 0 16px">5–6 hours</div>
-            <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px">Bring to Session 5</div>
+            <div style="font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent)"><span class="t-en">Est. time</span><span class="t-he">זמן משוער</span></div>
+            <div style="font-size:34px;font-weight:900;margin:4px 0 16px"><span class="t-en">5–6 hours</span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">5–6</span> שעות</span></div>
+            <div style="font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px"><span class="t-en">Bring to Session 5</span><span class="t-he">להביא למפגש 5</span></div>
             <ul style="font-size:13.5px;color:#cdd8e8;line-height:1.7;padding-left:18px">
-              <li>Pre/Post hooks</li>
-              <li>Harness-ready repo</li>
-              <li>Auto Mode notes</li>
-              <li>Responsibility Contract</li>
-              <li>Top-3 security findings</li>
+              <li><span class="t-en">Pre/Post hooks</span><span class="t-he">hooks של Pre/Post</span></li>
+              <li><span class="t-en">Harness-ready repo</span><span class="t-he">ריפו מוכן-רתמה</span></li>
+              <li><span class="t-en">Auto Mode notes</span><span class="t-he">הערות Auto Mode</span></li>
+              <li><span class="t-en">Responsibility Contract</span><span class="t-he">חוזה-אחריות</span></li>
+              <li><span class="t-en">Top-3 security findings</span><span class="t-he">3 ממצאי-אבטחה מובילים</span></li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · Wrap-up</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Wrap-up</span><span class="t-he"><b>מפגש 4</b> · סיכום</span></span></div>
       <div class="notes-src">שיעורי-בית (5–6 שעות): (1) כתבו hooks של PreToolUse+PostToolUse לפרויקט מהתבניות; (2) הגיעו ל<b>“harness-ready”</b> — טסטים+טיפוסים+linters ירוקים, בלי flakiness; (3) הריצו פיצ'ר לא-טריוויאלי ב-Auto Mode ותעדו; (4) כתבו חוזה-אחריות (עמוד-שניים); (5) הריצו <code>/security-review</code>, מיינו, ודווחו 3 ממצאים מובילים; (6) הגדירו <code>/statusline</code> עם עלות ונטרו סשן. להביא למפגש 5: hooks, ריפו מוכן-רתמה, הערות-Auto Mode, חוזה, 3 ממצאי-אבטחה.</div>
     </section>
 
     <!-- ════════ 40 · CLOSING (section) ════════ -->
     <section class="slide section">
       <div class="s-body" style="align-items:center;text-align:center">
-        <span class="pill" style="margin:0 auto">The finale is next</span>
-        <h2 style="font-size:44px;font-weight:800;color:#fff;margin:22px 0 10px;letter-spacing:-1px">Session 5 · <span class="grad-txt">Workflows &amp; Agent Teams</span></h2>
-        <p style="font-size:18px;color:#bcd0e8;font-weight:300;max-width:64ch;margin:0 auto">Levels 7–8 — the frontier: background agents, <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/goal</code>, parallel dynamic workflows, and Lead + Specialist agent teams.</p>
+        <span class="pill" style="margin:0 auto"><span class="t-en">The finale is next</span><span class="t-he">הגמר מגיע</span></span>
+        <h2 style="font-size:44px;font-weight:800;color:#fff;margin:22px 0 10px;letter-spacing:-1px"><span class="t-en">Session 5 · <span class="grad-txt">Workflows &amp; Agent Teams</span></span><span class="t-he">מפגש 5 · <span class="grad-txt">Workflows &amp; Agent Teams</span></span></h2>
+        <p style="font-size:18px;color:#bcd0e8;font-weight:300;max-width:64ch;margin:0 auto"><span class="t-en">Levels 7–8 — the frontier: background agents, <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/goal</code>, parallel dynamic workflows, and Lead + Specialist agent teams.</span><span class="t-he">רמות <span style="direction:ltr;unicode-bidi:isolate">7–8</span> — הגבול: אג'נטים ברקע, <code style="background:rgba(255,255,255,.12);color:#bfe9ff">/goal</code>, זרימות-עבודה דינמיות במקביל, וצוותי-אג'נטים של Lead + Specialist.</span></p>
         <div style="display:flex;gap:30px;justify-content:center;margin-top:30px;font-size:15px;color:#9fb4d2">
           <span>🪝 code.claude.com/docs/en/hooks</span>
           <span>🔐 code.claude.com/docs/en/permission-modes</span>
           <span>🛡 owasp.org/Top10</span>
         </div>
-        <p style="margin-top:34px;font-size:22px;color:#fff;font-weight:600">Thank you — see you for the finale 🙏</p>
+        <p style="margin-top:34px;font-size:22px;color:#fff;font-weight:600"><span class="t-en">Thank you — see you for the finale 🙏</span><span class="t-he">תודה — נתראה בגמר 🙏</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Session 4</b> · 40 / 40</span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · 40 / 40</span><span class="t-he"><b>מפגש 4</b> · 40 / 40</span></span></div>
       <div class="notes-src">סוגרים. תודה! מפגש 5 הוא <b>הגמר</b>: Workflows ו-Agent Teams, רמות 7–8 — הגבול: אג'נטים ברקע, <code>/goal</code>, זרימות-עבודה דינמיות במקביל, וצוותי-אג'נטים של Lead + Specialist. הרתמה שבנינו היום היא מה שמאפשר את כל אלה לרוץ בבטחה. משאבים: תיעוד ה-hooks, OWASP Top 10, ומדריך-הבטיחות של Anthropic. להביא את שיעורי-הבית — נתחיל מהם. שאלות עכשיו.</div>
     </section>
 
@@ -1228,6 +1251,7 @@ Scanning pending changes on this branch…
 
 <div id="counter">1 / 40</div>
 <div class="hud">
+  <button data-act="lang">🌐 עברית (L)</button>
   <button data-act="notes">🎙 Notes (N)</button>
   <button data-act="overview">▦ Overview (O)</button>
   <button data-act="full">⛶ Full (F)</button>
@@ -1262,62 +1286,91 @@ function prev(){ if(si>0){si--;fi=frags().length;render();} }
 function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].querySelectorAll('.fragment').length; render(); }
 
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
-  else if(['ArrowLeft','PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
+  const _rtl=document.documentElement.getAttribute('dir')==='rtl';   // in Hebrew/RTL, → goes back and ← goes forward
+  if(e.key==='ArrowRight'){e.preventDefault();_rtl?prev():next();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();_rtl?next():prev();}
+  else if(['PageDown',' ','ArrowDown'].includes(e.key)){e.preventDefault();next();}
+  else if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='o'||e.key==='O'){document.getElementById('overview').classList.toggle('open');}
   else if(e.key==='Escape'){document.getElementById('overview').classList.remove('open');}
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  else if(e.key==='l'||e.key==='L'||e.key==='ך'){toggleLang();}   // ך = the L key under the Hebrew layout
 });
 document.querySelector('.hud').addEventListener('click',e=>{
   const a=e.target.dataset.act; if(!a)return;
   if(a==='notes')document.getElementById('notes').classList.toggle('open');
   if(a==='overview')document.getElementById('overview').classList.toggle('open');
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
+  if(a==='lang')toggleLang();
 });
 
+// ===== language toggle (EN ⇄ HE) — one shared key so the choice follows the presenter deck-to-deck =====
+const LANG_KEY='rtCourseLang';
+const langBtn=document.querySelector('.hud [data-act="lang"]');
+function setLang(l,persist){
+  const he=(l==='he');
+  document.documentElement.setAttribute('dir',he?'rtl':'ltr');
+  document.documentElement.setAttribute('lang',he?'he':'en');
+  document.body.classList.toggle('he-mode',he);
+  if(langBtn) langBtn.textContent=he?'🌐 EN (L)':'🌐 עברית (L)';
+  if(persist){ try{localStorage.setItem(LANG_KEY,l);}catch(e){} }
+}
+function toggleLang(){ setLang(document.body.classList.contains('he-mode')?'en':'he',true); }
+
 // overview — topic-colored slide map (topics read from each slide's kicker)
-// [topic, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
+// [topic (EN — the match key), HE label, light-bg color (overview cards + light slides), dark-bg color (active pill on dark slides)]
 const TOPICS=[
-  ['Intro','#5B7DA8','#93B4DD'],
-  ['Backpressure','#1FA97A','#34D89E'],
-  ['Hooks','#00A6DC','#36C8F4'],
-  ['Permission Modes','#FF7A00','#FFA445'],
-  ['Governance','#6E6BF2','#9D9BFF'],
-  ['Cost','#15B3A6','#2FD9C9'],
-  ['Live Demo','#DC4B3E','#FF7A6B'],
-  ['Wrap-up','#7C8AA3','#AAB8CC'],
+  ['Intro','מבוא','#5B7DA8','#93B4DD'],
+  ['Backpressure','Backpressure','#1FA97A','#34D89E'],
+  ['Hooks','Hooks','#00A6DC','#36C8F4'],
+  ['Permission Modes','מצבי הרשאה','#FF7A00','#FFA445'],
+  ['Governance','ממשל','#6E6BF2','#9D9BFF'],
+  ['Cost','עלות','#15B3A6','#2FD9C9'],
+  ['Live Demo','דמו חי','#DC4B3E','#FF7A6B'],
+  ['Wrap-up','סיכום','#7C8AA3','#AAB8CC'],
 ];
-const TCOLOR=Object.fromEntries(TOPICS);
+const TCOLOR=Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]));   // topic -> light color
+
+// bilingual text helpers — read {en,he} from an element that may or may not carry t-en/t-he spans
+function biText(el){
+  if(!el) return null;
+  const en=el.querySelector('.t-en'), he=el.querySelector('.t-he');
+  const e=(en||el).textContent.trim();
+  return {en:e, he:(he?he.textContent.trim():e)};
+}
+const biSpan=t=>'<span class="t-en">'+t.en+'</span><span class="t-he">'+t.he+'</span>';
 const ov=document.getElementById('overview');
 ov.innerHTML='<div id="ovHead">'
   +'<div><div class="hl">Session 4 · <b>Harness &amp; Governance</b></div>'
   +'<div class="hs">'+slides.length+' slides · click a card to jump · O / Esc to close</div></div>'
-  +'<div id="ovLegend">'+TOPICS.map(([t,c])=>'<span style="--c:'+c+'"><i></i>'+t+'</span>').join('')
+  +'<div id="ovLegend">'+TOPICS.map(([t,h,c])=>'<span style="--c:'+c+'"><i></i>'+biSpan({en:t,he:h})+'</span>').join('')
   +'</div></div><div id="ovGrid"></div>'
   +'<button id="ovClose" aria-label="Close overview" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 const ovGrid=document.getElementById('ovGrid');
 document.getElementById('ovClose').onclick=()=>ov.classList.remove('open');
 slides.forEach((s,i)=>{
-  const topic=s.querySelector('.s-kicker')?.textContent.trim()||'';
-  const title=(s.querySelector('.s-title')?.textContent||s.querySelector('h1,h2')?.textContent||'Slide').trim();
+  const kick=biText(s.querySelector('.s-kicker'));
+  const topic=kick?kick.en:'';                // match on the English label only
+  const title=biText(s.querySelector('.s-title'))||biText(s.querySelector('h1,h2'))||{en:'Slide',he:'Slide'};
   const special=!topic;                       // cover & closer carry no kicker
-  const label=special?(i===0?'Cover':'Up next'):topic;
+  const label=special?{en:(i===0?'Cover':'Up next'),he:(i===0?'Cover':'Up next')}:kick;
   const color=special?'#00C8FF':(TCOLOR[topic]||'#7C8AA3');
   const d=document.createElement('div');
   d.className='ov'+(special?' special':'');
   d.style.setProperty('--c',color);
-  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+label+'</div><div class="tt">'+title+'</div>';
+  d.innerHTML='<span class="n">'+(i+1)+'</span><div class="tp">'+biSpan(label)+'</div><div class="tt">'+biSpan(title)+'</div>';
   d.onclick=()=>{goto(i);ov.classList.remove('open');};
   ovGrid.appendChild(d);
 });
 
 // topic stepper — inject all topics across the top of every content slide, the slide's own topic lit
 slides.forEach(s=>{
-  const topic=s.querySelector('.s-kicker')?.textContent.trim();
+  const kick=biText(s.querySelector('.s-kicker'));
+  const topic=kick&&kick.en;
   if(!topic||!TCOLOR[topic])return;                 // skip cover & closing slide (no topic)
-  const steps=TOPICS.map(([t,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+t+'</span>').join('');
+  const steps=TOPICS.map(([t,h,c,cd])=>'<span class="tstep'+(t===topic?' is-now':'')+'" style="--c:'+c+';--cd:'+cd+'"><i></i>'+biSpan({en:t,he:h})+'</span>').join('');
   s.insertAdjacentHTML('afterbegin','<div class="topicbar">'+steps+'</div>');
 });
 
@@ -1325,6 +1378,8 @@ slides.forEach(s=>{
 const _p=new URLSearchParams(location.search);
 const _n=Number.parseInt(_p.get('slide'))||Number.parseInt(location.hash.replace('#',''))||1;
 si=Math.min(slides.length,Math.max(1,_n))-1;
+let _lang=null; try{_lang=localStorage.getItem(LANG_KEY);}catch(e){}
+setLang((_p.get('lang')||_lang)==='he'?'he':'en');   // ?lang=he wins (QA/screenshots); no persist on init
 fi=slides[si].querySelectorAll('.fragment').length; render();
 </script>
 </body>
