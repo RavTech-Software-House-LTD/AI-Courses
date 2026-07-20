@@ -764,13 +764,13 @@ other ≠0 → non-blocking error (tool proceeds)
           <div>
             <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Hooks run in CI</b> the same as locally.</span><span class="t-he"><b>Hooks רצים ב-CI</b> בדיוק כמו מקומית.</span></p></div>
             <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Use case:</b> enforce policies on PRs that Claude Code opens.</span><span class="t-he"><b>שימוש:</b> אכיפת מדיניות על PR-ים ש-Claude Code פותח.</span></p></div>
-            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Mechanism:</b> ship the hooks via a <b>Plugin</b> installed in the CI session.</span><span class="t-he"><b>המנגנון:</b> להעביר את ה-hooks דרך <b>Plugin</b> שמותקן בסשן ה-CI.</span></p></div>
+            <div class="card fragment" style="margin-bottom:11px"><p style="font-size:15px"><span class="t-en"><b>Mechanism:</b> ship the hooks via a <b>Plugin</b> — one versioned bundle installed the same way across every repo's CI, instead of hand-syncing <code>settings.json</code> in each one.</span><span class="t-he"><b>המנגנון:</b> להעביר את ה-hooks דרך <b>Plugin</b> — חבילה מגורסת אחת שמותקנת באותה צורה בכל ריפו, במקום לסנכרן <code>settings.json</code> ידנית בכל ריפו בנפרד.</span></p></div>
             <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:15px"><span class="t-en">Covered in depth in <b>Session 5</b> — hooks transfer cleanly to CI.</span><span class="t-he">נעמיק בזה ב<b>מפגש 5</b> — hooks עוברים ל-CI בצורה נקייה.</span></p></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">hooks רצים ב-CI בדיוק כמו מקומית. שימוש: לאכוף מדיניות על PR-ים ש-Claude Code פותח (דרך <code>claude-code-action</code> ב-GitHub Actions). המנגנון: מתקינים את ה-hooks דרך <b>Plugin</b> בסשן ה-CI, כך שהמדיניות נוסעת יחד עם הריפו. נעמיק בזה במפגש 5 — הנקודה כאן היא ש-hooks עוברים ל-CI בצורה נקייה, ואותה רתמה מגינה גם על עבודה אוטונומית ברקע.</div>
+      <div class="notes-src">hooks רצים ב-CI בדיוק כמו מקומית. שימוש: לאכוף מדיניות על PR-ים ש-Claude Code פותח (דרך <code>claude-code-action</code> ב-GitHub Actions). המנגנון: מתקינים את ה-hooks דרך <b>Plugin</b> בסשן ה-CI, כך שהמדיניות נוסעת יחד עם הריפו. <b>למה לא רק settings.json?</b> ריפו בודד עם <code>.claude/settings.json</code> מחויב ל-git יכול לעבוד — הסיבה ל-Plugin היא <b>שימוש-חוזר</b>: כשאותה מדיניות-hooks צריכה לחול על עשרות ריפואים, Plugin נותן חבילה מגורסת אחת שמתקינים באותה פקודה בכל ריפו, במקום לשכפל ולסנכרן settings.json ידנית בכל אחד — ועדכון מדיניות קורה במקום אחד. נעמיק בזה במפגש 5 — הנקודה כאן היא ש-hooks עוברים ל-CI בצורה נקייה, ואותה רתמה מגינה גם על עבודה אוטונומית ברקע.</div>
     </section>
 
     <!-- ════════ 21 · Permission Modes (dark) ════════ -->
