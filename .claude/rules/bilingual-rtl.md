@@ -1,6 +1,6 @@
 # Bilingual EN/HE Decks — RTL Behavior
 
-Session decks 1–4 are bilingual: a HUD toggle (🌐 button, or key **L**) switches the whole deck between English (LTR) and Hebrew (RTL). This rule defines what flips and what must **not** flip when switching to Hebrew. Session-title/kicker/footer/TOPICS specifics live in @.claude/rules/slide-titles.md; this file governs RTL layout behavior.
+All five session decks are bilingual: a HUD toggle (🌐 button, or key **L**) switches the whole deck between English (LTR) and Hebrew (RTL). This rule defines what flips and what must **not** flip when switching to Hebrew. Session-title/kicker/footer/TOPICS specifics live in @.claude/rules/slide-titles.md; this file governs RTL layout behavior.
 
 ## The mechanism
 
