@@ -264,7 +264,7 @@ body.he-mode .t-he{display:inline!important}
           <span><span class="t-en">👤 Developer Track</span><span class="t-he">👤 מסלול מפתחים</span></span><span><span class="t-en">🎙 Netanel Elbaz</span><span class="t-he">🎙 נתנאל אלבז</span></span>
         </div>
       </div>
-      <div class="notes-src">ברוכים הבאים ל<b>מפגש 4</b> — הנדסת רתמה וממשל בייצור, רמה 6 במודל הבגרות. בשלושת המפגשים הראשונים <b>אפשרנו לאג'נט</b> לחשוב ולפעול. היום שואלים את השאלה החסרה: <b>איך נותנים לו לרוץ בלי פיקוח?</b> התשובה — <b>רתמת בטיחות</b>: hooks, מצבי הרשאה, ביקורת ועלות. 120 דקות, עם דמו חי של בניית הרתמה מקצה לקצה.</div>
+      <div class="notes-src">ברוכים הבאים ל<b>מפגש 4</b> — הנדסת רתמה וממשל בייצור, רמה 6 במודל הבגרות. בשלושת המפגשים הראשונים <b>אפשרנו לאג'נט</b> לחשוב ולפעול; היום שואלים את השאלה החסרה: <b>איך נותנים לו לרוץ בלי פיקוח?</b> התשובה היא <b>רתמת בטיחות</b>: hooks, מצבי הרשאה, ביקורת ועלות. הרעיון המארגן של כל המפגש: hook הוא קוד שרץ <b>מחוץ ללולאת המודל</b> — האג'נט לא יכול לשכנע אותו, לדלג עליו או לפרש אותו אחרת, בניגוד לכלל שכתוב בפרומפט. זו הסיבה שרתמה טובה נשענת על hooks ולא רק על הנחיות ב-<code>CLAUDE.md</code>. 120 דקות, עם דמו חי של בניית הרתמה מקצה לקצה.</div>
     </section>
 
     <!-- ════════ 2 · RECAP ════════ -->
@@ -289,7 +289,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Intro</span><span class="t-he"><b>מפגש 4</b> · מבוא</span></span></div>
-      <div class="notes-src">מזכירים איפה עצרנו. במפגשים 1–3 נתנו לאג'נט את היכולת <b>לחשוב</b> (הקשר, תוכניות, מפרטים), <b>לפעול</b> (כלים, MCP, Skills, פלאגינים), ו<b>להשתפר</b> (הנדסה מצטברת). מה שחסר: <b>איך נותנים לו לרוץ בלי שנעמוד מעליו?</b> זו המשימה של היום — לבנות את רתמת הבטיחות שהופכת אוטונומיה לאפשרית ובטוחה.</div>
+      <div class="notes-src">מזכירים איפה עצרנו: במפגשים 1–3 נתנו לאג'נט את היכולת <b>לחשוב</b> (הקשר, תוכניות, מפרטים), <b>לפעול</b> (כלים, MCP, Skills, פלאגינים), ו<b>להשתפר</b> (הנדסה מצטברת). שימו לב שכל אלה מגדילים את <b>מה שהאג'נט יכול לעשות</b> — אף אחד מהם לא עוצר פעולה שגויה. זה בדיוק החור: ככל שהאג'נט מסוגל ליותר, כך יש יותר מה לפשל. השאלה של היום: <b>איך נותנים לו לרוץ בלי שנעמוד מעליו, בלי שהיכולת המוגברת תהפוך לסיכון מוגבר?</b> התשובה — לבנות רתמת בטיחות: אילוצים חיצוניים שהאג'נט לא יכול לעקוף, לא משנה כמה הוא מתוחכם.</div>
     </section>
 
     <!-- ════════ 3 · AGENDA ════════ -->
@@ -307,7 +307,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Intro</span><span class="t-he"><b>מפגש 4</b> · מבוא</span></span></div>
-      <div class="notes-src">ששת הנושאים. הלב של המפגש הוא <b>נושא 2 — Hooks</b>, המנגנון שבו אוכפים כל מדיניות. נתחיל מהפילוסופיה (backpressure — לחץ-חוזר), נצלול ל-hooks, נעבור למצבי הרשאה ול-Auto Mode, ואז לממשל ייצור (code-review, security-review, audit) ולניהול עלות. בסוף — דמו חי של בניית הרתמה כולה.</div>
+      <div class="notes-src">ששת הנושאים, בסדר מכוון: קודם <b>הפילוסופיה</b> (backpressure — למה בכלל אילוצים ולא צ'ק-ליסטים), ואז <b>Hooks</b> — נושא 2, לב המפגש והמנגנון היחיד שבו אוכפים כל מדיניות באמת. משם <b>מצבי הרשאה</b> ו<b>Auto Mode</b> (מי מפעיל את ה-hooks ומתי), ואז <b>ממשל ייצור</b> (code-review, security-review, audit) ו<b>ניהול עלות</b>. הסדר לא מקרי: אם לא הבנתם את חוזה ה-hook (קלט/פלט), שאר המפגש נראה כמו רשימת כלים בלי הבנה של איך הם מתחברים. בסוף — דמו חי של בניית הרתמה כולה.</div>
     </section>
 
     <!-- ════════ 4 · WHAT IS A HARNESS ════════ -->
@@ -330,7 +330,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
-      <div class="notes-src">המטאפורה מדויקת. רתמה בטיפוס הרים לא מונעת ממך לזוז — היא מונעת <b>נפילה קטלנית</b>. בלי רתמה מטפסים בפחד או נופלים; עם רתמה מטפסים בביטחון. הרתמה של האג'נט = אוסף האילוצים שמונעים כשל קטסטרופלי: hooks, טסטים, טיפוסים, linters, מצבי הרשאה ולוגי ביקורת. <b>הרתמה היא מה שהופך את Auto Mode לאפשרי.</b></div>
+      <div class="notes-src">המטאפורה מדויקת. רתמה בטיפוס הרים לא מונעת מכם לזוז — היא מונעת <b>נפילה קטלנית</b>. בלי רתמה מטפסים בפחד או נופלים; עם רתמה מטפסים בביטחון. הרתמה של האג'נט = אוסף האילוצים שמונעים כשל קטסטרופלי: hooks, טסטים, טיפוסים, linters, מצבי הרשאה ולוגי ביקורת — ואף אחד מהם לבד לא מספיק; זה הצירוף שנותן ביטחון. צוות בלי רתמה נתקע בין שתי רעות: משהה כל פעולה (Ask על הכול, איטי) או מריץ בלי גבולות (מהיר, מסוכן). <b>הרתמה היא מה שהופך את Auto Mode לאפשרי</b> — היא לא תחליף לאוטונומיה, היא מה שמצדיק אותה.</div>
     </section>
 
     <!-- ════════ 5 · BACKPRESSURE CONCEPT ════════ -->
@@ -351,7 +351,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
-      <div class="notes-src">מושג מהנדסת מערכות: <b>backpressure</b> = אות מ<b>למטה בזרימה</b> שמגביל את ההתנהגות <b>למעלה</b>. כאן: האג'נט מייצר קוד, וה<b>טסטים/טיפוסים/linters דוחפים חזרה</b> כשהוא טועה. הוא מתקן את עצמו עד שהלחץ נעלם — <b>בלי אדם בלולאה הפנימית</b>. המערכות הן השופט. מערכות עם backpressure מתרחבות; בלעדיו הן קורסות — בדיוק אותו עיקרון.</div>
+      <div class="notes-src">מושג מהנדסת מערכות: <b>backpressure</b> = אות מ<b>למטה בזרימה</b> שמגביל את ההתנהגות <b>למעלה</b>. כאן: האג'נט מייצר קוד, וה<b>טסטים/טיפוסים/linters דוחפים חזרה</b> כשהוא טועה. הוא מתקן את עצמו עד שהלחץ נעלם — <b>בלי אדם בלולאה הפנימית</b>. המערכות הן השופט, לא ההערכה-העצמית של האג'נט. <b>למה זה קריטי:</b> בלי backpressure חיצוני, לאג'נט אין שום דרך לדעת שהוא טעה — הוא ידווח "סיימתי בהצלחה" על קוד שבור, כי אין מי שיגיד לו אחרת. מערכות עם backpressure מתרחבות; בלעדיו הן קורסות — בדיוק אותו עיקרון כאן.</div>
     </section>
 
     <!-- ════════ 6 · CONSTRAINTS OVER CHECKLISTS ════════ -->
@@ -371,7 +371,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
-      <div class="notes-src">השינוי הפילוסופי מאחורי רמה 6. אוטומציה ישנה = <b>צ'ק-ליסטים</b> (“עשה A ואז B ואז C”) — שביר, נשבר כשצריך להסתגל. אג'נטיקה = <b>אילוצים</b> (“תעבור את הטסטים האלה”) — עמיד, האג'נט מסתגל <b>איך</b> לספק. צ'ק-ליסט מניח שאתה יודע את הדרך; אילוץ מניח רק את התוצאה הנכונה. AI מודרני טוב יותר בפגיעה בתוצאות מאשר בעקיבה אחר דרכים — לכן: הגדירו אילוצים, לא צ'ק-ליסטים.</div>
+      <div class="notes-src">השינוי הפילוסופי מאחורי רמה 6. אוטומציה ישנה = <b>צ'ק-ליסטים</b> ("עשה A ואז B ואז C") — שביר, נשבר כשצריך להסתגל. אג'נטיקה = <b>אילוצים</b> ("תעבור את הטסטים האלה") — עמיד, האג'נט מסתגל <b>איך</b> לספק. דוגמה: אם צ'ק-ליסט אומר "ערכו את קובץ X" והקובץ הוזז, האוטומציה נשברת; אילוץ כמו "הטסטים עוברים" שורד כי האג'נט פשוט מוצא דרך אחרת להשיג את אותה תוצאה. צ'ק-ליסט מניח שאתם יודעים את הדרך; אילוץ מניח רק את התוצאה הנכונה. AI מודרני טוב יותר בפגיעה בתוצאות מאשר בעקיבה אחר דרכים — לכן: הגדירו אילוצים, לא צ'ק-ליסטים.</div>
     </section>
 
     <!-- ════════ 7 · TEST AS BACKPRESSURE ════════ -->
@@ -394,7 +394,7 @@ body.he-mode .t-he{display:inline!important}
         <div class="card fragment" style="border-left:4px solid var(--accent);max-width:none"><p style="font-size:16px"><span class="t-en"><b>Invest heavily in test coverage</b> — it's the agent's accountability. Tests scale better than human review: <b>thousands per session,</b> for free. A team that skimps on tests can't run agents unsupervised.</span><span class="t-he"><b>השקיעו חזק בכיסוי טסטים</b> — זו האחריותיות של האג'נט. טסטים מתרחבים טוב יותר מביקורת אנושית: <b>אלפים בכל סשן,</b> בחינם. צוות שחוסך בטסטים לא יכול להריץ אג'נטים בלי פיקוח.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
-      <div class="notes-src">הלולאה הקונקרטית: האג'נט משנה → טסטים רצים → נכשלים → האג'נט <b>רואה</b> את הכישלון → מתקן. הטסט הוא <b>השופט</b>, לא ההערכה-העצמית של האג'נט. לכן להשקיע חזק בכיסוי טסטים — זו האחריותיות של האג'נט. טסטים מתרחבים טוב יותר מביקורת אנושית: <b>אלפים בכל סשן</b>. צוות שחוסך בטסטים לא יכול להריץ אג'נטים בלי פיקוח — ברמה 6 טסטים הם הרתמה, לא אופציה.</div>
+      <div class="notes-src">הלולאה הקונקרטית: האג'נט משנה → טסטים רצים → נכשלים → האג'נט <b>רואה</b> את הכישלון → מתקן. הטסט הוא <b>השופט</b>, לא ההערכה-העצמית של האג'נט. פער-כיסוי שקט הוא לא סתם חוסר-נוחות: ב-Auto Mode האג'נט יתקדם בביטחון מלא בדיוק באזור שאין בו טסט, כי שום דבר לא דוחף חזרה. לכן להשקיע חזק בכיסוי טסטים — זו האחריותיות של האג'נט. טסטים מתרחבים טוב יותר מביקורת אנושית: <b>אלפים בכל סשן</b>. צוות שחוסך בטסטים לא יכול להריץ אג'נטים בלי פיקוח — ברמה 6 טסטים הם הרתמה, לא אופציה.</div>
     </section>
 
     <!-- ════════ 8 · TYPES & LINTERS ════════ -->
@@ -410,7 +410,7 @@ body.he-mode .t-he{display:inline!important}
         <div class="card fragment" style="background:var(--grad);border:0"><p style="font-size:16px;color:#fff"><span class="t-en"><b>Strict typing pays off triple in agentic workflows</b> — turn on <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. Every invariant you encode in the type system is one fewer thing the agent can get wrong.</span><span class="t-he"><b>טיפוסים קפדניים משתלמים פי-שלושה בזרימות אג'נטיות</b> — הפעילו <code style="background:rgba(255,255,255,.16);color:#fff">mypy --strict</code>. כל אינווריאנט שאתם מקודדים בטיפוסים = דבר אחד פחות שהאג'נט יכול לטעות בו.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Backpressure</span><span class="t-he"><b>מפגש 4</b> · Backpressure</span></span></div>
-      <div class="notes-src">טיפוסים ו-linters הם backpressure <b>קריא-מכונה</b>. בודקי-טיפוסים (mypy, tsc) תופסים שגיאות <b>לפני זמן ריצה</b>; linters (ruff, eslint, golangci-lint) תופסים באגים וסגנון. חברו אותם ל-<b>pre-commit hooks</b> — האג'נט לומד לספק אותם כמו שהוא לומד לעבור טסטים. טיפ מפתח: <b>טיפוסים קפדניים משתלמים פי-שלושה</b> בזרימות אג'נטיות — הפעילו mypy strict. כל אינווריאנט שאתם מקודדים בטיפוסים = דבר אחד פחות שהאג'נט יכול לטעות בו.</div>
+      <div class="notes-src">טיפוסים ו-linters הם backpressure <b>קריא-מכונה</b>. בודקי-טיפוסים (mypy, tsc) תופסים שגיאות <b>לפני זמן ריצה</b>; linters (ruff, eslint, golangci-lint) תופסים באגים וסגנון. חברו אותם ל-<b>pre-commit hooks</b> — האג'נט לומד לספק אותם כמו שהוא לומד לעבור טסטים. היתרון הספציפי מול ביקורת אנושית: הודעת שגיאה של mypy נותנת שורה, טיפוס-צפוי וטיפוס-בפועל — האג'נט לא צריך לנחש מה התכוונתם, הוא פשוט מתקן לפי ההודעה. טיפ מפתח: <b>טיפוסים קפדניים משתלמים פי-שלושה</b> בזרימות אג'נטיות — הפעילו mypy strict. כל אינווריאנט שאתם מקודדים בטיפוסים = דבר אחד פחות שהאג'נט יכול לטעות בו.</div>
     </section>
 
     <!-- ════════ 9 · WHAT IS A HOOK ════════ -->
@@ -429,7 +429,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:24px"><span class="t-en">Hooks are <b>THE</b> way to enforce policy. Anything you want to be <em>sure</em> of — hook it.</span><span class="t-he">hooks הם <b>הדרך</b> לאכוף מדיניות. כל דבר שאתם רוצים להיות <em>בטוחים</em> בו — תחברו אליו hook.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src"><b>Hook</b> = סקריפט שרץ בנקודה מסוימת במחזור-החיים של האג'נט. hooks יכולים לתעד, לאמת, להמיר, <b>לחסום</b> ולהתריע. שלוש קדנציות: <b>רמת-סשן</b> (SessionStart/End — פעם בסשן), <b>רמת-תור</b> (UserPromptSubmit/Stop — פעם בתור), ו<b>רמת-כלי</b> (PreToolUse/PostToolUse — פעם בכל קריאת כלי). הכלל: hooks הם <b>הדרך</b> לאכוף מדיניות. כל דבר שאתם רוצים להיות בטוחים בו — תחברו אליו hook.</div>
+      <div class="notes-src"><b>Hook</b> = סקריפט שרץ בנקודה מסוימת במחזור-החיים של האג'נט. hooks יכולים לתעד, לאמת, להמיר, <b>לחסום</b> ולהתריע. שלוש קדנציות: <b>רמת-סשן</b> (SessionStart/End — פעם בסשן), <b>רמת-תור</b> (UserPromptSubmit/Stop — פעם בתור), ו<b>רמת-כלי</b> (PreToolUse/PostToolUse — פעם בכל קריאת כלי). שימו לב להבדל מהותי מ-Auto Mode (בהמשך): hook הוא <b>קוד דטרמיניסטי</b> שאתם כותבים — לא שיפוט של מודל. זה מה שהופך אותו לאמין דיו כדי לחסום פעולה בלי לשאול. הכלל: hooks הם <b>הדרך</b> לאכוף מדיניות. כל דבר שאתם רוצים להיות בטוחים בו — תחברו אליו hook.</div>
     </section>
 
     <!-- ════════ 10 · FULL LIFECYCLE (dark timeline) ════════ -->
@@ -495,7 +495,7 @@ psql -c <span class="st">'SELECT 1'</span> || {
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><span class="t-en"><b>SessionStart is the place for “did I forget something important” checks.</b> Make them fail loud — a quiet setup gap becomes a silent production risk.</span><span class="t-he"><b>SessionStart הוא המקום לבדיקות “שכחתי משהו חשוב?”.</b> תגרמו להן להיכשל בקול — פער-הגדרה שקט הופך לסיכון ייצור שקט.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">SessionStart רץ פעם אחת בהתחלה, <b>לפני כל פרומפט</b> — לטעון הקשר סביבה, לאמת שכלים זמינים, להגדיר מדיניות. SessionEnd רץ בסוף (רגיל או kill) — סיכום, שמירת מצב, לוג עלות. SessionStart הוא המקום לבדיקות “שכחתי משהו חשוב?” — ותגרמו להן <b>להיכשל בקול</b>. פער-הגדרה שקט הופך לסיכון ייצור שקט. (שימו לב: SessionStart לא חוסם קריאת-כלי — אבל כישלון רועש חושף את הפער.)</div>
+      <div class="notes-src">SessionStart רץ פעם אחת בהתחלה, <b>לפני כל פרומפט</b> — לטעון הקשר סביבה, לאמת שכלים זמינים, להגדיר מדיניות. SessionEnd רץ בסוף (רגיל או kill) — סיכום, שמירת מצב, לוג עלות. SessionStart הוא המקום לבדיקות "שכחתי משהו חשוב?" — ותגרמו להן <b>להיכשל בקול</b>. עלות של כישלון שקט כאן: אם הבדיקה ל-Postgres MCP נכשלת בלי לצעוק, האג'נט ינחש טעויות במשך שעה שלמה של סשן לפני שמישהו שם לב שהתשתית לא הייתה שם מלכתחילה. (שימו לב: SessionStart לא חוסם קריאת-כלי — אבל כישלון רועש חושף את הפער.)</div>
     </section>
 
     <!-- ════════ 12 · UserPromptSubmit ════════ -->
@@ -525,7 +525,7 @@ console.log(JSON.stringify({ ts: <span class="fn">Date.now</span>() }));</div>
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">UserPromptSubmit רץ בעת שליחת פרומפט, <b>לפני</b> שהאג'נט פועל עליו. מפעיל שינוי / חסימה / תיעוד של הפרומפט. שימו לב לחוזה האמיתי: האירוע מגיע כ-<b>JSON ב-stdin</b> (השדה <code>prompt</code>), ו<b>exit 2 חוסם</b> (לא exit 1!). שימוש נפוץ: <b>זיהוי דליפת סודות</b> — לתפוס מפתח AWS לפני שהוא מגיע למודל. קריטי לרגולציה. exit 0 = מותר.</div>
+      <div class="notes-src">UserPromptSubmit רץ בעת שליחת פרומפט, <b>לפני</b> שהאג'נט פועל עליו. מפעיל שינוי / חסימה / תיעוד של הפרומפט. שימו לב לחוזה האמיתי: האירוע מגיע כ-<b>JSON ב-stdin</b> (השדה <code>prompt</code>), ו<b>exit 2 חוסם</b> (לא exit 1!). למה לחסום דווקא כאן ולא מאוחר יותר: ברגע שסוד נכנס להקשר של המודל, הוא עלול להישאב לתמלול, ללוגים או לתשובה עצמה — אין דרך למחוק אותו בדיעבד. UserPromptSubmit הוא הנקודה היחידה שעוצרת אותו <b>לפני</b> שהוא בכלל נכנס. שימוש נפוץ: <b>זיהוי דליפת סודות</b> — לתפוס מפתח AWS לפני שהוא מגיע למודל. קריטי לרגולציה. exit 0 = מותר.</div>
     </section>
 
     <!-- ════════ 13 · Stop & StopFailure ════════ -->
@@ -554,7 +554,7 @@ echo <span class="st">"{\"ts\":\"$(date -u +%FT%TZ)\",</span>
         <div class="card fragment" style="border-left:4px solid var(--cyan);margin-top:16px"><p style="font-size:15.5px"><span class="t-en"><b>Even with no other hooks, install Stop for telemetry.</b> It's a free per-turn heartbeat — pair it with <code>/usage</code> or OpenTelemetry metrics for real cost data.</span><span class="t-he"><b>גם בלי שום hook אחר — התקינו Stop לטלמטריה.</b> זו פעימת-לב חינמית לכל תור — שלבו עם <code>/usage</code> או מטריקות OpenTelemetry לנתוני-עלות אמיתיים.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">Stop רץ בסוף תור רגיל; StopFailure רץ כשהתור נגמר על <b>שגיאת API</b> (ה-payload נושא <code>error_type</code>: rate_limit, overloaded וכו'). <b>תיקון חשוב מול הטיוטה:</b> עלות/טוקנים <b>לא</b> נמצאים ב-payload של ה-hook. ה-Stop מקבל <code>transcript_path</code> — אפשר לפרסר אותו, אבל למספרי-עלות אמיתיים משתמשים ב-<code>/usage</code> או במטריקות OpenTelemetry. גם בלי שום hook אחר — התקינו Stop כ<b>פעימת-לב</b> חינמית לכל תור. Stop גם יכול <b>לחסום</b> את סיום התור (<code>{"decision":"block"}</code> או exit 2) — אבל חובה לבדוק את <code>stop_hook_active</code> ב-payload (true = אנחנו כבר ממשיכים בגלל חסימה קודמת) כדי לא להיתקע בלולאה; Claude Code כופה סיום אחרי 8 חסימות רצופות.</div>
+      <div class="notes-src">Stop רץ בסוף תור רגיל; StopFailure רץ כשהתור נגמר על <b>שגיאת API</b> (ה-payload נושא <code>error_type</code>: rate_limit, overloaded וכו'). הבדל שכדאי לדעת: <b>Stop יכול לחסום</b> את סיום התור — <b>StopFailure לא</b>; הוא תצפיתי בלבד, אז זה המקום לתעד כשל-API, לא לנסות לעצור אותו. עלות/טוקנים <b>לא</b> נמצאים ב-payload של אף אחד מהם — Stop מקבל <code>transcript_path</code> שאפשר לפרסר, אבל למספרי-עלות אמיתיים משתמשים ב-<code>/usage</code> או במטריקות OpenTelemetry. גם בלי שום hook אחר — התקינו Stop כ<b>פעימת-לב</b> חינמית לכל תור. חשוב: Stop חוסם רק דרך <code>{"decision":"block"}</code> או exit 2, וחובה לבדוק את <code>stop_hook_active</code> ב-payload (true = כבר ממשיכים בגלל חסימה קודמת) כדי לא להיתקע בלולאה; Claude Code כופה סיום אחרי 8 חסימות רצופות.</div>
     </section>
 
     <!-- ════════ 14 · PreToolUse (dark) ════════ -->
@@ -586,7 +586,7 @@ CMD=$(jq -r <span class="st">'.tool_input.command // ""'</span> &lt;&lt;&lt;<spa
         <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:14px"><span class="t-en"><b style="color:#fff">Every team needs a PreToolUse hook.</b> “The agent can do anything” is too permissive for production.</span><span class="t-he"><b style="color:#fff">כל צוות צריך PreToolUse hook.</b> “האג'נט יכול הכול” מתירני מדי לייצור.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">ה-hook החשוב ביותר. PreToolUse רץ <b>לפני כל קריאת כלי</b> — היחיד שיכול <b>לחסום</b>. קורא את האירוע כ-JSON ב-stdin (<code>tool_name</code>, <code>tool_input</code>), ו<b>חוסם עם exit 2</b> (טעות נפוצה: exit 1 הוא שגיאה <b>לא-חוסמת</b> — הכלי היה רץ בכל זאת!). stderr נשלח לאג'נט כהסבר. exit 0 = מותר. כל צוות צריך PreToolUse hook — ברירת-המחדל “האג'נט יכול הכול” מתירנית מדי לייצור.</div>
+      <div class="notes-src">ה-hook החשוב ביותר. PreToolUse רץ <b>לפני כל קריאת כלי</b> — היחיד שיכול <b>לחסום</b>. קורא את האירוע כ-JSON ב-stdin (<code>tool_name</code>, <code>tool_input</code>), ו<b>חוסם עם exit 2</b> (טעות נפוצה: exit 1 הוא שגיאה <b>לא-חוסמת</b> — הכלי היה רץ בכל זאת!). stderr נשלח לאג'נט כהסבר. exit 0 = מותר. למה דווקא כאן: זה הרגע האחרון שאפשר לעצור <b>לפני</b> שקרה משהו בלתי-הפיך בעולם האמיתי (מחיקת קובץ, קריאת API, git push) — PostToolUse כבר מאוחר מדי. כל צוות צריך PreToolUse hook — ברירת-המחדל "האג'נט יכול הכול" מתירנית מדי לייצור.</div>
     </section>
 
     <!-- ════════ 15 · PostToolUse ════════ -->
@@ -618,7 +618,7 @@ e = json.load(sys.stdin)
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">PostToolUse רץ <b>רק אחרי הצלחת קריאת כלי</b> (ויש sibling נפרד, PostToolUseFailure, לכשלים). מפעיל תיעוד, המרת-פלט, retry, התראה. שוב — האירוע מגיע כ-JSON ב-stdin עם <code>tool_name</code> ו-<code>tool_input</code>. שימוש הדגל: <b>audit logging</b> — לתעד כל כתיבת-קובץ ל-JSONL. זה <b>נדרש ל-SOC 2</b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</div>
+      <div class="notes-src">PostToolUse רץ <b>רק אחרי הצלחת קריאת כלי</b> (ויש sibling נפרד, PostToolUseFailure, לכשלים) — אי-אפשר לחסום כאן, הפעולה כבר קרתה. אבל יש לו כוח אחר: הוא יכול <b>להחליף את הפלט</b> שהאג'נט רואה (למשל לצנזר סוד שנחשף בפלט של קריאת-קובץ) או להוסיף הקשר לפני שהאג'נט ממשיך. מפעיל גם תיעוד, retry, התראה. שוב — האירוע מגיע כ-JSON ב-stdin עם <code>tool_name</code> ו-<code>tool_input</code>. שימוש מרכזי: <b>audit logging</b> — לתעד כל כתיבת-קובץ ל-JSONL. זה <b>נדרש ל-SOC 2</b> ולרוב משטרי-הרגולציה. מגדירים פעם אחת ונהנים לתמיד.</div>
     </section>
 
     <!-- ════════ 16 · SubagentStop & Notification ════════ -->
@@ -645,7 +645,7 @@ e = json.load(sys.stdin)
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:18px"><p style="font-size:15.5px"><span class="t-en"><b>Notification hooks are how “your task finished” reaches you.</b> Wire them to Slack or a pager, and you can walk away from a long autonomous run.</span><span class="t-he"><b>hooks של Notification הם איך ה“המשימה שלך הסתיימה” מגיע אליכם.</b> חברו ל-Slack או pager ואפשר לעזוב ריצה אוטונומית ארוכה ולחזור.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">SubagentStop רץ כשתת-אג'נט (דרך כלי Task) מסיים — לתעד תוצאות, לצבור עבודה מקבילית, ואפילו לחסום על סמך הוורדיקט שלו. Notification רץ כש-Claude Code רוצה להתריע — Slack, התראת-דסקטופ, SMS/pager למשימות ארוכות; רק פולט טלמטריה, לא חוסם. hooks של Notification הם איך ה“המשימה שלך הסתיימה” מגיע אליכם — חברו ל-Slack או pager ואפשר לעזוב ריצה אוטונומית ארוכה ולחזור.</div>
+      <div class="notes-src">SubagentStop רץ כשתת-אג'נט (דרך כלי Task) מסיים — לתעד תוצאות, לצבור עבודה מקבילית, ואפילו לחסום על סמך הוורדיקט שלו. Notification רץ כש-Claude Code רוצה להתריע — Slack, התראת-דסקטופ, SMS/pager למשימות ארוכות; רק פולט טלמטריה, לא חוסם. hooks של Notification הם איך ה"המשימה שלכם הסתיימה" מגיע אליכם — חברו ל-Slack או pager ואפשר לעזוב ריצה אוטונומית ארוכה ולחזור. הרלוונטיות האמיתית מגיעה במפגש 5: ברגע שיש כמה תת-אג'נטים מקבילים, SubagentStop הוא הנקודה היחידה לבדוק שכל אחד סיים כמו שצריך <b>לפני</b> שממשיכים לצעד הבא — בלי זה, תוצאה חלקית מתת-אג'נט אחד יכולה להיבלע בשקט.</div>
     </section>
 
     <!-- ════════ 17 · Hook Configuration ════════ -->
@@ -740,7 +740,7 @@ other ≠0 → non-blocking error (tool proceeds)
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Hooks</span><span class="t-he"><b>מפגש 4</b> · Hooks</span></span></div>
-      <div class="notes-src">חמישה דפוסים חוזרים: <b>Allowlist</b> (רק כלים/ארגומנטים מסוימים, חסום את השאר), <b>Audit</b> (תעד הכול, אל תחסום), <b>Validation</b> (בדוק אינווריאנטים, חסום בהפרה), <b>Transform</b> (שנה ארגומנטים ב-Pre או תוצאות ב-Post), <b>Notification</b> (טלמטריה, לא חוסם). הנקודה המרכזית: <b>שכבו אותם</b> — audit + validation + notification עובדים יחד יפה. לכל דפוס יש שימוש; רתמה טובה משלבת כמה.</div>
+      <div class="notes-src">חמישה דפוסים חוזרים: <b>Allowlist</b> (רק כלים/ארגומנטים מסוימים, חסום את השאר), <b>Audit</b> (תעד הכול, אל תחסום), <b>Validation</b> (בדוק אינווריאנטים, חסום בהפרה), <b>Transform</b> (שנה ארגומנטים ב-Pre או תוצאות ב-Post), <b>Notification</b> (טלמטריה, לא חוסם). שימו לב שרק Validation באמת <b>חוסמת</b>; Audit ו-Notification בכוונה לא חוסמות אף פעם — זה עיצוב מכוון: אם כל hook יכול לעצור הכול, קל להפוך את הסשן לבלתי-נסבל. הנקודה המרכזית: <b>שכבו אותם</b> — audit + validation + notification עובדים יחד יפה. חוסמים רק היכן שבאמת צריך.</div>
     </section>
 
     <!-- ════════ 20 · Hooks & CI ════════ -->
@@ -786,7 +786,7 @@ other ≠0 → non-blocking error (tool proceeds)
         <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:22px"><span class="t-en"><b style="color:#fff">Shift+Tab</b> cycles Ask → <code style="background:rgba(255,255,255,.12);color:#bfe9ff">acceptEdits</code> → Plan; Auto and <code style="background:rgba(255,255,255,.12);color:#bfe9ff">bypassPermissions</code> join the cycle once enabled. The current mode shows in the status line. Most teams stay in <b style="color:#fff">Ask</b> until they trust their harness — then graduate to <b style="color:#ffb060">Auto</b>.</span><span class="t-he"><b style="color:#fff">Shift+Tab</b> מחליף במחזור <span style="direction:ltr;unicode-bidi:isolate">Ask → <code style="background:rgba(255,255,255,.12);color:#bfe9ff">acceptEdits</code> → Plan</span>; Auto ו-<code style="background:rgba(255,255,255,.12);color:#bfe9ff">bypassPermissions</code> מצטרפים למחזור לאחר שמפעילים אותם. המצב הנוכחי מוצג ב-status line. רוב הצוותים נשארים ב-<b style="color:#fff">Ask</b> עד שהם סומכים על הרתמה — ואז עוברים ל-<b style="color:#ffb060">Auto</b>.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src">שלושת המצבים שתחיו בהם: <b>Ask</b> (ברירת-מחדל, הבטוח ביותר — כל קריאת-כלי דורשת אישור), <b>Auto</b> (מסווג מתיר בטוח, שואל על מסוכן), <b>Plan</b> (קריאה-בלבד — בלי כתיבה/bash, לחקירה וביקורת). <b>תיקון מול הטיוטה:</b> אין מצב בשם “Deny” — הקריאה-בלבד היא <b>Plan Mode</b>. מחליפים עם Shift+Tab (המחזור המלא כולל גם acceptEdits ו-bypassPermissions), והמצב הנוכחי מופיע ב-status line. רוב הצוותים נשארים ב-Ask עד שהם סומכים על הרתמה, ואז עוברים ל-Auto.</div>
+      <div class="notes-src">שלושת המצבים שתחיו בהם: <b>Ask</b> (ברירת-מחדל, הבטוח ביותר — כל קריאת-כלי דורשת אישור), <b>Auto</b> (מסווג מתיר בטוח, שואל על מסוכן), <b>Plan</b> (קריאה-בלבד — בלי כתיבה/bash, לחקירה וביקורת). שאלה שתישאלו: איפה מצב "Deny" שחוסם הכול? אין כזה בשם הזה — המצב הקריא-בלבד נקרא <b>Plan Mode</b>, ומי שמחפש "Deny" בתיעוד לא ימצא אותו. מחליפים עם Shift+Tab (המחזור המלא כולל גם acceptEdits ו-bypassPermissions), והמצב הנוכחי מופיע ב-status line. רוב הצוותים נשארים ב-Ask עד שהם סומכים על הרתמה, ואז עוברים ל-Auto.</div>
     </section>
 
     <!-- ════════ 22 · Ask Mode ════════ -->
@@ -805,7 +805,7 @@ other ≠0 → non-blocking error (tool proceeds)
         <p class="lead fragment" style="font-size:17px;text-align:center;margin-top:22px"><span class="t-en">Ask mode is the <b>right default.</b> Don't feel pressure to move past it.</span><span class="t-he">מצב Ask הוא <b>ברירת-המחדל הנכונה.</b> אל תרגישו לחץ לעבור ממנו.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src">Ask הוא ברירת-המחדל והבטוח ביותר — כל קריאת-כלי מציגה את הארגומנטים ואתם לוחצים Y/N. הכי מתאים לפרויקטים חדשים, סשנים חוקרים, ואזורים לא-מהימנים בקוד. החיסרון: <b>חיכוך גבוה</b> בסשנים ארוכים. המסר: Ask הוא <b>ברירת-המחדל הנכונה</b> — אל תרגישו לחץ לעבור ממנו. אוטונומיה <b>מרוויחים</b> דרך רתמה טובה, לא ממהרים אליה.</div>
+      <div class="notes-src">Ask הוא ברירת-המחדל והבטוח ביותר — כל קריאת-כלי מציגה את הארגומנטים ואתם לוחצים Y/N. הכי מתאים לפרויקטים חדשים, סשנים חוקרים, ואזורים לא-מהימנים בקוד. החיסרון: <b>חיכוך גבוה</b> בסשנים ארוכים. כלל-אצבע למעבר ל-Auto: לא זמן שעבר, אלא <b>כמה פעמים ברצף אישרתם בלי לשנות דבר</b> — אם עשרות אישורים רצופים הם כולם "כן" זהה, זה סימן שהרתמה (טסטים + deny-list) כבר סופגת את הסיכון והזמן הבשיל למעבר. המסר: Ask הוא <b>ברירת-המחדל הנכונה</b> — אל תרגישו לחץ לעבור ממנו. אוטונומיה <b>מרוויחים</b> דרך רתמה טובה, לא ממהרים אליה.</div>
     </section>
 
     <!-- ════════ 23 · Auto Mode — how it works (dark) ════════ -->
@@ -829,7 +829,7 @@ other ≠0 → non-blocking error (tool proceeds)
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src">Auto Mode: האג'נט מציע קריאת-כלי → <b>מודל-מסווג נפרד</b> בודק אותה (סוג הכלי, הארגומנטים, ההיסטוריה, ותשתית מהימנה) → <b>Allow</b> (רצה בשקט) או <b>Block</b> (נדחית + סיבה, האג'נט מנסה גישה אחרת). אחרי <b>3 חסימות ברצף</b> (או 20 בסה"כ) Auto נעצר ומחזיר ל-Ask. זה אמיתי — יש hook בשם <code>PermissionDenied</code> שרץ בכל חסימה. <b>תיקון מול הטיוטה:</b> זמין ב<b>כל התוכניות</b> (research preview; ב-Team/Enterprise ה-Owner מפעיל), ולא רק Max/Team/Enterprise. מדיניות מנוהלת נועלת עם <code>disableAutoMode</code>. (הימנעתי מלטעון מודל/אימון ספציפי — לא מתועד.)</div>
+      <div class="notes-src">Auto Mode: האג'נט מציע קריאת-כלי → <b>מודל-מסווג נפרד</b> בודק אותה (סוג הכלי, הארגומנטים, ההיסטוריה, ותשתית מהימנה) → <b>Allow</b> (רצה בשקט) או <b>Block</b> (נדחית + סיבה, האג'נט מנסה גישה אחרת). אחרי <b>3 חסימות ברצף</b> (או 20 בסה"כ) Auto נעצר ומחזיר ל-Ask — כדי שלא יינעל בלולאת דחייה אינסופית. זה אמיתי — יש hook בשם <code>PermissionDenied</code> שרץ בכל חסימה, ואפשר לתפור עליו טלמטריה משלכם. הערת גרסה: זה זמין ב<b>כל התוכניות</b> כ-research preview (ב-Team/Enterprise ה-Owner צריך להפעיל) — לא רק בתוכניות היקרות. מדיניות מנוהלת נועלת אותו לגמרי עם <code>disableAutoMode</code>, למשל אם צוות-האבטחה מחליט שאין עדיין מספיק אמון בקלאסיפייר.</div>
     </section>
 
     <!-- ════════ 24 · Auto Mode — configuration ════════ -->
@@ -862,7 +862,7 @@ other ≠0 → non-blocking error (tool proceeds)
         <p class="lead fragment" style="font-size:15.5px;margin-top:14px"><span class="t-en"><b>Lock down <code>deny</code> aggressively for production;</b> open up <code>allow</code> as you build trust.</span><span class="t-he"><b>נעלו את <code>deny</code> אגרסיבית לייצור;</b> פתחו את <code>allow</code> ככל שנבנה אמון.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src"><b>תיקון חשוב מול הטיוטה:</b> אין מפתח <b>top-level</b> <code>"permissionMode"</code> ב-settings.json. יש אובייקט <code>permissions</code> עם: <code>allow</code> (אישור אוטומטי), <code>deny</code> (חסימה קשה, גובר על הכול), <code>ask</code> (תמיד שואל, גם ב-Auto), ומצב-הפתיחה תחת <code>permissions.defaultMode</code>. את המצב <b>תוך-כדי</b> מחליפים עם Shift+Tab / <code>/config</code> / <code>--permission-mode</code>. מדיניות מנוהלת נועלת את Auto עם <code>disableAutoMode</code>. ועוד גדר (מ-v2.1.142): <code>defaultMode: "auto"</code> <b>מתעלמים ממנו</b> ב-settings של פרויקט/local — ריפו לא יכול להעניק לעצמו אוטונומיה; זה עובד רק ב-settings של המשתמש או המנוהל. לייצור: נעלו את <code>deny</code> אגרסיבית, ופתחו את <code>allow</code> ככל שנבנה אמון.</div>
+      <div class="notes-src">שאלה שתישאלו כשתחפשו את זה בתיעוד: אין מפתח <b>top-level</b> <code>"permissionMode"</code> ב-<code>settings.json</code> — זה בתוך אובייקט <code>permissions</code> עם: <code>allow</code> (אישור אוטומטי), <code>deny</code> (חסימה קשה, גובר על הכול), <code>ask</code> (תמיד שואל, גם ב-Auto), ומצב-הפתיחה תחת <code>permissions.defaultMode</code>. את המצב <b>תוך-כדי</b> מחליפים עם Shift+Tab / <code>/config</code> / <code>--permission-mode</code>. מדיניות מנוהלת נועלת את Auto עם <code>disableAutoMode</code>. גדר אבטחה שכדאי להכיר: <code>defaultMode: "auto"</code> <b>מתעלמים ממנו</b> ב-settings של פרויקט/local — ריפו לא יכול להעניק לעצמו אוטונומיה על דעת עצמו; זה עובד רק ב-settings של המשתמש או המנוהל, כדי שקוד זדוני בריפו לא יוכל לשחרר את עצמו מפיקוח. לייצור: נעלו את <code>deny</code> אגרסיבית, ופתחו את <code>allow</code> ככל שנבנה אמון.</div>
     </section>
 
     <!-- ════════ 25 · Plan Mode ════════ -->
@@ -890,7 +890,7 @@ other ≠0 → non-blocking error (tool proceeds)
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src">Plan Mode = קריאה-בלבד לפי עיצוב. האג'נט חוקר וכותב <b>תוכנית</b>, אבל <b>לא עורך את הקוד</b> — אישור עדיין נדרש לכל דבר מעבר לקריאה. <b>בטוח מעצם הבנייה</b> — הוא לא יכול לשנות את המקור; מציע שינויים לאישורכם. נכנסים עם Shift+Tab או מקדימים פרומפט ב-<code>/plan</code>; הוא מציג תוכנית inline, ובאישור עוברים למצב-עריכה. מתי: code review, חקירת קוד, גילוי אזורים רגישים, לימוד פרויקט חדש. (זה בדיוק ה-“Deny” מהטיוטה — בשם הנכון.)</div>
+      <div class="notes-src">Plan Mode = קריאה-בלבד לפי עיצוב. האג'נט חוקר וכותב <b>תוכנית</b>, אבל <b>לא עורך את הקוד</b> — אישור עדיין נדרש לכל דבר מעבר לקריאה. <b>בטוח מעצם הבנייה</b>, לא רק מדיניות: בניגוד ל-hook שחוסם כלי ספציפי, כאן כלי הכתיבה עצמם פשוט לא זמינים לאג'נט באותו מצב — אין הזדמנות לטעות כי אין כלי לטעות איתו. נכנסים עם Shift+Tab או מקדימים פרומפט ב-<code>/plan</code>; הוא מציג תוכנית inline, ובאישור עוברים למצב-עריכה. מתי: code review, חקירת קוד, גילוי אזורים רגישים, לימוד פרויקט חדש — כל מקרה שבו אתם רוצים שהאג'נט יחקור בלי שום סיכון-כתיבה.</div>
     </section>
 
     <!-- ════════ 26 · /hooks command ════════ -->
@@ -921,7 +921,7 @@ Active hook configuration
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Permission Modes</span><span class="t-he"><b>מפגש 4</b> · מצבי הרשאה</span></span></div>
-      <div class="notes-src"><code>/hooks</code> מציג את <b>הקונפיגורציה הפעילה</b> של ה-hooks לאירועי-כלי. <b>הערה מול הטיוטה:</b> נמנעתי מ-“/hooks test” ו-“/hooks logs” כתת-פקודות כי הן לא מתועדות. הדרך האמיתית לבדוק hook: להריץ את הסקריפט ידנית עם אירוע-דוגמה ב-stdin, ולעקוב אחרי <code>audit.jsonl</code> בזמן אמת. המסר קריטי: <b>באג שקט ב-hook = הפרת-מדיניות שקטה</b> — בדקו לפני שאתם סומכים, אל תניחו.</div>
+      <div class="notes-src"><code>/hooks</code> מציג את <b>הקונפיגורציה הפעילה</b> של ה-hooks לאירועי-כלי — מי מחובר לאיזה אירוע ולאיזה matcher. שאלה שתישאלו: יש תת-פקודה לבדיקה, כמו <code>/hooks test</code>? לא — הדרך האמיתית לבדוק hook היא להריץ את הסקריפט <b>ידנית</b> עם אירוע-דוגמה ב-stdin, ולעקוב אחרי <code>audit.jsonl</code> בזמן אמת כדי לראות שהוא באמת נכתב. המסר קריטי: <b>באג שקט ב-hook = הפרת-מדיניות שקטה</b> — hook שנכשל בלי שאיש שם לב פירושו שקריאות-כלי רצות בלי הביקורת שחשבתם שקיימת. בדקו לפני שאתם סומכים, אל תניחו.</div>
     </section>
 
     <!-- ════════ 27 · Responsibility Contract (dark) ════════ -->
@@ -953,13 +953,13 @@ Active hook configuration
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
-      <div class="notes-src">חוזה-האחריות של האג'נט — מסמך של עמוד-שניים. שלוש קטגוריות: <b>מותר בלי אישור</b> (קריאה, טסטים, ענפים, PR-ים, DB staging), <b>דורש אישור מפורש</b> (push ל-main, כתיבה ל-.env/secrets/CI, מיגרציות), <b>אסור</b> (DELETE על prod, force-push, שינוי לוגי-ביקורת, עקיפת code review). ועוד כללי <b>הסלמה</b>: אם 3 קריאות-כלי רצופות נכשלות, או לפני פעולה שעולה &gt;$5. כל צוות צריך לכתוב אחד — זה החוזה באנגלית פשוטה שה-hooks ומצבי-ההרשאה מקודדים אחר כך <b>מכנית</b>.</div>
+      <div class="notes-src">חוזה-האחריות של האג'נט — מסמך של עמוד-שניים. שלוש קטגוריות: <b>מותר בלי אישור</b> (קריאה, טסטים, ענפים, PR-ים, DB staging), <b>דורש אישור מפורש</b> (push ל-main, כתיבה ל-.env/secrets/CI, מיגרציות), <b>אסור</b> (DELETE על prod, force-push, שינוי לוגי-ביקורת, עקיפת code review). ועוד כללי <b>הסלמה</b>: אם 3 קריאות-כלי רצופות נכשלות, או לפני פעולה שעולה &gt;$5. בלי מסמך כזה, האכיפה ב-hooks מתבססת על ניחוש של מי שכתב אותם; עם המסמך, כל hook וכל מדיניות-הרשאה הם פשוט <b>תרגום מכני</b> של שורה קונקרטית בחוזה — ואפשר לבדוק אחד מול השני. כל צוות צריך לכתוב אחד.</div>
     </section>
 
     <!-- ════════ 28 · /code-review ════════ -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Governance</span><span class="t-he">ממשל</span></span></div>
-      <h2 class="s-title"><span class="t-en">The <code>/code-review</code> command</span><span class="t-he">פקודת <code>/code-review</code></span></h2>
+      <h2 class="s-title"><span class="t-en">Review commands — <code>/code-review</code> &amp; <code>/review</code></span><span class="t-he">פקודות ביקורת — <code>/code-review</code> ו-<code>/review</code></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.2fr .8fr;gap:26px;align-items:center">
           <div class="fragment">
@@ -977,14 +977,14 @@ Reviewing feat/session-timeout vs main…
 <span class="ok">STYLE: clean     Review: 47s</span></div>
           </div>
           <div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Built-in review of the <b>current diff</b> — findings categorized by severity.</span><span class="t-he">ביקורת מובנית של ה-<b>diff הנוכחי</b> — ממצאים מסווגים לפי חומרה.</span></p></div>
-            <div class="card fragment" style="margin-bottom:10px"><p style="font-size:14.5px"><span class="t-en">Reads <b>diff + context</b>, not just raw lines. Effort levels <code>low…max</code>; <code>ultra</code> = cloud review.</span><span class="t-he">קוראת <b>diff + הקשר</b>, לא רק שורות גולמיות. רמות-מאמץ <code>low…max</code>; <code>ultra</code> = ביקורת-ענן.</span></p></div>
-            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:14.5px"><span class="t-en"><b>Run it before opening a PR</b> — it catches most reviewer findings first. <code>--fix</code> applies them.</span><span class="t-he"><b>הריצו אותה לפני פתיחת PR</b> — היא תופסת מראש את רוב ממצאי-הסוקר. <code>--fix</code> מיישם אותם.</span></p></div>
+            <div class="card fragment" style="margin-bottom:9px;border-left:4px solid var(--cyan)"><p style="font-size:13.5px"><span class="t-en"><b><code>/code-review</code></b> — reviews the <b>current diff</b>, findings by severity; reads diff + context. Effort <code>low…max</code>, <code>ultra</code> = cloud. <code>--fix</code> applies, <code>--comment</code> posts them.</span><span class="t-he"><b><code>/code-review</code></b> — בודקת את ה-<b>diff הנוכחי</b>, ממצאים לפי חומרה; קוראת diff + הקשר. רמות-מאמץ <code>low…max</code>, <code>ultra</code> = ביקורת-ענן. <code>--fix</code> מיישם, <code>--comment</code> מפרסם.</span></p></div>
+            <div class="card fragment" style="margin-bottom:9px;border-left:4px solid #7C8AA3"><p style="font-size:13.5px"><span class="t-en"><b><code>/review</code></b> — a fast <b>single-pass, read-only</b> review of a <b>GitHub pull request</b>. It reports findings; it never edits.</span><span class="t-he"><b><code>/review</code></b> — ביקורת <b>מהירה, חד-מעברית וקריאה-בלבד</b> של <b>Pull Request ב-GitHub</b>. מדווחת ממצאים; לא עורכת.</span></p></div>
+            <div class="card fragment" style="border-left:4px solid var(--accent)"><p style="font-size:13.5px"><span class="t-en"><b>Which when:</b> your own diff, before you open the PR — <code>/code-review</code>. Someone else's PR — <code>/review</code>.</span><span class="t-he"><b>מתי מה:</b> ה-diff שלכם, לפני שפתחתם PR — <code>/code-review</code>. PR של מישהו אחר — <code>/review</code>.</span></p></div>
           </div>
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
-      <div class="notes-src"><b>תיקון מול הטיוטה:</b> הפקודה היא <code>/code-review</code> (לא <code>/review</code>). היא בודקת את ה-<b>diff הנוכחי</b> ומחזירה ממצאים לפי חומרה — נכונות, יעילות, סגנון. היא קוראת diff + הקשר, לא רק שורות גולמיות. יש רמות-מאמץ (<code>low…max</code>), ו-<code>ultra</code> מריץ ביקורת-ענן עמוקה; <code>--fix</code> מיישם, <code>--comment</code> מפרסם כהערות-PR. הריצו אותה <b>לפני</b> פתיחת PR — היא תופסת את רוב ממצאי-הסוקר לפני שאדם רואה אותם.</div>
+      <div class="notes-src">שתי פקודות ביקורת שקל להתבלבל ביניהן — וההבדל ביניהן הוא <b>על מה הן עובדות</b>, לא כמה הן טובות. <b><code>/code-review</code></b> בודקת את ה-<b>diff הנוכחי אצלכם</b> ומחזירה ממצאים לפי חומרה — נכונות, יעילות, סגנון — וקוראת diff + הקשר, לא רק שורות גולמיות. יש רמות-מאמץ (<code>low…max</code>), <code>ultra</code> מריץ ביקורת-ענן עמוקה, <code>--fix</code> מיישם ו-<code>--comment</code> מפרסם כהערות-PR. <b><code>/review</code></b>, לעומתה, היא ביקורת <b>מהירה, חד-מעברית וקריאה-בלבד של Pull Request ב-GitHub</b> — היא מדווחת ומעולם לא עורכת. הכלל הפשוט שכדאי להשאיר בכיתה: <b>הקוד שלי לפני שפתחתי PR → <code>/code-review</code>; ה-PR של מישהו אחר → <code>/review</code></b>. והסיבה שזה יושב בבלוק הממשל: כשמריצים <code>/code-review</code> לפני פתיחת PR, רוב ממצאי-הסוקר נתפסים לפני שאדם בכלל מסתכל — וזמן הביקורת האנושי מתפנה למה שבאמת דורש שיקול-דעת. שימו לב גם לשם השלישי הדומה: <code>/security-review</code> בשקף הבא הוא כלי נפרד, ממוקד-אבטחה.</div>
     </section>
 
     <!-- ════════ 29 · /security-review ════════ -->
@@ -1016,7 +1016,7 @@ Scanning pending changes on this branch…
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
-      <div class="notes-src"><code>/security-review</code> היא ביקורת-אבטחה ייעודית — מנתחת את ה-git diff של הענף ומזהה סיכונים: injection, בעיות-הרשאה, חשיפת-מידע — מעבר למה ש-<code>/code-review</code> תופס. הסטנדרט: OWASP Top 10 <b>ועוד</b> חוקי-הפרויקט שלכם. לרוב מחווטים אותה כ-<b>בדיקת-CI</b> על כל PR. זה מכפיל-כוח לצוות-האבטחה — תופס חלק ניכר מהפגיעויות הנפוצות לפני merge.</div>
+      <div class="notes-src"><code>/security-review</code> היא ביקורת-אבטחה ייעודית — מנתחת את ה-git diff של הענף ומזהה סיכונים: injection, בעיות-הרשאה, חשיפת-מידע — מעבר למה ש-<code>/code-review</code> תופס. הסטנדרט: OWASP Top 10 <b>ועוד</b> חוקי-הפרויקט שלכם. ההבדל האמיתי מ-<code>/code-review</code>: זה לא עוד רמת-חומרה, אלא <b>מודל-איום שונה לגמרי</b> — במקום "האם הקוד נכון", השאלה היא "מה קורה אם מישהו עוין מזין קלט". לכן הפלט כולל גם <b>וקטור-תקיפה</b> קונקרטי (למשל: קלט לא מסונן מאפשר <code>../../etc/passwd</code> לקרוא קבצי-שרת). לרוב מחווטים אותה כ-<b>בדיקת-CI</b> על כל PR.</div>
     </section>
 
     <!-- ════════ 30 · Audit Trails ════════ -->
@@ -1043,7 +1043,7 @@ Scanning pending changes on this branch…
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
-      <div class="notes-src">לוגי-ביקורת נוצרים על ידי <b>PostToolUse hook</b> — אתם מגדירים את המבנה (מי, מתי, איזה כלי, מי אישר). <b>JSON Lines</b> (שורה לאירוע) — קל ל-grep, לפרסר, ולשלוח ל-SIEM. נדרש ל-<b>SOC 2, ISO 27001, HIPAA</b>, עם שמירה של 1–7 שנים לפי מדיניות. הנקודה: מערכת ה-hooks הופכת את זה ל<b>טריוויאלי</b> — אין תירוץ לדלג עליו בתעשיות מפוקחות.</div>
+      <div class="notes-src">לוגי-ביקורת נוצרים על ידי <b>PostToolUse hook</b> — אתם מגדירים את המבנה (מי, מתי, איזה כלי, מי אישר). <b>JSON Lines</b> (שורה לאירוע) — קל ל-grep, לפרסר, ולשלוח ל-SIEM. נדרש ל-<b>SOC 2, ISO 27001, HIPAA</b>, עם שמירה של 1–7 שנים לפי מדיניות. בלי לוג כזה, אין דרך <b>להוכיח בדיעבד</b> מה האג'נט עשה ומי אישר את זה — בביקורת-SOC 2 השאלה היא לא "האם קרה משהו רע" אלא "תראו לי שיש תיעוד". זו הסיבה שהלוג נבנה כ-hook ולא כתוספת מאוחרת: הוא חלק מהרתמה עצמה, לא דוח שכותבים אחרי המעשה.</div>
     </section>
 
     <!-- ════════ 31 · Compliance & Observability (dark) ════════ -->
@@ -1059,7 +1059,7 @@ Scanning pending changes on this branch…
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:20px"><p style="font-size:15.5px"><span class="t-en">Enable <code style="background:rgba(255,255,255,.12);color:#bfe9ff">CLAUDE_CODE_ENABLE_TELEMETRY=1</code> with an <b>OpenTelemetry</b> exporter, and once you have audit data you can build a <b style="color:#fff">Claude Code adoption dashboard</b> — teams value it for cross-team transparency.</span><span class="t-he">מפעילים <code style="background:rgba(255,255,255,.12);color:#bfe9ff">CLAUDE_CODE_ENABLE_TELEMETRY=1</code> עם exporter של <b>OpenTelemetry</b>, וברגע שיש נתוני-ביקורת אפשר לבנות <b style="color:#fff">דשבורד-אימוץ ל-Claude Code</b> — צוותים מוצאים בו ערך לשקיפות חוצת-ארגון.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Governance</span><span class="t-he"><b>מפגש 4</b> · ממשל</span></span></div>
-      <div class="notes-src">מהלוגים לתצפיתיות. <b>שולחים</b> ל-Splunk/Datadog/ELK/Sentry/SIEM. <b>דשבורדים:</b> שימוש-כלים לפי משתמש, עלות לפי צוות, שיעור-חסימות, שיעור-הסלמות. <b>התראות:</b> hooks שנכשלו, זינוקים בחסימות, חריגות-עלות. מנגנון אמיתי: <code>CLAUDE_CODE_ENABLE_TELEMETRY=1</code> עם exporter של OpenTelemetry. ברגע שיש נתוני-ביקורת אפשר לבנות <b>דשבורד-אימוץ</b> ל-Claude Code — צוותים מוצאים בו ערך לשקיפות חוצת-ארגון.</div>
+      <div class="notes-src">מהלוגים לתצפיתיות. <b>שולחים</b> ל-Splunk/Datadog/ELK/Sentry/SIEM. <b>דשבורדים:</b> שימוש-כלים לפי משתמש, עלות לפי צוות, שיעור-חסימות, שיעור-הסלמות. <b>התראות:</b> hooks שנכשלו, זינוקים בחסימות, חריגות-עלות. זינוק פתאומי בחסימות הוא לרוב הסימן הראשון ל-hook שקיבל matcher שגוי, או לאג'נט שנתקע מנסה שוב ושוב אותה פעולה אסורה — לכן זו התראה אמיתית, לא רק מספר על דשבורד. מנגנון אמיתי: <code>CLAUDE_CODE_ENABLE_TELEMETRY=1</code> עם exporter של OpenTelemetry. ברגע שיש נתוני-ביקורת אפשר לבנות <b>דשבורד-אימוץ</b> ל-Claude Code — צוותים מוצאים בו ערך לשקיפות חוצת-ארגון.</div>
     </section>
 
     <!-- ════════ 32 · Cost mechanics ════════ -->
@@ -1098,7 +1098,7 @@ Scanning pending changes on this branch…
         <p class="lead fragment" style="font-size:15.5px;margin-top:18px"><span class="t-en"><code>/usage-credits</code> keeps you working past a plan limit. Together, these stop <b>“$200 surprise sessions.”</b></span><span class="t-he"><code>/usage-credits</code> ממשיך לעבוד מעבר למגבלת-תוכנית. יחד, אלה עוצרים <b>“סשנים של <span style="direction:ltr;unicode-bidi:isolate">$200</span> בהפתעה.”</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
-      <div class="notes-src"><b>תיקון מהותי מול הטיוטה:</b> אין מפתח <code>budgets{maxCostUsd}</code> ב-settings.json — זה נראה כמו המצאה. תקציבים הם <b>תפעוליים</b>: <b>מנטרים</b> עם <code>/usage</code> (כינוי: <code>/cost</code>) שמראה עלות-סשן חיה ומגבלות-תוכנית עם פירוק לפי skill/subagent/plugin/MCP; מציגים עלות חיה ב-statusline; מייצאים ל-OTEL לדשבורדים והתראות. <b>אוכפים</b> עם מדיניות מנוהלת + Stop hook שמשהה מעל סף. <code>/usage-credits</code> ממשיך לעבוד מעבר למגבלת-תוכנית. יחד — עוצרים “סשנים של $200 בהפתעה”.</div>
+      <div class="notes-src">שאלה שתישאלו: איפה מגדירים <code>budgets: {maxCostUsd: 50}</code>? אין מפתח כזה ב-<code>settings.json</code> — תקציבים הם <b>תפעוליים</b>, לא הגדרה אחת: <b>מנטרים</b> עם <code>/usage</code> (כינוי: <code>/cost</code>) שמראה עלות-סשן חיה ומגבלות-תוכנית עם פירוק לפי skill/subagent/plugin/MCP; מציגים עלות חיה ב-statusline כדי לא לאבד את המשוב; מייצאים ל-OTEL לדשבורדים והתראות. <b>אוכפים</b> עם מדיניות מנוהלת + Stop hook שמשהה מעל סף (למשל, מספר-תורים או קריאות-API בסשן) — כי אין hook ייעודי ל"עלות מצטברת", בונים אותו בעצמכם. <code>/usage-credits</code> ממשיך לעבוד מעבר למגבלת-תוכנית. יחד — אלה עוצרים "סשנים של $200 בהפתעה", לא הגדרה אחת שקוסמת את הבעיה.</div>
     </section>
 
     <!-- ════════ 34 · Multi-model (dark) ════════ -->
@@ -1143,7 +1143,7 @@ Scanning pending changes on this branch…
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
-      <div class="notes-src">Prompt caching לפרֶפיקסים חוזרים — CLAUDE.md, system prompt, הקשר יציב. טוקן-קלט <b>מהמטמון עולה ~10%</b> מרגיל; ה-TTL בערך 5 דקות, מתחדש בכל פגיעה. בסשנים ארוכים עם CLAUDE.md יציב זה <b>30–50% הפחתה</b> בעלות-הקלט. זה <b>אוטומטי ב-Claude Code</b> — אין מה להגדיר; פשוט לדעת שזה קיים גורם למספרים בחשבון להתחבר. עוד סיבה לשמור CLAUDE.md רזה ויציב.</div>
+      <div class="notes-src">Prompt caching לפרֶפיקסים חוזרים — CLAUDE.md, system prompt, הקשר יציב. טוקן-קלט <b>מהמטמון עולה ~10%</b> מרגיל; ה-TTL בערך 5 דקות, מתחדש בכל פגיעה. בסשנים ארוכים עם CLAUDE.md יציב זה <b>30–50% הפחתה</b> בעלות-הקלט. המנגנון בפירוט: המטמון עובד על <b>פרֶפיקס מדויק</b> — אם CLAUDE.md משתנה ולו במילה אחת, כל הפרֶפיקס שאחריו מפסיק להיות מטמון ומתחיל להיבנות מחדש מטוקן-קלט מלא. זו הסיבה שקובץ CLAUDE.md שמשתנה כל תור (למשל עם timestamp חי) הורג את החיסכון בפועל, גם אם ה-TTL תקין. זה <b>אוטומטי ב-Claude Code</b> — אין מה להגדיר; עוד סיבה לשמור CLAUDE.md רזה ויציב.</div>
     </section>
 
     <!-- ════════ 36 · Cost anti-patterns ════════ -->
@@ -1161,13 +1161,13 @@ Scanning pending changes on this branch…
         <p class="lead fragment" style="font-size:16.5px;text-align:center;margin-top:20px"><span class="t-en">Most cost overruns are <b>operational, not architectural</b> — same workflow, bad habits.</span><span class="t-he">רוב חריגות-העלות הן <b>תפעוליות, לא ארכיטקטוניות</b> — אותה זרימת-עבודה, הרגלים רעים.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Cost</span><span class="t-he"><b>מפגש 4</b> · עלות</span></span></div>
-      <div class="notes-src">אנטי-דפוסים בעלות: <b>Opus לכל דבר</b> (בזבזני — שמרו אותו לבעיות קשות באמת); <b>אין תקציבים</b> (מזמין תאונות של $200+); <b>התעלמות מה-statusline</b> (הורגת את משוב-העלות); <b>CLAUDE.md נפוח</b> (מכפיל עלות-קלט בכל תור); <b>חוסר משמעת <code>/compact</code></b> (סשנים ארוכים מבזבזים טוקנים על היסטוריה מיושנת). המסר: רוב חריגות-העלות הן <b>תפעוליות, לא ארכיטקטוניות</b> — אותה זרימת-עבודה, הרגלים רעים. תוקנים בהרגלים, לא בכלים.</div>
+      <div class="notes-src">אנטי-דפוסים בעלות: <b>Opus לכל דבר</b> (בזבזני — שמרו אותו לבעיות קשות באמת); <b>אין תקציבים</b> (מזמין תאונות של $200+); <b>התעלמות מה-statusline</b> (הורגת את משוב-העלות); <b>CLAUDE.md נפוח</b> (מכפיל עלות-קלט בכל תור); <b>חוסר משמעת <code>/compact</code></b> (סשנים ארוכים מבזבזים טוקנים על היסטוריה מיושנת). כל חמשת האנטי-דפוסים חולקים שורש אחד: מישהו ויתר על משוב-בזמן-אמת (statusline, usage, ביקורת-הרגלים) — בדיוק כמו שבחלק על backpressure, ויתור על משוב = קריסה. עלות היא עוד סוג של backpressure: אם לא מסתכלים עליה, היא לא עוצרת כלום.</div>
     </section>
 
-    <!-- ════════ 37 · Live demo (dark) ════════ -->
+    <!-- ════════ 37 · Practice (dark) ════════ -->
     <section class="slide dark">
-      <div class="s-head"><span class="s-kicker"><span class="t-en">Live Demo</span><span class="t-he">דמו חי</span></span></div>
-      <h2 class="s-title"><span class="t-en">Build the harness, end-to-end</span><span class="t-he">בונים את הרתמה מקצה לקצה</span></h2>
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Practice</span><span class="t-he">תרגול</span></span></div>
+      <h2 class="s-title"><span class="t-en">Practice these concepts</span><span class="t-he">תרגלו את המושגים</span> <span style="font-size:20px;color:#8ba7c9;font-weight:600"><span class="t-en">· build the harness, end-to-end</span><span class="t-he">· בונים את הרתמה מקצה לקצה</span></span></h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1fr 1fr;gap:12px 22px">
           <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">1</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">PreToolUse hook blocking dangerous bash</span><span class="t-he">hook של PreToolUse שחוסם bash מסוכן</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">6 min</span><span class="t-he">6 דק'</span></span></div>
@@ -1177,10 +1177,10 @@ Scanning pending changes on this branch…
           <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">5</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en"><code>/code-review</code> + <code>/security-review</code> on a PR</span><span class="t-he"><code>/code-review</code> + <code>/security-review</code> על PR</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">8 min</span><span class="t-he">8 דק'</span></span></div>
           <div class="card fragment" style="display:flex;gap:13px;align-items:center"><span class="num">6</span><div style="flex:1"><div class="h" style="font-size:16px;margin:0"><span class="t-en">Budget monitoring &amp; the spend-stop</span><span class="t-he">ניטור-תקציב ועצירת-הוצאה</span></div></div><span class="tag" style="background:rgba(0,200,255,.16);color:var(--cyan)"><span class="t-en">5 min</span><span class="t-he">5 דק'</span></span></div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:20px"><span class="t-en">40 minutes · we assemble every piece from today into <b style="color:#fff">one working harness.</b></span><span class="t-he"><span style="direction:ltr;unicode-bidi:isolate">40</span> דקות · מרכיבים את כל מה שלמדנו היום ל<b style="color:#fff">רתמה אחת עובדת.</b></span></p>
+        <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:20px"><span class="t-en">~40 minutes suggested · you assemble every piece from today into <b style="color:#fff">one working harness.</b></span><span class="t-he">כ-<span style="direction:ltr;unicode-bidi:isolate">40</span> דקות מומלצות · אתם מרכיבים את כל מה שלמדנו היום ל<b style="color:#fff">רתמה אחת עובדת.</b></span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Live Demo</span><span class="t-he"><b>מפגש 4</b> · דמו חי</span></span></div>
-      <div class="notes-src">דמו חי, 40 דקות — בונים את הרתמה מקצה לקצה: (1) PreToolUse שחוסם bash מסוכן, (2) PostToolUse audit, (3) Auto Mode על פיצ'ר אמיתי, (4) חיווט hooks ל-CI ב-GitHub Actions, (5) <code>/code-review</code> + <code>/security-review</code> על PR, (6) ניטור-תקציב ועצירת-הוצאה. מרכיבים את כל מה שלמדנו היום ל<b>רתמה אחת עובדת</b>. עודדו את המשתתפים לרוץ יחד על הריפו שלהם.</div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Practice</span><span class="t-he"><b>מפגש 4</b> · תרגול</span></span></div>
+      <div class="notes-src">דמו חי, 40 דקות — בונים את הרתמה מקצה לקצה: (1) PreToolUse שחוסם bash מסוכן, (2) PostToolUse audit, (3) Auto Mode על פיצ'ר אמיתי, (4) חיווט hooks ל-CI ב-GitHub Actions, (5) <code>/code-review</code> + <code>/security-review</code> על PR, (6) ניטור-תקציב ועצירת-הוצאה. מרכיבים את כל מה שלמדנו היום ל<b>רתמה אחת עובדת</b>. הצעה תפעולית: תנו למשתתפים לעבוד על <b>הריפו האמיתי שלהם</b>, לא על דוגמה מוכנה — hook ש"עובד" על ריפו לדוגמה לא מוכיח כלום; רק ריצה על קוד אמיתי חושפת matcher שגוי או קריאת-כלי שלא חשבתם עליה.</div>
     </section>
 
     <!-- ════════ 38 · Key takeaways (dark) ════════ -->
@@ -1197,7 +1197,7 @@ Scanning pending changes on this branch…
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Wrap-up</span><span class="t-he"><b>מפגש 4</b> · סיכום</span></span></div>
-      <div class="notes-src">חמשת עמודי-התווך של מפגש 4: (1) <b>Backpressure</b> הוא ליבת רמה 6 — אילוצים על צ'ק-ליסטים. (2) <b>PreToolUse hooks</b> הם קו-ההגנה — התקינו אחד היום, וחוסמים עם <b>exit 2</b>. (3) <b>Auto Mode + רתמה טובה = אוטונומיה פרודוקטיבית</b> — הרתמה היא מה שהופך אותה לבטוחה. (4) <b><code>/code-review</code> + <code>/security-review</code></b> שייכים לזרימה שלפני-PR של כל צוות. (5) <b>ניהול-עלות הוא משמעת תפעולית</b> — ניטור, רב-מודל, מטמון.</div>
+      <div class="notes-src">עמודי-התווך של מפגש 4, בקצרה: <b>Backpressure</b> (אילוצים לא צ'ק-ליסטים) הוא הרעיון; <b>PreToolUse hooks</b> (חסימה עם <code>exit 2</code>) הוא היישום המינימלי שכל צוות צריך היום; <b>Auto Mode</b> הופך לפרודוקטיבי רק כשיש רתמה מאחוריו; <b><code>/code-review</code> + <code>/security-review</code></b> שייכים לזרימה שלפני-PR; <b>ניהול-עלות</b> הוא עוד סוג של משמעת-תפעולית, לא ארכיטקטורה. השרשור בין כולם: כל אחד הוא סוג אחר של <b>משוב חיצוני</b> שעוצר את האג'נט לפני שהוא מזיק — זו בדיוק ההגדרה של רתמה. במפגש 5 נבנה על הרתמה הזו כדי לתת לאג'נטים לרוץ ברקע, ב-CI, ובצוותים.</div>
     </section>
 
     <!-- ════════ 39 · Homework ════════ -->
@@ -1229,7 +1229,7 @@ Scanning pending changes on this branch…
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Wrap-up</span><span class="t-he"><b>מפגש 4</b> · סיכום</span></span></div>
-      <div class="notes-src">שיעורי-בית (5–6 שעות): (1) כתבו hook של PreToolUse שחוסם bash מסוכן + hook PostToolUse לביקורת, מהתבניות; (2) הגיעו ל<b>“harness-ready”</b> — טסטים+טיפוסים+linters ירוקים, בלי flakiness; (3) הריצו פיצ'ר לא-טריוויאלי ב-Auto Mode ותעדו; (4) כתבו חוזה-אחריות (עמוד-שניים); (5) הריצו <code>/code-review</code> ו-<code>/security-review</code>, מיינו, ודווחו 3 ממצאים מובילים; (6) הקימו ניטור-תקציב (<code>/statusline</code> עם עלות) + Stop-hook לעצירת-הוצאה, ונטרו סשן. להביא למפגש 5: hooks, ריפו מוכן-רתמה, הערות-Auto Mode, חוזה, 3 ממצאי-אבטחה.</div>
+      <div class="notes-src">שיעורי-בית (5–6 שעות): (1) כתבו hook של PreToolUse שחוסם bash מסוכן + hook PostToolUse לביקורת, מהתבניות; (2) הגיעו ל<b>"harness-ready"</b> — טסטים+טיפוסים+linters ירוקים, בלי flakiness; (3) הריצו פיצ'ר לא-טריוויאלי ב-Auto Mode ותעדו; (4) כתבו חוזה-אחריות (עמוד-שניים); (5) הריצו <code>/code-review</code> ו-<code>/security-review</code>, מיינו, ודווחו 3 ממצאים מובילים; (6) הקימו ניטור-תקציב (<code>/statusline</code> עם עלות) + Stop-hook לעצירת-הוצאה, ונטרו סשן. אם הזמן קצר, תעדפו (1) ו-(2): PreToolUse hook + harness-ready הם הבסיס שכל שאר שיעורי-הבית נשענים עליו — קשה לתעד חוויית-Auto-Mode אמיתית בלי טסטים ירוקים שמגבים אותה. להביא למפגש 5: hooks, ריפו מוכן-רתמה, הערות-Auto Mode, חוזה, 3 ממצאי-אבטחה.</div>
     </section>
 
     <!-- ════════ 40 · CLOSING (section) ════════ -->
@@ -1246,7 +1246,7 @@ Scanning pending changes on this branch…
         <p style="margin-top:34px;font-size:22px;color:#fff;font-weight:600"><span class="t-en">Thank you — see you for the finale 🙏</span><span class="t-he">תודה — נתראה בגמר 🙏</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · 40 / 40</span><span class="t-he"><b>מפגש 4</b> · 40 / 40</span></span></div>
-      <div class="notes-src">סוגרים. תודה! מפגש 5 הוא <b>הגמר</b>: Workflows ו-Agent Teams, רמות 7–8 — הגבול: אג'נטים ברקע, <code>/goal</code>, זרימות-עבודה דינמיות במקביל, וצוותי-אג'נטים של Lead + Specialist. הרתמה שבנינו היום היא מה שמאפשר את כל אלה לרוץ בבטחה. משאבים: תיעוד ה-hooks, OWASP Top 10, ומדריך-הבטיחות של Anthropic. להביא את שיעורי-הבית — נתחיל מהם. שאלות עכשיו.</div>
+      <div class="notes-src">סוגרים. תודה! מפגש 5 הוא <b>הגמר</b>: Workflows ו-Agent Teams, רמות 7–8 — הגבול: אג'נטים ברקע, <code>/goal</code>, זרימות-עבודה דינמיות במקביל, וצוותי-אג'נטים של Lead + Specialist. הרתמה שבנינו היום היא מה שמאפשר את כל אלה לרוץ בבטחה. בפועל: אותם hooks בדיוק (PreToolUse, PostToolUse) שהתקנתם היום ירוצו גם כשהאג'נט עובד ברקע או ב-CI במפגש 5 — שום דבר לא משתנה במנגנון, רק בכמות ובמקביליות. משאבים: תיעוד ה-hooks, OWASP Top 10, ומדריך-הבטיחות של Anthropic. להביא את שיעורי-הבית — נתחיל מהם. שאלות עכשיו.</div>
     </section>
 
   </div>
@@ -1331,7 +1331,7 @@ const TOPICS=[
   ['Permission Modes','מצבי הרשאה','#FF7A00','#FFA445'],
   ['Governance','ממשל','#6E6BF2','#9D9BFF'],
   ['Cost','עלות','#15B3A6','#2FD9C9'],
-  ['Live Demo','דמו חי','#DC4B3E','#FF7A6B'],
+  ['Practice','תרגול','#DC4B3E','#FF7A6B'],
   ['Wrap-up','סיכום','#7C8AA3','#AAB8CC'],
 ];
 const TCOLOR=Object.fromEntries(TOPICS.map(t=>[t[0],t[2]]));   // topic -> light color

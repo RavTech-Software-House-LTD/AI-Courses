@@ -353,7 +353,7 @@ body.he-mode .t-he{display:inline!important}
           <span><span class="t-en">👤 Developer Track</span><span class="t-he">👤 מסלול מפתחים</span></span><span><span class="t-en">🎙 Netanel Elbaz</span><span class="t-he">🎙 נתנאל אלבז</span></span>
         </div>
       </div>
-      <div class="notes-src">ברוכים הבאים לקורס <b>הנדסה אג'נטית</b>. זו מפגש 1 מתוך 5. היום מניחים את היסודות: מה זה אג'נט, איך עובד Claude Code, ואיך מנהלים את חלון ההקשר. הקהל הוא מפתחים — חדשים לעולם הזה. נתחיל ב-3 דקות היכרות ואז נצלול.</div>
+      <div class="notes-src">ברוכים הבאים לקורס <b>הנדסה אג'נטית</b>. זה מפגש 1 מתוך 5, מסלול פיתוח (Developer Track) — הקהל הוא מפתחים, חלקם חדשים לגמרי לעולם האג'נטי. היום מניחים את היסודות: מה זה אג'נט, איך עובד Claude Code, ואיך מנהלים את חלון ההקשר — שלוש הרמות הראשונות מתוך שמונה במודל הבגרות שנציג בהמשך. נתחיל ב-3 דקות היכרות ואז נצלול. <b>הכלל למפגש:</b> כל נושא בונה על הקודם — מי שמפספס הגדרה בסיסית בתחילת המפגש עלול להתקשות בהמשך, אז עדיף לשאול מוקדם.</div>
     </section>
 
     <!-- 2 · WHAT IS AN AGENT -->
@@ -377,7 +377,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead" style="font-size:16px;text-align:center;margin-top:26px"><span class="t-en">It's the <b>loop</b> — acting on feedback until the goal is met — that makes it an agent, not autocomplete. We zoom into that loop shortly.</span><span class="t-he">ה<b>לולאה</b> — פעולה על בסיס משוב עד שהמטרה מושגת — היא שהופכת את זה לאג'נט, לא השלמה אוטומטית. נצלול ללולאה הזו בקרוב.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Agentic Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסה אג׳נטית</span></span></div>
-      <div class="notes-src">לפני שמדברים על <b>הנדסה</b> אג'נטית — מה זה בכלל אג'נט? ההגדרה של Anthropic פשוטה: <b>מודל שמשתמש בכלים, על בסיס משוב מהסביבה, בלולאה</b>. שלושה רכיבים: <b>מודל</b> (חושב, מתכנן ומחליט), <b>כלים</b> (קריאה/כתיבה של קבצים, הרצת קוד, חיפוש, קריאה ל-APIs), ו<b>לולאה</b> (פעולה → תצפית → חזרה, עד שהמטרה מושגת). הלולאה היא מה שהופך את זה לאג'נט — לא השלמה אוטומטית. את הלולאה עצמה נפרק לעומק בשקופית "הלולאה האג'נטית".</div>
+      <div class="notes-src">לפני שמדברים על <b>הנדסה</b> אג'נטית — מה זה בכלל אג'נט? ההגדרה של Anthropic פשוטה: <b>מודל שמשתמש בכלים, על בסיס משוב מהסביבה, בלולאה</b>. שלושה רכיבים: <b>מודל</b> (חושב, מתכנן ומחליט), <b>כלים</b> (קריאה/כתיבה של קבצים, הרצת קוד, חיפוש, קריאה ל-APIs), ו<b>לולאה</b> (פעולה → תצפית → חזרה, עד שהמטרה מושגת). הלולאה היא מה שהופך את זה לאג'נט — לא השלמה אוטומטית. <b>הבוחן המעשי:</b> אם מריצים כלי AI, מקבלים תשובה אחת, ואין לו דרך לבדוק אם היא נכונה לפני שהיא מוצגת לכם — זו עדיין השלמה אוטומטית בלבוש חדש. אג'נט אמיתי יכול להריץ את הטסט שהוא כתב, לראות שהוא נכשל, ולנסות שוב — בלי שתבקשו ממנו. את הלולאה עצמה נפרק לעומק בשקופית "הלולאה האג'נטית", כולל למה השלב האמצעי (תצפית) הוא הכי קריטי.</div>
     </section>
 
     <!-- 3 · WHAT IS AGENTIC ENGINEERING -->
@@ -395,7 +395,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Agentic Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסה אג׳נטית</span></span></div>
-      <div class="notes-src">ההגדרה שתלווה אותנו לכל הקורס. הנקודה המרכזית: האג'נט הוא <b>שותף בזמן ריצה</b>, לא השלמה אוטומטית. הוא <b>מתכנן, פועל ומתקן את עצמו</b> לאורך הרבה צעדים — לא תשובה בזריקה אחת. אג'נטיקה היא <b>פרקטיקה</b> (פרומפט, הקשר, כלים, בטיחות), לא פיצ'ר בודד.</div>
+      <div class="notes-src">ההגדרה שתלווה אותנו לכל הקורס. הנקודה המרכזית: האג'נט הוא <b>שותף בזמן ריצה</b>, לא השלמה אוטומטית. ההבדל המכני: השלמה אוטומטית היא ניחוש חד-פעמי של הטוקן הבא בלי בדיקה; אג'נט <b>מתכנן, פועל, קורא תוצאה ומתקן את עצמו</b> לאורך הרבה צעדים, ומגיב למשוב אמיתי מהסביבה (שגיאת קומפילציה, פלט טסט) ולא רק למה שהוא חשב שיקרה. בגלל זה אג'נטיקה היא <b>פרקטיקה</b> רחבה — פרומפט, הקשר, כלים, בטיחות — ולא פיצ'ר בודד שמפעילים ושוכחים. <b>המסר:</b> אם משתמשים בכלי רק כדי לקבל הצעת קוד אחת ומדביקים אותה, זו עדיין עזרת-AI מסורתית, לא הנדסה אג'נטית — ההבדל הוא הלולאה.</div>
     </section>
 
     <!-- 4 · PARADIGM SHIFT -->
@@ -414,7 +414,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead" style="font-size:16px;margin-top:18px"><span class="t-en">Both modes coexist — maturity is about <b>which one dominates your daily work.</b></span><span class="t-he">שני המצבים חיים יחד — בגרות היא השאלה <b>איזה מהם שולט בעבודה היומיומית שלכם.</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Agentic Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסה אג׳נטית</span></span></div>
-      <div class="notes-src">הטבלה ממחישה את המעבר. לא "AI מציע ואני כותב" אלא "AI כותב ואני בודק". המעבר מ-<b>הלולאה הפנימית</b> (כל שורה) ל<b>לולאת הביקורת</b>. שתי השיטות מתקיימות יחד — השאלה היא איזו שולטת ביום-יום. כאן נכנס מודל הבגרות.</div>
+      <div class="notes-src">הטבלה ממחישה את המעבר. לא "AI מציע ואני כותב" אלא "AI כותב ואני בודק". המעבר הוא מ<b>הלולאה הפנימית</b> (כל שורה עוברת דרך העיניים שלכם לפני שהיא נכתבת) ל<b>לולאת הביקורת</b> (האג'נט כותב ריבוי-קבצים, ואתם קוראים diff אחרי המעשה). שתי השיטות מתקיימות יחד באותו יום עבודה — השאלה היא איזו שולטת. <b>המלכודת:</b> מי שממשיך לבדוק שורה-שורה כמו קודם לא מרוויח את המהירות של האג'נט; מי שמפסיק לבדוק בכלל סופג רגרסיות שקטות. <b>הכלל:</b> העלות עברה מהקלדה לביקורת — קריאת diff היא עכשיו המיומנות הקריטית. כאן נכנס מודל הבגרות — הוא מודד כמה טוב עשיתם את המעבר הזה.</div>
     </section>
 
     <!-- 5 · THE 8 LEVELS -->
@@ -444,7 +444,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Agentic Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסה אג׳נטית</span></span></div>
-      <div class="notes-src">מציגים את 8 הרמות במבט-על. <b>היום: רמות 1–3.</b> הדגש: זה לא ליניארי — צוות יכול להיות ברמה 5 בריפו אחד ורמה 2 באחר. כאן עוברים ל<b>מפה האינטראקטיבית</b> (RavTech-8-Levels-Overview.html) למי שרוצה לצלול. רמה 3 — הנדסת הקשר — מודגשת כי זה הלב של היום.</div>
+      <div class="notes-src">מציגים את 8 הרמות במבט-על. <b>היום: רמות 1–3</b> — היסוד (Tab Complete, Agent IDE, הנדסת הקשר). ההבדל בין הרמות הוא לא "כמה AI", אלא <b>כמה אחריות</b> עוברת לאג'נט וכמה מנגנונים שומרים על אמינות בכל שלב — רמה 1 היא השלמת שורה, רמה 8 היא צוותי אג'נטים שרצים בלי פיקוח צמוד. הדגש החשוב: זה <b>לא ליניארי</b> — צוות יכול להיות ברמה 5 בריפו אחד (הרגלים בשלים) וברמה 2 באחר (פרויקט חדש, עוד לא הושקעה בו הנדסת הקשר). <b>הטיפ:</b> קפיצה מעל רמה 3 בלי לשלוט בה היא הכשל הכי נפוץ — מנסים skills ו-subagents לפני שההקשר הבסיסי מסודר, והתוצאה גרועה יותר מרמה 2. כאן עוברים ל<b>מפה האינטראקטיבית</b> למי שרוצה לצלול לכל שמונה הרמות.</div>
     </section>
 
     <!-- 6 · ROADMAP -->
@@ -462,7 +462,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead" style="font-size:17px;margin-top:26px"><span class="t-en">Each session builds on the last — bring your <code>CLAUDE.md</code> between sessions.</span><span class="t-he">כל מפגש בונה על הקודם — הביאו את ה‑<code>CLAUDE.md</code> שלכם בין המפגשים.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Course info</span><span class="t-he"><b>מפגש 1</b> · על הקורס</span></span></div>
-      <div class="notes-src">מפת הדרך. כל מפגש בונה על הקודם. מבקשים שיביאו את קובץ ה-<code>CLAUDE.md</code> שלהם בין המפגשים — הוא יתפתח לאורך הקורס. היום: רמות 1–3 של מודל הבגרות.</div>
+      <div class="notes-src">מפת הדרך של חמשת המפגשים, כל אחד מוסיף שכבה על הקודם: היום (1) יסודות, מפגש 2 Spec-Driven ו-Compounding Engineering (רמה 4), מפגש 3 MCP ו-Skills, מפגש 4 Harness ומשילות, מפגש 5 צוותי אג'נטים. מבקשים שיביאו את קובץ ה-<code>CLAUDE.md</code> שלהם בין המפגשים — הוא <b>יתפתח</b> לאורך הקורס, לא נכתב פעם אחת ונשכח. <b>הכלל:</b> מי שמדלג על מפגש עלול להתקשות בהמשך — למשל, Spec-Driven במפגש 2 מניח שכבר יודעים לכתוב CLAUDE.md מהיום. היום עוסקים ברמות 1–3 של מודל הבגרות — עדיין רמות היסוד.</div>
     </section>
 
     <!-- 7 · AGENDA -->
@@ -480,7 +480,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Course info</span><span class="t-he"><b>מפגש 1</b> · על הקורס</span></span></div>
-      <div class="notes-src">סוקרים את ששת הנושאים. הסדר: Intro → Claude Code → Prompt Engineering → Best Practices → Context Engineering → Graphify. הדגש: <b>נושא 5 — הנדסת הקשר</b> הוא הלב של המפגש. נושאים 3 ו-4 הם אותה מיומנות (כתיבת פרומפטים) בשתי רמות עומק. מבקשים מהמשתתפים לשים לב איך כל נושא בונה על הקודם.</div>
+      <div class="notes-src">סוקרים את ששת הנושאים. הסדר: Intro → Claude Code → Prompt Engineering → Best Practices → Context Engineering → Graphify — ולא בכדי: אי אפשר להדגים פרומפטים בלי כלי (Claude Code), ואי אפשר להסביר הנדסת הקשר בלי שכבר מדברים על פרומפטים כקלט למודל. <b>נושא 5 — הנדסת הקשר</b> הוא הלב של המפגש: זה המקום שבו מסבירים <b>למה</b> פרומפטים טובים לא תמיד מספיקים (חלון ההקשר מוגבל). נושאים 3 ו-4 הם אותה מיומנות — כתיבת פרומפטים — בשתי רמות עומק: 3 הוא הבסיס האוניברסלי מכל LLM, 4 הוא הטיפים הספציפיים ל-Claude Code. מבקשים מהמשתתפים לשים לב איך כל נושא פותר בעיה שהנושא הקודם חשף.</div>
     </section>
 
     <!-- ════════ §2 · CLAUDE CODE ════════ -->
@@ -499,7 +499,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">Claude Code = ה-<b>CLI האג'נטי הרשמי</b> של Anthropic להנדסת תוכנה. בחרנו בו כי יש לו את מערך הפיצ'רים השלם ביותר, אבל <b>הרעיונות עוברים</b> לכלים אחרים (Cursor, Aider, Codex CLI, Gemini). ארבע תכונות: CLI-first (רץ בטרמינל, התוספים ל-IDE עוטפים את אותו מנוע), גמיש-מודל, נייטיב-כלים (פעולות אמיתיות), ומודע-סשן (זיכרון, resume/).</div>
+      <div class="notes-src">Claude Code = ה-<b>CLI האג'נטי הרשמי</b> של Anthropic להנדסת תוכנה. בחרנו בו כי יש לו את מערך הפיצ'רים השלם ביותר, אבל <b>הרעיונות עוברים</b> לכלים אחרים (Cursor, Aider, Codex CLI, Gemini) — מי שמפנימים היום ידע על לולאת האג'נט, MCP או CLAUDE.md, ידעו להשתמש בהם גם שם. ארבע תכונות: <b>CLI-first</b> (רץ בטרמינל — אפשר לשלב אותו עם כלי-שורת-פקודה אחרים כמו git ו-tmux בלי לצאת ממנו; תוספי IDE הם רק עטיפה גרפית על אותו מנוע); <b>גמיש-מודל</b>; <b>נייטיב-כלים</b> (פעולות אמיתיות על הדיסק, לא רק טקסט מוצע); <b>מודע-סשן</b> (זיכרון + <code>/resume</code>). <b>הכלל:</b> כל מה שנלמד היום על התנהגות האג'נט תקף בכל סביבה שמריצה אותו — הממשק משתנה, המנוע לא.</div>
     </section>
 
     <!-- 9 · THE AGENT LOOP -->
@@ -519,7 +519,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:16px"><span class="t-en"><b style="color:#fff">Gather context → take action → verify → repeat,</b> until the goal is met. Each tool has a typed schema — safer than raw shell.</span><span class="t-he"><b style="color:#fff">איסוף הקשר → פעולה → אימות → חזרה,</b> עד שהמטרה מושגת. לכל כלי סכמה מוגדרת — בטוח יותר מ‑shell חופשי.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">זו הלולאה — בונים אותה צעד-צעד. כל פעולה אג'נטית היא אותו מחזור: <b>חשיבה</b> (תכנון הצעד הבא) → <b>פעולה</b> (קריאה לכלי) → <b>תצפית</b> (קריאת התוצאה) → ↺ חזרה, עד שהמטרה מושגת. זה ה-ReAct pattern. נקודה חשובה: כל כלי הוא בעל סכמה מוגדרת (typed) — בטוח יותר מ-shell חופשי. כל הקורס בעצם עוסק בלשפר את איכות הלולאה הזו.</div>
+      <div class="notes-src">זו הלולאה — בונים אותה צעד-צעד. כל פעולה אג'נטית היא אותו מחזור: <b>חשיבה</b> (תכנון הצעד הבא) → <b>פעולה</b> (קריאה לכלי) → <b>תצפית</b> (קריאת התוצאה) → ↺ חזרה, עד שהמטרה מושגת. זה ה-ReAct pattern — reasoning ו-acting משולבים, לא מופרדים. נקודה חשובה: כל כלי הוא בעל סכמה מוגדרת (typed) — הארגומנטים מאומתים לפני ההרצה, בניגוד ל-shell חופשי שמריץ כל מחרוזת שקיבל. <b>מה קורה כשמדלגים על "תצפית"?</b> אם האג'נט ממשיך בלי לקרוא את תוצאת הכלי, הוא פועל בעיוורון — זו הסיבה שריצות "מהירות מדי" נוטות להתפזר. כל הקורס בעצם עוסק בלשפר את איכות הלולאה הזו — הקשר טוב יותר = החלטות טובות יותר בכל תור.</div>
     </section>
 
     <!-- 10 · INSTALLATION -->
@@ -544,7 +544,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">התקנה בשתי דקות. מתקין אחד ל-macOS/Linux/WSL2, או דרך Homebrew (<code>brew install --cask claude-code</code>). אחר כך <code>claude login</code> (OAuth בדפדפן) ו-<code>claude doctor</code> כדי לאמת. <b>Windows</b> — מומלץ WSL2, אותו מתקין לינוקס. הטיפ החשוב: לשנן את <code>claude doctor</code> — זו התחנה הראשונה כשמשהו לא עובד (auth, MCP, config).</div>
+      <div class="notes-src">התקנה בשתי דקות. מתקין אחד ל-macOS/Linux/WSL2, או דרך Homebrew (<code>brew install --cask claude-code</code>). אחר כך <code>claude login</code> (OAuth בדפדפן) ו-<code>claude doctor</code> כדי לאמת. <b>Windows</b> — מומלץ WSL2, אותו מתקין לינוקס (לא PowerShell נטיבי). הטיפ החשוב: לשנן את <code>claude doctor</code> — זו התחנה הראשונה כשמשהו לא עובד (auth, MCP, config), ולא רק בהתקנה הראשונית: גם אחרי שדרוג גרסה, אחרי הוספת שרת MCP חדש, ואחרי שינוי הרשאות. <b>המסר:</b> אל תנחשו למה משהו נשבר — תריצו <code>doctor</code> ותקבלו אבחנה ישירה במקום לחפש בעיות בלוגים.</div>
     </section>
 
     <!-- 11 · IDE INTEGRATION -->
@@ -560,7 +560,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:17px;margin-top:24px;text-align:center"><span class="t-en">The extensions are <b>graphical wrappers over the same CLI runtime</b> — identical memory, tools, and MCP servers underneath.</span><span class="t-he">התוספים הם <b>עטיפה גרפית מעל אותו מנוע CLI</b> — אותו זיכרון, אותם כלים ואותם שרתי MCP מתחת.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">Claude Code לא רק בטרמינל. תוסף רשמי ל-VS Code (פאנל צ'אט + diffs, סשנים מקבילים), פלאגין ל-JetBrains (IntelliJ/PyCharm/GoLand, קיצור Cmd/Ctrl+Esc), וטרמינל מלא. המסר: התוספים הם <b>עטיפה גרפית מעל אותו מנוע CLI</b> — אותו זיכרון, אותם כלים, אותם MCP. אז כל מה שנלמד תקף בכל הסביבות.</div>
+      <div class="notes-src">Claude Code לא רק בטרמינל. תוסף רשמי ל-VS Code (פאנל צ'אט + diffs מוטמעים, סשנים מקבילים — אפשר לפתוח שני טאבים ולתת לאג'נט לעבוד על שני פיצ'רים בו-זמנית), פלאגין ל-JetBrains (IntelliJ/PyCharm/GoLand, קיצור Cmd/Ctrl+Esc), וטרמינל מלא. המסר: התוספים הם <b>עטיפה גרפית מעל אותו מנוע CLI</b> — אותו זיכרון, אותם כלים, אותם MCP. אז כל מה שנלמד תקף בכל הסביבות — אין "טריקים" שעובדים רק ב-VS Code ולא בטרמינל. <b>הטיפ:</b> מי שכבר חי בטרמינל (עם <code>tmux</code>/<code>lazygit</code>) לא מפסיד כלום בלי ה-IDE; מי שמעדיף לראות diffs מוטמעים בעורך — התוסף לא משנה התנהגות, רק תצוגה.</div>
     </section>
 
     <!-- 12 · SLASH COMMANDS -->
@@ -587,7 +587,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead" style="font-size:15px;margin-top:18px"><span class="t-en">These ten are ~90% of daily use. Sessions 3–5 add custom commands in <code>.claude/commands/</code>.</span><span class="t-he">עשר אלה הן ~90% מהשימוש היומיומי. במפגשים 3–5 נוסיף פקודות מותאמות ב‑<code>.claude/commands/</code>.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">עשר הפקודות שתחיו בהן — בערך 90% מהשימוש היומיומי. עוברים עליהן בקצרה. שלוש שנדבר עליהן לעומק ב-§5: <code>/memory</code>, <code>/context</code>, <code>/compact</code> — ניהול חלון ההקשר. בסשנים 3–5 נוסיף פקודות מותאמות אישית ב-<code>.claude/commands/</code>. לא לשנן — רק להכיר שהן קיימות. הערה על <code>/agents</code>: <b>מ-v2.1.198 הוא כבר לא אשף יצירה</b> — הוא רק מדפיס תזכורת לבקש מ-Claude ליצור/לנהל תת-אג'נטים, או לערוך ישירות את <code>.claude/agents/</code>. בגרסאות 2.1.197 ומטה הוא כן פתח ממשק אינטראקטיבי, אז אם למישהו בכיתה נפתח מסך — הגרסה שלו ישנה. בניית אג'נטים לעומק — מפגש 5.</div>
+      <div class="notes-src">עשר הפקודות שתחיו בהן — בערך 90% מהשימוש היומיומי. עוברים עליהן בקצרה. שלוש שנדבר עליהן לעומק ב-§6: <code>/memory</code>, <code>/context</code>, <code>/compact</code> — ניהול חלון ההקשר. בסשנים 3–5 נוסיף פקודות מותאמות אישית ב-<code>.claude/commands/</code>. לא לשנן — רק להכיר שהן קיימות. הערה על <code>/agents</code>: <b>מ-v2.1.198 הוא כבר לא אשף יצירה</b> — הוא רק מדפיס תזכורת לבקש מ-Claude ליצור/לנהל תת-אג'נטים, או לערוך ישירות את <code>.claude/agents/</code>. בגרסאות 2.1.197 ומטה הוא כן פתח ממשק אינטראקטיבי, אז אם למישהו בכיתה נפתח מסך — הגרסה שלו ישנה. בניית אג'נטים לעומק — מפגש 5.</div>
     </section>
 
     <!-- 13 · CONFIGURATION -->
@@ -616,7 +616,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">ההגדרות חיות ב-<code>settings.json</code> בשלוש רמות: משתמש (<code>~/.claude/</code>), פרויקט (<code>.claude/</code>, נשמר ב-git ומשותף לצוות), ומקומי-למכונה (<code>settings.local.json</code>). המפתחות הכי שימושיים: <b>permissions</b> (מה רץ בלי לשאול — defaultMode), <b>model / effortLevel</b>, <b>hooks</b> (קוד shell שרץ על אירועי כלים — נרחיב בסשן 4), ו-<b>enabledPlugins</b>. אפשר לערוך עם <code>/config</code> או ידנית. זה <b>לא</b> נכנס לחלון ההקשר — זה מגדיר את ה-harness.</div>
+      <div class="notes-src">ההגדרות חיות ב-<code>settings.json</code> בשלוש רמות שאפשר לערוך: משתמש (<code>~/.claude/</code>), פרויקט (<code>.claude/</code>, נשמר ב-git ומשותף לצוות), ומקומי-למכונה (<code>settings.local.json</code>, git-ignored). <b>סדר העדיפות</b> — מה שאנשים טועים בו הכי הרבה: מקומי דורס פרויקט דורס משתמש (הספציפי-יותר מנצח), ומעל כולן managed policy ברמת הארגון תמיד מנצח. <b>חריג חשוב:</b> permissions לא עובד ככה — כללי הרשאות מ<b>מוזגים</b> משלוש הרמות ולא דורסים זה את זה, אז הרשאה שחסרה בפרויקט עדיין יכולה להגיע מהמשתמש. המפתחות הכי שימושיים: <b>permissions</b> (מה רץ בלי לשאול — defaultMode), <b>model / effortLevel</b>, <b>hooks</b> (קוד shell שרץ על אירועי כלים — נרחיב בסשן 4), ו-<b>enabledPlugins</b>. אפשר לערוך עם <code>/config</code> או ידנית. זה <b>לא</b> נכנס לחלון ההקשר — זה מגדיר את ה-harness.</div>
     </section>
 
     <!-- 14 · ANATOMY OF A SESSION -->
@@ -668,7 +668,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Claude Code</span><span class="t-he"><b>מפגש 1</b> · Claude Code</span></span></div>
-      <div class="notes-src">מפרקים מסך אמיתי של Claude Code. <b>(1) כותרת פתיחה</b> — גרסה, המודל, תיקיית העבודה. <b>(2)</b> הבקשה שלכם אחרי ה-<code>&gt;</code>. <b>(3) קריאות לכלים</b> — <code>⏺</code> הפעולה, <code>⎿</code> התוצאה — רואים בדיוק מה האג'נט עושה. <b>(4) diff בתוך השורה</b> — מאשרים או דוחים כל עריכה. <b>(5) שורת המצב</b> למטה — מצב ההרשאות (<code>accept edits</code>, מחליפים ב-shift+tab), המודל והטוקנים. הנקודה: הכל שקוף — רואים כל פעולה ממש לפני ואחרי שהיא קורית.</div>
+      <div class="notes-src">מפרקים מסך אמיתי של Claude Code. <b>(1) כותרת פתיחה</b> — גרסה, המודל, תיקיית העבודה — הדבר הראשון לבדוק אם משהו מתנהג מוזר: אולי זו לא הגרסה או המודל שחשבתם. <b>(2)</b> הבקשה שלכם אחרי ה-<code>&gt;</code>. <b>(3) קריאות לכלים</b> — <code>⏺</code> הפעולה, <code>⎿</code> התוצאה — רואים בדיוק מה האג'נט עושה, לא רק מה הוא "אומר" שהוא עשה. <b>(4) diff בתוך השורה</b> — מאשרים או דוחים כל עריכה; זה השלב שהכי מפתה לדלג עליו כש-accept-edits דלוק, אבל הוא הבלם היחיד לפני שקוד נכתב לדיסק. <b>(5) שורת המצב</b> למטה — מצב ההרשאות (<code>accept edits</code>, מחליפים ב-shift+tab), המודל, והטוקנים שנצרכו מתוך התקציב. הנקודה: הכל שקוף — רואים כל פעולה ממש לפני ואחרי שהיא קורית, בניגוד לכלים ש"רק" מציגים תוצאה סופית.</div>
     </section>
 
     <!-- 15 · PLAN MODE -->
@@ -712,7 +712,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Prompt Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת פרומפטים</span></span></div>
-      <div class="notes-src">פרומפט אנגינירינג = <b>עיצוב הקלט</b> כדי שהמודל יפיק באופן עקבי את מה שרציתם. זו המיומנות עם ההחזר הכי גבוה לדקה, והכי <b>ניידת</b> — אותה מיומנות ב-Claude Code, ב-API ובצ'אט. שלושה עקרונות: בהירות לפני "חוכמה"; הקשר טוב גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע; ואיטרציה מהירה במקום לחתור ל"פרומפט מושלם".</div>
+      <div class="notes-src">פרומפט אנגינירינג = <b>עיצוב הקלט</b> כדי שהמודל יפיק באופן עקבי את מה שרציתם. זו המיומנות עם ההחזר הכי גבוה לדקה, והכי <b>ניידת</b> — אותה מיומנות ב-Claude Code, ב-API ובצ'אט, כי בכולם המודל מקבל טקסט וממנו בלבד מסיק מה לעשות. שלושה עקרונות: <b>בהירות</b> לפני "חוכמה" — המודל לא קורא מחשבות, ולנחש בשבילו זה לבזבז את הסבב הראשון; <b>הקשר טוב</b> גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע — כי רוב הכשלים הם כשלי מידע, לא כשלי יכולת; ו<b>איטרציה מהירה</b> במקום לחתור ל"פרומפט מושלם" — שלוש טיוטות מהירות עם משוב עדיפות על ניסיון אחד ממושך. <b>הכלל:</b> אם תשובה יצאה לא נכונה, שאלו קודם אם הפרומפט אמר את מה שהתכוונתם, לא אם המודל "טעה".</div>
     </section>
 
     <!-- 17 · ANATOMY OF A PROMPT -->
@@ -765,7 +765,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Prompt Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת פרומפטים</span></span></div>
-      <div class="notes-src">ששת המרכיבים של פרומפט טוב — בונים אותם אחד-אחד. <b>תפקיד</b> (מי המודל), <b>הקשר</b> (העובדות והקבצים), <b>משימה</b> (הדבר האחד לעשות), <b>אילוצים</b> (מה <u>לא</u> לעשות), <b>פורמט</b> (צורת הפלט), <b>דוגמאות</b> (להראות, לא רק לספר). מצביעים על <b>חלון ה-Claude מימין</b> — אותו פרומפט אמיתי כפי שהייתם שולחים, וכל שורה נושאת צ'יפ ממוספר שמקשר אותה בחזרה לשכבה שלה. לא חייבים את כולן בכל פעם, אבל ככל שהמשימה מורכבת — כך יותר מהן עוזרות.</div>
+      <div class="notes-src">ששת המרכיבים של פרומפט טוב — בונים אותם אחד-אחד. <b>תפקיד</b> (מי המודל), <b>הקשר</b> (העובדות והקבצים), <b>משימה</b> (הדבר האחד לעשות), <b>אילוצים</b> (מה <u>לא</u> לעשות), <b>פורמט</b> (צורת הפלט), <b>דוגמאות</b> (להראות, לא רק לספר). מצביעים על <b>חלון ה-Claude מימין</b> — אותו פרומפט אמיתי כפי שהייתם שולחים, וכל שורה נושאת צ'יפ ממוספר שמקשר אותה בחזרה לשכבה שלה. <b>מצב כשל טיפוסי:</b> משמיטים "אילוצים" — המודל מרגיש חופשי להוסיף תלות חדשה או לשנות חתימת פונקציה כי "זה נראה לו נכון"; משמיטים "דוגמאות" במשימה שהפלט שלה יכול להיראות בכמה צורות — מקבלים unified diff פעם, קטע קוד מודבק בפעם אחרת. לא חייבים את כל שש בכל פעם, אבל ככל שהמשימה מורכבת יותר או שיש לה יותר "דרכים סבירות" לצאת לא כמו שהתכוונתם — כך יותר מהשכבות עוזרות.</div>
     </section>
 
     <!-- 18 · BEFORE → AFTER -->
@@ -794,7 +794,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:17px;margin-top:20px;text-align:center"><span class="t-en">The strong prompt isn't longer for its own sake — every clause <b>removes a wrong interpretation.</b></span><span class="t-he">הפרומפט החזק לא ארוך סתם — כל משפט <b>מסיר פרשנות שגויה אפשרית.</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Prompt Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת פרומפטים</span></span></div>
-      <div class="notes-src">השוואה ישירה — אותה משימה, שני פרומפטים. השמאלי ("תקן את הבאג") מאלץ את האג'נט לנחש איזה באג, איזה קובץ, מה זה "תקן" — ולרוב הוא עורך בביטחון את הדבר הלא נכון. הימני נותן <b>קובץ, פונקציה, התנהגות נוכחית מול רצויה, אילוץ, ופורמט</b>. המסר המרכזי בתחתית: הפרומפט החזק לא ארוך סתם — <b>כל משפט מסיר פרשנות שגויה אפשרית</b>.</div>
+      <div class="notes-src">השוואה ישירה — אותה משימה, שני פרומפטים. השמאלי ("תקן את הבאג") מאלץ את האג'נט לנחש איזה באג, איזה קובץ, מה זה "תקן" — ולרוב הוא עורך בביטחון את הדבר הלא נכון, כי מבחינתו כל ניחוש סביר באותה מידה. הימני נותן <b>קובץ, פונקציה, התנהגות נוכחית מול רצויה, אילוץ, ופורמט</b> — כל פרט סוגר דלת של פרשנות אחת. המסר המרכזי בתחתית: הפרומפט החזק לא ארוך סתם — <b>כל משפט מסיר פרשנות שגויה אפשרית</b>. <b>שאלה שתישאלו:</b> "למה לכתוב כל כך הרבה אם אפשר להסתפק במשפט קצר?" — כי העלות של עוד משפט קטנה בהרבה מהעלות של עריכה שגויה שצריך לתקן אחר-כך.</div>
     </section>
 
     <!-- ════════ §4 · PROMPT ENGINEERING (best practices) ════════ -->
@@ -815,7 +815,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Prompting Best Practices</span><span class="t-he"><b>מפגש 1</b> · שיטות פרומפט מומלצות</span></span></div>
-      <div class="notes-src">שבע טכניקות מתוך מדריך ה-prompt engineering הרשמי של Anthropic. עוברים עליהן: <b>ספציפיות</b> (כמו עובד חדש מבריק — אומרים בדיוק); <b>דוגמאות</b> (3–5 ב-<code>&lt;example&gt;</code>); <b>תפקיד</b> (system prompt); <b>תיוג XML</b> (להסיר עמימות); <b>לתת לחשוב</b> (reasoning לפני תשובה); <b>שרשור פרומפטים</b>. והשביעית בתחתית: בהקשר ארוך — שמים את <b>המידע ראשון</b> והשאלה אחרונה (עד 30% שיפור). אלה מצטברים — כל אחת מוסיפה.</div>
+      <div class="notes-src">שבע טכניקות מתוך מדריך ה-prompt engineering הרשמי של Anthropic. עוברים עליהן: <b>ספציפיות</b> (כמו עובד חדש מבריק — אומרים בדיוק, לא מרמזים); <b>דוגמאות</b> (3–5 ב-<code>&lt;example&gt;</code> — בלעדיהן המודל מנחש איזה פורמט "בטח" התכוונתם, ולרוב מנחש לא נכון); <b>תפקיד</b> (system prompt — ממקד את הטון וההנחות, לא רק "מקשט" את הפרומפט); <b>תיוג XML</b> (להסיר עמימות — בלעדיו קשה למודל להבחין איפה נגמר ה"הקשר" ומתחילה ה"משימה"); <b>לתת לחשוב</b> (reasoning לפני תשובה — קופצים ישר לתשובה במשימה מרובת-צעדים ומקבלים טעויות היסק); <b>שרשור פרומפטים</b>. והשביעית בתחתית: בהקשר ארוך — שמים את <b>המידע ראשון</b> והשאלה אחרונה (עד 30% שיפור, כי המודל לא צריך "לזכור" את השאלה לאורך כל המסמך). אלה מצטברים — כל אחת מוסיפה, אף אחת לבד לא "פותרת" פרומפט גרוע.</div>
     </section>
 
     <!-- 20 · CLAUDE CODE TIPS -->
@@ -832,7 +832,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Prompting Best Practices</span><span class="t-he"><b>מפגש 1</b> · שיטות פרומפט מומלצות</span></span></div>
-      <div class="notes-src">טיפים ספציפיים ל-Claude Code: <b>היו ישירים</b> ("בצע את העריכות", לא "הצע") — אמרו במפורש אם רוצים שיבצע בעצמו או רק ייעץ; <b>הפנו לקבצים בנתיב</b> ("ב-<code>src/auth.py</code>") במקום "קוד ה-auth"; <b>הצביעו על דוגמה</b> ("עקוב אחרי התבנית ב-<code>users.py</code>") — להראות קונבנציה במקום לתאר; <b>תכננו קודם</b> בשינויים גדולים (Plan Mode); ו-<code>/clear</code> בין משימות כדי לא לזהם את ההקשר. את האחרון נבין לעומק ב-§5.</div>
+      <div class="notes-src">טיפים ספציפיים ל-Claude Code: <b>היו ישירים</b> ("בצע את העריכות", לא "הצע") — אמרו במפורש אם רוצים שיבצע בעצמו או רק ייעץ, אחרת הוא עלול לנחש לפי הטון ולבחור את הכיוון הפחות שימושי; <b>הפנו לקבצים בנתיב</b> ("ב-<code>src/auth.py</code>") במקום "קוד ה-auth" — בפרויקט עם כמה קבצי auth זה ההבדל בין לערוך את הנכון לבין ניחוש; <b>הצביעו על דוגמה</b> ("עקוב אחרי התבנית ב-<code>users.py</code>") — להראות קונבנציה במקום לתאר אותה במילים, שתמיד מתפרשות קצת אחרת; <b>תכננו קודם</b> בשינויים גדולים (Plan Mode); ו-<code>/clear</code> בין משימות לא קשורות — בלעדיו פרטים מהמשימה הקודמת ממשיכים "לצוף" ולהשפיע על התשובה הבאה בלי שביקשתם. את <code>/clear</code> נבין לעומק ב-§6.</div>
     </section>
 
     <!-- 21 · ANTI-PATTERNS -->
@@ -933,7 +933,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Ceiling</span><span class="t-he"><b>מפגש 1</b> · תקרת ההקשר</span></span></div>
-      <div class="notes-src">דוגמה קונקרטית — בונים אותה צעד-צעד. המשימה: להפוך את <code>validateToken()</code> ל-async. ה-grep של האג'נט מצא 2 מתוך 5 מקומות קריאה. <b>שלושה</b> נשארו מחוץ לחלון → ה-CI נשבר 4 שעות אחר כך, בענף של צוות אחר. המסר: זו <b>לא</b> תקלה באג'נט, אלא חוסר ב<b>שכבת יכולת</b> מעליו — ובדיוק את השכבה הזו בונים בחלק הבא, <b>הנדסת הקשר</b>.</div>
+      <div class="notes-src">דוגמה קונקרטית — בונים אותה צעד-צעד. המשימה: להפוך את <code>validateToken()</code> ל-async. ה-grep של האג'נט מצא 2 מתוך 5 מקומות קריאה — לא כי הכלי לא עבד, אלא כי בפרויקט גדול grep מחזיר יותר תוצאות משנכנסות לחלון, והאג'נט קורא רק חלק. <b>שלושה</b> נשארו מחוץ לחלון → ה-CI נשבר 4 שעות אחר כך, בענף של צוות אחר — לא ברגע העריכה אלא הרבה אחריה, מה שהופך את זה לקשה לאבחון. המסר: זו <b>לא</b> תקלה באג'נט, אלא חוסר ב<b>שכבת יכולת</b> מעליו — ובדיוק את השכבה הזו בונים בחלק הבא, <b>הנדסת הקשר</b>. שאלה טובה לשאול כאן: מה היה קורה אם היה גרף מבני שממפה את כל הקריאות מראש? (רמז ל-Graphify, בהמשך המפגש).</div>
     </section>
 
     <!-- ════════ §6 · CONTEXT ENGINEERING ════════ -->
@@ -954,7 +954,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:16px;margin-top:14px"><span class="t-en">A well-engineered context lets a <b>smaller</b> model beat a poorly-prompted frontier one. The single highest-ROI skill in agentic engineering.</span><span class="t-he">הקשר מהונדס היטב נותן למודל <b>קטן יותר</b> לנצח מודל חזית עם פרומפט גרוע. המיומנות עם ה‑ROI הגבוה ביותר בהנדסה אג'נטית.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">הלב של היום. הנדסת הקשר = <b>אצירה מכוונת של מה שהמודל רואה בכל תור</b>. החלון סופי — כל טוקן לא-רלוונטי ששלחתם הוא טוקן רלוונטי שלא תוכלו לשלוח. <b>העיקרון האחד</b> שמאחד את כל §5: בחרו את <b>המנגנון הזול ביותר</b> שעדיין מבטיח שההוראה נוכחת ברגע שצריך אותה. תוצאה: הקשר מהונדס היטב גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע. זו המיומנות עם ה-ROI הכי גבוה.</div>
+      <div class="notes-src">הלב של היום. הנדסת הקשר = <b>אצירה מכוונת של מה שהמודל רואה בכל תור</b>. החלון סופי — כל טוקן לא-רלוונטי ששלחתם הוא טוקן רלוונטי שלא תוכלו לשלוח, וכל טוקן משפיע גם על העלות וגם על הזמן. <b>העיקרון האחד</b> שמאחד את כל §6: בחרו את <b>המנגנון הזול ביותר</b> שעדיין מבטיח שההוראה נוכחת ברגע שצריך אותה — למשל, חוק שרלוונטי רק ל-API ישב ב-<code>paths:</code> ולא ב-CLAUDE.md הראשי (נראה זאת בקרוב). תוצאה: הקשר מהונדס היטב גורם למודל קטן לנצח מודל ענק עם פרומפט גרוע. זו המיומנות עם ה-ROI הכי גבוה — כי לרוב האג'נט לא טועה כי הוא "טיפש", אלא כי פשוט לא ראה את המידע הרלוונטי.</div>
     </section>
 
     <!-- 25 · SEE IT — /context screenshots -->
@@ -970,7 +970,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:15px;margin-top:14px;text-align:center"><span class="t-en">Same categories every time: system · MCP · agents · memory · skills · messages · buffer. <b>Window size is a model property</b> (200K vs 1M) — <b>not</b> caching. Watch <b>messages</b> grow as you work.</span><span class="t-he">אותן קטגוריות בכל פעם: system · MCP · agents · memory · skills · messages · buffer. <b>גודל החלון הוא תכונה של המודל</b> (200K מול 1M) — <b>לא</b> caching. שימו לב איך <b>messages</b> גדל תוך כדי העבודה.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">צילומי מסך אמיתיים של <code>/context</code> — הכלי שמראה בדיוק מה בחלון. שלוש נקודות: (1) <b>אותן קטגוריות</b> תמיד — system, MCP, agents, memory, skills, messages, buffer; (2) <b>גודל החלון תלוי במודל</b> — Sonnet ~200K מול Opus ~1M — וזה <b>לא</b> קשור ל-caching (caching חוסך עלות/זמן, לא מגדיל חלון); (3) שימו לב איך <b>messages</b> גדל ככל שעובדים (7% → 33%). זו הדרך לנטר — תריצו את זה כשהאג'נט "מרגיש מוזר".</div>
+      <div class="notes-src">צילומי מסך אמיתיים של <code>/context</code> — הכלי שמראה בדיוק מה בחלון. שלוש נקודות: (1) <b>אותן קטגוריות</b> תמיד — system, MCP, agents, memory, skills, messages, buffer; (2) <b>גודל החלון תלוי במודל</b> — Sonnet ~200K מול Opus ~1M — וזה <b>לא</b> קשור ל-caching (caching חוסך עלות/זמן, לא מגדיל חלון); (3) שימו לב איך <b>messages</b> גדל ככל שעובדים (7% → 33% בדוגמאות שעל המסך) — זו הקטגוריה היחידה שגדלה עם העבודה עצמה, כל השאר יחסית קבועות מתחילת הסשן. <b>קריאה בריאה מול לא-בריאה:</b> אחוז נמוך-בינוני עם המון "buffer" פנוי הוא תקין; כשה-messages מתקרב לרוב החלון, זה הזמן ל-<code>/compact</code> — לא לחכות שהאג'נט "יתחיל לשכוח" דברים מתחילת הסשן. זו הדרך לנטר — תריצו את זה כשהאג'נט "מרגיש מוזר", לא רק כשמשהו כבר נשבר.</div>
     </section>
 
     <!-- 26 · WHERE IT LIVES -->
@@ -1006,7 +1006,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:15px;margin-top:16px;text-align:center"><span class="t-en"><a href="RavTech-ContextMap.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ Explore it live in the interactive <b>Context Map</b></a> — click any file to see when it loads and what it costs.</span><span class="t-he"><a href="RavTech-ContextMap.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ חקרו את זה חי ב‑<b>Context Map</b> האינטראקטיבי</a> — לחצו על כל קובץ כדי לראות מתי הוא נטען וכמה הוא עולה.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">שני בתים לכל מה שנכנס להקשר: <b>גלובלי</b> (<code>~/.claude/</code>, חל על כל הפרויקטים) ו<b>פרויקט</b> (<code>./.claude/</code>, רק הריפו הזה). עוברים על הקבצים החשובים בכל צד — CLAUDE.md, rules, skills, agents, auto-memory, MCP. כאן עוברים ל<b>Context Map האינטראקטיבי</b> (RavTech-ContextMap.html) — לוחצים על קובץ ורואים מתי הוא נטען וכמה הוא עולה. זה גם חומר עזר לקחת הביתה.</div>
+      <div class="notes-src">שני בתים לכל מה שנכנס להקשר: <b>גלובלי</b> (<code>~/.claude/</code>, חל על כל הפרויקטים — למשל העדפות אישיות שרוצים בכל ריפו) ו<b>פרויקט</b> (<code>./.claude/</code>, רק הריפו הזה — קונבנציות שחשובות רק כאן). עוברים על הקבצים החשובים בכל צד — CLAUDE.md, rules, skills, agents, auto-memory, MCP. <b>הכלל לבחירה:</b> אם חוק חשוב בכל פרויקט שעובדים עליו — גלובלי; אם הוא ספציפי לצוות או לסטאק הזה — פרויקט, נשמר ב-git כדי שכל הצוות יקבל אותו. כאן עוברים ל<b>Context Map האינטראקטיבי</b> (RavTech-ContextMap.html) — לוחצים על קובץ ורואים מתי הוא נטען וכמה הוא עולה. זה גם חומר עזר לקחת הביתה.</div>
     </section>
 
     <!-- 27 · WHEN IT LOADS -->
@@ -1044,7 +1044,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center;color:#bcd0e8"><span class="t-en">Cheap context engineering = push as much as possible into the <b style="color:#ffb877">right-hand column.</b></span><span class="t-he">הנדסת הקשר זולה = לדחוף כמה שיותר ל<b style="color:#ffb877">טור השמאלי.</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">המודל המנטלי הכי שימושי: מה נטען <b>בתחילת הסשן</b> (משלמים עליו כל תור — system prompt, CLAUDE.md, חוקים always-on, MEMORY.md, שמות+תיאורי skills, שמות agents, שמות כלי MCP) מול מה שנטען <b>לפי דרישה</b> (חוקים path-scoped כשנוגעים בקובץ תואם, גוף של skill כשמפעילים, סכמות MCP כשמשתמשים, קריאות קבצים, סיכומי subagents). הנדסת הקשר זולה = לדחוף כמה שיותר לטור הימני.</div>
+      <div class="notes-src">המודל המנטלי הכי שימושי: מה נטען <b>בתחילת הסשן</b> (משלמים עליו כל תור — system prompt, CLAUDE.md, חוקים always-on, MEMORY.md, שמות+תיאורי skills, שמות agents, שמות כלי MCP) מול מה שנטען <b>לפי דרישה</b> (חוקים path-scoped כשנוגעים בקובץ תואם, גוף של skill כשמפעילים, סכמות MCP כשמשתמשים, קריאות קבצים, סיכומי subagents). ההבדל בין שתי העמודות הוא בין <b>עלות קבועה</b> (כל תור) לבין <b>עלות משתנה</b> (רק כשקורה משהו). הנדסת הקשר זולה = לדחוף כמה שיותר לטור הימני. <b>הכלל המעשי:</b> לפני שמוסיפים משהו ל-CLAUDE.md, שאלו — האם זה חייב להיות נוכח בכל תור, או מספיק שיטען כשבאמת נוגעים בנושא? אם התשובה השנייה — שייך לחוק עם <code>paths:</code>, לא ל-CLAUDE.md.</div>
     </section>
 
     <!-- 28 · CLAUDE.md — the constitution (merged: identity + structure + a real, scrollable file) -->
@@ -1140,7 +1140,7 @@ body.he-mode .t-he{display:inline!important}
         <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:14px;padding:11px 14px"><p style="font-size:14px"><span class="t-en"><b>The biggest token-saving lever.</b> Same rule, same body — the <code>paths:</code> block alone keeps the theme rule out of context until you actually open a deck.</span><span class="t-he"><b>מנוף חיסכון הטוקנים הגדול ביותר.</b> אותו חוק, אותו גוף — בלוק ה‑<code>paths:</code> לבדו משאיר את חוק העיצוב מחוץ להקשר עד שבאמת פותחים דק.</span></p></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>.claude/rules/</code> (צוות, מוקומט ל-git) או <code>~/.claude/rules/</code> (גלובלי). הדוגמה היא קובץ אמיתי מהפרויקט הזה — <code>slide-theme.md</code> — מוצג פעמיים: <b>אותו קובץ, אותו גוף</b>, וההבדל היחיד הוא ה-frontmatter. בלי בלוק <code>---/paths:</code> (משמאל) זה <b>always-on</b> — נטען בכל סשן כמו CLAUDE.md, גם כשעובדים על סילבוס או סקריפט. כשמוסיפים <code>paths: ["api/**/*.py"]</code> (מימין) זה <b>path-scoped</b> — נטען <b>רק כשנקרא קובץ תואם</b>, כלומר רק כשפותחים דק. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים: חוק העיצוב לא תופס מקום בקונטקסט עד שבאמת נוגעים בשקופיות. תחביר מאומת מהדוקס: המפתח הוא <code>paths:</code>, מערך glob; בלי frontmatter = נטען תמיד.</div>
+      <div class="notes-src">מעבר ל-CLAUDE.md: קבצי <b>חוקים</b> ייעודיים ב-<code>.claude/rules/</code> (צוות, מוקומט ל-git) או <code>~/.claude/rules/</code> (גלובלי). הדוגמה היא קובץ אמיתי מהפרויקט הזה — <code>slide-theme.md</code> — מוצג פעמיים: <b>אותו קובץ, אותו גוף</b>, וההבדל היחיד הוא ה-frontmatter. בלי בלוק <code>---/paths:</code> (משמאל) זה <b>always-on</b> — נטען בכל סשן כמו CLAUDE.md, גם כשעובדים על סילבוס או סקריפט. כשמוסיפים <code>paths: ["api/**/*.py"]</code> (מימין) זה <b>path-scoped</b> — נטען <b>רק כשנקרא קובץ תואם</b>, כלומר רק כשפותחים דק. זה <b>מנוף החיסכון הכי גדול</b> בטוקנים: חוק העיצוב לא תופס מקום בקונטקסט עד שבאמת נוגעים בשקופיות. <b>לזכור:</b> המפתח ב-frontmatter הוא <code>paths:</code>, מערך של glob patterns; בלי בלוק frontmatter בכלל = נטען תמיד (ברירת המחדל היא always-on).</div>
     </section>
 
     <!-- 30 · MEMORY HIERARCHY -->
@@ -1158,7 +1158,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="fragment" style="text-align:center;color:#9fb4d2;font-size:14px;margin-top:14px"><span class="t-en">Layers 1–3 stack at launch — they don't override, closer-to-the-work is read last (recency). Subfolder files load <b style="color:#fff">lazily</b>, only when work touches that folder.</span><span class="t-he">שכבות 1–3 נערמות ב‑launch — הן לא דורסות זו את זו; הקרוב-לעבודה נקרא אחרון (recency). קבצי תת-תיקייה נטענים <b style="color:#fff">בעצלתיים</b>, רק כשהעבודה נוגעת בתיקייה.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">היררכיית הזיכרון. Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. שלוש שכבות נטענות ב-launch, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים מעל ה-cwd, נקרא אחרון. השכבה הרביעית שונה: (4) <b>Subfolder</b> — <code>sub/CLAUDE.md</code> מתחת ל-cwd <b>לא נטען ב-launch</b>, אלא רק כש-Claude קורא קובץ בתיקייה ההיא (טעינה עצלה, כמו path-scoped rules). הנקודה: שכבות 1–3 <b>לא דורסות</b> זו את זו — הן <b>נערמות</b>, והקרוב-לעבודה נקרא אחרון ומקבל משקל recency. רק managed policy באמת נאכף. הערה: <code>CLAUDE.local.md</code> עדיין קיים (פרסונלי, gitignored) אבל auto-memory תפס את מקומו לרוב — לכן הושמט.</div>
+      <div class="notes-src">היררכיית הזיכרון. Claude הולך מה-cwd כלפי מעלה ו<b>משרשר</b> כל CLAUDE.md שמוצא. שלוש שכבות נטענות ב-launch, מהסמכות הגבוהה: (1) <b>Managed policy</b> — ברמת הארגון, נאכף, לא ניתן לעקיפה; (2) <b>User</b> — <code>~/.claude/CLAUDE.md</code>; (3) <b>Project</b> — <code>./CLAUDE.md</code> ומקוננים מעל ה-cwd, נקרא אחרון. השכבה הרביעית שונה: (4) <b>Subfolder</b> — <code>sub/CLAUDE.md</code> מתחת ל-cwd <b>לא נטען ב-launch</b>, אלא רק כש-Claude קורא קובץ בתיקייה ההיא (טעינה עצלה, כמו path-scoped rules). הנקודה: שכבות 1–3 <b>לא דורסות</b> זו את זו — הן <b>נערמות</b>, והקרוב-לעבודה נקרא אחרון ומקבל משקל recency. רק managed policy באמת נאכף. <b>שאלה שתישאלו:</b> מה עם <code>CLAUDE.local.md</code>? הוא עדיין קיים (אישי, git-ignored), אבל auto-memory תפס את מקומו ברוב הזרימות היום.</div>
     </section>
 
     <!-- 31 · AUTO-MEMORY + /memory -->
@@ -1187,7 +1187,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">Auto-memory (מתוקן!). Claude כותב לעצמו הערות תוך כדי לימוד הפרויקט — קונבנציות שגילה, תיקונים שלכם, מוזרויות — וטוען אותן מחדש בסשן הבא. <b>דלוק כברירת מחדל</b>. המיקום האמיתי: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code> (200 השורות הראשונות / 25KB נטענים אוטומטית) — <b>לא</b> <code>.claude/auto/</code> כמו בטיוטה. הפקודה <code>/memory</code> מציגה את כל קבצי ה-CLAUDE.md והחוקים הטעונים, ומדליקה/מכבה auto-memory. trade-off: זה יכול לסטות — בדקו מדי פעם, נסו שבועיים לפני שפוסלים.</div>
+      <div class="notes-src">Auto-memory. Claude כותב לעצמו הערות תוך כדי לימוד הפרויקט — קונבנציות שגילה, תיקונים שלכם, מוזרויות — וטוען אותן מחדש בסשן הבא. <b>דלוק כברירת מחדל</b>. המיקום: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code> (200 השורות הראשונות / 25KB נטענים אוטומטית לכל סשן). הפקודה <code>/memory</code> מציגה את כל קבצי ה-CLAUDE.md והחוקים הטעונים, ומדליקה/מכבה auto-memory. <b>trade-off:</b> זה יכול לסטות מהמציאות אם הפרויקט משתנה מהר יותר מהזיכרון — בדקו מדי פעם, ונסו שבועיים לפני שפוסלים את הפיצ'ר על סמך רושם ראשוני.</div>
     </section>
 
     <!-- 32 · SKILLS -->
@@ -1220,7 +1220,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">Skill = תיקייה עם <code>SKILL.md</code>, workflow לשימוש חוזר. החוכמה ב<b>אופן הטעינה</b>: ה<b>שם+תיאור</b> זעירים ונמצאים בהקשר מההתחלה; ה<b>גוף המלא</b> נטען <b>רק כשמפעילים</b>. לכן אפשר עשרות skills מותקנים ולשלם כמעט כלום עד שמשתמשים. ראינו את זה ב-<code>/context</code> — קטגוריית Skills. טיפ: skill שאף פעם לא בשימוש אוטומטי? <code>disable-model-invocation: true</code> מוריד גם את התיאור מההקשר.</div>
+      <div class="notes-src">Skill = תיקייה עם <code>SKILL.md</code>, workflow לשימוש חוזר. החוכמה ב<b>אופן הטעינה</b>: ה<b>שם+תיאור</b> זעירים ונמצאים בהקשר מההתחלה; ה<b>גוף המלא</b> נטען <b>רק כשמפעילים</b> את ה-skill. לכן אפשר עשרות skills מותקנים ולשלם כמעט כלום עד שמשתמשים. ראינו את זה ב-<code>/context</code> — קטגוריית Skills. <b>הכלל שממנו הכול נובע:</b> ה-<code>description</code> הוא היחיד שקיים תמיד בהקשר, ולכן הוא היחיד שקובע אם ה-skill בכלל יופעל — description עמום ("עוזר עם קוד") לא ייבחר אף פעם, description ספציפי ("סקירת קוד ל-SQL injection") כן. טיפ: skill שאף פעם לא בשימוש אוטומטי? <code>disable-model-invocation: true</code> מוריד גם את התיאור מההקשר — שימושי ל-skills שרוצים להפעיל רק ידנית בפקודה מפורשת.</div>
     </section>
 
     <!-- 33 · MCP -->
@@ -1303,7 +1303,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">Subagents = מנוף בידוד ההקשר האולטימטיבי. כששולחים subagent הוא מקבל <b>חלון הקשר מבודד משלו</b>. הוא עושה את הקריאה הכבדה — ורק <b>הסיכום הקצר</b> חוזר אליכם. אז חקירה של 50 קבצים, סריקת לוג ענקית, חיפוש בתיעוד — כלום מזה לא מציף את החלון הראשי. בונים את הדיאגרמה מימין: סשן ראשי → שיגור → subagent בחלון טרי קורא 50 קבצים → חוזר רק סיכום של 5 שורות. נרחיב על תזמור subagents בסשן 5.</div>
+      <div class="notes-src">Subagents = מנוף בידוד ההקשר האולטימטיבי. כששולחים subagent הוא מקבל <b>חלון הקשר מבודד משלו</b> — כאילו פתחתם סשן Claude Code חדש לגמרי, בלי שום דבר מהשיחה הראשית. הוא עושה את הקריאה הכבדה — ורק <b>הסיכום הקצר</b> חוזר אליכם. אז חקירה של 50 קבצים, סריקת לוג ענקית, חיפוש בתיעוד — כלום מזה לא מציף את החלון הראשי. בונים את הדיאגרמה מימין: סשן ראשי → שיגור → subagent בחלון טרי קורא 50 קבצים → חוזר רק סיכום של 5 שורות. <b>המסר:</b> הטוקנים ש"נשרפו" בקריאה נשארים כלואים בחלון של ה-subagent — הם לא חוזרים איתו, בדיוק כמו אדם ששולחים לחקור ולא מדווח לכם כל דף שקרא. נרחיב על תזמור subagents בסשן 5.</div>
     </section>
 
     <!-- 35 · CUSTOM AGENTS -->
@@ -1339,7 +1339,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src"><code>/compact</code> = לדחוס בלי לאבד את החוט. הוא <b>מסכם</b> את ההיסטוריה הישנה לתקציר, שומר את התורים האחרונים, ומזריק מחדש את CLAUDE.md מהדיסק. שני מצבים: <b>אוטומטי</b> ליד הגבול + <b>ידני</b> בכל milestone. אפשר לכוון: <code>/compact focus on the API work</code>. ההבדל מ-<code>/clear</code>: compact <b>שומר</b> את החוט (מסוכם), clear <b>מוחק</b> להתחלה נקייה. compact מוחבא מדי — סשנים ארוכים מתדרדרים כי האג'נט מבזבז טוקנים על היסטוריה ישנה.</div>
+      <div class="notes-src"><code>/compact</code> = לדחוס בלי לאבד את החוט. הוא <b>מסכם</b> את ההיסטוריה הישנה לתקציר, שומר את התורים האחרונים במלואם, ומזריק מחדש את CLAUDE.md מהדיסק (מהקובץ עצמו, לא מהתקציר — אז אם עדכנתם אותו באמצע הסשן, הגרסה החדשה נכנסת). שני מצבים: <b>אוטומטי</b> ליד הגבול + <b>ידני</b> בכל milestone. אפשר לכוון: <code>/compact focus on the API work</code> — מנחים את הסיכום לשמור מה שחשוב ולהשליך את השאר. ההבדל מ-<code>/clear</code>: compact <b>שומר</b> את החוט (מסוכם), clear <b>מוחק</b> להתחלה נקייה. compact מוחבא מדי — סשנים ארוכים מתדרדרים כי האג'נט מבזבז טוקנים על היסטוריה ישנה שכבר לא רלוונטית, ואיכות התשובות יורדת הרבה לפני שמישהו שם לב שהחלון כמעט מלא.</div>
     </section>
 
     <!-- 37 · ANTI-PATTERNS + RULE TESTS -->
@@ -1366,7 +1366,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">איך כותבים חוקים שעובדים. אנטי-פטרנים: CLAUDE.md של 500 שורות (← תמציתי, לפצל ל-rules); "תהיה מועיל ונקי" (← "השתמש ב-Pydantic, לא dataclasses"); חוקים בלי דוגמאות (← שורת good/bad לכל אחד). #1 מקור הבעיות הוא <b>נפיחות</b>. שלושת המבחנים שכל חוק חייב לעבור: <b>ספציפי?</b> (שם של ספרייה/קובץ/פונקציה), <b>יש דוגמה?</b> (good מול bad), <b>מונע טעות אמיתית שראיתם?</b> כל "לא" → כללי מדי, לשפר או למחוק.</div>
+      <div class="notes-src">איך כותבים חוקים שעובדים. אנטי-פטרנים: CLAUDE.md של 500 שורות (← תמציתי, לפצל ל-rules); "תהיה מועיל ונקי" (← "השתמש ב-Pydantic, לא dataclasses"); חוקים בלי דוגמאות (← שורת good/bad לכל אחד). #1 מקור הבעיות הוא <b>נפיחות</b> — לא כי חוקים ארוכים "מבלבלים" את המודל, אלא כי כל שורה כללית תופסת מקום שיכול היה להכיל הוראה ספציפית שבאמת תמנע טעות. שלושת המבחנים שכל חוק חייב לעבור: <b>ספציפי?</b> (שם של ספרייה/קובץ/פונקציה — לא "כתוב קוד נקי"), <b>יש דוגמה?</b> (good מול bad), <b>מונע טעות אמיתית שראיתם?</b> (לא טעות היפותטית שאולי תקרה). כל "לא" → כללי מדי, לשפר או למחוק — חוק שעובר את שלושת המבחנים הוא בדרך כלל שורה-שתיים, לא פסקה.</div>
     </section>
 
     <!-- 38 · MANAGE — DECISION -->
@@ -1385,7 +1385,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center"><span class="t-en">Three commands you run · three habits you build. Together they keep the window <b>lean by default.</b></span><span class="t-he">שלוש פקודות שמריצים · שלושה הרגלים שבונים. יחד הם שומרים על החלון <b>רזה כברירת מחדל.</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">סיכום מעשי — שישה מנופים לניהול החלון. שלוש <b>פקודות</b>: <code>/context</code> (לנטר כשמשהו מרגיש לא בסדר), <code>/compact</code> (בכל milestone וסשנים ארוכים), <code>/clear</code> (בין משימות לא קשורות). ושלושה <b>הרגלי אִפיון</b>: <code>paths:</code> לחוקים רועשים, <code>disable-model-invocation</code> ל-skills שלא בשימוש אוטומטי, ו-<b>subagent</b> להעמסת קריאה כבדה לחלון טרי. יחד הם שומרים את החלון רזה כברירת מחדל.</div>
+      <div class="notes-src">סיכום מעשי — שישה מנופים לניהול החלון. שלוש <b>פקודות</b> שמריצים בזמן אמת: <code>/context</code> (לנטר כשמשהו מרגיש לא בסדר), <code>/compact</code> (בכל milestone וסשנים ארוכים), <code>/clear</code> (בין משימות לא קשורות). ושלושה <b>הרגלי אִפיון</b> שמוגדרים מראש ופועלים באופן פסיבי: <code>paths:</code> לחוקים רועשים שרלוונטיים רק לחלק מהריפו, <code>disable-model-invocation</code> ל-skills שלא בשימוש אוטומטי, ו-<b>subagent</b> להעמסת קריאה כבדה לחלון טרי במקום להציף את הראשי. ההבדל בין שתי הקבוצות: הפקודות מתקנות מצב שכבר קרה, הרגלי האִפיון מונעים אותו מלכתחילה — למי שכבר אִפיין נכון, כמעט ולא צריך את הפקודות. יחד הם שומרים את החלון רזה כברירת מחדל.</div>
     </section>
 
     <!-- 39 · COMPOUND RULES → S2 -->
@@ -1406,7 +1406,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="fragment" style="text-align:center;color:#bcd0e8;font-size:17px;margin-top:24px"><span class="t-en">Each pass makes the next session smarter. That's <b style="color:var(--cyan)">Compounding Engineering</b> — Session 2.</span><span class="t-he">כל סבב הופך את הסשן הבא לחכם יותר. זה <b style="color:var(--cyan)">Compounding Engineering</b> — מפגש 2.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Context Engineering</span><span class="t-he"><b>מפגש 1</b> · הנדסת הקשר</span></span></div>
-      <div class="notes-src">המעבר לסשן הבא. ה-CLAUDE.md שלכם לא סטטי — הוא <b>מתפתח</b> ככל שמגלים failure modes. לולאת הקודיפיקציה: <b>צפייה</b> בטעות של האג'נט → <b>אבחון</b> שורש הבעיה → <b>כתיבת חוק</b> ב-CLAUDE.md → <b>אימות</b> שלא יחזור → ↺. כל סבב הופך את הסשן הבא לחכם יותר. זה בדיוק <b>Compounding Engineering</b> — הנושא של סשן 2. סוגרים את §5 כאן.</div>
+      <div class="notes-src">המעבר לסשן הבא. ה-CLAUDE.md שלכם לא סטטי — הוא <b>מתפתח</b> ככל שמגלים failure modes, בדיוק כמו קוד שמתקנים אחרי שמוצאים באג. לולאת הקודיפיקציה: <b>צפייה</b> בטעות של האג'נט → <b>אבחון</b> שורש הבעיה (לא רק התיקון הנקודתי) → <b>כתיבת חוק</b> ב-CLAUDE.md עם דוגמה קונקרטית → <b>אימות</b> שלא יחזור → ↺. כל סבב הופך את הסשן הבא לחכם יותר — הידע לא נשאר רק אצלכם, הוא נכנס לקובץ שכל חבר צוות (וכל סשן עתידי) יורש. זה בדיוק <b>Compounding Engineering</b> — הנושא של סשן 2, שם נרחיב איך לבנות תהליך עבודה שלם סביב הלולאה הזו. סוגרים את §6 כאן.</div>
     </section>
 
     <!-- ════════ §7 · GRAPHIFY ════════ -->
@@ -1434,7 +1434,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Graphify</span><span class="t-he"><b>מפגש 1</b> · Graphify</span></span></div>
-      <div class="notes-src">הבעיה ש-Graphify פותר. גם עם Read/Grep/Glob, האג'נט מנווט <b>קובץ-אחר-קובץ בלי מפה מבנית</b>. grep לא מתכרגל: על 100K+ שורות הוא מחזיר אלפי התאמות — האג'נט דוגם כמה ומפספס את המבנה (ראינו בדיוק את זה בדוגמת ה-Context Ceiling!). ושום דבר לא נשמר — כל סשן מגלה מחדש את ה-codebase. מצביעים על הטרמינל: 3,412 התאמות ב-280 קבצים — אילו באמת חשובות? אין דרך לדעת בלי מפה.</div>
+      <div class="notes-src">הבעיה ש-Graphify פותר. גם עם Read/Grep/Glob, האג'נט מנווט <b>קובץ-אחר-קובץ בלי מפה מבנית</b> — כל חיפוש מתחיל מאפס, בלי זיכרון של מה שכבר גילה. grep לא מתכרגל: על 100K+ שורות הוא מחזיר אלפי התאמות — האג'נט דוגם כמה ומפספס את המבנה (ראינו בדיוק את זה בדוגמת ה-Context Ceiling!). ושום דבר לא נשמר — כל סשן מגלה מחדש את ה-codebase, אפילו אם אתמול כבר מיפו אותו. מצביעים על הטרמינל: 3,412 התאמות ב-280 קבצים — אילו באמת חשובות? אין דרך לדעת בלי מפה. <b>הכלל:</b> grep עונה "איפה המחרוזת מופיעה", לא "מה תלוי במה" — וזה בדיוק ההבדל בין חיפוש טקסט לגרף ידע.</div>
     </section>
 
     <!-- 41 · HOW IT WORKS -->
@@ -1492,7 +1492,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Graphify</span><span class="t-he"><b>מפגש 1</b> · Graphify</span></span></div>
-      <div class="notes-src">התקנה ושימוש (העובדות המתוקנות!). זה <b>חבילת Python</b> בשם <code>graphifyy</code> (עם שני y) — <code>uv tool install graphifyy</code> או <code>pip install graphifyy</code>. <b>לא npm.</b> אחר כך <code>graphify .</code> בונה את הגרף ל-<code>graphify-out/</code> (graph.html אינטראקטיבי, GRAPH_REPORT.md, graph.json). שואלים מה-CLI (<code>graphify query/explain</code>) או פשוט בתוך Claude Code. Polyglot — תומך בהרבה שפות. הריפו: github.com/safishamsi/graphify.</div>
+      <div class="notes-src">התקנה ושימוש. זה <b>חבילת Python</b> בשם <code>graphifyy</code> (עם שני y) — <code>uv tool install graphifyy</code> או <code>pip install graphifyy</code>. <b>לא npm</b> — טעות נפוצה, כי הרבה כלי-פיתוח דומים מגיעים מ-Node. אחר כך <code>graphify .</code> בונה את הגרף ל-<code>graphify-out/</code> (graph.html אינטראקטיבי, GRAPH_REPORT.md, graph.json). שואלים מה-CLI (<code>graphify query/explain</code>) או פשוט בתוך Claude Code. Polyglot — תומך בהרבה שפות. הריפו: github.com/safishamsi/graphify.</div>
     </section>
 
     <!-- 43 · WHEN IT PAYS OFF -->
@@ -1513,7 +1513,7 @@ body.he-mode .t-he{display:inline!important}
         <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center"><span class="t-en">From here on, the course assumes Graphify is installed for non-trivial demos.</span><span class="t-he">מכאן והלאה הקורס מניח ש‑Graphify מותקן לדמואים לא-טריוויאליים.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · Graphify</span><span class="t-he"><b>מפגש 1</b> · Graphify</span></span></div>
-      <div class="notes-src">מתי Graphify משתלם. <b>ממונף גבוה:</b> codebases גדולים (עשרות אלפי שורות ומעלה), צימוד גבוה, refactors תכופים, monorepos רב-צוותיים. <b>ממונף נמוך:</b> שירותים קטנים (אלפי שורות בודדות), greenfield, סקריפטים מבודדים — שם grep פשוט מספיק. מכאן והלאה בקורס נניח ש-Graphify מותקן עבור הדמואים הלא-טריוויאליים.</div>
+      <div class="notes-src">מתי Graphify משתלם. <b>ממונף גבוה:</b> codebases גדולים (עשרות אלפי שורות ומעלה), צימוד גבוה, refactors תכופים, monorepos רב-צוותיים — כל מקום שבו "מה תלוי במה" היא שאלה שחוזרת כל הזמן. <b>ממונף נמוך:</b> שירותים קטנים (אלפי שורות בודדות), greenfield, סקריפטים מבודדים — שם grep פשוט מספיק, ובניית גרף היא תקורה מיותרת. <b>הכלל:</b> אל תתקינו כלים כי הם "מגניבים" — הערך של Graphify עולה עם גודל וצימוד הקוד, לא עם המורכבות הרעיונית שלו. מכאן והלאה בקורס נניח ש-Graphify מותקן עבור הדמואים הלא-טריוויאליים.</div>
     </section>
 
     <!-- ════════ §8 · WRAP ════════ -->
@@ -1573,7 +1573,7 @@ body.he-mode .t-he{display:inline!important}
         <p style="margin-top:36px;font-size:22px;color:#fff;font-weight:600"><span class="t-en">Thank you 🙏</span><span class="t-he">תודה רבה 🙏</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 1</b> · 47 / 47</span><span class="t-he"><b>מפגש 1</b> · 47 / 47</span></span></div>
-      <div class="notes-src">סוגרים. תודה לכולם! סשן 2: <b>Spec-Driven Development &amp; Compounding Engineering</b> — פיתוח מונחה-מפרט, רמה 4. קריאה מקדימה: GitHub Spec Kit ו-BMAD-METHOD. להביא את שיעורי הבית — נתחיל מהם. משאבים: התיעוד הרשמי, הריפו של Graphify, וה-Context Map כחומר עזר. נשמח לשאלות עכשיו.</div>
+      <div class="notes-src">סוגרים. תודה לכולם! סשן 2: <b>Spec-Driven Development &amp; Compounding Engineering</b> — פיתוח מונחה-מפרט, רמה 4 במודל הבגרות (אחרי רמות 1–3 שראינו היום). קריאה מקדימה: GitHub Spec Kit ו-BMAD-METHOD. להביא את שיעורי הבית — נתחיל מהם, לא נחזור על היסודות. משאבים: התיעוד הרשמי, הריפו של Graphify, וה-Context Map כחומר עזר לקחת הביתה. <b>המסר לסיום:</b> כל מה שראינו היום — פרומפטים, Claude Code, הנדסת הקשר — הוא תשתית; מפגש 2 מניח שהיא כבר מוצקה, אז שיעורי הבית הם לא "העשרה" אלא ההכנה בפועל לשבוע הבא. נשמח לשאלות עכשיו — עדיף לשאול כעת מאשר לגלות במפגש הבא שהיסוד לא התבסס.</div>
     </section>
 
   </div><!-- /stage -->
