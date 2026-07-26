@@ -264,7 +264,7 @@ body.he-mode .t-he{display:inline!important}
           <span><span class="t-en">👤 Developer Track</span><span class="t-he">👤 מסלול מפתחים</span></span><span><span class="t-en">🎙 Netanel Elbaz</span><span class="t-he">🎙 נתנאל אלבז</span></span>
         </div>
       </div>
-      <div class="notes-src">ברוכים הבאים ל<b>מפגש 4</b> — הנדסת רתמה וממשל בייצור, רמה 6 במודל הבגרות. בשלושת המפגשים הראשונים <b>אפשרנו לאג'נט</b> לחשוב ולפעול; היום שואלים את השאלה החסרה: <b>איך נותנים לו לרוץ בלי פיקוח?</b> התשובה היא <b>רתמת בטיחות</b>: hooks, מצבי הרשאה, ביקורת ועלות. הרעיון המארגן של כל המפגש: hook הוא קוד שרץ <b>מחוץ ללולאת המודל</b> — האג'נט לא יכול לשכנע אותו, לדלג עליו או לפרש אותו אחרת, בניגוד לכלל שכתוב בפרומפט. זו הסיבה שרתמה טובה נשענת על hooks ולא רק על הנחיות ב-<code>CLAUDE.md</code>. 120 דקות, עם דמו חי של בניית הרתמה מקצה לקצה.</div>
+      <div class="notes-src">ברוכים הבאים ל<b>מפגש 4</b> — הנדסת רתמה וממשל בייצור, רמה 6 במודל הבגרות. בשלושת המפגשים הראשונים <b>אפשרנו לאג'נט</b> לחשוב ולפעול; היום שואלים את השאלה החסרה: <b>איך נותנים לו לרוץ בלי פיקוח?</b> התשובה היא <b>רתמת בטיחות</b>: hooks, מצבי הרשאה, ביקורת ועלות. הרעיון המארגן של כל המפגש: hook הוא קוד שרץ <b>מחוץ ללולאת המודל</b> — האג'נט לא יכול לשכנע אותו, לדלג עליו או לפרש אותו אחרת, בניגוד לכלל שכתוב בפרומפט. זו הסיבה שרתמה טובה נשענת על hooks ולא רק על הנחיות ב-<code>CLAUDE.md</code>. 120 דקות, ובסוף — תרגול מעשי של בניית הרתמה מקצה לקצה.</div>
     </section>
 
     <!-- ════════ 2 · RECAP ════════ -->
@@ -307,7 +307,7 @@ body.he-mode .t-he{display:inline!important}
         </div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Intro</span><span class="t-he"><b>מפגש 4</b> · מבוא</span></span></div>
-      <div class="notes-src">ששת הנושאים, בסדר מכוון: קודם <b>הפילוסופיה</b> (backpressure — למה בכלל אילוצים ולא צ'ק-ליסטים), ואז <b>Hooks</b> — נושא 2, לב המפגש והמנגנון היחיד שבו אוכפים כל מדיניות באמת. משם <b>מצבי הרשאה</b> ו<b>Auto Mode</b> (מי מפעיל את ה-hooks ומתי), ואז <b>ממשל ייצור</b> (code-review, security-review, audit) ו<b>ניהול עלות</b>. הסדר לא מקרי: אם לא הבנתם את חוזה ה-hook (קלט/פלט), שאר המפגש נראה כמו רשימת כלים בלי הבנה של איך הם מתחברים. בסוף — דמו חי של בניית הרתמה כולה.</div>
+      <div class="notes-src">ששת הנושאים, בסדר מכוון: קודם <b>הפילוסופיה</b> (backpressure — למה בכלל אילוצים ולא צ'ק-ליסטים), ואז <b>Hooks</b> — נושא 2, לב המפגש והמנגנון היחיד שבו אוכפים כל מדיניות באמת. משם <b>מצבי הרשאה</b> ו<b>Auto Mode</b> (מי מפעיל את ה-hooks ומתי), ואז <b>ממשל ייצור</b> (code-review, security-review, audit) ו<b>ניהול עלות</b>. הסדר לא מקרי: אם לא הבנתם את חוזה ה-hook (קלט/פלט), שאר המפגש נראה כמו רשימת כלים בלי הבנה של איך הם מתחברים. בסוף — תרגול מעשי של בניית הרתמה כולה.</div>
     </section>
 
     <!-- ════════ 4 · WHAT IS A HARNESS ════════ -->
@@ -1180,7 +1180,7 @@ Scanning pending changes on this branch…
         <p class="lead fragment" style="font-size:15.5px;text-align:center;margin-top:20px"><span class="t-en">~40 minutes suggested · you assemble every piece from today into <b style="color:#fff">one working harness.</b></span><span class="t-he">כ-<span style="direction:ltr;unicode-bidi:isolate">40</span> דקות מומלצות · אתם מרכיבים את כל מה שלמדנו היום ל<b style="color:#fff">רתמה אחת עובדת.</b></span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 4</b> · Practice</span><span class="t-he"><b>מפגש 4</b> · תרגול</span></span></div>
-      <div class="notes-src">דמו חי, 40 דקות — בונים את הרתמה מקצה לקצה: (1) PreToolUse שחוסם bash מסוכן, (2) PostToolUse audit, (3) Auto Mode על פיצ'ר אמיתי, (4) חיווט hooks ל-CI ב-GitHub Actions, (5) <code>/code-review</code> + <code>/security-review</code> על PR, (6) ניטור-תקציב ועצירת-הוצאה. מרכיבים את כל מה שלמדנו היום ל<b>רתמה אחת עובדת</b>. הצעה תפעולית: תנו למשתתפים לעבוד על <b>הריפו האמיתי שלהם</b>, לא על דוגמה מוכנה — hook ש"עובד" על ריפו לדוגמה לא מוכיח כלום; רק ריצה על קוד אמיתי חושפת matcher שגוי או קריאת-כלי שלא חשבתם עליה.</div>
+      <div class="notes-src">תרגול מעשי, כ-40 דקות — כאן <b>הם</b> בונים, לא אתם: כל משתתף מרכיב את הרתמה מקצה לקצה: (1) PreToolUse שחוסם bash מסוכן, (2) PostToolUse audit, (3) Auto Mode על פיצ'ר אמיתי, (4) חיווט hooks ל-CI ב-GitHub Actions, (5) <code>/code-review</code> + <code>/security-review</code> על PR, (6) ניטור-תקציב ועצירת-הוצאה. המטרה: להרכיב את כל מה שלמדנו היום ל<b>רתמה אחת עובדת</b>. הסתובבו בין המשתתפים ועזרו להיתקעים — הכשלים הנפוצים הם matcher שגוי ב-hook, בלבול בין exit code 2 לבין פלט JSON, ומצב הרשאה שלא מאפשר ל-hook לרוץ. אם הזמן קצר — תעדפו את (1)–(3), ו-(4)–(6) יעברו לשיעורי הבית. הצעה תפעולית: תנו למשתתפים לעבוד על <b>הריפו האמיתי שלהם</b>, לא על דוגמה מוכנה — hook ש"עובד" על ריפו לדוגמה לא מוכיח כלום; רק ריצה על קוד אמיתי חושפת matcher שגוי או קריאת-כלי שלא חשבתם עליה.</div>
     </section>
 
     <!-- ════════ 38 · Key takeaways (dark) ════════ -->
