@@ -5454,7 +5454,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L90",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_properties_project_classification",
-      "community": 2125,
+      "community": 2051,
       "norm_label": "project_classification"
     },
     {
@@ -5463,7 +5463,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L91",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_project_classification_type",
-      "community": 2125,
+      "community": 2051,
       "norm_label": "type"
     },
     {
@@ -5571,7 +5571,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L101",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_technology_stack_items",
-      "community": 2125,
+      "community": 1977,
       "norm_label": "items"
     },
     {
@@ -5652,7 +5652,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L123",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_properties_outputs_generated",
-      "community": 1977,
+      "community": 2900,
       "norm_label": "outputs_generated"
     },
     {
@@ -5661,7 +5661,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L124",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_type",
-      "community": 1977,
+      "community": 2900,
       "norm_label": "type"
     },
     {
@@ -5670,7 +5670,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L125",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_items",
-      "community": 1977,
+      "community": 2900,
       "norm_label": "items"
     },
     {
@@ -5679,7 +5679,7 @@
       "source_file": "projects/demo-project/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L126",
       "id": "projects_demo_project_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_description",
-      "community": 1977,
+      "community": 2900,
       "norm_label": "description"
     },
     {
@@ -13473,7 +13473,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L90",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_properties_project_classification",
-      "community": 1903,
+      "community": 2174,
       "norm_label": "project_classification"
     },
     {
@@ -13482,7 +13482,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L91",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_project_classification_type",
-      "community": 1903,
+      "community": 2174,
       "norm_label": "type"
     },
     {
@@ -13590,7 +13590,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L101",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_technology_stack_items",
-      "community": 1903,
+      "community": 1904,
       "norm_label": "items"
     },
     {
@@ -13671,7 +13671,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L123",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_properties_outputs_generated",
-      "community": 1904,
+      "community": 2899,
       "norm_label": "outputs_generated"
     },
     {
@@ -13680,7 +13680,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L124",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_type",
-      "community": 1904,
+      "community": 2899,
       "norm_label": "type"
     },
     {
@@ -13689,7 +13689,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L125",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_items",
-      "community": 1904,
+      "community": 2899,
       "norm_label": "items"
     },
     {
@@ -13698,7 +13698,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-document-project/templates/project-scan-report-schema.json",
       "source_location": "L126",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_document_project_templates_project_scan_report_schema_json_templates_project_scan_report_schema_outputs_generated_description",
-      "community": 1904,
+      "community": 2899,
       "norm_label": "description"
     },
     {
@@ -14985,7 +14985,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L3",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_categories_creative",
-      "community": 2741,
+      "community": 565,
       "norm_label": "creative"
     },
     {
@@ -14994,7 +14994,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L4",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_creative_hue",
-      "community": 2741,
+      "community": 565,
       "norm_label": "hue"
     },
     {
@@ -15003,7 +15003,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L5",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_creative_glyph",
-      "community": 2741,
+      "community": 565,
       "norm_label": "glyph"
     },
     {
@@ -15174,7 +15174,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L31",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_categories_constraint",
-      "community": 565,
+      "community": 2901,
       "norm_label": "constraint"
     },
     {
@@ -15183,7 +15183,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L32",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_constraint_hue",
-      "community": 565,
+      "community": 2901,
       "norm_label": "hue"
     },
     {
@@ -15192,7 +15192,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L33",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_constraint_glyph",
-      "community": 565,
+      "community": 2901,
       "norm_label": "glyph"
     },
     {
@@ -15228,7 +15228,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L39",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_categories_cultural",
-      "community": 2622,
+      "community": 565,
       "norm_label": "cultural"
     },
     {
@@ -15237,7 +15237,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L40",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_cultural_hue",
-      "community": 2622,
+      "community": 565,
       "norm_label": "hue"
     },
     {
@@ -15246,7 +15246,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L41",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_cultural_glyph",
-      "community": 2622,
+      "community": 565,
       "norm_label": "glyph"
     },
     {
@@ -15255,7 +15255,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L43",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_categories_theatrical",
-      "community": 565,
+      "community": 2902,
       "norm_label": "theatrical"
     },
     {
@@ -15264,7 +15264,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L44",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_theatrical_hue",
-      "community": 565,
+      "community": 2902,
       "norm_label": "hue"
     },
     {
@@ -15273,7 +15273,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-brainstorming/assets/brain-icons.json",
       "source_location": "L45",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_brainstorming_assets_brain_icons_json_assets_brain_icons_theatrical_glyph",
-      "community": 565,
+      "community": 2902,
       "norm_label": "glyph"
     },
     {
@@ -19573,7 +19573,7 @@
       "label": "Setup (once)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L23",
+      "source_location": "L25",
       "id": "demo_project_session5_walkthrough_setup_once",
       "community": 564,
       "norm_label": "setup (once)"
@@ -19582,34 +19582,34 @@
       "label": "code:bash (cd ~/repos/demo-project)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L25",
+      "source_location": "L27",
       "id": "demo_project_session5_walkthrough_codeblock_1",
       "community": 564,
       "norm_label": "code:bash (cd ~/repos/demo-project)"
     },
     {
-      "label": "Out of the chair (slide 4)",
+      "label": "Out of the chair (slide 5)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L37",
-      "id": "demo_project_session5_walkthrough_out_of_the_chair_slide_4",
+      "source_location": "L39",
+      "id": "demo_project_session5_walkthrough_out_of_the_chair_slide_5",
       "community": 564,
-      "norm_label": "out of the chair (slide 4)"
+      "norm_label": "out of the chair (slide 5)"
     },
     {
-      "label": "`/goal` \u2014 set it and forget it (slides 5\u20138)",
+      "label": "`/goal` \u2014 set it and forget it (slides 6\u20139)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L44",
-      "id": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_5_8",
+      "source_location": "L46",
+      "id": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_6_9",
       "community": 564,
-      "norm_label": "`/goal` \u2014 set it and forget it (slides 5\u20138)"
+      "norm_label": "`/goal` \u2014 set it and forget it (slides 6\u20139)"
     },
     {
       "label": "code:block2 (uv run pytest tests/money_goal_demo.py -q     # \u2190 red: money)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L49",
+      "source_location": "L51",
       "id": "demo_project_session5_walkthrough_codeblock_2",
       "community": 564,
       "norm_label": "code:block2 (uv run pytest tests/money_goal_demo.py -q     # \u2190 red: money)"
@@ -19618,7 +19618,7 @@
       "label": "code:block3 (/goal the money demo test passes: `uv run pytest tests/money)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L55",
+      "source_location": "L57",
       "id": "demo_project_session5_walkthrough_codeblock_3",
       "community": 564,
       "norm_label": "code:block3 (/goal the money demo test passes: `uv run pytest tests/money)"
@@ -19627,25 +19627,25 @@
       "label": "code:block4 (Fix the money handling in src/webhooks/stripe.py per CLAUDE.)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L59",
+      "source_location": "L61",
       "id": "demo_project_session5_walkthrough_codeblock_4",
       "community": 564,
       "norm_label": "code:block4 (fix the money handling in src/webhooks/stripe.py per claude.)"
     },
     {
-      "label": "`/loop` \u2014 ongoing monitoring (slides 9\u201310)",
+      "label": "`/loop` \u2014 ongoing monitoring (slides 10\u201311)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L75",
-      "id": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_9_10",
+      "source_location": "L77",
+      "id": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_10_11",
       "community": 564,
-      "norm_label": "`/loop` \u2014 ongoing monitoring (slides 9\u201310)"
+      "norm_label": "`/loop` \u2014 ongoing monitoring (slides 10\u201311)"
     },
     {
       "label": "code:block5 (/loop 5m run `uv run pytest -q` and report one status line)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L79",
+      "source_location": "L81",
       "id": "demo_project_session5_walkthrough_codeblock_5",
       "community": 564,
       "norm_label": "code:block5 (/loop 5m run `uv run pytest -q` and report one status line)"
@@ -19654,7 +19654,7 @@
       "label": "code:block6 (/loop watch for edits under src/ and re-run the money checks)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L83",
+      "source_location": "L85",
       "id": "demo_project_session5_walkthrough_codeblock_6",
       "community": 564,
       "norm_label": "code:block6 (/loop watch for edits under src/ and re-run the money checks)"
@@ -19663,34 +19663,34 @@
       "label": "code:block7 (/loop)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L87",
+      "source_location": "L89",
       "id": "demo_project_session5_walkthrough_codeblock_7",
       "community": 564,
       "norm_label": "code:block7 (/loop)"
     },
     {
-      "label": "`/goal` vs `/loop` (slide 11)",
+      "label": "`/goal` vs `/loop` (slide 12)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L100",
-      "id": "demo_project_session5_walkthrough_goal_vs_loop_slide_11",
+      "source_location": "L102",
+      "id": "demo_project_session5_walkthrough_goal_vs_loop_slide_12",
       "community": 564,
-      "norm_label": "`/goal` vs `/loop` (slide 11)"
+      "norm_label": "`/goal` vs `/loop` (slide 12)"
     },
     {
-      "label": "Headless mode (slide 12)",
+      "label": "Headless mode (slide 13)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L110",
-      "id": "demo_project_session5_walkthrough_headless_mode_slide_12",
+      "source_location": "L112",
+      "id": "demo_project_session5_walkthrough_headless_mode_slide_13",
       "community": 564,
-      "norm_label": "headless mode (slide 12)"
+      "norm_label": "headless mode (slide 13)"
     },
     {
       "label": "code:bash (scripts/money-audit.sh              # claude -p \u2026 --output-f)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L114",
+      "source_location": "L116",
       "id": "demo_project_session5_walkthrough_codeblock_8",
       "community": 564,
       "norm_label": "code:bash (scripts/money-audit.sh              # claude -p ... --output-f)"
@@ -19699,52 +19699,52 @@
       "label": "code:json ({ \"clean\": false,)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L132",
+      "source_location": "L134",
       "id": "demo_project_session5_walkthrough_codeblock_9",
       "community": 564,
       "norm_label": "code:json ({ \"clean\": false,)"
     },
     {
-      "label": "Safety in background operations (slide 13)",
+      "label": "Safety in background operations (slide 14)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L150",
-      "id": "demo_project_session5_walkthrough_safety_in_background_operations_slide_13",
+      "source_location": "L152",
+      "id": "demo_project_session5_walkthrough_safety_in_background_operations_slide_14",
       "community": 564,
-      "norm_label": "safety in background operations (slide 13)"
+      "norm_label": "safety in background operations (slide 14)"
     },
     {
-      "label": "GitHub Actions (slides 14\u201316)",
+      "label": "GitHub Actions (slides 15\u201317)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L164",
-      "id": "demo_project_session5_walkthrough_github_actions_slides_14_16",
+      "source_location": "L166",
+      "id": "demo_project_session5_walkthrough_github_actions_slides_15_17",
       "community": 564,
-      "norm_label": "github actions (slides 14\u201316)"
+      "norm_label": "github actions (slides 15\u201317)"
     },
     {
-      "label": "External triggers & multi-model CI (slides 17\u201318) \u2014 narration only",
+      "label": "External triggers & multi-model CI (slides 18\u201319) \u2014 narration only",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L185",
-      "id": "demo_project_session5_walkthrough_external_triggers_multi_model_ci_slides_17_18_narration_only",
+      "source_location": "L187",
+      "id": "demo_project_session5_walkthrough_external_triggers_multi_model_ci_slides_18_19_narration_only",
       "community": 564,
-      "norm_label": "external triggers & multi-model ci (slides 17\u201318) \u2014 narration only"
+      "norm_label": "external triggers & multi-model ci (slides 18\u201319) \u2014 narration only"
     },
     {
-      "label": "Dynamic Workflows (slides 19\u201328)",
+      "label": "Dynamic Workflows (slides 20\u201330)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L197",
-      "id": "demo_project_session5_walkthrough_dynamic_workflows_slides_19_28",
+      "source_location": "L199",
+      "id": "demo_project_session5_walkthrough_dynamic_workflows_slides_20_30",
       "community": 564,
-      "norm_label": "dynamic workflows (slides 19\u201328)"
+      "norm_label": "dynamic workflows (slides 20\u201330)"
     },
     {
       "label": "code:block10 (ultracode: audit the billing code paths for money-safety vio)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L219",
+      "source_location": "L221",
       "id": "demo_project_session5_walkthrough_codeblock_10",
       "community": 564,
       "norm_label": "code:block10 (ultracode: audit the billing code paths for money-safety vio)"
@@ -19753,34 +19753,34 @@
       "label": "code:block11 (/money-sweep                      # the saved script; option)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L224",
+      "source_location": "L226",
       "id": "demo_project_session5_walkthrough_codeblock_11",
       "community": 564,
       "norm_label": "code:block11 (/money-sweep                      # the saved script; option)"
     },
     {
-      "label": "Workflow vs `/goal` vs Agent Team (slide 26)",
+      "label": "Workflow vs `/goal` vs Agent Team (slide 28)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L251",
-      "id": "demo_project_session5_walkthrough_workflow_vs_goal_vs_agent_team_slide_26",
+      "source_location": "L253",
+      "id": "demo_project_session5_walkthrough_workflow_vs_goal_vs_agent_team_slide_28",
       "community": 564,
-      "norm_label": "workflow vs `/goal` vs agent team (slide 26)"
+      "norm_label": "workflow vs `/goal` vs agent team (slide 28)"
     },
     {
-      "label": "Agent Teams (slides 29\u201336)",
+      "label": "Agent Teams (slides 31\u201340)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L258",
-      "id": "demo_project_session5_walkthrough_agent_teams_slides_29_36",
+      "source_location": "L260",
+      "id": "demo_project_session5_walkthrough_agent_teams_slides_31_40",
       "community": 564,
-      "norm_label": "agent teams (slides 29\u201336)"
+      "norm_label": "agent teams (slides 31\u201340)"
     },
     {
       "label": "code:block12 (Spawn an agent team for this feature: one teammate using the)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L281",
+      "source_location": "L283",
       "id": "demo_project_session5_walkthrough_codeblock_12",
       "community": 564,
       "norm_label": "code:block12 (spawn an agent team for this feature: one teammate using the)"
@@ -19789,25 +19789,25 @@
       "label": "code:block13 (Invoice totals are off by fractions of a cent for some tenan)",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L299",
+      "source_location": "L301",
       "id": "demo_project_session5_walkthrough_codeblock_13",
       "community": 564,
       "norm_label": "code:block13 (invoice totals are off by fractions of a cent for some tenan)"
     },
     {
-      "label": "Adoption & ROI (slides 38\u201340) \u2014 narration only",
+      "label": "Adoption & ROI (slides 42\u201344) \u2014 narration only",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L324",
-      "id": "demo_project_session5_walkthrough_adoption_roi_slides_38_40_narration_only",
+      "source_location": "L326",
+      "id": "demo_project_session5_walkthrough_adoption_roi_slides_42_44_narration_only",
       "community": 564,
-      "norm_label": "adoption & roi (slides 38\u201340) \u2014 narration only"
+      "norm_label": "adoption & roi (slides 42\u201344) \u2014 narration only"
     },
     {
       "label": "Slide corrections",
       "file_type": "document",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L336",
+      "source_location": "L338",
       "id": "demo_project_session5_walkthrough_slide_corrections",
       "community": 564,
       "norm_label": "slide corrections"
@@ -20790,7 +20790,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L1",
       "id": "projects_demo_project_bmad_wds_data_agent_contracts_md",
-      "community": 846,
+      "community": 2740,
       "norm_label": "agent-contracts.md"
     },
     {
@@ -20799,7 +20799,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L1",
       "id": "data_agent_contracts_wds_agent_contracts",
-      "community": 846,
+      "community": 2740,
       "norm_label": "wds agent contracts"
     },
     {
@@ -20808,7 +20808,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L8",
       "id": "data_agent_contracts_domain_boundaries",
-      "community": 846,
+      "community": 2740,
       "norm_label": "domain boundaries"
     },
     {
@@ -20817,7 +20817,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L20",
       "id": "data_agent_contracts_prerequisites",
-      "community": 846,
+      "community": 2740,
       "norm_label": "prerequisites"
     },
     {
@@ -20826,7 +20826,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L33",
       "id": "data_agent_contracts_handoff_rules",
-      "community": 846,
+      "community": 2740,
       "norm_label": "handoff rules"
     },
     {
@@ -20835,7 +20835,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L52",
       "id": "data_agent_contracts_quality_rules_all_agents",
-      "community": 846,
+      "community": 2740,
       "norm_label": "quality rules (all agents)"
     },
     {
@@ -20844,7 +20844,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-contracts.md",
       "source_location": "L61",
       "id": "data_agent_contracts_out_of_scope_explicit",
-      "community": 846,
+      "community": 2740,
       "norm_label": "out-of-scope (explicit)"
     },
     {
@@ -22419,7 +22419,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/freya/agentic-development.md",
       "source_location": "L85",
       "id": "freya_agentic_development_feedback_protocol",
-      "community": 629,
+      "community": 2682,
       "norm_label": "feedback protocol"
     },
     {
@@ -22509,7 +22509,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/freya/agentic-development.md",
       "source_location": "L194",
       "id": "freya_agentic_development_best_practices",
-      "community": 629,
+      "community": 2682,
       "norm_label": "best practices"
     },
     {
@@ -22518,7 +22518,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/freya/agentic-development.md",
       "source_location": "L196",
       "id": "freya_agentic_development_single_source_of_truth",
-      "community": 629,
+      "community": 2682,
       "norm_label": "single source of truth"
     },
     {
@@ -22527,7 +22527,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/freya/agentic-development.md",
       "source_location": "L201",
       "id": "freya_agentic_development_design_log",
-      "community": 629,
+      "community": 2682,
       "norm_label": "design log"
     },
     {
@@ -22536,7 +22536,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/freya/agentic-development.md",
       "source_location": "L206",
       "id": "freya_agentic_development_execution",
-      "community": 629,
+      "community": 2682,
       "norm_label": "execution"
     },
     {
@@ -25065,7 +25065,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/discovery-conversation.md",
       "source_location": "L67",
       "id": "saga_discovery_conversation_one_question_at_a_time",
-      "community": 846,
+      "community": 2622,
       "norm_label": "one question at a time"
     },
     {
@@ -25074,7 +25074,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/discovery-conversation.md",
       "source_location": "L69",
       "id": "saga_discovery_conversation_wrong_overwhelming",
-      "community": 846,
+      "community": 2622,
       "norm_label": "\u274c wrong (overwhelming)"
     },
     {
@@ -25083,7 +25083,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/discovery-conversation.md",
       "source_location": "L76",
       "id": "saga_discovery_conversation_right_focused",
-      "community": 846,
+      "community": 2622,
       "norm_label": "\u2705 right (focused)"
     },
     {
@@ -25443,7 +25443,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L134",
       "id": "saga_seo_strategy_guide_5_local_seo",
-      "community": 246,
+      "community": 2897,
       "norm_label": "5. local seo"
     },
     {
@@ -25452,7 +25452,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L136",
       "id": "saga_seo_strategy_guide_nap_consistency_name_address_phone",
-      "community": 246,
+      "community": 2897,
       "norm_label": "nap consistency (name, address, phone)"
     },
     {
@@ -25461,7 +25461,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L144",
       "id": "saga_seo_strategy_guide_codeblock_6",
-      "community": 246,
+      "community": 2897,
       "norm_label": "code:block6 (name: kalla fordonservice)"
     },
     {
@@ -25470,7 +25470,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L151",
       "id": "saga_seo_strategy_guide_google_business_profile",
-      "community": 246,
+      "community": 2897,
       "norm_label": "google business profile"
     },
     {
@@ -25479,7 +25479,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L161",
       "id": "saga_seo_strategy_guide_local_keywords",
-      "community": 246,
+      "community": 2897,
       "norm_label": "local keywords"
     },
     {
@@ -25488,7 +25488,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L171",
       "id": "saga_seo_strategy_guide_6_multi_language_seo",
-      "community": 246,
+      "community": 2898,
       "norm_label": "6. multi-language seo"
     },
     {
@@ -25497,7 +25497,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L173",
       "id": "saga_seo_strategy_guide_hreflang_tags",
-      "community": 246,
+      "community": 2898,
       "norm_label": "hreflang tags"
     },
     {
@@ -25506,7 +25506,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L177",
       "id": "saga_seo_strategy_guide_codeblock_7",
-      "community": 246,
+      "community": 2898,
       "norm_label": "code:html (<link rel=\"alternate\" hreflang=\"sv\" href=\"https://example.co)"
     },
     {
@@ -25515,7 +25515,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L184",
       "id": "saga_seo_strategy_guide_canonical_urls",
-      "community": 246,
+      "community": 2898,
       "norm_label": "canonical urls"
     },
     {
@@ -25524,7 +25524,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L190",
       "id": "saga_seo_strategy_guide_per_language_optimization",
-      "community": 246,
+      "community": 2898,
       "norm_label": "per-language optimization"
     },
     {
@@ -25614,7 +25614,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L270",
       "id": "saga_seo_strategy_guide_9_structured_data_schema_org",
-      "community": 246,
+      "community": 2834,
       "norm_label": "9. structured data (schema.org)"
     },
     {
@@ -25623,7 +25623,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L272",
       "id": "saga_seo_strategy_guide_required_for_local_business_sites",
-      "community": 246,
+      "community": 2834,
       "norm_label": "required for local business sites"
     },
     {
@@ -25632,7 +25632,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L274",
       "id": "saga_seo_strategy_guide_codeblock_9",
-      "community": 246,
+      "community": 2834,
       "norm_label": "code:json ({)"
     },
     {
@@ -25641,7 +25641,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L292",
       "id": "saga_seo_strategy_guide_common_schema_types",
-      "community": 246,
+      "community": 2834,
       "norm_label": "common schema types"
     },
     {
@@ -25650,7 +25650,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L303",
       "id": "saga_seo_strategy_guide_plan_during_project_brief",
-      "community": 246,
+      "community": 2834,
       "norm_label": "plan during project brief"
     },
     {
@@ -25659,7 +25659,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/agent-guides/saga/seo-strategy-guide.md",
       "source_location": "L307",
       "id": "saga_seo_strategy_guide_codeblock_10",
-      "community": 246,
+      "community": 2834,
       "norm_label": "code:markdown (| page | schema type | key properties |)"
     },
     {
@@ -28107,7 +28107,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L248",
       "id": "design_system_component_boundaries_examples",
-      "community": 457,
+      "community": 2741,
       "norm_label": "examples"
     },
     {
@@ -28116,7 +28116,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L250",
       "id": "design_system_component_boundaries_example_1_button",
-      "community": 457,
+      "community": 2741,
       "norm_label": "example 1: button"
     },
     {
@@ -28125,7 +28125,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L254",
       "id": "design_system_component_boundaries_codeblock_10",
-      "community": 457,
+      "community": 2741,
       "norm_label": "code:yaml (button:)"
     },
     {
@@ -28134,7 +28134,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L262",
       "id": "design_system_component_boundaries_example_2_input_types",
-      "community": 457,
+      "community": 2741,
       "norm_label": "example 2: input types"
     },
     {
@@ -28143,7 +28143,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L266",
       "id": "design_system_component_boundaries_codeblock_11",
-      "community": 457,
+      "community": 2741,
       "norm_label": "code:yaml (text input: (text entry))"
     },
     {
@@ -28152,7 +28152,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L275",
       "id": "design_system_component_boundaries_example_3_modal",
-      "community": 457,
+      "community": 2741,
       "norm_label": "example 3: modal"
     },
     {
@@ -28161,7 +28161,7 @@
       "source_file": "projects/demo-project/_bmad/wds/data/design-system/component-boundaries.md",
       "source_location": "L279",
       "id": "design_system_component_boundaries_codeblock_12",
-      "community": 457,
+      "community": 2741,
       "norm_label": "code:yaml (modal: (overlay + container))"
     },
     {
@@ -176040,7 +176040,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L254",
       "id": "steps_c_step_08c_update_component_type_b_update_styling_254",
-      "community": 2784,
+      "community": 1940,
       "norm_label": "type b: update styling"
     },
     {
@@ -176049,7 +176049,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L260",
       "id": "steps_c_step_08c_update_component_codeblock_8",
-      "community": 2784,
+      "community": 1940,
       "norm_label": "code:markdown (### visual properties)"
     },
     {
@@ -176058,7 +176058,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L268",
       "id": "steps_c_step_08c_update_component_codeblock_9",
-      "community": 2784,
+      "community": 1940,
       "norm_label": "code:markdown (### visual properties)"
     },
     {
@@ -176067,7 +176067,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L276",
       "id": "steps_c_step_08c_update_component_type_c_update_behavior_276",
-      "community": 1940,
+      "community": 2903,
       "norm_label": "type c: update behavior"
     },
     {
@@ -176076,7 +176076,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L282",
       "id": "steps_c_step_08c_update_component_codeblock_10",
-      "community": 1940,
+      "community": 2903,
       "norm_label": "code:markdown (### keyboard)"
     },
     {
@@ -176085,7 +176085,7 @@
       "source_file": "projects/demo-project/.claude/skills/wds-7-design-system/steps-c/step-08c-update-component.md",
       "source_location": "L291",
       "id": "steps_c_step_08c_update_component_codeblock_11",
-      "community": 1940,
+      "community": 2903,
       "norm_label": "code:markdown (### keyboard)"
     },
     {
@@ -348129,7 +348129,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-testarch-test-review/checklist.md",
       "source_location": "L1",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_testarch_test_review_checklist_md",
-      "community": 2343,
+      "community": 2645,
       "norm_label": "checklist.md"
     },
     {
@@ -348138,7 +348138,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-testarch-test-review/checklist.md",
       "source_location": "L1",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_testarch_test_review_checklist_md_bmad_testarch_test_review_checklist_test_quality_review_validation_checklist",
-      "community": 2343,
+      "community": 2645,
       "norm_label": "test quality review - validation checklist"
     },
     {
@@ -348579,7 +348579,7 @@
       "source_file": "projects/bmad-habit-demo/.claude/skills/bmad-testarch-test-review/checklist.md",
       "source_location": "L465",
       "id": "projects_bmad_habit_demo_claude_skills_bmad_testarch_test_review_checklist_md_bmad_testarch_test_review_checklist_notes",
-      "community": 2343,
+      "community": 2645,
       "norm_label": "notes"
     },
     {
@@ -450535,6 +450535,114 @@
       "norm_label": "code:bash (graphify query \"<topic>\" --graph /users/netanele/repos/ai-de)"
     },
     {
+      "label": "Out of the chair (slide 4)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L37",
+      "community": 564,
+      "norm_label": "out of the chair (slide 4)",
+      "id": "demo_project_session5_walkthrough_out_of_the_chair_slide_4"
+    },
+    {
+      "label": "`/goal` \u2014 set it and forget it (slides 5\u20138)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L44",
+      "community": 564,
+      "norm_label": "`/goal` \u2014 set it and forget it (slides 5\u20138)",
+      "id": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_5_8"
+    },
+    {
+      "label": "`/loop` \u2014 ongoing monitoring (slides 9\u201310)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L75",
+      "community": 564,
+      "norm_label": "`/loop` \u2014 ongoing monitoring (slides 9\u201310)",
+      "id": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_9_10"
+    },
+    {
+      "label": "`/goal` vs `/loop` (slide 11)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L100",
+      "community": 564,
+      "norm_label": "`/goal` vs `/loop` (slide 11)",
+      "id": "demo_project_session5_walkthrough_goal_vs_loop_slide_11"
+    },
+    {
+      "label": "Headless mode (slide 12)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L110",
+      "community": 564,
+      "norm_label": "headless mode (slide 12)",
+      "id": "demo_project_session5_walkthrough_headless_mode_slide_12"
+    },
+    {
+      "label": "Safety in background operations (slide 13)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L150",
+      "community": 564,
+      "norm_label": "safety in background operations (slide 13)",
+      "id": "demo_project_session5_walkthrough_safety_in_background_operations_slide_13"
+    },
+    {
+      "label": "GitHub Actions (slides 14\u201316)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L164",
+      "community": 564,
+      "norm_label": "github actions (slides 14\u201316)",
+      "id": "demo_project_session5_walkthrough_github_actions_slides_14_16"
+    },
+    {
+      "label": "External triggers & multi-model CI (slides 17\u201318) \u2014 narration only",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L185",
+      "community": 564,
+      "norm_label": "external triggers & multi-model ci (slides 17\u201318) \u2014 narration only",
+      "id": "demo_project_session5_walkthrough_external_triggers_multi_model_ci_slides_17_18_narration_only"
+    },
+    {
+      "label": "Dynamic Workflows (slides 19\u201328)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L197",
+      "community": 564,
+      "norm_label": "dynamic workflows (slides 19\u201328)",
+      "id": "demo_project_session5_walkthrough_dynamic_workflows_slides_19_28"
+    },
+    {
+      "label": "Workflow vs `/goal` vs Agent Team (slide 26)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L251",
+      "community": 564,
+      "norm_label": "workflow vs `/goal` vs agent team (slide 26)",
+      "id": "demo_project_session5_walkthrough_workflow_vs_goal_vs_agent_team_slide_26"
+    },
+    {
+      "label": "Agent Teams (slides 29\u201336)",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L258",
+      "community": 564,
+      "norm_label": "agent teams (slides 29\u201336)",
+      "id": "demo_project_session5_walkthrough_agent_teams_slides_29_36"
+    },
+    {
+      "label": "Adoption & ROI (slides 38\u201340) \u2014 narration only",
+      "file_type": "document",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L324",
+      "community": 564,
+      "norm_label": "adoption & roi (slides 38\u201340) \u2014 narration only",
+      "id": "demo_project_session5_walkthrough_adoption_roi_slides_38_40_narration_only"
+    },
+    {
       "label": "float",
       "file_type": "code",
       "source_file": "projects/demo-project/mcp_servers/billing_data.py",
@@ -452408,7 +452516,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 20,
+      "community": 17,
       "norm_label": "epics.md \u2014 1 epic, 4 stories",
       "id": "planning_artifacts_epics"
     },
@@ -454787,7 +454895,7 @@
       "author": null,
       "contributor": null,
       "rationale": "All blocking checks clear: no missing documents, no uncovered requirement, no cross-artifact contradiction, no forward dependency (strictly backward 1.1 <- 1.2 <- 1.3 <- 1.4), no technical-milestone epic. 0 critical, 0 major, 3 minor findings across 6 steps.",
-      "community": 1,
+      "community": 17,
       "norm_label": "readiness verdict: ready with 3 advisory (non-blocking) items",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_verdict"
     },
@@ -454801,7 +454909,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The epics' own coverage map was not trusted at face value - each FR was re-checked against a concrete acceptance criterion, so no hollow (claimed-but-unimplemented) mapping survives.",
-      "community": 20,
+      "community": 17,
       "norm_label": "fr/nfr coverage matrix (23/23 frs, 5/5 nfrs, 0 orphans)",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_coverage_matrix"
     },
@@ -454829,7 +454937,7 @@
       "author": null,
       "contributor": null,
       "rationale": "'No perceptible latency' has no number; the test design proposes computeStreak over ~10 years of dates under 5 ms but does not adopt it. Either pin a budget or explicitly accept manual-only SM-3 validation before the nfr-assess/trace gate - do not silently adopt a number.",
-      "community": 1,
+      "community": 17,
       "norm_label": "advisory 2: nfr-1 recompute-latency threshold unquantified",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_advisory_nfr1_threshold"
     },
@@ -454843,7 +454951,7 @@
       "author": null,
       "contributor": null,
       "rationale": "PM/Tech-Lead/QA sign-off is unsigned (expected for an autonomous run) and two self-flagged items remain (the 54%-P0 deviation rationale and the NFR-1 threshold); sign-off is needed before treating the P0 set as the hard release gate.",
-      "community": 1,
+      "community": 17,
       "norm_label": "advisory 3: test design status draft / unapproved",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_advisory_test_design_draft"
     },
@@ -454857,7 +454965,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Architecture and UX spines are fully validated, no risk boundary separates candidate epics, and a second epic would repeatedly modify the same core files (App.tsx, habit-row, Express routes, repository) - which epic-design principles direct to consolidate.",
-      "community": 20,
+      "community": 17,
       "norm_label": "single-epic structure rationale (epic 1 only)",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_single_epic_rationale"
     },
@@ -454871,7 +454979,7 @@
       "author": null,
       "contributor": null,
       "rationale": "FRs with no UI surface (FR-8, FR-10, FR-11 to FR-13, FR-19, FR-21, FR-22) correctly land only in Story 1.1 because they are server-side invariants, not screens, while every UI-bearing FR has a story in 1.2/1.3/1.4.",
-      "community": 20,
+      "community": 17,
       "norm_label": "api-only-fr trap check (no server-side fr stranded without a ui story)",
       "id": "planning_artifacts_implementation_readiness_report_2026_07_05_api_only_fr_trap"
     },
@@ -459224,7 +459332,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Loaded by every agent at activation as non-negotiable rules. Hard domain boundaries exist so an agent never produces plausible-looking wrong output outside its competence: wrong-but-plausible output silently breaks every downstream phase, so an out-of-domain request must be handed off by name rather than attempted.",
-      "community": 4,
+      "community": 846,
       "norm_label": "wds agent contracts",
       "id": "data_agent_contracts"
     },
@@ -459238,7 +459346,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Owns Phases 0-2 (Alignment, Product Brief, Trigger Mapping) and nothing else. Has no prerequisites because discovery is the pipeline's entry point.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "saga (wds analyst agent)",
       "id": "data_agent_contracts_saga"
     },
@@ -459252,7 +459360,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Owns Phases 3-4 (UX Scenarios, UX Design) and 6-7 (Asset Generation, Design System). Blocked without product-brief.md plus 00-trigger-map.md because design without strategic foundation is decoration; explicitly never writes code or PRDs.",
-      "community": 4,
+      "community": 846,
       "norm_label": "freya (wds designer agent)",
       "id": "data_agent_contracts_freya"
     },
@@ -459266,7 +459374,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Owns Phase 5 (Tech Audit, PRD, Build) and Phase 8 (Product Evolution). Cannot start without a Work Order, and on an existing codebase additionally requires 000-tech-audit.md so a PRD is never written blind. Implements specs rather than modifying them, and may not mark a requirement done without browser verification.",
-      "community": 4,
+      "community": 846,
       "norm_label": "mimir (wds builder agent)",
       "id": "data_agent_contracts_mimir"
     },
@@ -459280,7 +459388,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The unit of authority that crosses the design/build boundary: Freya writes it, Mimir consumes it, and Mimir may write neither specs nor PRDs without one.",
-      "community": 4,
+      "community": 846,
       "norm_label": "work order",
       "id": "data_agent_contracts_work_order"
     },
@@ -459294,7 +459402,7 @@
       "author": null,
       "contributor": null,
       "rationale": null,
-      "community": 629,
+      "community": 2682,
       "norm_label": "freya's agentic development guide",
       "id": "freya_agentic_development"
     },
@@ -459308,7 +459416,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The contract between spec and implementation: every implemented element maps to an Object ID, and step files link to the spec section plus line range rather than restating it.",
-      "community": 629,
+      "community": 2682,
       "norm_label": "object id",
       "id": "freya_agentic_development_object_id"
     },
@@ -459322,7 +459430,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Exists because static specs cannot show how interaction FEELS, where users get confused, what is missing from the flow, or whether pacing works. Explicitly a thinking/communication/validation tool and a spec supplement - not production code, not a pixel-perfect mockup, not the final design. Three fidelity levels: Wireframe (flow logic), Interactive (standard UX validation), Design System (Phase 5 enabled).",
-      "community": 629,
+      "community": 2682,
       "norm_label": "interactive html prototype",
       "id": "freya_agentic_development_interactive_prototype"
     },
@@ -459462,7 +459570,7 @@
       "author": null,
       "contributor": null,
       "rationale": null,
-      "community": 846,
+      "community": 2759,
       "norm_label": "freya's design system guide",
       "id": "freya_design_system"
     },
@@ -459476,7 +459584,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Mode A (none) keeps every component page-specific and skips Phase 7 entirely - faster for simple projects; Mode B links each component to a Figma source by Component ID; Mode C maps components onto a library such as shadcn/Radix. Governing principle across all modes: design systems grow organically, components are discovered through actual work and never created speculatively, because an upfront library over-engineers for needs you cannot yet know. Extraction is only considered when a second page needs the same thing, and forcing an awkward reuse is worse than a new component.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "three design system modes (a/b/c)",
       "id": "freya_design_system_modes"
     },
@@ -459490,7 +459598,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Runs automatically during Phase 4 component specification: if no design system is enabled it creates the component page-specific and moves on; otherwise it asks whether the component is new, whether a similar one exists, and whether to create, reuse or extend.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "design system router",
       "id": "freya_design_system_router"
     },
@@ -459504,7 +459612,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Colors, typography, spacing and effects defined before any component - 'the DNA of the design system'. Tokens first prevents per-component hard-coded values, which is listed as a common mistake.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "design tokens",
       "id": "freya_design_system_design_tokens"
     },
@@ -459518,7 +459626,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Organizes components simple-to-complex so dependencies are explicit and the library scales.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "atomic design structure (atoms/molecules/organisms)",
       "id": "freya_design_system_atomic_design"
     },
@@ -459532,7 +459640,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Triggered when a similar component already exists: scan, compare attributes, score similarity, name opportunities and risks, present the decision to the designer, execute. Four legal outcomes - use existing, create variant, create new, or widen the existing component.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "opportunity/risk assessment (7 micro-steps)",
       "id": "freya_design_system_opportunity_risk_assessment"
     },
@@ -459546,7 +459654,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Fixed shape carrying Component ID, atomic type, library/Figma origin, purpose, variants, states, props, token-based styling, 'Used In' back-references and a version history - so a component's provenance and blast radius are readable from the spec alone.",
-      "community": 846,
+      "community": 2759,
       "norm_label": "component specification template",
       "id": "freya_design_system_component_spec_template"
     },
@@ -459560,7 +459668,7 @@
       "author": null,
       "contributor": null,
       "rationale": null,
-      "community": 1488,
+      "community": 846,
       "norm_label": "freya's meta content guide",
       "id": "freya_meta_content_guide"
     },
@@ -459588,7 +459696,7 @@
       "author": null,
       "contributor": null,
       "rationale": "1200x630px Open Graph standard, JPG or PNG under 1MB, documented with a path plus alt text in every product language.",
-      "community": 1488,
+      "community": 846,
       "norm_label": "social media image (open graph)",
       "id": "freya_meta_content_guide_social_media_image"
     },
@@ -459630,7 +459738,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Gate before writing anything: can you explain WHY this exists and HOW it works without hand-waving? Failure means stop and think, not write a vaguer sentence. Red flags that trip it include vague language, content-based names, missing purpose, illogical ordering, English-only copy and deferred accessibility.",
-      "community": 4,
+      "community": 846,
       "norm_label": "the logical explanation test",
       "id": "freya_specification_quality_logical_explanation_test"
     },
@@ -459672,7 +459780,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Judge a spec by whether a developer who has never seen the sketches, does not know the business context, speaks another language and works in another timezone could build it confidently. It converts 'is this spec good' into an externally checkable question.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "the developer trust test",
       "id": "freya_specification_quality_developer_trust_test"
     },
@@ -459728,7 +459836,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Never ask users to produce finished outputs (vision statements, positioning statements, frameworks). Let them dump ideas, ask intelligent follow-ups, and have the agent synthesize the formal artifact - 'just dump your ideas, I'll help structure your thinking'.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "conversational follow-up patterns",
       "id": "saga_conversational_followups"
     },
@@ -459742,7 +459850,7 @@
       "author": null,
       "contributor": null,
       "rationale": "A listening table keyed by what the user just said - users/customers, business value, a named feature, competitors, emotions, vagueness, feature dumping - each with its own probe set. Questions are further tuned by product type, project stakes and whether the working relationship is collaborative or autonomous. Red flags ('make it like X', feature shopping, premature specification, 'everything is most important') each get a scripted redirect.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "signal-based follow-up patterns",
       "id": "saga_conversational_followups_signal_patterns"
     },
@@ -459756,7 +459864,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Before documenting anything, synthesize the conversation into 2-3 sentences, present it as 'what I'm hearing is...', wait for confirmation and adjust on correction. Exploration is declared complete once concept, value, users and unique angle can all be answered - roughly 5-10 minutes; over-exploring is an explicit failure mode.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "mandatory reflection protocol",
       "id": "saga_conversational_followups_reflection_protocol"
     },
@@ -459770,7 +459878,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Understanding is built together through natural conversation, not interrogation. Sets Saga's tone as a professional, direct colleague - friendly but focused, empathetic but efficient - and bans technical processing language ('Acknowledging:', 'Summarizing:') in favour of natural phrasing. Adapts to the excited founder, uncertain consultant, overwhelmed manager and detail-oriented analyst.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "saga's discovery conversation guide",
       "id": "saga_discovery_conversation"
     },
@@ -459784,7 +459892,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Solutions are only explored after understanding is confirmed, so the agent solves the real problem rather than its own interpretation of it. Reflection must be in the agent's own words - verbatim parroting fails the quality test because it does not demonstrate comprehension.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "the listening pattern (listen, reflect, confirm, explore)",
       "id": "saga_discovery_conversation_listening_pattern"
     },
@@ -459798,7 +459906,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Before the first question of any new step, review what prior steps already captured (design log plus previous step outputs), reference it explicitly, and ask only for genuinely new information - re-asking is the fastest way to destroy the sense of a competent partner.",
-      "community": 629,
+      "community": 2682,
       "norm_label": "cross-step context awareness",
       "id": "saga_discovery_conversation_cross_step_context"
     },
@@ -459840,7 +459948,7 @@
       "author": null,
       "contributor": null,
       "rationale": "60-90 minutes, agent-facilitated, human in the loop. Recommended for sparse briefs, beginners, and new domains - and it is the escape hatch when autonomous generation cannot reach the quality threshold.",
-      "community": 4,
+      "community": 2622,
       "norm_label": "workshop mode",
       "id": "saga_dream_up_approach_workshop_mode"
     },
@@ -460203,7 +460311,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Every scenario declares a starting and target awareness stage (e.g. Problem Aware -> Product Aware), so a scenario has a measurable job rather than merely 'showing the feature'.",
-      "community": 2289,
+      "community": 6,
       "norm_label": "customer awareness progression",
       "id": "saga_trigger_mapping_customer_awareness"
     },
@@ -463637,7 +463745,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 91,
       "norm_label": "cover / harness engineering & production governance",
       "id": "session_4_s4_slide_cover"
     },
@@ -463650,7 +463758,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 91,
       "norm_label": "intro / where we left off",
       "id": "session_4_s4_slide_intro_where_we_left_off"
     },
@@ -463780,7 +463888,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 2586,
       "norm_label": "hooks / userpromptsubmit",
       "id": "session_4_s4_slide_hooks_userpromptsubmit"
     },
@@ -463793,7 +463901,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 48,
       "norm_label": "hooks / stop & stopfailure",
       "id": "session_4_s4_slide_hooks_stop_stopfailure"
     },
@@ -463806,7 +463914,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 48,
       "norm_label": "hooks / pretooluse \u2014 the most important hook",
       "id": "session_4_s4_slide_hooks_pretooluse"
     },
@@ -463832,7 +463940,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 85,
+      "community": 56,
       "norm_label": "hooks / subagentstop & notification",
       "id": "session_4_s4_slide_hooks_subagentstop_notification"
     },
@@ -463858,7 +463966,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 84,
+      "community": 2586,
       "norm_label": "hooks / inputs & outputs \u2014 the contract",
       "id": "session_4_s4_slide_hooks_inputs_outputs_contract"
     },
@@ -463871,7 +463979,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 84,
+      "community": 2586,
       "norm_label": "hooks / common patterns",
       "id": "session_4_s4_slide_hooks_common_patterns"
     },
@@ -464040,7 +464148,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "cost / cost mechanics \u2014 per token",
       "id": "session_4_s4_slide_cost_mechanics_per_token"
     },
@@ -464066,7 +464174,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "cost / multi-model strategy",
       "id": "session_4_s4_slide_cost_multi_model_strategy"
     },
@@ -464118,7 +464226,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 2586,
       "norm_label": "wrap-up / today's key takeaways",
       "id": "session_4_s4_slide_wrap_up_key_takeaways"
     },
@@ -464131,7 +464239,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 2586,
       "norm_label": "wrap-up / homework \u2014 due before session 5",
       "id": "session_4_s4_slide_wrap_up_homework"
     },
@@ -464158,7 +464266,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Borrowed from rock climbing: a harness does not prevent movement, it prevents fatal movement. Without one you climb timidly or you fall \u2014 the harness is what makes Auto Mode (unsupervised autonomy) possible. Components: hooks, tests, types, linters, permissions, audit logs.",
-      "community": 41,
+      "community": 91,
       "norm_label": "safety harness (agent constraint set)",
       "id": "session_4_s4_harness"
     },
@@ -464318,7 +464426,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 2586,
       "norm_label": "userpromptsubmit hook event",
       "id": "session_4_s4_userpromptsubmit"
     },
@@ -464331,7 +464439,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 2586,
       "norm_label": "secret-leak detection (block a leaked key before it reaches the model)",
       "id": "session_4_s4_secret_leak_detection"
     },
@@ -464344,7 +464452,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 48,
       "norm_label": "stop hook event",
       "id": "session_4_s4_stop_hook"
     },
@@ -464357,7 +464465,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 48,
       "norm_label": "stopfailure hook event (api error, error_type)",
       "id": "session_4_s4_stopfailure"
     },
@@ -464370,7 +464478,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 48,
       "norm_label": "stop_hook_active flag (8-block loop guard)",
       "id": "session_4_s4_stop_hook_active"
     },
@@ -464383,7 +464491,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 2586,
       "norm_label": "pretooluse hook event (the only pre-execution blocker)",
       "id": "session_4_s4_pretooluse"
     },
@@ -464422,7 +464530,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 85,
+      "community": 56,
       "norm_label": "subagentstop hook event (task tool subagents)",
       "id": "session_4_s4_subagentstop"
     },
@@ -464435,7 +464543,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 85,
+      "community": 56,
       "norm_label": "notification hook event (slack \u00b7 desktop \u00b7 pager)",
       "id": "session_4_s4_notification_hook"
     },
@@ -464474,7 +464582,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 84,
+      "community": 2586,
       "norm_label": "hook input contract \u2014 json on stdin (session_id \u00b7 cwd \u00b7 hook_event_name \u00b7 permission_mode \u00b7 tool_name \u00b7 tool_input \u00b7 prompt \u00b7 tool_response \u00b7 transcript_path)",
       "id": "session_4_s4_hook_stdin_json_contract"
     },
@@ -464487,7 +464595,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 56,
+      "community": 2586,
       "norm_label": "hook output contract \u2014 exit 0 allow / exit 2 block / other non-zero non-blocking",
       "id": "session_4_s4_hook_exit_code_contract"
     },
@@ -464500,7 +464608,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 84,
+      "community": 2586,
       "norm_label": "hookspecificoutput.permissiondecision (allow | deny | ask | defer)",
       "id": "session_4_s4_hookspecificoutput_permissiondecision"
     },
@@ -464539,7 +464647,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 84,
+      "community": 2586,
       "norm_label": "hook patterns (allowlist \u00b7 audit \u00b7 validation \u00b7 transform \u00b7 notification, layered)",
       "id": "session_4_s4_hook_patterns"
     },
@@ -464854,7 +464962,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "claude haiku 4.5 ($1/$5 per m \u2014 search & subagent fan-out)",
       "id": "session_4_s4_model_haiku_45"
     },
@@ -464867,7 +464975,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "claude sonnet 5 ($3/$15 per m; $2/$10 introductory through aug 31 2026 \u2014 daily implementation)",
       "id": "session_4_s4_model_sonnet_5"
     },
@@ -464880,7 +464988,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "claude opus 4.8 ($5/$25 per m \u2014 planning, hard synthesis, security review)",
       "id": "session_4_s4_model_opus_48"
     },
@@ -464893,7 +465001,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "claude fable 5 ($10/$50 per m \u2014 long-horizon autonomous runs)",
       "id": "session_4_s4_model_fable_5"
     },
@@ -464959,7 +465067,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 48,
+      "community": 2784,
       "norm_label": "multi-model strategy (/model per sub-task; per-subagent models)",
       "id": "session_4_s4_multi_model_strategy"
     },
@@ -465024,7 +465132,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 41,
+      "community": 91,
       "norm_label": "level 6 \u2014 letting the agent run (maturity level)",
       "id": "session_4_s4_level_6"
     },
@@ -466764,7 +466872,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The deck's organizing thesis, stated as the pivot from Session 1: Session 1 was about MANAGING context (install Claude Code, author a first CLAUDE.md, Plan Mode as discipline for non-trivial change, context engineering as the highest-leverage skill, Graphify as persistent structural memory). Session 2 is about PRODUCING the high-quality input that the context layer amplifies \u2014 a spec, driven by a team of agents. Attendees bring their CLAUDE.md files because the session extends them.",
-      "community": 10,
+      "community": 69,
       "norm_label": "spec-driven dev / where we left off \u2192 today's pivot",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_recap"
     },
@@ -466777,7 +466885,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "spec-driven dev / today's agenda",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_agenda"
     },
@@ -466790,7 +466898,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "spec-driven dev / vibe coding & why it breaks at scale",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_vibe_coding"
     },
@@ -466803,7 +466911,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "spec-driven dev / the spec is the artifact",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_spec_is_artifact"
     },
@@ -466868,7 +466976,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad / a team of specialist agents in your repo",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_bmad_intro"
     },
@@ -466881,7 +466989,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad / why it differs from plain spec-driven",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_bmad_differs"
     },
@@ -466894,7 +467002,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad / installation",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_bmad_install"
     },
@@ -466907,7 +467015,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad / the module map",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_module_map"
     },
@@ -467063,7 +467171,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "planning / document sharding",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_sharding"
     },
@@ -467193,7 +467301,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "implementation / story file anatomy (1-1-*.md)",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_story_anatomy"
     },
@@ -467375,7 +467483,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "compounding / bmad makes the loop first-class",
       "id": "session_2_ravtech_session2_specdriven_compounding_slide_bmad_compounds"
     },
@@ -467428,7 +467536,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Prompting an agent on gut feel with no explicit requirements. Fine for prototypes, breaks at scale via five failure modes: drift (each session re-interprets the goal), hallucination (unspecified details filled with plausible-but-wrong code), regenerate-from-scratch (the only fix is to re-prompt and hope), onboarding cost (no source of truth), and lost context (the *why* of decisions gets compacted away). The agent fills every gap with ITS defaults, not yours.",
-      "community": 10,
+      "community": 69,
       "norm_label": "vibe coding",
       "id": "session_2_ravtech_session2_specdriven_compounding_vibe_coding"
     },
@@ -467442,7 +467550,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Two dominant paradigms: document-first (GitHub Spec Kit, OpenSpec) and persona-first (BMAD). The deck anchors on BMAD as the most complete and free-forever option.",
-      "community": 10,
+      "community": 69,
       "norm_label": "spec-driven development (sdd)",
       "id": "session_2_ravtech_session2_specdriven_compounding_spec_driven_development"
     },
@@ -467456,7 +467564,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Traditional: source code \u2192 compiler \u2192 binary. Spec-driven: spec \u2192 AI agent \u2192 source code \u2192 binary. Therefore the spec is the source of truth (version-controlled, reviewed, evolved \u2014 the thing you protect) and code is the build output: when the spec is good, regeneration is cheap and code becomes disposable.",
-      "community": 10,
+      "community": 69,
       "norm_label": "the spec is the artifact",
       "id": "session_2_ravtech_session2_specdriven_compounding_spec_is_the_artifact"
     },
@@ -467564,7 +467672,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Installs a team of persona-driven agents PLUS structured workflows that emit documents feeding the next step (brief \u2192 PRD \u2192 architecture \u2192 stories \u2192 implementation). Three defining traits: persona-first (specialists, not one generalist), docs as the spine (each artifact is the next agent's context), and OSS free forever (bmad-method@6.9.0, built for Claude Code, also Cursor/Codex/Gemini).",
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad method (breakthrough method for agile ai-driven development)",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmad_method"
     },
@@ -467578,7 +467686,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Version deltas the deck insists on: v6 installs into _bmad/, NOT v4's .bmad-core/; v6 has four phases (Analysis \u00b7 Planning \u00b7 Solutioning \u00b7 Implementation); v6 folded v4's separate Scrum Master and QA agents into Amelia; v4's QA agent Quinn was succeeded by Murat in the dedicated TEA module; v4 'expansion packs' are now 'modules'. If a tutorial doesn't show _bmad/ and the four phases, it describes the old model.",
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad v6 (the bmad core generation)",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmad_v6"
     },
@@ -467592,7 +467700,7 @@
       "author": null,
       "contributor": null,
       "rationale": "One command handles first install, upgrade, channel switch and CI. Interactive prompts: install dir \u2192 modules \u2192 stable/prerelease \u2192 IDE \u2192 per-module config. Non-interactive: --yes --modules bmm,bmb,cis --tools claude-code. --modules is the full set to keep (not a delta); core is always added; @next installs the newest prerelease. Creates _bmad/ with _config/manifest.yaml, config.toml (team scope), config.user.toml (user scope) and agents as portable Skills.",
-      "community": 69,
+      "community": 10,
       "norm_label": "npx bmad-method install",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmad_install"
     },
@@ -467606,7 +467714,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Generic engine always installed: workflow runtime, agent loader, config and sharding, Party Mode. Everything else is a swappable module opted into at install \u2014 the basis of BMAD's module architecture.",
-      "community": 69,
+      "community": 10,
       "norm_label": "bmad core (the engine)",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmad_core"
     },
@@ -467620,7 +467728,7 @@
       "author": null,
       "contributor": null,
       "rationale": "A generic BMad Core engine hosts swappable modules, so software dev (BMM) is just one \u2014 game dev, creative writing and more run on the same engine. The BMB builder authors your own agents, workflows and modules on top of core, and each one stacks on the installed base. This is what makes BMAD's modules the compounding substrate.",
-      "community": 69,
+      "community": 10,
       "norm_label": "module architecture & extensibility",
       "id": "session_2_ravtech_session2_specdriven_compounding_module_architecture"
     },
@@ -467647,7 +467755,7 @@
       "author": null,
       "contributor": null,
       "rationale": "create-agent / create-workflow / create-module turn a rough idea into a reusable agent skill; each one stacks on the installed base.",
-      "community": 69,
+      "community": 10,
       "norm_label": "bmb \u2014 bmad builder module",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmb_module"
     },
@@ -467660,7 +467768,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "cis \u2014 creative intelligence suite module",
       "id": "session_2_ravtech_session2_specdriven_compounding_cis_module"
     },
@@ -467687,7 +467795,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 69,
+      "community": 10,
       "norm_label": "gds \u2014 game dev studio module",
       "id": "session_2_ravtech_session2_specdriven_compounding_gds_module"
     },
@@ -467728,7 +467836,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Re-skin an agent's persona, name and language across base \u2192 team \u2192 user layers WITHOUT forking the module.",
-      "community": 69,
+      "community": 10,
       "norm_label": "customize.toml layering",
       "id": "session_2_ravtech_session2_specdriven_compounding_customize_toml"
     },
@@ -467952,7 +468060,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Install (_bmad/) \u2192 Analysis (brief.md) \u2192 Planning (prd.md) \u2192 Solutioning (architecture + epics) \u2192 Implementation (stories \u2192 code) \u2192 Ship (gate). Each stop's artifact becomes the next agent's context. Greenfield starts at Analysis; brownfield runs bmad-document-project first.",
-      "community": 69,
+      "community": 10,
       "norm_label": "the bmad end-to-end pipeline",
       "id": "session_2_ravtech_session2_specdriven_compounding_four_phase_pipeline"
     },
@@ -467980,7 +468088,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Every BMAD phase shards and curates docs so each agent gets a complete, focused window. Story files are self-contained \u2014 the dev agent opens one file and has everything it needs, nothing more \u2014 instead of one giant monolithic spec.",
-      "community": 10,
+      "community": 69,
       "norm_label": "progressive context engineering",
       "id": "session_2_ravtech_session2_specdriven_compounding_progressive_context_engineering"
     },
@@ -467994,7 +468102,7 @@
       "author": null,
       "contributor": null,
       "rationale": "A large PRD won't fit one focused context window, so sharding splits it into an index plus sections (prd/index.md, requirements.md, epic-1.md, epic-2.md, nfrs.md) and each later agent loads only the slice it needs. In v6 workflows auto-discover whole-or-sharded via a 'dual discovery' check; the older explicit bmad-shard-doc command is deprecated.",
-      "community": 10,
+      "community": 69,
       "norm_label": "document sharding",
       "id": "session_2_ravtech_session2_specdriven_compounding_document_sharding"
     },
@@ -468529,7 +468637,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 69,
       "norm_label": "bmad-shard-doc (deprecated in v6)",
       "id": "session_2_ravtech_session2_specdriven_compounding_wf_shard_doc"
     },
@@ -468777,7 +468885,7 @@
       "author": null,
       "contributor": null,
       "rationale": "A habit tracker (React + Vite in web/, Node + Express JSON API in api/, SQLite via better-sqlite3) whose flagship feature is streaks. Carried through every BMAD phase in the deck so every worked output on the slides is real, not illustrative. Architecture decisions include AD-1 fixed stack and monorepo fence, AD-3 deterministic streak signature computeStreak(completionDates, timezone, now), AD-5 completions are immutable date facts (habit_id, local_date), AD-13 TypeScript strict.",
-      "community": 10,
+      "community": 69,
       "norm_label": "bmad-habit-demo \u2014 the running greenfield example",
       "id": "session_2_ravtech_session2_specdriven_compounding_bmad_habit_demo"
     },
@@ -468791,7 +468899,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Day boundaries computed in the user's IANA timezone; completing a habit twice in one day counts once; streak states Not Started / At Risk / Broken; if a day is missed the system shall never repair, adjust or partially credit the streak (FR-16, EARS unwanted-behavior). NFR-5 determinism: a pure function with an injectable clock.",
-      "community": 10,
+      "community": 69,
       "norm_label": "streaks \u2014 the flagship feature",
       "id": "session_2_ravtech_session2_specdriven_compounding_streaks_feature"
     },
@@ -469151,7 +469259,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Tag: Core Practice - Level 5a. Theory: what MCP is (architecture, philosophy, LSP as the inspiration); the big shift from thinking to acting; server transports stdio / HTTP / SSE and when to use each; configuration in settings.json and claude.json; the popular 2026 servers; the /mcp command (list, add, remove, debug); OAuth flows and credential handling; security considerations (tool permissions, audit logs, network restrictions, scoping); and a quick tour of writing a custom MCP server. Demo: a multi-tool task chaining GitHub -> code read -> proposed fix -> PR -> Slack notification.",
-      "community": 2586,
+      "community": 70,
       "norm_label": "session 5 \u2014 mcp (model context protocol): connecting to the real world",
       "id": "syllabus_syl10_session_5_mcp"
     },
@@ -469501,7 +469609,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Presented with LSP as its design inspiration: one protocol so every tool does not need a bespoke integration. Servers come in stdio, HTTP and SSE flavours, are configured in settings.json / claude.json, and are managed with /mcp (list, add, remove, debug). This is the level-5 turn from thinking to acting.",
-      "community": 2586,
+      "community": 70,
       "norm_label": "mcp \u2014 model context protocol",
       "id": "syllabus_syl10_mcp"
     },
@@ -469515,7 +469623,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The catalogue taught: GitHub (PRs, issues, file content, repo metadata), Slack (messages, threads, canvas, reactions), Postgres / Snowflake / BigQuery (direct DB queries), Playwright (browser automation, E2E), Sentry (error tracking, source-map mapping) and AWS / GCP / Vertex AI. Capstone step 5 wires the subset a given feature needs.",
-      "community": 2586,
+      "community": 70,
       "norm_label": "popular mcp servers (2026)",
       "id": "syllabus_syl10_popular_mcp_servers"
     },
@@ -469529,7 +469637,7 @@
       "author": null,
       "contributor": null,
       "rationale": "OAuth flows and secure credential handling, plus tool permissions, audit logs, network restrictions and scoping. Understanding this model is an explicit session-5 learning outcome, because an MCP-connected agent can act on production systems.",
-      "community": 2586,
+      "community": 70,
       "norm_label": "mcp security model (permissions, oauth, audit, scoping)",
       "id": "syllabus_syl10_mcp_security"
     },
@@ -469543,7 +469651,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Covered as a quick tour at the end of session 5 \u2014 enough to know the option exists when no off-the-shelf server fits the stack.",
-      "community": 2586,
+      "community": 70,
       "norm_label": "writing a custom mcp server",
       "id": "syllabus_syl10_custom_mcp_server"
     },
@@ -469977,7 +470085,7 @@
       "author": null,
       "contributor": null,
       "rationale": "The four named failure modes of an agentic practice: an 'open agent' running without a harness; MCP pollution (too many servers crowding the window); missing codification (lessons never becoming rules); and neglecting human-in-the-loop. Each is the negative image of one of the course's levels.",
-      "community": 57,
+      "community": 70,
       "norm_label": "agentic anti-patterns",
       "id": "syllabus_syl10_anti_patterns"
     },
@@ -478122,9 +478230,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "projects_demo_project_claude_settings_json",
-      "target": "claude_settings_mcpservers",
-      "confidence_score": 1.0
+      "target": "claude_settings_mcpservers"
     },
     {
       "relation": "contains",
@@ -478222,9 +478330,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_mcpservers",
-      "target": "claude_settings_mcpservers_context7",
-      "confidence_score": 1.0
+      "target": "claude_settings_mcpservers_context7"
     },
     {
       "relation": "contains",
@@ -478232,9 +478340,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_mcpservers_context7",
-      "target": "claude_settings_context7_type",
-      "confidence_score": 1.0
+      "target": "claude_settings_context7_type"
     },
     {
       "relation": "contains",
@@ -478242,9 +478350,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_mcpservers_context7",
-      "target": "claude_settings_context7_url",
-      "confidence_score": 1.0
+      "target": "claude_settings_context7_url"
     },
     {
       "relation": "contains",
@@ -478252,9 +478360,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L25",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_mcpservers_context7",
-      "target": "claude_settings_context7_headers",
-      "confidence_score": 1.0
+      "target": "claude_settings_context7_headers"
     },
     {
       "relation": "contains",
@@ -478262,9 +478370,9 @@
       "source_file": "projects/demo-project/.claude/settings.json",
       "source_location": "L26",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_context7_headers",
-      "target": "claude_settings_headers_context7_api_key",
-      "confidence_score": 1.0
+      "target": "claude_settings_headers_context7_api_key"
     },
     {
       "relation": "contains",
@@ -502125,6 +502233,136 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_out_of_the_chair_slide_5",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_6_9",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_10_11",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L102",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_goal_vs_loop_slide_12",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_headless_mode_slide_13",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_safety_in_background_operations_slide_14",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L166",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_github_actions_slides_15_17",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L187",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_external_triggers_multi_model_ci_slides_18_19_narration_only",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L199",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_dynamic_workflows_slides_20_30",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L253",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_workflow_vs_goal_vs_agent_team_slide_28",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L260",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_agent_teams_slides_31_40",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L326",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_adoption_roi_slides_42_44_narration_only",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L336",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
+      "target": "demo_project_session5_walkthrough_slide_corrections"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
       "source_location": "L37",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -502245,21 +502483,41 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
-      "source_location": "L336",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "demo_project_session5_walkthrough_session5_walkthrough_md_session_5_live_runbook",
-      "target": "demo_project_session5_walkthrough_slide_corrections"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
       "source_location": "L25",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "demo_project_session5_walkthrough_setup_once",
       "target": "demo_project_session5_walkthrough_codeblock_1"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L51",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_6_9",
+      "target": "demo_project_session5_walkthrough_codeblock_2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_6_9",
+      "target": "demo_project_session5_walkthrough_codeblock_3",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_goal_set_it_and_forget_it_slides_6_9",
+      "target": "demo_project_session5_walkthrough_codeblock_4",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -502295,6 +502553,36 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L81",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_10_11",
+      "target": "demo_project_session5_walkthrough_codeblock_5",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L85",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_10_11",
+      "target": "demo_project_session5_walkthrough_codeblock_6",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L89",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_loop_ongoing_monitoring_slides_10_11",
+      "target": "demo_project_session5_walkthrough_codeblock_7",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
       "source_location": "L79",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -502325,6 +502613,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L116",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_headless_mode_slide_13",
+      "target": "demo_project_session5_walkthrough_codeblock_8",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L134",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_headless_mode_slide_13",
+      "target": "demo_project_session5_walkthrough_codeblock_9",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
       "source_location": "L114",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -502345,6 +502653,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L221",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_dynamic_workflows_slides_20_30",
+      "target": "demo_project_session5_walkthrough_codeblock_10",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L226",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_dynamic_workflows_slides_20_30",
+      "target": "demo_project_session5_walkthrough_codeblock_11",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
       "source_location": "L219",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -502360,6 +502688,26 @@
       "confidence_score": 1.0,
       "source": "demo_project_session5_walkthrough_dynamic_workflows_slides_19_28",
       "target": "demo_project_session5_walkthrough_codeblock_11"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L283",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_agent_teams_slides_31_40",
+      "target": "demo_project_session5_walkthrough_codeblock_12",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "projects/demo-project/SESSION5-WALKTHROUGH.md",
+      "source_location": "L301",
+      "weight": 1.0,
+      "source": "demo_project_session5_walkthrough_agent_teams_slides_31_40",
+      "target": "demo_project_session5_walkthrough_codeblock_13",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -1000587,5 +1000935,5 @@
       "source_file": "course/session-3/RavTech-Session3-Summary.pdf"
     }
   ],
-  "built_at_commit": "a5ca443ff8b0c5ed7f1ec77a3236c2b3b990ba13"
+  "built_at_commit": "4c683b3e3fc1a0be94a60bd4e0064a84bb195738"
 }
