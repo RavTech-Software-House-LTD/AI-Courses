@@ -1,16 +1,16 @@
-# Graph Report - AI-Courses  (2026-07-26)
+# Graph Report - AI-Courses  (2026-07-27)
 
 ## Corpus Check
-- 2414 files · ~3,007,706 words
+- 2414 files · ~3,014,121 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 51745 nodes · 52331 edges · 2897 communities (2815 shown, 82 thin omitted)
+- 51751 nodes · 52337 edges · 2893 communities (2811 shown, 82 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 578 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `59abb80e`
+- Built from commit: `a5ca443f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2691,7 +2691,6 @@
 - [[_COMMUNITY_Community 2679|Community 2679]]
 - [[_COMMUNITY_Community 2680|Community 2680]]
 - [[_COMMUNITY_Community 2681|Community 2681]]
-- [[_COMMUNITY_Community 2682|Community 2682]]
 - [[_COMMUNITY_Community 2683|Community 2683]]
 - [[_COMMUNITY_Community 2684|Community 2684]]
 - [[_COMMUNITY_Community 2685|Community 2685]]
@@ -2749,7 +2748,6 @@
 - [[_COMMUNITY_Community 2737|Community 2737]]
 - [[_COMMUNITY_Community 2738|Community 2738]]
 - [[_COMMUNITY_Community 2739|Community 2739]]
-- [[_COMMUNITY_Community 2740|Community 2740]]
 - [[_COMMUNITY_Community 2741|Community 2741]]
 - [[_COMMUNITY_Community 2742|Community 2742]]
 - [[_COMMUNITY_Community 2743|Community 2743]]
@@ -2768,7 +2766,6 @@
 - [[_COMMUNITY_Community 2756|Community 2756]]
 - [[_COMMUNITY_Community 2757|Community 2757]]
 - [[_COMMUNITY_Community 2758|Community 2758]]
-- [[_COMMUNITY_Community 2759|Community 2759]]
 - [[_COMMUNITY_Community 2760|Community 2760]]
 - [[_COMMUNITY_Community 2761|Community 2761]]
 - [[_COMMUNITY_Community 2762|Community 2762]]
@@ -2843,7 +2840,6 @@
 - [[_COMMUNITY_Community 2831|Community 2831]]
 - [[_COMMUNITY_Community 2832|Community 2832]]
 - [[_COMMUNITY_Community 2833|Community 2833]]
-- [[_COMMUNITY_Community 2834|Community 2834]]
 - [[_COMMUNITY_Community 2835|Community 2835]]
 - [[_COMMUNITY_Community 2836|Community 2836]]
 - [[_COMMUNITY_Community 2837|Community 2837]]
@@ -2960,15 +2956,15 @@
 - **MCP transports (stdio, streamable HTTP, SSE, WebSocket)** — session_3_ravtech_session3_summary_stdio_transport, session_3_ravtech_session3_summary_streamable_http_transport, session_3_ravtech_session3_summary_sse_transport, session_3_ravtech_session3_summary_websocket_transport, session_3_ravtech_session3_summary_mcp [EXTRACTED 1.00]
 - **Decision ladder: rule → slash command → skill → plugin → MCP server** — session_3_ravtech_session3_summary_rules, session_3_ravtech_session3_summary_slash_commands, session_3_ravtech_session3_summary_skills, session_3_ravtech_session3_summary_plugins, session_3_ravtech_session3_summary_mcp, session_3_ravtech_session3_summary_decision_framework [EXTRACTED 1.00]
 
-## Communities (2897 total, 82 thin omitted)
+## Communities (2893 total, 82 thin omitted)
 
 ### Community 0 - "Agentic Engineering Curriculum Spine"
 Cohesion: 0.06
 Nodes (84): Agent coordination mechanisms (shared filesystem, TASKS.md, file locks, inter-agent messaging), The agent's responsibility contract, Agent Teams (CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS), Agentic Engineering, Auto Mode, Autonomous Agent Teams (Level 8), awesome-claude-code (curated list), Background-agent safety and cost controls (+76 more)
 
 ### Community 1 - "Habit Demo Run & Streak Domain"
-Cohesion: 0.10
-Nodes (40): App.test.tsx — web scaffold smoke test, test-design-epic-1.md (P0 scenarios, risk register R1-R5), 1.1-API-003 — near-midnight race (clock 00:00:01, yesterday-dated POST accepted), 1.1-API-007 — travel test: NYC-dated check-in read with Asia/Tokyo, 1.1-API-010 — clock read exactly once per request (tick counter), 1.1-API-011 — midnight materializes on read (active → at-risk → broken), 1.1-UNIT-006 — 23:59 + 00:01 are two consecutive calendar days, 1.1-UNIT-016 — determinism pin (identical inputs, identical result) (+32 more)
+Cohesion: 0.09
+Nodes (43): Advisory 2: NFR-1 recompute-latency threshold unquantified, Advisory 3: test design status Draft / unapproved, Readiness verdict: READY with 3 advisory (non-blocking) items, App.test.tsx — web scaffold smoke test, test-design-epic-1.md (P0 scenarios, risk register R1-R5), 1.1-API-003 — near-midnight race (clock 00:00:01, yesterday-dated POST accepted), 1.1-API-007 — travel test: NYC-dated check-in read with Asia/Tokyo, 1.1-API-010 — clock read exactly once per request (tick counter) (+35 more)
 
 ### Community 2 - "Deck Authoring Rules (Bilingual/RTL)"
 Cohesion: 0.18
@@ -3003,8 +2999,8 @@ Cohesion: 0.09
 Nodes (41): add-billing-endpoint skill, agentnet-marketplace (demo plugin marketplace), Altitude decision framework (rule → command → skill → plugin → MCP), billing-audit skill, billing-db — generic sqlite MCP server, bmad-autopilot plugin, Capability decision framework (rule → command → skill → plugin → MCP), Plugins (agent extension packs) (+33 more)
 
 ### Community 10 - "BMAD Modules & Install"
-Cohesion: 0.11
-Nodes (39): AWS Kiro, BMad Core (the engine), npx bmad-method install, BMAD Method (Breakthrough Method for Agile AI-Driven Development), BMAD v6 (the BMad Core generation), BMB — BMad Builder module, CIS — Creative Intelligence Suite module, CODIFY — the critical step (+31 more)
+Cohesion: 0.10
+Nodes (38): AWS Kiro, bmad-habit-demo — the running greenfield example, CODIFY — the critical step, Compounding engineering, Session 2 Deck — Spec-Driven & Compounding Engineering, Document sharding, Mavin et al., "Easy Approach to Requirements Syntax", GitHub Spec Kit (+30 more)
 
 ### Community 11 - "BMAD Autopilot Plugin"
 Cohesion: 0.29
@@ -3031,8 +3027,8 @@ Cohesion: 0.10
 Nodes (28): CATEGORY / TOKENS / USAGE breakdown table, Claude Code, CLAUDE.md, Context Ceiling, Context Engineering, Context usage panel (dark modal overlay), Context Window, CUSTOM AGENTS /agents drill-down (kubernetes-architect 195, hybrid-cloud-architect 188, security-auditor 177/175, cloud-architect 170) (+20 more)
 
 ### Community 17 - "Habit PRD Requirements"
-Cohesion: 0.07
-Nodes (43): epics.md — 1 epic, 4 stories, Advisory 2: NFR-1 recompute-latency threshold unquantified, Advisory 1: Story 1.1 oversized (11 ACs, ~60% of test effort), Advisory 3: test design status Draft / unapproved, API-only-FR trap check (no server-side FR stranded without a UI story), FR/NFR coverage matrix (23/23 FRs, 5/5 NFRs, 0 orphans), Single-epic structure rationale (Epic 1 only), Readiness verdict: READY with 3 advisory (non-blocking) items (+35 more)
+Cohesion: 0.08
+Nodes (36): Advisory 1: Story 1.1 oversized (11 ACs, ~60% of test effort), API shape: GET /habits, POST /habits/:id/checkins, DELETE /habits/:id/checkins/:date, Design At Risk first (not as a variant of Active), 20-case edge-case test matrix (mapped to FR IDs), Deliberate cuts & extension points (no-migration architecture bet), Motivation & psychology stance (loss aversion, Wordle lesson, private streaks), computeStreak pure function f(completionDates, ianaTz, now) -> {state, length}, Completions UNIQUE(habit_id, local_date) + INSERT OR IGNORE (+28 more)
 
 ### Community 18 - "Subagents & File Ownership"
 Cohesion: 0.14
@@ -3044,7 +3040,7 @@ Nodes (28): agent(prompt, opts) primitive, Branches, loops and retries as plain 
 
 ### Community 20 - "Habit UX Design Spec"
 Cohesion: 0.08
-Nodes (55): 13-workflow BMAD greenfield run (headless claude -p), Product Brief Technical Addendum: bmad-habit-demo, Product brief — bmad-habit-demo, Implementation readiness report — READY, PRD addendum (~20 edge-case matrix), PRD Memlog: decision log for the PRD workflow run, PRD — bmad-habit-demo (23 EARS-tagged FRs), EARS notation (Easy Approach to Requirements Syntax) (+47 more)
+Nodes (59): 13-workflow BMAD greenfield run (headless claude -p), Product Brief Technical Addendum: bmad-habit-demo, Product brief — bmad-habit-demo, epics.md — 1 epic, 4 stories, Implementation readiness report — READY, API-only-FR trap check (no server-side FR stranded without a UI story), FR/NFR coverage matrix (23/23 FRs, 5/5 NFRs, 0 orphans), Single-epic structure rationale (Epic 1 only) (+51 more)
 
 ### Community 21 - "Gate Decision Schema"
 Cohesion: 0.07
@@ -3059,8 +3055,8 @@ Cohesion: 0.21
 Nodes (26): Agent definition file (.claude/agents/*.md), Agent team risks (over-coordination, churn, conflicts, infinite loops), Agent Teams, Agent Teams / Agent team architecture, Agent Teams / Agent team setup, Agent Teams / Case study — competing hypotheses, Agent Teams / Coordination mechanisms, Agent Teams / Fresh context, two environments (+18 more)
 
 ### Community 24 - "Demo settings.json Keys"
-Cohesion: 0.08
-Nodes (24): source, effortLevel, enableAllProjectMcpServers, enabledPlugins, bmad-autopilot@agentnet-marketplace, env, CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS, DEMO_BILLING_ENV (+16 more)
+Cohesion: 0.06
+Nodes (30): source, headers, type, url, effortLevel, enableAllProjectMcpServers, enabledPlugins, bmad-autopilot@agentnet-marketplace (+22 more)
 
 ### Community 25 - "Context Categories Breakdown"
 Cohesion: 0.12
@@ -3071,16 +3067,16 @@ Cohesion: 0.10
 Nodes (21): api workspace package manifest (Express 5 / better-sqlite3 / vitest), defaultDbPath, initDb(), Injected clock discipline (read exactly once per request), createApp(), Terminal error middleware + 404 catch-all, { app }, { app, db } (+13 more)
 
 ### Community 27 - "Session 1 Context Practices"
-Cohesion: 0.21
-Nodes (17): Pick the cheapest mechanism that still guarantees the instruction is present, Context ceiling, Context engineering, Context Map (companion page), Context window, Custom agents (.claude/agents/), Custom slash commands (.claude/commands/), Push as much context as possible into the on-demand column (+9 more)
+Cohesion: 0.27
+Nodes (12): Pick the cheapest mechanism that still guarantees the instruction is present, /context, Context ceiling, Context engineering, Context window, Push as much context as possible into the on-demand column, Plan Mode, Context Ceiling / The core problem (+4 more)
 
 ### Community 28 - "Plugin Marketplaces & Adoption"
 Cohesion: 0.16
 Nodes (25): agentnet-marketplace, /autopilot-status, bmad-autopilot plugin, BMAD-METHOD, claude plugin CLI (validate · marketplace add · install), Decision Framework / Anti-patterns in plugin adoption, Internal team plugin (shared baseline), Plugin marketplace (+17 more)
 
 ### Community 29 - "Claude Code CLI Basics"
-Cohesion: 0.24
-Nodes (16): Alternative agentic CLIs (Cursor · Aider · Codex CLI · Gemini CLI), Claude Code, claude doctor, Claude model lineup (Opus · Sonnet · Haiku · Fable), /model, /resume, JetBrains plugin, Plan Mode (+8 more)
+Cohesion: 0.19
+Nodes (21): Alternative agentic CLIs (Cursor · Aider · Codex CLI · Gemini CLI), Claude Code, claude doctor, Claude model lineup (Opus · Sonnet · Haiku · Fable), /agents, /config, /help, /model (+13 more)
 
 ### Community 30 - "/goal and /loop Commands"
 Cohesion: 0.23
@@ -3235,12 +3231,12 @@ Cohesion: 0.14
 Nodes (13): cwd, hook_event_name, permission_mode, session_id, tool_input, file_path, new_string, old_string (+5 more)
 
 ### Community 68 - "What Is An Agent"
-Cohesion: 0.23
-Nodes (16): The agent loop (reason → act → observe), Agentic engineering, BMAD-METHOD, Anthropic — Building Effective Agents, code.claude.com/docs, Codification loop (observe → diagnose → write a rule → verify), Compounding engineering, Session 1 — Foundations: Prompts, Claude Code & Context (deck) (+8 more)
+Cohesion: 0.20
+Nodes (18): The agent loop (reason → act → observe), Agentic engineering, BMAD-METHOD, Anthropic — Building Effective Agents, code.claude.com/docs, Codification loop (observe → diagnose → write a rule → verify), Compounding engineering, Session 1 — Foundations: Prompts, Claude Code & Context (deck) (+10 more)
 
 ### Community 69 - "Spec-Driven Development"
-Cohesion: 0.22
-Nodes (14): bmad-habit-demo — the running greenfield example, Document sharding, Progressive context engineering, Spec-Driven Dev / Today's agenda, Spec-Driven Dev / Where we left off → today's pivot, Planning / Document sharding, Spec-Driven Dev / The spec is the artifact, Implementation / Story file anatomy (1-1-*.md) (+6 more)
+Cohesion: 0.30
+Nodes (15): BMad Core (the engine), npx bmad-method install, BMAD Method (Breakthrough Method for Agile AI-Driven Development), BMAD v6 (the BMad Core generation), BMB — BMad Builder module, CIS — Creative Intelligence Suite module, customize.toml layering, The BMAD end-to-end pipeline (+7 more)
 
 ### Community 70 - "Session Recap Threads"
 Cohesion: 0.39
@@ -3391,8 +3387,8 @@ Cohesion: 0.04
 Nodes (47): 1. Record Network Traffic, 2. Playback Network Traffic, Anti-Patterns, API Reference, Authentication and Network Recording, code:typescript (// Set mode to 'record' to capture network traffic), code:typescript (await networkRecorder.setup(context, {), code:typescript (await networkRecorder.setup(context, {) (+39 more)
 
 ### Community 107 - "Course Roadmap & Agenda"
-Cohesion: 0.33
-Nodes (9): /mcp, disable-model-invocation, Model Context Protocol (MCP), .mcp.json, Skills (SKILL.md), Course info / Course roadmap, Course info / Agenda, Context Engineering / Skills (+1 more)
+Cohesion: 0.24
+Nodes (15): /mcp, Context Map (companion page), Custom agents (.claude/agents/), Custom slash commands (.claude/commands/), disable-model-invocation, Model Context Protocol (MCP), .mcp.json, Skills (SKILL.md) (+7 more)
 
 ### Community 108 - "Plugin Manifest Schema"
 Cohesion: 0.25
@@ -3419,8 +3415,8 @@ Cohesion: 0.39
 Nodes (7): buildReadme(), fs, main(), parseArgs(), path, printUsage(), toSlug()
 
 ### Community 114 - "Prompt Anatomy & Anti-Patterns"
-Cohesion: 0.60
-Nodes (6): Prompt engineering, Prompting anti-patterns, Six-layer prompt anatomy (role · context · task · constraints · format · examples), Prompt Engineering / The core skill, Prompt Engineering / Anatomy of a prompt, Prompt Engineering / Vague vs. engineered
+Cohesion: 0.50
+Nodes (4): 3. Line Count → Number of Text Lines, code:block3 (Page Title (centered):), Understanding Sketch Text Markers, What You See
 
 ### Community 115 - "Prompting Techniques"
 Cohesion: 0.46
@@ -8056,7 +8052,7 @@ Nodes (18): Adversarial Review — Two Independent Builders, Closure summary, Cr
 
 ### Community 1289 - "Community 1289"
 Cohesion: 0.11
-Nodes (19): description, type, description, enum, type, description, type, description (+11 more)
+Nodes (19): type, description, type, description, enum, type, description, type (+11 more)
 
 ### Community 1290 - "Community 1290"
 Cohesion: 0.11
@@ -10216,7 +10212,7 @@ Nodes (13): Accessibility Floor, Component Patterns, Drift — Experience Spine,
 
 ### Community 1829 - "Community 1829"
 Cohesion: 0.14
-Nodes (13): code:block1 (Business Goals → Product/Solution → Target Groups → Usage Go), code:block8 (Trigger Map shows:), code:block9 (Trigger Map (Comprehensive):), Context-Dependent Goals, Core Principle, Customer Awareness Integration, Related Resources, Saga's Trigger Mapping Guide (+5 more)
+Nodes (13): code:block1 (Business Goals → Product/Solution → Target Groups → Usage Go), code:mermaid (graph TD), code:block9 (Trigger Map (Comprehensive):), Context-Dependent Goals, Core Principle, Related Resources, Saga's Trigger Mapping Guide, The Trigger Map Structure (+5 more)
 
 ### Community 1830 - "Community 1830"
 Cohesion: 0.14
@@ -10515,8 +10511,8 @@ Cohesion: 0.15
 Nodes (13): description, items, type, description, properties, type, type, batches_completed (+5 more)
 
 ### Community 1904 - "Community 1904"
-Cohesion: 0.15
-Nodes (13): items, type, description, items, type, required, type, description (+5 more)
+Cohesion: 0.13
+Nodes (15): items, description, items, type, required, type, description, description (+7 more)
 
 ### Community 1905 - "Community 1905"
 Cohesion: 0.15
@@ -10807,8 +10803,8 @@ Cohesion: 0.17
 Nodes (11): Conventions, Dev Story Workflow, Execution, On Activation, Paths, Step 1: Resolve the Workflow Block, Step 2: Execute Prepend Steps, Step 3: Load Persistent Facts (+3 more)
 
 ### Community 1977 - "Community 1977"
-Cohesion: 0.17
-Nodes (12): items, description, items, type, required, type, description, items (+4 more)
+Cohesion: 0.13
+Nodes (15): items, description, items, type, required, type, description, description (+7 more)
 
 ### Community 1978 - "Community 1978"
 Cohesion: 0.17
@@ -10859,8 +10855,8 @@ Cohesion: 0.17
 Nodes (12): code:markdown (## Generation Plan: [Artifact name]), code:markdown (## Business Goals), code:markdown (### [Alliterative Name the Role]), code:markdown (### Tomas the Tourist - Driving Forces), code:markdown (## Strategic Focus), Generation Process, Layer 4: Generate Artifact, Step 1: Business Goals (+4 more)
 
 ### Community 1990 - "Community 1990"
-Cohesion: 0.23
-Nodes (12): /agents, /clear, /compact, /context, /help, Context anti-patterns & the three-question rule test, Claude Code / Slash commands, Prompting Best Practices / Claude Code tips (+4 more)
+Cohesion: 0.22
+Nodes (14): /clear, /compact, Context anti-patterns & the three-question rule test, Prompt engineering, Prompting anti-patterns, Six-layer prompt anatomy (role · context · task · constraints · format · examples), Prompt Engineering / The core skill, Prompt Engineering / Anatomy of a prompt (+6 more)
 
 ### Community 1991 - "Community 1991"
 Cohesion: 0.17
@@ -11103,8 +11099,8 @@ Cohesion: 0.18
 Nodes (10): Conventions, Document Project Workflow, Execution, On Activation, Step 1: Resolve the Workflow Block, Step 2: Execute Prepend Steps, Step 3: Load Persistent Facts, Step 4: Load Config (+2 more)
 
 ### Community 2051 - "Community 2051"
-Cohesion: 0.18
-Nodes (11): type, type, type, properties, type, architecture_type, parts_count, primary_language (+3 more)
+Cohesion: 0.22
+Nodes (9): type, type, type, properties, architecture_type, parts_count, primary_language, repository_type (+1 more)
 
 ### Community 2052 - "Community 2052"
 Cohesion: 0.18
@@ -11399,8 +11395,8 @@ Cohesion: 0.20
 Nodes (10): Acceptable Overlap (Defense in Depth), Coverage by Test Level, Coverage Summary, {CRITERION_ID}: {CRITERION_DESCRIPTION} ({PRIORITY}), Detailed Mapping, Duplicate Coverage Analysis, Example: AC-1: User can login with email and password (P0), Example: AC-3: User can reset password via email (P1) (+2 more)
 
 ### Community 2125 - "Community 2125"
-Cohesion: 0.20
-Nodes (10): description, items, type, description, properties, type, batches_completed, findings (+2 more)
+Cohesion: 0.15
+Nodes (13): description, items, type, description, properties, type, type, batches_completed (+5 more)
 
 ### Community 2126 - "Community 2126"
 Cohesion: 0.20
@@ -11556,7 +11552,7 @@ Nodes (8): code:markdown (| # | Section | Status | Notes |), Document Before Act
 
 ### Community 2164 - "Community 2164"
 Cohesion: 0.22
-Nodes (8): 3. Line Count → Number of Text Lines, Benefits of This Approach, code:block3 (Page Title (centered):), Example in Action, Integration with WDS Workflow, Sketch Analysis Guide: Reading Text Placeholders, Understanding Sketch Text Markers, What You See
+Nodes (8): 1. Check Previous Pages in Project, 2. Find UI Anchors in Current Sketch, Benefits of This Approach, code:block4 (Start Page (already analyzed):), Example in Action, Integration with WDS Workflow, Sketch Analysis Guide: Reading Text Placeholders, Step 0: Establish Scale Using Project Context
 
 ### Community 2165 - "Community 2165"
 Cohesion: 0.22
@@ -12243,8 +12239,8 @@ Cohesion: 0.29
 Nodes (6): ACT ON DECISION, code:block1 (---), Follow Global Step Rules in SKILL.md, On Complete, PROMPT FOR DECISION, Step 5: Wrap-Up
 
 ### Community 2336 - "Community 2336"
-Cohesion: 0.29
-Nodes (7): format, type, last_validated, validation_errors, items, type, properties
+Cohesion: 0.22
+Nodes (9): format, type, last_validated, validation_errors, validation_status, items, type, properties (+1 more)
 
 ### Community 2337 - "Community 2337"
 Cohesion: 0.29
@@ -13387,8 +13383,8 @@ Cohesion: 0.50
 Nodes (4): code:block19 (4a: Announce & Gather), code:markdown (### SEO Criteria (Public Pages)), Integration with Phase 5 Flow, Story File Addition
 
 ### Community 2622 - "Community 2622"
-Cohesion: 0.50
-Nodes (4): 1. Check Previous Pages in Project, 2. Find UI Anchors in Current Sketch, code:block4 (Start Page (already analyzed):), Step 0: Establish Scale Using Project Context
+Cohesion: 0.67
+Nodes (3): cultural, glyph, hue
 
 ### Community 2623 - "Community 2623"
 Cohesion: 0.50
@@ -13423,8 +13419,8 @@ Cohesion: 0.50
 Nodes (3): Artifacts, Synthesis, Wrap-Up: Synthesis & Artifacts
 
 ### Community 2631 - "Community 2631"
-Cohesion: 0.50
-Nodes (4): description, items, type, outputs
+Cohesion: 0.67
+Nodes (3): creative, glyph, hue
 
 ### Community 2632 - "Community 2632"
 Cohesion: 0.50
@@ -13530,10 +13526,6 @@ Nodes (3): Converging: Narrow & Decide, How to run it, Then finalize
 Cohesion: 0.50
 Nodes (3): Artifacts, Synthesis, Wrap-Up: Synthesis & Artifacts
 
-### Community 2658 - "Community 2658"
-Cohesion: 0.50
-Nodes (4): description, items, type, outputs_generated
-
 ### Community 2659 - "Community 2659"
 Cohesion: 0.50
 Nodes (4): scan_level, description, enum, type
@@ -13625,10 +13617,6 @@ Nodes (4): File Naming Conventions, Pattern: `[TOPIC]-GUIDE.md`, ✅ Right (Spec
 ### Community 2681 - "Community 2681"
 Cohesion: 0.50
 Nodes (4): Business Goals Layer, code:block2 (Goal 1: [Primary Outcome - e.g., Become more profitable]), code:block3 (Goal 1: Become More Profitable), Generating Business Goals (Actionable Process)
-
-### Community 2682 - "Community 2682"
-Cohesion: 0.83
-Nodes (4): /config, hooks (settings.json key), settings.json, Claude Code / Configuration (settings.json)
 
 ### Community 2683 - "Community 2683"
 Cohesion: 0.50
@@ -13846,10 +13834,6 @@ Nodes (3): 1. Name by PURPOSE, Not Content, code:markdown (#### Welcome Heading)
 Cohesion: 0.67
 Nodes (3): Clock Injection Pattern (AD-3, AC 1.1.11), code:typescript (// api/src/index.ts — composition root), code:typescript (let readCount = 0;)
 
-### Community 2740 - "Community 2740"
-Cohesion: 0.67
-Nodes (3): constraint, glyph, hue
-
 ### Community 2741 - "Community 2741"
 Cohesion: 0.67
 Nodes (3): creative, glyph, hue
@@ -13877,10 +13861,6 @@ Nodes (3): constraint, glyph, hue
 ### Community 2758 - "Community 2758"
 Cohesion: 0.67
 Nodes (3): speculative_future, glyph, hue
-
-### Community 2759 - "Community 2759"
-Cohesion: 0.67
-Nodes (3): theatrical, glyph, hue
 
 ### Community 2760 - "Community 2760"
 Cohesion: 0.67
@@ -14009,7 +13989,7 @@ Nodes (3): Migration Helpers, 🚀 Production Migration, Steps to Production
   course/session-3/RavTech-Session3-Summary.pdf · relation: implements
 
 ## Knowledge Gaps
-- **31616 isolated node(s):** `name`, `version`, `private`, `description`, `type` (+31611 more)
+- **31619 isolated node(s):** `name`, `version`, `private`, `description`, `type` (+31614 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **82 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
