@@ -6,6 +6,8 @@ this repo.** Copy-paste scripts so the instructor never improvises. Companion to
 and [`SESSION4-WALKTHROUGH.md`](SESSION4-WALKTHROUGH.md).
 All facts below were verified against the official docs (July 2026, Claude Code v2.1.205);
 deviations from the deck are collected in [Slide corrections](#slide-corrections) at the end.
+Slide numbers are anchored to the **49-slide deck as of 2026-07-27** — re-check them against
+`.s-title` if slides are inserted, since numbers here drift the moment the deck grows.
 
 > ## ⟲ Reset between runs (important)
 > Session-5 demos consume planted states and edit files. Reset before re-running:
@@ -34,14 +36,14 @@ demo needs the env flag already set in `.claude/settings.json` (see below).
 
 ---
 
-## Out of the chair (slide 4)
+## Out of the chair (slide 5)
 
 Prose beat, no artifact: everything below runs **while you're not watching** — `/goal`
 loops turns until a condition holds, `/loop` fires on a schedule, headless runs with no
 human present, CI runs on GitHub's machines, workflows and teams fan out in the background.
 Each mechanism gets its own demo on this repo.
 
-## `/goal` — set it and forget it (slides 5–8)
+## `/goal` — set it and forget it (slides 6–9)
 
 The engine is the planted-red test. Show it red, set the goal, hand Claude the task,
 watch the evaluator clear it.
@@ -68,11 +70,11 @@ test passes.
   `stop`, `off`, `reset`, `cancel`).
 - Verified on this repo: the fix (`Decimal(event["data"]["amount"]) / Decimal(100)`)
   flips the test to `1 passed`; `git checkout -- src/` replants it.
-- **When `/goal` fits (slide 8):** verifiable completion + bounded scope + duration-tolerant.
+- **When `/goal` fits (slide 9):** verifiable completion + bounded scope + duration-tolerant.
   This demo has all three — "test exits 0" is exactly the kind of condition the evaluator
   can actually check.
 
-## `/loop` — ongoing monitoring (slides 9–10)
+## `/loop` — ongoing monitoring (slides 10–11)
 
 Three forms, all real on this repo:
 
@@ -97,7 +99,7 @@ Three forms, all real on this repo:
   themselves). Under the hood: `CronCreate` / `CronList` / `CronDelete` — ask "what
   scheduled tasks do I have?" to see them.
 
-## `/goal` vs `/loop` (slide 11)
+## `/goal` vs `/loop` (slide 12)
 
 | Question | Answer | Use |
 |---|---|---|
@@ -107,7 +109,7 @@ Three forms, all real on this repo:
 Compose: a `/loop` watches CI; when it spots a failure it can kick off the fix — the
 deck's react pattern.
 
-## Headless mode (slide 12)
+## Headless mode (slide 13)
 
 Two committed scripts, both **run for real** on this repo (from a plain terminal):
 
@@ -147,7 +149,7 @@ Background variant: `claude --bg "<prompt>"` starts a session that keeps running
 > workspace has not been trusted"* — run once interactively and accept trust, or demo from
 > the standalone `~/repos/demo-project` clone.
 
-## Safety in background operations (slide 13)
+## Safety in background operations (slide 14)
 
 All four rails are in the committed scripts or settings — tour them:
 
@@ -161,7 +163,7 @@ All four rails are in the committed scripts or settings — tour them:
   the Session-4 harness carries into background runs.
 - Never `--dangerously-skip-permissions` in automation without the full harness.
 
-## GitHub Actions (slides 14–16)
+## GitHub Actions (slides 15–17)
 
 Two committed workflows, matched input-by-input against the official docs page
 (code.claude.com/docs/en/github-actions, action `anthropics/claude-code-action@v1`):
@@ -182,7 +184,7 @@ Setup story: `/install-github-app` (installs the GitHub App, writes the workflow
 > standalone `~/repos/demo-project` clone pushed to GitHub. That's the honest live demo:
 > open a PR there that adds a `float` price and watch the review flag it.
 
-## External triggers & multi-model CI (slides 17–18) — narration only
+## External triggers & multi-model CI (slides 18–19) — narration only
 
 - **Slack:** documented natively — mention `@Claude` in Slack with a bug report, get a PR
   back (docs: `/en/slack`). **Channels** (`/en/channels`) push events from
@@ -191,10 +193,10 @@ Setup story: `/install-github-app` (installs the GitHub App, writes the workflow
   connector; the honest phrasing is "any event source → webhook → `claude -p`" (see
   Slide corrections).
 - **Multi-model CI:** each step picks its own model via `claude_args: "--model …"` —
-  haiku triage → sonnet fix → opus `/security-review`, exactly the slide-18 shape. There's
+  haiku triage → sonnet fix → opus `/security-review`, exactly the slide-19 shape. There's
   no dedicated orchestrator feature; it's composition, which is the teaching point.
 
-## Dynamic Workflows (slides 19–28)
+## Dynamic Workflows (slides 20–30)
 
 The committed artifact: [`.claude/workflows/money-sweep.js`](.claude/workflows/money-sweep.js)
 — runnable as **`/money-sweep`** (named to avoid colliding with the Session-3
@@ -209,12 +211,12 @@ Anatomy tour (open the file — it's 130 lines of plain JavaScript):
   A deliberate **barrier**: findings are deduped across dimensions before paying for
   verification.
 - **Verify** — `pipeline()` sends each finding to its own adversarial skeptic
-  independently, no barrier — the bulk-migration pattern (slide 25) in miniature.
+  independently, no barrier — the bulk-migration pattern (slide 27) in miniature.
 - **Synthesize** — one agent merges confirmed findings into a report; `log()` narrates.
 - Branching, dedupe, caps are **plain JS** (`filter`, `Set`, `slice`) — no imports, the
   primitives (`agent`, `parallel`, `pipeline`, `phase`, `log`, `args`) are globals.
 
-Invocation forms (slide 21):
+Invocation forms (slide 23):
 
 ```
 ultracode: audit the billing code paths for money-safety violations and adversarially
@@ -243,19 +245,19 @@ bundled example.
 That's the whole pitch in one run: the parallel fan-out found what a single pass misses,
 and the verify stage killed nothing here but *proved* each hit against the code.
 
-Costs & limits talking points (slide 28, all docs-verified): ~16 concurrent
+Costs & limits talking points (slide 30, all docs-verified): ~16 concurrent
 (`min(16, cores−2)`), **1,000 agents lifetime per run** (runaway backstop), resume within
 the same session (completed agents replay from cache), `Large workflow` advisory at >25
 agents or >1.5M projected tokens (v2.1.203+), size guideline in `/config`.
 
-## Workflow vs `/goal` vs Agent Team (slide 26)
+## Workflow vs `/goal` vs Agent Team (slide 28)
 
 On this repo: one condition ("the money test passes") → `/goal`. Many files × same
 question (the money sweep) → **workflow**. Cross-functional feature with negotiation
 (the 401 refactor below) → **agent team**. Monitor the suite → `/loop`. When in doubt,
 start with `/goal`.
 
-## Agent Teams (slides 29–36)
+## Agent Teams (slides 31–40)
 
 **Config committed:** `.claude/settings.json` sets
 `"CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"` (experimental, off by default — the env var
@@ -271,11 +273,11 @@ system prompt):
 | `money-reviewer` (Session 1!) | — read-only | everything |
 
 Teammates share one working tree — **no worktree isolation** — so the ownership contract
-written into each agent's body is the collision-avoidance mechanism (slide 32's point,
+written into each agent's body is the collision-avoidance mechanism (slide 35's point,
 made concrete). Shared "god" files (`src/auth.py`, `src/db.py`, `src/main.py`) belong to
 the lead.
 
-**Team demo paste-block** (slide 34 — the same prompt now shown on the slide's chat window) — a real, well-partitioned task on this repo
+**Team demo paste-block** (slide 37 — the same prompt now shown on the slide's chat window) — a real, well-partitioned task on this repo
 (expired tokens currently produce `{"error": …}` with HTTP 200):
 
 ```
@@ -294,7 +296,7 @@ polling). Coordination state lives under `~/.claude/teams/{session-name}/` and
 `~/.claude/tasks/{session-name}/` — session-derived, auto-generated, don't hand-edit.
 Task claiming is file-locked.
 
-**Competing hypotheses paste-block** (slide 36):
+**Competing hypotheses paste-block** (slide 39):
 
 ```
 Invoice totals are off by fractions of a cent for some tenants. Spawn 3 teammates to
@@ -307,12 +309,12 @@ other's theories, like a scientific debate. Report whatever consensus survives.
 Expected survivor: hypothesis 1 — the float-tax intermediate at `src/billing/api.py:32`
 (the sweep's verifier already proved the fraction-of-a-cent drift empirically).
 
-**HITL checkpoints (slide 37), all docs-verified:** `TeammateIdle` / `TaskCreated` /
+**HITL checkpoints (slide 40), all docs-verified:** `TeammateIdle` / `TaskCreated` /
 `TaskCompleted` hooks — **exit code 2 sends feedback and keeps the teammate working /
 blocks the transition**; the agent panel steers or stops any teammate; per-teammate plan
 approval (demoed above). Treat teammates like junior engineers: review everything.
 
-**Risks (slide 35):** each teammate is a full session — token cost scales linearly
+**Risks (slide 38):** each teammate is a full session — token cost scales linearly
 (docs guidance: keep teams at 3–5, use Sonnet teammates); no session resumption of
 in-process teammates; task status can lag. Not for production-critical work yet.
 
@@ -321,14 +323,14 @@ in-process teammates; task status can lag. Not for production-critical work yet.
 > class). Everything else in this walkthrough (headless scripts, workflow run, red→green
 > `/goal` cycle) executed for real on this repo.
 
-## Adoption & ROI (slides 38–40) — narration only
+## Adoption & ROI (slides 42–44) — narration only
 
 Org-level content with no repo artifact, by nature. Anchor it to this project's arc:
 **Pilot** = what this demo repo *is* (one project, everything tracked, S1→S5 layers
 accreted honestly); **Rollout** = the `.claude/` layer as the transferable standard —
 clone it into a second repo; **Scale** = the layer becomes an internal plugin. ROI
 metrics (lead time ↓30–50%, cycle time ↓20–40%) are targets to *measure against the
-pilot*, not promises — the anti-pattern list (slide 40) starts with skipping exactly
+pilot*, not promises — the anti-pattern list (slide 44) starts with skipping exactly
 that measurement.
 
 ---
@@ -338,37 +340,37 @@ that measurement.
 Verified against code.claude.com/docs and Claude Code v2.1.205, July 2026. The deck held
 up well — its presenter notes already fixed the big drifts. Three genuine corrections:
 
-1. **Slide 9 — `/proactive` alias: not documented.** The scheduled-tasks page
+1. **Slide 10 — `/proactive` alias: not documented.** The scheduled-tasks page
    (`/en/scheduled-tasks`) defines `/loop` as a bundled skill with no `/proactive` alias.
    Drop the alias claim. (The 7-day expiry on the same slide **is** correct — recurring
    tasks fire one final time and delete themselves.)
-2. **Slide 24 — `maxCostUsd`: no such workflow option.** The workflows page
+2. **Slide 26 — `maxCostUsd`: no such workflow option.** The workflows page
    (`/en/workflows`) documents no USD cap; the script-level `budget` global is a **token**
-   target (agents throw once it's exhausted — that half of slide 28 is right). Documented
+   target (agents throw once it's exhausted — that half of slide 30 is right). Documented
    cost controls are: the `/config` size guideline (small/medium/large), per-stage model
    routing, the 16-concurrent/1,000-lifetime caps, and the `Large workflow` advisory
    (>25 agents or >1.5M projected tokens, v2.1.203+). Replace "`budget`, `maxCostUsd`"
    with "token `budget` + size guideline"; USD caps exist only in headless
    (`--max-budget-usd`).
-3. **Slide 17 — Linear is not a native trigger.** Slack is (`/en/slack`: @Claude in
+3. **Slide 18 — Linear is not a native trigger.** Slack is (`/en/slack`: @Claude in
    Slack → PR), and **Channels** (`/en/channels`: Telegram/Discord/iMessage/webhooks) plus
    **Routines** (GitHub-event triggers) are the documented event paths. Linear exists only
    as an MCP connector. Reword the Linear card to "issue tracker → webhook → headless".
 
 Presenter notes worth adding (deck is right, but version nuance matters live):
 
-- **Slide 13 — `--max-budget-usd` is real** (v2.1.205 CLI has it; it fired during our
+- **Slide 14 — `--max-budget-usd` is real** (v2.1.205 CLI has it; it fired during our
   test run) but it's missing from the docs' CLI reference — expect students who check the
   docs to challenge it.
-- **Slide 13 — `claude kill` / `claude stop <id>`** are documented on `/en/agent-view`
+- **Slide 14 — `claude kill` / `claude stop <id>`** are documented on `/en/agent-view`
   exactly as the slide says (`kill` = alias for `stop`), but in the v2.1.205 build these
   subcommands aren't exposed in `claude --help`; background sessions are managed from the
   `claude agents` view (`--json` for scripting). Demo with `claude agents`, not `claude kill`.
-- **Slide 20/28 fan-out numbers** confirmed verbatim: `min(16, cores−2)` concurrent,
-  1,000 lifetime. **Slides 5/19/21/29 version claims** all confirmed: `/goal` v2.1.139+,
+- **Slides 22/30 fan-out numbers** confirmed verbatim: `min(16, cores−2)` concurrent,
+  1,000 lifetime. **Slides 6/20/23/37 version claims** all confirmed: `/goal` v2.1.139+,
   workflows v2.1.154+ (GA, all paid plans, Pro via `/config`), `workflow`→`ultracode`
   keyword change at v2.1.160, teams without TeamCreate as of v2.1.178.
-- **Slides 6–7 evaluator** confirmed: small fast model (Haiku), judges the transcript
+- **Slides 7–8 evaluator** confirmed: small fast model (Haiku), judges the transcript
   only, session-scoped Stop-hook mechanism; `Notification` hook types `agent_completed` /
-  `agent_needs_input` exist as stated. **Slide 36 hooks** confirmed: `TeammateIdle` /
+  `agent_needs_input` exist as stated. **Slide 40 hooks** confirmed: `TeammateIdle` /
   `TaskCreated` / `TaskCompleted` with exit-code-2 feedback semantics.
