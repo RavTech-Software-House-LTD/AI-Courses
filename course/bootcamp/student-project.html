@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Project · Splitter · Agentic Engineering Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#ff7a00;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+p code,li code,td code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(255,122,0,.18),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:780px}
+.hero p.sub{margin-top:12px;font-size:16px;color:#c8d6e8;max-width:740px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,122,0,.45);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--lab)}
+
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:820px;font-size:14.5px}
+
+/* ---------- Claude chat window (canonical chat-box component, composer-only + bar) ---------- */
+.cwin{background:#faf9f5;border:1px solid #e6e1d6;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(10,31,61,.18)}
+.cwin-bar{display:flex;align-items:center;gap:9px;padding:11px 15px;background:#fff;border-bottom:1px solid #ece7dc}
+.cwin-bar .nm{font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;color:#1f1d1a}
+.cwin-pill{margin-left:auto;font-size:11.5px;color:#6f6a5e;background:#f4f1ea;border:1px solid #e6e1d6;border-radius:20px;padding:3px 11px}
+.cwin-body{padding:15px 16px}
+.cwin-field{border:1px solid #e6e1d6;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(10,31,61,.05)}
+.cwin-prompt{padding:14px 16px 4px;color:#2b2a27}
+.cwin-tools{display:flex;align-items:center;gap:11px;padding:9px 12px 10px}
+.cwin-plus{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;border:1px solid #e6e1d6;color:#a39a86;font-size:16px;line-height:1}
+.cwin-hint{font-size:11.5px;color:#b3ab9a}
+.cwin-send{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#d97757;flex:none}
+.cwin-prompt pre{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.65;color:#2b2a27;margin:0}
+.cwin-prompt pre b{font-weight:700;color:#1f1d1a}
+.copybtn{display:inline-flex;align-items:center;gap:7px;font-family:'Heebo',sans-serif;font-size:12.5px;font-weight:700;color:#6f6a5e;background:#f4f1ea;border:1px solid #e6e1d6;border-radius:8px;padding:4px 12px;cursor:pointer}
+.copybtn:hover{background:#ece7dc}
+
+/* ---------- growth map ---------- */
+.gmap{width:100%;border-collapse:collapse;background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);overflow:hidden;box-shadow:var(--rt-shadow-sm);font-size:14px}
+.gmap th{text-align:left;padding:10px 18px;background:var(--rt-navy);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.gmap td{padding:11px 18px;border-top:1px solid var(--rt-border);vertical-align:top}
+.gmap td.l{white-space:nowrap;font-weight:800}
+.gmap td.l a{text-decoration:none}
+.gmap tr td.l .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.gmap td.after{color:var(--rt-text-2)}
+
+/* ---------- run / checklist cards ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md)}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.setup .why{color:#8fa4c0;font-size:12.5px;display:block;margin-top:1px}
+.check{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:18px 22px;margin-top:16px}
+.check h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.check label{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:5px 0;cursor:pointer}
+.check input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;margin-top:3px;cursor:pointer}
+.check .zero{color:var(--rt-red);font-weight:700}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.rule{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:16px 18px;box-shadow:var(--rt-shadow-sm)}
+.rule .ic{font-size:20px}
+.rule b{display:block;margin:4px 0 2px;font-size:15px}
+.rule p{font-size:13.5px;color:var(--rt-text-2)}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="lab-1-foundations.html">Lab 1 (where it begins)</a></div>
+    <div class="kicker">Your project · born in Lab 1 · grows for 3 days</div>
+    <h1>Splitter — the project you'll agentify</h1>
+    <p class="sub">In the first minutes of Lab 1 you'll scaffold a small expense-splitting REST API with a single kickoff prompt. It starts deliberately <b>bare</b> — plain application code with zero agentic setup. Over five labs you'll turn it into a fully context-engineered, spec-driven, tool-connected, harnessed, agent-operated codebase. By the capstone, it's yours to take home.</p>
+    <div class="meta">
+      <span class="chip"><b>FastAPI</b> + SQLite + pytest</span>
+      <span class="chip">managed with <b>uv</b></span>
+      <span class="chip"><b>~300</b> lines to start</span>
+      <span class="chip">one per student</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>The kickoff prompt</h2>
+    <p class="section-sub">This is the <b>only ready-made prompt in the entire bootcamp</b> — scaffolding is infrastructure, so pasting is allowed here (and only here). Create an empty folder <i>outside</i> the course repo (e.g. <code>~/splitter</code>), start Claude Code in it, paste this prompt, and watch the agent loop do its work — Lab 1's first task asks you to observe it closely.</p>
+
+    <div class="cwin">
+      <div class="cwin-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><g fill="#d97757"><circle cx="12" cy="12" r="3.2"/><rect x="11.1" y="1.5" width="1.8" height="5.4" rx=".9"/><rect x="11.1" y="17.1" width="1.8" height="5.4" rx=".9"/><rect x="1.5" y="11.1" width="5.4" height="1.8" rx=".9"/><rect x="17.1" y="11.1" width="5.4" height="1.8" rx=".9"/><rect x="11.1" y="1.5" width="1.8" height="5.4" rx=".9" transform="rotate(45 12 12)"/><rect x="11.1" y="17.1" width="1.8" height="5.4" rx=".9" transform="rotate(45 12 12)"/><rect x="11.1" y="1.5" width="1.8" height="5.4" rx=".9" transform="rotate(-45 12 12)"/><rect x="11.1" y="17.1" width="1.8" height="5.4" rx=".9" transform="rotate(-45 12 12)"/></g></svg>
+        <span class="nm">Claude</span>
+        <button class="copybtn" id="copyPrompt" type="button">⧉ Copy prompt</button>
+        <span class="cwin-pill">Opus 5 ▾</span>
+      </div>
+      <div class="cwin-body"><div class="cwin-field">
+        <div class="mono cwin-prompt"><pre id="kickoff">Build a small expense-splitting REST API called Splitter in this empty directory.
+
+CONTEXT
+This is a fresh personal project. I will extend it heavily over the next three days,
+so keep it small, conventional, and easy to navigate.
+
+STACK (fixed)
+- Python 3.11+, managed with uv (create pyproject.toml; deps: fastapi, uvicorn, pytest, httpx)
+- SQLite via Python's stdlib sqlite3 module — one app.db file created on startup; no ORM
+- pytest for tests
+
+DATA MODEL
+- groups: id, name
+- members: id, group_id, name
+- expenses: id, group_id, payer_member_id, description, amount, created_at
+  (every expense is split equally among all current members of its group)
+- settlements: id, group_id, from_member_id, to_member_id, amount, created_at
+
+ENDPOINTS (JSON)
+- GET  /health                      liveness check
+- POST /groups                      create a group
+- POST /groups/{id}/members         add a member
+- POST /groups/{id}/expenses        record an expense
+- GET  /groups/{id}/expenses        list a group's expenses
+- GET  /groups/{id}/balances        per-member net balance + a simple "who pays whom" suggestion
+- POST /groups/{id}/settlements     record a settlement payment
+
+ALSO CREATE
+- scripts/seed.py — seed one demo group "Ski Trip" with 4 members and ~6 expenses of varied amounts
+- tests/ — about 8 pytest tests: balance math (including uneven splits like 100 across 3 members)
+  and happy-path endpoint tests, all green
+- README.md — how to install (uv sync), run the server, run the tests, and seed the database
+- .gitignore (Python defaults + app.db), then git init and make one initial commit
+
+LAYOUT
+A src/splitter/ package (main.py app entry, db.py, routes and balance logic organized simply).
+Target roughly 300 lines of application code.
+
+STRICT EXCLUSIONS — do NOT create any of these:
+CLAUDE.md or any Markdown file besides README.md; a .claude/ directory or any agent, skill,
+hook, or settings file; .mcp.json; CI or workflow files (.github/); Dockerfile; authentication.
+Application code, tests, seed script, and README only.
+
+DONE WHEN
+uv run pytest -q is green; uv run uvicorn splitter.main:app --reload serves the endpoints;
+uv run python scripts/seed.py populates app.db; git log shows the initial commit.</pre></div>
+        <div class="cwin-tools"><span class="cwin-plus">+</span><span class="cwin-hint">Claude can edit files, run code &amp; search</span><span class="cwin-send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 20V5M12 5l-6 6M12 5l6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div></div>
+    </div>
+    <div class="warn" style="margin-top:16px"><b>Why the strict exclusions?</b> The base project must contain <b>zero course concepts</b>. Every agentic artifact — <code>CLAUDE.md</code>, rules, skills, MCP config, hooks, permissions, CI, workflows, agents — will be added <i>by you</i>, in the lab where you learn it. If Claude sneaks one in anyway, delete it before committing: Lab 1's acceptance depends on starting bare.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Running it</h2>
+    <div class="setup">
+      <h3>Run instructions (also in your generated README)</h3>
+      <ul>
+        <li><code>uv sync</code> — install dependencies into a local .venv<span class="why">Run inside your project folder.</span></li>
+        <li><code>uv run pytest -q</code> — the test suite; must be green before Lab 1's tasks start<span class="why">These tests become your backpressure in Lab 4 — treat them as sacred from day one.</span></li>
+        <li><code>uv run python scripts/seed.py</code> — populate <code>app.db</code> with the Ski Trip demo group<span class="why">This SQLite file is what you'll expose over MCP in Lab 3.</span></li>
+        <li><code>uv run uvicorn splitter.main:app --reload</code> — serve the API, then open <code>http://127.0.0.1:8000/docs</code><span class="why">FastAPI's built-in Swagger UI is the quickest way to poke your endpoints.</span></li>
+      </ul>
+    </div>
+    <div class="check">
+      <h3>Base is ready when…</h3>
+      <label><input type="checkbox"> The server runs and all seven endpoints respond via <code>/docs</code>.</label>
+      <label><input type="checkbox"> All tests pass.</label>
+      <label><input type="checkbox"> The seed script creates the Ski Trip group and its expenses in <code>app.db</code>.</label>
+      <label><input type="checkbox"> <code>git log</code> shows the initial commit.</label>
+      <label><input type="checkbox"> <span class="zero">Zero agentic files exist</span> — no <code>CLAUDE.md</code>, no <code>.claude/</code>, no <code>.mcp.json</code>, no <code>.github/</code>.</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>How it grows — one lab at a time</h2>
+    <p class="section-sub">Every lab's hands-on tasks land in this repo. What starts as ~300 bare lines ends as a fully agent-operated codebase.</p>
+    <table class="gmap">
+      <tr><th>Lab</th><th>What you add to Splitter</th><th>Splitter afterwards</th></tr>
+      <tr>
+        <td class="l"><a href="lab-1-foundations.html" style="color:#00a8dd"><span class="dot" style="background:#00c8ff"></span>Lab 1</a></td>
+        <td>The scaffold itself, then its <b>context layer</b>: <code>CLAUDE.md</code>, scoped rules, memory, a subagent, a custom agent, a Graphify graph.</td>
+        <td class="after">Knows itself — the agent works with project context instead of guessing.</td>
+      </tr>
+      <tr>
+        <td class="l"><a href="lab-2-specdriven.html" style="color:#1e4d8b"><span class="dot" style="background:#1e4d8b"></span>Lab 2</a></td>
+        <td><b>BMAD</b> installed; your first feature ("recurring expenses") driven spec-first through story → implementation → gate; lessons codified into rules.</td>
+        <td class="after">Grows by spec, not by vibes — and compounds what it learns.</td>
+      </tr>
+      <tr>
+        <td class="l"><a href="lab-3-mcp-skills.html" style="color:#7a5cff"><span class="dot" style="background:#7a5cff"></span>Lab 3</a></td>
+        <td>An <b>MCP server</b> over <code>app.db</code>, a domain Skill (e.g. balance audit), a custom slash command, a plugin decision.</td>
+        <td class="after">Connected — the agent can query real data and carry reusable expertise.</td>
+      </tr>
+      <tr>
+        <td class="l"><a href="lab-4-harness.html" style="color:#e06a00"><span class="dot" style="background:#ff7a00"></span>Lab 4</a></td>
+        <td>A <b>harness</b>: lifecycle hooks, a permission policy, an Agent Responsibility Contract, audit trail, review passes over your own scaffold, a cost strategy.</td>
+        <td class="after">Safe to hand over — the repo pushes back when the agent misbehaves.</td>
+      </tr>
+      <tr>
+        <td class="l"><a href="lab-5-workflows.html" style="color:#00947a"><span class="dot" style="background:#00b489"></span>Lab 5</a></td>
+        <td><b>Autonomy</b>: goals and loops, headless runs, the repo on GitHub with a Claude CI Action, a dynamic workflow, an agent team — then the capstone.</td>
+        <td class="after">Works while you're out of the chair — inside the harness you built.</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>House rules for your project</h2>
+    <div class="rules">
+      <div class="rule"><div class="ic">🌱</div><b>It never resets</b><p>Unlike a shared sandbox, your project only moves forward. Labs never wipe it — everything you build stays and compounds.</p></div>
+      <div class="rule"><div class="ic">📌</div><b>Commit at every lab boundary</b><p>End each lab with a commit. That's your safety net: any experiment can be rolled back to the last lab's state with git, not with a reset script.</p></div>
+      <div class="rule"><div class="ic">🐛</div><b>Your bugs are the curriculum</b><p>The scaffold is generated code — it will contain real imperfections (money math is a classic). Later labs ask your reviews, hooks and agents to find them. Don't pre-polish.</p></div>
+      <div class="rule"><div class="ic">🏠</div><b>It leaves with you</b><p>The capstone deliverable is this repo: context-engineered, spec-driven, connected, harnessed, autonomous. It's your template for the first real project back at work.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering Bootcamp — Your Project</div>
+    <div><a href="index.html">Bootcamp home</a> · <a href="lab-1-foundations.html">Start in Lab 1 →</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('copyPrompt').addEventListener('click',function(){
+  var t=document.getElementById('kickoff').textContent;
+  navigator.clipboard.writeText(t).then(()=>{this.textContent='✓ Copied';setTimeout(()=>this.textContent='⧉ Copy prompt',1600);});
+});
+(function(){
+  var key='rtBootcampProject';
+  var boxes=document.querySelectorAll('.check input[type=checkbox]');
+  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
+  });
+})();
+</script>
+</body>
+</html>

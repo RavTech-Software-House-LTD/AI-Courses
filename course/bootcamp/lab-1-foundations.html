@@ -101,12 +101,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-1/RavTech-Session1-Foundations.html">Session 1 deck</a></div>
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-1/RavTech-Session1-Foundations.html">Session 1 deck</a><span>·</span><a href="student-project.html">Your project</a></div>
     <div class="kicker">Lab 1 · Day 1 · 11:40–12:40</div>
     <h1>Foundations</h1>
     <div class="meta">
       <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip">Arena: <b>your Splitter project</b></span>
       <span class="chip"><b>44</b> deck concepts covered</span>
     </div>
   </div>
@@ -118,12 +118,13 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     <div class="setup">
       <h3>Before you start</h3>
       <ul>
-        <li>Open a terminal <b>in <code>projects/demo-project</code></b> — <code>uv sync</code> has already been run for you, so the environment is ready.</li>
-        <li>Start Claude Code from inside that folder: <code>claude</code>.</li>
-        <li><b>Reset between tasks or before handing off:</b> from inside <code>projects/demo-project</code>, run <code>git checkout -- .</code> to discard any edits and return to the clean starting state.</li>
+        <li>You've already confirmed Claude Code is healthy (<code>claude doctor</code>) and you have an <b>empty folder</b> ready outside this course repo — e.g. <code>~/splitter</code>. Nothing to install yet: there's no project there yet.</li>
+        <li>The scaffold itself is <b>Task 1.1</b>, not setup — you'll get the kickoff prompt from <a href="student-project.html">student-project.html</a> and watch Claude Code build it.</li>
+        <li><b>Health check once it exists:</b> from inside your project folder, <code>uv run pytest -q</code> green is your sign the scaffold landed cleanly.</li>
+        <li><b>Safety net:</b> unlike a shared sandbox, Splitter never resets between tasks or labs. Run <code>git commit</code> at the end of this lab instead — that's your rollback point if a later experiment goes wrong.</li>
       </ul>
     </div>
-    <div class="warn"><b>Do not "fix" the sandbox.</b> This repo has a few things planted on purpose for later tasks and later labs: <code>validateToken()</code> in <code>src/auth.py</code> returns <code>None</code> on an expired token instead of raising, <code>src/webhooks/stripe.py</code> stores money as <code>float</code>, and <code>tests/money_goal_demo.py</code> is red by design. None of today's tasks ask you to fix these — if you notice them, leave them alone.</div>
+    <div class="warn"><b>Don't pre-polish what Claude generates.</b> Splitter is LLM-written money code, so expect it to contain real imperfections — money math is a classic spot for them. None of today's tasks ask you to fix anything you notice; that's later labs' job. Leave it alone for now.</div>
   </div>
 </section>
 
@@ -134,24 +135,35 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
     <!-- TOPIC 1 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Agentic Engineering &amp; Orientation</h3><span class="tmin">~6 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Agentic Engineering &amp; Orientation</h3><span class="tmin">~13 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>What makes it an agent, not autocomplete?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Kick off your project</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Scaffold Splitter with a single real run, and use it to see the agent loop and the anatomy of a session live — before either is explained on a slide.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Go to <a href="student-project.html">student-project.html</a>. Create the empty folder it describes, start Claude Code inside it, and paste its kickoff prompt. While it works, watch the transcript instead of jumping to the final summary: the startup header, your one prompt, each tool call paired with what came back, the inline diffs, the status bar. Let the whole run land, then check it against that page's acceptance checklist.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter repo passes every item on student-project.html's "Base is ready when…" checklist — tests green, endpoints serving, seed script populated <code>app.db</code>, initial commit made, zero agentic files present.</li><li>You can point to one spot in the transcript where you can see Claude act, then see what it observed as a result, before it decided what to do next.</li></ul></div>
+          <details><summary>Hint</summary>That act → observe pairing, repeated step after step, is the agent loop itself — you're watching it iterate for real instead of reading about it. The startup header, the diffs, the status bar around it are the anatomy of the session it's running in.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#9">Claude Code · The agent loop</a> · <a href="../session-1/RavTech-Session1-Foundations.html#14">Anatomy of a session</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>What makes it an agent, not autocomplete?</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Be able to say, in your own words, why "model + tools + loop" counts as agentic rather than one-shot AI assistance — and place your own recent work on that spectrum.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one real task you did recently with any AI tool. Decide which side of the "traditional AI assist vs. agentic engineering" divide it landed on, and what would have to change for it to land on the other side.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the three ingredients of an agent from memory.</li><li>You've written 2–3 sentences naming your example task and the one concrete change that would move it toward the agentic column.</li></ul></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Look back at the Splitter scaffold run you just watched. Decide why that multi-step, tool-using build counts as agentic rather than one-shot AI assistance. Then think of a task you've done with a chat-only AI tool that stayed on the other side of that divide, and say what one change would move it across.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the three ingredients of an agent from memory.</li><li>You've written 2–3 sentences naming your chat-only example and the one concrete change that would move it toward the agentic column.</li></ul></div>
           <details><summary>Hint</summary>The deck's practical test: does the model see the actual result of its own action before deciding what to do next, or does it just hand you one answer and stop?</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#2">Agentic Engineering · What is an agent?</a> · <a href="../session-1/RavTech-Session1-Foundations.html#3">Definition</a> · <a href="../session-1/RavTech-Session1-Foundations.html#4">Paradigm shift</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Locate yourself on the maturity model</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Locate yourself on the maturity model</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Place your own team or project honestly on the 8-level maturity ladder, and connect that to what today and the rest of the course will cover.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick a real repo you work in (or <code>demo-project</code> if you don't have one handy). Decide, with a concrete reason, which of the 8 levels it's actually operating at today — not where you wish it were.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a real repo you work in — the Splitter you just scaffolded counts, but only if you judge it honestly: it's brand new and has zero agentic files, so using Claude Code well to build it doesn't automatically mean it's high on the ladder. Decide, with a concrete reason, which of the 8 levels it's actually operating at today.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a level (1–8) and one piece of evidence for it (a habit, a file, a workflow).</li><li>You can say which of today's topics you expect to move that number.</li></ul></div>
           <details><summary>Hint</summary>The model isn't linear — a team can be advanced in one repo and basic in another. Don't average across every project you touch; pick one and judge it on its own.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#5">Agentic Engineering · Maturity model</a> · <a href="../session-1/RavTech-Session1-Foundations.html#6">Course info · Course roadmap</a> · <a href="../session-1/RavTech-Session1-Foundations.html#7">Agenda</a></div>
@@ -161,47 +173,36 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
     <!-- TOPIC 2 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Claude Code — the tool itself</h3><span class="tmin">~14 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Claude Code — the tool itself</h3><span class="tmin">~10 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Prove your install is healthy</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Confirm your tool, choose your workflow</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Confirm your Claude Code install, auth, and active model are all in a working state before you touch the sandbox — and know whether you're working CLI-first, through an IDE extension, or both.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Without being told the exact command, find the one-word CLI diagnostic Claude Code ships specifically for checking auth / MCP / config health, and run it. Then decide, for your own machine, whether you'd reach for the terminal or an IDE extension for today's work.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your Claude Code version and which model is currently active.</li><li>You can report one thing the diagnostic told you (auth status, MCP status, or similar).</li></ul></div>
-          <details><summary>Hint</summary>The Installation slide names this diagnostic as the thing to "memorize" — it's your first stop whenever something misbehaves, not just at setup.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Know what the diagnostic you already ran before this lab told you about your setup, and decide deliberately whether you're working CLI-first, through an IDE extension, or both for the rest of the bootcamp.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Without re-running the full diagnostic, recall what the one-word CLI health-check Claude Code ships (auth / MCP / config) reported before this lab — your version, auth status, active model. Then, inside your new Splitter folder, decide whether you'll default to a plain terminal or an IDE extension today.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your Claude Code version and which model is currently active.</li><li>You can say whether you're going CLI-first, IDE-first, or both, and why.</li></ul></div>
+          <details><summary>Hint</summary>The Installation slide names this diagnostic as the thing to "memorize" — it's your first stop whenever something misbehaves later, not just a one-time setup check.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#8">Claude Code · Introduction</a> · <a href="../session-1/RavTech-Session1-Foundations.html#10">Installation</a> · <a href="../session-1/RavTech-Session1-Foundations.html#11">IDE integration</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Trigger the loop, read the anatomy</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Get Claude Code to make one small, real edit inside <code>demo-project</code>, and be able to point to every part of the resulting transcript: startup header, your prompt, tool call + result, inline diff, status bar.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Ask Claude to make a small, low-risk, reversible change somewhere in the codebase — your choice of what. Watch it work step by step instead of only reading its final summary.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can label, on the transcript you just produced, which part is Reason, which is Act, and which is Observe.</li><li>You can point to the exact diff line(s) it changed.</li></ul></div>
-          <details><summary>Hint</summary>Look for the paired action/result markers in the transcript — one line is what Claude did, the very next is what it saw come back.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#9">Claude Code · The agent loop</a> · <a href="../session-1/RavTech-Session1-Foundations.html#14">Anatomy of a session</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Recon the command surface &amp; the config</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Recon the command surface &amp; the config</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Know where Claude Code's behavior is configured versus where its commands live — without memorizing a list.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Find the one slash command that lists every other command and keybinding. Separately, locate the file where this project's permission mode, model, and hooks are actually set — don't just recall the deck slide, look at the live file.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the config file (and which of the three scopes it lives in) that controls what runs without asking.</li><li>You've listed at least 4 slash commands you didn't already know.</li></ul></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find the one slash command that lists every other command and keybinding. Separately: Splitter has no config file of its own yet, so instead locate where <b>your</b> global, all-projects settings live on your own machine, and figure out which of the three scope levels you'll reach for first once Splitter needs its own.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the global settings file's path and which of the three scopes it is.</li><li>You've listed at least 4 slash commands you didn't already know.</li></ul></div>
           <details><summary>Hint</summary>There are three scope levels for this kind of config: one for you everywhere, one shared with the team, one local-only and never committed.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#12">Claude Code · Slash commands</a> · <a href="../session-1/RavTech-Session1-Foundations.html#13">Configuration (<code>settings.json</code>)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.4</span><h4>Plan before you touch</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Plan before you touch</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Feel the difference Plan Mode makes on a change that touches more than one file, using this repo's real <code>validateToken()</code> situation.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Find the keyboard shortcut that cycles Claude Code into Plan Mode, then ask Claude to <b>plan</b> — not execute — a change that would affect <code>validateToken()</code> in <code>src/auth.py</code> and everything that calls it. Read the plan before you approve or reject anything.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The plan lists the call sites it found for <code>validateToken()</code>.</li><li>You can confirm no file was actually written or edited while you were still in plan mode.</li></ul></div>
+          <div class="g"><span class="lbl">Goal</span><div>Feel the difference Plan Mode makes on a change that touches more than one file, using a real feature idea for your own Splitter code.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find the keyboard shortcut that cycles Claude Code into Plan Mode, then ask Claude to <b>plan</b> — not execute — letting expenses split unevenly (custom per-member shares) instead of always splitting equally, and to find every place in your code that currently assumes an equal split. Read the plan before you approve or reject anything.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The plan lists the files/call sites it found that assume an equal split (balance logic, tests, maybe seed data).</li><li>You can confirm no file was actually written or edited while you were still in plan mode.</li></ul></div>
           <details><summary>Hint</summary>Check the status bar at the bottom of the screen — it names which permission mode you're currently in, so you can confirm the switch actually happened.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#15">Claude Code · Plan Mode</a></div>
         </div>
@@ -226,8 +227,8 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build a six-layer prompt, then break it</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Design one real prompt for a <code>demo-project</code> task using all six layers — role, context, task, constraints, format, examples — then deliberately strip most of them and compare what Claude produces.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick a small, real task touching <code>src/auth.py</code> or <code>src/billing/</code>. Write your own full six-layer prompt for it and send it. Then, in a fresh context, send a vague one-line version asking for the same underlying change and compare the two runs.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Design one real prompt for a Splitter task using all six layers — role, context, task, constraints, format, examples — then deliberately strip most of them and compare what Claude produces.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a small, real task touching your balance-calculation code or one of your routes in <code>src/splitter/</code>. Write your own full six-layer prompt for it and send it. Then, in a fresh context, send a vague one-line version asking for the same underlying change and compare the two runs.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to at least one concrete difference between the two runs (wrong file touched, wrong output format, an unrequested extra change, etc.).</li><li>You can name which missing layer explains that difference.</li></ul></div>
           <details><summary>Hint</summary>Both prompts should ask for the same underlying change — only the amount of scaffolding around it should differ.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#17">Prompt Engineering · Anatomy of a prompt</a> · <a href="../session-1/RavTech-Session1-Foundations.html#18">Vague vs. engineered</a></div>
@@ -242,8 +243,8 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>Apply two techniques you don't already use</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Put two of the seven prompting techniques to work on a real <code>demo-project</code> task, plus one Claude-Code-specific tip.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the seven techniques (specificity, multishot examples, giving a role, XML structure, letting it think, chaining prompts, data-first) pick the two that feel least natural to you, and design a prompt around each for something in the sandbox. Separately, apply one Claude Code tip (being directive, referencing files by path, pointing at an example, planning first, or clearing between tasks).</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Put two of the seven prompting techniques to work on a real Splitter task, plus one Claude-Code-specific tip.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the seven techniques (specificity, multishot examples, giving a role, XML structure, letting it think, chaining prompts, data-first) pick the two that feel least natural to you, and design a prompt around each for something in Splitter. Separately, apply one Claude Code tip (being directive, referencing files by path, pointing at an example, planning first, or clearing between tasks).</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the two techniques and the one tip you used.</li><li>You can describe in one sentence what changed in the output because of them.</li></ul></div>
           <details><summary>Hint</summary>The data-first technique is specifically about ordering — long input before the question, not the other way around.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#19">Prompting Best Practices · Seven techniques</a> · <a href="../session-1/RavTech-Session1-Foundations.html#20">Claude Code tips</a></div>
@@ -254,7 +255,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Spot your own anti-pattern</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Recognize which prompting anti-pattern you personally fall into most often.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's five anti-patterns, pick the one you catch yourself doing most, in any AI tool — not just today's sandbox — and write the "better" version you'd use instead, for a real example from your own work.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's five anti-patterns, pick the one you catch yourself doing most, in any AI tool — not just Splitter — and write the "better" version you'd use instead, for a real example from your own work.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You've named the anti-pattern and written its corrected form for a real example.</li></ul></div>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#21">Prompting Best Practices · Anti-patterns</a></div>
         </div>
@@ -268,10 +269,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Find the ceiling before it finds you</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand why the context window's finiteness — not a bug in the agent — produces confident-but-wrong answers, using the deck's <code>validateToken()</code> story as the model.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>In <code>demo-project</code>, find <code>validateToken()</code> in <code>src/auth.py</code> and count its real callers yourself, by reading — not by trusting a single search pass. Then imagine this codebase were 100x the size: write 2–3 sentences on why the same search could miss callers there, and what "confidently wrong" would look like in that scenario.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written the actual caller count you found in this repo.</li><li>You've written what would change your confidence in that count on a much larger codebase.</li></ul></div>
-          <details><summary>Hint</summary>This repo is small enough that Claude really can see all of it — that's the deliberate contrast with the deck's cautionary story, not a contradiction of it.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Understand why the context window's finiteness — not a bug in the agent — produces confident-but-wrong answers, using the deck's caller-counting story as the model, applied to your own code.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>In your Splitter repo, find the function that computes per-member balances (or the equal-split logic behind it) and count its real callers yourself, by reading — not by trusting a single search pass. Then imagine Splitter were 100x the size, spread across many more files: write 2–3 sentences on why the same search could miss callers there, and what "confidently wrong" would look like in that scenario.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written the actual caller count you found in your own repo.</li><li>You've written what would change your confidence in that count on a much larger codebase.</li></ul></div>
+          <details><summary>Hint</summary>Your repo is small enough that Claude really can see all of it right now — that's the deliberate contrast with the deck's cautionary story about a much bigger codebase, not a contradiction of it.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#22">Context Ceiling · The core problem</a> · <a href="../session-1/RavTech-Session1-Foundations.html#23">Worked example</a></div>
         </div>
       </div>
@@ -279,7 +280,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
     <!-- TOPIC 6 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Context Engineering</h3><span class="tmin">~17 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Context Engineering</h3><span class="tmin">~16 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read your own window</h4><span class="kind hands">Hands-on</span></div>
@@ -292,34 +293,34 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Read the constitution</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Write your first constitution</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Know the difference between global and project-level context homes, and be able to explain why this repo's <code>CLAUDE.md</code> is ordered the way it is.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open this repo's root <code>CLAUDE.md</code>. Identify which section comes first, and argue why — using the idea of which tokens the model weighs most heavily. Then, on your own machine, locate where your global, all-projects preferences would live instead.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the first section of the project's <code>CLAUDE.md</code> and explain in one sentence why it leads.</li><li>You've located the global equivalent path on your own machine.</li></ul></div>
-          <details><summary>Hint</summary>The section order isn't arbitrary — the earliest section is the one where a missed rule costs the most.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Create Splitter's first <code>CLAUDE.md</code> using Claude Code's own bootstrapping command, and know the difference between this project-level file and your global, all-projects preferences.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Splitter has no <code>CLAUDE.md</code> yet — that was deliberate. Run the command that generates a starter one by scanning your codebase, review what it produced, then reorder or edit it so the section you judge most important — the one where a missed rule would cost the most, using the idea of which tokens the model weighs most heavily — comes first. Separately, on your own machine, locate where your global, all-projects preferences would live instead.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the command you used, and the first section of your edited <code>CLAUDE.md</code> with one sentence on why it leads.</li><li>You've located the global equivalent path on your own machine.</li></ul></div>
+          <details><summary>Hint</summary>The command that bootstraps a <code>CLAUDE.md</code> by reading your repository is a single slash command — you're not writing it from a blank file.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#26">Context Engineering · Where context lives</a> · <a href="../session-1/RavTech-Session1-Foundations.html#28"><code>CLAUDE.md</code> (the constitution)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Trace the layers and the loading rules</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Add a path-scoped rule, then trace the layers</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See the memory hierarchy stack in practice — what loads automatically at launch versus only on demand — and understand rule scoping and auto-memory.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/memory</code> and note which CLAUDE.md and rules files are loaded immediately. Then read a file under <code>src/billing/</code> and re-run it — something new should appear that wasn't there before. Separately, open the two files in <code>.claude/rules/</code> and figure out, from their frontmatter, which one is always-on and which one only loads for matching files.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the layer that only appeared after you touched a billing file.</li><li>You can state which of the two rule files is always-on versus path-scoped, and why.</li></ul></div>
-          <details><summary>Hint</summary>The frontmatter key that turns a rule from always-on into path-scoped is a list of glob patterns — look for its absence versus its presence.</details>
+          <div class="g"><span class="lbl">Goal</span><div>See the memory hierarchy stack in practice by adding to it yourself, and understand rule scoping and auto-memory rather than just reading about them.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/memory</code> and confirm it shows the <code>CLAUDE.md</code> you just wrote. Then write one new rule file under <code>.claude/rules/</code>, scoped only to <code>src/splitter/</code> — something concrete about money, e.g. always use integer cents rather than float for amounts — and check its frontmatter to see which key turns it from always-on into path-scoped. Finally, do something during this lab worth remembering across sessions (a decision, a correction) and check afterward whether it shows up as an auto-generated memory.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state which frontmatter key makes your new rule path-scoped instead of always-on, and confirm <code>/memory</code> shows both files.</li><li>You can say whether anything appeared as an auto-memory, and if so, what triggered it.</li></ul></div>
+          <details><summary>Hint</summary>The frontmatter key that turns a rule from always-on into path-scoped is a list of glob patterns — match yours to your <code>src/splitter/</code> package.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#27">Context Engineering · When context loads</a> · <a href="../session-1/RavTech-Session1-Foundations.html#29">Rules (scope)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#30">Memory hierarchy</a> · <a href="../session-1/RavTech-Session1-Foundations.html#31">Auto-memory</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.4</span><h4>Find the lazy-loaded extras</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.4</span><h4>Build your own lazy-loaded extras</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand that skills, MCP servers, and custom agents cost almost nothing until invoked — and see that principle demonstrated on this repo's real setup.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>This repo ships a billing-focused MCP server and a read-only reviewer agent for money-handling code. Find both using the appropriate slash commands, note what shows up before you invoke either, then actually dispatch the agent on <code>src/webhooks/stripe.py</code> and see what comes back to your main session versus what stayed inside its own window.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the MCP server and the custom agent you found.</li><li>You can describe what changed in your main context after the agent finished — a short summary, not its full reading.</li></ul></div>
-          <details><summary>Hint</summary>One skill in this repo's <code>.claude/skills/</code> is deliberately hidden from auto-invocation — its name+description won't appear where the others do. See if you can spot the difference in <code>/context</code>.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Understand that skills, MCP servers, and custom agents cost almost nothing until invoked — by creating your first project skill and your first custom agent for Splitter, from nothing.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Splitter has zero of these today — confirm that with <code>/mcp</code> before adding anything (it should report no servers configured). Then create one project skill under <code>.claude/skills/</code> that does something useful for Splitter (e.g. audits your seed data's balances for consistency), and create one read-only custom agent scoped to your money-handling code (balance and settlement logic). Dispatch the agent once and see what comes back to your main session versus what stayed inside its own window.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>/mcp</code> confirmed zero servers before you started — nothing costs context until it's added.</li><li>You can name the skill and the agent you just created, and describe what changed in your main context after the agent finished — a short summary, not its full reading.</li></ul></div>
+          <details><summary>Hint</summary>A skill needs a name and description Claude can match against a future request; a custom agent needs a scoped system prompt and usually a restricted toolset — same shapes as any Claude Code skill/agent, just pointed at Splitter's money code.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#32">Context Engineering · Skills</a> · <a href="../session-1/RavTech-Session1-Foundations.html#33">MCP</a> · <a href="../session-1/RavTech-Session1-Foundations.html#34">Subagents</a> · <a href="../session-1/RavTech-Session1-Foundations.html#35">Custom agents</a></div>
         </div>
       </div>
@@ -338,8 +339,8 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">6.6</span><h4>Would this rule survive the three tests?</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Practice judging whether a context-engineering artifact — a rule, a CLAUDE.md line — is well-written.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open this repo's money-handling rule file and check it against the three tests: does it name a specific library/type, does it show a good/bad example, does it prevent a real mistake. Then write one rule of your own, for any project, that would fail at least one test — and fix it.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed the repo's rule passes all three tests.</li><li>You've written a before/after pair of your own that goes from failing to passing.</li></ul></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Take the money/rounding rule you wrote in 6.3 and check it against the three tests: does it name a specific library/type, does it show a good/bad example, does it prevent a real mistake. Fix it if it falls short. Then write one more rule, for any project, that would fail at least one test on purpose — and fix that one too.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed your own rule passes all three tests, fixing it if it didn't.</li><li>You've written a before/after pair for a second rule that goes from failing to passing.</li></ul></div>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#37">Context Engineering · Anti-patterns &amp; tests</a></div>
         </div>
       </div>
@@ -357,13 +358,13 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
     <!-- TOPIC 7 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Graphify</h3><span class="tmin">~5 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Graphify</h3><span class="tmin">~4 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Build and query a structural graph of this repo</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Install Graphify, build a real dependency graph for this repo's source code, and ask it the same "who calls this?" question you traced by hand earlier.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Install the Graphify CLI (the package name isn't quite what you'd guess) and point it at just this repo's <code>src/</code> folder. Open what it produces, then ask it who calls <code>validateToken()</code> and compare the answer to your hand-count from the Context Ceiling task.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Install Graphify, build a real dependency graph for Splitter's source code, and ask it the same "who calls this?" question you traced by hand earlier.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Install the Graphify CLI (the package name isn't quite what you'd guess) and point it at just your Splitter repo's <code>src/</code> folder. Open what it produces, then ask it who calls the balance function you traced in the Context Ceiling task and compare the answer to your hand-count.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>The graph's answer matches (or corrects) your earlier hand-count.</li><li>You can name one thing the tool flags as a "god node" in this codebase.</li></ul></div>
           <details><summary>Hint</summary>This is a Python tool, not an npm one — the package name has an extra letter you might not expect.</details>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#41">Graphify · How it works</a> · <a href="../session-1/RavTech-Session1-Foundations.html#42">Install &amp; use</a></div>
@@ -383,7 +384,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
     <!-- TOPIC 8 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~2 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~1 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">8.1</span><h4>Retro: what will you actually change Monday morning?</h4><span class="kind think">Thinking</span></div>
@@ -404,7 +405,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">S.1</span><h4>Take the deck's homework further</h4><span class="kind stretch">Stretch</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Extend today's work into the take-home assignment the deck sets up for Session 2.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick 2–3 items from the deck's homework list — rewriting a prompt with all six layers, keeping three <code>CLAUDE.md</code> levels at once, writing your own reusable skill, etc. — and do them on a real project of your own, not the sandbox.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick 2–3 items from the deck's homework list — rewriting a prompt with all six layers, keeping three <code>CLAUDE.md</code> levels at once, writing your own reusable skill, etc. — and do them on a real project of your own, at work or elsewhere, not Splitter.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You have artifacts (files, diffs, a one-page summary) you could bring to Session 2.</li></ul></div>
           <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#45">Wrap-up · Homework</a></div>
         </div>
@@ -431,20 +432,20 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <summary>Coverage matrix — 44 concepts → tasks</summary>
       <table>
         <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
-        <tr><td>Agentic Engineering · What is an agent?</td><td class="tk">1.1</td></tr>
-        <tr><td>Agentic Engineering · Definition</td><td class="tk">1.1</td></tr>
-        <tr><td>Agentic Engineering · Paradigm shift</td><td class="tk">1.1</td></tr>
-        <tr><td>Agentic Engineering · Maturity model</td><td class="tk">1.2</td></tr>
-        <tr><td>Course info · Course roadmap</td><td class="tk">1.2</td></tr>
-        <tr><td>Course info · Agenda</td><td class="tk">1.2</td></tr>
+        <tr><td>Agentic Engineering · What is an agent?</td><td class="tk">1.2</td></tr>
+        <tr><td>Agentic Engineering · Definition</td><td class="tk">1.2</td></tr>
+        <tr><td>Agentic Engineering · Paradigm shift</td><td class="tk">1.2</td></tr>
+        <tr><td>Agentic Engineering · Maturity model</td><td class="tk">1.3</td></tr>
+        <tr><td>Course info · Course roadmap</td><td class="tk">1.3</td></tr>
+        <tr><td>Course info · Agenda</td><td class="tk">1.3</td></tr>
         <tr><td>Claude Code · Introduction</td><td class="tk">2.1</td></tr>
-        <tr><td>Claude Code · The agent loop</td><td class="tk">2.2</td></tr>
+        <tr><td>Claude Code · The agent loop</td><td class="tk">1.1</td></tr>
         <tr><td>Claude Code · Installation</td><td class="tk">2.1</td></tr>
         <tr><td>Claude Code · IDE integration</td><td class="tk">2.1</td></tr>
-        <tr><td>Claude Code · Slash commands</td><td class="tk">2.3</td></tr>
-        <tr><td>Claude Code · Configuration (<code>settings.json</code>)</td><td class="tk">2.3</td></tr>
-        <tr><td>Claude Code · Anatomy of a session</td><td class="tk">2.2</td></tr>
-        <tr><td>Claude Code · Plan Mode</td><td class="tk">2.4</td></tr>
+        <tr><td>Claude Code · Slash commands</td><td class="tk">2.2</td></tr>
+        <tr><td>Claude Code · Configuration (<code>settings.json</code>)</td><td class="tk">2.2</td></tr>
+        <tr><td>Claude Code · Anatomy of a session</td><td class="tk">1.1</td></tr>
+        <tr><td>Claude Code · Plan Mode</td><td class="tk">2.3</td></tr>
         <tr><td>Prompt Engineering · The core skill</td><td class="tk">3.1</td></tr>
         <tr><td>Prompt Engineering · Anatomy of a prompt</td><td class="tk">3.2</td></tr>
         <tr><td>Prompt Engineering · Vague vs. engineered</td><td class="tk">3.2</td></tr>

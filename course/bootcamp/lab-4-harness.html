@@ -101,12 +101,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-4/RavTech-Session4-Harness-Governance.html">Session 4 deck</a></div>
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-4/RavTech-Session4-Harness-Governance.html">Session 4 deck</a></div>
     <div class="kicker">Lab 4 · Day 2 · 14:55–15:55</div>
     <h1>Build the Harness</h1>
     <div class="meta">
       <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip">Arena: <b>your Splitter project</b></span>
       <span class="chip"><b>38</b> deck concepts covered</span>
     </div>
   </div>
@@ -118,12 +118,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     <div class="setup">
       <h3>Before you start</h3>
       <ul>
-        <li><code>cd</code> into <code>projects/demo-project</code> — every task below happens inside this folder.</li>
-        <li>Confirm the green baseline before you touch anything: <code>uv run pytest -q</code> should show every test passing. If it isn't green, ask an instructor before proceeding — the harness tasks assume you're starting clean.</li>
-        <li>Reset to a clean slate any time with <code>git checkout -- .</code> — this discards edits to tracked files. Any new hook files you added yourself under <code>.claude/hooks/</code> are untracked, so this reset will <b>not</b> remove them — keep building on your own additions across tasks.</li>
+        <li><code>cd</code> into your Splitter project (e.g. <code>~/splitter</code>) and start <code>claude</code> there — every task below happens in your own repo, not a shared sandbox.</li>
+        <li>Confirm the green baseline before you touch anything: <code>uv run pytest -q</code> should show every test passing. If it isn't, fix that first — the harness tasks assume you're starting clean, same as every lab.</li>
+        <li>Commit a checkpoint before you experiment: <code>git add -A &amp;&amp; git commit</code>. Your project never gets reset for you — if a task like 2.2 leaves something broken, this commit is what you roll back to. Every hook and setting you build today stays in your repo for good.</li>
       </ul>
     </div>
-    <div class="warn"><b>Do not "fix" the sandbox.</b> This repo contains deliberately planted flaws — for example, float arithmetic in money-handling paths — used by the audit and review tasks below. Find them when a task asks you to; don't pre-fix them, and don't be surprised when a review command flags something that's been there on purpose the whole time.</div>
+    <div class="warn"><b>Don't pre-fix your own code.</b> Splitter's application code was scaffolded by Claude from a single prompt — it's real, LLM-generated money-handling logic, and it very likely contains real issues (money math is a classic source). Let the review tasks below find them; don't go hunting and patching things before a task asks you to.</div>
   </div>
 </section>
 
@@ -148,15 +148,15 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Backpressure</h3><span class="tmin">~11 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Backpressure</h3><span class="tmin">~15 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Map the harness</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Inventory your six components</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Locate all six harness components inside this sandbox: hooks, tests, types, linters, permissions, and audit logs.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>For each component, name the exact file or folder that implements it — and, for each, explain in one line what could quietly go wrong if it were missing.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to six concrete paths in the repo.</li><li>Each one has a one-line "what breaks without this" answer.</li></ul></div>
-          <details><summary>Hint</summary>Start from <code>.claude/</code> and <code>pyproject.toml</code> — the six components are spread across just those two places.</details>
+          <div class="g"><span class="lbl">Goal</span><div>For each of the six harness components — hooks, tests, types, linters, permissions, audit logs — decide whether your Splitter project already has it (and where) or whether it's still missing.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>For every component that's still missing, name in one line what could quietly go wrong without it, specific to a money-splitting API — what happens if nothing catches a bad balance calculation, for instance.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a six-row list, each marked present (with a path) or missing (with a one-line risk).</li></ul></div>
+          <details><summary>Hint</summary><code>tests/</code> from your kickoff prompt is a safe bet already present — the other five are almost certainly still missing. That gap is exactly what the rest of this lab fills in.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a “harness”?</a></div>
         </div>
       </div>
@@ -164,11 +164,22 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Feel the backpressure loop</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Introduce one small logic problem of your own design into <code>src/</code>, then let the mechanical gates push back before you tell anyone how to fix it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Choose which gate should catch your bug — a broken test assertion, a type mismatch, or a lint violation — and design it so a step-by-step checklist instruction couldn't have anticipated it, only an outcome-based constraint ("the gates must be green") could.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've watched at least one gate go red on your change, then green again.</li><li>You never wrote the fix out as a set of steps — only the failing gate's own message guided it.</li></ul></div>
-          <details><summary>Hint</summary>The three gates are the test suite, the linter, and the type checker — pick whichever failure mode is easiest for you to reason about.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Backpressure — the concept · Constraints over checklists · The test as backpressure · Types &amp; linters as backpressure</a></div>
+          <div class="g"><span class="lbl">Goal</span><div>Introduce one small logic problem of your own design into <code>src/splitter/</code>, then let your pytest suite push back before you tell anyone how to fix it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a change your balance-math tests should catch, and design it so a step-by-step checklist instruction couldn't have anticipated it — only an outcome-based constraint ("the suite must be green") could.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've watched at least one test go red on your change, then green again once you fix it.</li><li>You never wrote the fix out as a set of steps — only the failing assertion's own message guided it.</li></ul></div>
+          <details><summary>Hint</summary>Your balance-math tests already exercise uneven splits (like 100 across 3 members) — a natural place to break something on purpose.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Backpressure — the concept · Constraints over checklists · The test as backpressure</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Build the other two gates</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Add a type-checking or linting gate to your Splitter project that doesn't exist yet — then find one generated test that's too weak (asserts too little) and strengthen it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick your own tool (mypy, pyright, ruff, flake8 — your call) and wire it so it's runnable with one command. For the weak test, decide what a stronger assertion should check — an exact balance value instead of just "the request succeeded," for example.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new gate runs and reports real output — clean or with findings — on your current code.</li><li>Your strengthened test asserts something more specific than before, and still passes.</li></ul></div>
+          <details><summary>Hint</summary>The deck treats types and linters as backpressure the same way tests are — mechanical, no negotiation. Money code paired with a loose type checker is a common combination worth tightening.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Types &amp; linters as backpressure</a></div>
         </div>
       </div>
     </div>
@@ -177,34 +188,34 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>Hooks</h3><span class="tmin">~22 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Map the lifecycle</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Design your lifecycle</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Using <code>.claude/settings.json</code> and the scripts under <code>.claude/hooks/</code>, build a table of every hook event actually wired in this sandbox: its cadence (session / turn / tool) and whether it's allowed to block.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Two events from the deck — <code>StopFailure</code> and <code>SubagentStop</code> — aren't installed here. Explain why a real team might still want each one, and what it would be for.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a complete table for every hook present in <code>settings.json</code>.</li><li>You have a one-line note on each of the two events that are absent.</li></ul></div>
-          <details><summary>Hint</summary>There are seven scripts under <code>.claude/hooks/</code> — match each one to the event that fires it.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Nothing is wired into <code>.claude/settings.json</code> yet. From the full hook lifecycle the deck covers, decide which events you'll actually build for Splitter today, and note their cadence (session / turn / tool) and whether each is allowed to block.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick two events you're deliberately leaving out for now — <code>StopFailure</code> and <code>SubagentStop</code> are good candidates — and explain why a real team might still want each one eventually, and what it would be for.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short table of the events you're building today, each with cadence and can-block noted.</li><li>You have a one-line "why eventually" for the two you're skipping.</li></ul></div>
+          <details><summary>Hint</summary>This is a plan, not an inventory — <code>.claude/hooks/</code> is empty until you write into it in the next two tasks. (Optional afterward: <code>projects/demo-project/.claude/hooks/</code> in the course repo has a real seven-hook suite worth a skim for ideas — but design yours first.)</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a hook? · The full lifecycle · SessionStart &amp; SessionEnd · UserPromptSubmit · Stop &amp; StopFailure · SubagentStop &amp; Notification</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build your own PreToolUse guard</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build your first PreToolUse guard</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Write a new <code>PreToolUse</code> hook that blocks one dangerous action of your own choosing — something the existing guards don't already cover.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Write a <code>PreToolUse</code> hook from scratch that blocks one dangerous action of your own choosing against your Splitter repo — a destructive git command, or deleting/overwriting <code>app.db</code>, for example.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Design your own detection logic — a command pattern, a file path, an argument shape — and choose your own output form: a plain exit code, or a richer structured decision.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You ask Claude to perform the exact action you targeted and it visibly gets refused, with your reason surfaced back to it.</li><li>A safe variant of the same action proceeds normally.</li></ul></div>
-          <details><summary>Hint</summary>Every hook here is a standalone script wired by matcher — you don't need to touch the existing guards to add one alongside them.</details>
+          <details><summary>Hint</summary>A hook is just a script wired by matcher in <code>settings.json</code> — you're building this one from nothing, so start small and specific.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PreToolUse — the most important hook</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.3</span><h4>Build a PostToolUse hook</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.3</span><h4>Build your first PostToolUse hook</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add a new <code>PostToolUse</code> hook of your own design — either extend what gets recorded after a tool call, or write a checker that reacts to something in the result.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Add a <code>PostToolUse</code> hook of your own design — either something that records what happened after a tool call, or a checker that reacts to something in the result.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Decide whether your hook should ever talk back to Claude on its non-blocking feedback channel, or stay purely observational — and justify the choice given that this event can never block.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>After making an edit, you can show the evidence your hook produced — a new log line, or a message that changed Claude's next move.</li></ul></div>
-          <details><summary>Hint</summary>Three <code>PostToolUse</code> hooks already fire on every edit here, in a fixed order — yours becomes a fourth, not a replacement.</details>
+          <details><summary>Hint</summary>Build it to append one JSON line per event — you'll lean on this exact hook again in the Governance topic's audit-trail task.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PostToolUse</a></div>
         </div>
       </div>
@@ -212,10 +223,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">3.4</span><h4>Predict the contract, then verify it</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Before opening any hook's source code, predict what stdin fields would be available on an event of your choosing, and what would let it block versus not.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Verify your prediction against the real committed sample payload for that event — where were you right, and where did you assume something that turned out wrong?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the general rule for which events can block and which can't.</li><li>You've caught at least one place your prediction needed correcting.</li></ul></div>
-          <details><summary>Hint</summary>Every event's contract has the same two halves — identifiers plus event-specific data on stdin, then an exit code and optional structured output.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Before checking any documentation, predict what stdin fields would be available on a hook event of your choosing, and what would let it block versus not.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Verify your prediction against the real stdin your own hook received in task 3.2 or 3.3 — dump it to a file if you didn't already. Where were you right, and where did you assume something that turned out wrong?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the general rule for which events can block and which can't.</li><li>You've caught at least one place your prediction needed correcting, using your own hook's real input as evidence.</li></ul></div>
+          <details><summary>Hint</summary>Every event's contract has the same two halves — identifiers plus event-specific data on stdin, then an exit code and optional structured output. Add one debug line to your own script that dumps its stdin to a temp file so you can inspect it.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuration (<code>settings.json</code>) · Inputs &amp; outputs — the contract · Common patterns</a></div>
         </div>
       </div>
@@ -223,10 +234,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">3.5</span><h4>Hooks on a wider ring</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Explain how the same hooks that run locally in this sandbox would behave if a CI pipeline ran them on every pull request instead.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Explain how the hooks you just built for local use would need to change if a CI pipeline ran them on every pull request instead.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Identify one thing that gets harder to guarantee once a hook runs in CI instead of on your own machine — matcher correctness, secret availability, or something else you notice.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain, in your own words, why a team with many repos would want to ship its hook policy as one reusable, versioned unit rather than hand-copying <code>settings.json</code> into each repo.</li></ul></div>
-          <details><summary>Hint</summary>Compare what already exists under this repo's <code>.github/workflows/</code> to what the same gates do when you run them locally.</details>
+          <details><summary>Hint</summary>Splitter doesn't have CI yet — that's Lab 5. Reason about it from your own <code>.claude/settings.json</code>, not from an existing pipeline.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">CI integration</a></div>
         </div>
       </div>
@@ -249,10 +260,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Design your own permission rule</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add one new rule of your own choosing to the permissions policy in <code>.claude/settings.json</code> — something you personally think is currently too loose or too strict for this billing API.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Justify which tier you put it in — auto-granted, always-ask, or hard-blocked — thinking through what it means for a deny rule to always win over an ask rule, which always wins over an allow rule.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new rule's effect live — an action that now behaves differently than before you added it.</li></ul></div>
-          <details><summary>Hint</summary>The existing policy already has at least one example of each tier — find them before writing your own.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Add rules to the permissions policy in <code>.claude/settings.json</code> for your Splitter project — think about commands like <code>uv</code>, <code>pytest</code>, <code>git</code>, and direct <code>sqlite3</code> access to <code>app.db</code>.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write at least one rule per tier — auto-granted, always-ask, hard-blocked — and justify each placement, thinking through what it means for a deny rule to always win over an ask rule, which always wins over an allow rule.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your policy's effect live — an action that now behaves differently than before you added the rule.</li></ul></div>
+          <details><summary>Hint</summary>You're likely starting from an empty or near-empty permissions block — writing one rule per tier is the fastest way to see all three interact.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuring permissions</a></div>
         </div>
       </div>
@@ -260,10 +271,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">4.3</span><h4>Verify, don't assume</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run the built-in command that lists the active hook configuration, then cross-check its listing against what's actually wired in <code>settings.json</code>.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one hook and verify its real behavior directly — by feeding it one of its own committed sample inputs — rather than trusting that it works just because it's listed.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed with your own eyes that a specific hook does what its listing claims, using a real sample input.</li></ul></div>
-          <details><summary>Hint</summary>Every hook here ships with committed sample payloads it was built and tested against — find where they live before you improvise your own.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Run the built-in command that lists the active hook configuration, then cross-check its listing against what's actually wired in your <code>settings.json</code>.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one hook and verify its real behavior directly — feed it a small hand-written stdin payload (or reuse the one you captured in task 3.4) — rather than trusting that it works just because it's listed.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed with your own eyes that a specific hook does what its listing claims, using a real input you constructed or captured yourself.</li></ul></div>
+          <details><summary>Hint</summary>You don't have committed sample payloads yet — that's fine, pipe a small JSON string into the script directly and check its exit code.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The <code>/hooks</code> command</a></div>
         </div>
       </div>
@@ -273,12 +284,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>Governance</h3><span class="tmin">~8 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Draft your own contract clauses</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Draft your Splitter Agent Responsibility Contract</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Read this repo's Agent Responsibility Contract, then draft two new clauses for your own team or organization — one thing the agent may do autonomously, one thing that's forbidden.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Every clause in the real contract names a specific enforcer — a hook, a permission rule, or a human process. Do the same for your two clauses; a clause with no enforcer behind it is just a wish.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two clauses, each paired with a mechanism you could actually build or point to.</li></ul></div>
-          <details><summary>Hint</summary>Notice which single row in this repo's contract is honestly labeled as convention rather than a mechanical enforcer — that's a deliberate design choice worth understanding before you write your own.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Write your own Agent Responsibility Contract for your Splitter project — 2 to 3 clauses covering what the agent may do autonomously, and what's forbidden.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Every clause needs a named enforcer — a hook, a permission rule, or a human process. A clause with no enforcer behind it is just a wish; pair each of yours with a mechanism you actually built today or could point to.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have 2–3 clauses, each paired with a mechanism you could actually build or point to.</li><li>If one clause is honestly convention-only, with no mechanical enforcer, you can say why that's still a defensible choice.</li></ul></div>
+          <details><summary>Hint</summary>Look back at your own hooks and permission rules from today — most of your clauses should just be describing, in plain language, a mechanism you already built.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The Agent Responsibility Contract</a></div>
         </div>
       </div>
@@ -286,10 +297,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4>Run both review commands</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Make a small change of your own, then run the diff-review command, and separately, the dedicated security-review command.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>This sandbox has more than one deliberately planted money-handling flaw. Using only what the two review commands surface, see how many you can find and explain.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>At least one review command has surfaced a specific, real finding (a file and a line) that you can explain in plain language.</li><li>You can state which of the two commands you'd reach for before opening your own pull request versus reviewing someone else's.</li></ul></div>
-          <details><summary>Hint</summary>Money-handling code is where this repo's own planted flaws live — it isn't the only place to look, but it's a good place to start.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Run the diff-review command, and separately, the dedicated security-review command, over your Splitter scaffold and your Lab 2 recurring-expenses feature diff.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Splitter's application code is real, LLM-scaffolded money-handling logic — it's likely to yield real findings (float arithmetic on amounts and rounding on uneven splits are common culprits, but don't assume those are the only candidates). See what each command actually surfaces.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>At least one real finding has been triaged — either fixed, or explicitly waived with your written reasoning for why it's acceptable to leave.</li><li>You can state which of the two commands you'd reach for before opening your own pull request versus reviewing someone else's.</li></ul></div>
+          <details><summary>Hint</summary>Money-handling code (balances, splits, settlements) is a good place to start looking, but don't assume it's the only place a real finding could turn up.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Review commands — <code>/code-review</code> &amp; <code>/review</code> · The <code>/security-review</code> command</a></div>
         </div>
       </div>
@@ -297,10 +308,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">5.3</span><h4>Read the audit trail</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>After the tool calls you've made so far in this lab, inspect the audit log this sandbox has been writing all along.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>After the tool calls you've made so far in this lab, inspect the audit log your own PostToolUse hook from task 3.3 has been writing.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Find a log line that corresponds to a specific action you took, and identify one field you'd want added if this were a real compliance audit.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to a real line in the log matching something you did.</li><li>You can name a concrete gap in what it currently records.</li></ul></div>
-          <details><summary>Hint</summary>The log is append-only, one JSON event per line — a format built to be grepped and shipped, not read top-to-bottom.</details>
+          <details><summary>Hint</summary>If you designed your hook to append one JSON line per event, this is the moment that design choice pays off — grep it, don't scroll it.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Audit trails · Compliance &amp; observability</a></div>
         </div>
       </div>
@@ -310,12 +321,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>Cost</h3><span class="tmin">~7 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read the multi-model split already in place</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Design your own multi-model split</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Inspect the model and effort level pinned for this session versus the model pinned for the money-focused review subagent.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Explain, in terms of cost mechanics — roughly what each model tier costs per token and what kind of work it suits — why the expensive model sits in the driver's seat while a cheaper model handles the focused review.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the reasoning in one or two sentences.</li></ul></div>
-          <details><summary>Hint</summary>One file pins the main session's model and effort level; a separate agent definition pins its own, different model.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Check which model and effort level are currently active for your main session, then decide whether the subagent or custom agent you built in Lab 1 should run on that same model, or a cheaper one.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Reason in terms of cost mechanics — roughly what each model tier costs per token and what kind of work it suits — to justify your choice: should a narrowly scoped job, like reviewing your balance code, sit on the expensive model driving your main session, or a cheaper one?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your reasoning in one or two sentences.</li><li>If you changed anything, you can point to the line in your agent's config where you pinned the model.</li></ul></div>
+          <details><summary>Hint</summary>The pricier the model, the more its cost scales with how much context it has to read — a narrowly scoped subagent job is exactly where a cheaper tier earns its keep.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Cost mechanics — per token · Multi-model strategy</a></div>
         </div>
       </div>
@@ -323,10 +334,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Design your own spend guard</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Sketch, in plain prose, what a Stop-hook-based spending guard would need to check to pause a runaway session.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Since there's no single settings key for a cost cap, decide what signal your guard would look at, and what threshold would trigger it.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain why cost budgets here are an operational habit — monitoring plus a stop-style gate — rather than one configuration value.</li><li>Your sketch names a concrete signal it would check.</li></ul></div>
-          <details><summary>Hint</summary>This sandbox already has a Stop hook that blocks on a different signal entirely — a spend guard would follow the same shape, checking a different condition.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Sketch, in plain prose, what a Stop-hook-based spending guard would need to check to pause a runaway session on your Splitter project.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Since there's no single settings key for a cost cap, decide what signal your guard would look at — turn count, a running total you'd have to track yourself, something from <code>/context</code> — and what threshold would trigger it.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain why cost budgets are an operational habit — monitoring plus a stop-style gate — rather than one configuration value.</li><li>Your sketch names a concrete signal it would check.</li></ul></div>
+          <details><summary>Hint</summary>Model this on the same shape as the PreToolUse guard you built earlier — an event, a check, an exit code — just wired to Stop instead, and checking a cost signal instead of a dangerous command.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Budgets &amp; spend limits</a></div>
         </div>
       </div>
@@ -334,10 +345,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Audit your own caching hygiene</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Look at this repo's constitution file and its rules, and judge whether they're lean and stable enough to benefit from prompt caching, or whether they'd quietly erode it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's list of cost anti-patterns, name one this repo's design already avoids, and one a careless team could still fall into even here.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name a specific anti-pattern and point to the concrete design choice (or its absence) that avoids or risks it.</li></ul></div>
-          <details><summary>Hint</summary>One hook in this sandbox intentionally adds a small, paid line to every single session — that trade-off is called out on purpose, not hidden.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Look at your Splitter project's <code>CLAUDE.md</code> and its rules, and judge whether they're lean and stable enough to benefit from prompt caching, or whether they'd quietly erode it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's list of cost anti-patterns, name one your current setup already avoids, and one you — or a careless teammate — could still fall into even here.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name a specific anti-pattern and point to the concrete design choice (or its absence) in your own repo that avoids or risks it.</li></ul></div>
+          <details><summary>Hint</summary>If any hook you built today calls out to an LLM itself rather than running a deterministic check, that's a small paid cost added to every single session — a trade-off worth calling out explicitly, not hiding.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Prompt caching · Anti-patterns</a></div>
         </div>
       </div>
@@ -349,10 +360,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Name the weakest link</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Looking back at everything you built or found today, name the single weakest point in this sandbox's harness.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Looking back at everything you built or found today, name the single weakest point in your Splitter project's harness.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>It has to be something concrete — not "security in general" — a specific hook that could be bypassed, a review that wasn't run, a gap you noticed while working.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You can complete the sentence "If I were a careless teammate or an attacker, I'd exploit ___" with something you actually observed today.</li><li>You've checked it against the topic you predicted mattered most back in task 1.1.</li></ul></div>
-          <details><summary>Hint</summary>Some of the gaps you need are already named honestly in this repo's own contract file — but try to find your own first.</details>
+          <details><summary>Hint</summary>A gap you need might already be named honestly in the contract you drafted in task 5.1 — but try to find your own first.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Today's key takeaways</a></div>
         </div>
       </div>
@@ -362,12 +373,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot" style="background:#5b3fd6"></span><h3>Stretch — for fast finishers</h3><span class="tmin">excluded from 60 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">S1</span><h4>Take the harness home</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">S1</span><h4>Take the harness to another repo</h4><span class="kind stretch">Stretch</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Over the next few days, in a repo of your own — not this sandbox — install one PreToolUse guard and one PostToolUse audit hook modeled on what you built today, and run one non-trivial feature with more autonomy than you're used to.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Adapt today's designs to your own codebase's real risks — they won't be the same risks as a demo billing API.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two real hook files running against your own work.</li><li>You have a short note on what the more-autonomous run felt like.</li></ul></div>
-          <details><summary>Hint</summary>Start from the shape you already built today — the event, the matcher, the exit code or structured decision — and change what the logic checks.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Over the next few days, in a different repo you actually work in — not Splitter — install one PreToolUse guard and one PostToolUse audit hook modeled on what you built today, and run one non-trivial task there with more autonomy than you're used to.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Adapt today's designs to that repo's real risks — they won't be the same risks as a money-splitting API.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two real hook files running against that other repo.</li><li>You have a short note on what the more-autonomous run felt like there versus in Splitter.</li></ul></div>
+          <details><summary>Hint</summary>Start from the shape you already built today for Splitter — the event, the matcher, the exit code or structured decision — and change what the logic checks.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Homework — due before Session 5</a></div>
         </div>
       </div>
@@ -375,9 +386,9 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">S2</span><h4>Build the hook that isn't here</h4><span class="kind stretch">Stretch</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>This sandbox doesn't install a <code>SubagentStop</code> or a <code>StopFailure</code> hook, even though both are real events. Build one of them yourself.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Splitter doesn't have a <code>SubagentStop</code> or a <code>StopFailure</code> hook, even though both are real events. Build one of them yourself.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Decide what your hook should do with the extra data each event carries — a subagent's final message, or an API error type — and whether it should ever block.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new hook firing on the event it's meant for, even though nothing in this sandbox required you to have one.</li></ul></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new hook firing on the event it's meant for, even though nothing in this lab required you to have one.</li></ul></div>
           <details><summary>Hint</summary>One of these two events can block; the other is telemetry-only by design — check which is which before you decide your hook's exit behavior.</details>
           <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">SubagentStop &amp; Notification · Stop &amp; StopFailure</a></div>
         </div>
@@ -401,7 +412,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <tr><td>Backpressure · Backpressure — the concept</td><td class="tk">2.2</td></tr>
         <tr><td>Backpressure · Constraints over checklists</td><td class="tk">2.2</td></tr>
         <tr><td>Backpressure · The test as backpressure</td><td class="tk">2.2</td></tr>
-        <tr><td>Backpressure · Types &amp; linters as backpressure</td><td class="tk">2.2</td></tr>
+        <tr><td>Backpressure · Types &amp; linters as backpressure</td><td class="tk">2.3</td></tr>
         <tr><td>Hooks · What is a hook?</td><td class="tk">3.1</td></tr>
         <tr><td>Hooks · The full lifecycle</td><td class="tk">3.1</td></tr>
         <tr><td>Hooks · SessionStart &amp; SessionEnd</td><td class="tk">3.1</td></tr>

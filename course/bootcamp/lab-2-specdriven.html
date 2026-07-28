@@ -101,12 +101,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Session 2 deck</a></div>
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Session 2 deck</a></div>
     <div class="kicker">Lab 2 · Day 1 · 14:55–15:55</div>
     <h1>Spec-Driven Development with BMAD</h1>
     <div class="meta">
       <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Sandbox: <b>projects/bmad-habit-demo</b></span>
+      <span class="chip">Arena: <b>your Splitter project</b> · reference: <b>bmad-habit-demo</b></span>
       <span class="chip"><b>51</b> deck concepts covered</span>
     </div>
   </div>
@@ -116,33 +116,33 @@ footer a{color:var(--rt-cyan);text-decoration:none}
   <div class="wrap">
     <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
     <div class="setup">
-      <h3>Before you start</h3>
+      <h3>Before you start — two locations today</h3>
       <ul>
-        <li>From the course repo root: <code>cd projects/bmad-habit-demo</code> — this is a real, already-installed BMAD v6.9.0 run, not a template.</li>
-        <li>Confirm the sandbox's health check before touching anything: <code>npm test</code> should report 68 passing (the pre-existing suite for Story 1.1). If it doesn't, stop and flag it — don't debug someone else's baseline.</li>
-        <li>Start Claude Code inside the sandbox: <code>claude</code> — everything in today's tasks happens from inside this directory.</li>
-        <li>To undo a change and retry a task: from the repo root, <code>git checkout -- projects/bmad-habit-demo/&lt;path-you-touched&gt;</code> (e.g. a story file or a source file) — never reset the whole folder, only the specific path you changed.</li>
+        <li><b>(a) Your Splitter project</b> — open a terminal in your own Splitter folder from Lab 1 (not this repo) and start Claude Code there: <code>claude</code>. Before touching anything, commit your Lab 1 state so you have a clean line to return to: <code>git add -A &amp;&amp; git commit -m "before lab 2"</code>. Then confirm the health check: <code>uv run pytest -q</code> should report all green. If it doesn't, stop and flag it — don't debug someone else's baseline.</li>
+        <li><b>(b) Reference run</b> — from the course repo root: <code>cd projects/bmad-habit-demo</code>. This is a real, already-installed BMAD v6.9.0 run — read-only reference material today, not something you run or edit. Its <code>npm install</code> was already done for you pre-course.</li>
+        <li>The BMAD installer itself was pre-warmed on your machine before class (<code>npx bmad-method@6.9.0 --help</code> was already run once), so today's install into Splitter should be quick — you still need to work out and run the actual install command yourself.</li>
+        <li>To undo a change in Splitter and retry a task: <code>git checkout -- &lt;path-you-touched&gt;</code> — never reset the whole folder, only the specific path you changed.</li>
       </ul>
     </div>
-    <div class="warn"><b>Do not "fix" the sandbox.</b> Everything under <code>_bmad-output/</code>, <code>api/</code>, and <code>web/</code> from Story 1.1 is the course's reference run — a real, graded, already-reviewed artifact chain. Don't edit it, "clean it up," or complete its open action items directly. Any new work (Story 1.2 and beyond) goes <em>through the method</em> — new files land alongside the existing ones, they don't overwrite them.</div>
+    <div class="warn"><b>Do not touch the bmad-habit-demo sandbox.</b> Everything under <code>_bmad-output/</code>, <code>api/</code>, and <code>web/</code> there is the course's reference run — a real, graded, already-reviewed artifact chain, read for archaeology only. Don't edit it, "clean it up," or complete its open action items. All of today's real building happens in your own Splitter repo.</div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <h2 class="section-title"><span class="bar"></span>Tasks</h2>
-    <p class="section-sub">60 minutes isn't enough to run all four BMAD phases live on a fresh idea — so for Analysis, Planning, and Solutioning you'll do <b>artifact archaeology</b>: read the real, already-produced documents and trace one requirement through them. For Implementation, you'll do the real thing: take Story 1.2 out of backlog and implement it for real through the BMAD dev loop. Work through topics in order; Stretch tasks are for anyone who finishes early.</p>
+    <p class="section-sub">60 minutes isn't enough to run all four BMAD phases live on a fresh idea — so for Analysis, Planning, and Solutioning you'll do <b>artifact archaeology</b> on <code>projects/bmad-habit-demo</code>: read the real, already-produced documents and trace one requirement through them. For Installation and Implementation, you'll do the real thing on <b>your own Splitter project</b>: install BMAD for real, then take a small new feature — recurring expenses — through the BMAD dev loop yourself. Work through topics in order; Stretch tasks are for anyone who finishes early.</p>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Orientation — from vibe coding to spec-driven</h3><span class="tmin">~7 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Orientation — from vibe coding to spec-driven</h3><span class="tmin">~5 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Where you actually left off</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Connect this morning's context-engineering work to why a written spec exists at all, and name the pivot from "prompting well" to "specifying precisely."</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>In 2–3 sentences, describe a real feature or refactor — from your own project or team — where someone skipped a written spec and went straight to prompting or coding. What ambiguity bit you later, and would a one-paragraph spec have caught it before any code was written?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've stated one concrete example naming the specific ambiguity — not "communication was bad" — and where it actually surfaced (code review, a prod bug, a rewrite).</li></ul></div>
-          <details><summary>Hint</summary>Look for a case where two people implementing "the same" feature would have honestly built different behavior — that gap is exactly what a spec exists to remove.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Connect this morning's Lab 1 context layer for Splitter to why a written spec exists at all — that <code>CLAUDE.md</code> is already a small, early constitution.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open Splitter's own <code>CLAUDE.md</code>/rules from Lab 1 and find one line that already reads like a project-constitution constraint — a rule nobody should be able to quietly violate. Separately, in 1–2 sentences, describe a real feature or refactor — from your own project or team, past Splitter — where someone skipped a written spec and went straight to prompting or coding. What ambiguity bit you later?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can quote the specific <code>CLAUDE.md</code>/rules line you picked and say why it counts as a constitution constraint.</li><li>You've named one concrete outside example, with the specific ambiguity and where it surfaced (code review, a prod bug, a rewrite) — not "communication was bad."</li></ul></div>
+          <details><summary>Hint</summary>Look for a rule in your Splitter <code>CLAUDE.md</code> that would actually block a plausible bad choice (e.g. "money is always <code>Decimal</code>, never float") — that's constitution behavior, not just documentation.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Where we left off → today's pivot · Today's agenda · Vibe coding &amp; why it breaks at scale · The spec is the artifact · The project constitution</a></div>
         </div>
       </div>
@@ -172,15 +172,15 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>BMAD — installing and casting the method</h3><span class="tmin">~7 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>BMAD — installing and casting the method</h3><span class="tmin">~10 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Audit what the installer actually put here</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Install BMAD into Splitter, then audit what it put there</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand what a BMAD install produces by examining a real installed instance, rather than reading about one.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>_bmad/</code> in the sandbox. Without running an installer yourself, work out which modules are present, what a "module" means as a unit of installation, and — separately — how you'd decide which modules to install if you ran this against your own repo tomorrow.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name every module folder under <code>_bmad/</code>.</li><li>For each, you can state one thing it's responsible for, from its own <code>config.yaml</code> or <code>module-help.csv</code>.</li></ul></div>
-          <details><summary>Hint</summary><code>_bmad/_config/manifest.yaml</code> and <code>files-manifest.csv</code> describe what got installed and why — that's your evidence trail, not the command that installed it.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Get BMAD (the <code>bmm</code> and <code>tea</code> modules) installed for real into your own Splitter repo, then understand what an install actually produces by examining your own fresh instance.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Using the deck's Installation slide as your only reference — don't look the command up elsewhere — work out and run the BMAD installer against your Splitter repo, selecting the <code>bmm</code> and <code>tea</code> modules. Once it's done, open the resulting <code>_bmad/</code> folder: work out which modules are present, what a "module" means as a unit of installation, and check what — if anything — it added alongside it under <code>.claude/</code> (skills).</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>BMAD is actually installed in your Splitter repo, with <code>_bmad/</code> present.</li><li>You can name every module folder under it, and for each, one thing it's responsible for (from its own <code>config.yaml</code> or <code>module-help.csv</code>).</li><li>You can say what — if anything — landed under <code>.claude/skills</code> as a result.</li></ul></div>
+          <details><summary>Hint</summary><code>_bmad/_config/manifest.yaml</code> and <code>files-manifest.csv</code> describe what got installed and why — that's your evidence trail once the install finishes.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">A team of specialist agents in your repo · Why it differs from plain spec-driven · Installation · The module map</a></div>
         </div>
       </div>
@@ -188,10 +188,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Cast six roles onto your own team</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Map BMAD's six BMM agents onto real roles, and place this specific run on BMAD's scale-adaptive spectrum.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>The six agents are Mary (analyst), John (PM), Sally (UX), Winston (architect), Amelia (dev), Murat (Test Architect). For your own project or team, name who — or what artifact — currently plays each of those six roles (a person, a doc template, "nobody," even). Then decide: given this is a single-feature greenfield habit tracker, which of BMAD's three scale-adaptive tracks do you think this run used, and why?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>All six roles are filled in for your own context, even if several honestly say "nobody today."</li><li>You've stated and justified one scale track for this run.</li></ul></div>
-          <details><summary>Hint</summary>The end-to-end pipeline shows the six agents in handoff order — that same order is the argument for which track fits a one-epic MVP.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Map BMAD's six BMM agents onto real roles, and place today's actual run on BMAD's scale-adaptive spectrum.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>The six agents are Mary (analyst), John (PM), Sally (UX), Winston (architect), Amelia (dev), Murat (Test Architect). For your own project or team, name who — or what artifact — currently plays each of those six roles (a person, a doc template, "nobody," even). Then decide: given today's real run is one small feature (recurring expenses) added to a small, already-scaffolded greenfield API, which of BMAD's three scale-adaptive tracks fits, and why?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>All six roles are filled in for your own context, even if several honestly say "nobody today."</li><li>You've stated and justified one scale track for today's recurring-expenses run.</li></ul></div>
+          <details><summary>Hint</summary>The end-to-end pipeline shows the six agents in handoff order — that same order is the argument for which track fits a single-feature add-on rather than a whole new product.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The BMM cast — six agents · The end-to-end pipeline · Scale-adaptive — three tracks</a></div>
         </div>
       </div>
@@ -199,7 +199,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Analysis &amp; Planning — trace one requirement through the paper trail</h3><span class="tmin">~9 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Analysis &amp; Planning — trace one requirement through the paper trail</h3><span class="tmin">~7 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Phase 1 — from brainstorm to brief</h4><span class="kind hands">Hands-on</span></div>
@@ -226,7 +226,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Solutioning — from decision to gate</h3><span class="tmin">~6 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Solutioning — from decision to gate</h3><span class="tmin">~5 min</span></div>
 
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>One requirement, one architecture decision, one story</h4><span class="kind hands">Hands-on</span></div>
@@ -280,37 +280,37 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Implementation — build Story 1.2 for real</h3><span class="tmin">~24 min core + stretch</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Implementation — drive recurring expenses through Splitter</h3><span class="tmin">~24 min core + stretch</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read the sprint file, then create Story 1.2</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Turn "recurring expenses" into a real BMAD story</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand <code>sprint-status.yaml</code> as the single source of truth for what's done, in progress, and backlog — then get Story 1.2 out of backlog.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>sprint-status.yaml</code> and confirm which of Stories 1.2, 1.3, 1.4 are still <code>backlog</code>. Then study the existing <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> story file's anatomy (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — that's the shape your new story file needs. Using Claude Code inside the sandbox, get a real, implementation-ready story file created for Story 1.2, the same way 1.1's was created before any code existed.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>A new story file for 1.2 exists in <code>_bmad-output/implementation-artifacts/</code>, with the same section shape as 1-1's.</li><li><code>sprint-status.yaml</code> reflects that 1.2 is no longer sitting untouched in backlog.</li></ul></div>
-          <details><summary>Hint</summary>The story-creation workflow is already installed as a skill in this sandbox — describe, in your own words, which story you want created next; you don't need an exact phrase.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Get a real, implementation-ready story file created for a small new Splitter feature — recurring expenses (a recurring-expense template that materializes into a real expense on demand) — using the <code>bmm</code> skills you just installed.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>First, in <code>projects/bmad-habit-demo</code>, study the existing <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> story file's anatomy (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — that's the shape a real story file takes. Then, in your own Splitter repo, using Claude Code, describe the recurring-expenses feature in your own words and get BMAD's story-creation workflow to produce a real story file matching that same shape.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A new story file exists in your Splitter repo, with the same section shape as bmad-habit-demo's 1-1 story.</li><li>It has at least 2–3 concrete, testable Acceptance Criteria for recurring expenses.</li></ul></div>
+          <details><summary>Hint</summary>The story-creation workflow is now installed as a skill in your own Splitter repo — describe, in your own words, which story you want created next; you don't need an exact phrase.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 4 in focus · Amelia owns the loop · Sprint planning → sprint-status.yaml · The per-story loop · Story file anatomy (1-1-*.md)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Implement Story 1.2, red to green</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Implement it, red to green, in Splitter</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run the actual per-story dev loop — Amelia's implementation pass, optionally sharpened by Murat's ATDD discipline (write the failing acceptance tests first, then make them pass) — to turn Story 1.2 into working, tested code.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Decide your own approach given the clock: either run the ATDD-then-implement sequence (red tests before code, then green), or take the Quick Flow shortcut that collapses story implementation into one faster pass. Either way, end with some of Story 1.2's Acceptance Criteria genuinely implemented in <code>api/</code> and/or <code>web/</code>.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The full automated test suite is green end to end — the same health check from Setup, run again — not just your new tests; Story 1.1's suite must still pass too.</li><li>You can point to at least 3 of Story 1.2's Acceptance Criteria in code you (or Claude, under your direction) actually wrote.</li></ul></div>
-          <details><summary>Hint</summary>If time is short, don't attempt all nine ACs in <code>epics.md</code> — pick one clean vertical slice (e.g. rename plus archive) and get that fully green rather than half-finishing everything.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Run the actual per-story dev loop — Amelia's implementation pass, via Quick Flow (<code>quick-dev</code>), the realistic path for a 25-minute slice — to turn your recurring-expenses story into working, tested Splitter code.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Drive your Task 6.1 story through BMAD's Quick Flow in Splitter. End with the feature genuinely working: an expense can be marked recurring, and materializes into a real expense entry on demand (or whatever narrower scope you chose in 6.1).</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The full automated test suite is green end to end — the same health check from Setup, run again — not just your new tests; every pre-existing Splitter test still passes too.</li><li>You can point to at least 2–3 of the story's Acceptance Criteria implemented in real code under <code>src/splitter/</code>.</li></ul></div>
+          <details><summary>Hint</summary>If time is short, don't implement every angle of "recurring" — pick one clean vertical slice (e.g. create + materialize) and get that fully green rather than half-finishing everything. Want more rigor? Write one failing acceptance test first (ATDD), then make it pass — but Quick Flow alone clears Done-when.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Quick Flow shortcut (quick-dev) · ATDD — red, green, refactor</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Regenerate the quality gate for 1.2</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Regenerate the quality gate for your story</h4><span class="kind stretch">Stretch</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See the trace/quality-gate workflow run against your own new work, instead of reading the pre-baked Story 1.1 result.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Run the traceability workflow against your Story 1.2 implementation and compare the resulting verdict to Story 1.1's CONCERNS baseline from Task 5.1. Did a partial implementation earn a worse verdict, the same, or better — and does the rationale match what you'd expect given what you actually built?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a new gate verdict for 1.2 (even a FAIL, if you only implemented part of it) and one sentence comparing it to 1.1's.</li></ul></div>
-          <details><summary>Hint</summary>A partial implementation should earn a worse verdict than 1.1's CONCERNS — if a half-built story comes back PASS, look again at which scenarios were actually exercised.</details>
+          <div class="g"><span class="lbl">Goal</span><div>See the trace/quality-gate workflow run against your own new Splitter work, instead of only reading the pre-baked Story 1.1 result.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Run the traceability workflow against your recurring-expenses implementation and compare the resulting verdict to bmad-habit-demo's Story 1.1 CONCERNS baseline from Task 5.1. Did your slice earn a worse verdict, the same, or better — and does the rationale match what you'd expect given what you actually built?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a new gate verdict for your story (even a FAIL, if you only implemented part of it) and one sentence comparing it to 1.1's.</li></ul></div>
+          <details><summary>Hint</summary>A narrower slice than 1.1's full vertical implementation should earn a comparable or worse verdict — if a half-built story comes back a clean PASS, look again at which scenarios were actually exercised.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Worked output — the quality gate</a></div>
         </div>
       </div>
@@ -318,14 +318,14 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Compounding — make this run smarter next time</h3><span class="tmin">~3 min core + stretch</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Compounding — make Splitter smarter next time</h3><span class="tmin">~5 min core + stretch</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Codify one lesson from today</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Codify one lesson into your own Splitter CLAUDE.md</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Connect the PLAN → DELEGATE → ASSESS → CODIFY loop to something concrete from your own lab session, using the real retro as a model.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Skim <code>epic-1-retro-2026-07-05.md</code>'s action items — notice they're specific, owned, and file-targeted (e.g. "add a named test to a named file"), never vague. Now write one action item, in that same shape, from something that went wrong or was unclear in your own Story 1.2 work this session.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your action item names an owner, a specific file or artifact, and a concrete next step — not a vague intention.</li></ul></div>
+          <div class="g"><span class="lbl">Goal</span><div>Close PLAN → DELEGATE → ASSESS → CODIFY on your own repo, for real — not hypothetically — by adding a rule to the Splitter <code>CLAUDE.md</code>/rules you started in Lab 1.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>In <code>projects/bmad-habit-demo</code>, skim <code>epic-1-retro-2026-07-05.md</code>'s action items — notice they're specific, owned, and file-targeted (e.g. "add a named test to a named file"), never vague. Now, based on something that went wrong, surprised you, or was unclear in your own recurring-expenses run this session, actually add one new line or short section to your Splitter <code>CLAUDE.md</code>/rules, in that same shape.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter <code>CLAUDE.md</code> or a rules file has one new line naming a concrete file, pattern, or convention that came directly from something you hit today — not a vague intention.</li></ul></div>
           <details><summary>Hint</summary>CODIFY is the step most teams skip — an ungrounded "we should communicate better" doesn't survive to the next sprint; a specific test/file/rule does.</details>
           <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Lessons that improve every future session · PLAN → DELEGATE → ASSESS → CODIFY · CODIFY — the critical step · BMAD makes the loop first-class</a></div>
         </div>

@@ -108,12 +108,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 deck</a></div>
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 deck</a></div>
     <div class="kicker">Lab 5 · Day 3 · 11:50–12:50 &amp; 14:30–15:30</div>
     <h1>Workflows, Agent Teams &amp; the Capstone</h1>
     <div class="meta">
       <span class="chip"><b>2 × 60 min</b> core + stretch</span>
-      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip">Arena: <b>your Splitter project</b></span>
       <span class="chip"><b>47</b> deck concepts covered</span>
     </div>
   </div>
@@ -125,13 +125,14 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     <div class="setup">
       <h3>Before you start</h3>
       <ul>
-        <li><code>cd</code> into <code>projects/demo-project</code> — every task in both parts of this lab runs from this one sandbox.</li>
-        <li>Confirm the baseline: <code>uv run pytest -q</code> should come back all green. Today's one planted red test doesn't match pytest's default collection pattern, so it stays invisible until a task in Part 1 targets it directly.</li>
-        <li>Reset any time you want a clean baseline again — <code>git checkout -- src/ tests/</code> restores every planted state without touching new files you add yourself (agents, workflows, notes).</li>
-        <li>Part 1's CI task uses the test GitHub repo you set up during the bootcamp prerequisites — keep it open in a second tab.</li>
+        <li><code>cd</code> into your own Splitter folder (e.g. <code>~/splitter</code>) — every task in both parts of this lab runs against your own repo, grown across Labs 1–4.</li>
+        <li>Confirm the baseline: <code>uv run pytest -q</code> should come back all green. Keep it that way — your own tests are today's backpressure, exactly as they were in Lab 4.</li>
+        <li>Commit a checkpoint before you start: <code>git add -A &amp;&amp; git commit</code>. Autonomy tasks below launch things you won't always be watching closely — a clean checkpoint means any experiment can be rolled back without losing real work.</li>
+        <li>Part 1's CI task pushes Splitter to GitHub for the first time today — have your GitHub account (bootcamp prerequisite) signed in and ready.</li>
+        <li><i>Optional:</i> this course repo's <code>projects/demo-project</code> keeps the instructor's own reference agents, dynamic workflow, and GitHub Action already committed — worth reading after the lab, not needed to complete it.</li>
       </ul>
     </div>
-    <div class="warn"><b>Do not "fix" the sandbox.</b> The red test (<code>tests/money_goal_demo.py</code>) and the float-money flaws planted in <code>src/webhooks/stripe.py</code> and <code>src/billing/api.py</code> are teaching material, not bugs to clean up by hand. They exist to be <i>targets</i> — for the goal you set, the workflow you invoke, the team you assemble. If you spot one outside a task, leave it planted and come back with a mechanism instead of an edit.</div>
+    <div class="warn"><b>Don't quietly hand-fix what you find.</b> Splitter is generated code — it carries real imperfections (money math is a classic spot), and by now some may already be known to you from Labs 2–4's reviews. Today those become <i>targets</i> for a mechanism, not for a quick manual edit: point a goal, a loop, a workflow, or a team at them instead of just fixing them yourself.</div>
   </div>
 </section>
 
@@ -162,12 +163,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>Background Agents</h3><span class="tmin">~20 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Turn a red test green without touching it yourself</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Write a failing test, then drive it green without touching it yourself</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Get <code>tests/money_goal_demo.py</code> from failing to passing by handing the fix to Claude through <code>/goal</code> — not by editing the file yourself.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Write your own goal statement from scratch. Decide exactly what "done" means and how the evaluator should check it — a vague goal gives it nothing to verify, so name the precise check you want run.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li><code>/goal</code> reports its condition met, and a targeted pytest run against that one file now shows a pass instead of a failure.</li><li>You can explain, from what you watched, how a separate small model judged "condition met?" turn by turn.</li></ul></div>
-          <details><summary>Hint</summary>The strongest goal statements name an exact, checkable command and exit condition — "make the tests pass" is too vague for an evaluator to act on.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Pick one small, well-defined feature Splitter doesn't have yet (e.g. filtering expenses by member, or rejecting non-positive amounts). Write one failing test for it yourself — the same acceptance-test-first move from Lab 2 — then hand the implementation to Claude through <code>/goal</code>, not by editing the source yourself.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write your own goal statement from scratch. Decide exactly what "done" means and how the evaluator should check it — a vague goal gives it nothing to verify, so name the precise check you want run against the test you just wrote.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new test exists and fails before you launch <code>/goal</code>.</li><li><code>/goal</code> reports its condition met, and a targeted pytest run against that one test now shows a pass — without you ever writing the implementation.</li><li>You can explain, from what you watched, how a separate small model judged "condition met?" turn by turn.</li></ul></div>
+          <details><summary>Hint</summary>The strongest goal statements name an exact, checkable command and exit condition tied to the test you just wrote — "make it work" is too vague for an evaluator to act on.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The "out of the chair" concept · The /goal command — overview · /goal architecture — the evaluator · /goal lifecycle · When to use /goal</a></div>
         </div>
       </div>
@@ -175,7 +176,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Put something on autopilot with /loop</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Launch a <code>/loop</code> that keeps watch over the sandbox on its own schedule or trigger, with no fixed finish line.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Launch a <code>/loop</code> over your own Splitter repo — e.g. one that keeps the test suite green while you refactor, or a docs-refresh loop that keeps the README in sync with your routes — with no fixed finish line.</div></div>
           <div class="ch"><span class="lbl">Challenge</span><div>Decide for yourself what it should watch and how — a fixed interval re-checking something, or a self-paced watch for changes — then justify your choice against the deck's <code>/goal</code>-vs-<code>/loop</code> decision framework.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>The loop has started and you've observed at least one iteration (or its stated self-paced delay and reason).</li><li>You've written one sentence on why this task fit <code>/loop</code> rather than <code>/goal</code>.</li></ul></div>
           <details><summary>Hint</summary><code>/goal</code> fits a definite finish line; <code>/loop</code> fits open-ended monitoring that has no natural end — which one is this?</details>
@@ -184,12 +185,12 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.4</span><h4>Audit money-handling headlessly, then find the rails</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.4</span><h4>Run something of your own headlessly, then find the rails</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run one of the sandbox's committed headless audit scripts against <code>src/</code> and read its output for the planted money-safety violations.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Before opening the script's source, predict from its behavior alone which safety limits it must be enforcing — a tool allowlist, a turn cap, a budget cap — then open the file and check your prediction.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the violations straight from the script's own output.</li><li>You can list which safety rails you found in the script, and whether your prediction was right.</li></ul></div>
-          <details><summary>Hint</summary>Headless runs answer to the exact same permission and budget system as an interactive session — nothing new to learn, just no one watching.</details>
+          <div class="g"><span class="lbl">Goal</span><div>Run one of your own slash commands (built in Lab 3) or a domain audit against Splitter, headlessly — no interactive session watching it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before you run it, predict which of your own hooks and permission rules (built in Lab 4) would still apply and protect this specific unattended run — a tool allowlist, a blocking guard, a turn or budget cap. Then run it headlessly and check whether your prediction held.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The headless run completes and you can show its output.</li><li>You can name which of your own hooks/permission rules actually fired (or would have fired) to guard it, and whether your prediction was right.</li></ul></div>
+          <details><summary>Hint</summary>Headless runs answer to the exact same permission and hook system as an interactive session — nothing new to learn, just no one watching. That's exactly why the rails you built in Lab 4 matter here.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · Headless mode · Safety in background operations</a></div>
         </div>
       </div>
@@ -199,11 +200,11 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>GitHub Actions</h3><span class="tmin">~15 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.5</span><h4>Get Claude running in your own CI</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.5</span><h4>Put Splitter on GitHub, then get Claude running in your own CI</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>On the test GitHub repo from your bootcamp prerequisites, get Claude Code running as a GitHub Action and produce one green run.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>First, name one concrete reason this matters for CI specifically rather than an interactive session (fast feedback? model choice per step? cost?). Then choose which trigger pattern to stand up — the @-mention pattern or the automatic PR-review pattern — using the two committed workflow files under this sandbox's <code>.github/workflows/</code> as reference material to study, not a template to copy blind; adapt the naming, model, and turn-cap choices to your own repo.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your repo's Actions tab shows one green run triggered by a trivial commit, comment, or pull request you made yourself.</li></ul></div>
+          <div class="g"><span class="lbl">Goal</span><div>Create a GitHub repo, push Splitter's full history to it for the first time, then get Claude Code running as a GitHub Action and produce one green run.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>First, name one concrete reason this matters for CI specifically rather than an interactive session (fast feedback? model choice per step? cost?). Then design your own trigger — the @-mention pattern or the automatic PR-review pattern (suggested, since it fits a real reviewer role) — using this course repo's <code>projects/demo-project/.github/workflows/</code> as reference material to study, not a template to copy blind; adapt the naming, model, and turn-cap choices to your own repo.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter repo exists on GitHub with its full history, and its Actions tab shows one green run triggered by a real commit, comment, or pull request you made yourself.</li></ul></div>
           <details><summary>Hint</summary>Every CLI flag you'd pass interactively passes through the same single input in the Action config — you're not learning new flags, just a new place to put them.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Claude Code in CI — why · GitHub Action setup · Common Action patterns</a></div>
         </div>
@@ -225,11 +226,11 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="topic-head"><span class="dot"></span><h3>Dynamic Workflows</h3><span class="tmin">~20 min</span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.7</span><h4>Read a real workflow before you run one</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.7</span><h4>Design and run your own workflow</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Study the sandbox's committed dynamic workflow well enough to narrate its phases out loud, then invoke it for real and watch it run.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Before running it, predict from the file alone: how many phases it has, which stage is a barrier that waits for everything before moving on, which stage is a pipeline where each item proceeds independently, and — first — why you'd reach for a saved workflow here instead of just asking directly. Then invoke it, choosing either a natural-language request or its saved shorthand form.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your phase-by-phase prediction matches what you observe (or you can explain the mismatch).</li><li>You've watched the run through to its confirmed-findings summary.</li></ul></div>
+          <div class="g"><span class="lbl">Goal</span><div>Design a small dynamic workflow of your own — e.g. fan out one reviewer per route or module in Splitter, then synthesize the findings — and run it for real over your own codebase.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before you write it, sketch: how many phases it needs, which stage is a barrier that waits for everything before moving on, which stage is a pipeline where each item proceeds independently, and — first — why a saved workflow beats just asking directly for this shape of task. Then build it and invoke it, choosing either a natural-language request or a saved shorthand form.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your sketch's phase structure matches what you actually built (or you can explain the mismatch).</li><li>You've watched the run through to a confirmed-findings summary over your own code.</li></ul></div>
           <details><summary>Hint</summary>A barrier and a pipeline differ in one thing: whether later work can start before all of the earlier stage's results are in.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Why workflows? · Dynamic Workflows · Invocation — the ultracode keyword · Workflow anatomy — JavaScript · Workflow building blocks</a></div>
         </div>
@@ -238,8 +239,8 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">1.8</span><h4>Author your own subagent</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add one new agent definition under <code>.claude/agents/</code> for a role this sandbox doesn't have yet.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Design its own ownership zone — what it may edit, what it must never touch — and its own tool and model choices, following the pattern of the agents already committed here rather than copying and renaming one.</div></div>
+          <div class="g"><span class="lbl">Goal</span><div>Add one new agent definition under <code>.claude/agents/</code> for a role your Splitter repo doesn't have yet — e.g. a balance-reviewer — unless you already added one back in Lab 1, in which case pick a different missing role.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Design its own ownership zone — what it may edit, what it must never touch — and its own tool and model choices, following the pattern of your own agents already committed rather than copying and renaming one.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>Your new file exists under <code>.claude/agents/</code>.</li><li>You can explain in one sentence why its ownership boundary avoids colliding with the existing agents.</li></ul></div>
           <details><summary>Hint</summary>Look at what the committed agents state they own and what they must never edit — that contract is doing the real work, not the prose around it.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Authoring an agent (.claude/agents/)</a></div>
@@ -249,9 +250,9 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">1.9</span><h4>Decide: workflow, /goal, or team?</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>For two or three scenarios you invent from your own org's work, decide which autonomous mechanism fits and justify it against today's decision framework.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Include at least one scenario shaped like "the same question, repeated across many files" and explain why that shape favors a workflow's parallel fan-out over either a single goal or a negotiated team.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written decision — mechanism plus one-sentence justification — for each scenario.</li></ul></div>
+          <div class="g"><span class="lbl">Goal</span><div>Look back at the three mechanisms you've personally run so far today — your <code>/goal</code> in 1.2, your <code>/loop</code> in 1.3, your workflow in 1.7 — and name the specific property of each task that made that mechanism the right fit.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Then invent one more scenario from your own work, shaped like "the same question, repeated across many files," and explain why that shape favors a workflow's parallel fan-out over either a single goal or a negotiated team — the same framework, applied forward instead of backward.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written decision for each of your three real runs (mechanism → the property that made it fit), plus your invented fourth scenario.</li></ul></div>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Workflow vs /goal vs Agent Team · Real-world pattern — bulk port at scale</a></div>
         </div>
       </div>
@@ -276,10 +277,10 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="task">
         <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Stand up your first agent team</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Launch a real agent team in this sandbox — a lead plus at least two teammates using the existing agent types.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Design your own team task and ownership split from scratch — don't reuse a walkthrough example verbatim. Pick a real, well-partitioned piece of work on this codebase, assign each teammate an agent type and a files-owned zone, decide what stays yours as lead, and decide whether any teammate needs plan approval before it edits anything.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The team is running and the shared task list shows tasks claimed by named teammates.</li><li>You can point to zero file-ownership collisions after the first round of edits.</li></ul></div>
-          <details><summary>Hint</summary>Teammates share one working tree — there's no automatic isolation between them, so the ownership boundaries you write down are the only thing actually preventing a collision.</details>
+          <div class="g"><span class="lbl">Goal</span><div>First, find and turn on the experimental flag that agent teams need — it lives in the same config file where you already set other options in Lab 4 — then launch a real agent team in your own Splitter repo: a lead plus at least two teammates.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Design your own team task and ownership split from scratch — don't reuse a walkthrough example verbatim. Pick a real, well-partitioned piece of work on Splitter — e.g. a feature+test+review trio of teammates, or a pair racing competing theories about a real finding from Lab 4's review — assign each teammate an agent type and a files-owned zone, decide what stays yours as lead, and decide whether any teammate needs plan approval before it edits anything.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The flag is set, the team is running, and the shared task list shows tasks claimed by named teammates.</li><li>You can point to zero file-ownership collisions after the first round of edits.</li></ul></div>
+          <details><summary>Hint</summary>Teammates share one working tree — there's no automatic isolation between them, so the ownership boundaries you write down are the only thing actually preventing a collision. The flag itself lives in the same settings.json block as other feature toggles — check what's already declared there before assuming you need a new file.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Level 8 — autonomous agent teams · Agent team architecture · Coordination mechanisms · Agent team setup</a></div>
         </div>
       </div>
@@ -298,7 +299,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Pick your multi-agent shape</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Identify which multi-agent pattern your 2.1 task actually used, then design a second scenario that would call for a different one.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Justify why your 2.1 task's shape fits, then invent one scenario from your own org that would instead want teammates racing rival theories and trying to disprove each other.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Justify why your 2.1 task's shape fits, then invent a scenario that would call for the *other* pattern — division-of-labor by ownership zone, or teammates racing rival theories and trying to disprove each other — whichever one 2.1 didn't use.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You've named both patterns and written one sentence each on why they fit their scenario.</li></ul></div>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Multi-agent patterns · Case study — competing hypotheses</a></div>
         </div>
@@ -329,7 +330,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">2.6</span><h4>Add a second layer, if your team is clean</h4><span class="kind stretch">Stretch</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>If your 2.1 team is running cleanly, add one more layer of rigor to it or start a second, separate team.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Your choice: wire in a real observer/watchdog agent instead of just designing one, or actually run the competing-hypotheses pattern from 2.3 as a second team on a real question in this codebase.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Your choice: wire in a real observer/watchdog agent instead of just designing one, or actually run the competing-hypotheses pattern from 2.3 as a second team on a real question in Splitter.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>The extension is running and you've noted one new thing it caught or confirmed that your first team missed.</li></ul></div>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Observer agents — the watchdog pattern · Case study — competing hypotheses</a></div>
         </div>
@@ -353,7 +354,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">2.8</span><h4>Retro: today, and the whole arc</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Look back across the three autonomy mechanisms you exercised today — background agent, workflow, team — and name the one takeaway you'd keep.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Write one line connecting Session 1's context engineering, Session 2's specs, Session 3's MCP/skills, Session 4's harness, and today's autonomy — what did practicing all five together actually look like across the bootcamp?</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write one line connecting Session 1's context engineering, Session 2's specs, Session 3's MCP/skills, Session 4's harness, and today's autonomy — mapped onto Splitter's own journey from a bare ~300-line scaffold to the agent-operated repo sitting in front of you now, not the deck's abstractions.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You have one written takeaway sentence and one written arc-connection sentence.</li></ul></div>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Practice · Practice these concepts · Wrap-up · Today's key takeaways · Course synthesis — the 5-session arc</a></div>
         </div>
@@ -367,7 +368,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">2.9</span><h4>Design and run your own autonomous mechanism, end to end</h4><span class="kind hands">Hands-on</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Choose one autonomous mechanism — a goal, a loop, a dynamic workflow, or an agent team — and design and launch it end to end on a real problem, justified against today's decision framework.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Entirely your own design: your own goal, workflow, or team roster; your own target (it doesn't have to be one of the planted flaws — pick any real improvement you see in the sandbox or bring your own repo); and your own written justification for why this mechanism beat the other three.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Entirely your own design: your own goal, workflow, or team roster; your own target — any real improvement you can point to in Splitter right now (a missing test, a rough edge in the balances math, docs that have drifted from the routes, anything genuine); and your own written justification for why this mechanism beat the other three.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>Your mechanism has launched correctly and you've observed early evidence it's working — a goal's first evaluator turn, a workflow's first phase log, or a team's first claimed task.</li><li>Full completion can be checked after this session, at the 15:30 synthesis — a long-running mechanism doesn't need to finish inside this hour.</li></ul></div>
           <details><summary>Hint</summary>The strongest justification names the one specific property — verifiable completion, many files with the same question, cross-functional negotiation, or open-ended monitoring — that ruled out the other three mechanisms.</details>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone</a></div>
@@ -378,7 +379,7 @@ footer a{color:var(--rt-cyan);text-decoration:none}
         <div class="task-head"><input type="checkbox"><span class="tno">2.10</span><h4>Write your one-page adoption plan</h4><span class="kind think">Thinking</span></div>
         <div class="task-body">
           <div class="g"><span class="lbl">Goal</span><div>Write a one-page adoption plan for bringing one autonomous mechanism from today into your own organization.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Structure it as pilot → rollout → scale, but make it concrete to your org rather than the sandbox: name the one ROI metric you'd track and the one anti-pattern you'll guard against, tied to what you actually observed across labs 1–5.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Structure it as pilot → rollout → scale, grounded in what you actually measured while building Splitter across labs 1–5: name the one ROI metric you tracked (or wish you had) and the one adoption anti-pattern you personally brushed up against, then translate both to your own org.</div></div>
           <div class="dw"><span class="lbl">Done when</span><ul><li>You have a written one-page plan ready to show at the 15:30 synthesis — this is your bootcamp capstone deliverable.</li></ul></div>
           <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone · Adoption &amp; ROI · Pilot → Rollout → Scale</a></div>
         </div>
