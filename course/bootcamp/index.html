@@ -66,6 +66,8 @@ section{padding:52px 0 8px}
 .sched tr.lab td{background:var(--rt-cyan-soft)}
 .sched tr.lab td .bl{color:var(--rt-blue)}
 .sched tr.lab td a{color:var(--rt-blue)}
+.sched td .bl a{color:var(--rt-navy);text-decoration:none;border-bottom:1px solid var(--rt-border)}
+.sched td .bl a:hover{border-bottom-color:var(--rt-blue);color:var(--rt-blue)}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 .tag.theory{background:var(--rt-surface-2);color:var(--rt-blue)}
 .tag.lab{background:var(--rt-cyan);color:var(--rt-navy)}
@@ -149,11 +151,11 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="day-head"><span class="dnum">Day 1</span><h3>Foundations &amp; Spec-Driven Development</h3><span class="dtime">Sessions 1–2 · 10:00–16:00</span></div>
       <table class="sched">
         <tr><td class="t">10:00–10:15</td><td><span class="bl">Welcome &amp; environment check</span><span class="tag admin">Setup</span><span class="note">Agenda for the three days; verify everyone's machine passes the setup checklist below.</span></td></tr>
-        <tr><td class="t">10:15–11:30</td><td><span class="bl">Session 1 — Foundations</span><span class="tag theory">Theory + demo</span><span class="note">What agents are · the Claude Code tour · prompt engineering · the context ceiling · context engineering · Graphify.</span></td></tr>
+        <tr><td class="t">10:15–11:30</td><td><span class="bl"><a href="../session-1/RavTech-Session1-Foundations.html">Session 1 — Foundations</a></span><span class="tag theory">Theory + demo</span><span class="note">What agents are · the Claude Code tour · prompt engineering · the context ceiling · context engineering · Graphify.</span></td></tr>
         <tr class="brk"><td class="t">11:30–11:40</td><td>Break</td></tr>
         <tr class="lab"><td class="t">11:40–12:40</td><td><span class="bl"><a href="lab-1-foundations.html">Lab 1 — Foundations</a></span><span class="tag lab">Lab · 1h</span><span class="note">Kick off <a href="student-project.html">your Splitter project</a> with the provided prompt, then build its context layer yourself.</span></td></tr>
         <tr class="brk"><td class="t">12:40–13:25</td><td>Lunch</td></tr>
-        <tr><td class="t">13:25–14:45</td><td><span class="bl">Session 2 — Spec-Driven &amp; Compounding</span><span class="tag theory">Theory + demo</span><span class="note">Why vibe coding breaks · EARS · the BMAD method end-to-end · Test Architect · the compounding loop.</span></td></tr>
+        <tr><td class="t">13:25–14:45</td><td><span class="bl"><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Session 2 — Spec-Driven &amp; Compounding</a></span><span class="tag theory">Theory + demo</span><span class="note">Why vibe coding breaks · EARS · the BMAD method end-to-end · Test Architect · the compounding loop.</span></td></tr>
         <tr class="brk"><td class="t">14:45–14:55</td><td>Break</td></tr>
         <tr class="lab"><td class="t">14:55–15:55</td><td><span class="bl"><a href="lab-2-specdriven.html">Lab 2 — Spec-Driven with BMAD</a></span><span class="tag lab">Lab · 1h</span><span class="note">Install BMAD into your Splitter project and drive your first feature spec-first — with the real <code>bmad-habit-demo</code> run as reference.</span></td></tr>
         <tr><td class="t">15:55–16:00</td><td><span class="bl">Day-1 wrap</span><span class="note">What compounds overnight: rules you codified today are loaded tomorrow.</span></td></tr>
@@ -166,11 +168,11 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="day-head"><span class="dnum">Day 2</span><h3>Extending the Agent &amp; Engineering the Harness</h3><span class="dtime">Sessions 3–4 · 10:00–16:00</span></div>
       <table class="sched">
         <tr><td class="t">10:00–10:15</td><td><span class="bl">Day-1 recap</span><span class="tag admin">Recap</span><span class="note">Show &amp; tell: one artifact each from yesterday's labs.</span></td></tr>
-        <tr><td class="t">10:15–11:30</td><td><span class="bl">Session 3 — MCP, Skills &amp; Plugins</span><span class="tag theory">Theory + demo</span><span class="note">The MCP protocol &amp; servers · Skills and token economics · slash commands · plugins &amp; marketplaces · the decision framework.</span></td></tr>
+        <tr><td class="t">10:15–11:30</td><td><span class="bl"><a href="../session-3/RavTech-Session3-MCP-Skills-Plugins.html">Session 3 — MCP, Skills &amp; Plugins</a></span><span class="tag theory">Theory + demo</span><span class="note">The MCP protocol &amp; servers · Skills and token economics · slash commands · plugins &amp; marketplaces · the decision framework.</span></td></tr>
         <tr class="brk"><td class="t">11:30–11:40</td><td>Break</td></tr>
         <tr class="lab"><td class="t">11:40–12:40</td><td><span class="bl"><a href="lab-3-mcp-skills.html">Lab 3 — MCP, Skills &amp; Plugins</a></span><span class="tag lab">Lab · 1h</span><span class="note">Expose Splitter's database over MCP, author a Skill and a command, choose the right mechanism per job.</span></td></tr>
         <tr class="brk"><td class="t">12:40–13:25</td><td>Lunch</td></tr>
-        <tr><td class="t">13:25–14:45</td><td><span class="bl">Session 4 — Harness &amp; Governance</span><span class="tag theory">Theory + demo</span><span class="note">Backpressure · the hook lifecycle · permission modes · governance &amp; review commands · cost control.</span></td></tr>
+        <tr><td class="t">13:25–14:45</td><td><span class="bl"><a href="../session-4/RavTech-Session4-Harness-Governance.html">Session 4 — Harness &amp; Governance</a></span><span class="tag theory">Theory + demo</span><span class="note">Backpressure · the hook lifecycle · permission modes · governance &amp; review commands · cost control.</span></td></tr>
         <tr class="brk"><td class="t">14:45–14:55</td><td>Break</td></tr>
         <tr class="lab"><td class="t">14:55–15:55</td><td><span class="bl"><a href="lab-4-harness.html">Lab 4 — Build the Harness</a></span><span class="tag lab">Lab · 1h</span><span class="note">Design your own hooks, permission policy and audit trail around your Splitter project.</span></td></tr>
         <tr><td class="t">15:55–16:00</td><td><span class="bl">Day-2 wrap</span><span class="note">Your harness stays in place — Day 3's autonomous agents will run inside it.</span></td></tr>
@@ -183,11 +185,11 @@ footer a{color:var(--rt-cyan);text-decoration:none}
       <div class="day-head"><span class="dnum">Day 3</span><h3>Workflows, Agent Teams &amp; Capstone</h3><span class="dtime">Session 5 · 10:00–16:00</span></div>
       <table class="sched">
         <tr><td class="t">10:00–10:10</td><td><span class="bl">Day-2 recap</span><span class="tag admin">Recap</span><span class="note">The harness is live — today we let agents off the chair inside it.</span></td></tr>
-        <tr><td class="t">10:10–11:40</td><td><span class="bl">Session 5 · Part 1 — Out of the chair</span><span class="tag theory">Theory + demo</span><span class="note">Background agents (<code>/goal</code>, <code>/loop</code>, headless) · Claude Code in CI &amp; GitHub Actions · Dynamic Workflows.</span></td></tr>
+        <tr><td class="t">10:10–11:40</td><td><span class="bl"><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 · Part 1 — Out of the chair</a></span><span class="tag theory">Theory + demo</span><span class="note">Background agents (<code>/goal</code>, <code>/loop</code>, headless) · Claude Code in CI &amp; GitHub Actions · Dynamic Workflows.</span></td></tr>
         <tr class="brk"><td class="t">11:40–11:50</td><td>Break</td></tr>
         <tr class="lab"><td class="t">11:50–12:50</td><td><span class="bl"><a href="lab-5-workflows.html">Lab 5 · Part 1 — Autonomy</a></span><span class="tag lab">Lab · 1h</span><span class="note">Send agents to work on Splitter without you: goals, loops, headless runs, CI on your repo and a workflow you author.</span></td></tr>
         <tr class="brk"><td class="t">12:50–13:35</td><td>Lunch</td></tr>
-        <tr><td class="t">13:35–14:30</td><td><span class="bl">Session 5 · Part 2 — Agent teams &amp; adoption</span><span class="tag theory">Theory + demo</span><span class="note">Agent-team architecture &amp; coordination · risks and HITL checkpoints · pilot→rollout→scale and ROI.</span></td></tr>
+        <tr><td class="t">13:35–14:30</td><td><span class="bl"><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 · Part 2 — Agent teams &amp; adoption</a></span><span class="tag theory">Theory + demo</span><span class="note">Agent-team architecture &amp; coordination · risks and HITL checkpoints · pilot→rollout→scale and ROI.</span></td></tr>
         <tr class="lab"><td class="t">14:30–15:30</td><td><span class="bl"><a href="lab-5-workflows.html#part-2">Lab 5 · Part 2 — Capstone</a></span><span class="tag lab">Lab · 1h</span><span class="note">Run an agent team on your Splitter project and draft the adoption plan you'll take back to your organization.</span></td></tr>
         <tr><td class="t">15:30–16:00</td><td><span class="bl">Course synthesis &amp; wrap</span><span class="note">The 5-session arc, capstone show &amp; tell, where to go next.</span></td></tr>
       </table>
