@@ -40,6 +40,19 @@ Pinned unconditionally via `direction:ltr` on their class, plus `unicode-bidi:is
 
 The **slide counter** (`#counter`, top-left) is an exception — it is pinned LTR (`[dir="rtl"] #counter{direction:ltr}`) so it always reads `current / total`; inverting it to `total / current` reads like "slide 40 of 37".
 
+## Arrows in prose — two branches, decided by operand type
+
+`→` and `←` are **not** bidi-mirrored (both are absent from `BidiMirroring.txt`), so the browser renders exactly the glyph you typed. But they *are* bidi-class ON (neutral), so the surrounding operands decide which way the fragment is read. The discriminator is **operand type**, because it decides which direction the reader parses the fragment:
+
+- **A Hebrew word on either side** → the reader parses RTL → **flip the glyph to `←`, and nothing else.** No wrapper. `→`/`←` are both ON, so the swap is layout-neutral; reading order was already correct, only the glyph was backwards.
+  **The instinctive `direction:ltr;unicode-bidi:isolate` is the WRONG fix here** — it corrects the arrowhead but puts the source on the physical left, so an RTL reader still meets the *destination* first. That version was shipped once and rejected; don't reintroduce it.
+- **Both operands are `<code>`/English identifiers** → the reader parses LTR by code instinct → **keep `→`, wrap the pair in `direction:ltr;unicode-bidi:isolate`** (the `.ltr` class on the bootcamp pages). This is needed *because* `[dir="rtl"] code{direction:ltr}` makes every inline `<code>` a neutral to the outer algorithm, so `<code>A</code> → <code>B</code>` is all-neutral inside Hebrew, resolves RTL, and lays the boxes out backwards.
+- **Plain-text Latin chains** (`rule → slash command → skill → plugin → MCP`) → **nothing needed**; strong-L on both sides of each arrow resolves LTR for free.
+
+Two traps: (a) **sweep every arrow, not just the ones inside `t-he` spans** — an arrow on a shared line still renders in Hebrew mode, and there the `.ltr` wrap is the fix, since flipping the glyph would break English mode; (b) **a translation can move an arrow between branches** — `44 concepts → tasks` is a Latin chain needing nothing, but `44 מושגים ← משימות` has Hebrew operands and needs the flipped glyph. Re-check each arrow *after* translating around it.
+
+Arrows inside `.mono`/`.term`/`.doc` panels, file trees and diagrams are out of scope — those containers are pinned LTR wholesale.
+
 ## QA checklist for any RTL change
 
 - Screenshot the affected slide at 1280×720 in both `?lang=he` and default; confirm no overflow/clipping and that animations/diagrams are identical (unmirrored) in both.

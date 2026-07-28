@@ -130,280 +130,280 @@ body.he-mode .t-he{display:inline}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 deck</a></div>
-    <div class="kicker">Lab 5 · Day 3 · 11:50–12:50 &amp; 14:30–15:30</div>
-    <h1>Workflows, Agent Teams &amp; the Capstone</h1>
+    <div class="crumb"><a href="index.html"><span class="t-en">← Bootcamp home</span><span class="t-he"><span class="ltr">→</span> חזרה לדף הבית</span></a><span>·</span><a href="student-project.html"><span class="t-en">Your project</span><span class="t-he">הפרויקט שלכם</span></a><span>·</span><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html"><span class="t-en">Session 5 deck</span><span class="t-he">מצגת מפגש 5</span></a></div>
+    <div class="kicker"><span class="t-en">Lab 5 · Day 3 · 11:50–12:50 &amp; 14:30–15:30</span><span class="t-he">מעבדה 5 · יום 3 · <span class="ltr">11:50–12:50</span> ו-<span class="ltr">14:30–15:30</span></span></div>
+    <h1><span class="t-en">Workflows, Agent Teams &amp; the Capstone</span><span class="t-he">Workflows, צוותי סוכנים וה-capstone</span></h1>
     <div class="meta">
-      <span class="chip"><b>2 × 60 min</b> core + stretch</span>
-      <span class="chip">Arena: <b>your Splitter project</b></span>
-      <span class="chip"><b>47</b> deck concepts covered</span>
+      <span class="chip"><span class="t-en"><b>2 × 60 min</b> core + stretch</span><span class="t-he"><b><span class="ltr">2 × 60</span> דק׳</b> ליבה + העמקה</span></span>
+      <span class="chip"><span class="t-en">Arena: <b>your Splitter project</b></span><span class="t-he">זירה: <b>פרויקט ה-Splitter שלכם</b></span></span>
+      <span class="chip"><span class="t-en"><b>47</b> deck concepts covered</span><span class="t-he"><b>47</b> מושגים מכוסים מהמצגת</span></span>
     </div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Setup &amp; reset</span><span class="t-he">הכנה ואיפוס</span></h2>
     <div class="setup">
-      <h3>Before you start</h3>
+      <h3><span class="t-en">Before you start</span><span class="t-he">לפני שמתחילים</span></h3>
       <ul>
-        <li><code>cd</code> into your own Splitter folder (e.g. <code>~/splitter</code>) — every task in both parts of this lab runs against your own repo, grown across Labs 1–4.</li>
-        <li>Confirm the baseline: <code>uv run pytest -q</code> should come back all green. Keep it that way — your own tests are today's backpressure, exactly as they were in Lab 4.</li>
-        <li>Commit a checkpoint before you start: <code>git add -A &amp;&amp; git commit</code>. Autonomy tasks below launch things you won't always be watching closely — a clean checkpoint means any experiment can be rolled back without losing real work.</li>
-        <li>Part 1's CI task pushes Splitter to GitHub for the first time today — have your GitHub account (bootcamp prerequisite) signed in and ready.</li>
-        <li><i>Optional:</i> this course repo's <code>projects/demo-project</code> keeps the instructor's own reference agents, dynamic workflow, and GitHub Action already committed — worth reading after the lab, not needed to complete it.</li>
+        <li><span class="t-en"><code>cd</code> into your own Splitter folder (e.g. <code>~/splitter</code>) — every task in both parts of this lab runs against your own repo, grown across Labs 1–4.</span><span class="t-he">היכנסו עם <code>cd</code> לתיקיית ה-Splitter שלכם (למשל <code>~/splitter</code>) — כל משימה בשני חלקי המעבדה הזו רצה מול הריפו שלכם, שגדל לאורך <span class="ltr">Labs 1–4</span>.</span></li>
+        <li><span class="t-en">Confirm the baseline: <code>uv run pytest -q</code> should come back all green. Keep it that way — your own tests are today's backpressure, exactly as they were in Lab 4.</span><span class="t-he">ודאו את קו הבסיס: <code>uv run pytest -q</code> אמור לחזור כולו ירוק. שמרו על זה כך — הטסטים שלכם הם ה-backpressure של היום, בדיוק כמו במעבדה 4.</span></li>
+        <li><span class="t-en">Commit a checkpoint before you start: <code>git add -A &amp;&amp; git commit</code>. Autonomy tasks below launch things you won't always be watching closely — a clean checkpoint means any experiment can be rolled back without losing real work.</span><span class="t-he">עשו קומיט לנקודת ביקורת לפני שמתחילים: <code>git add -A &amp;&amp; git commit</code>. משימות האוטונומיה שלמטה מפעילות דברים שלא תמיד תעקבו אחריהם מקרוב — נקודת ביקורת נקייה אומרת שכל ניסוי אפשר להחזיר אחורה בלי לאבד עבודה אמיתית.</span></li>
+        <li><span class="t-en">Part 1's CI task pushes Splitter to GitHub for the first time today — have your GitHub account (bootcamp prerequisite) signed in and ready.</span><span class="t-he">המשימה של חלק 1 ב-CI דוחפת (push) את Splitter ל-GitHub בפעם הראשונה היום — ודאו שחשבון ה-GitHub שלכם (דרישת קדם לבוטקאמפ) מחובר ומוכן.</span></li>
+        <li><span class="t-en"><i>Optional:</i> this course repo's <code>projects/demo-project</code> keeps the instructor's own reference agents, dynamic workflow, and GitHub Action already committed — worth reading after the lab, not needed to complete it.</span><span class="t-he"><i>רשות:</i> ריפו הקורס הזה שומר, תחת <code>projects/demo-project</code>, את האג'נטים לדוגמה, ה-Workflow הדינמי וה-GitHub Action של המדריך כשהם כבר עם קומיט — כדאי לקרוא אחרי המעבדה, לא נדרש כדי להשלים אותה.</span></li>
       </ul>
     </div>
-    <div class="warn"><b>Don't quietly hand-fix what you find.</b> Splitter is generated code — it carries real imperfections (money math is a classic spot), and by now some may already be known to you from Labs 2–4's reviews. Today those become <i>targets</i> for a mechanism, not for a quick manual edit: point a goal, a loop, a workflow, or a team at them instead of just fixing them yourself.</div>
+    <div class="warn"><span class="t-en"><b>Don't quietly hand-fix what you find.</b> Splitter is generated code — it carries real imperfections (money math is a classic spot), and by now some may already be known to you from Labs 2–4's reviews. Today those become <i>targets</i> for a mechanism, not for a quick manual edit: point a goal, a loop, a workflow, or a team at them instead of just fixing them yourself.</span><span class="t-he"><b>אל תתקנו בשקט מה שתמצאו.</b> Splitter הוא קוד שנוצר על ידי אג'נט — הוא נושא אי-דיוקים אמיתיים (מתמטיקת הכסף היא נקודה קלאסית), וחלקם כבר עשויים להיות מוכרים לכם מהריוויוז של <span class="ltr">Labs 2–4</span>. היום הם הופכים ל<i>מטרות</i> עבור מנגנון, לא לתיקון ידני מהיר: כוונו אליהם goal, loop, workflow או team במקום סתם לתקן אותם בעצמכם.</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
-    <p class="section-sub">Every task below is a goal to reach, not a script to paste. The deck names the mechanism — <code>/goal</code>, <code>/loop</code>, a workflow, an agent team — you decide the exact statement, the exact script shape, or the exact team roster. Nothing here is meant to be copied verbatim into a terminal.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Tasks</span><span class="t-he">משימות</span></h2>
+    <p class="section-sub"><span class="t-en">Every task below is a goal to reach, not a script to paste. The deck names the mechanism — <code>/goal</code>, <code>/loop</code>, a workflow, an agent team — you decide the exact statement, the exact script shape, or the exact team roster. Nothing here is meant to be copied verbatim into a terminal.</span><span class="t-he">כל משימה שלמטה היא מטרה שיש להגיע אליה, לא סקריפט להדביק. המצגת נותנת שם למנגנון — <code>/goal</code>, <code>/loop</code>, workflow, צוות סוכנים — ואתם מחליטים על הניסוח המדויק, על צורת הסקריפט המדויקת, או על ההרכב המדויק של הצוות. שום דבר כאן לא נועד להיות מודבק כלשונו למסוף.</span></p>
 
-    <div class="part-head"><span class="part-num">Part 1</span><h3 id="part-1">Autonomy</h3><span class="part-time">11:50–12:50</span></div>
-    <p class="section-sub">Background Agents → GitHub Actions → Dynamic Workflows: three ways to send Claude off to work without you standing over it.</p>
+    <div class="part-head"><span class="part-num"><span class="t-en">Part 1</span><span class="t-he">חלק 1</span></span><h3 id="part-1"><span class="t-en">Autonomy</span><span class="t-he">אוטונומיה</span></h3><span class="part-time">11:50–12:50</span></div>
+    <p class="section-sub"><span class="t-en">Background Agents → GitHub Actions → Dynamic Workflows: three ways to send Claude off to work without you standing over it.</span><span class="t-he">Background Agents → GitHub Actions → Dynamic Workflows: שלוש דרכים לשלוח את Claude לעבוד בלי שתעמדו מעליו.</span></p>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Orientation</h3><span class="tmin">~5 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Orientation</span><span class="t-he">התמצאות</span></h3><span class="tmin"><span class="t-en">~5 min</span><span class="t-he">~5 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>From vibe coding to autonomy</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4><span class="t-en">From vibe coding to autonomy</span><span class="t-he">מ-vibe coding לאוטונומיה</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>State, in your own words, why today is the natural next step after the specs, context, MCP/skills, and harness work from Labs 1–4 — and skim today's two-part shape (autonomy this morning, agent teams and the capstone this afternoon).</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one earlier lab's concept — spec-driven work, context engineering, or the harness you built — and write 2–3 sentences on why it has to exist <i>before</i> you can safely remove a human from the loop.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written note connecting one prior lab to today's theme, ready to say out loud at the 15:30 synthesis.</li></ul></div>
-          <details><summary>Hint</summary>Think about what goes wrong if an autonomous run has no guardrails, no spec to check against, and no audit trail — which session gave you each of those?</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Recap · Where we left off · Recap · From vibe coding to agentic engineering · Course info · Today's agenda</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">State, in your own words, why today is the natural next step after the specs, context, MCP/skills, and harness work from Labs 1–4 — and skim today's two-part shape (autonomy this morning, agent teams and the capstone this afternoon).</span><span class="t-he">נסחו במילים שלכם למה היום הוא ההמשך הטבעי אחרי הספקים, הקונטקסט, MCP/skills והרתמה מ-<span class="ltr">Labs 1–4</span> — ועברו על צורת היום בשני חלקים (אוטונומיה בבוקר, צוותי סוכנים וה-capstone אחר הצהריים).</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick one earlier lab's concept — spec-driven work, context engineering, or the harness you built — and write 2–3 sentences on why it has to exist <i>before</i> you can safely remove a human from the loop.</span><span class="t-he">בחרו מושג אחד ממעבדה קודמת — עבודה ספק-מונחית (spec-driven), הנדסת קונטקסט, או הרתמה שבניתם — וכתבו 2–3 משפטים על למה הוא חייב להתקיים <i>לפני</i> שאפשר להוציא בבטחה אדם מהלולאה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short written note connecting one prior lab to today's theme, ready to say out loud at the 15:30 synthesis.</span><span class="t-he">יש לכם פתק קצר שכתבתם, שמחבר מעבדה קודמת אחת לנושא היום, מוכן להגיד בקול בסינתזה של 15:30.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Think about what goes wrong if an autonomous run has no guardrails, no spec to check against, and no audit trail — which session gave you each of those?</span><span class="t-he">חשבו מה משתבש אם לריצה אוטונומית אין guardrails, אין spec לבדוק מולו, ואין audit trail — איזה מפגש נתן לכם כל אחד מאלה?</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Recap · Where we left off · Recap · From vibe coding to agentic engineering · Course info · Today's agenda</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Background Agents</h3><span class="tmin">~20 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Background Agents</span><span class="t-he">אג׳נטים ברקע</span></h3><span class="tmin"><span class="t-en">~20 min</span><span class="t-he">~20 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Write a failing test, then drive it green without touching it yourself</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4><span class="t-en">Write a failing test, then drive it green without touching it yourself</span><span class="t-he">כתבו טסט כושל, ואז הביאו אותו לירוק בלי לגעת בו בעצמכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Pick one small, well-defined feature Splitter doesn't have yet (e.g. filtering expenses by member, or rejecting non-positive amounts). Write one failing test for it yourself — the same acceptance-test-first move from Lab 2 — then hand the implementation to Claude through <code>/goal</code>, not by editing the source yourself.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Write your own goal statement from scratch. Decide exactly what "done" means and how the evaluator should check it — a vague goal gives it nothing to verify, so name the precise check you want run against the test you just wrote.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new test exists and fails before you launch <code>/goal</code>.</li><li><code>/goal</code> reports its condition met, and a targeted pytest run against that one test now shows a pass — without you ever writing the implementation.</li><li>You can explain, from what you watched, how a separate small model judged "condition met?" turn by turn.</li></ul></div>
-          <details><summary>Hint</summary>The strongest goal statements name an exact, checkable command and exit condition tied to the test you just wrote — "make it work" is too vague for an evaluator to act on.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The "out of the chair" concept · The /goal command — overview · /goal architecture — the evaluator · /goal lifecycle · When to use /goal</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Pick one small, well-defined feature Splitter doesn't have yet (e.g. filtering expenses by member, or rejecting non-positive amounts). Write one failing test for it yourself — the same acceptance-test-first move from Lab 2 — then hand the implementation to Claude through <code>/goal</code>, not by editing the source yourself.</span><span class="t-he">בחרו פיצ׳ר קטן ומוגדר היטב ש-Splitter עדיין לא כולל (למשל סינון הוצאות לפי חבר, או דחיית סכומים לא-חיוביים). כתבו לו בעצמכם טסט כושל אחד — אותו מהלך של acceptance-test-first ממעבדה 2 — ואז מסרו את המימוש ל-Claude דרך <code>/goal</code>, לא על ידי עריכת הקוד בעצמכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Write your own goal statement from scratch. Decide exactly what "done" means and how the evaluator should check it — a vague goal gives it nothing to verify, so name the precise check you want run against the test you just wrote.</span><span class="t-he">כתבו ניסוח goal משלכם מאפס. החליטו בדיוק מה "סיום" אומר וכיצד המעריך (evaluator) צריך לבדוק זאת — goal מעורפל לא נותן לו מה לוודא, אז נקבו בבדיקה המדויקת שתרצו להריץ מול הטסט שכתבתם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your new test exists and fails before you launch <code>/goal</code>.</span><span class="t-he">הטסט החדש שלכם קיים ונכשל לפני שאתם מריצים <code>/goal</code>.</span></li><li><span class="t-en"><code>/goal</code> reports its condition met, and a targeted pytest run against that one test now shows a pass — without you ever writing the implementation.</span><span class="t-he"><code>/goal</code> מדווח שהתנאי שלו התקיים, והרצת pytest ממוקדת על אותו טסט מראה כעת עבר (pass) — בלי שכתבתם ולו שורת מימוש אחת.</span></li><li><span class="t-en">You can explain, from what you watched, how a separate small model judged "condition met?" turn by turn.</span><span class="t-he">אתם יכולים להסביר, ממה שראיתם, איך מודל קטן ונפרד שפט "התנאי התקיים?" תור אחרי תור.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The strongest goal statements name an exact, checkable command and exit condition tied to the test you just wrote — "make it work" is too vague for an evaluator to act on.</span><span class="t-he">ניסוחי ה-goal החזקים ביותר נוקבים בפקודה מדויקת וניתנת לבדיקה, ובתנאי יציאה שקשור לטסט שכתבתם הרגע — "תגרמו לזה לעבוד" מעורפל מדי כדי שמעריך יוכל לפעול לפיו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The "out of the chair" concept · The /goal command — overview · /goal architecture — the evaluator · /goal lifecycle · When to use /goal</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Put something on autopilot with /loop</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4><span class="t-en">Put something on autopilot with /loop</span><span class="t-he">שימו משהו על טייס אוטומטי עם <code>/loop</code></span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Launch a <code>/loop</code> over your own Splitter repo — e.g. one that keeps the test suite green while you refactor, or a docs-refresh loop that keeps the README in sync with your routes — with no fixed finish line.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Decide for yourself what it should watch and how — a fixed interval re-checking something, or a self-paced watch for changes — then justify your choice against the deck's <code>/goal</code>-vs-<code>/loop</code> decision framework.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The loop has started and you've observed at least one iteration (or its stated self-paced delay and reason).</li><li>You've written one sentence on why this task fit <code>/loop</code> rather than <code>/goal</code>.</li></ul></div>
-          <details><summary>Hint</summary><code>/goal</code> fits a definite finish line; <code>/loop</code> fits open-ended monitoring that has no natural end — which one is this?</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The /loop command — overview · /loop use cases · /goal vs /loop — decision framework</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Launch a <code>/loop</code> over your own Splitter repo — e.g. one that keeps the test suite green while you refactor, or a docs-refresh loop that keeps the README in sync with your routes — with no fixed finish line.</span><span class="t-he">הריצו <code>/loop</code> על הריפו שלכם של Splitter — למשל לולאה ששומרת את חבילת הטסטים ירוקה בזמן שאתם עושים ריפקטור, או לולאת ריענון-תיעוד ששומרת את ה-README מסונכרן עם ה-routes שלכם — בלי קו סיום קבוע.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Decide for yourself what it should watch and how — a fixed interval re-checking something, or a self-paced watch for changes — then justify your choice against the deck's <code>/goal</code>-vs-<code>/loop</code> decision framework.</span><span class="t-he">החליטו בעצמכם מה היא צריכה לעקוב אחריו ואיך — מרווח זמן קבוע שבודק שוב משהו, או מעקב בקצב עצמי אחרי שינויים — ואז נמקו את הבחירה שלכם מול מסגרת ההחלטה <code>/goal</code> מול <code>/loop</code> מהמצגת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The loop has started and you've observed at least one iteration (or its stated self-paced delay and reason).</span><span class="t-he">הלולאה התחילה וראיתם לפחות איטרציה אחת (או את השהיית הקצב-העצמי המוצהרת שלה ואת הסיבה לה).</span></li><li><span class="t-en">You've written one sentence on why this task fit <code>/loop</code> rather than <code>/goal</code>.</span><span class="t-he">כתבתם משפט אחד על למה המשימה הזו התאימה ל-<code>/loop</code> ולא ל-<code>/goal</code>.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en"><code>/goal</code> fits a definite finish line; <code>/loop</code> fits open-ended monitoring that has no natural end — which one is this?</span><span class="t-he"><code>/goal</code> מתאים לקו סיום מוגדר; <code>/loop</code> מתאים לניטור פתוח שאין לו סוף טבעי — מה זה כאן?</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The /loop command — overview · /loop use cases · /goal vs /loop — decision framework</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.4</span><h4>Run something of your own headlessly, then find the rails</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.4</span><h4><span class="t-en">Run something of your own headlessly, then find the rails</span><span class="t-he">הריצו משהו משלכם ב-headless, ואז מצאו את המסילות</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run one of your own slash commands (built in Lab 3) or a domain audit against Splitter, headlessly — no interactive session watching it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Before you run it, predict which of your own hooks and permission rules (built in Lab 4) would still apply and protect this specific unattended run — a tool allowlist, a blocking guard, a turn or budget cap. Then run it headlessly and check whether your prediction held.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The headless run completes and you can show its output.</li><li>You can name which of your own hooks/permission rules actually fired (or would have fired) to guard it, and whether your prediction was right.</li></ul></div>
-          <details><summary>Hint</summary>Headless runs answer to the exact same permission and hook system as an interactive session — nothing new to learn, just no one watching. That's exactly why the rails you built in Lab 4 matter here.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · Headless mode · Safety in background operations</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>GitHub Actions</h3><span class="tmin">~15 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.5</span><h4>Put Splitter on GitHub, then get Claude running in your own CI</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Create a GitHub repo, push Splitter's full history to it for the first time, then get Claude Code running as a GitHub Action and produce one green run.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>First, name one concrete reason this matters for CI specifically rather than an interactive session (fast feedback? model choice per step? cost?). Then design your own trigger — the @-mention pattern or the automatic PR-review pattern (suggested, since it fits a real reviewer role) — using this course repo's <code>projects/demo-project/.github/workflows/</code> as reference material to study, not a template to copy blind; adapt the naming, model, and turn-cap choices to your own repo.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter repo exists on GitHub with its full history, and its Actions tab shows one green run triggered by a real commit, comment, or pull request you made yourself.</li></ul></div>
-          <details><summary>Hint</summary>Every CLI flag you'd pass interactively passes through the same single input in the Action config — you're not learning new flags, just a new place to put them.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Claude Code in CI — why · GitHub Action setup · Common Action patterns</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.6</span><h4>Design the event web around your pipeline</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Sketch, in words, how an external event and a multi-step pipeline would reach Claude for your own team's real repo.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one non-GitHub trigger path — a Slack mention, a channel webhook, or another issue tracker — and describe the event-to-headless-Claude chain in your own words. Separately, design a three-step CI sequence that assigns a different model to each step and justify each choice.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written design for both the trigger path and the multi-model step sequence, ready to defend if asked.</li></ul></div>
-          <details><summary>Hint</summary>Not every trigger you can imagine is a documented native integration — some of the strongest ones are honestly "just" a webhook into a headless call.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Slack &amp; webhook triggers · Multi-model orchestration in CI</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Run one of your own slash commands (built in Lab 3) or a domain audit against Splitter, headlessly — no interactive session watching it.</span><span class="t-he">הריצו אחת מפקודות ה-slash שלכם (שנבנתה במעבדה 3), או אודיט תחומי, מול Splitter, במצב headless — בלי סשן אינטראקטיבי שמשגיח.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Before you run it, predict which of your own hooks and permission rules (built in Lab 4) would still apply and protect this specific unattended run — a tool allowlist, a blocking guard, a turn or budget cap. Then run it headlessly and check whether your prediction held.</span><span class="t-he">לפני שתריצו, נחשו אילו מה-hooks וכללי ההרשאות שלכם (שנבנו במעבדה 4) עדיין יחולו ויגנו על הריצה הבלתי-מושגחת הספציפית הזו — allowlist של כלים, guard חוסם, תקרת תורות או תקציב. ואז הריצו במצב headless ובדקו אם הניחוש שלכם התאמת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The headless run completes and you can show its output.</span><span class="t-he">הריצה ב-headless הסתיימה ואתם יכולים להראות את הפלט שלה.</span></li><li><span class="t-en">You can name which of your own hooks/permission rules actually fired (or would have fired) to guard it, and whether your prediction was right.</span><span class="t-he">אתם יכולים לנקוב אילו מה-hooks/כללי ההרשאות שלכם באמת הופעלו (או היו מופעלים) כדי להגן עליה, ואם הניחוש שלכם היה נכון.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Headless runs answer to the exact same permission and hook system as an interactive session — nothing new to learn, just no one watching. That's exactly why the rails you built in Lab 4 matter here.</span><span class="t-he">ריצות headless עונות בדיוק לאותה מערכת הרשאות ו-hooks כמו סשן אינטראקטיבי — שום דבר חדש ללמוד, פשוט אין מי שמשגיח. בדיוק בגלל זה המסילות שבניתם במעבדה 4 חשובות כאן.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · Headless mode · Safety in background operations</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Dynamic Workflows</h3><span class="tmin">~20 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>GitHub Actions</h3><span class="tmin"><span class="t-en">~15 min</span><span class="t-he">~15 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.7</span><h4>Design and run your own workflow</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.5</span><h4><span class="t-en">Put Splitter on GitHub, then get Claude running in your own CI</span><span class="t-he">העלו את Splitter ל-GitHub, ואז הריצו את Claude ב-CI שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Design a small dynamic workflow of your own — e.g. fan out one reviewer per route or module in Splitter, then synthesize the findings — and run it for real over your own codebase.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Before you write it, sketch: how many phases it needs, which stage is a barrier that waits for everything before moving on, which stage is a pipeline where each item proceeds independently, and — first — why a saved workflow beats just asking directly for this shape of task. Then build it and invoke it, choosing either a natural-language request or a saved shorthand form.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your sketch's phase structure matches what you actually built (or you can explain the mismatch).</li><li>You've watched the run through to a confirmed-findings summary over your own code.</li></ul></div>
-          <details><summary>Hint</summary>A barrier and a pipeline differ in one thing: whether later work can start before all of the earlier stage's results are in.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Why workflows? · Dynamic Workflows · Invocation — the ultracode keyword · Workflow anatomy — JavaScript · Workflow building blocks</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Create a GitHub repo, push Splitter's full history to it for the first time, then get Claude Code running as a GitHub Action and produce one green run.</span><span class="t-he">צרו ריפו ב-GitHub, דחפו (push) אליו את כל ההיסטוריה של Splitter בפעם הראשונה, ואז הריצו את Claude Code כ-GitHub Action והפיקו ריצה ירוקה אחת.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">First, name one concrete reason this matters for CI specifically rather than an interactive session (fast feedback? model choice per step? cost?). Then design your own trigger — the @-mention pattern or the automatic PR-review pattern (suggested, since it fits a real reviewer role) — using this course repo's <code>projects/demo-project/.github/workflows/</code> as reference material to study, not a template to copy blind; adapt the naming, model, and turn-cap choices to your own repo.</span><span class="t-he">קודם, נקבו סיבה קונקרטית אחת לכך שזה חשוב ל-CI ספציפית ולא לסשן אינטראקטיבי (פידבק מהיר? בחירת מודל לכל שלב? עלות?). ואז עצבו טריגר משלכם — דפוס ה-@-mention, או דפוס ריוויו-PR אוטומטי (מומלץ, כי הוא מתאים לתפקיד ריוויוור אמיתי) — תוך שימוש ב-<code>projects/demo-project/.github/workflows/</code> של ריפו הקורס הזה כחומר עיון ללמוד ממנו, לא כתבנית להעתיק בעיוורון; התאימו את בחירות השם, המודל ותקרת התורות לריפו שלכם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your Splitter repo exists on GitHub with its full history, and its Actions tab shows one green run triggered by a real commit, comment, or pull request you made yourself.</span><span class="t-he">הריפו שלכם של Splitter קיים ב-GitHub עם כל ההיסטוריה שלו, ובלשונית ה-Actions שלו מוצגת ריצה ירוקה אחת שהופעלה על ידי קומיט, תגובה או pull request אמיתיים שיצרתם בעצמכם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Every CLI flag you'd pass interactively passes through the same single input in the Action config — you're not learning new flags, just a new place to put them.</span><span class="t-he">כל דגל CLI שהייתם מעבירים באינטראקטיבי עובר דרך אותו input יחיד בקונפיגורציית ה-Action — אתם לא לומדים דגלים חדשים, רק מקום חדש לשים אותם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Claude Code in CI — why · GitHub Action setup · Common Action patterns</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.8</span><h4>Author your own subagent</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.6</span><h4><span class="t-en">Design the event web around your pipeline</span><span class="t-he">עצבו את רשת האירועים סביב ה-pipeline שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add one new agent definition under <code>.claude/agents/</code> for a role your Splitter repo doesn't have yet — e.g. a balance-reviewer — unless you already added one back in Lab 1, in which case pick a different missing role.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Design its own ownership zone — what it may edit, what it must never touch — and its own tool and model choices, following the pattern of your own agents already committed rather than copying and renaming one.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new file exists under <code>.claude/agents/</code>.</li><li>You can explain in one sentence why its ownership boundary avoids colliding with the existing agents.</li></ul></div>
-          <details><summary>Hint</summary>Look at what the committed agents state they own and what they must never edit — that contract is doing the real work, not the prose around it.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Authoring an agent (.claude/agents/)</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.9</span><h4>Decide: workflow, /goal, or team?</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Look back at the three mechanisms you've personally run so far today — your <code>/goal</code> in 1.2, your <code>/loop</code> in 1.3, your workflow in 1.7 — and name the specific property of each task that made that mechanism the right fit.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Then invent one more scenario from your own work, shaped like "the same question, repeated across many files," and explain why that shape favors a workflow's parallel fan-out over either a single goal or a negotiated team — the same framework, applied forward instead of backward.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written decision for each of your three real runs (mechanism → the property that made it fit), plus your invented fourth scenario.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Workflow vs /goal vs Agent Team · Real-world pattern — bulk port at scale</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.10</span><h4>Push the workflow further</h4><span class="kind stretch">Stretch</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Explore one advanced workflow feature beyond the baseline you ran in 1.7.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Either browse the bundled patterns library for a shape you'd reuse on a different problem, or check the sandbox's workflow against the concurrency, lifetime, and size-advisory limits from the deck — your choice, and sketch (don't build) a second workflow if time allows.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name one library pattern you'd reuse elsewhere.</li><li>You can name one limit number that would matter if you scaled this workflow to the whole monorepo.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Advanced features · Workflow patterns library · Workflow costs &amp; limits</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="part-head"><span class="part-num">Part 2</span><h3 id="part-2">Agent Teams &amp; Capstone</h3><span class="part-time">14:30–15:30</span></div>
-    <p class="section-sub">Agent Teams, adoption strategy, and the capstone — end today by running one autonomous mechanism of your own choosing and writing the plan you'd bring back to your organization.</p>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Agent Teams</h3><span class="tmin">~35 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Stand up your first agent team</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>First, find and turn on the experimental flag that agent teams need — it lives in the same config file where you already set other options in Lab 4 — then launch a real agent team in your own Splitter repo: a lead plus at least two teammates.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Design your own team task and ownership split from scratch — don't reuse a walkthrough example verbatim. Pick a real, well-partitioned piece of work on Splitter — e.g. a feature+test+review trio of teammates, or a pair racing competing theories about a real finding from Lab 4's review — assign each teammate an agent type and a files-owned zone, decide what stays yours as lead, and decide whether any teammate needs plan approval before it edits anything.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The flag is set, the team is running, and the shared task list shows tasks claimed by named teammates.</li><li>You can point to zero file-ownership collisions after the first round of edits.</li></ul></div>
-          <details><summary>Hint</summary>Teammates share one working tree — there's no automatic isolation between them, so the ownership boundaries you write down are the only thing actually preventing a collision. The flag itself lives in the same settings.json block as other feature toggles — check what's already declared there before assuming you need a new file.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Level 8 — autonomous agent teams · Agent team architecture · Coordination mechanisms · Agent team setup</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Watch how they differ from subagents</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>While your team runs, contrast it with the one-shot subagent calls you already used in Lab 3 — persistence, environment, and coordination.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Note at least two concrete differences you actually observe between a teammate and a one-shot subagent call, and describe what "fresh context" looks like the moment a new teammate joins mid-run.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written comparison list — two or more differences — grounded in what you watched, not deck recall.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Subagents vs teammates · Fresh context, two environments</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Pick your multi-agent shape</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Identify which multi-agent pattern your 2.1 task actually used, then design a second scenario that would call for a different one.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Justify why your 2.1 task's shape fits, then invent a scenario that would call for the *other* pattern — division-of-labor by ownership zone, or teammates racing rival theories and trying to disprove each other — whichever one 2.1 didn't use.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named both patterns and written one sentence each on why they fit their scenario.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Multi-agent patterns · Case study — competing hypotheses</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.4</span><h4>Put a human checkpoint and a watchdog in place</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Configure at least one human-in-the-loop checkpoint on your running team, and reason about where an observer agent would sit in that same team.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Decide which moment deserves a checkpoint — a plan-approval gate before a risky edit, or a review gate before a teammate's work is accepted — and set it up. Then design, in words, a watchdog role: what it would monitor and what it would do on trouble. You don't have to spawn the watchdog if time is short.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your checkpoint has fired at least once and you can show what happened when it did.</li><li>You have a one-sentence watchdog design.</li></ul></div>
-          <details><summary>Hint</summary>A specific exit code from certain hooks is what lets a checkpoint send feedback and keep a teammate working, rather than silently letting it through.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Human-in-the-loop checkpoints · Observer agents — the watchdog pattern</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.5</span><h4>Know when NOT to use a team</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Write down two situations from your own org where an agent team would be the wrong tool, and what you'd use instead.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Ground at least one risk in something you actually observed this morning or in 2.1 — cost, task-status lag, no session resumption, collision risk — rather than reciting the deck.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two written "don't use a team when…" statements, each naming an alternative mechanism.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Risks &amp; when NOT to use</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.6</span><h4>Add a second layer, if your team is clean</h4><span class="kind stretch">Stretch</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>If your 2.1 team is running cleanly, add one more layer of rigor to it or start a second, separate team.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Your choice: wire in a real observer/watchdog agent instead of just designing one, or actually run the competing-hypotheses pattern from 2.3 as a second team on a real question in Splitter.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The extension is running and you've noted one new thing it caught or confirmed that your first team missed.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Observer agents — the watchdog pattern · Case study — competing hypotheses</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Sketch, in words, how an external event and a multi-step pipeline would reach Claude for your own team's real repo.</span><span class="t-he">שרטטו במילים איך אירוע חיצוני ו-pipeline רב-שלבי היו מגיעים אל Claude בריפו האמיתי של הצוות שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick one non-GitHub trigger path — a Slack mention, a channel webhook, or another issue tracker — and describe the event-to-headless-Claude chain in your own words. Separately, design a three-step CI sequence that assigns a different model to each step and justify each choice.</span><span class="t-he">בחרו נתיב טריגר שאינו GitHub — mention ב-Slack, webhook של ערוץ, או issue tracker אחר — ותארו במילים שלכם את השרשרת מהאירוע ועד Claude ב-headless. בנפרד, עצבו רצף CI בן שלושה שלבים שמקצה מודל שונה לכל שלב, ונמקו כל בחירה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short written design for both the trigger path and the multi-model step sequence, ready to defend if asked.</span><span class="t-he">יש לכם עיצוב קצר וכתוב גם לנתיב הטריגר וגם לרצף השלבים הרב-מודלי, מוכן להגן עליו אם ישאלו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Not every trigger you can imagine is a documented native integration — some of the strongest ones are honestly "just" a webhook into a headless call.</span><span class="t-he">לא כל טריגר שאתם יכולים לדמיין הוא אינטגרציה מובנית ומתועדת — חלק מהחזקים ביותר הם בעצם "סתם" webhook לתוך קריאת headless.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Slack &amp; webhook triggers · Multi-model orchestration in CI</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Adoption, ROI &amp; Retro</h3><span class="tmin">~10 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Dynamic Workflows</span><span class="t-he">וורקפלואוז דינמיים</span></h3><span class="tmin"><span class="t-en">~20 min</span><span class="t-he">~20 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.7</span><h4>Sketch your own pilot → rollout → scale</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.7</span><h4><span class="t-en">Design and run your own workflow</span><span class="t-he">עצבו והריצו workflow משלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Apply the pilot → rollout → scale framework to your own team or org, using today's sandbox as the pilot analogy.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Name one ROI metric you would actually track at each stage — not the deck's example numbers — and one adoption anti-pattern you're personally most at risk of, with a one-line mitigation.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written pilot/rollout/scale sketch with your chosen metric and your named anti-pattern plus mitigation.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Adoption &amp; ROI · Pilot → Rollout → Scale · ROI measurement · Adoption anti-patterns</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Design a small dynamic workflow of your own — e.g. fan out one reviewer per route or module in Splitter, then synthesize the findings — and run it for real over your own codebase.</span><span class="t-he">עצבו workflow דינמי קטן משלכם — למשל לפזר ריוויוור אחד לכל route או מודול ב-Splitter, ואז לסנתז את הממצאים — והריצו אותו באמת על הקוד שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Before you write it, sketch: how many phases it needs, which stage is a barrier that waits for everything before moving on, which stage is a pipeline where each item proceeds independently, and — first — why a saved workflow beats just asking directly for this shape of task. Then build it and invoke it, choosing either a natural-language request or a saved shorthand form.</span><span class="t-he">לפני שתכתבו אותו, שרטטו: כמה שלבים (phases) הוא צריך, איזה שלב הוא מחסום (barrier) שממתין לכולם לפני שממשיכים, איזה שלב הוא pipeline שבו כל פריט מתקדם בנפרד — וקודם כל: למה workflow שמור עדיף על סתם לבקש ישירות משימה בצורה הזו. ואז בנו אותו והפעילו אותו, בבחירה בין בקשה בשפה טבעית לבין צורה שמורה ומקוצרת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your sketch's phase structure matches what you actually built (or you can explain the mismatch).</span><span class="t-he">מבנה השלבים בשרטוט שלכם תואם למה שבניתם בפועל (או שאתם יכולים להסביר את אי-ההתאמה).</span></li><li><span class="t-en">You've watched the run through to a confirmed-findings summary over your own code.</span><span class="t-he">צפיתם בריצה עד לסיכום ממצאים מאושר על הקוד שלכם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A barrier and a pipeline differ in one thing: whether later work can start before all of the earlier stage's results are in.</span><span class="t-he">מחסום (barrier) ו-pipeline נבדלים בדבר אחד: האם עבודה מאוחרת יכולה להתחיל לפני שכל תוצאות השלב המוקדם נכנסו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Why workflows? · Dynamic Workflows · Invocation — the ultracode keyword · Workflow anatomy — JavaScript · Workflow building blocks</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.8</span><h4>Retro: today, and the whole arc</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.8</span><h4><span class="t-en">Author your own subagent</span><span class="t-he">חברו תת-סוכן (subagent) משלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Look back across the three autonomy mechanisms you exercised today — background agent, workflow, team — and name the one takeaway you'd keep.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Write one line connecting Session 1's context engineering, Session 2's specs, Session 3's MCP/skills, Session 4's harness, and today's autonomy — mapped onto Splitter's own journey from a bare ~300-line scaffold to the agent-operated repo sitting in front of you now, not the deck's abstractions.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have one written takeaway sentence and one written arc-connection sentence.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Practice · Practice these concepts · Wrap-up · Today's key takeaways · Course synthesis — the 5-session arc</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Add one new agent definition under <code>.claude/agents/</code> for a role your Splitter repo doesn't have yet — e.g. a balance-reviewer — unless you already added one back in Lab 1, in which case pick a different missing role.</span><span class="t-he">הוסיפו הגדרת אג'נט חדשה תחת <code>.claude/agents/</code> לתפקיד שעדיין אין לריפו ה-Splitter שלכם — למשל balance-reviewer — אלא אם כבר הוספתם אחד במעבדה 1, ואז בחרו תפקיד חסר אחר.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Design its own ownership zone — what it may edit, what it must never touch — and its own tool and model choices, following the pattern of your own agents already committed rather than copying and renaming one.</span><span class="t-he">עצבו לו אזור בעלות משלו — מה מותר לו לערוך, במה אסור לו לגעת לעולם — ובחירות כלים ומודל משלו, בעקבות הדפוס של האג'נטים שכבר יש לכם בקומיט, ולא על ידי העתקה ושינוי שם של אחד קיים.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your new file exists under <code>.claude/agents/</code>.</span><span class="t-he">הקובץ החדש שלכם קיים תחת <code>.claude/agents/</code>.</span></li><li><span class="t-en">You can explain in one sentence why its ownership boundary avoids colliding with the existing agents.</span><span class="t-he">אתם יכולים להסביר במשפט אחד למה גבול הבעלות שלו נמנע מהתנגשות עם האג'נטים הקיימים.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Look at what the committed agents state they own and what they must never edit — that contract is doing the real work, not the prose around it.</span><span class="t-he">הסתכלו מה האג'נטים שבקומיט מצהירים שהם בבעלותם ובמה אסור להם לגעת — החוזה הזה עושה את העבודה האמיתית, לא הפרוזה סביבו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Authoring an agent (.claude/agents/)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.9</span><h4><span class="t-en">Decide: workflow, /goal, or team?</span><span class="t-he">החליטו: workflow, <code>/goal</code>, או team?</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Look back at the three mechanisms you've personally run so far today — your <code>/goal</code> in 1.2, your <code>/loop</code> in 1.3, your workflow in 1.7 — and name the specific property of each task that made that mechanism the right fit.</span><span class="t-he">הסתכלו אחורה על שלושת המנגנונים שהרצתם בעצמכם היום עד עכשיו — ה-<code>/goal</code> שלכם ב-1.2, ה-<code>/loop</code> שלכם ב-1.3, ה-workflow שלכם ב-1.7 — ונקבו את התכונה הספציפית של כל משימה שהפכה את המנגנון הזה להתאמה הנכונה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Then invent one more scenario from your own work, shaped like "the same question, repeated across many files," and explain why that shape favors a workflow's parallel fan-out over either a single goal or a negotiated team — the same framework, applied forward instead of backward.</span><span class="t-he">ואז המציאו תרחיש נוסף אחד מהעבודה שלכם, בצורת "אותה שאלה, חוזרת על עצמה בהרבה קבצים", והסבירו למה צורה כזו מעדיפה פיזור מקבילי של workflow על פני goal בודד או team במשא ומתן — אותה מסגרת, מיושמת קדימה במקום אחורה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short written decision for each of your three real runs (mechanism → the property that made it fit), plus your invented fourth scenario.</span><span class="t-he">יש לכם החלטה קצרה וכתובה לכל אחת משלוש הריצות האמיתיות שלכם (מנגנון ← התכונה שהתאימה אותו), בתוספת התרחיש הרביעי שהמצאתם.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Workflow vs /goal vs Agent Team · Real-world pattern — bulk port at scale</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.10</span><h4><span class="t-en">Push the workflow further</span><span class="t-he">קדמו את ה-workflow צעד נוסף</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Explore one advanced workflow feature beyond the baseline you ran in 1.7.</span><span class="t-he">חקרו פיצ'ר מתקדם אחד של workflow, מעבר לקו הבסיס שהרצתם ב-1.7.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Either browse the bundled patterns library for a shape you'd reuse on a different problem, or check the sandbox's workflow against the concurrency, lifetime, and size-advisory limits from the deck — your choice, and sketch (don't build) a second workflow if time allows.</span><span class="t-he">או שתעיינו בספריית הדפוסים המובנית לצורה שהייתם משתמשים בה שוב על בעיה אחרת, או שתבדקו את ה-workflow של הסביבה מול מגבלות המקביליות, אורך החיים והגודל המומלץ מהמצגת — הבחירה שלכם, ושרטטו (בלי לבנות) workflow שני אם יש זמן.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name one library pattern you'd reuse elsewhere.</span><span class="t-he">אתם יכולים לנקוב בדפוס אחד מהספרייה שהייתם משתמשים בו שוב במקום אחר.</span></li><li><span class="t-en">You can name one limit number that would matter if you scaled this workflow to the whole monorepo.</span><span class="t-he">אתם יכולים לנקוב במספר מגבלה אחד שהיה משנה אם הייתם מרחיבים את ה-workflow הזה לכל ה-monorepo.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Advanced features · Workflow patterns library · Workflow costs &amp; limits</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part-head"><span class="part-num"><span class="t-en">Part 2</span><span class="t-he">חלק 2</span></span><h3 id="part-2"><span class="t-en">Agent Teams &amp; Capstone</span><span class="t-he">צוותי סוכנים וה-capstone</span></h3><span class="part-time">14:30–15:30</span></div>
+    <p class="section-sub"><span class="t-en">Agent Teams, adoption strategy, and the capstone — end today by running one autonomous mechanism of your own choosing and writing the plan you'd bring back to your organization.</span><span class="t-he">צוותי סוכנים, אסטרטגיית אימוץ וה-capstone — סיימו את היום בהרצת מנגנון אוטונומי אחד לבחירתכם, ובכתיבת התוכנית שהייתם מביאים בחזרה לארגון שלכם.</span></p>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Agent Teams</span><span class="t-he">צוותי סוכנים</span></h3><span class="tmin"><span class="t-en">~35 min</span><span class="t-he">~35 דק׳</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4><span class="t-en">Stand up your first agent team</span><span class="t-he">הקימו את צוות הסוכנים הראשון שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">First, find and turn on the experimental flag that agent teams need — it lives in the same config file where you already set other options in Lab 4 — then launch a real agent team in your own Splitter repo: a lead plus at least two teammates.</span><span class="t-he">קודם, מצאו והפעילו את הדגל הניסיוני שצוותי סוכנים צריכים — הוא חי באותו קובץ קונפיגורציה שבו כבר קבעתם אפשרויות אחרות במעבדה 4 — ואז הפעילו צוות סוכנים אמיתי בריפו ה-Splitter שלכם: Lead ולפחות שני Teammates.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Design your own team task and ownership split from scratch — don't reuse a walkthrough example verbatim. Pick a real, well-partitioned piece of work on Splitter — e.g. a feature+test+review trio of teammates, or a pair racing competing theories about a real finding from Lab 4's review — assign each teammate an agent type and a files-owned zone, decide what stays yours as lead, and decide whether any teammate needs plan approval before it edits anything.</span><span class="t-he">עצבו משימת צוות וחלוקת בעלות משלכם מאפס — אל תשתמשו שוב כלשונה בדוגמה מהדרכה. בחרו עבודה אמיתית ומחולקת היטב על Splitter — למשל שלישיית Teammates של פיצ׳ר+טסט+ריוויו, או זוג שמריץ תיאוריות מתחרות על ממצא אמיתי מהריוויו של מעבדה 4 — הקצו לכל Teammate סוג אג'נט ואזור קבצים בבעלותו, החליטו מה נשאר בידיכם כ-Lead, והחליטו אם מישהו מה-Teammates זקוק לאישור תוכנית לפני שהוא עורך משהו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The flag is set, the team is running, and the shared task list shows tasks claimed by named teammates.</span><span class="t-he">הדגל מוגדר, הצוות רץ, ורשימת המשימות המשותפת מראה משימות שנתפסו על ידי Teammates בשם.</span></li><li><span class="t-en">You can point to zero file-ownership collisions after the first round of edits.</span><span class="t-he">אתם יכולים להצביע על אפס התנגשויות בעלות-קבצים אחרי סבב העריכות הראשון.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Teammates share one working tree — there's no automatic isolation between them, so the ownership boundaries you write down are the only thing actually preventing a collision. The flag itself lives in the same settings.json block as other feature toggles — check what's already declared there before assuming you need a new file.</span><span class="t-he">Teammates חולקים working tree אחד — אין ביניהם בידוד אוטומטי, אז גבולות הבעלות שכתבתם הם הדבר היחיד שבאמת מונע התנגשות. הדגל עצמו חי באותו בלוק ב-settings.json כמו דגלי פיצ'רים אחרים — בדקו מה כבר מוצהר שם לפני שאתם מניחים שצריך קובץ חדש.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Level 8 — autonomous agent teams · Agent team architecture · Coordination mechanisms · Agent team setup</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4><span class="t-en">Watch how they differ from subagents</span><span class="t-he">צפו איך הם נבדלים מ-subagents</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">While your team runs, contrast it with the one-shot subagent calls you already used in Lab 3 — persistence, environment, and coordination.</span><span class="t-he">בזמן שהצוות שלכם רץ, השוו אותו לקריאות ה-subagent החד-פעמיות שכבר השתמשתם בהן במעבדה 3 — התמדה, סביבה ותיאום.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Note at least two concrete differences you actually observe between a teammate and a one-shot subagent call, and describe what "fresh context" looks like the moment a new teammate joins mid-run.</span><span class="t-he">רשמו לפחות שני הבדלים קונקרטיים שאתם באמת רואים בין teammate לקריאת subagent חד-פעמית, ותארו איך נראה "קונטקסט חדש" ברגע ש-teammate חדש מצטרף באמצע ריצה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short written comparison list — two or more differences — grounded in what you watched, not deck recall.</span><span class="t-he">יש לכם רשימת השוואה קצרה וכתובה — שני הבדלים או יותר — מבוססת על מה שראיתם, לא שינון מהמצגת.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Subagents vs teammates · Fresh context, two environments</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4><span class="t-en">Pick your multi-agent shape</span><span class="t-he">בחרו את הצורה הרב-סוכנית שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Identify which multi-agent pattern your 2.1 task actually used, then design a second scenario that would call for a different one.</span><span class="t-he">זהו איזה דפוס רב-סוכני המשימה שלכם ב-2.1 באמת השתמשה בו, ואז עצבו תרחיש שני שהיה דורש דפוס אחר.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Justify why your 2.1 task's shape fits, then invent a scenario that would call for the *other* pattern — division-of-labor by ownership zone, or teammates racing rival theories and trying to disprove each other — whichever one 2.1 didn't use.</span><span class="t-he">נמקו למה הצורה של המשימה שלכם ב-2.1 מתאימה, ואז המציאו תרחיש שהיה דורש את הדפוס ה*אחר* — חלוקת עבודה לפי אזור בעלות, או Teammates שמריצים תיאוריות מתחרות ומנסים להפריך זה את זה — מה שלא השתמשתם בו ב-2.1.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named both patterns and written one sentence each on why they fit their scenario.</span><span class="t-he">נקבתם בשני הדפוסים וכתבתם משפט אחד לכל אחד על למה הוא מתאים לתרחיש שלו.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Multi-agent patterns · Case study — competing hypotheses</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.4</span><h4><span class="t-en">Put a human checkpoint and a watchdog in place</span><span class="t-he">הציבו נקודת ביקורת אנושית ו-watchdog</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Configure at least one human-in-the-loop checkpoint on your running team, and reason about where an observer agent would sit in that same team.</span><span class="t-he">הגדירו לפחות נקודת ביקורת אנושית (human-in-the-loop) אחת על הצוות הרץ שלכם, ונמקו איפה סוכן צופה (observer) היה יושב באותו צוות.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Decide which moment deserves a checkpoint — a plan-approval gate before a risky edit, or a review gate before a teammate's work is accepted — and set it up. Then design, in words, a watchdog role: what it would monitor and what it would do on trouble. You don't have to spawn the watchdog if time is short.</span><span class="t-he">החליטו איזה רגע ראוי לנקודת ביקורת — שער אישור-תוכנית לפני עריכה מסוכנת, או שער ריוויו לפני שעבודת teammate מתקבלת — והגדירו אותו. ואז עצבו במילים תפקיד watchdog: מה הוא היה מנטר ומה הוא היה עושה כשמתגלה בעיה. לא חובה להפעיל בפועל את ה-watchdog אם הזמן קצר.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your checkpoint has fired at least once and you can show what happened when it did.</span><span class="t-he">נקודת הביקורת שלכם הופעלה לפחות פעם אחת ואתם יכולים להראות מה קרה כשזה קרה.</span></li><li><span class="t-en">You have a one-sentence watchdog design.</span><span class="t-he">יש לכם עיצוב watchdog במשפט אחד.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A specific exit code from certain hooks is what lets a checkpoint send feedback and keep a teammate working, rather than silently letting it through.</span><span class="t-he">קוד יציאה ספציפי מ-hooks מסוימים הוא מה שנותן לנקודת ביקורת לשלוח פידבק ולהמשיך להעסיק teammate, במקום פשוט לתת לזה לעבור בשקט.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Human-in-the-loop checkpoints · Observer agents — the watchdog pattern</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.5</span><h4><span class="t-en">Know when NOT to use a team</span><span class="t-he">דעו מתי *לא* להשתמש בצוות</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Write down two situations from your own org where an agent team would be the wrong tool, and what you'd use instead.</span><span class="t-he">כתבו שתי סיטואציות מהארגון שלכם שבהן צוות סוכנים היה הכלי הלא-נכון, ומה הייתם משתמשים בו במקום.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Ground at least one risk in something you actually observed this morning or in 2.1 — cost, task-status lag, no session resumption, collision risk — rather than reciting the deck.</span><span class="t-he">בססו לפחות סיכון אחד על משהו שבאמת ראיתם הבוקר או ב-2.1 — עלות, פיגור בסטטוס משימות, אין חידוש סשן, סיכון התנגשות — ולא בשינון מהמצגת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have two written "don't use a team when…" statements, each naming an alternative mechanism.</span><span class="t-he">יש לכם שתי הצהרות כתובות מסוג "אל תשתמשו בצוות כאשר…", וכל אחת נוקבת במנגנון חלופי.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Risks &amp; when NOT to use</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.6</span><h4><span class="t-en">Add a second layer, if your team is clean</span><span class="t-he">הוסיפו שכבה שנייה, אם הצוות שלכם נקי</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">If your 2.1 team is running cleanly, add one more layer of rigor to it or start a second, separate team.</span><span class="t-he">אם הצוות שלכם מ-2.1 רץ נקי, הוסיפו לו שכבת קפדנות נוספת או התחילו צוות שני, נפרד.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Your choice: wire in a real observer/watchdog agent instead of just designing one, or actually run the competing-hypotheses pattern from 2.3 as a second team on a real question in Splitter.</span><span class="t-he">הבחירה שלכם: חברו אג'נט observer/watchdog אמיתי במקום רק לעצב אחד, או הריצו בפועל את דפוס ההיפותזות-המתחרות מ-2.3 כצוות שני על שאלה אמיתית ב-Splitter.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The extension is running and you've noted one new thing it caught or confirmed that your first team missed.</span><span class="t-he">ההרחבה רצה ורשמתם דבר חדש אחד שהיא תפסה או אישרה, שהצוות הראשון שלכם החמיץ.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Observer agents — the watchdog pattern · Case study — competing hypotheses</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Capstone</h3><span class="tmin">~20 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Adoption, ROI &amp; Retro</span><span class="t-he">אימוץ, ROI וריטרו</span></h3><span class="tmin"><span class="t-en">~10 min</span><span class="t-he">~10 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.9</span><h4>Design and run your own autonomous mechanism, end to end</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.7</span><h4><span class="t-en">Sketch your own pilot → rollout → scale</span><span class="t-he">שרטטו פיילוט ← הטמעה ← קנה מידה משלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Choose one autonomous mechanism — a goal, a loop, a dynamic workflow, or an agent team — and design and launch it end to end on a real problem, justified against today's decision framework.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Entirely your own design: your own goal, workflow, or team roster; your own target — any real improvement you can point to in Splitter right now (a missing test, a rough edge in the balances math, docs that have drifted from the routes, anything genuine); and your own written justification for why this mechanism beat the other three.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your mechanism has launched correctly and you've observed early evidence it's working — a goal's first evaluator turn, a workflow's first phase log, or a team's first claimed task.</li><li>Full completion can be checked after this session, at the 15:30 synthesis — a long-running mechanism doesn't need to finish inside this hour.</li></ul></div>
-          <details><summary>Hint</summary>The strongest justification names the one specific property — verifiable completion, many files with the same question, cross-functional negotiation, or open-ended monitoring — that ruled out the other three mechanisms.</details>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Apply the pilot → rollout → scale framework to your own team or org, using today's sandbox as the pilot analogy.</span><span class="t-he">החילו את מסגרת פיילוט ← הטמעה ← קנה מידה על הצוות או הארגון שלכם, תוך שימוש בסביבת היום כאנלוגיה לפיילוט.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Name one ROI metric you would actually track at each stage — not the deck's example numbers — and one adoption anti-pattern you're personally most at risk of, with a one-line mitigation.</span><span class="t-he">נקבו במדד ROI אחד שהייתם באמת עוקבים אחריו בכל שלב — לא במספרי הדוגמה של המצגת — ובאנטי-דפוס אימוץ אחד שאתם אישית הכי חשופים אליו, עם צעד מיתון בשורה אחת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short written pilot/rollout/scale sketch with your chosen metric and your named anti-pattern plus mitigation.</span><span class="t-he">יש לכם שרטוט קצר וכתוב של פיילוט/הטמעה/קנה מידה, עם המדד שבחרתם ואנטי-הדפוס שנקבתם בתוספת המיתון.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Adoption &amp; ROI · Pilot → Rollout → Scale · ROI measurement · Adoption anti-patterns</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.10</span><h4>Write your one-page adoption plan</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.8</span><h4><span class="t-en">Retro: today, and the whole arc</span><span class="t-he">ריטרו: היום, והקשת כולה</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Write a one-page adoption plan for bringing one autonomous mechanism from today into your own organization.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Structure it as pilot → rollout → scale, grounded in what you actually measured while building Splitter across labs 1–5: name the one ROI metric you tracked (or wish you had) and the one adoption anti-pattern you personally brushed up against, then translate both to your own org.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a written one-page plan ready to show at the 15:30 synthesis — this is your bootcamp capstone deliverable.</li></ul></div>
-          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone · Adoption &amp; ROI · Pilot → Rollout → Scale</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Look back across the three autonomy mechanisms you exercised today — background agent, workflow, team — and name the one takeaway you'd keep.</span><span class="t-he">הסתכלו אחורה על שלושת מנגנוני האוטונומיה שהפעלתם היום — אג'נט רקע, workflow, צוות — ונקבו את התובנה האחת שהייתם שומרים.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Write one line connecting Session 1's context engineering, Session 2's specs, Session 3's MCP/skills, Session 4's harness, and today's autonomy — mapped onto Splitter's own journey from a bare ~300-line scaffold to the agent-operated repo sitting in front of you now, not the deck's abstractions.</span><span class="t-he">כתבו שורה אחת שמחברת את הנדסת הקונטקסט של מפגש 1, את הספקים (specs) של מפגש 2, את MCP/skills של מפגש 3, את הרתמה של מפגש 4, ואת האוטונומיה של היום — ממופה על המסע האמיתי של Splitter עצמו, משלד חשוף של כ-300 שורות ועד הריפו המופעל בידי אג'נטים שיושב מולכם עכשיו, ולא על ההפשטות של המצגת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have one written takeaway sentence and one written arc-connection sentence.</span><span class="t-he">יש לכם משפט תובנה אחד כתוב ומשפט חיבור-קשת אחד כתוב.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Practice · Practice these concepts · Wrap-up · Today's key takeaways · Course synthesis — the 5-session arc</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Capstone</span><span class="t-he">ה-Capstone</span></h3><span class="tmin"><span class="t-en">~20 min</span><span class="t-he">~20 דק׳</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.9</span><h4><span class="t-en">Design and run your own autonomous mechanism, end to end</span><span class="t-he">עצבו והריצו מנגנון אוטונומי משלכם, מקצה לקצה</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Choose one autonomous mechanism — a goal, a loop, a dynamic workflow, or an agent team — and design and launch it end to end on a real problem, justified against today's decision framework.</span><span class="t-he">בחרו מנגנון אוטונומי אחד — goal, loop, workflow דינמי, או צוות סוכנים — ועצבו והריצו אותו מקצה לקצה על בעיה אמיתית, מנומק מול מסגרת ההחלטה של היום.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Entirely your own design: your own goal, workflow, or team roster; your own target — any real improvement you can point to in Splitter right now (a missing test, a rough edge in the balances math, docs that have drifted from the routes, anything genuine); and your own written justification for why this mechanism beat the other three.</span><span class="t-he">עיצוב שלכם לגמרי: ה-goal, ה-workflow או הרכב הצוות שלכם; המטרה שלכם — כל שיפור אמיתי שאתם יכולים להצביע עליו ב-Splitter כרגע (טסט חסר, קצה מחוספס במתמטיקת היתרות, תיעוד שסטה מה-routes, כל דבר אמיתי); והנימוק הכתוב שלכם לכך שהמנגנון הזה ניצח את שלושת האחרים.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your mechanism has launched correctly and you've observed early evidence it's working — a goal's first evaluator turn, a workflow's first phase log, or a team's first claimed task.</span><span class="t-he">המנגנון שלכם הופעל כראוי וראיתם עדות מוקדמת שהוא עובד — תור המעריך הראשון של goal, לוג השלב הראשון של workflow, או המשימה הראשונה שנתפסה בצוות.</span></li><li><span class="t-en">Full completion can be checked after this session, at the 15:30 synthesis — a long-running mechanism doesn't need to finish inside this hour.</span><span class="t-he">אפשר לבדוק סיום מלא אחרי המפגש הזה, בסינתזה של 15:30 — מנגנון ארוך-טווח לא חייב להסתיים בתוך השעה הזו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The strongest justification names the one specific property — verifiable completion, many files with the same question, cross-functional negotiation, or open-ended monitoring — that ruled out the other three mechanisms.</span><span class="t-he">הנימוק החזק ביותר נוקב בתכונה הספציפית האחת — סיום שניתן לאמת, הרבה קבצים עם אותה שאלה, משא ומתן חוצה-תחומים, או ניטור פתוח — שפסלה את שלושת המנגנונים האחרים.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.10</span><h4><span class="t-en">Write your one-page adoption plan</span><span class="t-he">כתבו את תוכנית האימוץ שלכם בעמוד אחד</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Write a one-page adoption plan for bringing one autonomous mechanism from today into your own organization.</span><span class="t-he">כתבו תוכנית אימוץ בעמוד אחד להבאת מנגנון אוטונומי אחד מהיום אל הארגון שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Structure it as pilot → rollout → scale, grounded in what you actually measured while building Splitter across labs 1–5: name the one ROI metric you tracked (or wish you had) and the one adoption anti-pattern you personally brushed up against, then translate both to your own org.</span><span class="t-he">בנו אותה כפיילוט ← הטמעה ← קנה מידה, מבוססת על מה שבאמת מדדתם בזמן בניית Splitter לאורך <span class="ltr">labs 1–5</span>: נקבו במדד ה-ROI האחד שעקבתם אחריו (או הלוואי) ובאנטי-דפוס האימוץ האחד שנתקלתם בו אישית, ואז תרגמו את שניהם לארגון שלכם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a written one-page plan ready to show at the 15:30 synthesis — this is your bootcamp capstone deliverable.</span><span class="t-he">יש לכם תוכנית כתובה בעמוד אחד, מוכנה להצגה בסינתזה של 15:30 — זהו מסירת ה-capstone שלכם לבוטקאמפ.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone · Adoption &amp; ROI · Pilot → Rollout → Scale</a></div>
         </div>
       </div>
     </div>
@@ -413,59 +413,59 @@ body.he-mode .t-he{display:inline}
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
-    <p class="section-sub">Every titled slide of the Session 5 deck maps to a task above — nothing skipped.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Concept coverage</span><span class="t-he">כיסוי מושגים</span></h2>
+    <p class="section-sub"><span class="t-en">Every titled slide of the Session 5 deck maps to a task above — nothing skipped.</span><span class="t-he">כל שקף עם כותרת במצגת מפגש 5 ממופה למשימה שלמעלה — שום דבר לא הוחסר.</span></p>
     <details class="matrix">
-      <summary>Coverage matrix — 47 concepts → tasks</summary>
+      <summary><span class="t-en">Coverage matrix — 47 concepts → tasks</span><span class="t-he">מטריצת כיסוי — 47 מושגים ← משימות</span></summary>
       <table>
-        <tr><th>Deck concept (kicker · title)</th><th>Part</th><th>Task</th></tr>
-        <tr><td>Recap · Where we left off</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
-        <tr><td>Recap · From vibe coding to agentic engineering</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
-        <tr><td>Course info · Today's agenda</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
-        <tr><td>Background Agents · The "out of the chair" concept</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
-        <tr><td>Background Agents · The /goal command — overview</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
-        <tr><td>Background Agents · /goal architecture — the evaluator</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
-        <tr><td>Background Agents · /goal lifecycle</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
-        <tr><td>Background Agents · When to use /goal</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
-        <tr><td>Background Agents · The /loop command — overview</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
-        <tr><td>Background Agents · /loop use cases</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
-        <tr><td>Background Agents · /goal vs /loop — decision framework</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
-        <tr><td>Background Agents · Headless mode</td><td class="pt">P1</td><td class="tk">1.4</td></tr>
-        <tr><td>Background Agents · Safety in background operations</td><td class="pt">P1</td><td class="tk">1.4</td></tr>
-        <tr><td>GitHub Actions · Claude Code in CI — why</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
-        <tr><td>GitHub Actions · GitHub Action setup</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
-        <tr><td>GitHub Actions · Common Action patterns</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
-        <tr><td>GitHub Actions · Slack &amp; webhook triggers</td><td class="pt">P1</td><td class="tk">1.6</td></tr>
-        <tr><td>GitHub Actions · Multi-model orchestration in CI</td><td class="pt">P1</td><td class="tk">1.6</td></tr>
-        <tr><td>Dynamic Workflows · Dynamic Workflows</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
-        <tr><td>Dynamic Workflows · Authoring an agent (.claude/agents/)</td><td class="pt">P1</td><td class="tk">1.8</td></tr>
-        <tr><td>Dynamic Workflows · Why workflows?</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
-        <tr><td>Dynamic Workflows · Invocation — the ultracode keyword</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
-        <tr><td>Dynamic Workflows · Workflow anatomy — JavaScript</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
-        <tr><td>Dynamic Workflows · Workflow building blocks</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
-        <tr><td>Dynamic Workflows · Advanced features</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
-        <tr><td>Dynamic Workflows · Real-world pattern — bulk port at scale</td><td class="pt">P1</td><td class="tk">1.9</td></tr>
-        <tr><td>Dynamic Workflows · Workflow vs /goal vs Agent Team</td><td class="pt">P1</td><td class="tk">1.9</td></tr>
-        <tr><td>Dynamic Workflows · Workflow patterns library</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
-        <tr><td>Dynamic Workflows · Workflow costs &amp; limits</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
-        <tr><td>Agent Teams · Level 8 — autonomous agent teams</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
-        <tr><td>Agent Teams · Agent team architecture</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
-        <tr><td>Agent Teams · Subagents vs teammates</td><td class="pt">P2</td><td class="tk">2.2</td></tr>
-        <tr><td>Agent Teams · Fresh context, two environments</td><td class="pt">P2</td><td class="tk">2.2</td></tr>
-        <tr><td>Agent Teams · Coordination mechanisms</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
-        <tr><td>Agent Teams · Multi-agent patterns</td><td class="pt">P2</td><td class="tk">2.3</td></tr>
-        <tr><td>Agent Teams · Agent team setup</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
-        <tr><td>Agent Teams · Risks &amp; when NOT to use</td><td class="pt">P2</td><td class="tk">2.5</td></tr>
-        <tr><td>Agent Teams · Case study — competing hypotheses</td><td class="pt">P2</td><td class="tk">2.3, 2.6</td></tr>
-        <tr><td>Agent Teams · Human-in-the-loop checkpoints</td><td class="pt">P2</td><td class="tk">2.4</td></tr>
-        <tr><td>Agent Teams · Observer agents — the watchdog pattern</td><td class="pt">P2</td><td class="tk">2.4, 2.6</td></tr>
-        <tr><td>Adoption &amp; ROI · Pilot → Rollout → Scale</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
-        <tr><td>Adoption &amp; ROI · ROI measurement</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
-        <tr><td>Adoption &amp; ROI · Adoption anti-patterns</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
-        <tr><td>Practice · Practice these concepts</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
-        <tr><td>Wrap-up · Today's key takeaways</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
-        <tr><td>Wrap-up · Course synthesis — the 5-session arc</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
-        <tr><td>Wrap-up · Final homework — the capstone</td><td class="pt">P2</td><td class="tk">2.9, 2.10</td></tr>
+        <tr><th><span class="t-en">Deck concept (kicker · title)</span><span class="t-he">מושג מהמצגת (קיקר · כותרת)</span></th><th><span class="t-en">Part</span><span class="t-he">חלק</span></th><th><span class="t-en">Task</span><span class="t-he">משימה</span></th></tr>
+        <tr><td><span class="t-en">Recap · Where we left off</span><span class="t-he">סיכום קודם · איפה עצרנו</span></td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Recap · From vibe coding to agentic engineering</span><span class="t-he">סיכום קודם · מ-vibe coding להנדסה אג׳נטית</span></td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Course info · Today's agenda</span><span class="t-he">מידע על הקורס · האג׳נדה של היום</span></td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Background Agents · The "out of the chair" concept</span><span class="t-he">אג׳נטים ברקע · הרעיון של "לקום מהכיסא"</span></td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Background Agents · The /goal command — overview</span><span class="t-he">אג׳נטים ברקע · הפקודה /goal — סקירה</span></td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Background Agents · /goal architecture — the evaluator</span><span class="t-he">אג׳נטים ברקע · הארכיטקטורה של /goal — המעריך</span></td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Background Agents · /goal lifecycle</span><span class="t-he">אג׳נטים ברקע · מחזור החיים של /goal</span></td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Background Agents · When to use /goal</span><span class="t-he">אג׳נטים ברקע · מתי להשתמש ב-/goal</span></td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Background Agents · The /loop command — overview</span><span class="t-he">אג׳נטים ברקע · הפקודה /loop — סקירה</span></td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Background Agents · /loop use cases</span><span class="t-he">אג׳נטים ברקע · מקרי שימוש ל-/loop</span></td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Background Agents · /goal vs /loop — decision framework</span><span class="t-he">אג׳נטים ברקע · /goal מול /loop — מסגרת החלטה</span></td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Background Agents · Headless mode</span><span class="t-he">אג׳נטים ברקע · מצב headless</span></td><td class="pt">P1</td><td class="tk">1.4</td></tr>
+        <tr><td><span class="t-en">Background Agents · Safety in background operations</span><span class="t-he">אג׳נטים ברקע · בטיחות בפעולות רקע</span></td><td class="pt">P1</td><td class="tk">1.4</td></tr>
+        <tr><td><span class="t-en">GitHub Actions · Claude Code in CI — why</span><span class="t-he">GitHub Actions · Claude Code בתוך ה-CI — למה</span></td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td><span class="t-en">GitHub Actions · GitHub Action setup</span><span class="t-he">GitHub Actions · התקנת ה-GitHub Action</span></td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td><span class="t-en">GitHub Actions · Common Action patterns</span><span class="t-he">GitHub Actions · דפוסי Action נפוצים</span></td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td><span class="t-en">GitHub Actions · Slack &amp; webhook triggers</span><span class="t-he">GitHub Actions · טריגרים של Slack ו-webhooks</span></td><td class="pt">P1</td><td class="tk">1.6</td></tr>
+        <tr><td><span class="t-en">GitHub Actions · Multi-model orchestration in CI</span><span class="t-he">GitHub Actions · תזמור רב-מודלי ב-CI</span></td><td class="pt">P1</td><td class="tk">1.6</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Dynamic Workflows</span><span class="t-he">וורקפלואוז דינמיים · וורקפלואוז דינמיים</span></td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Authoring an agent (.claude/agents/)</span><span class="t-he">וורקפלואוז דינמיים · כתיבת אג׳נט (.claude/agents/)</span></td><td class="pt">P1</td><td class="tk">1.8</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Why workflows?</span><span class="t-he">וורקפלואוז דינמיים · למה workflows?</span></td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Invocation — the ultracode keyword</span><span class="t-he">וורקפלואוז דינמיים · הפעלה — מילת המפתח ultracode</span></td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Workflow anatomy — JavaScript</span><span class="t-he">וורקפלואוז דינמיים · אנטומיה של workflow — JavaScript</span></td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Workflow building blocks</span><span class="t-he">וורקפלואוז דינמיים · אבני הבניין של workflow</span></td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Advanced features</span><span class="t-he">וורקפלואוז דינמיים · פיצ׳רים מתקדמים</span></td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Real-world pattern — bulk port at scale</span><span class="t-he">וורקפלואוז דינמיים · דפוס מהעולם האמיתי — פורט המוני בקנה מידה</span></td><td class="pt">P1</td><td class="tk">1.9</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Workflow vs /goal vs Agent Team</span><span class="t-he">וורקפלואוז דינמיים · Workflow מול /goal מול צוות סוכנים</span></td><td class="pt">P1</td><td class="tk">1.9</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Workflow patterns library</span><span class="t-he">וורקפלואוז דינמיים · ספריית דפוסים ל-workflows</span></td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td><span class="t-en">Dynamic Workflows · Workflow costs &amp; limits</span><span class="t-he">וורקפלואוז דינמיים · עלויות ומגבלות של workflows</span></td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Level 8 — autonomous agent teams</span><span class="t-he">צוותי סוכנים · רמה 8 — צוותי סוכנים אוטונומיים</span></td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Agent team architecture</span><span class="t-he">צוותי סוכנים · הארכיטקטורה של צוות סוכנים</span></td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Subagents vs teammates</span><span class="t-he">צוותי סוכנים · תתי-סוכנים מול Teammates</span></td><td class="pt">P2</td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Fresh context, two environments</span><span class="t-he">צוותי סוכנים · הקשר טרי, שתי סביבות</span></td><td class="pt">P2</td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Coordination mechanisms</span><span class="t-he">צוותי סוכנים · מנגנוני התיאום</span></td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Multi-agent patterns</span><span class="t-he">צוותי סוכנים · דפוסים רב-סוכניים</span></td><td class="pt">P2</td><td class="tk">2.3</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Agent team setup</span><span class="t-he">צוותי סוכנים · הקמת צוות סוכנים</span></td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Risks &amp; when NOT to use</span><span class="t-he">צוותי סוכנים · סיכונים ומתי לא להשתמש</span></td><td class="pt">P2</td><td class="tk">2.5</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Case study — competing hypotheses</span><span class="t-he">צוותי סוכנים · מקרה בוחן — היפותזות מתחרות</span></td><td class="pt">P2</td><td class="tk">2.3, 2.6</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Human-in-the-loop checkpoints</span><span class="t-he">צוותי סוכנים · נקודות ביקורת אנושיות</span></td><td class="pt">P2</td><td class="tk">2.4</td></tr>
+        <tr><td><span class="t-en">Agent Teams · Observer agents — the watchdog pattern</span><span class="t-he">צוותי סוכנים · סוכני צופה — דפוס ה-watchdog</span></td><td class="pt">P2</td><td class="tk">2.4, 2.6</td></tr>
+        <tr><td><span class="t-en">Adoption &amp; ROI · Pilot → Rollout → Scale</span><span class="t-he">אימוץ ו-ROI · פיילוט ← הטמעה ← קנה מידה</span></td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td><span class="t-en">Adoption &amp; ROI · ROI measurement</span><span class="t-he">אימוץ ו-ROI · מדידת ROI</span></td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td><span class="t-en">Adoption &amp; ROI · Adoption anti-patterns</span><span class="t-he">אימוץ ו-ROI · אנטי-דפוסים באימוץ</span></td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td><span class="t-en">Practice · Practice these concepts</span><span class="t-he">תרגול · תרגלו את המושגים</span></td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Today's key takeaways</span><span class="t-he">סיכום · נקודות המפתח של היום</span></td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Course synthesis — the 5-session arc</span><span class="t-he">סיכום · סינתזה של הקורס — הקשת בת 5 המפגשים</span></td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Final homework — the capstone</span><span class="t-he">סיכום · שיעורי הבית הסופיים — ה-capstone</span></td><td class="pt">P2</td><td class="tk">2.9, 2.10</td></tr>
       </table>
     </details>
   </div>
@@ -473,8 +473,8 @@ body.he-mode .t-he{display:inline}
 
 <footer>
   <div class="wrap">
-    <div>RavTech · Agentic Engineering Bootcamp — Lab 5</div>
-    <div><a href="lab-4-harness.html">← Lab 4</a> · <a href="index.html">Bootcamp home</a></div>
+    <div><span class="t-en">RavTech · Agentic Engineering Bootcamp — Lab 5</span><span class="t-he">RavTech · בוטקאמפ הנדסה אג׳נטית — מעבדה 5</span></div>
+    <div><a href="lab-4-harness.html"><span class="t-en">← Lab 4</span><span class="t-he"><span class="ltr">→</span> מעבדה 4</span></a> · <a href="index.html"><span class="t-en">Bootcamp home</span><span class="t-he">דף הבית של הבוטקאמפ</span></a></div>
   </div>
 </footer>
 

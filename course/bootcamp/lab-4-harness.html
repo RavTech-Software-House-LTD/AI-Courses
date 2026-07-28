@@ -121,296 +121,296 @@ body.he-mode .t-he{display:inline}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-4/RavTech-Session4-Harness-Governance.html">Session 4 deck</a></div>
-    <div class="kicker">Lab 4 · Day 2 · 14:55–15:55</div>
-    <h1>Build the Harness</h1>
+    <div class="crumb"><a href="index.html"><span class="t-en">← Bootcamp home</span><span class="t-he">→ חזרה לדף הבית</span></a><span>·</span><a href="student-project.html"><span class="t-en">Your project</span><span class="t-he">הפרויקט שלכם</span></a><span>·</span><a href="../session-4/RavTech-Session4-Harness-Governance.html"><span class="t-en">Session 4 deck</span><span class="t-he">מצגת מפגש 4</span></a></div>
+    <div class="kicker"><span class="t-en">Lab 4 · Day 2 · 14:55–15:55</span><span class="t-he">מעבדה 4 · יום 2 · <span class="ltr">14:55–15:55</span></span></div>
+    <h1><span class="t-en">Build the Harness</span><span class="t-he">בנו את הרתמה</span></h1>
     <div class="meta">
-      <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Arena: <b>your Splitter project</b></span>
-      <span class="chip"><b>38</b> deck concepts covered</span>
+      <span class="chip"><span class="t-en"><b>60 min</b> core + stretch</span><span class="t-he"><b>60 דק׳</b> ליבה + העמקה</span></span>
+      <span class="chip"><span class="t-en">Arena: <b>your Splitter project</b></span><span class="t-he">זירה: <b>פרויקט ה-Splitter שלכם</b></span></span>
+      <span class="chip"><span class="t-en"><b>38</b> deck concepts covered</span><span class="t-he"><b>38</b> מושגי המצגת מכוסים</span></span>
     </div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Setup &amp; reset</span><span class="t-he">הכנה ואיפוס</span></h2>
     <div class="setup">
-      <h3>Before you start</h3>
+      <h3><span class="t-en">Before you start</span><span class="t-he">לפני שמתחילים</span></h3>
       <ul>
-        <li><code>cd</code> into your Splitter project (e.g. <code>~/splitter</code>) and start <code>claude</code> there — every task below happens in your own repo, not a shared sandbox.</li>
-        <li>Confirm the green baseline before you touch anything: <code>uv run pytest -q</code> should show every test passing. If it isn't, fix that first — the harness tasks assume you're starting clean, same as every lab.</li>
-        <li>Commit a checkpoint before you experiment: <code>git add -A &amp;&amp; git commit</code>. Your project never gets reset for you — if a task like 2.2 leaves something broken, this commit is what you roll back to. Every hook and setting you build today stays in your repo for good.</li>
+        <li><span class="t-en"><code>cd</code> into your Splitter project (e.g. <code>~/splitter</code>) and start <code>claude</code> there — every task below happens in your own repo, not a shared sandbox.</span><span class="t-he"><code>cd</code> לתוך פרויקט ה-Splitter שלכם (למשל <code>~/splitter</code>) והריצו שם <code>claude</code> — כל משימה למטה קורית בריפו שלכם, לא בסביבת-חול משותפת.</span></li>
+        <li><span class="t-en">Confirm the green baseline before you touch anything: <code>uv run pytest -q</code> should show every test passing. If it isn't, fix that first — the harness tasks assume you're starting clean, same as every lab.</span><span class="t-he">ודאו את קו-הבסיס הירוק לפני שאתם נוגעים בכל דבר: <code>uv run pytest -q</code> אמור להראות שכל טסט עובר. אם לא — תקנו את זה קודם; משימות הרתמה מניחות שאתם מתחילים נקיים, בדיוק כמו בכל מעבדה.</span></li>
+        <li><span class="t-en">Commit a checkpoint before you experiment: <code>git add -A &amp;&amp; git commit</code>. Your project never gets reset for you — if a task like 2.2 leaves something broken, this commit is what you roll back to. Every hook and setting you build today stays in your repo for good.</span><span class="t-he">עשו קומיט של נקודת-ביקורת לפני שאתם מתנסים: <code>git add -A &amp;&amp; git commit</code>. הפרויקט שלכם לעולם לא מתאפס בשבילכם — אם משימה כמו 2.2 משאירה משהו שבור, זה הקומיט שאליו תחזרו. כל hook וכל הגדרה שתבנו היום נשארים בריפו שלכם לתמיד.</span></li>
       </ul>
     </div>
-    <div class="warn"><b>Don't pre-fix your own code.</b> Splitter's application code was scaffolded by Claude from a single prompt — it's real, LLM-generated money-handling logic, and it very likely contains real issues (money math is a classic source). Let the review tasks below find them; don't go hunting and patching things before a task asks you to.</div>
+    <div class="warn"><span class="t-en"><b>Don't pre-fix your own code.</b> Splitter's application code was scaffolded by Claude from a single prompt — it's real, LLM-generated money-handling logic, and it very likely contains real issues (money math is a classic source). Let the review tasks below find them; don't go hunting and patching things before a task asks you to.</span><span class="t-he"><b>אל תתקנו מראש את הקוד שלכם.</b> קוד היישום של Splitter נבנה על ידי Claude משורת-פרומפט אחת — זו לוגיקת טיפול-בכסף אמיתית שנוצרה על ידי LLM, וסביר מאוד שהיא מכילה בעיות אמיתיות (מתמטיקת-כסף היא מקור קלאסי לכך). תנו למשימות הביקורת למטה למצוא אותן; אל תצאו לצוד ולתקן דברים לפני שמשימה מבקשת מכם.</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
-    <p class="section-sub">Every task is a Goal (the outcome), a Challenge (the open-ended part you design — your own hook logic, your own permission rule, your own contract wording), and a Done-when you can check yourself. Hints are nudges, not solutions. Work through the topics in order; stretch tasks at the end are for anyone who finishes early.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Tasks</span><span class="t-he">משימות</span></h2>
+    <p class="section-sub"><span class="t-en">Every task is a Goal (the outcome), a Challenge (the open-ended part you design — your own hook logic, your own permission rule, your own contract wording), and a Done-when you can check yourself. Hints are nudges, not solutions. Work through the topics in order; stretch tasks at the end are for anyone who finishes early.</span><span class="t-he">כל משימה היא מטרה (התוצאה), אתגר (החלק הפתוח שאתם מעצבים בעצמכם — לוגיקת ה-hook שלכם, כלל ההרשאה שלכם, ניסוח החוזה שלכם), וסיימת-כאשר שאתם יכולים לבדוק בעצמכם. הרמזים הם דחיפות קלות, לא פתרונות. עברו על הנושאים לפי הסדר; משימות ההעמקה בסוף מיועדות למי שמסיים מוקדם.</span></p>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Orientation</h3><span class="tmin">~3 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Orientation</span><span class="t-he">התמצאות</span></h3><span class="tmin"><span class="t-en">~3 min</span><span class="t-he">~3 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Name the missing piece</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4><span class="t-en">Name the missing piece</span><span class="t-he">תנו שם לחלק החסר</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Explain why Sessions 1–3 — context, compounding, tools — don't yet make it safe to let the agent run unsupervised.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Name the specific gap in your own words — something like "the agent can do more now, but nothing stops it from doing it badly." Then skim today's six topics (backpressure, hooks, permission modes, auto mode, governance, cost) and predict which one you think will matter most for your own team.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can say the one-sentence gap out loud to a teammate.</li><li>You've named the topic you predict matters most — you'll revisit this at the end of the lab.</li></ul></div>
-          <details><summary>Hint</summary>Think about what changed between Session 1 and now — capability, not safety.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Where we left off · Today's agenda</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Explain why Sessions 1–3 — context, compounding, tools — don't yet make it safe to let the agent run unsupervised.</span><span class="t-he">הסבירו למה מפגשים <span class="ltr">1–3</span> — קונטקסט, הנדסה מצטברת, כלים — עדיין לא הופכים את זה לבטוח לתת לאג'נט לרוץ ללא פיקוח.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Name the specific gap in your own words — something like "the agent can do more now, but nothing stops it from doing it badly." Then skim today's six topics (backpressure, hooks, permission modes, auto mode, governance, cost) and predict which one you think will matter most for your own team.</span><span class="t-he">תנו שם לפער הספציפי במילים שלכם — משהו כמו “האג'נט יכול לעשות יותר עכשיו, אבל שום דבר לא מונע ממנו לעשות את זה גרוע.” אחר כך עברו במהירות על ששת נושאי היום (backpressure, hooks, מצבי הרשאה, Auto Mode, ממשל, עלות) ונחשו איזה מהם, לדעתכם, יהיה המשמעותי ביותר לצוות שלכם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can say the one-sentence gap out loud to a teammate.</span><span class="t-he">אתם יכולים לומר בקול את פער-המשפט-האחד לחבר לצוות.</span></li><li><span class="t-en">You've named the topic you predict matters most — you'll revisit this at the end of the lab.</span><span class="t-he">נתתם שם לנושא שלדעתכם הכי משמעותי — תחזרו לזה בסוף המעבדה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Think about what changed between Session 1 and now — capability, not safety.</span><span class="t-he">חשבו על מה השתנה בין מפגש 1 להיום — יכולת, לא בטיחות.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Where we left off · Today's agenda</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Backpressure</h3><span class="tmin">~15 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Backpressure</h3><span class="tmin"><span class="t-en">~15 min</span><span class="t-he">~15 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Inventory your six components</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4><span class="t-en">Inventory your six components</span><span class="t-he">מפו את ששת הרכיבים שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>For each of the six harness components — hooks, tests, types, linters, permissions, audit logs — decide whether your Splitter project already has it (and where) or whether it's still missing.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>For every component that's still missing, name in one line what could quietly go wrong without it, specific to a money-splitting API — what happens if nothing catches a bad balance calculation, for instance.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a six-row list, each marked present (with a path) or missing (with a one-line risk).</li></ul></div>
-          <details><summary>Hint</summary><code>tests/</code> from your kickoff prompt is a safe bet already present — the other five are almost certainly still missing. That gap is exactly what the rest of this lab fills in.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a “harness”?</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">For each of the six harness components — hooks, tests, types, linters, permissions, audit logs — decide whether your Splitter project already has it (and where) or whether it's still missing.</span><span class="t-he">עבור כל אחד מששת רכיבי הרתמה — hooks, טסטים, טיפוסים, linters, הרשאות, לוגי ביקורת — קבעו אם בפרויקט ה-Splitter שלכם כבר יש אותו (והיכן) או שהוא עדיין חסר.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">For every component that's still missing, name in one line what could quietly go wrong without it, specific to a money-splitting API — what happens if nothing catches a bad balance calculation, for instance.</span><span class="t-he">לכל רכיב שעדיין חסר, ציינו בשורה אחת מה עלול להשתבש בשקט בלעדיו, ספציפית ל-API של חלוקת-כסף — למשל, מה קורה אם שום דבר לא תופס חישוב-יתרה שגוי.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a six-row list, each marked present (with a path) or missing (with a one-line risk).</span><span class="t-he">יש לכם רשימה של שש שורות, כל אחת מסומנת כקיימת (עם נתיב) או חסרה (עם סיכון בשורה אחת).</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en"><code>tests/</code> from your kickoff prompt is a safe bet already present — the other five are almost certainly still missing. That gap is exactly what the rest of this lab fills in.</span><span class="t-he"><code>tests/</code> מפרומפט-הפתיחה שלכם הוא הימור בטוח שכבר קיים — חמשת האחרים כמעט בוודאות עדיין חסרים. הפער הזה הוא בדיוק מה שהמעבדה הזו ממלאת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a “harness”?</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Feel the backpressure loop</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4><span class="t-en">Feel the backpressure loop</span><span class="t-he">הרגישו את לולאת ה-backpressure</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Introduce one small logic problem of your own design into <code>src/splitter/</code>, then let your pytest suite push back before you tell anyone how to fix it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick a change your balance-math tests should catch, and design it so a step-by-step checklist instruction couldn't have anticipated it — only an outcome-based constraint ("the suite must be green") could.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've watched at least one test go red on your change, then green again once you fix it.</li><li>You never wrote the fix out as a set of steps — only the failing assertion's own message guided it.</li></ul></div>
-          <details><summary>Hint</summary>Your balance-math tests already exercise uneven splits (like 100 across 3 members) — a natural place to break something on purpose.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Backpressure — the concept · Constraints over checklists · The test as backpressure</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Introduce one small logic problem of your own design into <code>src/splitter/</code>, then let your pytest suite push back before you tell anyone how to fix it.</span><span class="t-he">הכניסו בעיית-לוגיקה קטנה אחת בעיצובכם לתוך <code>src/splitter/</code>, ואז תנו לסוויטת ה-pytest שלכם לדחוף בחזרה לפני שתגידו לאף אחד איך לתקן אותה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick a change your balance-math tests should catch, and design it so a step-by-step checklist instruction couldn't have anticipated it — only an outcome-based constraint ("the suite must be green") could.</span><span class="t-he">בחרו שינוי שהטסטים של מתמטיקת-היתרה שלכם אמורים לתפוס, ועצבו אותו כך שהוראת צ'ק-ליסט שלב-אחר-שלב לא יכלה לצפות אותו — רק אילוץ מבוסס-תוצאה (“הסוויטה חייבת להיות ירוקה”) יכול היה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've watched at least one test go red on your change, then green again once you fix it.</span><span class="t-he">צפיתם בלפחות טסט אחד שהופך לאדום בעקבות השינוי שלכם, ואז שוב לירוק אחרי שתיקנתם אותו.</span></li><li><span class="t-en">You never wrote the fix out as a set of steps — only the failing assertion's own message guided it.</span><span class="t-he">מעולם לא כתבתם את התיקון כסדרת שלבים — רק ההודעה של ה-assertion הכושל הנחתה אותו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Your balance-math tests already exercise uneven splits (like 100 across 3 members) — a natural place to break something on purpose.</span><span class="t-he">הטסטים של מתמטיקת-היתרה שלכם כבר מפעילים חלוקות לא-שוות (כמו <span class="ltr">100 across 3 members</span>) — מקום טבעי לשבור שם משהו בכוונה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Backpressure — the concept · Constraints over checklists · The test as backpressure</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Build the other two gates</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4><span class="t-en">Build the other two gates</span><span class="t-he">בנו את שני השערים הנוספים</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add a type-checking or linting gate to your Splitter project that doesn't exist yet — then find one generated test that's too weak (asserts too little) and strengthen it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick your own tool (mypy, pyright, ruff, flake8 — your call) and wire it so it's runnable with one command. For the weak test, decide what a stronger assertion should check — an exact balance value instead of just "the request succeeded," for example.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new gate runs and reports real output — clean or with findings — on your current code.</li><li>Your strengthened test asserts something more specific than before, and still passes.</li></ul></div>
-          <details><summary>Hint</summary>The deck treats types and linters as backpressure the same way tests are — mechanical, no negotiation. Money code paired with a loose type checker is a common combination worth tightening.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Types &amp; linters as backpressure</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Hooks</h3><span class="tmin">~22 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Design your lifecycle</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Nothing is wired into <code>.claude/settings.json</code> yet. From the full hook lifecycle the deck covers, decide which events you'll actually build for Splitter today, and note their cadence (session / turn / tool) and whether each is allowed to block.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick two events you're deliberately leaving out for now — <code>StopFailure</code> and <code>SubagentStop</code> are good candidates — and explain why a real team might still want each one eventually, and what it would be for.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short table of the events you're building today, each with cadence and can-block noted.</li><li>You have a one-line "why eventually" for the two you're skipping.</li></ul></div>
-          <details><summary>Hint</summary>This is a plan, not an inventory — <code>.claude/hooks/</code> is empty until you write into it in the next two tasks. (Optional afterward: <code>projects/demo-project/.claude/hooks/</code> in the course repo has a real seven-hook suite worth a skim for ideas — but design yours first.)</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a hook? · The full lifecycle · SessionStart &amp; SessionEnd · UserPromptSubmit · Stop &amp; StopFailure · SubagentStop &amp; Notification</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build your first PreToolUse guard</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Write a <code>PreToolUse</code> hook from scratch that blocks one dangerous action of your own choosing against your Splitter repo — a destructive git command, or deleting/overwriting <code>app.db</code>, for example.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Design your own detection logic — a command pattern, a file path, an argument shape — and choose your own output form: a plain exit code, or a richer structured decision.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You ask Claude to perform the exact action you targeted and it visibly gets refused, with your reason surfaced back to it.</li><li>A safe variant of the same action proceeds normally.</li></ul></div>
-          <details><summary>Hint</summary>A hook is just a script wired by matcher in <code>settings.json</code> — you're building this one from nothing, so start small and specific.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PreToolUse — the most important hook</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.3</span><h4>Build your first PostToolUse hook</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add a <code>PostToolUse</code> hook of your own design — either something that records what happened after a tool call, or a checker that reacts to something in the result.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Decide whether your hook should ever talk back to Claude on its non-blocking feedback channel, or stay purely observational — and justify the choice given that this event can never block.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>After making an edit, you can show the evidence your hook produced — a new log line, or a message that changed Claude's next move.</li></ul></div>
-          <details><summary>Hint</summary>Build it to append one JSON line per event — you'll lean on this exact hook again in the Governance topic's audit-trail task.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PostToolUse</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.4</span><h4>Predict the contract, then verify it</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Before checking any documentation, predict what stdin fields would be available on a hook event of your choosing, and what would let it block versus not.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Verify your prediction against the real stdin your own hook received in task 3.2 or 3.3 — dump it to a file if you didn't already. Where were you right, and where did you assume something that turned out wrong?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the general rule for which events can block and which can't.</li><li>You've caught at least one place your prediction needed correcting, using your own hook's real input as evidence.</li></ul></div>
-          <details><summary>Hint</summary>Every event's contract has the same two halves — identifiers plus event-specific data on stdin, then an exit code and optional structured output. Add one debug line to your own script that dumps its stdin to a temp file so you can inspect it.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuration (<code>settings.json</code>) · Inputs &amp; outputs — the contract · Common patterns</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.5</span><h4>Hooks on a wider ring</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Explain how the hooks you just built for local use would need to change if a CI pipeline ran them on every pull request instead.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Identify one thing that gets harder to guarantee once a hook runs in CI instead of on your own machine — matcher correctness, secret availability, or something else you notice.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain, in your own words, why a team with many repos would want to ship its hook policy as one reusable, versioned unit rather than hand-copying <code>settings.json</code> into each repo.</li></ul></div>
-          <details><summary>Hint</summary>Splitter doesn't have CI yet — that's Lab 5. Reason about it from your own <code>.claude/settings.json</code>, not from an existing pipeline.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">CI integration</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Add a type-checking or linting gate to your Splitter project that doesn't exist yet — then find one generated test that's too weak (asserts too little) and strengthen it.</span><span class="t-he">הוסיפו שער של בדיקת-טיפוסים או linting לפרויקט ה-Splitter שלכם שעדיין לא קיים — ואז מצאו טסט מיוצר אחד שחלש מדי (בודק (assert) מעט מדי) וחזקו אותו.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick your own tool (mypy, pyright, ruff, flake8 — your call) and wire it so it's runnable with one command. For the weak test, decide what a stronger assertion should check — an exact balance value instead of just "the request succeeded," for example.</span><span class="t-he">בחרו כלי משלכם (mypy, pyright, ruff, flake8 — ההחלטה שלכם) וחווטו אותו כך שיהיה אפשר להריץ אותו בפקודה אחת. לגבי הטסט החלש, החליטו מה assertion חזק יותר צריך לבדוק — למשל ערך יתרה מדויק במקום סתם “הבקשה הצליחה”.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your new gate runs and reports real output — clean or with findings — on your current code.</span><span class="t-he">השער החדש שלכם רץ ומדווח פלט אמיתי — נקי או עם ממצאים — על הקוד הנוכחי שלכם.</span></li><li><span class="t-en">Your strengthened test asserts something more specific than before, and still passes.</span><span class="t-he">הטסט המחוזק שלכם בודק (asserts) משהו ספציפי יותר מקודם, ועדיין עובר.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The deck treats types and linters as backpressure the same way tests are — mechanical, no negotiation. Money code paired with a loose type checker is a common combination worth tightening.</span><span class="t-he">המצגת מתייחסת לטיפוסים ו-linters כ-backpressure באותו אופן כמו טסטים — מכני, בלי משא ומתן. קוד-כסף בשילוב עם בודק-טיפוסים רופף הוא צירוף נפוץ ששווה להדק.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Types &amp; linters as backpressure</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Permission Modes</h3><span class="tmin">~10 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Hooks</h3><span class="tmin"><span class="t-en">~22 min</span><span class="t-he">~22 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>Live the three modes</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4><span class="t-en">Design your lifecycle</span><span class="t-he">עצבו את מחזור-החיים שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Cycle through the permission modes in this session and observe how the same kind of request behaves differently in each.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Think of one action that would get a prompt in the default mode and might sail through in a more autonomous mode — then check whether the read-only mode makes that action impossible to attempt at all, versus merely something that gets declined.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the difference between "an action got asked about and you said no" and "an action was never offered as an option."</li><li>You've verified which mode gives you which.</li></ul></div>
-          <details><summary>Hint</summary>The mode-cycling key is named on the permission modes slide; the read-only mode's whole safety story is that the risky tools simply aren't there to call.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Three states you'll live in · Ask mode — when to use · Auto mode — how it works · Plan mode — read-only</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Nothing is wired into <code>.claude/settings.json</code> yet. From the full hook lifecycle the deck covers, decide which events you'll actually build for Splitter today, and note their cadence (session / turn / tool) and whether each is allowed to block.</span><span class="t-he">שום דבר עדיין לא מחווט לתוך <code>.claude/settings.json</code>. מתוך מחזור-החיים המלא של ה-hooks שהמצגת מכסה, החליטו אילו אירועים תבנו בפועל עבור Splitter היום, וציינו את הקדנציה שלהם (סשן / תור / כלי) ואם כל אחד מהם רשאי לחסום.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick two events you're deliberately leaving out for now — <code>StopFailure</code> and <code>SubagentStop</code> are good candidates — and explain why a real team might still want each one eventually, and what it would be for.</span><span class="t-he">בחרו שני אירועים שאתם מכוונים להשאיר בחוץ בינתיים — <code>StopFailure</code> ו-<code>SubagentStop</code> הם מועמדים טובים — והסבירו למה צוות אמיתי בכל זאת ירצה כל אחד מהם בשלב מסוים, ולמה זה ישמש.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a short table of the events you're building today, each with cadence and can-block noted.</span><span class="t-he">יש לכם טבלה קצרה של האירועים שאתם בונים היום, כל אחד עם קדנציה וסימון האם-יכול-לחסום.</span></li><li><span class="t-en">You have a one-line "why eventually" for the two you're skipping.</span><span class="t-he">יש לכם שורה אחת של “למה בסופו של דבר” עבור השניים שדילגתם עליהם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">This is a plan, not an inventory — <code>.claude/hooks/</code> is empty until you write into it in the next two tasks. (Optional afterward: <code>projects/demo-project/.claude/hooks/</code> in the course repo has a real seven-hook suite worth a skim for ideas — but design yours first.)</span><span class="t-he">זו תוכנית, לא מלאי — <code>.claude/hooks/</code> ריקה עד שתכתבו לתוכה בשתי המשימות הבאות. (אופציונלי אחר כך: ל-<code>projects/demo-project/.claude/hooks/</code> בריפו הקורס יש סוויטת שבעה hooks אמיתית ששווה לעבור עליה בקצרה לרעיונות — אבל קודם עצבו את שלכם.)</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a hook? · The full lifecycle · SessionStart &amp; SessionEnd · UserPromptSubmit · Stop &amp; StopFailure · SubagentStop &amp; Notification</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Design your own permission rule</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4><span class="t-en">Build your first PreToolUse guard</span><span class="t-he">בנו את שומר ה-PreToolUse הראשון שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Add rules to the permissions policy in <code>.claude/settings.json</code> for your Splitter project — think about commands like <code>uv</code>, <code>pytest</code>, <code>git</code>, and direct <code>sqlite3</code> access to <code>app.db</code>.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Write at least one rule per tier — auto-granted, always-ask, hard-blocked — and justify each placement, thinking through what it means for a deny rule to always win over an ask rule, which always wins over an allow rule.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your policy's effect live — an action that now behaves differently than before you added the rule.</li></ul></div>
-          <details><summary>Hint</summary>You're likely starting from an empty or near-empty permissions block — writing one rule per tier is the fastest way to see all three interact.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuring permissions</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Write a <code>PreToolUse</code> hook from scratch that blocks one dangerous action of your own choosing against your Splitter repo — a destructive git command, or deleting/overwriting <code>app.db</code>, for example.</span><span class="t-he">כתבו hook מסוג <code>PreToolUse</code> מאפס שחוסם פעולה מסוכנת אחת לבחירתכם נגד ריפו ה-Splitter שלכם — פקודת git הרסנית, או מחיקה/דריסה של <code>app.db</code>, לדוגמה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Design your own detection logic — a command pattern, a file path, an argument shape — and choose your own output form: a plain exit code, or a richer structured decision.</span><span class="t-he">עצבו לוגיקת-זיהוי משלכם — תבנית-פקודה, נתיב-קובץ, צורת-ארגומנט — ובחרו צורת-פלט משלכם: exit code פשוט, או החלטה מובנית עשירה יותר.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You ask Claude to perform the exact action you targeted and it visibly gets refused, with your reason surfaced back to it.</span><span class="t-he">אתם מבקשים מ-Claude לבצע בדיוק את הפעולה שכיוונתם אליה, והיא נדחית באופן גלוי, כאשר הסיבה שלכם מוצגת בחזרה אליו.</span></li><li><span class="t-en">A safe variant of the same action proceeds normally.</span><span class="t-he">וריאציה בטוחה של אותה פעולה ממשיכה כרגיל.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A hook is just a script wired by matcher in <code>settings.json</code> — you're building this one from nothing, so start small and specific.</span><span class="t-he">hook הוא פשוט סקריפט שמחווט לפי matcher ב-<code>settings.json</code> — אתם בונים את זה מכלום, אז התחילו קטן וספציפי.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">PreToolUse — the most important hook</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.3</span><h4>Verify, don't assume</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.3</span><h4><span class="t-en">Build your first PostToolUse hook</span><span class="t-he">בנו את ה-hook הראשון שלכם מסוג PostToolUse</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run the built-in command that lists the active hook configuration, then cross-check its listing against what's actually wired in your <code>settings.json</code>.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one hook and verify its real behavior directly — feed it a small hand-written stdin payload (or reuse the one you captured in task 3.4) — rather than trusting that it works just because it's listed.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed with your own eyes that a specific hook does what its listing claims, using a real input you constructed or captured yourself.</li></ul></div>
-          <details><summary>Hint</summary>You don't have committed sample payloads yet — that's fine, pipe a small JSON string into the script directly and check its exit code.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The <code>/hooks</code> command</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Governance</h3><span class="tmin">~8 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Draft your Splitter Agent Responsibility Contract</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Write your own Agent Responsibility Contract for your Splitter project — 2 to 3 clauses covering what the agent may do autonomously, and what's forbidden.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Every clause needs a named enforcer — a hook, a permission rule, or a human process. A clause with no enforcer behind it is just a wish; pair each of yours with a mechanism you actually built today or could point to.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have 2–3 clauses, each paired with a mechanism you could actually build or point to.</li><li>If one clause is honestly convention-only, with no mechanical enforcer, you can say why that's still a defensible choice.</li></ul></div>
-          <details><summary>Hint</summary>Look back at your own hooks and permission rules from today — most of your clauses should just be describing, in plain language, a mechanism you already built.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The Agent Responsibility Contract</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Add a <code>PostToolUse</code> hook of your own design — either something that records what happened after a tool call, or a checker that reacts to something in the result.</span><span class="t-he">הוסיפו hook מסוג <code>PostToolUse</code> בעיצובכם — או משהו שמתעד מה קרה אחרי קריאת כלי, או בודק שמגיב למשהו בתוצאה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Decide whether your hook should ever talk back to Claude on its non-blocking feedback channel, or stay purely observational — and justify the choice given that this event can never block.</span><span class="t-he">החליטו אם ה-hook שלכם אי-פעם צריך לדבר בחזרה אל Claude על ערוץ המשוב הלא-חוסם שלו, או להישאר תצפיתי בלבד — והצדיקו את הבחירה בהתחשב בכך שהאירוע הזה לעולם לא יכול לחסום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">After making an edit, you can show the evidence your hook produced — a new log line, or a message that changed Claude's next move.</span><span class="t-he">אחרי ביצוע עריכה, אתם יכולים להראות את הראיה שה-hook שלכם הפיק — שורת-לוג חדשה, או הודעה ששינתה את המהלך הבא של Claude.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Build it to append one JSON line per event — you'll lean on this exact hook again in the Governance topic's audit-trail task.</span><span class="t-he">בנו אותו כך שיוסיף שורת JSON אחת לכל אירוע — תישענו על אותו hook בדיוק שוב במשימת לוג-הביקורת של נושא הממשל.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">PostToolUse</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4>Run both review commands</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.4</span><h4><span class="t-en">Predict the contract, then verify it</span><span class="t-he">נחשו את החוזה, ואז אמתו אותו</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run the diff-review command, and separately, the dedicated security-review command, over your Splitter scaffold and your Lab 2 recurring-expenses feature diff.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Splitter's application code is real, LLM-scaffolded money-handling logic — it's likely to yield real findings (float arithmetic on amounts and rounding on uneven splits are common culprits, but don't assume those are the only candidates). See what each command actually surfaces.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>At least one real finding has been triaged — either fixed, or explicitly waived with your written reasoning for why it's acceptable to leave.</li><li>You can state which of the two commands you'd reach for before opening your own pull request versus reviewing someone else's.</li></ul></div>
-          <details><summary>Hint</summary>Money-handling code (balances, splits, settlements) is a good place to start looking, but don't assume it's the only place a real finding could turn up.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Review commands — <code>/code-review</code> &amp; <code>/review</code> · The <code>/security-review</code> command</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Before checking any documentation, predict what stdin fields would be available on a hook event of your choosing, and what would let it block versus not.</span><span class="t-he">לפני שאתם בודקים תיעוד כלשהו, נחשו אילו שדות stdin יהיו זמינים על אירוע hook לבחירתכם, ומה יאפשר לו לחסום לעומת לא.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Verify your prediction against the real stdin your own hook received in task 3.2 or 3.3 — dump it to a file if you didn't already. Where were you right, and where did you assume something that turned out wrong?</span><span class="t-he">אמתו את הניחוש שלכם מול ה-stdin האמיתי שה-hook שלכם קיבל במשימה 3.2 או 3.3 — כתבו אותו לקובץ אם עוד לא עשיתם זאת. איפה צדקתם, ואיפה הנחתם משהו שהתברר כשגוי?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state the general rule for which events can block and which can't.</span><span class="t-he">אתם יכולים לנסח את הכלל הכללי לאילו אירועים יכולים לחסום ואילו לא.</span></li><li><span class="t-en">You've caught at least one place your prediction needed correcting, using your own hook's real input as evidence.</span><span class="t-he">תפסתם לפחות מקום אחד שבו הניחוש שלכם היה צריך תיקון, תוך שימוש בקלט האמיתי של ה-hook שלכם כראיה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Every event's contract has the same two halves — identifiers plus event-specific data on stdin, then an exit code and optional structured output. Add one debug line to your own script that dumps its stdin to a temp file so you can inspect it.</span><span class="t-he">לחוזה של כל אירוע יש את אותם שני חצאים — מזהים בתוספת נתונים ספציפיים-לאירוע על stdin, ואז exit code ופלט מובנה אופציונלי. הוסיפו שורת דיבוג אחת לסקריפט שלכם שכותבת את ה-stdin שלו לקובץ זמני כדי שתוכלו לבדוק אותו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuration (<code>settings.json</code>) · Inputs &amp; outputs — the contract · Common patterns</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.3</span><h4>Read the audit trail</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.5</span><h4><span class="t-en">Hooks on a wider ring</span><span class="t-he">Hooks על טבעת רחבה יותר</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>After the tool calls you've made so far in this lab, inspect the audit log your own PostToolUse hook from task 3.3 has been writing.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Find a log line that corresponds to a specific action you took, and identify one field you'd want added if this were a real compliance audit.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to a real line in the log matching something you did.</li><li>You can name a concrete gap in what it currently records.</li></ul></div>
-          <details><summary>Hint</summary>If you designed your hook to append one JSON line per event, this is the moment that design choice pays off — grep it, don't scroll it.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Audit trails · Compliance &amp; observability</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Explain how the hooks you just built for local use would need to change if a CI pipeline ran them on every pull request instead.</span><span class="t-he">הסבירו איך ה-hooks שבניתם הרגע לשימוש מקומי יצטרכו להשתנות אם pipeline של CI ירוץ אותם על כל pull request במקום זאת.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Identify one thing that gets harder to guarantee once a hook runs in CI instead of on your own machine — matcher correctness, secret availability, or something else you notice.</span><span class="t-he">זהו דבר אחד שקשה יותר להבטיח ברגע ש-hook רץ ב-CI במקום על המחשב שלכם — נכונות ה-matcher, זמינות סודות, או משהו אחר ששמתם לב אליו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can explain, in your own words, why a team with many repos would want to ship its hook policy as one reusable, versioned unit rather than hand-copying <code>settings.json</code> into each repo.</span><span class="t-he">אתם יכולים להסביר, במילים שלכם, למה צוות עם הרבה ריפואים ירצה לשלוח את מדיניות ה-hooks שלו כיחידה אחת רב-פעמית ומגורסת, במקום להעתיק ידנית <code>settings.json</code> לכל ריפו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Splitter doesn't have CI yet — that's Lab 5. Reason about it from your own <code>.claude/settings.json</code>, not from an existing pipeline.</span><span class="t-he">ל-Splitter עדיין אין CI — זה מעבדה 5. חשבו על זה מתוך ה-<code>.claude/settings.json</code> שלכם, לא מתוך pipeline קיים.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">CI integration</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Cost</h3><span class="tmin">~7 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Permission Modes</span><span class="t-he">מצבי הרשאה</span></h3><span class="tmin"><span class="t-en">~10 min</span><span class="t-he">~10 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Design your own multi-model split</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4><span class="t-en">Live the three modes</span><span class="t-he">חוו את שלושת המצבים</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Check which model and effort level are currently active for your main session, then decide whether the subagent or custom agent you built in Lab 1 should run on that same model, or a cheaper one.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Reason in terms of cost mechanics — roughly what each model tier costs per token and what kind of work it suits — to justify your choice: should a narrowly scoped job, like reviewing your balance code, sit on the expensive model driving your main session, or a cheaper one?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your reasoning in one or two sentences.</li><li>If you changed anything, you can point to the line in your agent's config where you pinned the model.</li></ul></div>
-          <details><summary>Hint</summary>The pricier the model, the more its cost scales with how much context it has to read — a narrowly scoped subagent job is exactly where a cheaper tier earns its keep.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Cost mechanics — per token · Multi-model strategy</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Cycle through the permission modes in this session and observe how the same kind of request behaves differently in each.</span><span class="t-he">עברו במחזוריות בין מצבי ההרשאה בסשן הזה והתבוננו איך אותו סוג בקשה מתנהג אחרת בכל אחד.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Think of one action that would get a prompt in the default mode and might sail through in a more autonomous mode — then check whether the read-only mode makes that action impossible to attempt at all, versus merely something that gets declined.</span><span class="t-he">חשבו על פעולה אחת שהייתה מקבלת בקשת-אישור במצב ברירת-המחדל ועלולה לעבור בקלות במצב אוטונומי יותר — ואז בדקו אם המצב קריאה-בלבד הופך את הפעולה הזו לבלתי-אפשרית לניסיון בכלל, לעומת משהו שסתם נדחה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state the difference between "an action got asked about and you said no" and "an action was never offered as an option."</span><span class="t-he">אתם יכולים לנסח את ההבדל בין “פעולה נשאלה ואתם אמרתם לא” לבין “פעולה מעולם לא הוצעה כאפשרות”.</span></li><li><span class="t-en">You've verified which mode gives you which.</span><span class="t-he">אימתתם איזה מצב נותן לכם מה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The mode-cycling key is named on the permission modes slide; the read-only mode's whole safety story is that the risky tools simply aren't there to call.</span><span class="t-he">המקש למעבר בין מצבים מצוין בשקופית מצבי ההרשאה; כל סיפור הבטיחות של המצב קריאה-בלבד הוא שהכלים המסוכנים פשוט לא קיימים לקריאה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Three states you'll live in · Ask mode — when to use · Auto mode — how it works · Plan mode — read-only</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Design your own spend guard</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4><span class="t-en">Design your own permission rule</span><span class="t-he">עצבו כלל הרשאה משלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Sketch, in plain prose, what a Stop-hook-based spending guard would need to check to pause a runaway session on your Splitter project.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Since there's no single settings key for a cost cap, decide what signal your guard would look at — turn count, a running total you'd have to track yourself, something from <code>/context</code> — and what threshold would trigger it.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain why cost budgets are an operational habit — monitoring plus a stop-style gate — rather than one configuration value.</li><li>Your sketch names a concrete signal it would check.</li></ul></div>
-          <details><summary>Hint</summary>Model this on the same shape as the PreToolUse guard you built earlier — an event, a check, an exit code — just wired to Stop instead, and checking a cost signal instead of a dangerous command.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Budgets &amp; spend limits</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Add rules to the permissions policy in <code>.claude/settings.json</code> for your Splitter project — think about commands like <code>uv</code>, <code>pytest</code>, <code>git</code>, and direct <code>sqlite3</code> access to <code>app.db</code>.</span><span class="t-he">הוסיפו כללים למדיניות ההרשאות ב-<code>.claude/settings.json</code> עבור פרויקט ה-Splitter שלכם — חשבו על פקודות כמו <code>uv</code>, <code>pytest</code>, <code>git</code>, וגישה ישירה של <code>sqlite3</code> אל <code>app.db</code>.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Write at least one rule per tier — auto-granted, always-ask, hard-blocked — and justify each placement, thinking through what it means for a deny rule to always win over an ask rule, which always wins over an allow rule.</span><span class="t-he">כתבו לפחות כלל אחד לכל רמה — ניתן-אוטומטית, תמיד-לשאול, חסום-לחלוטין — והצדיקו כל מיקום, תוך שאתם חושבים על המשמעות של כך שכלל deny תמיד מנצח כלל ask, שתמיד מנצח כלל allow.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can demonstrate your policy's effect live — an action that now behaves differently than before you added the rule.</span><span class="t-he">אתם יכולים להדגים את האפקט של המדיניות שלכם בזמן אמת — פעולה שכעת מתנהגת אחרת מלפני שהוספתם את הכלל.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">You're likely starting from an empty or near-empty permissions block — writing one rule per tier is the fastest way to see all three interact.</span><span class="t-he">כנראה אתם מתחילים מבלוק הרשאות ריק או כמעט-ריק — כתיבת כלל אחד לכל רמה היא הדרך המהירה ביותר לראות את שלושתם משפיעים זה על זה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuring permissions</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Audit your own caching hygiene</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.3</span><h4><span class="t-en">Verify, don't assume</span><span class="t-he">אמתו, אל תניחו</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Look at your Splitter project's <code>CLAUDE.md</code> and its rules, and judge whether they're lean and stable enough to benefit from prompt caching, or whether they'd quietly erode it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's list of cost anti-patterns, name one your current setup already avoids, and one you — or a careless teammate — could still fall into even here.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name a specific anti-pattern and point to the concrete design choice (or its absence) in your own repo that avoids or risks it.</li></ul></div>
-          <details><summary>Hint</summary>If any hook you built today calls out to an LLM itself rather than running a deterministic check, that's a small paid cost added to every single session — a trade-off worth calling out explicitly, not hiding.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Prompt caching · Anti-patterns</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~3 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Name the weakest link</h4><span class="kind think">Thinking</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Looking back at everything you built or found today, name the single weakest point in your Splitter project's harness.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>It has to be something concrete — not "security in general" — a specific hook that could be bypassed, a review that wasn't run, a gap you noticed while working.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can complete the sentence "If I were a careless teammate or an attacker, I'd exploit ___" with something you actually observed today.</li><li>You've checked it against the topic you predicted mattered most back in task 1.1.</li></ul></div>
-          <details><summary>Hint</summary>A gap you need might already be named honestly in the contract you drafted in task 5.1 — but try to find your own first.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Today's key takeaways</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Run the built-in command that lists the active hook configuration, then cross-check its listing against what's actually wired in your <code>settings.json</code>.</span><span class="t-he">הריצו את הפקודה המובנית שמציגה את הקונפיגורציה הפעילה של ה-hooks, ואז השוו את הרשימה שלה מול מה שבאמת מחווט ב-<code>settings.json</code> שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick one hook and verify its real behavior directly — feed it a small hand-written stdin payload (or reuse the one you captured in task 3.4) — rather than trusting that it works just because it's listed.</span><span class="t-he">בחרו hook אחד ואמתו את ההתנהגות האמיתית שלו ישירות — הזינו לו payload קטן של stdin שכתבתם ידנית (או השתמשו שוב באחד שתפסתם במשימה 3.4) — במקום לסמוך על כך שהוא עובד רק כי הוא רשום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've confirmed with your own eyes that a specific hook does what its listing claims, using a real input you constructed or captured yourself.</span><span class="t-he">אישרתם במו עיניכם ש-hook ספציפי עושה את מה שהרשימה שלו טוענת, תוך שימוש בקלט אמיתי שבניתם או תפסתם בעצמכם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">You don't have committed sample payloads yet — that's fine, pipe a small JSON string into the script directly and check its exit code.</span><span class="t-he">אין לכם עדיין payloads-לדוגמה שנשמרו ב-commit — זה בסדר, הזרימו (pipe) מחרוזת JSON קטנה ישירות לסקריפט ובדקו את ה-exit code שלו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">The <code>/hooks</code> command</a></div>
         </div>
       </div>
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot" style="background:#5b3fd6"></span><h3>Stretch — for fast finishers</h3><span class="tmin">excluded from 60 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Governance</span><span class="t-he">ממשל</span></h3><span class="tmin"><span class="t-en">~8 min</span><span class="t-he">~8 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">S1</span><h4>Take the harness to another repo</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4><span class="t-en">Draft your Splitter Agent Responsibility Contract</span><span class="t-he">נסחו את חוזה-האחריות של אג'נט ה-Splitter שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Over the next few days, in a different repo you actually work in — not Splitter — install one PreToolUse guard and one PostToolUse audit hook modeled on what you built today, and run one non-trivial task there with more autonomy than you're used to.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Adapt today's designs to that repo's real risks — they won't be the same risks as a money-splitting API.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two real hook files running against that other repo.</li><li>You have a short note on what the more-autonomous run felt like there versus in Splitter.</li></ul></div>
-          <details><summary>Hint</summary>Start from the shape you already built today for Splitter — the event, the matcher, the exit code or structured decision — and change what the logic checks.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Homework — due before Session 5</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Write your own Agent Responsibility Contract for your Splitter project — 2 to 3 clauses covering what the agent may do autonomously, and what's forbidden.</span><span class="t-he">כתבו חוזה-אחריות אג'נט משלכם עבור פרויקט ה-Splitter — 2 עד 3 סעיפים שמכסים מה האג'נט רשאי לעשות באופן אוטונומי, ומה אסור.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Every clause needs a named enforcer — a hook, a permission rule, or a human process. A clause with no enforcer behind it is just a wish; pair each of yours with a mechanism you actually built today or could point to.</span><span class="t-he">לכל סעיף צריך אוכף מוגדר בשם — hook, כלל הרשאה, או תהליך אנושי. סעיף בלי אוכף מאחוריו הוא רק משאלה; צמדו כל אחד מהסעיפים שלכם למנגנון שבניתם בפועל היום או שאתם יכולים להצביע עליו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have 2–3 clauses, each paired with a mechanism you could actually build or point to.</span><span class="t-he">יש לכם <span class="ltr">2–3</span> סעיפים, כל אחד מצומד למנגנון שאתם יכולים בפועל לבנות או להצביע עליו.</span></li><li><span class="t-en">If one clause is honestly convention-only, with no mechanical enforcer, you can say why that's still a defensible choice.</span><span class="t-he">אם סעיף אחד הוא באמת מבוסס-מוסכמה בלבד, ללא אוכף מכני, אתם יכולים להסביר למה זו עדיין בחירה מוצדקת.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Look back at your own hooks and permission rules from today — most of your clauses should just be describing, in plain language, a mechanism you already built.</span><span class="t-he">הביטו אחורה על ה-hooks וכללי-ההרשאה שלכם מהיום — רוב הסעיפים שלכם צריכים פשוט לתאר, בשפה פשוטה, מנגנון שכבר בניתם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">The Agent Responsibility Contract</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">S2</span><h4>Build the hook that isn't here</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4><span class="t-en">Run both review commands</span><span class="t-he">הריצו את שתי פקודות הביקורת</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Splitter doesn't have a <code>SubagentStop</code> or a <code>StopFailure</code> hook, even though both are real events. Build one of them yourself.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Decide what your hook should do with the extra data each event carries — a subagent's final message, or an API error type — and whether it should ever block.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new hook firing on the event it's meant for, even though nothing in this lab required you to have one.</li></ul></div>
-          <details><summary>Hint</summary>One of these two events can block; the other is telemetry-only by design — check which is which before you decide your hook's exit behavior.</details>
-          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">SubagentStop &amp; Notification · Stop &amp; StopFailure</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Run the diff-review command, and separately, the dedicated security-review command, over your Splitter scaffold and your Lab 2 recurring-expenses feature diff.</span><span class="t-he">הריצו את פקודת ביקורת-ה-diff, ובנפרד, את פקודת ביקורת-האבטחה הייעודית, על השלד של Splitter ועל ה-diff של פיצ'ר ההוצאות-החוזרות ממעבדה 2.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Splitter's application code is real, LLM-scaffolded money-handling logic — it's likely to yield real findings (float arithmetic on amounts and rounding on uneven splits are common culprits, but don't assume those are the only candidates). See what each command actually surfaces.</span><span class="t-he">קוד היישום של Splitter הוא לוגיקת טיפול-בכסף אמיתית שנוצרה בשלד על ידי LLM — סביר שתעלה ממצאים אמיתיים (חשבון float על סכומים ועיגול בחלוקות לא-שוות הם חשודים נפוצים, אבל אל תניחו שאלה המועמדים היחידים). ראו מה כל פקודה בפועל חושפת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">At least one real finding has been triaged — either fixed, or explicitly waived with your written reasoning for why it's acceptable to leave.</span><span class="t-he">לפחות ממצא אמיתי אחד עבר מיון — או שתוקן, או שוויתר עליו במפורש עם נימוק כתוב מדוע מקובל להשאיר אותו.</span></li><li><span class="t-en">You can state which of the two commands you'd reach for before opening your own pull request versus reviewing someone else's.</span><span class="t-he">אתם יכולים לומר לאיזו משתי הפקודות תפנו לפני פתיחת pull request משלכם, לעומת ביקורת על זה של מישהו אחר.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Money-handling code (balances, splits, settlements) is a good place to start looking, but don't assume it's the only place a real finding could turn up.</span><span class="t-he">קוד טיפול-בכסף (יתרות, חלוקות, סילוקים) הוא מקום טוב להתחיל לחפש בו, אבל אל תניחו שזה המקום היחיד שממצא אמיתי יכול לצוץ בו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Review commands — <code>/code-review</code> &amp; <code>/review</code> · The <code>/security-review</code> command</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.3</span><h4><span class="t-en">Read the audit trail</span><span class="t-he">קראו את לוג הביקורת</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">After the tool calls you've made so far in this lab, inspect the audit log your own PostToolUse hook from task 3.3 has been writing.</span><span class="t-he">אחרי קריאות-הכלי שביצעתם עד כה במעבדה הזו, בדקו את לוג-הביקורת שה-hook מסוג PostToolUse שלכם ממשימה 3.3 כתב.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Find a log line that corresponds to a specific action you took, and identify one field you'd want added if this were a real compliance audit.</span><span class="t-he">מצאו שורת-לוג שמתאימה לפעולה ספציפית שביצעתם, וזהו שדה אחד שהייתם רוצים להוסיף אילו זו הייתה ביקורת-ציות אמיתית.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can point to a real line in the log matching something you did.</span><span class="t-he">אתם יכולים להצביע על שורה אמיתית בלוג שתואמת למשהו שעשיתם.</span></li><li><span class="t-en">You can name a concrete gap in what it currently records.</span><span class="t-he">אתם יכולים לציין פער קונקרטי במה שהוא מתעד כרגע.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">If you designed your hook to append one JSON line per event, this is the moment that design choice pays off — grep it, don't scroll it.</span><span class="t-he">אם עיצבתם את ה-hook שלכם כך שיוסיף שורת JSON אחת לכל אירוע, זה הרגע שבו הבחירה העיצובית הזו משתלמת — עשו לו grep, אל תגללו אותו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Audit trails · Compliance &amp; observability</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Cost</span><span class="t-he">עלות</span></h3><span class="tmin"><span class="t-en">~7 min</span><span class="t-he">~7 דק׳</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4><span class="t-en">Design your own multi-model split</span><span class="t-he">עצבו חלוקת רב-מודל משלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Check which model and effort level are currently active for your main session, then decide whether the subagent or custom agent you built in Lab 1 should run on that same model, or a cheaper one.</span><span class="t-he">בדקו איזה מודל ורמת-מאמץ פעילים כרגע בסשן הראשי שלכם, ואז החליטו אם תת-האג'נט או האג'נט המותאם-אישית שבניתם במעבדה 1 צריך לרוץ על אותו מודל, או על מודל זול יותר.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Reason in terms of cost mechanics — roughly what each model tier costs per token and what kind of work it suits — to justify your choice: should a narrowly scoped job, like reviewing your balance code, sit on the expensive model driving your main session, or a cheaper one?</span><span class="t-he">חשבו במונחים של מכניקת עלות — בערך כמה כל רמת-מודל עולה לטוקן ולאיזה סוג עבודה היא מתאימה — כדי להצדיק את הבחירה שלכם: האם עבודה ממוקדת-היטב, כמו ביקורת על קוד היתרות שלכם, צריכה לשבת על המודל היקר שמניע את הסשן הראשי שלכם, או על מודל זול יותר?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state your reasoning in one or two sentences.</span><span class="t-he">אתם יכולים לנסח את ההנמקה שלכם במשפט או שניים.</span></li><li><span class="t-en">If you changed anything, you can point to the line in your agent's config where you pinned the model.</span><span class="t-he">אם שיניתם משהו, אתם יכולים להצביע על השורה בקונפיגורציית האג'נט שלכם שבה קבעתם את המודל.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The pricier the model, the more its cost scales with how much context it has to read — a narrowly scoped subagent job is exactly where a cheaper tier earns its keep.</span><span class="t-he">ככל שהמודל יקר יותר, כך העלות שלו גדלה יותר עם כמות ההקשר שהוא צריך לקרוא — עבודת תת-אג'נט ממוקדת-היטב היא בדיוק המקום שבו רמה זולה יותר מוכיחה את עצמה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Cost mechanics — per token · Multi-model strategy</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4><span class="t-en">Design your own spend guard</span><span class="t-he">עצבו שומר-הוצאה משלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Sketch, in plain prose, what a Stop-hook-based spending guard would need to check to pause a runaway session on your Splitter project.</span><span class="t-he">שרטטו, בפרוזה פשוטה, מה שומר-הוצאה מבוסס Stop-hook יצטרך לבדוק כדי לעצור סשן שיצא משליטה בפרויקט ה-Splitter שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Since there's no single settings key for a cost cap, decide what signal your guard would look at — turn count, a running total you'd have to track yourself, something from <code>/context</code> — and what threshold would trigger it.</span><span class="t-he">מכיוון שאין מפתח הגדרה יחיד לתקרת-עלות, החליטו באיזה סיגנל השומר שלכם יסתכל — ספירת תורות, סכום מצטבר שתצטרכו לעקוב אחריו בעצמכם, משהו מ-<code>/context</code> — ואיזה סף יפעיל אותו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can explain why cost budgets are an operational habit — monitoring plus a stop-style gate — rather than one configuration value.</span><span class="t-he">אתם יכולים להסביר למה תקציבי-עלות הם הרגל תפעולי — ניטור בתוספת שער בסגנון-עצירה — ולא ערך-קונפיגורציה יחיד.</span></li><li><span class="t-en">Your sketch names a concrete signal it would check.</span><span class="t-he">השרטוט שלכם מציין סיגנל קונקרטי שהוא היה בודק.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Model this on the same shape as the PreToolUse guard you built earlier — an event, a check, an exit code — just wired to Stop instead, and checking a cost signal instead of a dangerous command.</span><span class="t-he">עצבו את זה על אותה הצורה כמו שומר ה-PreToolUse שבניתם קודם — אירוע, בדיקה, exit code — רק מחווט ל-Stop במקום, ובודק סיגנל-עלות במקום פקודה מסוכנת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Budgets &amp; spend limits</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4><span class="t-en">Audit your own caching hygiene</span><span class="t-he">בקרו את היגיינת ה-caching שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Look at your Splitter project's <code>CLAUDE.md</code> and its rules, and judge whether they're lean and stable enough to benefit from prompt caching, or whether they'd quietly erode it.</span><span class="t-he">הסתכלו על <code>CLAUDE.md</code> של פרויקט ה-Splitter שלכם ועל הכללים שלו, ושפטו אם הם רזים ויציבים מספיק כדי להרוויח מ-prompt caching, או שהם ישחקו אותו בשקט.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">From the deck's list of cost anti-patterns, name one your current setup already avoids, and one you — or a careless teammate — could still fall into even here.</span><span class="t-he">מתוך רשימת האנטי-דפוסים-של-עלות של המצגת, ציינו אחד שההגדרה הנוכחית שלכם כבר נמנעת ממנו, ואחד שאתם — או חבר-צוות לא-זהיר — עדיין יכולים ליפול אליו אפילו כאן.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name a specific anti-pattern and point to the concrete design choice (or its absence) in your own repo that avoids or risks it.</span><span class="t-he">אתם יכולים לציין אנטי-דפוס ספציפי ולהצביע על הבחירה העיצובית הקונקרטית (או היעדרה) בריפו שלכם שנמנעת ממנו או מסתכנת בו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">If any hook you built today calls out to an LLM itself rather than running a deterministic check, that's a small paid cost added to every single session — a trade-off worth calling out explicitly, not hiding.</span><span class="t-he">אם אחד ה-hooks שבניתם היום פונה בעצמו ל-LLM במקום להריץ בדיקה דטרמיניסטית, זו עלות קטנה בתשלום שמתווספת לכל סשן — trade-off ששווה לציין במפורש, לא להסתיר.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Prompt caching · Anti-patterns</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></h3><span class="tmin"><span class="t-en">~3 min</span><span class="t-he">~3 דק׳</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4><span class="t-en">Name the weakest link</span><span class="t-he">תנו שם לחוליה החלשה ביותר</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Looking back at everything you built or found today, name the single weakest point in your Splitter project's harness.</span><span class="t-he">בהתבוננות אחורה על כל מה שבניתם או מצאתם היום, ציינו את הנקודה החלשה ביותר ברתמה של פרויקט ה-Splitter שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">It has to be something concrete — not "security in general" — a specific hook that could be bypassed, a review that wasn't run, a gap you noticed while working.</span><span class="t-he">זה חייב להיות משהו קונקרטי — לא “אבטחה באופן כללי” — hook ספציפי שאפשר לעקוף, ביקורת שלא הורצה, פער ששמתם לב אליו תוך כדי עבודה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can complete the sentence "If I were a careless teammate or an attacker, I'd exploit ___" with something you actually observed today.</span><span class="t-he">אתם יכולים להשלים את המשפט “אם הייתי חבר-צוות לא-זהיר או תוקף, הייתי מנצל את ___” עם משהו שבאמת צפיתם בו היום.</span></li><li><span class="t-en">You've checked it against the topic you predicted mattered most back in task 1.1.</span><span class="t-he">בדקתם את זה מול הנושא שניחשתם שהכי משמעותי במשימה 1.1.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A gap you need might already be named honestly in the contract you drafted in task 5.1 — but try to find your own first.</span><span class="t-he">פער שאתם צריכים אולי כבר נקוב בכנות בחוזה שניסחתם במשימה 5.1 — אבל נסו למצוא משלכם קודם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Today's key takeaways</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot" style="background:#5b3fd6"></span><h3><span class="t-en">Stretch — for fast finishers</span><span class="t-he">העמקה — למי שמסיים מהר</span></h3><span class="tmin"><span class="t-en">excluded from 60 min</span><span class="t-he">לא כלול ב-60 הדקות</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S1</span><h4><span class="t-en">Take the harness to another repo</span><span class="t-he">קחו את הרתמה לריפו אחר</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Over the next few days, in a different repo you actually work in — not Splitter — install one PreToolUse guard and one PostToolUse audit hook modeled on what you built today, and run one non-trivial task there with more autonomy than you're used to.</span><span class="t-he">במהלך הימים הקרובים, בריפו אחר שאתם באמת עובדים בו — לא Splitter — התקינו שומר PreToolUse אחד ו-hook ביקורת PostToolUse אחד המבוססים על מה שבניתם היום, והריצו שם משימה לא-טריוויאלית אחת עם יותר אוטונומיה ממה שאתם רגילים אליו.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Adapt today's designs to that repo's real risks — they won't be the same risks as a money-splitting API.</span><span class="t-he">התאימו את העיצובים של היום לסיכונים האמיתיים של אותו ריפו — הם לא יהיו אותם סיכונים כמו API של חלוקת-כסף.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have two real hook files running against that other repo.</span><span class="t-he">יש לכם שני קובצי hook אמיתיים שרצים נגד הריפו האחר.</span></li><li><span class="t-en">You have a short note on what the more-autonomous run felt like there versus in Splitter.</span><span class="t-he">יש לכם הערה קצרה על איך הריצה היותר-אוטונומית הרגישה שם, לעומת ב-Splitter.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Start from the shape you already built today for Splitter — the event, the matcher, the exit code or structured decision — and change what the logic checks.</span><span class="t-he">התחילו מהצורה שכבר בניתם היום עבור Splitter — האירוע, ה-matcher, ה-exit code או ההחלטה המובנית — ושנו את מה שהלוגיקה בודקת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">Homework — due before Session 5</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S2</span><h4><span class="t-en">Build the hook that isn't here</span><span class="t-he">בנו את ה-hook שלא נמצא כאן</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Splitter doesn't have a <code>SubagentStop</code> or a <code>StopFailure</code> hook, even though both are real events. Build one of them yourself.</span><span class="t-he">ל-Splitter אין hook מסוג <code>SubagentStop</code> או <code>StopFailure</code>, למרות ששניהם אירועים אמיתיים. בנו אחד מהם בעצמכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Decide what your hook should do with the extra data each event carries — a subagent's final message, or an API error type — and whether it should ever block.</span><span class="t-he">החליטו מה ה-hook שלכם צריך לעשות עם הנתונים הנוספים שכל אירוע נושא — ההודעה הסופית של תת-אג'נט, או סוג שגיאת API — ואם הוא אי-פעם צריך לחסום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can demonstrate your new hook firing on the event it's meant for, even though nothing in this lab required you to have one.</span><span class="t-he">אתם יכולים להדגים את ה-hook החדש שלכם יורה על האירוע שהוא נועד לו, למרות ששום דבר במעבדה הזו לא חייב אתכם להחזיק אחד.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">One of these two events can block; the other is telemetry-only by design — check which is which before you decide your hook's exit behavior.</span><span class="t-he">אחד משני האירועים האלה יכול לחסום; השני הוא טלמטריה-בלבד בעיצובו — בדקו מי הוא מי לפני שאתם מחליטים על התנהגות ה-exit של ה-hook שלכם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-4/RavTech-Session4-Harness-Governance.html">SubagentStop &amp; Notification · Stop &amp; StopFailure</a></div>
         </div>
       </div>
     </div>
@@ -420,50 +420,50 @@ body.he-mode .t-he{display:inline}
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
-    <p class="section-sub">Every titled slide of the Session 4 deck maps to a task above — nothing skipped.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Concept coverage</span><span class="t-he">כיסוי מושגים</span></h2>
+    <p class="section-sub"><span class="t-en">Every titled slide of the Session 4 deck maps to a task above — nothing skipped.</span><span class="t-he">כל שקופית עם כותרת במצגת מפגש 4 ממופה למשימה למעלה — שום דבר לא דולג.</span></p>
     <details class="matrix">
-      <summary>Coverage matrix — 38 concepts → tasks</summary>
+      <summary><span class="t-en">Coverage matrix — 38 concepts → tasks</span><span class="t-he">מטריצת כיסוי — 38 מושגים ← משימות</span></summary>
       <table>
-        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
-        <tr><td>Intro · Where we left off</td><td class="tk">1.1</td></tr>
-        <tr><td>Intro · Today's agenda</td><td class="tk">1.1</td></tr>
-        <tr><td>Backpressure · What is a "harness"?</td><td class="tk">2.1</td></tr>
-        <tr><td>Backpressure · Backpressure — the concept</td><td class="tk">2.2</td></tr>
-        <tr><td>Backpressure · Constraints over checklists</td><td class="tk">2.2</td></tr>
-        <tr><td>Backpressure · The test as backpressure</td><td class="tk">2.2</td></tr>
-        <tr><td>Backpressure · Types &amp; linters as backpressure</td><td class="tk">2.3</td></tr>
-        <tr><td>Hooks · What is a hook?</td><td class="tk">3.1</td></tr>
-        <tr><td>Hooks · The full lifecycle</td><td class="tk">3.1</td></tr>
+        <tr><th><span class="t-en">Deck concept (kicker · title)</span><span class="t-he">מושג מצגת (kicker · כותרת)</span></th><th><span class="t-en">Task</span><span class="t-he">משימה</span></th></tr>
+        <tr><td><span class="t-en">Intro · Where we left off</span><span class="t-he">מבוא · איפה עצרנו</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Intro · Today's agenda</span><span class="t-he">מבוא · סדר היום</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Backpressure · What is a "harness"?</span><span class="t-he">Backpressure · מהי “רתמה”?</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Backpressure · Backpressure — the concept</span><span class="t-he">Backpressure · Backpressure — המושג</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Backpressure · Constraints over checklists</span><span class="t-he">Backpressure · אילוצים על פני צ'ק-ליסטים</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Backpressure · The test as backpressure</span><span class="t-he">Backpressure · הטסט כ-backpressure</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Backpressure · Types &amp; linters as backpressure</span><span class="t-he">Backpressure · טיפוסים ו-linters כ-backpressure</span></td><td class="tk">2.3</td></tr>
+        <tr><td><span class="t-en">Hooks · What is a hook?</span><span class="t-he">Hooks · מה זה hook?</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Hooks · The full lifecycle</span><span class="t-he">Hooks · מחזור-החיים המלא</span></td><td class="tk">3.1</td></tr>
         <tr><td>Hooks · SessionStart &amp; SessionEnd</td><td class="tk">3.1</td></tr>
         <tr><td>Hooks · UserPromptSubmit</td><td class="tk">3.1</td></tr>
         <tr><td>Hooks · Stop &amp; StopFailure</td><td class="tk">3.1, S2</td></tr>
-        <tr><td>Hooks · PreToolUse — the most important hook</td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Hooks · PreToolUse — the most important hook</span><span class="t-he">Hooks · PreToolUse — ה-hook הכי חשוב</span></td><td class="tk">3.2</td></tr>
         <tr><td>Hooks · PostToolUse</td><td class="tk">3.3</td></tr>
         <tr><td>Hooks · SubagentStop &amp; Notification</td><td class="tk">3.1, S2</td></tr>
-        <tr><td>Hooks · Configuration</td><td class="tk">3.4</td></tr>
-        <tr><td>Hooks · Inputs &amp; outputs — the contract</td><td class="tk">3.4</td></tr>
-        <tr><td>Hooks · Common patterns</td><td class="tk">3.4</td></tr>
-        <tr><td>Hooks · CI integration</td><td class="tk">3.5</td></tr>
-        <tr><td>Permission Modes · Three states you'll live in</td><td class="tk">4.1</td></tr>
-        <tr><td>Permission Modes · Ask mode — when to use</td><td class="tk">4.1</td></tr>
-        <tr><td>Permission Modes · Auto mode — how it works</td><td class="tk">4.1</td></tr>
-        <tr><td>Permission Modes · Configuring permissions</td><td class="tk">4.2</td></tr>
-        <tr><td>Permission Modes · Plan mode — read-only</td><td class="tk">4.1</td></tr>
-        <tr><td>Permission Modes · The /hooks command</td><td class="tk">4.3</td></tr>
-        <tr><td>Governance · The Agent Responsibility Contract</td><td class="tk">5.1</td></tr>
-        <tr><td>Governance · Review commands — /code-review &amp; /review</td><td class="tk">5.2</td></tr>
-        <tr><td>Governance · The /security-review command</td><td class="tk">5.2</td></tr>
-        <tr><td>Governance · Audit trails</td><td class="tk">5.3</td></tr>
-        <tr><td>Governance · Compliance &amp; observability</td><td class="tk">5.3</td></tr>
-        <tr><td>Cost · Cost mechanics — per token</td><td class="tk">6.1</td></tr>
-        <tr><td>Cost · Budgets &amp; spend limits</td><td class="tk">6.2</td></tr>
-        <tr><td>Cost · Multi-model strategy</td><td class="tk">6.1</td></tr>
-        <tr><td>Cost · Prompt caching</td><td class="tk">6.3</td></tr>
-        <tr><td>Cost · Anti-patterns</td><td class="tk">6.3</td></tr>
-        <tr><td>Practice · Practice these concepts</td><td class="tk">All tasks (1.1–7.1)</td></tr>
-        <tr><td>Wrap-up · Today's key takeaways</td><td class="tk">7.1</td></tr>
-        <tr><td>Wrap-up · Homework — due before Session 5</td><td class="tk">S1</td></tr>
+        <tr><td><span class="t-en">Hooks · Configuration</span><span class="t-he">Hooks · תצורה</span></td><td class="tk">3.4</td></tr>
+        <tr><td><span class="t-en">Hooks · Inputs &amp; outputs — the contract</span><span class="t-he">Hooks · קלט ופלט — החוזה</span></td><td class="tk">3.4</td></tr>
+        <tr><td><span class="t-en">Hooks · Common patterns</span><span class="t-he">Hooks · דפוסים נפוצים</span></td><td class="tk">3.4</td></tr>
+        <tr><td><span class="t-en">Hooks · CI integration</span><span class="t-he">Hooks · אינטגרציה עם CI</span></td><td class="tk">3.5</td></tr>
+        <tr><td><span class="t-en">Permission Modes · Three states you'll live in</span><span class="t-he">מצבי הרשאה · שלושת המצבים שתחיו בהם</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Permission Modes · Ask mode — when to use</span><span class="t-he">מצבי הרשאה · מצב Ask — מתי להשתמש</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Permission Modes · Auto mode — how it works</span><span class="t-he">מצבי הרשאה · מצב Auto — איך זה עובד</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Permission Modes · Configuring permissions</span><span class="t-he">מצבי הרשאה · הגדרת הרשאות</span></td><td class="tk">4.2</td></tr>
+        <tr><td><span class="t-en">Permission Modes · Plan mode — read-only</span><span class="t-he">מצבי הרשאה · Plan Mode — קריאה בלבד</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Permission Modes · The /hooks command</span><span class="t-he">מצבי הרשאה · פקודת /hooks</span></td><td class="tk">4.3</td></tr>
+        <tr><td><span class="t-en">Governance · The Agent Responsibility Contract</span><span class="t-he">ממשל · חוזה-האחריות של האג'נט</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Governance · Review commands — /code-review &amp; /review</span><span class="t-he">ממשל · פקודות ביקורת — /code-review ו-/review</span></td><td class="tk">5.2</td></tr>
+        <tr><td><span class="t-en">Governance · The /security-review command</span><span class="t-he">ממשל · פקודת /security-review</span></td><td class="tk">5.2</td></tr>
+        <tr><td><span class="t-en">Governance · Audit trails</span><span class="t-he">ממשל · לוגי ביקורת</span></td><td class="tk">5.3</td></tr>
+        <tr><td><span class="t-en">Governance · Compliance &amp; observability</span><span class="t-he">ממשל · ציות ותצפיתיות</span></td><td class="tk">5.3</td></tr>
+        <tr><td><span class="t-en">Cost · Cost mechanics — per token</span><span class="t-he">עלות · מכניקת עלות — לפי טוקן</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Cost · Budgets &amp; spend limits</span><span class="t-he">עלות · תקציבים ומגבלות-הוצאה</span></td><td class="tk">6.2</td></tr>
+        <tr><td><span class="t-en">Cost · Multi-model strategy</span><span class="t-he">עלות · אסטרטגיית רב-מודל</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Cost · Prompt caching</span><span class="t-he">עלות · Prompt caching</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Cost · Anti-patterns</span><span class="t-he">עלות · אנטי-דפוסים</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Practice · Practice these concepts</span><span class="t-he">תרגול · תרגלו את המושגים</span></td><td class="tk">All tasks (1.1–7.1)</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Today's key takeaways</span><span class="t-he">סיכום · עיקרי היום</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Homework — due before Session 5</span><span class="t-he">סיכום · שיעורי בית — עד מפגש 5</span></td><td class="tk">S1</td></tr>
       </table>
     </details>
   </div>
@@ -471,8 +471,8 @@ body.he-mode .t-he{display:inline}
 
 <footer>
   <div class="wrap">
-    <div>RavTech · Agentic Engineering Bootcamp — Lab 4</div>
-    <div><a href="index.html">Bootcamp home</a> · <a href="lab-3-mcp-skills.html">← Lab 3</a> · <a href="lab-5-workflows.html">Lab 5 →</a></div>
+    <div><span class="t-en">RavTech · Agentic Engineering Bootcamp — Lab 4</span><span class="t-he">RavTech · בוטקאמפ הנדסה אג'נטית — מעבדה 4</span></div>
+    <div><a href="index.html"><span class="t-en">Bootcamp home</span><span class="t-he">בית הבוטקאמפ</span></a> · <a href="lab-3-mcp-skills.html"><span class="t-en">← Lab 3</span><span class="t-he">→ מעבדה 3</span></a> · <a href="lab-5-workflows.html"><span class="t-en">Lab 5 →</span><span class="t-he">מעבדה 5 ←</span></a></div>
   </div>
 </footer>
 

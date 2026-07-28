@@ -121,322 +121,322 @@ body.he-mode .t-he{display:inline}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-1/RavTech-Session1-Foundations.html">Session 1 deck</a><span>·</span><a href="student-project.html">Your project</a></div>
-    <div class="kicker">Lab 1 · Day 1 · 11:40–12:40</div>
-    <h1>Foundations</h1>
+    <div class="crumb"><a href="index.html"><span class="t-en">← Bootcamp home</span><span class="t-he"><span class="ltr">→</span> חזרה לדף הבית</span></a><span>·</span><a href="../session-1/RavTech-Session1-Foundations.html"><span class="t-en">Session 1 deck</span><span class="t-he">מצגת מפגש 1</span></a><span>·</span><a href="student-project.html"><span class="t-en">Your project</span><span class="t-he">הפרויקט שלכם</span></a></div>
+    <div class="kicker"><span class="t-en">Lab 1 · Day 1 · 11:40–12:40</span><span class="t-he">מעבדה 1 · יום 1 · <span class="ltr">11:40–12:40</span></span></div>
+    <h1><span class="t-en">Foundations</span><span class="t-he">יסודות</span></h1>
     <div class="meta">
-      <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Arena: <b>your Splitter project</b></span>
-      <span class="chip"><b>44</b> deck concepts covered</span>
+      <span class="chip"><span class="t-en"><b>60 min</b> core + stretch</span><span class="t-he"><b>60 דק׳</b> ליבה + העמקה</span></span>
+      <span class="chip"><span class="t-en">Arena: <b>your Splitter project</b></span><span class="t-he">זירה: <b>פרויקט ה‑Splitter שלכם</b></span></span>
+      <span class="chip"><span class="t-en"><b>44</b> deck concepts covered</span><span class="t-he"><b>44</b> מושגים מהמצגת מכוסים</span></span>
     </div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Setup &amp; reset</span><span class="t-he">הכנה ואיפוס</span></h2>
     <div class="setup">
-      <h3>Before you start</h3>
+      <h3><span class="t-en">Before you start</span><span class="t-he">לפני שמתחילים</span></h3>
       <ul>
-        <li>You've already confirmed Claude Code is healthy (<code>claude doctor</code>) and you have an <b>empty folder</b> ready outside this course repo — e.g. <code>~/splitter</code>. Nothing to install yet: there's no project there yet.</li>
-        <li>The scaffold itself is <b>Task 1.1</b>, not setup — you'll get the kickoff prompt from <a href="student-project.html">student-project.html</a> and watch Claude Code build it.</li>
-        <li><b>Health check once it exists:</b> from inside your project folder, <code>uv run pytest -q</code> green is your sign the scaffold landed cleanly.</li>
-        <li><b>Safety net:</b> unlike a shared sandbox, Splitter never resets between tasks or labs. Run <code>git commit</code> at the end of this lab instead — that's your rollback point if a later experiment goes wrong.</li>
+        <li><span class="t-en">You've already confirmed Claude Code is healthy (<code>claude doctor</code>) and you have an <b>empty folder</b> ready outside this course repo — e.g. <code>~/splitter</code>. Nothing to install yet: there's no project there yet.</span><span class="t-he">כבר אימתתם ש‑Claude Code תקין (<code>claude doctor</code>) ויש לכם <b>תיקייה ריקה</b> מוכנה מחוץ לריפו של הקורס — למשל <code>~/splitter</code>. אין עדיין מה להתקין: אין שם עדיין פרויקט.</span></li>
+        <li><span class="t-en">The scaffold itself is <b>Task 1.1</b>, not setup — you'll get the kickoff prompt from <a href="student-project.html">student-project.html</a> and watch Claude Code build it.</span><span class="t-he">ה‑scaffold עצמו הוא <b>משימה 1.1</b>, לא הכנה — תקבלו את פרומפט הפתיחה מ‑<a href="student-project.html">student-project.html</a> ותצפו ב‑Claude Code בונה אותו.</span></li>
+        <li><span class="t-en"><b>Health check once it exists:</b> from inside your project folder, <code>uv run pytest -q</code> green is your sign the scaffold landed cleanly.</span><span class="t-he"><b>בדיקת תקינות ברגע שהוא קיים:</b> מתוך תיקיית הפרויקט, <code>uv run pytest -q</code> ירוק הוא הסימן שה‑scaffold נחת בהצלחה.</span></li>
+        <li><span class="t-en"><b>Safety net:</b> unlike a shared sandbox, Splitter never resets between tasks or labs. Run <code>git commit</code> at the end of this lab instead — that's your rollback point if a later experiment goes wrong.</span><span class="t-he"><b>רשת ביטחון:</b> בניגוד לסביבת חול משותפת, Splitter אף פעם לא מתאפס בין משימות או מעבדות. במקום זה הריצו <code>git commit</code> בסוף המעבדה — זו נקודת החזרה שלכם אם ניסוי מאוחר יותר משתבש.</span></li>
       </ul>
     </div>
-    <div class="warn"><b>Don't pre-polish what Claude generates.</b> Splitter is LLM-written money code, so expect it to contain real imperfections — money math is a classic spot for them. None of today's tasks ask you to fix anything you notice; that's later labs' job. Leave it alone for now.</div>
+    <div class="warn"><span class="t-en"><b>Don't pre-polish what Claude generates.</b> Splitter is LLM-written money code, so expect it to contain real imperfections — money math is a classic spot for them. None of today's tasks ask you to fix anything you notice; that's later labs' job. Leave it alone for now.</span><span class="t-he"><b>אל תלטשו מראש את מה ש‑Claude מייצר.</b> Splitter הוא קוד כסף שנכתב על ידי LLM, אז צפו שיכיל אי-דיוקים אמיתיים — חישובי כסף הם מקום קלאסי לזה. אף אחת מהמשימות של היום לא מבקשת מכם לתקן משהו שאתם שמים לב אליו; זה התפקיד של מעבדות מאוחרות יותר. השאירו את זה בשקט לעת עתה.</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
-    <p class="section-sub">Work top to bottom inside the 60-minute core; if you finish early, pull from Stretch. Every task is something <i>you</i> design and run — none of them hand you a command or a prompt to paste. Figure out the "how" yourself; the Hint is a nudge, not the answer.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Tasks</span><span class="t-he">משימות</span></h2>
+    <p class="section-sub"><span class="t-en">Work top to bottom inside the 60-minute core; if you finish early, pull from Stretch. Every task is something <i>you</i> design and run — none of them hand you a command or a prompt to paste. Figure out the "how" yourself; the Hint is a nudge, not the answer.</span><span class="t-he">עבדו מלמעלה למטה בתוך הליבה של 60 הדקות; אם סיימתם מוקדם, קחו ממשימות ההעמקה. כל משימה היא משהו ש<i>אתם</i> מתכננים ומריצים — אף אחת מהן לא נותנת לכם פקודה או פרומפט להדביק. גלו את ה"איך" בעצמכם; הרמז הוא דחיפה קלה, לא התשובה.</span></p>
 
     <!-- TOPIC 1 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Agentic Engineering &amp; Orientation</h3><span class="tmin">~13 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Agentic Engineering &amp; Orientation</span><span class="t-he">הנדסה אג'נטית והתמצאות</span></h3><span class="tmin"><span class="t-en">~13 min</span><span class="t-he">~13 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Kick off your project</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4><span class="t-en">Kick off your project</span><span class="t-he">התחילו את הפרויקט שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Scaffold Splitter with a single real run, and use it to see the agent loop and the anatomy of a session live — before either is explained on a slide.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Go to <a href="student-project.html">student-project.html</a>. Create the empty folder it describes, start Claude Code inside it, and paste its kickoff prompt. While it works, watch the transcript instead of jumping to the final summary: the startup header, your one prompt, each tool call paired with what came back, the inline diffs, the status bar. Let the whole run land, then check it against that page's acceptance checklist.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter repo passes every item on student-project.html's "Base is ready when…" checklist — tests green, endpoints serving, seed script populated <code>app.db</code>, initial commit made, zero agentic files present.</li><li>You can point to one spot in the transcript where you can see Claude act, then see what it observed as a result, before it decided what to do next.</li></ul></div>
-          <details><summary>Hint</summary>That act → observe pairing, repeated step after step, is the agent loop itself — you're watching it iterate for real instead of reading about it. The startup header, the diffs, the status bar around it are the anatomy of the session it's running in.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#9">Claude Code · The agent loop</a> · <a href="../session-1/RavTech-Session1-Foundations.html#14">Anatomy of a session</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Scaffold Splitter with a single real run, and use it to see the agent loop and the anatomy of a session live — before either is explained on a slide.</span><span class="t-he">בנו scaffold ל‑Splitter בריצה אמיתית אחת, והשתמשו בה כדי לראות את הלולאה האג'נטית ואת אנטומיית הסשן בזמן אמת — לפני שאף אחת מהן מוסברת בסלייד.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Go to <a href="student-project.html">student-project.html</a>. Create the empty folder it describes, start Claude Code inside it, and paste its kickoff prompt. While it works, watch the transcript instead of jumping to the final summary: the startup header, your one prompt, each tool call paired with what came back, the inline diffs, the status bar. Let the whole run land, then check it against that page's acceptance checklist.</span><span class="t-he">היכנסו ל‑<a href="student-project.html">student-project.html</a>. צרו את התיקייה הריקה שהיא מתארת, הפעילו את Claude Code בתוכה, והדביקו את פרומפט הפתיחה שלה. בזמן שהיא עובדת, צפו בתמלול במקום לקפוץ לסיכום הסופי: כותרת ההפעלה, הפרומפט היחיד שלכם, כל קריאת כלי יחד עם התוצאה שחזרה, ה‑diffs המוטמעים, שורת הסטטוס. תנו לריצה כולה לנחות, ואז בדקו אותה מול רשימת התנאים של אותו עמוד.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your Splitter repo passes every item on student-project.html's "Base is ready when…" checklist — tests green, endpoints serving, seed script populated <code>app.db</code>, initial commit made, zero agentic files present.</span><span class="t-he">הריפו של Splitter שלכם עובר כל פריט ברשימת "הבסיס מוכן כאשר…" של student-project.html — טסטים ירוקים, endpoints משרתים, סקריפט ה‑seed מילא את <code>app.db</code>, קומיט ראשוני בוצע, אפס קבצים אג'נטיים קיימים.</span></li><li><span class="t-en">You can point to one spot in the transcript where you can see Claude act, then see what it observed as a result, before it decided what to do next.</span><span class="t-he">אתם יכולים להצביע על נקודה אחת בתמלול שבה רואים את Claude פועל, ואז רואים מה הוא תצפת כתוצאה, לפני שהחליט מה לעשות הלאה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">That act → observe pairing, repeated step after step, is the agent loop itself — you're watching it iterate for real instead of reading about it. The startup header, the diffs, the status bar around it are the anatomy of the session it's running in.</span><span class="t-he">הזיווג הזה של פעולה ← תצפית, שחוזר על עצמו צעד אחרי צעד, הוא הלולאה האג'נטית עצמה — אתם צופים בה חוזרת על עצמה באמת במקום לקרוא עליה. כותרת ההפעלה, ה‑diffs, ושורת הסטטוס סביבם הם אנטומיית הסשן שהיא רצה בתוכו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#9">Claude Code · The agent loop</a> · <a href="../session-1/RavTech-Session1-Foundations.html#14">Anatomy of a session</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>What makes it an agent, not autocomplete?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4><span class="t-en">What makes it an agent, not autocomplete?</span><span class="t-he">מה הופך את זה לאג'נט, לא להשלמה אוטומטית?</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Be able to say, in your own words, why "model + tools + loop" counts as agentic rather than one-shot AI assistance — and place your own recent work on that spectrum.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Look back at the Splitter scaffold run you just watched. Decide why that multi-step, tool-using build counts as agentic rather than one-shot AI assistance. Then think of a task you've done with a chat-only AI tool that stayed on the other side of that divide, and say what one change would move it across.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the three ingredients of an agent from memory.</li><li>You've written 2–3 sentences naming your chat-only example and the one concrete change that would move it toward the agentic column.</li></ul></div>
-          <details><summary>Hint</summary>The deck's practical test: does the model see the actual result of its own action before deciding what to do next, or does it just hand you one answer and stop?</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#2">Agentic Engineering · What is an agent?</a> · <a href="../session-1/RavTech-Session1-Foundations.html#3">Definition</a> · <a href="../session-1/RavTech-Session1-Foundations.html#4">Paradigm shift</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Be able to say, in your own words, why "model + tools + loop" counts as agentic rather than one-shot AI assistance — and place your own recent work on that spectrum.</span><span class="t-he">להיות מסוגלים להגיד, במילים שלכם, למה "מודל + כלים + לולאה" נחשב אג'נטי ולא סיוע AI בזריקה אחת — ולמקם עבודה אחרונה שלכם על הספקטרום הזה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Look back at the Splitter scaffold run you just watched. Decide why that multi-step, tool-using build counts as agentic rather than one-shot AI assistance. Then think of a task you've done with a chat-only AI tool that stayed on the other side of that divide, and say what one change would move it across.</span><span class="t-he">הביטו אחורה על ריצת ה‑scaffold של Splitter שצפיתם בה זה עתה. החליטו למה הבנייה הזו, מרובת-הצעדים ומשתמשת-בכלים, נחשבת אג'נטית ולא סיוע AI בזריקה אחת. אחר כך חשבו על משימה שעשיתם עם כלי AI שהוא צ'אט-בלבד ונשארה בצד השני של החלוקה הזו, ואמרו איזה שינוי אחד היה מעביר אותה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name the three ingredients of an agent from memory.</span><span class="t-he">אתם יכולים לנקוב בשלושת המרכיבים של אג'נט מהזיכרון.</span></li><li><span class="t-en">You've written 2–3 sentences naming your chat-only example and the one concrete change that would move it toward the agentic column.</span><span class="t-he">כתבתם <span class="ltr">2–3</span> משפטים שנוקבים בדוגמת הצ'אט-בלבד שלכם ובשינוי הקונקרטי האחד שהיה מעביר אותה לעמודה האג'נטית.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The deck's practical test: does the model see the actual result of its own action before deciding what to do next, or does it just hand you one answer and stop?</span><span class="t-he">המבחן המעשי של המצגת: האם המודל רואה את התוצאה בפועל של הפעולה שלו לפני שהוא מחליט מה לעשות הלאה, או שהוא פשוט נותן לכם תשובה אחת ועוצר?</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#2">Agentic Engineering · What is an agent?</a> · <a href="../session-1/RavTech-Session1-Foundations.html#3">Definition</a> · <a href="../session-1/RavTech-Session1-Foundations.html#4">Paradigm shift</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Locate yourself on the maturity model</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4><span class="t-en">Locate yourself on the maturity model</span><span class="t-he">מקמו את עצמכם על מודל הבגרות</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Place your own team or project honestly on the 8-level maturity ladder, and connect that to what today and the rest of the course will cover.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick a real repo you work in — the Splitter you just scaffolded counts, but only if you judge it honestly: it's brand new and has zero agentic files, so using Claude Code well to build it doesn't automatically mean it's high on the ladder. Decide, with a concrete reason, which of the 8 levels it's actually operating at today.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a level (1–8) and one piece of evidence for it (a habit, a file, a workflow).</li><li>You can say which of today's topics you expect to move that number.</li></ul></div>
-          <details><summary>Hint</summary>The model isn't linear — a team can be advanced in one repo and basic in another. Don't average across every project you touch; pick one and judge it on its own.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#5">Agentic Engineering · Maturity model</a> · <a href="../session-1/RavTech-Session1-Foundations.html#6">Course info · Course roadmap</a> · <a href="../session-1/RavTech-Session1-Foundations.html#7">Agenda</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Place your own team or project honestly on the 8-level maturity ladder, and connect that to what today and the rest of the course will cover.</span><span class="t-he">מקמו את הצוות או הפרויקט שלכם בכנות על סולם הבגרות בן 8 הרמות, וחברו את זה למה שהיום ושאר הקורס יכסו.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick a real repo you work in — the Splitter you just scaffolded counts, but only if you judge it honestly: it's brand new and has zero agentic files, so using Claude Code well to build it doesn't automatically mean it's high on the ladder. Decide, with a concrete reason, which of the 8 levels it's actually operating at today.</span><span class="t-he">בחרו ריפו אמיתי שאתם עובדים בו — ה‑Splitter שזה עתה בניתם נחשב, אבל רק אם תשפטו אותו בכנות: הוא חדש לגמרי ויש בו אפס קבצים אג'נטיים, אז שימוש טוב ב‑Claude Code כדי לבנות אותו לא הופך אותו אוטומטית לגבוה בסולם. החליטו, עם סיבה קונקרטית, באיזו מ‑8 הרמות הוא באמת פועל היום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named a level (1–8) and one piece of evidence for it (a habit, a file, a workflow).</span><span class="t-he">נקבתם ברמה (<span class="ltr">1–8</span>) ובפיסת ראיה אחת לה (הרגל, קובץ, וורקפלו).</span></li><li><span class="t-en">You can say which of today's topics you expect to move that number.</span><span class="t-he">אתם יכולים לומר אילו מהנושאים של היום צפויים להזיז את המספר הזה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The model isn't linear — a team can be advanced in one repo and basic in another. Don't average across every project you touch; pick one and judge it on its own.</span><span class="t-he">המודל אינו ליניארי — צוות יכול להיות מתקדם בריפו אחד ובסיסי באחר. אל תעשו ממוצע על כל פרויקט שאתם נוגעים בו; בחרו אחד ושפטו אותו לגופו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#5">Agentic Engineering · Maturity model</a> · <a href="../session-1/RavTech-Session1-Foundations.html#6">Course info · Course roadmap</a> · <a href="../session-1/RavTech-Session1-Foundations.html#7">Agenda</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 2 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Claude Code — the tool itself</h3><span class="tmin">~10 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Claude Code — the tool itself</span><span class="t-he">Claude Code — הכלי עצמו</span></h3><span class="tmin"><span class="t-en">~10 min</span><span class="t-he">~10 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Confirm your tool, choose your workflow</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4><span class="t-en">Confirm your tool, choose your workflow</span><span class="t-he">אמתו את הכלי שלכם, בחרו את זרימת העבודה שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Know what the diagnostic you already ran before this lab told you about your setup, and decide deliberately whether you're working CLI-first, through an IDE extension, or both for the rest of the bootcamp.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Without re-running the full diagnostic, recall what the one-word CLI health-check Claude Code ships (auth / MCP / config) reported before this lab — your version, auth status, active model. Then, inside your new Splitter folder, decide whether you'll default to a plain terminal or an IDE extension today.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your Claude Code version and which model is currently active.</li><li>You can say whether you're going CLI-first, IDE-first, or both, and why.</li></ul></div>
-          <details><summary>Hint</summary>The Installation slide names this diagnostic as the thing to "memorize" — it's your first stop whenever something misbehaves later, not just a one-time setup check.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#8">Claude Code · Introduction</a> · <a href="../session-1/RavTech-Session1-Foundations.html#10">Installation</a> · <a href="../session-1/RavTech-Session1-Foundations.html#11">IDE integration</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Know what the diagnostic you already ran before this lab told you about your setup, and decide deliberately whether you're working CLI-first, through an IDE extension, or both for the rest of the bootcamp.</span><span class="t-he">דעו מה האבחון שכבר הרצתם לפני המעבדה הזו סיפר לכם על ההגדרה שלכם, והחליטו במודע אם אתם עובדים CLI-תחילה, דרך תוסף IDE, או שניהם לשאר הבוטקאמפ.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Without re-running the full diagnostic, recall what the one-word CLI health-check Claude Code ships (auth / MCP / config) reported before this lab — your version, auth status, active model. Then, inside your new Splitter folder, decide whether you'll default to a plain terminal or an IDE extension today.</span><span class="t-he">בלי להריץ מחדש את האבחון המלא, היזכרו מה בדיקת התקינות של ה‑CLI (auth / MCP / config) שמגיעה עם Claude Code דיווחה לפני המעבדה הזו — הגרסה שלכם, מצב ה‑auth, המודל הפעיל. אחר כך, בתוך תיקיית ה‑Splitter החדשה שלכם, החליטו אם תעבדו כברירת מחדל בטרמינל רגיל או בתוסף IDE היום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state your Claude Code version and which model is currently active.</span><span class="t-he">אתם יכולים לציין את גרסת ה‑Claude Code שלכם ואיזה מודל פעיל כרגע.</span></li><li><span class="t-en">You can say whether you're going CLI-first, IDE-first, or both, and why.</span><span class="t-he">אתם יכולים לומר אם אתם הולכים על CLI-תחילה, IDE-תחילה, או שניהם, ולמה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The Installation slide names this diagnostic as the thing to "memorize" — it's your first stop whenever something misbehaves later, not just a one-time setup check.</span><span class="t-he">סלייד ההתקנה מציין את האבחון הזה כמשהו "לשנן" — הוא התחנה הראשונה שלכם בכל פעם שמשהו לא מתנהג כשורה בהמשך, לא רק בדיקת הגדרה חד-פעמית.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#8">Claude Code · Introduction</a> · <a href="../session-1/RavTech-Session1-Foundations.html#10">Installation</a> · <a href="../session-1/RavTech-Session1-Foundations.html#11">IDE integration</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Recon the command surface &amp; the config</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4><span class="t-en">Recon the command surface &amp; the config</span><span class="t-he">סיירו במרחב הפקודות ובהגדרות</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Know where Claude Code's behavior is configured versus where its commands live — without memorizing a list.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Find the one slash command that lists every other command and keybinding. Separately: Splitter has no config file of its own yet, so instead locate where <b>your</b> global, all-projects settings live on your own machine, and figure out which of the three scope levels you'll reach for first once Splitter needs its own.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the global settings file's path and which of the three scopes it is.</li><li>You've listed at least 4 slash commands you didn't already know.</li></ul></div>
-          <details><summary>Hint</summary>There are three scope levels for this kind of config: one for you everywhere, one shared with the team, one local-only and never committed.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#12">Claude Code · Slash commands</a> · <a href="../session-1/RavTech-Session1-Foundations.html#13">Configuration (<code>settings.json</code>)</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Know where Claude Code's behavior is configured versus where its commands live — without memorizing a list.</span><span class="t-he">דעו איפה מוגדרת ההתנהגות של Claude Code לעומת איפה חיות הפקודות שלו — בלי לשנן רשימה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Find the one slash command that lists every other command and keybinding. Separately: Splitter has no config file of its own yet, so instead locate where <b>your</b> global, all-projects settings live on your own machine, and figure out which of the three scope levels you'll reach for first once Splitter needs its own.</span><span class="t-he">מצאו את פקודת ה‑slash היחידה שמציגה כל פקודה וקיצור מקלדת אחר. בנפרד: ל‑Splitter אין עדיין קובץ הגדרות משלו, אז במקום זה אתרו איפה חיות ההגדרות הגלובליות <b>שלכם</b>, לכל הפרויקטים, על המחשב שלכם, ובררו לאיזו משלוש רמות התחולה תפנו ראשונה כש‑Splitter יזדקק להגדרות משלו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name the global settings file's path and which of the three scopes it is.</span><span class="t-he">אתם יכולים לנקוב בנתיב קובץ ההגדרות הגלובלי ובאיזו משלוש הרמות הוא.</span></li><li><span class="t-en">You've listed at least 4 slash commands you didn't already know.</span><span class="t-he">רשמתם לפחות 4 פקודות slash שלא הכרתם קודם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">There are three scope levels for this kind of config: one for you everywhere, one shared with the team, one local-only and never committed.</span><span class="t-he">יש שלוש רמות תחולה להגדרות מהסוג הזה: אחת בשבילכם בכל מקום, אחת משותפת עם הצוות, ואחת מקומית-בלבד שאף פעם לא נשמרת ב‑git.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#12">Claude Code · Slash commands</a> · <a href="../session-1/RavTech-Session1-Foundations.html#13">Configuration (<code>settings.json</code>)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Plan before you touch</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4><span class="t-en">Plan before you touch</span><span class="t-he">תכננו לפני שאתם נוגעים</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Feel the difference Plan Mode makes on a change that touches more than one file, using a real feature idea for your own Splitter code.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Find the keyboard shortcut that cycles Claude Code into Plan Mode, then ask Claude to <b>plan</b> — not execute — letting expenses split unevenly (custom per-member shares) instead of always splitting equally, and to find every place in your code that currently assumes an equal split. Read the plan before you approve or reject anything.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The plan lists the files/call sites it found that assume an equal split (balance logic, tests, maybe seed data).</li><li>You can confirm no file was actually written or edited while you were still in plan mode.</li></ul></div>
-          <details><summary>Hint</summary>Check the status bar at the bottom of the screen — it names which permission mode you're currently in, so you can confirm the switch actually happened.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#15">Claude Code · Plan Mode</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Feel the difference Plan Mode makes on a change that touches more than one file, using a real feature idea for your own Splitter code.</span><span class="t-he">הרגישו את ההבדל ש‑Plan Mode יוצר בשינוי שנוגע ביותר מקובץ אחד, באמצעות רעיון פיצ'ר אמיתי לקוד ה‑Splitter שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Find the keyboard shortcut that cycles Claude Code into Plan Mode, then ask Claude to <b>plan</b> — not execute — letting expenses split unevenly (custom per-member shares) instead of always splitting equally, and to find every place in your code that currently assumes an equal split. Read the plan before you approve or reject anything.</span><span class="t-he">מצאו את קיצור המקלדת שמעביר את Claude Code ל‑Plan Mode, ואז בקשו מ‑Claude <b>לתכנן</b> — לא לבצע — שיוצאות יתחלקו בצורה לא-שווה (חלקים מותאמים אישית לכל חבר) במקום להתחלק תמיד באופן שווה, ולמצוא כל מקום בקוד שלכם שכרגע מניח חלוקה שווה. קראו את התוכנית לפני שאתם מאשרים או דוחים משהו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The plan lists the files/call sites it found that assume an equal split (balance logic, tests, maybe seed data).</span><span class="t-he">התוכנית מציגה את הקבצים/מקומות הקריאה שהיא מצאה שמניחים חלוקה שווה (לוגיקת יתרות, טסטים, אולי נתוני seed).</span></li><li><span class="t-en">You can confirm no file was actually written or edited while you were still in plan mode.</span><span class="t-he">אתם יכולים לאשר ששום קובץ לא נכתב או נערך בפועל בזמן שעדיין הייתם ב‑plan mode.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Check the status bar at the bottom of the screen — it names which permission mode you're currently in, so you can confirm the switch actually happened.</span><span class="t-he">בדקו את שורת הסטטוס בתחתית המסך — היא מציינת באיזה permission mode אתם נמצאים כרגע, כך שתוכלו לאשר שהמעבר באמת קרה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#15">Claude Code · Plan Mode</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 3 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Prompt Engineering</h3><span class="tmin">~6 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Prompt Engineering</span><span class="t-he">הנדסת פרומפטים</span></h3><span class="tmin"><span class="t-en">~6 min</span><span class="t-he">~6 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Why prompting is the portable skill</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4><span class="t-en">Why prompting is the portable skill</span><span class="t-he">למה פרומפטינג היא המיומנות הניידת</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand why prompt engineering transfers across tools (Claude Code, the API, chat), and what "context is king" means in practice.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Think of one AI interaction, in any tool, that went badly. Was it a model-capability problem or an input-design problem? Justify your answer.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written down which of the two it was, and named the specific missing ingredient.</li></ul></div>
-          <details><summary>Hint</summary>A well-fed smaller model can beat a poorly-prompted frontier one — if your bad outcome came from a big model, that's a clue it wasn't a capability problem.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#16">Prompt Engineering · The core skill</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand why prompt engineering transfers across tools (Claude Code, the API, chat), and what "context is king" means in practice.</span><span class="t-he">הבינו למה הנדסת פרומפטים עוברת בין כלים (Claude Code, ה‑API, צ'אט), ומה "ההקשר הוא המלך" אומר בפועל.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Think of one AI interaction, in any tool, that went badly. Was it a model-capability problem or an input-design problem? Justify your answer.</span><span class="t-he">חשבו על אינטראקציית AI אחת, בכל כלי, שהלכה רע. האם זו הייתה בעיית יכולת של המודל או בעיית עיצוב קלט? נמקו את התשובה שלכם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've written down which of the two it was, and named the specific missing ingredient.</span><span class="t-he">כתבתם איזו מהשתיים זו הייתה, ונקבתם במרכיב הספציפי שחסר.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A well-fed smaller model can beat a poorly-prompted frontier one — if your bad outcome came from a big model, that's a clue it wasn't a capability problem.</span><span class="t-he">מודל קטן ומוזן היטב יכול לנצח מודל חזית עם פרומפט גרוע — אם התוצאה הגרועה שלכם הגיעה ממודל גדול, זה רמז שלא הייתה זו בעיית יכולת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#16">Prompt Engineering · The core skill</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build a six-layer prompt, then break it</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4><span class="t-en">Build a six-layer prompt, then break it</span><span class="t-he">בנו פרומפט בן שש שכבות, ואז שברו אותו</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Design one real prompt for a Splitter task using all six layers — role, context, task, constraints, format, examples — then deliberately strip most of them and compare what Claude produces.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick a small, real task touching your balance-calculation code or one of your routes in <code>src/splitter/</code>. Write your own full six-layer prompt for it and send it. Then, in a fresh context, send a vague one-line version asking for the same underlying change and compare the two runs.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to at least one concrete difference between the two runs (wrong file touched, wrong output format, an unrequested extra change, etc.).</li><li>You can name which missing layer explains that difference.</li></ul></div>
-          <details><summary>Hint</summary>Both prompts should ask for the same underlying change — only the amount of scaffolding around it should differ.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#17">Prompt Engineering · Anatomy of a prompt</a> · <a href="../session-1/RavTech-Session1-Foundations.html#18">Vague vs. engineered</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Design one real prompt for a Splitter task using all six layers — role, context, task, constraints, format, examples — then deliberately strip most of them and compare what Claude produces.</span><span class="t-he">עצבו פרומפט אמיתי אחד למשימת Splitter תוך שימוש בכל שש השכבות — תפקיד, הקשר, משימה, אילוצים, פורמט, דוגמאות — ואז הסירו במכוון את רובן והשוו מה Claude מייצר.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick a small, real task touching your balance-calculation code or one of your routes in <code>src/splitter/</code>. Write your own full six-layer prompt for it and send it. Then, in a fresh context, send a vague one-line version asking for the same underlying change and compare the two runs.</span><span class="t-he">בחרו משימה קטנה ואמיתית שנוגעת בקוד חישוב היתרות שלכם או באחד ה‑routes שלכם ב‑<code>src/splitter/</code>. כתבו פרומפט מלא בן שש שכבות משלכם עבורה ושלחו אותו. אחר כך, בהקשר חדש, שלחו גרסה מעורפלת בשורה אחת שמבקשת את אותו שינוי בסיסי והשוו בין שתי הריצות.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can point to at least one concrete difference between the two runs (wrong file touched, wrong output format, an unrequested extra change, etc.).</span><span class="t-he">אתם יכולים להצביע על לפחות הבדל קונקרטי אחד בין שתי הריצות (קובץ לא נכון נגע, פורמט פלט לא נכון, שינוי נוסף שלא התבקש, וכו').</span></li><li><span class="t-en">You can name which missing layer explains that difference.</span><span class="t-he">אתם יכולים לנקוב באיזו שכבה חסרה מסבירה את ההבדל הזה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Both prompts should ask for the same underlying change — only the amount of scaffolding around it should differ.</span><span class="t-he">שני הפרומפטים צריכים לבקש את אותו שינוי בסיסי — רק כמות הפיגומים סביבו צריכה להיות שונה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#17">Prompt Engineering · Anatomy of a prompt</a> · <a href="../session-1/RavTech-Session1-Foundations.html#18">Vague vs. engineered</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 4 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Prompting Best Practices</h3><span class="tmin">~6 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Prompting Best Practices</span><span class="t-he">שיטות פרומפט מומלצות</span></h3><span class="tmin"><span class="t-en">~6 min</span><span class="t-he">~6 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>Apply two techniques you don't already use</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4><span class="t-en">Apply two techniques you don't already use</span><span class="t-he">יישמו שתי טכניקות שאתם עוד לא משתמשים בהן</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Put two of the seven prompting techniques to work on a real Splitter task, plus one Claude-Code-specific tip.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the seven techniques (specificity, multishot examples, giving a role, XML structure, letting it think, chaining prompts, data-first) pick the two that feel least natural to you, and design a prompt around each for something in Splitter. Separately, apply one Claude Code tip (being directive, referencing files by path, pointing at an example, planning first, or clearing between tasks).</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the two techniques and the one tip you used.</li><li>You can describe in one sentence what changed in the output because of them.</li></ul></div>
-          <details><summary>Hint</summary>The data-first technique is specifically about ordering — long input before the question, not the other way around.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#19">Prompting Best Practices · Seven techniques</a> · <a href="../session-1/RavTech-Session1-Foundations.html#20">Claude Code tips</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Put two of the seven prompting techniques to work on a real Splitter task, plus one Claude-Code-specific tip.</span><span class="t-he">הפעילו שתיים משבע טכניקות הפרומפטינג על משימת Splitter אמיתית, בתוספת טיפ אחד ספציפי ל‑Claude Code.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">From the seven techniques (specificity, multishot examples, giving a role, XML structure, letting it think, chaining prompts, data-first) pick the two that feel least natural to you, and design a prompt around each for something in Splitter. Separately, apply one Claude Code tip (being directive, referencing files by path, pointing at an example, planning first, or clearing between tasks).</span><span class="t-he">מתוך שבע הטכניקות (ספציפיות, דוגמאות multishot, מתן תפקיד, מבנה XML, לתת לו לחשוב, שרשור פרומפטים, מידע-ראשון) בחרו את השתיים שמרגישות לכם הכי פחות טבעיות, ועצבו פרומפט סביב כל אחת עבור משהו ב‑Splitter. בנפרד, יישמו טיפ אחד של Claude Code (להיות ישירים, להפנות לקבצים בנתיב, להצביע על דוגמה, לתכנן קודם, או לנקות בין משימות).</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name the two techniques and the one tip you used.</span><span class="t-he">אתם יכולים לנקוב בשתי הטכניקות ובטיפ האחד שהשתמשתם בו.</span></li><li><span class="t-en">You can describe in one sentence what changed in the output because of them.</span><span class="t-he">אתם יכולים לתאר במשפט אחד מה השתנה בפלט בגללן.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The data-first technique is specifically about ordering — long input before the question, not the other way around.</span><span class="t-he">טכניקת המידע-ראשון עוסקת ספציפית בסדר — קלט ארוך לפני השאלה, לא ההפך.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#19">Prompting Best Practices · Seven techniques</a> · <a href="../session-1/RavTech-Session1-Foundations.html#20">Claude Code tips</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Spot your own anti-pattern</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4><span class="t-en">Spot your own anti-pattern</span><span class="t-he">אתרו את האנטי-פטרן שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Recognize which prompting anti-pattern you personally fall into most often.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's five anti-patterns, pick the one you catch yourself doing most, in any AI tool — not just Splitter — and write the "better" version you'd use instead, for a real example from your own work.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named the anti-pattern and written its corrected form for a real example.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#21">Prompting Best Practices · Anti-patterns</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Recognize which prompting anti-pattern you personally fall into most often.</span><span class="t-he">זהו לאיזה אנטי-פטרן פרומפטינג אתם אישית נופלים הכי הרבה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">From the deck's five anti-patterns, pick the one you catch yourself doing most, in any AI tool — not just Splitter — and write the "better" version you'd use instead, for a real example from your own work.</span><span class="t-he">מתוך חמשת האנטי-פטרנים של המצגת, בחרו את זה שאתם תופסים את עצמכם עושים הכי הרבה, בכל כלי AI — לא רק Splitter — וכתבו את הגרסה ה"עדיפה" שהייתם משתמשים בה במקום, עבור דוגמה אמיתית מהעבודה שלכם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named the anti-pattern and written its corrected form for a real example.</span><span class="t-he">נקבתם באנטי-פטרן וכתבתם את הצורה המתוקנת שלו עבור דוגמה אמיתית.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#21">Prompting Best Practices · Anti-patterns</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 5 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Context Ceiling</h3><span class="tmin">~4 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Context Ceiling</span><span class="t-he">תקרת ההקשר</span></h3><span class="tmin"><span class="t-en">~4 min</span><span class="t-he">~4 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Find the ceiling before it finds you</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4><span class="t-en">Find the ceiling before it finds you</span><span class="t-he">מצאו את התקרה לפני שהיא מוצאת אתכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand why the context window's finiteness — not a bug in the agent — produces confident-but-wrong answers, using the deck's caller-counting story as the model, applied to your own code.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>In your Splitter repo, find the function that computes per-member balances (or the equal-split logic behind it) and count its real callers yourself, by reading — not by trusting a single search pass. Then imagine Splitter were 100x the size, spread across many more files: write 2–3 sentences on why the same search could miss callers there, and what "confidently wrong" would look like in that scenario.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written the actual caller count you found in your own repo.</li><li>You've written what would change your confidence in that count on a much larger codebase.</li></ul></div>
-          <details><summary>Hint</summary>Your repo is small enough that Claude really can see all of it right now — that's the deliberate contrast with the deck's cautionary story about a much bigger codebase, not a contradiction of it.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#22">Context Ceiling · The core problem</a> · <a href="../session-1/RavTech-Session1-Foundations.html#23">Worked example</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand why the context window's finiteness — not a bug in the agent — produces confident-but-wrong answers, using the deck's caller-counting story as the model, applied to your own code.</span><span class="t-he">הבינו למה סופיות חלון ההקשר — לא באג באג'נט — מייצרת תשובות בטוחות-אך-שגויות, תוך שימוש בסיפור ספירת הקוראים של המצגת כמודל, ביישום על הקוד שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">In your Splitter repo, find the function that computes per-member balances (or the equal-split logic behind it) and count its real callers yourself, by reading — not by trusting a single search pass. Then imagine Splitter were 100x the size, spread across many more files: write 2–3 sentences on why the same search could miss callers there, and what "confidently wrong" would look like in that scenario.</span><span class="t-he">בריפו של Splitter שלכם, מצאו את הפונקציה שמחשבת יתרות לכל חבר (או את לוגיקת החלוקה השווה מאחוריה) וספרו את הקוראים האמיתיים שלה בעצמכם, על ידי קריאה — לא על ידי הסתמכות על מעבר חיפוש בודד. אחר כך דמיינו ש‑Splitter היה גדול פי 100, פרוש על הרבה יותר קבצים: כתבו <span class="ltr">2–3</span> משפטים על למה אותו חיפוש היה עלול לפספס קוראים שם, ואיך "בטוח אך שגוי" היה נראה בתרחיש הזה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've written the actual caller count you found in your own repo.</span><span class="t-he">כתבתם את מספר הקוראים בפועל שמצאתם בריפו שלכם.</span></li><li><span class="t-en">You've written what would change your confidence in that count on a much larger codebase.</span><span class="t-he">כתבתם מה היה משנה את הביטחון שלכם במספר הזה על codebase הרבה יותר גדול.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Your repo is small enough that Claude really can see all of it right now — that's the deliberate contrast with the deck's cautionary story about a much bigger codebase, not a contradiction of it.</span><span class="t-he">הריפו שלכם קטן מספיק כך ש‑Claude באמת יכול לראות את כולו כרגע — זה הניגוד המכוון לסיפור האזהרה של המצגת על codebase הרבה יותר גדול, לא סתירה שלו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#22">Context Ceiling · The core problem</a> · <a href="../session-1/RavTech-Session1-Foundations.html#23">Worked example</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 6 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Context Engineering</h3><span class="tmin">~16 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Context Engineering</span><span class="t-he">הנדסת הקשר</span></h3><span class="tmin"><span class="t-en">~16 min</span><span class="t-he">~16 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read your own window</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4><span class="t-en">Read your own window</span><span class="t-he">קראו את החלון שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See exactly what's filling your context window right now, and confirm that window size is a model property, not a caching feature.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/context</code> now, then again after you've done a couple more tasks today, and compare the two readouts.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name at least 4 of the category labels it shows.</li><li>You can state whether you're on the ~200K or ~1M window model.</li><li>You can say which category grew between your two readouts.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#24">Context Engineering · The principle</a> · <a href="../session-1/RavTech-Session1-Foundations.html#25">See it (<code>/context</code>)</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See exactly what's filling your context window right now, and confirm that window size is a model property, not a caching feature.</span><span class="t-he">ראו בדיוק מה ממלא את חלון ההקשר שלכם כרגע, ואמתו שגודל החלון הוא תכונה של המודל, לא תכונת caching.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Run <code>/context</code> now, then again after you've done a couple more tasks today, and compare the two readouts.</span><span class="t-he">הריצו <code>/context</code> עכשיו, ואז שוב אחרי שביצעתם עוד כמה משימות היום, והשוו בין שתי הקריאות.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name at least 4 of the category labels it shows.</span><span class="t-he">אתם יכולים לנקוב בלפחות 4 מתוויות הקטגוריה שהוא מציג.</span></li><li><span class="t-en">You can state whether you're on the ~200K or ~1M window model.</span><span class="t-he">אתם יכולים לציין אם אתם על מודל עם חלון של <span class="ltr">~200K</span> או <span class="ltr">~1M</span>.</span></li><li><span class="t-en">You can say which category grew between your two readouts.</span><span class="t-he">אתם יכולים לומר איזו קטגוריה גדלה בין שתי הקריאות שלכם.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#24">Context Engineering · The principle</a> · <a href="../session-1/RavTech-Session1-Foundations.html#25">See it (<code>/context</code>)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Write your first constitution</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4><span class="t-en">Write your first constitution</span><span class="t-he">כתבו את החוקה הראשונה שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Create Splitter's first <code>CLAUDE.md</code> using Claude Code's own bootstrapping command, and know the difference between this project-level file and your global, all-projects preferences.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Splitter has no <code>CLAUDE.md</code> yet — that was deliberate. Run the command that generates a starter one by scanning your codebase, review what it produced, then reorder or edit it so the section you judge most important — the one where a missed rule would cost the most, using the idea of which tokens the model weighs most heavily — comes first. Separately, on your own machine, locate where your global, all-projects preferences would live instead.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the command you used, and the first section of your edited <code>CLAUDE.md</code> with one sentence on why it leads.</li><li>You've located the global equivalent path on your own machine.</li></ul></div>
-          <details><summary>Hint</summary>The command that bootstraps a <code>CLAUDE.md</code> by reading your repository is a single slash command — you're not writing it from a blank file.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#26">Context Engineering · Where context lives</a> · <a href="../session-1/RavTech-Session1-Foundations.html#28"><code>CLAUDE.md</code> (the constitution)</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Create Splitter's first <code>CLAUDE.md</code> using Claude Code's own bootstrapping command, and know the difference between this project-level file and your global, all-projects preferences.</span><span class="t-he">צרו את ה‑<code>CLAUDE.md</code> הראשון של Splitter באמצעות פקודת ה‑bootstrapping של Claude Code עצמו, ודעו את ההבדל בין הקובץ הזה ברמת הפרויקט לבין ההעדפות הגלובליות שלכם, לכל הפרויקטים.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Splitter has no <code>CLAUDE.md</code> yet — that was deliberate. Run the command that generates a starter one by scanning your codebase, review what it produced, then reorder or edit it so the section you judge most important — the one where a missed rule would cost the most, using the idea of which tokens the model weighs most heavily — comes first. Separately, on your own machine, locate where your global, all-projects preferences would live instead.</span><span class="t-he">ל‑Splitter אין עדיין <code>CLAUDE.md</code> — זה היה מכוון. הריצו את הפקודה שמייצרת אחד ראשוני על ידי סריקת ה‑codebase שלכם, סקרו מה היא הפיקה, ואז סדרו מחדש או ערכו כך שהסקציה שאתם שופטים כחשובה ביותר — זו שבה חוק שהוחמץ יעלה הכי הרבה, תוך שימוש ברעיון של אילו טוקנים המודל שוקל הכי הרבה — תגיע ראשונה. בנפרד, על המחשב שלכם, אתרו איפה ההעדפות הגלובליות שלכם, לכל הפרויקטים, היו חיות במקום.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name the command you used, and the first section of your edited <code>CLAUDE.md</code> with one sentence on why it leads.</span><span class="t-he">אתם יכולים לנקוב בפקודה שהשתמשתם בה, ובסקציה הראשונה של ה‑<code>CLAUDE.md</code> הערוך שלכם עם משפט אחד על למה היא מובילה.</span></li><li><span class="t-en">You've located the global equivalent path on your own machine.</span><span class="t-he">אתרתם את הנתיב המקביל הגלובלי על המחשב שלכם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The command that bootstraps a <code>CLAUDE.md</code> by reading your repository is a single slash command — you're not writing it from a blank file.</span><span class="t-he">הפקודה שמבצעת bootstrapping ל‑<code>CLAUDE.md</code> על ידי קריאת הריפו שלכם היא פקודת slash יחידה — אתם לא כותבים אותו מקובץ ריק.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#26">Context Engineering · Where context lives</a> · <a href="../session-1/RavTech-Session1-Foundations.html#28"><code>CLAUDE.md</code> (the constitution)</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Add a path-scoped rule, then trace the layers</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4><span class="t-en">Add a path-scoped rule, then trace the layers</span><span class="t-he">הוסיפו חוק path-scoped, ואז עקבו אחרי השכבות</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See the memory hierarchy stack in practice by adding to it yourself, and understand rule scoping and auto-memory rather than just reading about them.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/memory</code> and confirm it shows the <code>CLAUDE.md</code> you just wrote. Then write one new rule file under <code>.claude/rules/</code>, scoped only to <code>src/splitter/</code> — something concrete about money, e.g. always use integer cents rather than float for amounts — and check its frontmatter to see which key turns it from always-on into path-scoped. Finally, do something during this lab worth remembering across sessions (a decision, a correction) and check afterward whether it shows up as an auto-generated memory.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state which frontmatter key makes your new rule path-scoped instead of always-on, and confirm <code>/memory</code> shows both files.</li><li>You can say whether anything appeared as an auto-memory, and if so, what triggered it.</li></ul></div>
-          <details><summary>Hint</summary>The frontmatter key that turns a rule from always-on into path-scoped is a list of glob patterns — match yours to your <code>src/splitter/</code> package.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#27">Context Engineering · When context loads</a> · <a href="../session-1/RavTech-Session1-Foundations.html#29">Rules (scope)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#30">Memory hierarchy</a> · <a href="../session-1/RavTech-Session1-Foundations.html#31">Auto-memory</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See the memory hierarchy stack in practice by adding to it yourself, and understand rule scoping and auto-memory rather than just reading about them.</span><span class="t-he">ראו את מחסנית היררכיית הזיכרון בפועל על ידי הוספה אליה בעצמכם, והבינו תחולת חוקים ו‑auto-memory במקום רק לקרוא עליהם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Run <code>/memory</code> and confirm it shows the <code>CLAUDE.md</code> you just wrote. Then write one new rule file under <code>.claude/rules/</code>, scoped only to <code>src/splitter/</code> — something concrete about money, e.g. always use integer cents rather than float for amounts — and check its frontmatter to see which key turns it from always-on into path-scoped. Finally, do something during this lab worth remembering across sessions (a decision, a correction) and check afterward whether it shows up as an auto-generated memory.</span><span class="t-he">הריצו <code>/memory</code> ואמתו שהוא מציג את ה‑<code>CLAUDE.md</code> שזה עתה כתבתם. אחר כך כתבו קובץ חוק חדש אחד תחת <code>.claude/rules/</code>, בתחולה רק על <code>src/splitter/</code> — משהו קונקרטי על כסף, למשל תמיד להשתמש באגורות שלמות (integer) ולא ב‑float לסכומים — ובדקו את ה‑frontmatter שלו כדי לראות איזה מפתח הופך אותו מ‑always-on ל‑path-scoped. לבסוף, עשו משהו במהלך המעבדה הזו ששווה לזכור בין סשנים (החלטה, תיקון) ובדקו אחר כך אם הוא מופיע כזיכרון שנוצר אוטומטית.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state which frontmatter key makes your new rule path-scoped instead of always-on, and confirm <code>/memory</code> shows both files.</span><span class="t-he">אתם יכולים לציין איזה מפתח frontmatter הופך את החוק החדש שלכם ל‑path-scoped במקום always-on, ולאשר ש‑<code>/memory</code> מציג את שני הקבצים.</span></li><li><span class="t-en">You can say whether anything appeared as an auto-memory, and if so, what triggered it.</span><span class="t-he">אתם יכולים לומר אם משהו הופיע כ‑auto-memory, ואם כן, מה הפעיל אותו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The frontmatter key that turns a rule from always-on into path-scoped is a list of glob patterns — match yours to your <code>src/splitter/</code> package.</span><span class="t-he">מפתח ה‑frontmatter שהופך חוק מ‑always-on ל‑path-scoped הוא רשימה של תבניות glob — התאימו את שלכם לחבילת <code>src/splitter/</code> שלכם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#27">Context Engineering · When context loads</a> · <a href="../session-1/RavTech-Session1-Foundations.html#29">Rules (scope)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#30">Memory hierarchy</a> · <a href="../session-1/RavTech-Session1-Foundations.html#31">Auto-memory</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.4</span><h4>Build your own lazy-loaded extras</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.4</span><h4><span class="t-en">Build your own lazy-loaded extras</span><span class="t-he">בנו את התוספות הנטענות-בעצלתיים שלכם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand that skills, MCP servers, and custom agents cost almost nothing until invoked — by creating your first project skill and your first custom agent for Splitter, from nothing.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Splitter has zero of these today — confirm that with <code>/mcp</code> before adding anything (it should report no servers configured). Then create one project skill under <code>.claude/skills/</code> that does something useful for Splitter (e.g. audits your seed data's balances for consistency), and create one read-only custom agent scoped to your money-handling code (balance and settlement logic). Dispatch the agent once and see what comes back to your main session versus what stayed inside its own window.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li><code>/mcp</code> confirmed zero servers before you started — nothing costs context until it's added.</li><li>You can name the skill and the agent you just created, and describe what changed in your main context after the agent finished — a short summary, not its full reading.</li></ul></div>
-          <details><summary>Hint</summary>A skill needs a name and description Claude can match against a future request; a custom agent needs a scoped system prompt and usually a restricted toolset — same shapes as any Claude Code skill/agent, just pointed at Splitter's money code.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#32">Context Engineering · Skills</a> · <a href="../session-1/RavTech-Session1-Foundations.html#33">MCP</a> · <a href="../session-1/RavTech-Session1-Foundations.html#34">Subagents</a> · <a href="../session-1/RavTech-Session1-Foundations.html#35">Custom agents</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand that skills, MCP servers, and custom agents cost almost nothing until invoked — by creating your first project skill and your first custom agent for Splitter, from nothing.</span><span class="t-he">הבינו שסקילים, שרתי MCP, ואג'נטים מותאמים עולים כמעט כלום עד שמפעילים אותם — על ידי יצירת ה‑skill הראשון שלכם לפרויקט וה‑custom agent הראשון שלכם עבור Splitter, מאפס.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Splitter has zero of these today — confirm that with <code>/mcp</code> before adding anything (it should report no servers configured). Then create one project skill under <code>.claude/skills/</code> that does something useful for Splitter (e.g. audits your seed data's balances for consistency), and create one read-only custom agent scoped to your money-handling code (balance and settlement logic). Dispatch the agent once and see what comes back to your main session versus what stayed inside its own window.</span><span class="t-he">ל‑Splitter אין היום אף אחד מאלה — אמתו זאת עם <code>/mcp</code> לפני שאתם מוסיפים משהו (הוא אמור לדווח שאין שרתים מוגדרים). אחר כך צרו skill אחד לפרויקט תחת <code>.claude/skills/</code> שעושה משהו שימושי ל‑Splitter (למשל בודק את יתרות נתוני ה‑seed שלכם לעקביות), וצרו custom agent אחד קריאה-בלבד בתחולה על קוד טיפול-הכסף שלכם (לוגיקת יתרות והסדרות). שגרו את האג'נט פעם אחת וראו מה חוזר לסשן הראשי שלכם לעומת מה שנשאר בתוך החלון שלו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en"><code>/mcp</code> confirmed zero servers before you started — nothing costs context until it's added.</span><span class="t-he"><code>/mcp</code> אישר אפס שרתים לפני שהתחלתם — שום דבר לא עולה הקשר עד שהוא נוסף.</span></li><li><span class="t-en">You can name the skill and the agent you just created, and describe what changed in your main context after the agent finished — a short summary, not its full reading.</span><span class="t-he">אתם יכולים לנקוב ב‑skill וב‑agent שזה עתה יצרתם, ולתאר מה השתנה בהקשר הראשי שלכם אחרי שהאג'נט סיים — סיכום קצר, לא הקריאה המלאה שלו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A skill needs a name and description Claude can match against a future request; a custom agent needs a scoped system prompt and usually a restricted toolset — same shapes as any Claude Code skill/agent, just pointed at Splitter's money code.</span><span class="t-he">ל‑skill דרושים שם ותיאור ש‑Claude יכול להתאים לבקשה עתידית; ל‑custom agent דרוש system prompt בתחולה מוגדרת ובדרך כלל ערכת כלים מוגבלת — אותן צורות כמו כל skill/agent של Claude Code, רק מכוונים לקוד הכסף של Splitter.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#32">Context Engineering · Skills</a> · <a href="../session-1/RavTech-Session1-Foundations.html#33">MCP</a> · <a href="../session-1/RavTech-Session1-Foundations.html#34">Subagents</a> · <a href="../session-1/RavTech-Session1-Foundations.html#35">Custom agents</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.5</span><h4>Compact vs. clear</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.5</span><h4><span class="t-en">Compact vs. clear</span><span class="t-he">Compact מול Clear</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Feel the difference between compressing history and wiping it clean.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>After you've done a few of today's tasks, run <code>/compact</code> and watch what happens to the token count and to earlier context. Then, on your next unrelated task, use <code>/clear</code> instead and compare what survives each.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state which of the two keeps a summary of what happened and which wipes it entirely.</li><li>You can report roughly how much the token count dropped after compacting.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#36"><code>/compact</code></a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Feel the difference between compressing history and wiping it clean.</span><span class="t-he">הרגישו את ההבדל בין דחיסת ההיסטוריה לבין מחיקתה לגמרי.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">After you've done a few of today's tasks, run <code>/compact</code> and watch what happens to the token count and to earlier context. Then, on your next unrelated task, use <code>/clear</code> instead and compare what survives each.</span><span class="t-he">אחרי שביצעתם כמה מהמשימות של היום, הריצו <code>/compact</code> וצפו מה קורה למספר הטוקנים ולהקשר הקודם. אחר כך, במשימה הבאה והלא-קשורה שלכם, השתמשו ב‑<code>/clear</code> במקום והשוו מה שורד בכל אחד.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state which of the two keeps a summary of what happened and which wipes it entirely.</span><span class="t-he">אתם יכולים לציין איזו מהשתיים שומרת סיכום של מה שקרה ואיזו מוחקת אותו לגמרי.</span></li><li><span class="t-en">You can report roughly how much the token count dropped after compacting.</span><span class="t-he">אתם יכולים לדווח בערך כמה מספר הטוקנים ירד אחרי ה‑compacting.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#36"><code>/compact</code></a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.6</span><h4>Would this rule survive the three tests?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.6</span><h4><span class="t-en">Would this rule survive the three tests?</span><span class="t-he">האם החוק הזה היה שורד את שלושת המבחנים?</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Practice judging whether a context-engineering artifact — a rule, a CLAUDE.md line — is well-written.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Take the money/rounding rule you wrote in 6.3 and check it against the three tests: does it name a specific library/type, does it show a good/bad example, does it prevent a real mistake. Fix it if it falls short. Then write one more rule, for any project, that would fail at least one test on purpose — and fix that one too.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed your own rule passes all three tests, fixing it if it didn't.</li><li>You've written a before/after pair for a second rule that goes from failing to passing.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#37">Context Engineering · Anti-patterns &amp; tests</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Practice judging whether a context-engineering artifact — a rule, a CLAUDE.md line — is well-written.</span><span class="t-he">תרגלו לשפוט אם ארטיפקט הנדסת-הקשר — חוק, שורה ב‑CLAUDE.md — כתוב היטב.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Take the money/rounding rule you wrote in 6.3 and check it against the three tests: does it name a specific library/type, does it show a good/bad example, does it prevent a real mistake. Fix it if it falls short. Then write one more rule, for any project, that would fail at least one test on purpose — and fix that one too.</span><span class="t-he">קחו את חוק הכסף/העיגול שכתבתם ב‑6.3 ובדקו אותו מול שלושת המבחנים: האם הוא נוקב בספרייה/טיפוס ספציפיים, האם הוא מראה דוגמה טובה/רעה, האם הוא מונע טעות אמיתית. תקנו אותו אם הוא נופל. אחר כך כתבו עוד חוק אחד, לכל פרויקט, שיכשל בכוונה בלפחות מבחן אחד — ותקנו גם אותו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've confirmed your own rule passes all three tests, fixing it if it didn't.</span><span class="t-he">אישרתם שהחוק שלכם עובר את כל שלושת המבחנים, ותיקנתם אותו אם לא.</span></li><li><span class="t-en">You've written a before/after pair for a second rule that goes from failing to passing.</span><span class="t-he">כתבתם זוג לפני/אחרי לחוק שני שעובר מכישלון להצלחה.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#37">Context Engineering · Anti-patterns &amp; tests</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.7</span><h4>Your six-lever checklist</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">6.7</span><h4><span class="t-en">Your six-lever checklist</span><span class="t-he">רשימת שש המנופים שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Walk away with a repeatable checklist for keeping a context window lean, and see how it connects to next session's compounding-engineering theme.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Of the six levers for managing context — the monitoring commands and the authoring habits — pick the one you're least likely to remember to use, and write down a concrete trigger: a moment in your own workflow when you'll deliberately reach for it.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named the lever and its trigger.</li><li>You can state, in one sentence, how today's habit of writing a rule after a mistake turns into Session 2's "rules compound" idea.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#38">Context Engineering · What to add &amp; cut</a> · <a href="../session-1/RavTech-Session1-Foundations.html#39">Rules compound (→ S2)</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Walk away with a repeatable checklist for keeping a context window lean, and see how it connects to next session's compounding-engineering theme.</span><span class="t-he">צאו עם רשימת תיוג שאפשר לחזור עליה כדי לשמור על חלון הקשר רזה, וראו איך היא מתחברת לנושא ההנדסה המצטברת של המפגש הבא.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Of the six levers for managing context — the monitoring commands and the authoring habits — pick the one you're least likely to remember to use, and write down a concrete trigger: a moment in your own workflow when you'll deliberately reach for it.</span><span class="t-he">מתוך שישה המנופים לניהול הקשר — פקודות המעקב והרגלי הכתיבה — בחרו את זה שהכי פחות סביר שתזכרו להשתמש בו, וכתבו טריגר קונקרטי: רגע בזרימת העבודה שלכם שבו תפנו אליו במכוון.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named the lever and its trigger.</span><span class="t-he">נקבתם במנוף ובטריגר שלו.</span></li><li><span class="t-en">You can state, in one sentence, how today's habit of writing a rule after a mistake turns into Session 2's "rules compound" idea.</span><span class="t-he">אתם יכולים לציין, במשפט אחד, איך ההרגל של היום לכתוב חוק אחרי טעות הופך לרעיון "החוקים מצטברים" של מפגש 2.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#38">Context Engineering · What to add &amp; cut</a> · <a href="../session-1/RavTech-Session1-Foundations.html#39">Rules compound (→ S2)</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 7 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Graphify</h3><span class="tmin">~4 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3>Graphify</h3><span class="tmin"><span class="t-en">~4 min</span><span class="t-he">~4 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Build and query a structural graph of this repo</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4><span class="t-en">Build and query a structural graph of this repo</span><span class="t-he">בנו ושאלו גרף מבני של הריפו הזה</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Install Graphify, build a real dependency graph for Splitter's source code, and ask it the same "who calls this?" question you traced by hand earlier.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Install the Graphify CLI (the package name isn't quite what you'd guess) and point it at just your Splitter repo's <code>src/</code> folder. Open what it produces, then ask it who calls the balance function you traced in the Context Ceiling task and compare the answer to your hand-count.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The graph's answer matches (or corrects) your earlier hand-count.</li><li>You can name one thing the tool flags as a "god node" in this codebase.</li></ul></div>
-          <details><summary>Hint</summary>This is a Python tool, not an npm one — the package name has an extra letter you might not expect.</details>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#41">Graphify · How it works</a> · <a href="../session-1/RavTech-Session1-Foundations.html#42">Install &amp; use</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Install Graphify, build a real dependency graph for Splitter's source code, and ask it the same "who calls this?" question you traced by hand earlier.</span><span class="t-he">התקינו את Graphify, בנו גרף תלויות אמיתי לקוד המקור של Splitter, ושאלו אותו את אותה שאלת "מי קורא לזה?" שעקבתם אחריה ביד קודם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Install the Graphify CLI (the package name isn't quite what you'd guess) and point it at just your Splitter repo's <code>src/</code> folder. Open what it produces, then ask it who calls the balance function you traced in the Context Ceiling task and compare the answer to your hand-count.</span><span class="t-he">התקינו את ה‑CLI של Graphify (שם החבילה לא בדיוק מה שהייתם מנחשים) והפנו אותו רק לתיקיית ה‑<code>src/</code> של ריפו ה‑Splitter שלכם. פתחו את מה שהוא מייצר, ואז שאלו אותו מי קורא לפונקציית היתרות שעקבתם אחריה במשימת תקרת ההקשר והשוו את התשובה לספירה שלכם ביד.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The graph's answer matches (or corrects) your earlier hand-count.</span><span class="t-he">התשובה של הגרף תואמת (או מתקנת) את הספירה שלכם ביד קודם.</span></li><li><span class="t-en">You can name one thing the tool flags as a "god node" in this codebase.</span><span class="t-he">אתם יכולים לנקוב בדבר אחד שהכלי מסמן כ‑"god node" ב‑codebase הזה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">This is a Python tool, not an npm one — the package name has an extra letter you might not expect.</span><span class="t-he">זה כלי Python, לא כלי npm — לשם החבילה יש אות נוספת שאולי לא תצפו לה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#41">Graphify · How it works</a> · <a href="../session-1/RavTech-Session1-Foundations.html#42">Install &amp; use</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4>Where would grep actually fail?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4><span class="t-en">Where would grep actually fail?</span><span class="t-he">איפה grep באמת היה נכשל?</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand why this repo is deliberately too small to demonstrate grep's real breakdown, and know the threshold where Graphify starts paying for itself.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>This repo is small enough that both a text search and Claude can see all of it. Name a codebase you've worked in, or can plausibly imagine, that's large or coupled enough that a plain text search would genuinely miss the structure — and say why.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a real or plausible codebase and the specific property (size, coupling, refactor frequency) that would make Graphify worth the setup cost there.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#40">Graphify · The problem (beyond grep)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#43">When it pays off</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand why this repo is deliberately too small to demonstrate grep's real breakdown, and know the threshold where Graphify starts paying for itself.</span><span class="t-he">הבינו למה הריפו הזה קטן במכוון מכדי להדגים את ההתמוטטות האמיתית של grep, ודעו את הסף שבו Graphify מתחיל להשתלם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">This repo is small enough that both a text search and Claude can see all of it. Name a codebase you've worked in, or can plausibly imagine, that's large or coupled enough that a plain text search would genuinely miss the structure — and say why.</span><span class="t-he">הריפו הזה קטן מספיק כך שגם חיפוש טקסט וגם Claude יכולים לראות את כולו. נקבו ב‑codebase שעבדתם בו, או שאתם יכולים לדמיין בסבירות, שגדול או מצומד מספיק כך שחיפוש טקסט פשוט היה באמת מפספס את המבנה — ואמרו למה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named a real or plausible codebase and the specific property (size, coupling, refactor frequency) that would make Graphify worth the setup cost there.</span><span class="t-he">נקבתם ב‑codebase אמיתי או סביר ובתכונה הספציפית (גודל, צימוד, תדירות refactor) שהיו הופכים את Graphify לשווה את עלות ההגדרה שם.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#40">Graphify · The problem (beyond grep)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#43">When it pays off</a></div>
         </div>
       </div>
     </div>
 
     <!-- TOPIC 8 -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~1 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Wrap-up</span><span class="t-he">סיכום</span></h3><span class="tmin"><span class="t-en">~1 min</span><span class="t-he">~1 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">8.1</span><h4>Retro: what will you actually change Monday morning?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">8.1</span><h4><span class="t-en">Retro: what will you actually change Monday morning?</span><span class="t-he">רטרו: מה תשנו בפועל ביום שני בבוקר?</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Consolidate today into one concrete habit change, not a list of everything you saw.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Of everything covered today — the agent loop, prompting, Plan Mode, context engineering, Graphify — pick the single habit you're most likely to actually adopt this week, and say why.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named one habit and one trigger for using it, out loud or in writing.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#44">Wrap-up · Key takeaways</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Consolidate today into one concrete habit change, not a list of everything you saw.</span><span class="t-he">רכזו את היום לשינוי הרגל קונקרטי אחד, לא לרשימה של כל מה שראיתם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Of everything covered today — the agent loop, prompting, Plan Mode, context engineering, Graphify — pick the single habit you're most likely to actually adopt this week, and say why.</span><span class="t-he">מתוך כל מה שכוסה היום — הלולאה האג'נטית, פרומפטינג, Plan Mode, הנדסת הקשר, Graphify — בחרו את ההרגל היחיד שהכי סביר שתאמצו בפועל השבוע, ואמרו למה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named one habit and one trigger for using it, out loud or in writing.</span><span class="t-he">נקבתם בהרגל אחד ובטריגר אחד לשימוש בו, בקול או בכתב.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#44">Wrap-up · Key takeaways</a></div>
         </div>
       </div>
     </div>
 
     <!-- STRETCH -->
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Stretch (fast finishers)</h3><span class="tmin">doesn't count toward the 60 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Stretch (fast finishers)</span><span class="t-he">העמקה (למסיימים מהר)</span></h3><span class="tmin"><span class="t-en">doesn't count toward the 60 min</span><span class="t-he">לא נספר בתוך 60 הדקות</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">S.1</span><h4>Take the deck's homework further</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">S.1</span><h4><span class="t-en">Take the deck's homework further</span><span class="t-he">קחו את שיעורי הבית של המצגת הלאה</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Extend today's work into the take-home assignment the deck sets up for Session 2.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick 2–3 items from the deck's homework list — rewriting a prompt with all six layers, keeping three <code>CLAUDE.md</code> levels at once, writing your own reusable skill, etc. — and do them on a real project of your own, at work or elsewhere, not Splitter.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have artifacts (files, diffs, a one-page summary) you could bring to Session 2.</li></ul></div>
-          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#45">Wrap-up · Homework</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Extend today's work into the take-home assignment the deck sets up for Session 2.</span><span class="t-he">הרחיבו את העבודה של היום למטלת הבית שהמצגת מכינה למפגש 2.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick 2–3 items from the deck's homework list — rewriting a prompt with all six layers, keeping three <code>CLAUDE.md</code> levels at once, writing your own reusable skill, etc. — and do them on a real project of your own, at work or elsewhere, not Splitter.</span><span class="t-he">בחרו <span class="ltr">2–3</span> פריטים מרשימת שיעורי הבית של המצגת — שכתוב פרומפט עם כל שש השכבות, שמירה על שלוש רמות <code>CLAUDE.md</code> בבת אחת, כתיבת skill לשימוש חוזר משלכם, וכו' — ובצעו אותם על פרויקט אמיתי משלכם, בעבודה או במקום אחר, לא Splitter.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have artifacts (files, diffs, a one-page summary) you could bring to Session 2.</span><span class="t-he">יש לכם ארטיפקטים (קבצים, diffs, סיכום בעמוד אחד) שתוכלו להביא למפגש 2.</span></li></ul></div>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-1/RavTech-Session1-Foundations.html#45">Wrap-up · Homework</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">S.2</span><h4>See grep really break down</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">S.2</span><h4><span class="t-en">See grep really break down</span><span class="t-he">ראו את grep באמת מתמוטט</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Experience Graphify's payoff at real scale, not just on this small repo.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Clone a large open-source repository (100K+ lines) outside this course repo. Try a plain-text search for a commonly-used symbol, then build and query a Graphify graph for the same repo and compare.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state how many matches the text search returned versus how many the graph told you actually mattered.</li></ul></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Experience Graphify's payoff at real scale, not just on this small repo.</span><span class="t-he">חוו את התועלת של Graphify בקנה מידה אמיתי, לא רק בריפו הקטן הזה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Clone a large open-source repository (100K+ lines) outside this course repo. Try a plain-text search for a commonly-used symbol, then build and query a Graphify graph for the same repo and compare.</span><span class="t-he">שכפלו ריפו open-source גדול (<span class="ltr">100K+</span> שורות) מחוץ לריפו של הקורס. נסו חיפוש טקסט פשוט לסימבול נפוץ, ואז בנו ושאלו גרף Graphify לאותו ריפו והשוו.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state how many matches the text search returned versus how many the graph told you actually mattered.</span><span class="t-he">אתם יכולים לציין כמה התאמות חיפוש הטקסט החזיר לעומת כמה הגרף אמר לכם שבאמת חשובות.</span></li></ul></div>
         </div>
       </div>
     </div>
@@ -446,56 +446,56 @@ body.he-mode .t-he{display:inline}
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
-    <p class="section-sub">Every titled slide of the Session 1 deck maps to a task above — nothing skipped.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Concept coverage</span><span class="t-he">כיסוי מושגים</span></h2>
+    <p class="section-sub"><span class="t-en">Every titled slide of the Session 1 deck maps to a task above — nothing skipped.</span><span class="t-he">כל סלייד עם כותרת במצגת מפגש 1 ממופה למשימה למעלה — שום דבר לא הוחמץ.</span></p>
     <details class="matrix">
-      <summary>Coverage matrix — 44 concepts → tasks</summary>
+      <summary><span class="t-en">Coverage matrix — 44 concepts → tasks</span><span class="t-he">מטריצת כיסוי — 44 מושגים ← משימות</span></summary>
       <table>
-        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
-        <tr><td>Agentic Engineering · What is an agent?</td><td class="tk">1.2</td></tr>
-        <tr><td>Agentic Engineering · Definition</td><td class="tk">1.2</td></tr>
-        <tr><td>Agentic Engineering · Paradigm shift</td><td class="tk">1.2</td></tr>
-        <tr><td>Agentic Engineering · Maturity model</td><td class="tk">1.3</td></tr>
-        <tr><td>Course info · Course roadmap</td><td class="tk">1.3</td></tr>
-        <tr><td>Course info · Agenda</td><td class="tk">1.3</td></tr>
-        <tr><td>Claude Code · Introduction</td><td class="tk">2.1</td></tr>
-        <tr><td>Claude Code · The agent loop</td><td class="tk">1.1</td></tr>
-        <tr><td>Claude Code · Installation</td><td class="tk">2.1</td></tr>
-        <tr><td>Claude Code · IDE integration</td><td class="tk">2.1</td></tr>
-        <tr><td>Claude Code · Slash commands</td><td class="tk">2.2</td></tr>
-        <tr><td>Claude Code · Configuration (<code>settings.json</code>)</td><td class="tk">2.2</td></tr>
-        <tr><td>Claude Code · Anatomy of a session</td><td class="tk">1.1</td></tr>
-        <tr><td>Claude Code · Plan Mode</td><td class="tk">2.3</td></tr>
-        <tr><td>Prompt Engineering · The core skill</td><td class="tk">3.1</td></tr>
-        <tr><td>Prompt Engineering · Anatomy of a prompt</td><td class="tk">3.2</td></tr>
-        <tr><td>Prompt Engineering · Vague vs. engineered</td><td class="tk">3.2</td></tr>
-        <tr><td>Prompting Best Practices · Seven techniques</td><td class="tk">4.1</td></tr>
-        <tr><td>Prompting Best Practices · Claude Code tips</td><td class="tk">4.1</td></tr>
-        <tr><td>Prompting Best Practices · Anti-patterns</td><td class="tk">4.2</td></tr>
-        <tr><td>Context Ceiling · The core problem</td><td class="tk">5.1</td></tr>
-        <tr><td>Context Ceiling · Worked example</td><td class="tk">5.1</td></tr>
-        <tr><td>Context Engineering · The principle</td><td class="tk">6.1</td></tr>
-        <tr><td>Context Engineering · See it (<code>/context</code>)</td><td class="tk">6.1</td></tr>
-        <tr><td>Context Engineering · Where context lives</td><td class="tk">6.2</td></tr>
-        <tr><td>Context Engineering · When context loads</td><td class="tk">6.3</td></tr>
-        <tr><td>Context Engineering · <code>CLAUDE.md</code> (the constitution)</td><td class="tk">6.2</td></tr>
-        <tr><td>Context Engineering · Rules (scope)</td><td class="tk">6.3</td></tr>
-        <tr><td>Context Engineering · Memory hierarchy</td><td class="tk">6.3</td></tr>
-        <tr><td>Context Engineering · Auto-memory</td><td class="tk">6.3</td></tr>
-        <tr><td>Context Engineering · Skills</td><td class="tk">6.4</td></tr>
-        <tr><td>Context Engineering · MCP</td><td class="tk">6.4</td></tr>
-        <tr><td>Context Engineering · Subagents</td><td class="tk">6.4</td></tr>
-        <tr><td>Context Engineering · Custom agents</td><td class="tk">6.4</td></tr>
-        <tr><td>Context Engineering · <code>/compact</code></td><td class="tk">6.5</td></tr>
-        <tr><td>Context Engineering · Anti-patterns &amp; tests</td><td class="tk">6.6</td></tr>
-        <tr><td>Context Engineering · What to add &amp; cut</td><td class="tk">6.7</td></tr>
-        <tr><td>Context Engineering · Rules compound (→ S2)</td><td class="tk">6.7</td></tr>
-        <tr><td>Graphify · The problem (beyond grep)</td><td class="tk">7.2</td></tr>
-        <tr><td>Graphify · How it works</td><td class="tk">7.1</td></tr>
-        <tr><td>Graphify · Install &amp; use</td><td class="tk">7.1</td></tr>
-        <tr><td>Graphify · When it pays off</td><td class="tk">7.2</td></tr>
-        <tr><td>Wrap-up · Key takeaways</td><td class="tk">8.1</td></tr>
-        <tr><td>Wrap-up · Homework</td><td class="tk">S.1</td></tr>
+        <tr><th><span class="t-en">Deck concept (kicker · title)</span><span class="t-he">מושג מהמצגת (קיקר · כותרת)</span></th><th><span class="t-en">Task</span><span class="t-he">משימה</span></th></tr>
+        <tr><td><span class="t-en">Agentic Engineering · What is an agent?</span><span class="t-he">הנדסה אג'נטית · מה זה אג'נט?</span></td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Agentic Engineering · Definition</span><span class="t-he">הנדסה אג'נטית · הגדרה</span></td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Agentic Engineering · Paradigm shift</span><span class="t-he">הנדסה אג'נטית · שינוי פרדיגמה</span></td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Agentic Engineering · Maturity model</span><span class="t-he">הנדסה אג'נטית · מודל הבגרות</span></td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Course info · Course roadmap</span><span class="t-he">על הקורס · מפת הדרך של הקורס</span></td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Course info · Agenda</span><span class="t-he">על הקורס · סדר יום</span></td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Claude Code · Introduction</span><span class="t-he">Claude Code · היכרות</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Claude Code · The agent loop</span><span class="t-he">Claude Code · הלולאה האג'נטית</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Claude Code · Installation</span><span class="t-he">Claude Code · התקנה</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Claude Code · IDE integration</span><span class="t-he">Claude Code · אינטגרציה עם IDE</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">Claude Code · Slash commands</span><span class="t-he">Claude Code · פקודות Slash</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Claude Code · Configuration (<code>settings.json</code>)</span><span class="t-he">Claude Code · הגדרות (<code>settings.json</code>)</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Claude Code · Anatomy of a session</span><span class="t-he">Claude Code · אנטומיה של סשן</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Claude Code · Plan Mode</span><span class="t-he">Claude Code · Plan Mode</span></td><td class="tk">2.3</td></tr>
+        <tr><td><span class="t-en">Prompt Engineering · The core skill</span><span class="t-he">הנדסת פרומפטים · מיומנות הליבה</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Prompt Engineering · Anatomy of a prompt</span><span class="t-he">הנדסת פרומפטים · אנטומיה של פרומפט</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Prompt Engineering · Vague vs. engineered</span><span class="t-he">הנדסת פרומפטים · מעורפל מול מהונדס</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Prompting Best Practices · Seven techniques</span><span class="t-he">שיטות פרומפט מומלצות · שבע טכניקות</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Prompting Best Practices · Claude Code tips</span><span class="t-he">שיטות פרומפט מומלצות · טיפים ל‑Claude Code</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Prompting Best Practices · Anti-patterns</span><span class="t-he">שיטות פרומפט מומלצות · אנטי-פטרנים</span></td><td class="tk">4.2</td></tr>
+        <tr><td><span class="t-en">Context Ceiling · The core problem</span><span class="t-he">תקרת ההקשר · הבעיה המרכזית</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Context Ceiling · Worked example</span><span class="t-he">תקרת ההקשר · דוגמה מעשית</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Context Engineering · The principle</span><span class="t-he">הנדסת הקשר · העיקרון</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Context Engineering · See it (<code>/context</code>)</span><span class="t-he">הנדסת הקשר · לראות את זה (<code>/context</code>)</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Where context lives</span><span class="t-he">הנדסת הקשר · איפה ההקשר גר</span></td><td class="tk">6.2</td></tr>
+        <tr><td><span class="t-en">Context Engineering · When context loads</span><span class="t-he">הנדסת הקשר · מתי ההקשר נטען</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Context Engineering · <code>CLAUDE.md</code> (the constitution)</span><span class="t-he">הנדסת הקשר · <code>CLAUDE.md</code> (החוקה)</span></td><td class="tk">6.2</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Rules (scope)</span><span class="t-he">הנדסת הקשר · חוקים (תחולה)</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Memory hierarchy</span><span class="t-he">הנדסת הקשר · היררכיית הזיכרון</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Auto-memory</span><span class="t-he">הנדסת הקשר · Auto-memory</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Skills</span><span class="t-he">הנדסת הקשר · Skills</span></td><td class="tk">6.4</td></tr>
+        <tr><td><span class="t-en">Context Engineering · MCP</span><span class="t-he">הנדסת הקשר · MCP</span></td><td class="tk">6.4</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Subagents</span><span class="t-he">הנדסת הקשר · תת-אג'נטים</span></td><td class="tk">6.4</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Custom agents</span><span class="t-he">הנדסת הקשר · אג'נטים מותאמים</span></td><td class="tk">6.4</td></tr>
+        <tr><td><span class="t-en">Context Engineering · <code>/compact</code></span><span class="t-he">הנדסת הקשר · <code>/compact</code></span></td><td class="tk">6.5</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Anti-patterns &amp; tests</span><span class="t-he">הנדסת הקשר · אנטי-פטרנים ומבחנים</span></td><td class="tk">6.6</td></tr>
+        <tr><td><span class="t-en">Context Engineering · What to add &amp; cut</span><span class="t-he">הנדסת הקשר · מה להוסיף ומה לחתוך</span></td><td class="tk">6.7</td></tr>
+        <tr><td><span class="t-en">Context Engineering · Rules compound (→ S2)</span><span class="t-he">הנדסת הקשר · החוקים מצטברים (← מפגש 2)</span></td><td class="tk">6.7</td></tr>
+        <tr><td><span class="t-en">Graphify · The problem (beyond grep)</span><span class="t-he">Graphify · הבעיה (מעבר ל‑grep)</span></td><td class="tk">7.2</td></tr>
+        <tr><td><span class="t-en">Graphify · How it works</span><span class="t-he">Graphify · איך זה עובד</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Graphify · Install &amp; use</span><span class="t-he">Graphify · התקנה ושימוש</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Graphify · When it pays off</span><span class="t-he">Graphify · מתי זה משתלם</span></td><td class="tk">7.2</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Key takeaways</span><span class="t-he">סיכום · עיקרי הדברים</span></td><td class="tk">8.1</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Homework</span><span class="t-he">סיכום · שיעורי בית</span></td><td class="tk">S.1</td></tr>
       </table>
     </details>
   </div>
@@ -503,8 +503,8 @@ body.he-mode .t-he{display:inline}
 
 <footer>
   <div class="wrap">
-    <div>RavTech · Agentic Engineering Bootcamp — Lab 1</div>
-    <div><a href="index.html">Bootcamp home</a> · <a href="lab-2-specdriven.html">Lab 2 →</a></div>
+    <div><span class="t-en">RavTech · Agentic Engineering Bootcamp — Lab 1</span><span class="t-he">RavTech · בוטקאמפ הנדסה אג'נטית — מעבדה 1</span></div>
+    <div><a href="index.html"><span class="t-en">Bootcamp home</span><span class="t-he">דף הבית של הבוטקאמפ</span></a> · <a href="lab-2-specdriven.html"><span class="t-en">Lab 2 →</span><span class="t-he">מעבדה 2 <span class="ltr">←</span></span></a></div>
   </div>
 </footer>
 

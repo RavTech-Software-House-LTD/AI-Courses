@@ -121,244 +121,244 @@ body.he-mode .t-he{display:inline}
 
 <div class="hero">
   <div class="wrap">
-    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="student-project.html">Your project</a><span>·</span><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Session 2 deck</a></div>
-    <div class="kicker">Lab 2 · Day 1 · 14:55–15:55</div>
-    <h1>Spec-Driven Development with BMAD</h1>
+    <div class="crumb"><a href="index.html"><span class="t-en">← Bootcamp home</span><span class="t-he"><span class="ltr">→</span> חזרה לדף הבית</span></a><span>·</span><a href="student-project.html"><span class="t-en">Your project</span><span class="t-he">הפרויקט שלכם</span></a><span>·</span><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html"><span class="t-en">Session 2 deck</span><span class="t-he">מצגת מפגש 2</span></a></div>
+    <div class="kicker"><span class="t-en">Lab 2 · Day 1 · 14:55–15:55</span><span class="t-he">מעבדה 2 · יום 1 · <span class="ltr">14:55–15:55</span></span></div>
+    <h1><span class="t-en">Spec-Driven Development with BMAD</span><span class="t-he">פיתוח מונחה‑מפרט עם BMAD</span></h1>
     <div class="meta">
-      <span class="chip"><b>60 min</b> core + stretch</span>
-      <span class="chip">Arena: <b>your Splitter project</b> · reference: <b>bmad-habit-demo</b></span>
-      <span class="chip"><b>51</b> deck concepts covered</span>
+      <span class="chip"><span class="t-en"><b>60 min</b> core + stretch</span><span class="t-he"><b>60 דק׳</b> ליבה + העמקה</span></span>
+      <span class="chip"><span class="t-en">Arena: <b>your Splitter project</b> · reference: <b>bmad-habit-demo</b></span><span class="t-he">זירה: <b>פרויקט ה‑Splitter שלכם</b> · רפרנס: <b>bmad-habit-demo</b></span></span>
+      <span class="chip"><span class="t-en"><b>51</b> deck concepts covered</span><span class="t-he"><b>51</b> מושגי מצגת מכוסים</span></span>
     </div>
   </div>
 </div>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Setup &amp; reset</span><span class="t-he">הכנה ואיפוס</span></h2>
     <div class="setup">
-      <h3>Before you start — two locations today</h3>
+      <h3><span class="t-en">Before you start — two locations today</span><span class="t-he">לפני שמתחילים — שני מיקומים היום</span></h3>
       <ul>
-        <li><b>(a) Your Splitter project</b> — open a terminal in your own Splitter folder from Lab 1 (not this repo) and start Claude Code there: <code>claude</code>. Before touching anything, commit your Lab 1 state so you have a clean line to return to: <code>git add -A &amp;&amp; git commit -m "before lab 2"</code>. Then confirm the health check: <code>uv run pytest -q</code> should report all green. If it doesn't, stop and flag it — don't debug someone else's baseline.</li>
-        <li><b>(b) Reference run</b> — from the course repo root: <code>cd projects/bmad-habit-demo</code>. This is a real, already-installed BMAD v6.9.0 run — read-only reference material today, not something you run or edit. Its <code>npm install</code> was already done for you pre-course.</li>
-        <li>The BMAD installer itself was pre-warmed on your machine before class (<code>npx bmad-method@6.9.0 --help</code> was already run once), so today's install into Splitter should be quick — you still need to work out and run the actual install command yourself.</li>
-        <li>To undo a change in Splitter and retry a task: <code>git checkout -- &lt;path-you-touched&gt;</code> — never reset the whole folder, only the specific path you changed.</li>
+        <li><span class="t-en"><b>(a) Your Splitter project</b> — open a terminal in your own Splitter folder from Lab 1 (not this repo) and start Claude Code there: <code>claude</code>. Before touching anything, commit your Lab 1 state so you have a clean line to return to: <code>git add -A &amp;&amp; git commit -m "before lab 2"</code>. Then confirm the health check: <code>uv run pytest -q</code> should report all green. If it doesn't, stop and flag it — don't debug someone else's baseline.</span><span class="t-he"><b>(a) פרויקט ה‑Splitter שלכם</b> — פתחו טרמינל בתוך תיקיית ה‑Splitter שלכם ממעבדה 1 (לא בריפו הזה) והפעילו שם את Claude Code: <code>claude</code>. לפני שנוגעים בכל דבר, בצעו קומיט למצב מעבדה 1 שלכם כדי שתהיה לכם נקודת חזרה נקייה: <code>git add -A &amp;&amp; git commit -m "before lab 2"</code>. אחר כך ודאו את בדיקת התקינות: <code>uv run pytest -q</code> אמור לדווח שהכול ירוק. אם לא — עצרו וסמנו זאת — אל תנסו לנפות באג ב‑baseline של מישהו אחר.</span></li>
+        <li><span class="t-en"><b>(b) Reference run</b> — from the course repo root: <code>cd projects/bmad-habit-demo</code>. This is a real, already-installed BMAD v6.9.0 run — read-only reference material today, not something you run or edit. Its <code>npm install</code> was already done for you pre-course.</span><span class="t-he"><b>(b) הרצת רפרנס</b> — משורש ריפו הקורס: <code>cd projects/bmad-habit-demo</code>. זו הרצת BMAD v6.9.0 אמיתית שכבר מותקנת — חומר רפרנס לקריאה בלבד היום, לא משהו שמריצים או עורכים. ה‑<code>npm install</code> שלה כבר בוצע עבורכם לפני הקורס.</span></li>
+        <li><span class="t-en">The BMAD installer itself was pre-warmed on your machine before class (<code>npx bmad-method@6.9.0 --help</code> was already run once), so today's install into Splitter should be quick — you still need to work out and run the actual install command yourself.</span><span class="t-he">המתקין (installer) של BMAD עצמו כבר חומם מראש על המחשב שלכם לפני השיעור (<code>npx bmad-method@6.9.0 --help</code> כבר הורץ פעם אחת), כך שההתקנה של היום לתוך Splitter אמורה להיות מהירה — אתם עדיין צריכים לגלות ולהריץ בעצמכם את פקודת ההתקנה בפועל.</span></li>
+        <li><span class="t-en">To undo a change in Splitter and retry a task: <code>git checkout -- &lt;path-you-touched&gt;</code> — never reset the whole folder, only the specific path you changed.</span><span class="t-he">כדי לבטל שינוי ב‑Splitter ולנסות משימה מחדש: <code>git checkout -- &lt;path-you-touched&gt;</code> — לעולם אל תאפסו את כל התיקייה, רק את הנתיב הספציפי ששיניתם.</span></li>
       </ul>
     </div>
-    <div class="warn"><b>Do not touch the bmad-habit-demo sandbox.</b> Everything under <code>_bmad-output/</code>, <code>api/</code>, and <code>web/</code> there is the course's reference run — a real, graded, already-reviewed artifact chain, read for archaeology only. Don't edit it, "clean it up," or complete its open action items. All of today's real building happens in your own Splitter repo.</div>
+    <div class="warn"><span class="t-en"><b>Do not touch the bmad-habit-demo sandbox.</b> Everything under <code>_bmad-output/</code>, <code>api/</code>, and <code>web/</code> there is the course's reference run — a real, graded, already-reviewed artifact chain, read for archaeology only. Don't edit it, "clean it up," or complete its open action items. All of today's real building happens in your own Splitter repo.</span><span class="t-he"><b>אל תיגעו בסביבת ה‑sandbox של bmad-habit-demo.</b> כל מה שתחת <code>_bmad-output/</code>, <code>api/</code> ו‑<code>web/</code> שם הוא הרצת הרפרנס של הקורס — שרשרת ארטיפקטים אמיתית, שנבדקה וכבר עברה ריוויו, לקריאה ארכיאולוגית בלבד. אל תערכו אותה, "תנקו" אותה, או תשלימו את פריטי הפעולה הפתוחים שלה. כל הבנייה האמיתית של היום קורית בריפו ה‑Splitter שלכם עצמכם.</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
-    <p class="section-sub">60 minutes isn't enough to run all four BMAD phases live on a fresh idea — so for Analysis, Planning, and Solutioning you'll do <b>artifact archaeology</b> on <code>projects/bmad-habit-demo</code>: read the real, already-produced documents and trace one requirement through them. For Installation and Implementation, you'll do the real thing on <b>your own Splitter project</b>: install BMAD for real, then take a small new feature — recurring expenses — through the BMAD dev loop yourself. Work through topics in order; Stretch tasks are for anyone who finishes early.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Tasks</span><span class="t-he">משימות</span></h2>
+    <p class="section-sub"><span class="t-en">60 minutes isn't enough to run all four BMAD phases live on a fresh idea — so for Analysis, Planning, and Solutioning you'll do <b>artifact archaeology</b> on <code>projects/bmad-habit-demo</code>: read the real, already-produced documents and trace one requirement through them. For Installation and Implementation, you'll do the real thing on <b>your own Splitter project</b>: install BMAD for real, then take a small new feature — recurring expenses — through the BMAD dev loop yourself. Work through topics in order; Stretch tasks are for anyone who finishes early.</span><span class="t-he">60 דקות לא מספיקות כדי להריץ בזמן אמת את כל ארבעת שלבי BMAD על רעיון חדש — אז עבור Analysis, Planning ו‑Solutioning תעשו <b>ארכיאולוגיית ארטיפקטים</b> על <code>projects/bmad-habit-demo</code>: תקראו את המסמכים האמיתיים שכבר הופקו ותעקבו אחר דרישה אחת דרכם. עבור Installation ו‑Implementation תעשו את הדבר האמיתי על <b>פרויקט ה‑Splitter שלכם</b>: תתקינו את BMAD באמת, ואז תעבירו פיצ'ר קטן וחדש — הוצאות חוזרות — דרך לולאת הפיתוח של BMAD בעצמכם. עברו על הנושאים לפי הסדר; משימות ההעמקה מיועדות למי שמסיים מוקדם.</span></p>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Orientation — from vibe coding to spec-driven</h3><span class="tmin">~5 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Orientation — from vibe coding to spec-driven</span><span class="t-he">היכרות — מ‑vibe coding למונחה‑מפרט</span></h3><span class="tmin"><span class="t-en">~5 min</span><span class="t-he">~5 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Where you actually left off</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4><span class="t-en">Where you actually left off</span><span class="t-he">איפה באמת עצרתם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Connect this morning's Lab 1 context layer for Splitter to why a written spec exists at all — that <code>CLAUDE.md</code> is already a small, early constitution.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open Splitter's own <code>CLAUDE.md</code>/rules from Lab 1 and find one line that already reads like a project-constitution constraint — a rule nobody should be able to quietly violate. Separately, in 1–2 sentences, describe a real feature or refactor — from your own project or team, past Splitter — where someone skipped a written spec and went straight to prompting or coding. What ambiguity bit you later?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can quote the specific <code>CLAUDE.md</code>/rules line you picked and say why it counts as a constitution constraint.</li><li>You've named one concrete outside example, with the specific ambiguity and where it surfaced (code review, a prod bug, a rewrite) — not "communication was bad."</li></ul></div>
-          <details><summary>Hint</summary>Look for a rule in your Splitter <code>CLAUDE.md</code> that would actually block a plausible bad choice (e.g. "money is always <code>Decimal</code>, never float") — that's constitution behavior, not just documentation.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Where we left off → today's pivot · Today's agenda · Vibe coding &amp; why it breaks at scale · The spec is the artifact · The project constitution</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Connect this morning's Lab 1 context layer for Splitter to why a written spec exists at all — that <code>CLAUDE.md</code> is already a small, early constitution.</span><span class="t-he">לחבר בין שכבת ה‑context של הבוקר ממעבדה 1 עבור Splitter לבין הסיבה שבשבילה מפרט כתוב בכלל קיים — ש‑<code>CLAUDE.md</code> הוא כבר חוקה קטנה ומוקדמת.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Open Splitter's own <code>CLAUDE.md</code>/rules from Lab 1 and find one line that already reads like a project-constitution constraint — a rule nobody should be able to quietly violate. Separately, in 1–2 sentences, describe a real feature or refactor — from your own project or team, past Splitter — where someone skipped a written spec and went straight to prompting or coding. What ambiguity bit you later?</span><span class="t-he">פתחו את ה‑<code>CLAUDE.md</code>/rules של Splitter ממעבדה 1 ומצאו שורה אחת שכבר נקראת כמו אילוץ של חוקת פרויקט — כלל שאף אחד לא אמור להיות מסוגל להפר בשקט. בנפרד, ב‑<span class="ltr">1–2</span> משפטים, תארו פיצ'ר או ריפקטור אמיתי — מהפרויקט או הצוות שלכם, מעבר ל‑Splitter — שבו מישהו דילג על מפרט כתוב וקפץ ישר לפרומפטינג או לכתיבת קוד. איזו עמימות פגעה בכם אחר כך?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can quote the specific <code>CLAUDE.md</code>/rules line you picked and say why it counts as a constitution constraint.</span><span class="t-he">אתם יכולים לצטט את השורה הספציפית ב‑<code>CLAUDE.md</code>/rules שבחרתם, ולהסביר למה היא נחשבת לאילוץ חוקתי.</span></li><li><span class="t-en">You've named one concrete outside example, with the specific ambiguity and where it surfaced (code review, a prod bug, a rewrite) — not "communication was bad."</span><span class="t-he">נקבתם דוגמה חיצונית קונקרטית אחת, עם העמימות הספציפית והמקום שבו היא צפה (ריוויו קוד, באג בפרודקשן, שכתוב) — לא "התקשורת הייתה גרועה."</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Look for a rule in your Splitter <code>CLAUDE.md</code> that would actually block a plausible bad choice (e.g. "money is always <code>Decimal</code>, never float") — that's constitution behavior, not just documentation.</span><span class="t-he">חפשו כלל ב‑<code>CLAUDE.md</code> של ה‑Splitter שלכם שבאמת היה חוסם החלטה גרועה סבירה (למשל "כסף הוא תמיד <code>Decimal</code>, אף פעם לא float") — זו התנהגות חוקתית, לא רק תיעוד.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Where we left off → today's pivot · Today's agenda · Vibe coding &amp; why it breaks at scale · The spec is the artifact · The project constitution</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Read one requirement in EARS notation</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4><span class="t-en">Read one requirement in EARS notation</span><span class="t-he">קראו דרישה אחת בכתיב EARS</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See EARS (Easy Approach to Requirements Syntax) used for real, in a document nobody wrote for a slide.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open the real PRD (<code>prd.md</code>) under <code>_bmad-output/planning-artifacts/prds/</code>. Pick any one Functional Requirement (FR), note which EARS pattern it's tagged with, then rewrite it in your own plain-English words — without dropping any "when," "while," or "if" clause it states.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the exact FR number and its EARS tag.</li><li>Your plain-English rewrite has the same number of testable conditions as the original — if the FR has an "and," so does your rewrite.</li></ul></div>
-          <details><summary>Hint</summary>The FRs about Streak State (Active / At Risk / Broken / Not Started) are dense with "while" clauses — good ones to practice on.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">EARS notation — constrain the ambiguity</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See EARS (Easy Approach to Requirements Syntax) used for real, in a document nobody wrote for a slide.</span><span class="t-he">לראות את EARS (Easy Approach to Requirements Syntax) בשימוש אמיתי, במסמך שאף אחד לא כתב בשביל שקופית.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Open the real PRD (<code>prd.md</code>) under <code>_bmad-output/planning-artifacts/prds/</code>. Pick any one Functional Requirement (FR), note which EARS pattern it's tagged with, then rewrite it in your own plain-English words — without dropping any "when," "while," or "if" clause it states.</span><span class="t-he">פתחו את ה‑PRD האמיתי (<code>prd.md</code>) תחת <code>_bmad-output/planning-artifacts/prds/</code>. בחרו כל דרישה פונקציונלית אחת (FR), רשמו לאיזו תבנית EARS היא מתויגת, ואז נסחו אותה מחדש במילים פשוטות משלכם — בלי להשמיט אף סעיף "when", "while" או "if" שהיא קובעת.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name the exact FR number and its EARS tag.</span><span class="t-he">אתם יכולים לנקוב במספר ה‑FR המדויק ובתגית ה‑EARS שלו.</span></li><li><span class="t-en">Your plain-English rewrite has the same number of testable conditions as the original — if the FR has an "and," so does your rewrite.</span><span class="t-he">בניסוח המחודש שלכם יש אותו מספר תנאים בָּרי‑בדיקה כמו במקור — אם ל‑FR יש "and", גם לניסוח שלכם יש.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The FRs about Streak State (Active / At Risk / Broken / Not Started) are dense with "while" clauses — good ones to practice on.</span><span class="t-he">ה‑FRs על Streak State (Active / At Risk / Broken / Not Started) עמוסים בסעיפי "while" — טובים לתרגול.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">EARS notation — constrain the ambiguity</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Where BMAD sits in the SDD landscape</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4><span class="t-en">Where BMAD sits in the SDD landscape</span><span class="t-he">איפה BMAD יושב בנוף כלי ה‑SDD</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Place BMAD against the wider spec-driven-development tooling landscape, using GitHub Spec Kit as the contrast case.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Before re-reading the deck's answer, guess: what's the one structural difference between "a team of specialist agents, each producing a full-lifecycle artifact" and "a single spec.md-driven workflow"? Then check the deck's tools-landscape and Spec Kit slides — were you right?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state, in one sentence, the actual structural difference — not just "BMAD has more steps."</li></ul></div>
-          <details><summary>Hint</summary>Think about how many distinct personas or roles review the work between idea and code in each tool.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The SDD tools landscape · GitHub Spec Kit, in one slide</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Place BMAD against the wider spec-driven-development tooling landscape, using GitHub Spec Kit as the contrast case.</span><span class="t-he">למקם את BMAD מול נוף הכלים הרחב יותר של פיתוח מונחה‑מפרט, תוך שימוש ב‑GitHub Spec Kit כמקרה ניגוד.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Before re-reading the deck's answer, guess: what's the one structural difference between "a team of specialist agents, each producing a full-lifecycle artifact" and "a single spec.md-driven workflow"? Then check the deck's tools-landscape and Spec Kit slides — were you right?</span><span class="t-he">לפני שקוראים שוב את התשובה במצגת, נחשו: מהו ההבדל המבני היחיד בין "צוות אג'נטים מומחים, שכל אחד מפיק ארטיפקט לכל אורך מחזור החיים" לבין "workflow יחיד מונחה <code>spec.md</code>"? אחר כך בדקו את שקופיות נוף הכלים ו‑Spec Kit במצגת — צדקתם?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state, in one sentence, the actual structural difference — not just "BMAD has more steps."</span><span class="t-he">אתם יכולים לנסח, במשפט אחד, את ההבדל המבני האמיתי — לא רק "ל‑BMAD יש יותר שלבים."</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Think about how many distinct personas or roles review the work between idea and code in each tool.</span><span class="t-he">חשבו כמה פרסונות או תפקידים נפרדים סוקרים את העבודה בין הרעיון לקוד בכל כלי.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The SDD tools landscape · GitHub Spec Kit, in one slide</a></div>
         </div>
       </div>
 
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>BMAD — installing and casting the method</h3><span class="tmin">~10 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">BMAD — installing and casting the method</span><span class="t-he">BMAD — התקנה והטלת תפקידים בשיטה</span></h3><span class="tmin"><span class="t-en">~10 min</span><span class="t-he">~10 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Install BMAD into Splitter, then audit what it put there</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4><span class="t-en">Install BMAD into Splitter, then audit what it put there</span><span class="t-he">התקינו את BMAD לתוך Splitter, ואז בדקו מה זה הכניס לשם</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Get BMAD (the <code>bmm</code> and <code>tea</code> modules) installed for real into your own Splitter repo, then understand what an install actually produces by examining your own fresh instance.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Using the deck's Installation slide as your only reference — don't look the command up elsewhere — work out and run the BMAD installer against your Splitter repo, selecting the <code>bmm</code> and <code>tea</code> modules. Once it's done, open the resulting <code>_bmad/</code> folder: work out which modules are present, what a "module" means as a unit of installation, and check what — if anything — it added alongside it under <code>.claude/</code> (skills).</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>BMAD is actually installed in your Splitter repo, with <code>_bmad/</code> present.</li><li>You can name every module folder under it, and for each, one thing it's responsible for (from its own <code>config.yaml</code> or <code>module-help.csv</code>).</li><li>You can say what — if anything — landed under <code>.claude/skills</code> as a result.</li></ul></div>
-          <details><summary>Hint</summary><code>_bmad/_config/manifest.yaml</code> and <code>files-manifest.csv</code> describe what got installed and why — that's your evidence trail once the install finishes.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">A team of specialist agents in your repo · Why it differs from plain spec-driven · Installation · The module map</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Get BMAD (the <code>bmm</code> and <code>tea</code> modules) installed for real into your own Splitter repo, then understand what an install actually produces by examining your own fresh instance.</span><span class="t-he">להתקין באמת את BMAD (המודולים <code>bmm</code> ו‑<code>tea</code>) לתוך ריפו ה‑Splitter שלכם, ואז להבין מה התקנה מפיקה בפועל על ידי בדיקת המופע הטרי שלכם.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Using the deck's Installation slide as your only reference — don't look the command up elsewhere — work out and run the BMAD installer against your Splitter repo, selecting the <code>bmm</code> and <code>tea</code> modules. Once it's done, open the resulting <code>_bmad/</code> folder: work out which modules are present, what a "module" means as a unit of installation, and check what — if anything — it added alongside it under <code>.claude/</code> (skills).</span><span class="t-he">תוך שימוש בשקופית Installation של המצגת כרפרנס היחיד שלכם — אל תחפשו את הפקודה במקום אחר — גלו והריצו את מתקין BMAD מול ריפו ה‑Splitter שלכם, ובחרו את המודולים <code>bmm</code> ו‑<code>tea</code>. כשזה מסתיים, פתחו את תיקיית <code>_bmad/</code> שנוצרה: גלו אילו מודולים קיימים, מה "מודול" אומר כיחידת התקנה, ובדקו מה — אם בכלל — היא הוסיפה לצדה תחת <code>.claude/</code> (skills).</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">BMAD is actually installed in your Splitter repo, with <code>_bmad/</code> present.</span><span class="t-he">BMAD אכן מותקן בריפו ה‑Splitter שלכם, ו‑<code>_bmad/</code> קיימת.</span></li><li><span class="t-en">You can name every module folder under it, and for each, one thing it's responsible for (from its own <code>config.yaml</code> or <code>module-help.csv</code>).</span><span class="t-he">אתם יכולים לנקוב בכל תיקיית מודול תחתיה, ועבור כל אחת — דבר אחד שהיא אחראית עליו (מתוך ה‑<code>config.yaml</code> או ה‑<code>module-help.csv</code> שלה).</span></li><li><span class="t-en">You can say what — if anything — landed under <code>.claude/skills</code> as a result.</span><span class="t-he">אתם יכולים לומר מה — אם בכלל — נחת תחת <code>.claude/skills</code> כתוצאה מכך.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en"><code>_bmad/_config/manifest.yaml</code> and <code>files-manifest.csv</code> describe what got installed and why — that's your evidence trail once the install finishes.</span><span class="t-he"><code>_bmad/_config/manifest.yaml</code> ו‑<code>files-manifest.csv</code> מתארים מה הותקן ולמה — זה שובל הראיות שלכם ברגע שההתקנה מסתיימת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">A team of specialist agents in your repo · Why it differs from plain spec-driven · Installation · The module map</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Cast six roles onto your own team</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4><span class="t-en">Cast six roles onto your own team</span><span class="t-he">הטילו שישה תפקידים על הצוות שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Map BMAD's six BMM agents onto real roles, and place today's actual run on BMAD's scale-adaptive spectrum.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>The six agents are Mary (analyst), John (PM), Sally (UX), Winston (architect), Amelia (dev), Murat (Test Architect). For your own project or team, name who — or what artifact — currently plays each of those six roles (a person, a doc template, "nobody," even). Then decide: given today's real run is one small feature (recurring expenses) added to a small, already-scaffolded greenfield API, which of BMAD's three scale-adaptive tracks fits, and why?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>All six roles are filled in for your own context, even if several honestly say "nobody today."</li><li>You've stated and justified one scale track for today's recurring-expenses run.</li></ul></div>
-          <details><summary>Hint</summary>The end-to-end pipeline shows the six agents in handoff order — that same order is the argument for which track fits a single-feature add-on rather than a whole new product.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The BMM cast — six agents · The end-to-end pipeline · Scale-adaptive — three tracks</a></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Analysis &amp; Planning — trace one requirement through the paper trail</h3><span class="tmin">~7 min</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Phase 1 — from brainstorm to brief</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See what "explore the problem before committing" produces as an artifact, not a slide.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>_bmad-output/brainstorming/</code> and then <code>brief.md</code> under <code>_bmad-output/planning-artifacts/briefs/</code>. Pick one idea or open question from the brainstorm output and trace whether — and how — it survived into the brief.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to the specific section in <code>brief.md</code> that either resolves or explicitly defers the item you picked — or state clearly that it was dropped, and why that's defensible.</li></ul></div>
-          <details><summary>Hint</summary><code>brief.md</code>'s addendum sometimes carries detail the main brief doesn't — check both files before concluding something was dropped.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 1 in focus · Explore the problem before committing · Workflows &amp; skills · Worked output — brief.md</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Phase 2 — one requirement, brief to PRD</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand what the PRD workflow adds on top of the brief, and why this run's documents were never sharded.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Pick one Functional Requirement in <code>prd.md</code> (a different one from Task 1.2) and trace it backward to the brief-stage concept it came from. Then open the Implementation Readiness Report and find the line noting no whole-vs-sharded duplicates were found — sharding splits a large document into pieces so multiple people can work it in parallel. Decide whether this project was ever big enough to need that, and why its absence isn't flagged as a gap.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named your chosen FR and its brief-stage origin.</li><li>You have one sentence on why sharding wasn't needed here.</li></ul></div>
-          <details><summary>Hint</summary>Sharding matters when multiple people need to work the same document at once — check how many epics this project actually has.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 2 in focus · Define what to build, and for whom · The PRD workflow (bmad-prd) · Worked output — prd.md · Document sharding</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Map BMAD's six BMM agents onto real roles, and place today's actual run on BMAD's scale-adaptive spectrum.</span><span class="t-he">למפות את שישת אג'נטי ה‑BMM של BMAD על תפקידים אמיתיים, ולמקם את ההרצה האמיתית של היום על הספקטרום המסתגל לקנה מידה של BMAD.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">The six agents are Mary (analyst), John (PM), Sally (UX), Winston (architect), Amelia (dev), Murat (Test Architect). For your own project or team, name who — or what artifact — currently plays each of those six roles (a person, a doc template, "nobody," even). Then decide: given today's real run is one small feature (recurring expenses) added to a small, already-scaffolded greenfield API, which of BMAD's three scale-adaptive tracks fits, and why?</span><span class="t-he">ששת האג'נטים הם Mary (אנליסטית), John (PM), Sally (UX), Winston (ארכיטקט), Amelia (dev), Murat (Test Architect). עבור הפרויקט או הצוות שלכם, נקבו מי — או איזה ארטיפקט — משחק כיום כל אחד משישת התפקידים האלה (אדם, תבנית מסמך, ואפילו "אף אחד"). אחר כך החליטו: בהינתן שההרצה האמיתית של היום היא פיצ'ר קטן אחד (הוצאות חוזרות) שנוסף ל‑API greenfield קטן שכבר יש לו scaffold, איזה משלושת המסלולים המסתגלים לקנה מידה של BMAD מתאים, ולמה?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">All six roles are filled in for your own context, even if several honestly say "nobody today."</span><span class="t-he">כל ששת התפקידים מולאו עבור ההקשר שלכם, גם אם כמה מהם באמת אומרים "אף אחד היום."</span></li><li><span class="t-en">You've stated and justified one scale track for today's recurring-expenses run.</span><span class="t-he">ניסחתם והצדקתם מסלול קנה‑מידה אחד עבור הרצת ההוצאות החוזרות של היום.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The end-to-end pipeline shows the six agents in handoff order — that same order is the argument for which track fits a single-feature add-on rather than a whole new product.</span><span class="t-he">הצינור מקצה לקצה מציג את ששת האג'נטים בסדר ה‑handoff — אותו סדר הוא הטיעון לאיזה מסלול מתאים לתוספת פיצ'ר בודד ולא למוצר חדש שלם.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The BMM cast — six agents · The end-to-end pipeline · Scale-adaptive — three tracks</a></div>
         </div>
       </div>
 
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Solutioning — from decision to gate</h3><span class="tmin">~5 min</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Analysis &amp; Planning — trace one requirement through the paper trail</span><span class="t-he">Analysis ו‑Planning — מעקב אחר דרישה אחת לאורך שובל הניירת</span></h3><span class="tmin"><span class="t-en">~7 min</span><span class="t-he">~7 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>One requirement, one architecture decision, one story</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4><span class="t-en">Phase 1 — from brainstorm to brief</span><span class="t-he">שלב 1 — מסיעור מוחות ל‑brief</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Follow a single requirement all the way to the story that will implement it.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Take the FR you traced in Task 3.2. Find the Architecture Decision (AD-1 … AD-17) in <code>ARCHITECTURE-SPINE.md</code> that constrains how it must be built, then find the Acceptance Criterion in <code>epics.md</code> that cites that same AD number.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name all three: the FR number, the AD number, and the AC number (e.g. "AC 1.2.1") that all reference the same requirement.</li></ul></div>
-          <details><summary>Hint</summary>Acceptance Criteria cite their governing AD numbers right in the AC title's parentheses — that's the fastest way to walk the chain backward.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 3 in focus · Decide how to build it — then gate · Architecture, epics &amp; stories · Worked output — architecture &amp; epics</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See what "explore the problem before committing" produces as an artifact, not a slide.</span><span class="t-he">לראות מה "לחקור את הבעיה לפני שמתחייבים" מפיק כארטיפקט, לא כשקופית.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Open <code>_bmad-output/brainstorming/</code> and then <code>brief.md</code> under <code>_bmad-output/planning-artifacts/briefs/</code>. Pick one idea or open question from the brainstorm output and trace whether — and how — it survived into the brief.</span><span class="t-he">פתחו את <code>_bmad-output/brainstorming/</code> ואז את <code>brief.md</code> תחת <code>_bmad-output/planning-artifacts/briefs/</code>. בחרו רעיון אחד או שאלה פתוחה אחת מתוצר הסיעור, ועקבו אם — ואיך — הוא שרד לתוך ה‑brief.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can point to the specific section in <code>brief.md</code> that either resolves or explicitly defers the item you picked — or state clearly that it was dropped, and why that's defensible.</span><span class="t-he">אתם יכולים להצביע על הסקשן הספציפי ב‑<code>brief.md</code> שפותר או דוחה במפורש את הפריט שבחרתם — או לומר בבירור שהוא הושמט, ולמה זה מוצדק.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en"><code>brief.md</code>'s addendum sometimes carries detail the main brief doesn't — check both files before concluding something was dropped.</span><span class="t-he">הנספח (addendum) של <code>brief.md</code> נושא לפעמים פרטים שה‑brief הראשי לא — בדקו את שני הקבצים לפני שמסיקים שמשהו הושמט.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 1 in focus · Explore the problem before committing · Workflows &amp; skills · Worked output — brief.md</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Read the readiness gate verdict</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4><span class="t-en">Phase 2 — one requirement, brief to PRD</span><span class="t-he">שלב 2 — דרישה אחת, מ‑brief ל‑PRD</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See what an Implementation Readiness (IR) gate checks before any code is written — and notice it's a different gate from the test-quality gate you'll see in Topic 5.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>implementation-readiness-report-2026-07-05.md</code>. Find the overall verdict and the advisory items. Without looking ahead, guess whether "READY" here means the same thing as a test-quality "PASS" — you'll confirm it in Task 5.1.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the exact verdict string and the number of advisory (non-blocking) items reported.</li></ul></div>
-          <details><summary>Hint</summary>The verdict lives in the document's frontmatter, not just the prose — check the very top of the file.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The readiness gate (IR)</a></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Meet the Test Architect</h3><span class="tmin">~4 min core + stretch</span></div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Murat's verdict on Story 1.1</h4><span class="kind hands">Hands-on</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand what Murat (the Test Architect) actually checks, and confirm the IR gate and the trace gate are two different checks at two different times.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>test-design-epic-1.md</code> and <code>_bmad-output/test-artifacts/traceability/gate-decision.json</code>. Find Story 1.1's gate verdict (one of PASS / CONCERNS / FAIL / WAIVED), the one specific scenario driving that verdict, and how much effort the gap would take to close.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the verdict, the scenario ID behind it, and why it's not a FAIL despite being incomplete.</li></ul></div>
-          <details><summary>Hint</summary>The rationale field spells out the exact coverage math (P0%, P1%, overall%) behind the verdict — read it before guessing.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Meet the Test Architect (Murat) · What Murat does · Quality gates — four verdicts · Where TEA plugs into the phases</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4>What WDS would have added</h4><span class="kind stretch">Stretch</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Understand what Whiteport Design Studio (WDS) is for, and where it would have plugged in on top of the UX work this run already did.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>This sandbox has no WDS run — only the core UX workflow's output (<code>EXPERIENCE.md</code>, <code>DESIGN.md</code>). Skim those two files, then sketch, in 2–3 sentences, what a WDS pass — with its own agents and artifacts — might have added for the habit tracker beyond what's already in them.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named at least one concrete thing (an artifact type, a research step, a persona) WDS would add beyond <code>DESIGN.md</code>/<code>EXPERIENCE.md</code>.</li></ul></div>
-          <details><summary>Hint</summary>Think about the difference between "here are the finished screens' design tokens" and "here's the psychological trigger map that justified them."</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Whiteport Design Studio · Agents &amp; artifacts · WDS vs the core UX workflow</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand what the PRD workflow adds on top of the brief, and why this run's documents were never sharded.</span><span class="t-he">להבין מה ה‑workflow של ה‑PRD מוסיף מעל ה‑brief, ולמה המסמכים של ההרצה הזו מעולם לא עברו sharding.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Pick one Functional Requirement in <code>prd.md</code> (a different one from Task 1.2) and trace it backward to the brief-stage concept it came from. Then open the Implementation Readiness Report and find the line noting no whole-vs-sharded duplicates were found — sharding splits a large document into pieces so multiple people can work it in parallel. Decide whether this project was ever big enough to need that, and why its absence isn't flagged as a gap.</span><span class="t-he">בחרו דרישה פונקציונלית אחת ב‑<code>prd.md</code> (שונה מזו של משימה 1.2) ועקבו אחריה אחורה אל המושג בשלב ה‑brief שממנו היא הגיעה. אחר כך פתחו את דוח מוכנות המימוש (Implementation Readiness) ומצאו את השורה שמציינת שלא נמצאו כפילויות whole‑vs‑sharded — sharding מפצל מסמך גדול לחלקים כך שכמה אנשים יכולים לעבוד עליו במקביל. החליטו אם הפרויקט הזה היה אי‑פעם גדול מספיק כדי לצרוך זאת, ולמה היעדרו לא מסומן כפער.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named your chosen FR and its brief-stage origin.</span><span class="t-he">נקבתם את ה‑FR שבחרתם ואת המקור שלו בשלב ה‑brief.</span></li><li><span class="t-en">You have one sentence on why sharding wasn't needed here.</span><span class="t-he">יש לכם משפט אחד על למה sharding לא היה נחוץ כאן.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Sharding matters when multiple people need to work the same document at once — check how many epics this project actually has.</span><span class="t-he">sharding משנה כשכמה אנשים צריכים לעבוד על אותו מסמך בו‑זמנית — בדקו כמה אפיקים יש בפועל לפרויקט הזה.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 2 in focus · Define what to build, and for whom · The PRD workflow (bmad-prd) · Worked output — prd.md · Document sharding</a></div>
         </div>
       </div>
 
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Implementation — drive recurring expenses through Splitter</h3><span class="tmin">~24 min core + stretch</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Solutioning — from decision to gate</span><span class="t-he">Solutioning — מהחלטה ועד שער</span></h3><span class="tmin"><span class="t-en">~5 min</span><span class="t-he">~5 דק׳</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Turn "recurring expenses" into a real BMAD story</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4><span class="t-en">One requirement, one architecture decision, one story</span><span class="t-he">דרישה אחת, החלטת ארכיטקטורה אחת, story אחד</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Get a real, implementation-ready story file created for a small new Splitter feature — recurring expenses (a recurring-expense template that materializes into a real expense on demand) — using the <code>bmm</code> skills you just installed.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>First, in <code>projects/bmad-habit-demo</code>, study the existing <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> story file's anatomy (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — that's the shape a real story file takes. Then, in your own Splitter repo, using Claude Code, describe the recurring-expenses feature in your own words and get BMAD's story-creation workflow to produce a real story file matching that same shape.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>A new story file exists in your Splitter repo, with the same section shape as bmad-habit-demo's 1-1 story.</li><li>It has at least 2–3 concrete, testable Acceptance Criteria for recurring expenses.</li></ul></div>
-          <details><summary>Hint</summary>The story-creation workflow is now installed as a skill in your own Splitter repo — describe, in your own words, which story you want created next; you don't need an exact phrase.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 4 in focus · Amelia owns the loop · Sprint planning → sprint-status.yaml · The per-story loop · Story file anatomy (1-1-*.md)</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Follow a single requirement all the way to the story that will implement it.</span><span class="t-he">לעקוב אחר דרישה בודדת עד ל‑story שיממש אותה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Take the FR you traced in Task 3.2. Find the Architecture Decision (AD-1 … AD-17) in <code>ARCHITECTURE-SPINE.md</code> that constrains how it must be built, then find the Acceptance Criterion in <code>epics.md</code> that cites that same AD number.</span><span class="t-he">קחו את ה‑FR שעקבתם אחריו במשימה 3.2. מצאו את החלטת הארכיטקטורה (<span class="ltr">AD-1 … AD-17</span>) ב‑<code>ARCHITECTURE-SPINE.md</code> שמגבילה איך צריך לבנות אותו, ואז מצאו את קריטריון הקבלה ב‑<code>epics.md</code> שמצטט את אותו מספר AD.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can name all three: the FR number, the AD number, and the AC number (e.g. "AC 1.2.1") that all reference the same requirement.</span><span class="t-he">אתם יכולים לנקוב בשלושתם: מספר ה‑FR, מספר ה‑AD, ומספר ה‑AC (למשל "AC 1.2.1") שכולם מפנים לאותה דרישה.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Acceptance Criteria cite their governing AD numbers right in the AC title's parentheses — that's the fastest way to walk the chain backward.</span><span class="t-he">קריטריוני קבלה מצטטים את מספרי ה‑AD השולטים בהם ישר בסוגריים של כותרת ה‑AC — זו הדרך המהירה ביותר לצעוד אחורה לאורך השרשרת.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 3 in focus · Decide how to build it — then gate · Architecture, epics &amp; stories · Worked output — architecture &amp; epics</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Implement it, red to green, in Splitter</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4><span class="t-en">Read the readiness gate verdict</span><span class="t-he">קראו את פסק‑הדין של שער המוכנות</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Run the actual per-story dev loop — Amelia's implementation pass, via Quick Flow (<code>quick-dev</code>), the realistic path for a 25-minute slice — to turn your recurring-expenses story into working, tested Splitter code.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Drive your Task 6.1 story through BMAD's Quick Flow in Splitter. End with the feature genuinely working: an expense can be marked recurring, and materializes into a real expense entry on demand (or whatever narrower scope you chose in 6.1).</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>The full automated test suite is green end to end — the same health check from Setup, run again — not just your new tests; every pre-existing Splitter test still passes too.</li><li>You can point to at least 2–3 of the story's Acceptance Criteria implemented in real code under <code>src/splitter/</code>.</li></ul></div>
-          <details><summary>Hint</summary>If time is short, don't implement every angle of "recurring" — pick one clean vertical slice (e.g. create + materialize) and get that fully green rather than half-finishing everything. Want more rigor? Write one failing acceptance test first (ATDD), then make it pass — but Quick Flow alone clears Done-when.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Quick Flow shortcut (quick-dev) · ATDD — red, green, refactor</a></div>
-        </div>
-      </div>
-
-      <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Regenerate the quality gate for your story</h4><span class="kind stretch">Stretch</span></div>
-        <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>See the trace/quality-gate workflow run against your own new Splitter work, instead of only reading the pre-baked Story 1.1 result.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Run the traceability workflow against your recurring-expenses implementation and compare the resulting verdict to bmad-habit-demo's Story 1.1 CONCERNS baseline from Task 5.1. Did your slice earn a worse verdict, the same, or better — and does the rationale match what you'd expect given what you actually built?</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a new gate verdict for your story (even a FAIL, if you only implemented part of it) and one sentence comparing it to 1.1's.</li></ul></div>
-          <details><summary>Hint</summary>A narrower slice than 1.1's full vertical implementation should earn a comparable or worse verdict — if a half-built story comes back a clean PASS, look again at which scenarios were actually exercised.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Worked output — the quality gate</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See what an Implementation Readiness (IR) gate checks before any code is written — and notice it's a different gate from the test-quality gate you'll see in Topic 5.</span><span class="t-he">לראות מה שער מוכנות המימוש (Implementation Readiness, IR) בודק לפני שנכתב קוד כלשהו — ולשים לב שזה שער שונה משער איכות הבדיקות שתראו בנושא 5.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Open <code>implementation-readiness-report-2026-07-05.md</code>. Find the overall verdict and the advisory items. Without looking ahead, guess whether "READY" here means the same thing as a test-quality "PASS" — you'll confirm it in Task 5.1.</span><span class="t-he">פתחו את <code>implementation-readiness-report-2026-07-05.md</code>. מצאו את פסק‑הדין הכולל ואת פריטי ה‑advisory. בלי להסתכל קדימה, נחשו אם "READY" כאן אומר אותו דבר כמו "PASS" באיכות בדיקות — תאשרו זאת במשימה 5.1.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state the exact verdict string and the number of advisory (non-blocking) items reported.</span><span class="t-he">אתם יכולים לנסח את מחרוזת פסק‑הדין המדויקת ואת מספר פריטי ה‑advisory (הלא‑חוסמים) שדווחו.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The verdict lives in the document's frontmatter, not just the prose — check the very top of the file.</span><span class="t-he">פסק‑הדין נמצא ב‑frontmatter של המסמך, לא רק בפרוזה — בדקו ממש בראש הקובץ.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The readiness gate (IR)</a></div>
         </div>
       </div>
 
     </div>
 
     <div class="topic">
-      <div class="topic-head"><span class="dot"></span><h3>Compounding — make Splitter smarter next time</h3><span class="tmin">~5 min core + stretch</span></div>
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Meet the Test Architect</span><span class="t-he">הכירו את ה‑Test Architect</span></h3><span class="tmin"><span class="t-en">~4 min core + stretch</span><span class="t-he">~4 דק׳ ליבה + העמקה</span></span></div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Codify one lesson into your own Splitter CLAUDE.md</h4><span class="kind think">Thinking</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4><span class="t-en">Murat's verdict on Story 1.1</span><span class="t-he">פסק‑הדין של Murat על Story 1.1</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Close PLAN → DELEGATE → ASSESS → CODIFY on your own repo, for real — not hypothetically — by adding a rule to the Splitter <code>CLAUDE.md</code>/rules you started in Lab 1.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>In <code>projects/bmad-habit-demo</code>, skim <code>epic-1-retro-2026-07-05.md</code>'s action items — notice they're specific, owned, and file-targeted (e.g. "add a named test to a named file"), never vague. Now, based on something that went wrong, surprised you, or was unclear in your own recurring-expenses run this session, actually add one new line or short section to your Splitter <code>CLAUDE.md</code>/rules, in that same shape.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>Your Splitter <code>CLAUDE.md</code> or a rules file has one new line naming a concrete file, pattern, or convention that came directly from something you hit today — not a vague intention.</li></ul></div>
-          <details><summary>Hint</summary>CODIFY is the step most teams skip — an ungrounded "we should communicate better" doesn't survive to the next sprint; a specific test/file/rule does.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Lessons that improve every future session · PLAN → DELEGATE → ASSESS → CODIFY · CODIFY — the critical step · BMAD makes the loop first-class</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand what Murat (the Test Architect) actually checks, and confirm the IR gate and the trace gate are two different checks at two different times.</span><span class="t-he">להבין מה Murat (ה‑Test Architect) בודק בפועל, ולאשר שהשער של IR והשער של trace הם שתי בדיקות שונות בשתי נקודות זמן שונות.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Open <code>test-design-epic-1.md</code> and <code>_bmad-output/test-artifacts/traceability/gate-decision.json</code>. Find Story 1.1's gate verdict (one of PASS / CONCERNS / FAIL / WAIVED), the one specific scenario driving that verdict, and how much effort the gap would take to close.</span><span class="t-he">פתחו את <code>test-design-epic-1.md</code> ואת <code>_bmad-output/test-artifacts/traceability/gate-decision.json</code>. מצאו את פסק‑הדין של השער עבור Story 1.1 (אחד מ‑PASS / CONCERNS / FAIL / WAIVED), את התרחיש הספציפי האחד שמניע את פסק‑הדין הזה, וכמה מאמץ ייקח לסגור את הפער.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You can state the verdict, the scenario ID behind it, and why it's not a FAIL despite being incomplete.</span><span class="t-he">אתם יכולים לנסח את פסק‑הדין, את מזהה התרחיש שמאחוריו, ולמה זה לא FAIL למרות שזה לא שלם.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The rationale field spells out the exact coverage math (P0%, P1%, overall%) behind the verdict — read it before guessing.</span><span class="t-he">שדה ה‑rationale מפרט את חשבון הכיסוי המדויק (<span class="ltr">P0%, P1%, overall%</span>) שמאחורי פסק‑הדין — קראו אותו לפני שמנחשים.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Meet the Test Architect (Murat) · What Murat does · Quality gates — four verdicts · Where TEA plugs into the phases</a></div>
         </div>
       </div>
 
       <div class="task">
-        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4>When would you reach for Spec Kit instead?</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4><span class="t-en">What WDS would have added</span><span class="t-he">מה WDS היה מוסיף</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
         <div class="task-body">
-          <div class="g"><span class="lbl">Goal</span><div>Consolidate today's method choice against the lighter alternative, and leave with one concrete homework commitment.</div></div>
-          <div class="ch"><span class="lbl">Challenge</span><div>Given everything you've now seen inside a real BMAD run — agents, gates, sprint files, a retro — state one project type where you'd reach for GitHub Spec Kit's lighter single-file approach instead of BMAD's full team-of-agents pipeline, and one change you'll try on your own team's next spec within the next two weeks.</div></div>
-          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a concrete project type for Spec Kit — not "small projects," but what makes it small (one contributor? no separate QA? a weekend prototype?).</li><li>You've written one homework commitment with a date attached.</li></ul></div>
-          <details><summary>Hint</summary>The deciding factor is usually team size and how many genuinely separate roles exist to hand work between — not the size of the codebase.</details>
-          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Spec Kit vs BMAD — when to use which · Takeaways &amp; homework · Resources &amp; sources</a></div>
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Understand what Whiteport Design Studio (WDS) is for, and where it would have plugged in on top of the UX work this run already did.</span><span class="t-he">להבין למה משמש Whiteport Design Studio‏ (WDS), ואיפה הוא היה נכנס מעל עבודת ה‑UX שההרצה הזו כבר עשתה.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">This sandbox has no WDS run — only the core UX workflow's output (<code>EXPERIENCE.md</code>, <code>DESIGN.md</code>). Skim those two files, then sketch, in 2–3 sentences, what a WDS pass — with its own agents and artifacts — might have added for the habit tracker beyond what's already in them.</span><span class="t-he">בסביבת ה‑sandbox הזו אין הרצת WDS — רק פלט ה‑workflow של UX הליבתי (<code>EXPERIENCE.md</code>, <code>DESIGN.md</code>). עברו על שני הקבצים האלה בקצרה, ואז שרטטו, ב‑<span class="ltr">2–3</span> משפטים, מה מעבר WDS — עם האג'נטים והארטיפקטים שלו — היה יכול להוסיף למעקב ההרגלים מעבר למה שכבר יש בהם.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named at least one concrete thing (an artifact type, a research step, a persona) WDS would add beyond <code>DESIGN.md</code>/<code>EXPERIENCE.md</code>.</span><span class="t-he">נקבתם לפחות דבר קונקרטי אחד (סוג ארטיפקט, שלב מחקר, פרסונה) ש‑WDS היה מוסיף מעבר ל‑<code>DESIGN.md</code>/<code>EXPERIENCE.md</code>.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">Think about the difference between "here are the finished screens' design tokens" and "here's the psychological trigger map that justified them."</span><span class="t-he">חשבו על ההבדל בין "הנה design tokens של המסכים הגמורים" לבין "הנה מפת הטריגרים הפסיכולוגיים שהצדיקה אותם."</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Whiteport Design Studio · Agents &amp; artifacts · WDS vs the core UX workflow</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Implementation — drive recurring expenses through Splitter</span><span class="t-he">Implementation — העברת הוצאות חוזרות דרך Splitter</span></h3><span class="tmin"><span class="t-en">~24 min core + stretch</span><span class="t-he">~24 דק׳ ליבה + העמקה</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4><span class="t-en">Turn "recurring expenses" into a real BMAD story</span><span class="t-he">הפכו את "הוצאות חוזרות" ל‑story אמיתי של BMAD</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Get a real, implementation-ready story file created for a small new Splitter feature — recurring expenses (a recurring-expense template that materializes into a real expense on demand) — using the <code>bmm</code> skills you just installed.</span><span class="t-he">ליצור קובץ story אמיתי ומוכן‑למימוש עבור פיצ'ר קטן וחדש ב‑Splitter — הוצאות חוזרות (תבנית הוצאה חוזרת שמתממשת להוצאה אמיתית לפי דרישה) — תוך שימוש ב‑skills של <code>bmm</code> שהתקנתם הרגע.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">First, in <code>projects/bmad-habit-demo</code>, study the existing <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> story file's anatomy (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — that's the shape a real story file takes. Then, in your own Splitter repo, using Claude Code, describe the recurring-expenses feature in your own words and get BMAD's story-creation workflow to produce a real story file matching that same shape.</span><span class="t-he">קודם, ב‑<code>projects/bmad-habit-demo</code>, למדו את האנטומיה של קובץ ה‑story הקיים <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — זו הצורה שקובץ story אמיתי לובש. אחר כך, בריפו ה‑Splitter שלכם, תוך שימוש ב‑Claude Code, תארו את פיצ'ר ההוצאות החוזרות במילים שלכם וגרמו ל‑workflow יצירת ה‑story של BMAD להפיק קובץ story אמיתי באותה צורה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">A new story file exists in your Splitter repo, with the same section shape as bmad-habit-demo's 1-1 story.</span><span class="t-he">קיים קובץ story חדש בריפו ה‑Splitter שלכם, עם אותה צורת סקשנים כמו ה‑story 1-1 של bmad-habit-demo.</span></li><li><span class="t-en">It has at least 2–3 concrete, testable Acceptance Criteria for recurring expenses.</span><span class="t-he">יש בו לפחות <span class="ltr">2–3</span> קריטריוני קבלה קונקרטיים ובָּרי‑בדיקה עבור הוצאות חוזרות.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The story-creation workflow is now installed as a skill in your own Splitter repo — describe, in your own words, which story you want created next; you don't need an exact phrase.</span><span class="t-he">ה‑workflow ליצירת story מותקן עכשיו כ‑skill בריפו ה‑Splitter שלכם — תארו, במילים שלכם, איזה story אתם רוצים ליצור עכשיו; אין צורך בניסוח מדויק.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 4 in focus · Amelia owns the loop · Sprint planning → sprint-status.yaml · The per-story loop · Story file anatomy (1-1-*.md)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4><span class="t-en">Implement it, red to green, in Splitter</span><span class="t-he">ממשו אותו, מאדום לירוק, ב‑Splitter</span></h4><span class="kind hands"><span class="t-en">Hands-on</span><span class="t-he">תרגול מעשי</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Run the actual per-story dev loop — Amelia's implementation pass, via Quick Flow (<code>quick-dev</code>), the realistic path for a 25-minute slice — to turn your recurring-expenses story into working, tested Splitter code.</span><span class="t-he">להריץ בפועל את לולאת הפיתוח לכל story — מעבר המימוש של Amelia, דרך Quick Flow‏ (<code>quick-dev</code>), הנתיב הריאלי לפרוסה של 25 דקות — כדי להפוך את ה‑story של ההוצאות החוזרות לקוד Splitter עובד ובָּדוק.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Drive your Task 6.1 story through BMAD's Quick Flow in Splitter. End with the feature genuinely working: an expense can be marked recurring, and materializes into a real expense entry on demand (or whatever narrower scope you chose in 6.1).</span><span class="t-he">העבירו את ה‑story ממשימה 6.1 דרך ה‑Quick Flow של BMAD ב‑Splitter. סיימו עם הפיצ'ר עובד באמת: אפשר לסמן הוצאה כחוזרת, והיא מתממשת לרשומת הוצאה אמיתית לפי דרישה (או כל scope צר יותר שבחרתם ב‑6.1).</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">The full automated test suite is green end to end — the same health check from Setup, run again — not just your new tests; every pre-existing Splitter test still passes too.</span><span class="t-he">כל סוויטת הבדיקות האוטומטית ירוקה מקצה לקצה — אותה בדיקת תקינות מה‑Setup, מורצת שוב — לא רק הבדיקות החדשות שלכם; כל בדיקה קיימת של Splitter עדיין עוברת גם היא.</span></li><li><span class="t-en">You can point to at least 2–3 of the story's Acceptance Criteria implemented in real code under <code>src/splitter/</code>.</span><span class="t-he">אתם יכולים להצביע על לפחות <span class="ltr">2–3</span> מקריטריוני הקבלה של ה‑story שמומשו בקוד אמיתי תחת <code>src/splitter/</code>.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">If time is short, don't implement every angle of "recurring" — pick one clean vertical slice (e.g. create + materialize) and get that fully green rather than half-finishing everything. Want more rigor? Write one failing acceptance test first (ATDD), then make it pass — but Quick Flow alone clears Done-when.</span><span class="t-he">אם הזמן קצר, אל תממשו כל היבט של "חוזר" — בחרו פרוסה אנכית נקייה אחת (למשל create + materialize) והביאו אותה לירוק מלא במקום לחצות‑לגמור הכול. רוצים יותר קפדנות? כתבו קודם בדיקת קבלה נכשלת אחת (ATDD), ואז הביאו אותה לעבור — אבל Quick Flow לבדו מספיק כדי לסגור את "סיימת כאשר".</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Quick Flow shortcut (quick-dev) · ATDD — red, green, refactor</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4><span class="t-en">Regenerate the quality gate for your story</span><span class="t-he">חוללו מחדש את שער האיכות עבור ה‑story שלכם</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">See the trace/quality-gate workflow run against your own new Splitter work, instead of only reading the pre-baked Story 1.1 result.</span><span class="t-he">לראות את ה‑workflow של trace/שער‑איכות רץ מול העבודה החדשה שלכם ב‑Splitter, במקום רק לקרוא את התוצאה המוכנה מראש של Story 1.1.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Run the traceability workflow against your recurring-expenses implementation and compare the resulting verdict to bmad-habit-demo's Story 1.1 CONCERNS baseline from Task 5.1. Did your slice earn a worse verdict, the same, or better — and does the rationale match what you'd expect given what you actually built?</span><span class="t-he">הריצו את ה‑workflow של ה‑traceability מול המימוש שלכם להוצאות חוזרות, והשוו את פסק‑הדין המתקבל ל‑baseline של CONCERNS מ‑Story 1.1 של bmad-habit-demo ממשימה 5.1. האם הפרוסה שלכם קיבלה פסק‑דין גרוע יותר, זהה, או טוב יותר — והאם ה‑rationale תואם למה שהייתם מצפים בהינתן מה שבניתם בפועל?</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You have a new gate verdict for your story (even a FAIL, if you only implemented part of it) and one sentence comparing it to 1.1's.</span><span class="t-he">יש לכם פסק‑דין שער חדש עבור ה‑story שלכם (גם FAIL, אם מימשתם רק חלק ממנו) ומשפט אחד שמשווה אותו לזה של 1.1.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">A narrower slice than 1.1's full vertical implementation should earn a comparable or worse verdict — if a half-built story comes back a clean PASS, look again at which scenarios were actually exercised.</span><span class="t-he">פרוסה צרה יותר מהמימוש האנכי המלא של 1.1 אמורה לקבל פסק‑דין דומה או גרוע יותר — אם story שנבנה רק בחצי חוזר עם PASS נקי, בדקו שוב אילו תרחישים באמת הופעלו.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Worked output — the quality gate</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3><span class="t-en">Compounding — make Splitter smarter next time</span><span class="t-he">הנדסה מצטברת — הפכו את Splitter לחכם יותר בפעם הבאה</span></h3><span class="tmin"><span class="t-en">~5 min core + stretch</span><span class="t-he">~5 דק׳ ליבה + העמקה</span></span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4><span class="t-en">Codify one lesson into your own Splitter CLAUDE.md</span><span class="t-he">קדדו לקח אחד לתוך ה‑CLAUDE.md של ה‑Splitter שלכם</span></h4><span class="kind think"><span class="t-en">Thinking</span><span class="t-he">חשיבה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Close PLAN → DELEGATE → ASSESS → CODIFY on your own repo, for real — not hypothetically — by adding a rule to the Splitter <code>CLAUDE.md</code>/rules you started in Lab 1.</span><span class="t-he">לסגור את PLAN → DELEGATE → ASSESS → CODIFY על הריפו שלכם, באמת — לא באופן היפותטי — על ידי הוספת כלל ל‑<code>CLAUDE.md</code>/rules של Splitter שהתחלתם במעבדה 1.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">In <code>projects/bmad-habit-demo</code>, skim <code>epic-1-retro-2026-07-05.md</code>'s action items — notice they're specific, owned, and file-targeted (e.g. "add a named test to a named file"), never vague. Now, based on something that went wrong, surprised you, or was unclear in your own recurring-expenses run this session, actually add one new line or short section to your Splitter <code>CLAUDE.md</code>/rules, in that same shape.</span><span class="t-he">ב‑<code>projects/bmad-habit-demo</code>, עברו בקצרה על פריטי הפעולה של <code>epic-1-retro-2026-07-05.md</code> — שימו לב שהם ספציפיים, בעלי בעלים, וממוקדי‑קובץ (למשל "הוסיפו בדיקה בשם מסוים לקובץ בשם מסוים"), אף פעם לא מעורפלים. עכשיו, בהתבסס על משהו שהשתבש, הפתיע אתכם, או לא היה ברור בהרצת ההוצאות החוזרות שלכם בסשן הזה, הוסיפו בפועל שורה חדשה אחת או סקשן קצר ל‑<code>CLAUDE.md</code>/rules של Splitter, באותה צורה.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">Your Splitter <code>CLAUDE.md</code> or a rules file has one new line naming a concrete file, pattern, or convention that came directly from something you hit today — not a vague intention.</span><span class="t-he">ל‑<code>CLAUDE.md</code> של ה‑Splitter שלכם או לקובץ rules יש שורה חדשה אחת שנוקבת בקובץ, בתבנית, או במוסכמה קונקרטיים שנבעו ישירות ממשהו שנתקלתם בו היום — לא כוונה מעורפלת.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">CODIFY is the step most teams skip — an ungrounded "we should communicate better" doesn't survive to the next sprint; a specific test/file/rule does.</span><span class="t-he">CODIFY הוא השלב שרוב הצוותים מדלגים עליו — "כדאי שנתקשר יותר טוב" בלי עיגון לא שורד לספרינט הבא; בדיקה/קובץ/כלל ספציפיים כן שורדים.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Lessons that improve every future session · PLAN → DELEGATE → ASSESS → CODIFY · CODIFY — the critical step · BMAD makes the loop first-class</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4><span class="t-en">When would you reach for Spec Kit instead?</span><span class="t-he">מתי הייתם פונים ל‑Spec Kit במקום?</span></h4><span class="kind stretch"><span class="t-en">Stretch</span><span class="t-he">העמקה</span></span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl"><span class="t-en">Goal</span><span class="t-he">מטרה</span></span><div><span class="t-en">Consolidate today's method choice against the lighter alternative, and leave with one concrete homework commitment.</span><span class="t-he">לגבש את בחירת השיטה של היום מול החלופה הקלה יותר, ולצאת עם התחייבות שיעורי‑בית קונקרטית אחת.</span></div></div>
+          <div class="ch"><span class="lbl"><span class="t-en">Challenge</span><span class="t-he">אתגר</span></span><div><span class="t-en">Given everything you've now seen inside a real BMAD run — agents, gates, sprint files, a retro — state one project type where you'd reach for GitHub Spec Kit's lighter single-file approach instead of BMAD's full team-of-agents pipeline, and one change you'll try on your own team's next spec within the next two weeks.</span><span class="t-he">בהינתן כל מה שראיתם עכשיו בתוך הרצת BMAD אמיתית — אג'נטים, שערים, קבצי ספרינט, רטרו — נקבו סוג פרויקט אחד שבו הייתם פונים לגישת הקובץ‑היחיד הקלה יותר של GitHub Spec Kit במקום לצינור צוות‑האג'נטים המלא של BMAD, ושינוי אחד שתנסו במפרט הבא של הצוות שלכם תוך השבועיים הקרובים.</span></div></div>
+          <div class="dw"><span class="lbl"><span class="t-en">Done when</span><span class="t-he">סיימת כאשר</span></span><ul><li><span class="t-en">You've named a concrete project type for Spec Kit — not "small projects," but what makes it small (one contributor? no separate QA? a weekend prototype?).</span><span class="t-he">נקבתם סוג פרויקט קונקרטי עבור Spec Kit — לא "פרויקטים קטנים," אלא מה הופך אותו לקטן (תורם אחד? בלי QA נפרד? פרוטוטייפ של סוף שבוע?).</span></li><li><span class="t-en">You've written one homework commitment with a date attached.</span><span class="t-he">כתבתם התחייבות שיעורי‑בית אחת עם תאריך מצורף.</span></li></ul></div>
+          <details><summary><span class="t-en">Hint</span><span class="t-he">רמז</span></summary><span class="t-en">The deciding factor is usually team size and how many genuinely separate roles exist to hand work between — not the size of the codebase.</span><span class="t-he">הגורם המכריע הוא בדרך כלל גודל הצוות וכמה תפקידים נפרדים באמת קיימים כדי להעביר ביניהם עבודה — לא גודל בסיס הקוד.</span></details>
+          <div class="src"><span class="t-en">Deck:</span><span class="t-he">מצגת:</span> <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Spec Kit vs BMAD — when to use which · Takeaways &amp; homework · Resources &amp; sources</a></div>
         </div>
       </div>
 
@@ -368,63 +368,63 @@ body.he-mode .t-he{display:inline}
 
 <section>
   <div class="wrap">
-    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
-    <p class="section-sub">Every titled slide of the Session 2 deck maps to a task above — nothing skipped.</p>
+    <h2 class="section-title"><span class="bar"></span><span class="t-en">Concept coverage</span><span class="t-he">כיסוי מושגים</span></h2>
+    <p class="section-sub"><span class="t-en">Every titled slide of the Session 2 deck maps to a task above — nothing skipped.</span><span class="t-he">כל שקופית עם כותרת במצגת מפגש 2 ממופה למשימה למעלה — שום דבר לא הושמט.</span></p>
     <details class="matrix">
-      <summary>Coverage matrix — 51 concepts → tasks</summary>
+      <summary><span class="t-en">Coverage matrix — 51 concepts → tasks</span><span class="t-he">מטריצת כיסוי — מיפוי של 51 מושגים למשימות</span></summary>
       <table>
-        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
-        <tr><td>Spec-Driven Dev · Where we left off → today's pivot</td><td class="tk">1.1</td></tr>
-        <tr><td>Spec-Driven Dev · Today's agenda</td><td class="tk">1.1</td></tr>
-        <tr><td>Spec-Driven Dev · Vibe coding &amp; why it breaks at scale</td><td class="tk">1.1</td></tr>
-        <tr><td>Spec-Driven Dev · The spec is the artifact</td><td class="tk">1.1</td></tr>
-        <tr><td>Spec-Driven Dev · EARS notation — constrain the ambiguity</td><td class="tk">1.2</td></tr>
-        <tr><td>Spec-Driven Dev · The project constitution</td><td class="tk">1.1</td></tr>
-        <tr><td>Spec-Driven Dev · The SDD tools landscape</td><td class="tk">1.3</td></tr>
-        <tr><td>Spec-Driven Dev · GitHub Spec Kit, in one slide</td><td class="tk">1.3</td></tr>
-        <tr><td>BMAD · A team of specialist agents in your repo</td><td class="tk">2.1</td></tr>
-        <tr><td>BMAD · Why it differs from plain spec-driven</td><td class="tk">2.1</td></tr>
-        <tr><td>BMAD · Installation</td><td class="tk">2.1</td></tr>
-        <tr><td>BMAD · The module map</td><td class="tk">2.1</td></tr>
-        <tr><td>BMAD · The BMM cast — six agents</td><td class="tk">2.2</td></tr>
-        <tr><td>BMAD · The end-to-end pipeline</td><td class="tk">2.2</td></tr>
-        <tr><td>BMAD · Scale-adaptive — three tracks</td><td class="tk">2.2</td></tr>
-        <tr><td>Analysis · The combined flow — Phase 1 in focus</td><td class="tk">3.1</td></tr>
-        <tr><td>Analysis · Explore the problem before committing</td><td class="tk">3.1</td></tr>
-        <tr><td>Analysis · Workflows &amp; skills</td><td class="tk">3.1</td></tr>
-        <tr><td>Analysis · Worked output — brief.md</td><td class="tk">3.1</td></tr>
-        <tr><td>Planning · The combined flow — Phase 2 in focus</td><td class="tk">3.2</td></tr>
-        <tr><td>Planning · Define what to build, and for whom</td><td class="tk">3.2</td></tr>
-        <tr><td>Planning · The PRD workflow (bmad-prd)</td><td class="tk">3.2</td></tr>
-        <tr><td>Planning · Worked output — prd.md</td><td class="tk">3.2</td></tr>
-        <tr><td>Planning · Document sharding</td><td class="tk">3.2</td></tr>
-        <tr><td>Solutioning · The combined flow — Phase 3 in focus</td><td class="tk">4.1</td></tr>
-        <tr><td>Solutioning · Decide how to build it — then gate</td><td class="tk">4.1</td></tr>
-        <tr><td>Solutioning · Architecture, epics &amp; stories</td><td class="tk">4.1</td></tr>
-        <tr><td>Solutioning · The readiness gate (IR)</td><td class="tk">4.2</td></tr>
-        <tr><td>Solutioning · Worked output — architecture &amp; epics</td><td class="tk">4.1</td></tr>
-        <tr><td>Implementation · The combined flow — Phase 4 in focus</td><td class="tk">6.1</td></tr>
-        <tr><td>Implementation · Amelia owns the loop</td><td class="tk">6.1</td></tr>
-        <tr><td>Implementation · Sprint planning → sprint-status.yaml</td><td class="tk">6.1</td></tr>
-        <tr><td>Implementation · The per-story loop</td><td class="tk">6.1</td></tr>
-        <tr><td>Implementation · Story file anatomy (1-1-*.md)</td><td class="tk">6.1</td></tr>
-        <tr><td>Implementation · Worked output — the quality gate</td><td class="tk">6.3</td></tr>
-        <tr><td>Implementation · Quick Flow shortcut (quick-dev)</td><td class="tk">6.2</td></tr>
-        <tr><td>Test Architect · Meet the Test Architect (Murat)</td><td class="tk">5.1</td></tr>
-        <tr><td>Test Architect · What Murat does</td><td class="tk">5.1</td></tr>
-        <tr><td>Test Architect · ATDD — red, green, refactor</td><td class="tk">6.2</td></tr>
-        <tr><td>Test Architect · Quality gates — four verdicts</td><td class="tk">5.1</td></tr>
-        <tr><td>Test Architect · Where TEA plugs into the phases</td><td class="tk">5.1</td></tr>
-        <tr><td>Design (WDS) · Whiteport Design Studio</td><td class="tk">5.2</td></tr>
-        <tr><td>Design (WDS) · Agents &amp; artifacts</td><td class="tk">5.2</td></tr>
-        <tr><td>Design (WDS) · WDS vs the core UX workflow</td><td class="tk">5.2</td></tr>
-        <tr><td>Compounding · Lessons that improve every future session</td><td class="tk">7.1</td></tr>
-        <tr><td>Compounding · PLAN → DELEGATE → ASSESS → CODIFY</td><td class="tk">7.1</td></tr>
-        <tr><td>Compounding · CODIFY — the critical step</td><td class="tk">7.1</td></tr>
-        <tr><td>Compounding · BMAD makes the loop first-class</td><td class="tk">7.1</td></tr>
-        <tr><td>Wrap-up · Spec Kit vs BMAD — when to use which</td><td class="tk">7.2</td></tr>
-        <tr><td>Wrap-up · Takeaways &amp; homework</td><td class="tk">7.2</td></tr>
-        <tr><td>Wrap-up · Resources &amp; sources</td><td class="tk">7.2</td></tr>
+        <tr><th><span class="t-en">Deck concept (kicker · title)</span><span class="t-he">מושג במצגת (kicker · כותרת)</span></th><th><span class="t-en">Task</span><span class="t-he">משימה</span></th></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · Where we left off → today's pivot</span><span class="t-he">פיתוח מונחה‑מפרט · איפה עצרנו ← הפיבוט של היום</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · Today's agenda</span><span class="t-he">פיתוח מונחה‑מפרט · האג'נדה להיום</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · Vibe coding &amp; why it breaks at scale</span><span class="t-he">פיתוח מונחה‑מפרט · Vibe coding ולמה זה נשבר בסקייל</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · The spec is the artifact</span><span class="t-he">פיתוח מונחה‑מפרט · המפרט הוא הארטיפקט</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · EARS notation — constrain the ambiguity</span><span class="t-he">פיתוח מונחה‑מפרט · כתיב EARS — לרסן את העמימות</span></td><td class="tk">1.2</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · The project constitution</span><span class="t-he">פיתוח מונחה‑מפרט · חוקת הפרויקט</span></td><td class="tk">1.1</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · The SDD tools landscape</span><span class="t-he">פיתוח מונחה‑מפרט · נוף כלי ה‑SDD</span></td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">Spec-Driven Dev · GitHub Spec Kit, in one slide</span><span class="t-he">פיתוח מונחה‑מפרט · GitHub Spec Kit בשקופית אחת</span></td><td class="tk">1.3</td></tr>
+        <tr><td><span class="t-en">BMAD · A team of specialist agents in your repo</span><span class="t-he">BMAD · צוות אג'נטים מומחים בתוך הריפו שלכם</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">BMAD · Why it differs from plain spec-driven</span><span class="t-he">BMAD · במה זה שונה מ‑SDD רגיל</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">BMAD · Installation</span><span class="t-he">BMAD · התקנה</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">BMAD · The module map</span><span class="t-he">BMAD · מפת המודולים</span></td><td class="tk">2.1</td></tr>
+        <tr><td><span class="t-en">BMAD · The BMM cast — six agents</span><span class="t-he">BMAD · הקאסט של BMM — שישה אג'נטים</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">BMAD · The end-to-end pipeline</span><span class="t-he">BMAD · הצינור מקצה לקצה</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">BMAD · Scale-adaptive — three tracks</span><span class="t-he">BMAD · מסתגל לקנה מידה — שלושה מסלולים</span></td><td class="tk">2.2</td></tr>
+        <tr><td><span class="t-en">Analysis · The combined flow — Phase 1 in focus</span><span class="t-he">ניתוח · הזרימה המשולבת — שלב 1 בפוקוס</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Analysis · Explore the problem before committing</span><span class="t-he">ניתוח · לחקור את הבעיה לפני שמתחייבים</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Analysis · Workflows &amp; skills</span><span class="t-he">ניתוח · Workflows ו‑skills</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Analysis · Worked output — brief.md</span><span class="t-he">ניתוח · התוצר בפועל — brief.md</span></td><td class="tk">3.1</td></tr>
+        <tr><td><span class="t-en">Planning · The combined flow — Phase 2 in focus</span><span class="t-he">תכנון · הזרימה המשולבת — שלב 2 בפוקוס</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Planning · Define what to build, and for whom</span><span class="t-he">תכנון · להגדיר מה בונים, ולמי</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Planning · The PRD workflow (bmad-prd)</span><span class="t-he">תכנון · תהליך ה‑PRD (bmad-prd)</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Planning · Worked output — prd.md</span><span class="t-he">תכנון · התוצר בפועל — prd.md</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Planning · Document sharding</span><span class="t-he">תכנון · פיצול מסמכים (sharding)</span></td><td class="tk">3.2</td></tr>
+        <tr><td><span class="t-en">Solutioning · The combined flow — Phase 3 in focus</span><span class="t-he">Solutioning · הזרימה המשולבת — שלב 3 בפוקוס</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Solutioning · Decide how to build it — then gate</span><span class="t-he">Solutioning · להחליט איך בונים — ואז שער</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Solutioning · Architecture, epics &amp; stories</span><span class="t-he">Solutioning · ארכיטקטורה, אפיקים ו‑stories</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Solutioning · The readiness gate (IR)</span><span class="t-he">Solutioning · שער המוכנות (IR)</span></td><td class="tk">4.2</td></tr>
+        <tr><td><span class="t-en">Solutioning · Worked output — architecture &amp; epics</span><span class="t-he">Solutioning · התוצר בפועל — ארכיטקטורה ואפיקים</span></td><td class="tk">4.1</td></tr>
+        <tr><td><span class="t-en">Implementation · The combined flow — Phase 4 in focus</span><span class="t-he">מימוש · הזרימה המשולבת — שלב 4 בפוקוס</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Implementation · Amelia owns the loop</span><span class="t-he">מימוש · Amelia מחזיקה את הלולאה</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Implementation · Sprint planning → sprint-status.yaml</span><span class="t-he">מימוש · תכנון ספרינט ← sprint-status.yaml</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Implementation · The per-story loop</span><span class="t-he">מימוש · הלולאה לכל story</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Implementation · Story file anatomy (1-1-*.md)</span><span class="t-he">מימוש · אנטומיה של קובץ story (1-1-*.md)</span></td><td class="tk">6.1</td></tr>
+        <tr><td><span class="t-en">Implementation · Worked output — the quality gate</span><span class="t-he">מימוש · התוצר בפועל — שער האיכות</span></td><td class="tk">6.3</td></tr>
+        <tr><td><span class="t-en">Implementation · Quick Flow shortcut (quick-dev)</span><span class="t-he">מימוש · קיצור דרך Quick Flow (quick-dev)</span></td><td class="tk">6.2</td></tr>
+        <tr><td><span class="t-en">Test Architect · Meet the Test Architect (Murat)</span><span class="t-he">Test Architect · הכירו את ה‑Test Architect (Murat)</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Test Architect · What Murat does</span><span class="t-he">Test Architect · מה Murat עושה</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Test Architect · ATDD — red, green, refactor</span><span class="t-he">Test Architect · ATDD — red, green, refactor</span></td><td class="tk">6.2</td></tr>
+        <tr><td><span class="t-en">Test Architect · Quality gates — four verdicts</span><span class="t-he">Test Architect · שערי איכות — ארבעה פסקי‑דין</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Test Architect · Where TEA plugs into the phases</span><span class="t-he">Test Architect · היכן TEA נכנס בשלבים</span></td><td class="tk">5.1</td></tr>
+        <tr><td><span class="t-en">Design (WDS) · Whiteport Design Studio</span><span class="t-he">עיצוב (WDS) · Whiteport Design Studio</span></td><td class="tk">5.2</td></tr>
+        <tr><td><span class="t-en">Design (WDS) · Agents &amp; artifacts</span><span class="t-he">עיצוב (WDS) · אג'נטים וארטיפקטים</span></td><td class="tk">5.2</td></tr>
+        <tr><td><span class="t-en">Design (WDS) · WDS vs the core UX workflow</span><span class="t-he">עיצוב (WDS) · WDS מול זרימת ה‑UX הליבתית</span></td><td class="tk">5.2</td></tr>
+        <tr><td><span class="t-en">Compounding · Lessons that improve every future session</span><span class="t-he">הנדסה מצטברת · לקחים שמשפרים כל סשן עתידי</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Compounding · PLAN → DELEGATE → ASSESS → CODIFY</span><span class="t-he">הנדסה מצטברת · PLAN → DELEGATE → ASSESS → CODIFY</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Compounding · CODIFY — the critical step</span><span class="t-he">הנדסה מצטברת · CODIFY — הצעד הקריטי</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Compounding · BMAD makes the loop first-class</span><span class="t-he">הנדסה מצטברת · BMAD הופך את הלולאה לאזרחית סוג‑ראשון</span></td><td class="tk">7.1</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Spec Kit vs BMAD — when to use which</span><span class="t-he">סיכום · Spec Kit מול BMAD — מתי להשתמש במה</span></td><td class="tk">7.2</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Takeaways &amp; homework</span><span class="t-he">סיכום · תובנות ושיעורי בית</span></td><td class="tk">7.2</td></tr>
+        <tr><td><span class="t-en">Wrap-up · Resources &amp; sources</span><span class="t-he">סיכום · משאבים ומקורות</span></td><td class="tk">7.2</td></tr>
       </table>
     </details>
   </div>
@@ -432,8 +432,8 @@ body.he-mode .t-he{display:inline}
 
 <footer>
   <div class="wrap">
-    <div>RavTech · Agentic Engineering Bootcamp — Lab 2</div>
-    <div><a href="lab-1-foundations.html">← Lab 1</a> · <a href="index.html">Bootcamp home</a> · <a href="lab-3-mcp-skills.html">Lab 3 →</a></div>
+    <div><span class="t-en">RavTech · Agentic Engineering Bootcamp — Lab 2</span><span class="t-he">RavTech · בוטקאמפ הנדסה אג'נטית — מעבדה 2</span></div>
+    <div><a href="lab-1-foundations.html"><span class="t-en">← Lab 1</span><span class="t-he"><span class="ltr">→</span> מעבדה 1</span></a> · <a href="index.html"><span class="t-en">Bootcamp home</span><span class="t-he">דף הבית של הבוטקאמפ</span></a> · <a href="lab-3-mcp-skills.html"><span class="t-en">Lab 3 →</span><span class="t-he">מעבדה 3 <span class="ltr">←</span></span></a></div>
   </div>
 </footer>
 
