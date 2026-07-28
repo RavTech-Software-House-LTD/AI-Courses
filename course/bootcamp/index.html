@@ -39,7 +39,7 @@ code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:iso
 /* ---------- sections ---------- */
 section{padding:52px 0 8px}
 .section-title{font-size:26px;font-weight:800;margin-bottom:6px}
-.section-title .bar{display:inline-block;width:34px;height:5px;border-radius:3px;background:var(--rt-accent);margin-right:12px;vertical-align:6px}
+.section-title .bar{display:inline-block;width:34px;height:5px;border-radius:3px;background:var(--rt-accent);margin-inline-end:12px;vertical-align:6px}
 .section-sub{color:var(--rt-text-2);margin-bottom:26px;max-width:820px}
 
 /* ---------- arc strip (5 sessions -> 3 days) ---------- */
@@ -55,7 +55,7 @@ section{padding:52px 0 8px}
 .day-head{background:var(--rt-navy);color:#fff;padding:18px 26px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
 .day-head .dnum{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rt-cyan)}
 .day-head h3{font-size:21px;font-weight:800}
-.day-head .dtime{margin-left:auto;font-size:13.5px;color:#9fb3cc;font-weight:600}
+.day-head .dtime{margin-inline-start:auto;font-size:13.5px;color:#9fb3cc;font-weight:600}
 .sched{width:100%;border-collapse:collapse}
 .sched td{padding:11px 26px;border-top:1px solid var(--rt-border);font-size:15px;vertical-align:top}
 .sched tr:first-child td{border-top:none}
@@ -68,7 +68,7 @@ section{padding:52px 0 8px}
 .sched tr.lab td a{color:var(--rt-blue)}
 .sched td .bl a{color:var(--rt-navy);text-decoration:none;border-bottom:1px solid var(--rt-border)}
 .sched td .bl a:hover{border-bottom-color:var(--rt-blue);color:var(--rt-blue)}
-.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;margin-inline-start:8px;vertical-align:2px}
 .tag.theory{background:var(--rt-surface-2);color:var(--rt-blue)}
 .tag.lab{background:var(--rt-cyan);color:var(--rt-navy)}
 .tag.admin{background:#fff3e8;color:var(--rt-accent)}
@@ -89,7 +89,7 @@ section{padding:52px 0 8px}
 .setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:26px 30px;box-shadow:var(--rt-shadow-md)}
 .setup h3{color:#fff;font-size:19px;font-weight:800;margin-bottom:4px}
 .setup .lead{font-size:14px;color:#9fb3cc;margin-bottom:18px}
-.setup ol{margin-left:20px;display:grid;gap:10px}
+.setup ol{margin-inline-start:20px;display:grid;gap:10px}
 .setup li{font-size:14.5px}
 .setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:2px 8px;font-size:12.5px}
 .setup .why{color:#8fa4c0;font-size:12.5px;display:block;margin-top:1px}
@@ -108,9 +108,26 @@ section{padding:52px 0 8px}
 footer{margin-top:56px;background:var(--rt-navy-deep);color:#8fa4c0;padding:26px 0;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--rt-cyan);text-decoration:none}
+
+/* ===== i18n — EN/HE toggle (see .claude/rules/bilingual-rtl.md) ===== */
+.t-he{display:none}
+body.he-mode .t-en{display:none}
+body.he-mode .t-he{display:inline}
+/* numeric / Latin / arrow fragments that must not reorder or mirror inside Hebrew.
+   Font-neutral, unlike .mono — use this, not .mono, for fragments inside prose. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.hud{position:fixed;top:13px;right:18px;z-index:60}
+.hud button{font-family:'Heebo',sans-serif;font-size:12.5px;font-weight:700;color:#e8f1fb;background:rgba(5,13,28,.92);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;cursor:pointer;box-shadow:0 4px 14px rgba(10,31,61,.35);backdrop-filter:blur(6px)}
+.hud button:hover{color:#fff;border-color:var(--rt-cyan);background:rgba(8,22,46,.96)}
+/* footer keeps brand left / nav right — space-between would swap sides in RTL (cf. the decks' .s-foot) */
+[dir="rtl"] footer .wrap{direction:ltr}
+[dir="rtl"] footer .wrap>div{direction:rtl}
+/* schedule time column is pure digits: RTL would render 10:00–10:15 as 10:15–10:00 */
+[dir="rtl"] .sched td.t{direction:ltr;text-align:right}
 </style>
 </head>
 <body>
+<div class="hud"><button data-act="lang">🌐 עברית (L)</button></div>
 
 <div class="hero">
   <div class="wrap">
@@ -290,5 +307,28 @@ footer a{color:var(--rt-cyan);text-decoration:none}
   </div>
 </footer>
 
+<script>
+/* ===== language toggle (EN ⇄ HE) — shared key so the choice follows the presenter deck→lab ===== */
+(function(){
+  var LANG_KEY='rtCourseLang';
+  var langBtn=document.querySelector('.hud [data-act="lang"]');
+  function setLang(l,persist){
+    var he=(l==='he');
+    document.documentElement.setAttribute('dir',he?'rtl':'ltr');
+    document.documentElement.setAttribute('lang',he?'he':'en');
+    document.body.classList.toggle('he-mode',he);
+    if(langBtn)langBtn.textContent=he?'\uD83C\uDF10 EN (L)':'\uD83C\uDF10 \u05E2\u05D1\u05E8\u05D9\u05EA (L)';
+    if(persist){try{localStorage.setItem(LANG_KEY,l);}catch(e){}}
+  }
+  function toggleLang(){setLang(document.body.classList.contains('he-mode')?'en':'he',true);}
+  if(langBtn)langBtn.addEventListener('click',toggleLang);
+  addEventListener('keydown',function(e){
+    if(e.target.matches('input,textarea,select'))return;
+    if(e.key==='l'||e.key==='L'||e.key==='\u05DA')toggleLang();   /* ך = the L key on the Hebrew layout */
+  });
+  var saved=null;try{saved=localStorage.getItem(LANG_KEY);}catch(e){}
+  setLang((new URLSearchParams(location.search).get('lang')||saved)==='he'?'he':'en');
+})();
+</script>
 </body>
 </html>

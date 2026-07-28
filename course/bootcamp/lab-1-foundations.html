@@ -42,13 +42,13 @@ p code,li code,td code,.g code,.ch code,.dw code{background:var(--rt-surface-2);
 /* ---------- generic sections ---------- */
 section{padding:38px 0 4px}
 .section-title{font-size:22px;font-weight:800;margin-bottom:4px}
-.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-inline-end:11px;vertical-align:5px}
 .section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
 
 /* ---------- setup & reset cards (ONLY place literal commands are allowed) ---------- */
 .setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
 .setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
-.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup ul{margin-inline-start:18px;display:grid;gap:6px;font-size:14px}
 .setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
 .warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
 .warn b{color:var(--rt-red)}
@@ -58,14 +58,14 @@ section{padding:38px 0 4px}
 .topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
 .topic-head .dot{width:12px;height:12px;border-radius:50%;background:var(--lab);flex:none}
 .topic-head h3{font-size:19px;font-weight:800}
-.topic-head .tmin{margin-left:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+.topic-head .tmin{margin-inline-start:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
 
 /* ---------- task card ---------- */
 .task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
 .task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
 .task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
 .task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
-.task-head .kind{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.task-head .kind{margin-inline-start:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
 .kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
 .kind.think{background:#fff3e8;color:var(--rt-accent)}
 .kind.stretch{background:#eee9ff;color:#5b3fd6}
@@ -75,7 +75,7 @@ section{padding:38px 0 4px}
 .g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
 .ch .lbl{background:#fff3e8;color:var(--rt-accent)}
 .dw .lbl{background:#e6f7ef;color:#00795c}
-.dw ul{margin-left:18px;display:grid;gap:3px}
+.dw ul{margin-inline-start:18px;display:grid;gap:3px}
 .task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
 .task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
 .task-body details[open] summary{margin-bottom:5px}
@@ -95,9 +95,29 @@ section{padding:38px 0 4px}
 footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--rt-cyan);text-decoration:none}
+
+/* ===== i18n — EN/HE toggle (see .claude/rules/bilingual-rtl.md) ===== */
+.t-he{display:none}
+body.he-mode .t-en{display:none}
+body.he-mode .t-he{display:inline}
+/* numeric / Latin / arrow fragments that must not reorder or mirror inside Hebrew.
+   Font-neutral, unlike .mono — use this, not .mono, for fragments inside prose. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+.hud{position:fixed;top:13px;right:18px;z-index:60}
+.hud button{font-family:'Heebo',sans-serif;font-size:12.5px;font-weight:700;color:#e8f1fb;background:rgba(5,13,28,.92);border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;cursor:pointer;box-shadow:0 4px 14px rgba(10,31,61,.35);backdrop-filter:blur(6px)}
+.hud button:hover{color:#fff;border-color:var(--rt-cyan);background:rgba(8,22,46,.96)}
+/* footer keeps brand left / nav right — space-between would swap sides in RTL (cf. the decks' .s-foot) */
+[dir="rtl"] footer .wrap{direction:ltr}
+[dir="rtl"] footer .wrap>div{direction:rtl}
+/* task ids never translate: "S.1"→"1.S", "2.7, 2.10"→"2.10, 2.7" */
+[dir="rtl"] .tno{direction:ltr}
+[dir="rtl"] .tk{direction:ltr;text-align:right}
+/* header must follow the body cells, which flip to the right in RTL */
+[dir="rtl"] .matrix th{text-align:right}
 </style>
 </head>
 <body>
+<div class="hud"><button data-act="lang">🌐 עברית (L)</button></div>
 
 <div class="hero">
   <div class="wrap">
@@ -498,6 +518,28 @@ footer a{color:var(--rt-cyan);text-decoration:none}
     if(saved[i])b.checked=true;
     b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
   });
+})();
+
+/* ===== language toggle (EN ⇄ HE) — shared key so the choice follows the presenter deck→lab ===== */
+(function(){
+  var LANG_KEY='rtCourseLang';
+  var langBtn=document.querySelector('.hud [data-act="lang"]');
+  function setLang(l,persist){
+    var he=(l==='he');
+    document.documentElement.setAttribute('dir',he?'rtl':'ltr');
+    document.documentElement.setAttribute('lang',he?'he':'en');
+    document.body.classList.toggle('he-mode',he);
+    if(langBtn)langBtn.textContent=he?'\uD83C\uDF10 EN (L)':'\uD83C\uDF10 \u05E2\u05D1\u05E8\u05D9\u05EA (L)';
+    if(persist){try{localStorage.setItem(LANG_KEY,l);}catch(e){}}
+  }
+  function toggleLang(){setLang(document.body.classList.contains('he-mode')?'en':'he',true);}
+  if(langBtn)langBtn.addEventListener('click',toggleLang);
+  addEventListener('keydown',function(e){
+    if(e.target.matches('input,textarea,select'))return;
+    if(e.key==='l'||e.key==='L'||e.key==='\u05DA')toggleLang();   /* ך = the L key on the Hebrew layout */
+  });
+  var saved=null;try{saved=localStorage.getItem(LANG_KEY);}catch(e){}
+  setLang((new URLSearchParams(location.search).get('lang')||saved)==='he'?'he':'en');
 })();
 </script>
 </body>

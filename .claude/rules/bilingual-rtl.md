@@ -1,6 +1,6 @@
 # Bilingual EN/HE Decks — RTL Behavior
 
-All five session decks are bilingual: a HUD toggle (🌐 button, or key **L**) switches the whole deck between English (LTR) and Hebrew (RTL). This rule defines what flips and what must **not** flip when switching to Hebrew. Session-title/kicker/footer/TOPICS specifics live in @.claude/rules/slide-titles.md; this file governs RTL layout behavior.
+All five session decks **and six of the seven bootcamp pages** are bilingual: a HUD toggle (🌐 button, or key **L**) switches the whole page between English (LTR) and Hebrew (RTL). This rule defines what flips and what must **not** flip when switching to Hebrew. Session-title/kicker/footer/TOPICS specifics live in @.claude/rules/slide-titles.md; this file governs RTL layout behavior. Bootcamp-specific additions are in the last section.
 
 ## The mechanism
 
@@ -44,3 +44,21 @@ The **slide counter** (`#counter`, top-left) is an exception — it is pinned LT
 
 - Screenshot the affected slide at 1280×720 in both `?lang=he` and default; confirm no overflow/clipping and that animations/diagrams are identical (unmirrored) in both.
 - Confirm `t-en` count == `t-he` count in the file, and the `git diff` touches **zero** `.notes-src` lines.
+- Count with the full attribute — `grep -o 'class="t-he"'`. A loose `t-he` substring grep matches inside unrelated names (`part-head`, `context-engineering`) and silently inflates the count.
+- **The balance check cannot catch a *missed* translation** — an element left entirely in English keeps `t-en`/`t-he` equal. The check that does catch it is a TreeWalker over the **live** DOM at `?lang=he`, listing visible text nodes not inside `.t-en`/`.t-he`/`code`/`.mono`/`.ltr`; every remaining hit should be a product name, URL, or number. Walk the live DOM — a detached `cloneNode` doesn't inherit `body.he-mode` and shows both languages.
+
+## Bootcamp pages (`course/bootcamp/`)
+
+Six of the seven pages — `index.html` and `lab-1`…`lab-5` — carry the same mechanism as the decks: the `t-en`/`t-he` span contract, `setLang`/`toggleLang`, the `L`/`ך` key, the shared `localStorage['rtCourseLang']` key (so language follows the presenter deck → lab) and the `?lang=he` override. They are scrolling documents, not decks, so there is no arrow-key navigation, no counter, and no `.notes-src` layer.
+
+**`student-project.html` is deliberately English-only and has no toggle.** Its payload is the verbatim kickoff prompt students paste into Claude Code, and its copy button reads `#kickoff.textContent` — bilingual twins there would put two languages on the clipboard. Do not "finish the set" by translating it.
+
+Additions these pages introduce, which apply to any new bilingual page in this repo:
+
+- **The `.ltr` helper** — `.ltr{direction:ltr;unicode-bidi:isolate}`. Use it for a Latin/numeric/arrow **fragment inside Hebrew prose**. Do *not* reach for `.mono` here: `.mono` also switches the font to JetBrains Mono, which is wrong for prose.
+- **Digit ranges get wrapped.** Any `digit–neutral–digit` fragment inside a Hebrew twin goes in `<span class="ltr">` — `10:00–16:00`, `1–2`, `2 × 60`, `(1.1–7.1)`. Unwrapped, the bidi algorithm resolves the neutral as RTL and the two numbers **swap**: `10:00–16:00` renders as `16:00–10:00`. Prefer translating units (`~13 min` → `~13 דק׳`) over wrapping, where it reads naturally — a number next to a Hebrew word is safe on its own.
+  **This diverges from the decks**, which today ship some unwrapped ranges (`מפגשים 1–2`). Those are unnoticed misses, not a convention — the same shape was fixed as a bug in Session 2 (`4–5` rendering as `5–4`). Don't "correct" the bootcamp back to the deck behaviour.
+- **Mirrored operators.** `≥` `≤` `«` `»` carry `Bidi_Mirrored=Yes`: at an RTL embedding level the browser silently substitutes the opposite glyph, so `Node.js ≥ 20` renders as `≤ 20` — a factually wrong statement, not just a cosmetic one. Wrap in `.ltr` or rephrase (`20 ומעלה`).
+- **Markup inside a twin is duplicated, not wrapped around.** When a translatable string contains `<a>`, `<b>` or `<code>`, re-include that markup inside *both* twins rather than splitting the sentence into three span pairs around it. Two anchors end up in the DOM, one per language, and only one is ever visible — that is intended, and it is how "code stays English" is satisfied.
+- **Author twins at the leaf text level.** `body.he-mode .t-he{display:inline}` means a twin must never wrap a `<ul>`, `<li>`, or block `<div>` — wrap *inside* each one.
+- **Physical properties.** These pages use logical properties (`margin-inline-start/end`) rather than `[dir="rtl"]` overrides wherever the declaration is direction-dependent. `margin-inline-start:auto` on a flex spacer is the important one: plain `margin-left:auto` absorbs free space behind the item in RTL, so trailing badges (`.tmin`, `.kind`, `.dtime`, `.part-time`) collapse against their heading instead of holding the opposite edge.
