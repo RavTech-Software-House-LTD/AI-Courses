@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 5 · Workflows, Agent Teams &amp; the Capstone · Agentic Engineering Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#00b489; /* PER-LAB accent: L1 #00c8ff · L2 #1e4d8b · L3 #7a5cff · L4 #ff7a00 · L5 #00b489 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+p code,li code,td code,.g code,.ch code,.dw code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.14),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- generic sections ---------- */
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
+
+/* ---------- setup & reset cards (ONLY place literal commands are allowed) ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+
+/* ---------- topic block ---------- */
+.topic{margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.topic-head .dot{width:12px;height:12px;border-radius:50%;background:var(--lab);flex:none}
+.topic-head h3{font-size:19px;font-weight:800}
+.topic-head .tmin{margin-left:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+/* ---------- task card ---------- */
+.task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
+.task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
+.task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.task-head .kind{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.kind.think{background:#fff3e8;color:var(--rt-accent)}
+.kind.stretch{background:#eee9ff;color:#5b3fd6}
+.task-body{padding:14px 18px 16px;display:grid;gap:10px}
+.g,.ch,.dw{font-size:14px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.g .lbl,.ch .lbl,.dw .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 0;text-align:center;margin-top:1px}
+.g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
+.ch .lbl{background:#fff3e8;color:var(--rt-accent)}
+.dw .lbl{background:#e6f7ef;color:#00795c}
+.dw ul{margin-left:18px;display:grid;gap:3px}
+.task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
+.task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
+.task-body details[open] summary{margin-bottom:5px}
+.src{font-size:11.5px;color:var(--rt-text-3)}
+.src a{color:var(--rt-text-3)}
+/* self-tracking checkbox */
+.task-head input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;cursor:pointer}
+
+/* ---------- coverage matrix ---------- */
+.matrix{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:6px 0;margin-bottom:30px}
+.matrix summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 20px}
+.matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{text-align:left;padding:8px 20px;color:var(--rt-text-3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rt-border)}
+.matrix td{padding:7px 20px;border-top:1px solid var(--rt-border);vertical-align:top}
+.matrix td.tk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-blue);white-space:nowrap}
+.matrix td.pt{font-size:11.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+
+/* ---------- part divider (Lab 5 only: two clearly separated one-hour halves) ---------- */
+.part-head{display:flex;align-items:baseline;gap:14px;background:var(--rt-navy);color:#fff;border-radius:var(--rt-radius-lg);padding:16px 24px;margin:34px 0 6px;box-shadow:var(--rt-shadow-md);scroll-margin-top:20px}
+.part-head .part-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lab);background:rgba(0,180,137,.16);border:1px solid rgba(0,180,137,.4);border-radius:999px;padding:4px 12px;flex:none}
+.part-head h3{font-size:22px;font-weight:900}
+.part-head .part-time{margin-left:auto;font-size:13px;font-weight:700;color:#9db4d4;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Session 5 deck</a></div>
+    <div class="kicker">Lab 5 · Day 3 · 11:50–12:50 &amp; 14:30–15:30</div>
+    <h1>Workflows, Agent Teams &amp; the Capstone</h1>
+    <div class="meta">
+      <span class="chip"><b>2 × 60 min</b> core + stretch</span>
+      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip"><b>47</b> deck concepts covered</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <div class="setup">
+      <h3>Before you start</h3>
+      <ul>
+        <li><code>cd</code> into <code>projects/demo-project</code> — every task in both parts of this lab runs from this one sandbox.</li>
+        <li>Confirm the baseline: <code>uv run pytest -q</code> should come back all green. Today's one planted red test doesn't match pytest's default collection pattern, so it stays invisible until a task in Part 1 targets it directly.</li>
+        <li>Reset any time you want a clean baseline again — <code>git checkout -- src/ tests/</code> restores every planted state without touching new files you add yourself (agents, workflows, notes).</li>
+        <li>Part 1's CI task uses the test GitHub repo you set up during the bootcamp prerequisites — keep it open in a second tab.</li>
+      </ul>
+    </div>
+    <div class="warn"><b>Do not "fix" the sandbox.</b> The red test (<code>tests/money_goal_demo.py</code>) and the float-money flaws planted in <code>src/webhooks/stripe.py</code> and <code>src/billing/api.py</code> are teaching material, not bugs to clean up by hand. They exist to be <i>targets</i> — for the goal you set, the workflow you invoke, the team you assemble. If you spot one outside a task, leave it planted and come back with a mechanism instead of an edit.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
+    <p class="section-sub">Every task below is a goal to reach, not a script to paste. The deck names the mechanism — <code>/goal</code>, <code>/loop</code>, a workflow, an agent team — you decide the exact statement, the exact script shape, or the exact team roster. Nothing here is meant to be copied verbatim into a terminal.</p>
+
+    <div class="part-head"><span class="part-num">Part 1</span><h3 id="part-1">Autonomy</h3><span class="part-time">11:50–12:50</span></div>
+    <p class="section-sub">Background Agents → GitHub Actions → Dynamic Workflows: three ways to send Claude off to work without you standing over it.</p>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Orientation</h3><span class="tmin">~5 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>From vibe coding to autonomy</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>State, in your own words, why today is the natural next step after the specs, context, MCP/skills, and harness work from Labs 1–4 — and skim today's two-part shape (autonomy this morning, agent teams and the capstone this afternoon).</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one earlier lab's concept — spec-driven work, context engineering, or the harness you built — and write 2–3 sentences on why it has to exist <i>before</i> you can safely remove a human from the loop.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written note connecting one prior lab to today's theme, ready to say out loud at the 15:30 synthesis.</li></ul></div>
+          <details><summary>Hint</summary>Think about what goes wrong if an autonomous run has no guardrails, no spec to check against, and no audit trail — which session gave you each of those?</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Recap · Where we left off · Recap · From vibe coding to agentic engineering · Course info · Today's agenda</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Background Agents</h3><span class="tmin">~20 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Turn a red test green without touching it yourself</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Get <code>tests/money_goal_demo.py</code> from failing to passing by handing the fix to Claude through <code>/goal</code> — not by editing the file yourself.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write your own goal statement from scratch. Decide exactly what "done" means and how the evaluator should check it — a vague goal gives it nothing to verify, so name the precise check you want run.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>/goal</code> reports its condition met, and a targeted pytest run against that one file now shows a pass instead of a failure.</li><li>You can explain, from what you watched, how a separate small model judged "condition met?" turn by turn.</li></ul></div>
+          <details><summary>Hint</summary>The strongest goal statements name an exact, checkable command and exit condition — "make the tests pass" is too vague for an evaluator to act on.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The "out of the chair" concept · The /goal command — overview · /goal architecture — the evaluator · /goal lifecycle · When to use /goal</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Put something on autopilot with /loop</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Launch a <code>/loop</code> that keeps watch over the sandbox on its own schedule or trigger, with no fixed finish line.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide for yourself what it should watch and how — a fixed interval re-checking something, or a self-paced watch for changes — then justify your choice against the deck's <code>/goal</code>-vs-<code>/loop</code> decision framework.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The loop has started and you've observed at least one iteration (or its stated self-paced delay and reason).</li><li>You've written one sentence on why this task fit <code>/loop</code> rather than <code>/goal</code>.</li></ul></div>
+          <details><summary>Hint</summary><code>/goal</code> fits a definite finish line; <code>/loop</code> fits open-ended monitoring that has no natural end — which one is this?</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · The /loop command — overview · /loop use cases · /goal vs /loop — decision framework</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.4</span><h4>Audit money-handling headlessly, then find the rails</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Run one of the sandbox's committed headless audit scripts against <code>src/</code> and read its output for the planted money-safety violations.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before opening the script's source, predict from its behavior alone which safety limits it must be enforcing — a tool allowlist, a turn cap, a budget cap — then open the file and check your prediction.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the violations straight from the script's own output.</li><li>You can list which safety rails you found in the script, and whether your prediction was right.</li></ul></div>
+          <details><summary>Hint</summary>Headless runs answer to the exact same permission and budget system as an interactive session — nothing new to learn, just no one watching.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Background Agents · Headless mode · Safety in background operations</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>GitHub Actions</h3><span class="tmin">~15 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.5</span><h4>Get Claude running in your own CI</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>On the test GitHub repo from your bootcamp prerequisites, get Claude Code running as a GitHub Action and produce one green run.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>First, name one concrete reason this matters for CI specifically rather than an interactive session (fast feedback? model choice per step? cost?). Then choose which trigger pattern to stand up — the @-mention pattern or the automatic PR-review pattern — using the two committed workflow files under this sandbox's <code>.github/workflows/</code> as reference material to study, not a template to copy blind; adapt the naming, model, and turn-cap choices to your own repo.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your repo's Actions tab shows one green run triggered by a trivial commit, comment, or pull request you made yourself.</li></ul></div>
+          <details><summary>Hint</summary>Every CLI flag you'd pass interactively passes through the same single input in the Action config — you're not learning new flags, just a new place to put them.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Claude Code in CI — why · GitHub Action setup · Common Action patterns</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.6</span><h4>Design the event web around your pipeline</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Sketch, in words, how an external event and a multi-step pipeline would reach Claude for your own team's real repo.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one non-GitHub trigger path — a Slack mention, a channel webhook, or another issue tracker — and describe the event-to-headless-Claude chain in your own words. Separately, design a three-step CI sequence that assigns a different model to each step and justify each choice.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written design for both the trigger path and the multi-model step sequence, ready to defend if asked.</li></ul></div>
+          <details><summary>Hint</summary>Not every trigger you can imagine is a documented native integration — some of the strongest ones are honestly "just" a webhook into a headless call.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">GitHub Actions · Slack &amp; webhook triggers · Multi-model orchestration in CI</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Dynamic Workflows</h3><span class="tmin">~20 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.7</span><h4>Read a real workflow before you run one</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Study the sandbox's committed dynamic workflow well enough to narrate its phases out loud, then invoke it for real and watch it run.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before running it, predict from the file alone: how many phases it has, which stage is a barrier that waits for everything before moving on, which stage is a pipeline where each item proceeds independently, and — first — why you'd reach for a saved workflow here instead of just asking directly. Then invoke it, choosing either a natural-language request or its saved shorthand form.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your phase-by-phase prediction matches what you observe (or you can explain the mismatch).</li><li>You've watched the run through to its confirmed-findings summary.</li></ul></div>
+          <details><summary>Hint</summary>A barrier and a pipeline differ in one thing: whether later work can start before all of the earlier stage's results are in.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Why workflows? · Dynamic Workflows · Invocation — the ultracode keyword · Workflow anatomy — JavaScript · Workflow building blocks</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.8</span><h4>Author your own subagent</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Add one new agent definition under <code>.claude/agents/</code> for a role this sandbox doesn't have yet.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Design its own ownership zone — what it may edit, what it must never touch — and its own tool and model choices, following the pattern of the agents already committed here rather than copying and renaming one.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your new file exists under <code>.claude/agents/</code>.</li><li>You can explain in one sentence why its ownership boundary avoids colliding with the existing agents.</li></ul></div>
+          <details><summary>Hint</summary>Look at what the committed agents state they own and what they must never edit — that contract is doing the real work, not the prose around it.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Authoring an agent (.claude/agents/)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.9</span><h4>Decide: workflow, /goal, or team?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>For two or three scenarios you invent from your own org's work, decide which autonomous mechanism fits and justify it against today's decision framework.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Include at least one scenario shaped like "the same question, repeated across many files" and explain why that shape favors a workflow's parallel fan-out over either a single goal or a negotiated team.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written decision — mechanism plus one-sentence justification — for each scenario.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Workflow vs /goal vs Agent Team · Real-world pattern — bulk port at scale</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.10</span><h4>Push the workflow further</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Explore one advanced workflow feature beyond the baseline you ran in 1.7.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Either browse the bundled patterns library for a shape you'd reuse on a different problem, or check the sandbox's workflow against the concurrency, lifetime, and size-advisory limits from the deck — your choice, and sketch (don't build) a second workflow if time allows.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name one library pattern you'd reuse elsewhere.</li><li>You can name one limit number that would matter if you scaled this workflow to the whole monorepo.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Dynamic Workflows · Advanced features · Workflow patterns library · Workflow costs &amp; limits</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="part-head"><span class="part-num">Part 2</span><h3 id="part-2">Agent Teams &amp; Capstone</h3><span class="part-time">14:30–15:30</span></div>
+    <p class="section-sub">Agent Teams, adoption strategy, and the capstone — end today by running one autonomous mechanism of your own choosing and writing the plan you'd bring back to your organization.</p>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Agent Teams</h3><span class="tmin">~35 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Stand up your first agent team</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Launch a real agent team in this sandbox — a lead plus at least two teammates using the existing agent types.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Design your own team task and ownership split from scratch — don't reuse a walkthrough example verbatim. Pick a real, well-partitioned piece of work on this codebase, assign each teammate an agent type and a files-owned zone, decide what stays yours as lead, and decide whether any teammate needs plan approval before it edits anything.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The team is running and the shared task list shows tasks claimed by named teammates.</li><li>You can point to zero file-ownership collisions after the first round of edits.</li></ul></div>
+          <details><summary>Hint</summary>Teammates share one working tree — there's no automatic isolation between them, so the ownership boundaries you write down are the only thing actually preventing a collision.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Level 8 — autonomous agent teams · Agent team architecture · Coordination mechanisms · Agent team setup</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Watch how they differ from subagents</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>While your team runs, contrast it with the one-shot subagent calls you already used in Lab 3 — persistence, environment, and coordination.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Note at least two concrete differences you actually observe between a teammate and a one-shot subagent call, and describe what "fresh context" looks like the moment a new teammate joins mid-run.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written comparison list — two or more differences — grounded in what you watched, not deck recall.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Subagents vs teammates · Fresh context, two environments</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Pick your multi-agent shape</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Identify which multi-agent pattern your 2.1 task actually used, then design a second scenario that would call for a different one.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Justify why your 2.1 task's shape fits, then invent one scenario from your own org that would instead want teammates racing rival theories and trying to disprove each other.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named both patterns and written one sentence each on why they fit their scenario.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Multi-agent patterns · Case study — competing hypotheses</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.4</span><h4>Put a human checkpoint and a watchdog in place</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Configure at least one human-in-the-loop checkpoint on your running team, and reason about where an observer agent would sit in that same team.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide which moment deserves a checkpoint — a plan-approval gate before a risky edit, or a review gate before a teammate's work is accepted — and set it up. Then design, in words, a watchdog role: what it would monitor and what it would do on trouble. You don't have to spawn the watchdog if time is short.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your checkpoint has fired at least once and you can show what happened when it did.</li><li>You have a one-sentence watchdog design.</li></ul></div>
+          <details><summary>Hint</summary>A specific exit code from certain hooks is what lets a checkpoint send feedback and keep a teammate working, rather than silently letting it through.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Human-in-the-loop checkpoints · Observer agents — the watchdog pattern</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.5</span><h4>Know when NOT to use a team</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Write down two situations from your own org where an agent team would be the wrong tool, and what you'd use instead.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Ground at least one risk in something you actually observed this morning or in 2.1 — cost, task-status lag, no session resumption, collision risk — rather than reciting the deck.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two written "don't use a team when…" statements, each naming an alternative mechanism.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Risks &amp; when NOT to use</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.6</span><h4>Add a second layer, if your team is clean</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>If your 2.1 team is running cleanly, add one more layer of rigor to it or start a second, separate team.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Your choice: wire in a real observer/watchdog agent instead of just designing one, or actually run the competing-hypotheses pattern from 2.3 as a second team on a real question in this codebase.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The extension is running and you've noted one new thing it caught or confirmed that your first team missed.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Agent Teams · Observer agents — the watchdog pattern · Case study — competing hypotheses</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Adoption, ROI &amp; Retro</h3><span class="tmin">~10 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.7</span><h4>Sketch your own pilot → rollout → scale</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Apply the pilot → rollout → scale framework to your own team or org, using today's sandbox as the pilot analogy.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Name one ROI metric you would actually track at each stage — not the deck's example numbers — and one adoption anti-pattern you're personally most at risk of, with a one-line mitigation.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a short written pilot/rollout/scale sketch with your chosen metric and your named anti-pattern plus mitigation.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Adoption &amp; ROI · Pilot → Rollout → Scale · ROI measurement · Adoption anti-patterns</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.8</span><h4>Retro: today, and the whole arc</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Look back across the three autonomy mechanisms you exercised today — background agent, workflow, team — and name the one takeaway you'd keep.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write one line connecting Session 1's context engineering, Session 2's specs, Session 3's MCP/skills, Session 4's harness, and today's autonomy — what did practicing all five together actually look like across the bootcamp?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have one written takeaway sentence and one written arc-connection sentence.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Practice · Practice these concepts · Wrap-up · Today's key takeaways · Course synthesis — the 5-session arc</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Capstone</h3><span class="tmin">~20 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.9</span><h4>Design and run your own autonomous mechanism, end to end</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Choose one autonomous mechanism — a goal, a loop, a dynamic workflow, or an agent team — and design and launch it end to end on a real problem, justified against today's decision framework.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Entirely your own design: your own goal, workflow, or team roster; your own target (it doesn't have to be one of the planted flaws — pick any real improvement you see in the sandbox or bring your own repo); and your own written justification for why this mechanism beat the other three.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your mechanism has launched correctly and you've observed early evidence it's working — a goal's first evaluator turn, a workflow's first phase log, or a team's first claimed task.</li><li>Full completion can be checked after this session, at the 15:30 synthesis — a long-running mechanism doesn't need to finish inside this hour.</li></ul></div>
+          <details><summary>Hint</summary>The strongest justification names the one specific property — verifiable completion, many files with the same question, cross-functional negotiation, or open-ended monitoring — that ruled out the other three mechanisms.</details>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.10</span><h4>Write your one-page adoption plan</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Write a one-page adoption plan for bringing one autonomous mechanism from today into your own organization.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Structure it as pilot → rollout → scale, but make it concrete to your org rather than the sandbox: name the one ROI metric you'd track and the one anti-pattern you'll guard against, tied to what you actually observed across labs 1–5.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a written one-page plan ready to show at the 15:30 synthesis — this is your bootcamp capstone deliverable.</li></ul></div>
+          <div class="src">Deck: <a href="../session-5/RavTech-Session5-Workflows-AgentTeams.html">Wrap-up · Final homework — the capstone · Adoption &amp; ROI · Pilot → Rollout → Scale</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
+    <p class="section-sub">Every titled slide of the Session 5 deck maps to a task above — nothing skipped.</p>
+    <details class="matrix">
+      <summary>Coverage matrix — 47 concepts → tasks</summary>
+      <table>
+        <tr><th>Deck concept (kicker · title)</th><th>Part</th><th>Task</th></tr>
+        <tr><td>Recap · Where we left off</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td>Recap · From vibe coding to agentic engineering</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td>Course info · Today's agenda</td><td class="pt">P1</td><td class="tk">1.1</td></tr>
+        <tr><td>Background Agents · The "out of the chair" concept</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td>Background Agents · The /goal command — overview</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td>Background Agents · /goal architecture — the evaluator</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td>Background Agents · /goal lifecycle</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td>Background Agents · When to use /goal</td><td class="pt">P1</td><td class="tk">1.2</td></tr>
+        <tr><td>Background Agents · The /loop command — overview</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td>Background Agents · /loop use cases</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td>Background Agents · /goal vs /loop — decision framework</td><td class="pt">P1</td><td class="tk">1.3</td></tr>
+        <tr><td>Background Agents · Headless mode</td><td class="pt">P1</td><td class="tk">1.4</td></tr>
+        <tr><td>Background Agents · Safety in background operations</td><td class="pt">P1</td><td class="tk">1.4</td></tr>
+        <tr><td>GitHub Actions · Claude Code in CI — why</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td>GitHub Actions · GitHub Action setup</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td>GitHub Actions · Common Action patterns</td><td class="pt">P1</td><td class="tk">1.5</td></tr>
+        <tr><td>GitHub Actions · Slack &amp; webhook triggers</td><td class="pt">P1</td><td class="tk">1.6</td></tr>
+        <tr><td>GitHub Actions · Multi-model orchestration in CI</td><td class="pt">P1</td><td class="tk">1.6</td></tr>
+        <tr><td>Dynamic Workflows · Dynamic Workflows</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td>Dynamic Workflows · Authoring an agent (.claude/agents/)</td><td class="pt">P1</td><td class="tk">1.8</td></tr>
+        <tr><td>Dynamic Workflows · Why workflows?</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td>Dynamic Workflows · Invocation — the ultracode keyword</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td>Dynamic Workflows · Workflow anatomy — JavaScript</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td>Dynamic Workflows · Workflow building blocks</td><td class="pt">P1</td><td class="tk">1.7</td></tr>
+        <tr><td>Dynamic Workflows · Advanced features</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td>Dynamic Workflows · Real-world pattern — bulk port at scale</td><td class="pt">P1</td><td class="tk">1.9</td></tr>
+        <tr><td>Dynamic Workflows · Workflow vs /goal vs Agent Team</td><td class="pt">P1</td><td class="tk">1.9</td></tr>
+        <tr><td>Dynamic Workflows · Workflow patterns library</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td>Dynamic Workflows · Workflow costs &amp; limits</td><td class="pt">P1</td><td class="tk">1.10</td></tr>
+        <tr><td>Agent Teams · Level 8 — autonomous agent teams</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td>Agent Teams · Agent team architecture</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td>Agent Teams · Subagents vs teammates</td><td class="pt">P2</td><td class="tk">2.2</td></tr>
+        <tr><td>Agent Teams · Fresh context, two environments</td><td class="pt">P2</td><td class="tk">2.2</td></tr>
+        <tr><td>Agent Teams · Coordination mechanisms</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td>Agent Teams · Multi-agent patterns</td><td class="pt">P2</td><td class="tk">2.3</td></tr>
+        <tr><td>Agent Teams · Agent team setup</td><td class="pt">P2</td><td class="tk">2.1</td></tr>
+        <tr><td>Agent Teams · Risks &amp; when NOT to use</td><td class="pt">P2</td><td class="tk">2.5</td></tr>
+        <tr><td>Agent Teams · Case study — competing hypotheses</td><td class="pt">P2</td><td class="tk">2.3, 2.6</td></tr>
+        <tr><td>Agent Teams · Human-in-the-loop checkpoints</td><td class="pt">P2</td><td class="tk">2.4</td></tr>
+        <tr><td>Agent Teams · Observer agents — the watchdog pattern</td><td class="pt">P2</td><td class="tk">2.4, 2.6</td></tr>
+        <tr><td>Adoption &amp; ROI · Pilot → Rollout → Scale</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td>Adoption &amp; ROI · ROI measurement</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td>Adoption &amp; ROI · Adoption anti-patterns</td><td class="pt">P2</td><td class="tk">2.7, 2.10</td></tr>
+        <tr><td>Practice · Practice these concepts</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td>Wrap-up · Today's key takeaways</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td>Wrap-up · Course synthesis — the 5-session arc</td><td class="pt">P2</td><td class="tk">2.8</td></tr>
+        <tr><td>Wrap-up · Final homework — the capstone</td><td class="pt">P2</td><td class="tk">2.9, 2.10</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering Bootcamp — Lab 5</div>
+    <div><a href="lab-4-harness.html">← Lab 4</a> · <a href="index.html">Bootcamp home</a></div>
+  </div>
+</footer>
+
+<script>
+/* persist checkbox state per lab page */
+(function(){
+  var key='rtBootcampLab5';
+  var boxes=document.querySelectorAll('.task-head input[type=checkbox]');
+  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
+  });
+})();
+</script>
+</body>
+</html>

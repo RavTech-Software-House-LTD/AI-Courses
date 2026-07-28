@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 1 · Foundations · Agentic Engineering Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#00c8ff; /* PER-LAB accent: L1 #00c8ff · L2 #1e4d8b · L3 #7a5cff · L4 #ff7a00 · L5 #00b489 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+p code,li code,td code,.g code,.ch code,.dw code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.14),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- generic sections ---------- */
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
+
+/* ---------- setup & reset cards (ONLY place literal commands are allowed) ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+
+/* ---------- topic block ---------- */
+.topic{margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.topic-head .dot{width:12px;height:12px;border-radius:50%;background:var(--lab);flex:none}
+.topic-head h3{font-size:19px;font-weight:800}
+.topic-head .tmin{margin-left:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+/* ---------- task card ---------- */
+.task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
+.task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
+.task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.task-head .kind{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.kind.think{background:#fff3e8;color:var(--rt-accent)}
+.kind.stretch{background:#eee9ff;color:#5b3fd6}
+.task-body{padding:14px 18px 16px;display:grid;gap:10px}
+.g,.ch,.dw{font-size:14px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.g .lbl,.ch .lbl,.dw .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 0;text-align:center;margin-top:1px}
+.g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
+.ch .lbl{background:#fff3e8;color:var(--rt-accent)}
+.dw .lbl{background:#e6f7ef;color:#00795c}
+.dw ul{margin-left:18px;display:grid;gap:3px}
+.task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
+.task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
+.task-body details[open] summary{margin-bottom:5px}
+.src{font-size:11.5px;color:var(--rt-text-3)}
+.src a{color:var(--rt-text-3)}
+/* self-tracking checkbox */
+.task-head input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;cursor:pointer}
+
+/* ---------- coverage matrix ---------- */
+.matrix{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:6px 0;margin-bottom:30px}
+.matrix summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 20px}
+.matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{text-align:left;padding:8px 20px;color:var(--rt-text-3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rt-border)}
+.matrix td{padding:7px 20px;border-top:1px solid var(--rt-border);vertical-align:top}
+.matrix td.tk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-blue);white-space:nowrap}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-1/RavTech-Session1-Foundations.html">Session 1 deck</a></div>
+    <div class="kicker">Lab 1 · Day 1 · 11:40–12:40</div>
+    <h1>Foundations</h1>
+    <div class="meta">
+      <span class="chip"><b>60 min</b> core + stretch</span>
+      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip"><b>44</b> deck concepts covered</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <div class="setup">
+      <h3>Before you start</h3>
+      <ul>
+        <li>Open a terminal <b>in <code>projects/demo-project</code></b> — <code>uv sync</code> has already been run for you, so the environment is ready.</li>
+        <li>Start Claude Code from inside that folder: <code>claude</code>.</li>
+        <li><b>Reset between tasks or before handing off:</b> from inside <code>projects/demo-project</code>, run <code>git checkout -- .</code> to discard any edits and return to the clean starting state.</li>
+      </ul>
+    </div>
+    <div class="warn"><b>Do not "fix" the sandbox.</b> This repo has a few things planted on purpose for later tasks and later labs: <code>validateToken()</code> in <code>src/auth.py</code> returns <code>None</code> on an expired token instead of raising, <code>src/webhooks/stripe.py</code> stores money as <code>float</code>, and <code>tests/money_goal_demo.py</code> is red by design. None of today's tasks ask you to fix these — if you notice them, leave them alone.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
+    <p class="section-sub">Work top to bottom inside the 60-minute core; if you finish early, pull from Stretch. Every task is something <i>you</i> design and run — none of them hand you a command or a prompt to paste. Figure out the "how" yourself; the Hint is a nudge, not the answer.</p>
+
+    <!-- TOPIC 1 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Agentic Engineering &amp; Orientation</h3><span class="tmin">~6 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>What makes it an agent, not autocomplete?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Be able to say, in your own words, why "model + tools + loop" counts as agentic rather than one-shot AI assistance — and place your own recent work on that spectrum.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one real task you did recently with any AI tool. Decide which side of the "traditional AI assist vs. agentic engineering" divide it landed on, and what would have to change for it to land on the other side.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the three ingredients of an agent from memory.</li><li>You've written 2–3 sentences naming your example task and the one concrete change that would move it toward the agentic column.</li></ul></div>
+          <details><summary>Hint</summary>The deck's practical test: does the model see the actual result of its own action before deciding what to do next, or does it just hand you one answer and stop?</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#2">Agentic Engineering · What is an agent?</a> · <a href="../session-1/RavTech-Session1-Foundations.html#3">Definition</a> · <a href="../session-1/RavTech-Session1-Foundations.html#4">Paradigm shift</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Locate yourself on the maturity model</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Place your own team or project honestly on the 8-level maturity ladder, and connect that to what today and the rest of the course will cover.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a real repo you work in (or <code>demo-project</code> if you don't have one handy). Decide, with a concrete reason, which of the 8 levels it's actually operating at today — not where you wish it were.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a level (1–8) and one piece of evidence for it (a habit, a file, a workflow).</li><li>You can say which of today's topics you expect to move that number.</li></ul></div>
+          <details><summary>Hint</summary>The model isn't linear — a team can be advanced in one repo and basic in another. Don't average across every project you touch; pick one and judge it on its own.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#5">Agentic Engineering · Maturity model</a> · <a href="../session-1/RavTech-Session1-Foundations.html#6">Course info · Course roadmap</a> · <a href="../session-1/RavTech-Session1-Foundations.html#7">Agenda</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 2 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Claude Code — the tool itself</h3><span class="tmin">~14 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Prove your install is healthy</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Confirm your Claude Code install, auth, and active model are all in a working state before you touch the sandbox — and know whether you're working CLI-first, through an IDE extension, or both.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Without being told the exact command, find the one-word CLI diagnostic Claude Code ships specifically for checking auth / MCP / config health, and run it. Then decide, for your own machine, whether you'd reach for the terminal or an IDE extension for today's work.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state your Claude Code version and which model is currently active.</li><li>You can report one thing the diagnostic told you (auth status, MCP status, or similar).</li></ul></div>
+          <details><summary>Hint</summary>The Installation slide names this diagnostic as the thing to "memorize" — it's your first stop whenever something misbehaves, not just at setup.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#8">Claude Code · Introduction</a> · <a href="../session-1/RavTech-Session1-Foundations.html#10">Installation</a> · <a href="../session-1/RavTech-Session1-Foundations.html#11">IDE integration</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Trigger the loop, read the anatomy</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Get Claude Code to make one small, real edit inside <code>demo-project</code>, and be able to point to every part of the resulting transcript: startup header, your prompt, tool call + result, inline diff, status bar.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Ask Claude to make a small, low-risk, reversible change somewhere in the codebase — your choice of what. Watch it work step by step instead of only reading its final summary.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can label, on the transcript you just produced, which part is Reason, which is Act, and which is Observe.</li><li>You can point to the exact diff line(s) it changed.</li></ul></div>
+          <details><summary>Hint</summary>Look for the paired action/result markers in the transcript — one line is what Claude did, the very next is what it saw come back.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#9">Claude Code · The agent loop</a> · <a href="../session-1/RavTech-Session1-Foundations.html#14">Anatomy of a session</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.3</span><h4>Recon the command surface &amp; the config</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Know where Claude Code's behavior is configured versus where its commands live — without memorizing a list.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find the one slash command that lists every other command and keybinding. Separately, locate the file where this project's permission mode, model, and hooks are actually set — don't just recall the deck slide, look at the live file.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the config file (and which of the three scopes it lives in) that controls what runs without asking.</li><li>You've listed at least 4 slash commands you didn't already know.</li></ul></div>
+          <details><summary>Hint</summary>There are three scope levels for this kind of config: one for you everywhere, one shared with the team, one local-only and never committed.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#12">Claude Code · Slash commands</a> · <a href="../session-1/RavTech-Session1-Foundations.html#13">Configuration (<code>settings.json</code>)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.4</span><h4>Plan before you touch</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Feel the difference Plan Mode makes on a change that touches more than one file, using this repo's real <code>validateToken()</code> situation.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find the keyboard shortcut that cycles Claude Code into Plan Mode, then ask Claude to <b>plan</b> — not execute — a change that would affect <code>validateToken()</code> in <code>src/auth.py</code> and everything that calls it. Read the plan before you approve or reject anything.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The plan lists the call sites it found for <code>validateToken()</code>.</li><li>You can confirm no file was actually written or edited while you were still in plan mode.</li></ul></div>
+          <details><summary>Hint</summary>Check the status bar at the bottom of the screen — it names which permission mode you're currently in, so you can confirm the switch actually happened.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#15">Claude Code · Plan Mode</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 3 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Prompt Engineering</h3><span class="tmin">~6 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Why prompting is the portable skill</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand why prompt engineering transfers across tools (Claude Code, the API, chat), and what "context is king" means in practice.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Think of one AI interaction, in any tool, that went badly. Was it a model-capability problem or an input-design problem? Justify your answer.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written down which of the two it was, and named the specific missing ingredient.</li></ul></div>
+          <details><summary>Hint</summary>A well-fed smaller model can beat a poorly-prompted frontier one — if your bad outcome came from a big model, that's a clue it wasn't a capability problem.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#16">Prompt Engineering · The core skill</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build a six-layer prompt, then break it</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Design one real prompt for a <code>demo-project</code> task using all six layers — role, context, task, constraints, format, examples — then deliberately strip most of them and compare what Claude produces.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a small, real task touching <code>src/auth.py</code> or <code>src/billing/</code>. Write your own full six-layer prompt for it and send it. Then, in a fresh context, send a vague one-line version asking for the same underlying change and compare the two runs.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to at least one concrete difference between the two runs (wrong file touched, wrong output format, an unrequested extra change, etc.).</li><li>You can name which missing layer explains that difference.</li></ul></div>
+          <details><summary>Hint</summary>Both prompts should ask for the same underlying change — only the amount of scaffolding around it should differ.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#17">Prompt Engineering · Anatomy of a prompt</a> · <a href="../session-1/RavTech-Session1-Foundations.html#18">Vague vs. engineered</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 4 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Prompting Best Practices</h3><span class="tmin">~6 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>Apply two techniques you don't already use</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Put two of the seven prompting techniques to work on a real <code>demo-project</code> task, plus one Claude-Code-specific tip.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the seven techniques (specificity, multishot examples, giving a role, XML structure, letting it think, chaining prompts, data-first) pick the two that feel least natural to you, and design a prompt around each for something in the sandbox. Separately, apply one Claude Code tip (being directive, referencing files by path, pointing at an example, planning first, or clearing between tasks).</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the two techniques and the one tip you used.</li><li>You can describe in one sentence what changed in the output because of them.</li></ul></div>
+          <details><summary>Hint</summary>The data-first technique is specifically about ordering — long input before the question, not the other way around.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#19">Prompting Best Practices · Seven techniques</a> · <a href="../session-1/RavTech-Session1-Foundations.html#20">Claude Code tips</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Spot your own anti-pattern</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Recognize which prompting anti-pattern you personally fall into most often.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's five anti-patterns, pick the one you catch yourself doing most, in any AI tool — not just today's sandbox — and write the "better" version you'd use instead, for a real example from your own work.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named the anti-pattern and written its corrected form for a real example.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#21">Prompting Best Practices · Anti-patterns</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 5 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Context Ceiling</h3><span class="tmin">~4 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Find the ceiling before it finds you</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand why the context window's finiteness — not a bug in the agent — produces confident-but-wrong answers, using the deck's <code>validateToken()</code> story as the model.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>In <code>demo-project</code>, find <code>validateToken()</code> in <code>src/auth.py</code> and count its real callers yourself, by reading — not by trusting a single search pass. Then imagine this codebase were 100x the size: write 2–3 sentences on why the same search could miss callers there, and what "confidently wrong" would look like in that scenario.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've written the actual caller count you found in this repo.</li><li>You've written what would change your confidence in that count on a much larger codebase.</li></ul></div>
+          <details><summary>Hint</summary>This repo is small enough that Claude really can see all of it — that's the deliberate contrast with the deck's cautionary story, not a contradiction of it.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#22">Context Ceiling · The core problem</a> · <a href="../session-1/RavTech-Session1-Foundations.html#23">Worked example</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 6 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Context Engineering</h3><span class="tmin">~17 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read your own window</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See exactly what's filling your context window right now, and confirm that window size is a model property, not a caching feature.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/context</code> now, then again after you've done a couple more tasks today, and compare the two readouts.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name at least 4 of the category labels it shows.</li><li>You can state whether you're on the ~200K or ~1M window model.</li><li>You can say which category grew between your two readouts.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#24">Context Engineering · The principle</a> · <a href="../session-1/RavTech-Session1-Foundations.html#25">See it (<code>/context</code>)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Read the constitution</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Know the difference between global and project-level context homes, and be able to explain why this repo's <code>CLAUDE.md</code> is ordered the way it is.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open this repo's root <code>CLAUDE.md</code>. Identify which section comes first, and argue why — using the idea of which tokens the model weighs most heavily. Then, on your own machine, locate where your global, all-projects preferences would live instead.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the first section of the project's <code>CLAUDE.md</code> and explain in one sentence why it leads.</li><li>You've located the global equivalent path on your own machine.</li></ul></div>
+          <details><summary>Hint</summary>The section order isn't arbitrary — the earliest section is the one where a missed rule costs the most.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#26">Context Engineering · Where context lives</a> · <a href="../session-1/RavTech-Session1-Foundations.html#28"><code>CLAUDE.md</code> (the constitution)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Trace the layers and the loading rules</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See the memory hierarchy stack in practice — what loads automatically at launch versus only on demand — and understand rule scoping and auto-memory.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Run <code>/memory</code> and note which CLAUDE.md and rules files are loaded immediately. Then read a file under <code>src/billing/</code> and re-run it — something new should appear that wasn't there before. Separately, open the two files in <code>.claude/rules/</code> and figure out, from their frontmatter, which one is always-on and which one only loads for matching files.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the layer that only appeared after you touched a billing file.</li><li>You can state which of the two rule files is always-on versus path-scoped, and why.</li></ul></div>
+          <details><summary>Hint</summary>The frontmatter key that turns a rule from always-on into path-scoped is a list of glob patterns — look for its absence versus its presence.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#27">Context Engineering · When context loads</a> · <a href="../session-1/RavTech-Session1-Foundations.html#29">Rules (scope)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#30">Memory hierarchy</a> · <a href="../session-1/RavTech-Session1-Foundations.html#31">Auto-memory</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.4</span><h4>Find the lazy-loaded extras</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand that skills, MCP servers, and custom agents cost almost nothing until invoked — and see that principle demonstrated on this repo's real setup.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>This repo ships a billing-focused MCP server and a read-only reviewer agent for money-handling code. Find both using the appropriate slash commands, note what shows up before you invoke either, then actually dispatch the agent on <code>src/webhooks/stripe.py</code> and see what comes back to your main session versus what stayed inside its own window.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the MCP server and the custom agent you found.</li><li>You can describe what changed in your main context after the agent finished — a short summary, not its full reading.</li></ul></div>
+          <details><summary>Hint</summary>One skill in this repo's <code>.claude/skills/</code> is deliberately hidden from auto-invocation — its name+description won't appear where the others do. See if you can spot the difference in <code>/context</code>.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#32">Context Engineering · Skills</a> · <a href="../session-1/RavTech-Session1-Foundations.html#33">MCP</a> · <a href="../session-1/RavTech-Session1-Foundations.html#34">Subagents</a> · <a href="../session-1/RavTech-Session1-Foundations.html#35">Custom agents</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.5</span><h4>Compact vs. clear</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Feel the difference between compressing history and wiping it clean.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>After you've done a few of today's tasks, run <code>/compact</code> and watch what happens to the token count and to earlier context. Then, on your next unrelated task, use <code>/clear</code> instead and compare what survives each.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state which of the two keeps a summary of what happened and which wipes it entirely.</li><li>You can report roughly how much the token count dropped after compacting.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#36"><code>/compact</code></a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.6</span><h4>Would this rule survive the three tests?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Practice judging whether a context-engineering artifact — a rule, a CLAUDE.md line — is well-written.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open this repo's money-handling rule file and check it against the three tests: does it name a specific library/type, does it show a good/bad example, does it prevent a real mistake. Then write one rule of your own, for any project, that would fail at least one test — and fix it.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed the repo's rule passes all three tests.</li><li>You've written a before/after pair of your own that goes from failing to passing.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#37">Context Engineering · Anti-patterns &amp; tests</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.7</span><h4>Your six-lever checklist</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Walk away with a repeatable checklist for keeping a context window lean, and see how it connects to next session's compounding-engineering theme.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Of the six levers for managing context — the monitoring commands and the authoring habits — pick the one you're least likely to remember to use, and write down a concrete trigger: a moment in your own workflow when you'll deliberately reach for it.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named the lever and its trigger.</li><li>You can state, in one sentence, how today's habit of writing a rule after a mistake turns into Session 2's "rules compound" idea.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#38">Context Engineering · What to add &amp; cut</a> · <a href="../session-1/RavTech-Session1-Foundations.html#39">Rules compound (→ S2)</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 7 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Graphify</h3><span class="tmin">~5 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Build and query a structural graph of this repo</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Install Graphify, build a real dependency graph for this repo's source code, and ask it the same "who calls this?" question you traced by hand earlier.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Install the Graphify CLI (the package name isn't quite what you'd guess) and point it at just this repo's <code>src/</code> folder. Open what it produces, then ask it who calls <code>validateToken()</code> and compare the answer to your hand-count from the Context Ceiling task.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The graph's answer matches (or corrects) your earlier hand-count.</li><li>You can name one thing the tool flags as a "god node" in this codebase.</li></ul></div>
+          <details><summary>Hint</summary>This is a Python tool, not an npm one — the package name has an extra letter you might not expect.</details>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#41">Graphify · How it works</a> · <a href="../session-1/RavTech-Session1-Foundations.html#42">Install &amp; use</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4>Where would grep actually fail?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand why this repo is deliberately too small to demonstrate grep's real breakdown, and know the threshold where Graphify starts paying for itself.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>This repo is small enough that both a text search and Claude can see all of it. Name a codebase you've worked in, or can plausibly imagine, that's large or coupled enough that a plain text search would genuinely miss the structure — and say why.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a real or plausible codebase and the specific property (size, coupling, refactor frequency) that would make Graphify worth the setup cost there.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#40">Graphify · The problem (beyond grep)</a> · <a href="../session-1/RavTech-Session1-Foundations.html#43">When it pays off</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPIC 8 -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~2 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">8.1</span><h4>Retro: what will you actually change Monday morning?</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Consolidate today into one concrete habit change, not a list of everything you saw.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Of everything covered today — the agent loop, prompting, Plan Mode, context engineering, Graphify — pick the single habit you're most likely to actually adopt this week, and say why.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named one habit and one trigger for using it, out loud or in writing.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#44">Wrap-up · Key takeaways</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRETCH -->
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Stretch (fast finishers)</h3><span class="tmin">doesn't count toward the 60 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.1</span><h4>Take the deck's homework further</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Extend today's work into the take-home assignment the deck sets up for Session 2.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick 2–3 items from the deck's homework list — rewriting a prompt with all six layers, keeping three <code>CLAUDE.md</code> levels at once, writing your own reusable skill, etc. — and do them on a real project of your own, not the sandbox.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have artifacts (files, diffs, a one-page summary) you could bring to Session 2.</li></ul></div>
+          <div class="src">Deck: <a href="../session-1/RavTech-Session1-Foundations.html#45">Wrap-up · Homework</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.2</span><h4>See grep really break down</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Experience Graphify's payoff at real scale, not just on this small repo.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Clone a large open-source repository (100K+ lines) outside this course repo. Try a plain-text search for a commonly-used symbol, then build and query a Graphify graph for the same repo and compare.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state how many matches the text search returned versus how many the graph told you actually mattered.</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
+    <p class="section-sub">Every titled slide of the Session 1 deck maps to a task above — nothing skipped.</p>
+    <details class="matrix">
+      <summary>Coverage matrix — 44 concepts → tasks</summary>
+      <table>
+        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
+        <tr><td>Agentic Engineering · What is an agent?</td><td class="tk">1.1</td></tr>
+        <tr><td>Agentic Engineering · Definition</td><td class="tk">1.1</td></tr>
+        <tr><td>Agentic Engineering · Paradigm shift</td><td class="tk">1.1</td></tr>
+        <tr><td>Agentic Engineering · Maturity model</td><td class="tk">1.2</td></tr>
+        <tr><td>Course info · Course roadmap</td><td class="tk">1.2</td></tr>
+        <tr><td>Course info · Agenda</td><td class="tk">1.2</td></tr>
+        <tr><td>Claude Code · Introduction</td><td class="tk">2.1</td></tr>
+        <tr><td>Claude Code · The agent loop</td><td class="tk">2.2</td></tr>
+        <tr><td>Claude Code · Installation</td><td class="tk">2.1</td></tr>
+        <tr><td>Claude Code · IDE integration</td><td class="tk">2.1</td></tr>
+        <tr><td>Claude Code · Slash commands</td><td class="tk">2.3</td></tr>
+        <tr><td>Claude Code · Configuration (<code>settings.json</code>)</td><td class="tk">2.3</td></tr>
+        <tr><td>Claude Code · Anatomy of a session</td><td class="tk">2.2</td></tr>
+        <tr><td>Claude Code · Plan Mode</td><td class="tk">2.4</td></tr>
+        <tr><td>Prompt Engineering · The core skill</td><td class="tk">3.1</td></tr>
+        <tr><td>Prompt Engineering · Anatomy of a prompt</td><td class="tk">3.2</td></tr>
+        <tr><td>Prompt Engineering · Vague vs. engineered</td><td class="tk">3.2</td></tr>
+        <tr><td>Prompting Best Practices · Seven techniques</td><td class="tk">4.1</td></tr>
+        <tr><td>Prompting Best Practices · Claude Code tips</td><td class="tk">4.1</td></tr>
+        <tr><td>Prompting Best Practices · Anti-patterns</td><td class="tk">4.2</td></tr>
+        <tr><td>Context Ceiling · The core problem</td><td class="tk">5.1</td></tr>
+        <tr><td>Context Ceiling · Worked example</td><td class="tk">5.1</td></tr>
+        <tr><td>Context Engineering · The principle</td><td class="tk">6.1</td></tr>
+        <tr><td>Context Engineering · See it (<code>/context</code>)</td><td class="tk">6.1</td></tr>
+        <tr><td>Context Engineering · Where context lives</td><td class="tk">6.2</td></tr>
+        <tr><td>Context Engineering · When context loads</td><td class="tk">6.3</td></tr>
+        <tr><td>Context Engineering · <code>CLAUDE.md</code> (the constitution)</td><td class="tk">6.2</td></tr>
+        <tr><td>Context Engineering · Rules (scope)</td><td class="tk">6.3</td></tr>
+        <tr><td>Context Engineering · Memory hierarchy</td><td class="tk">6.3</td></tr>
+        <tr><td>Context Engineering · Auto-memory</td><td class="tk">6.3</td></tr>
+        <tr><td>Context Engineering · Skills</td><td class="tk">6.4</td></tr>
+        <tr><td>Context Engineering · MCP</td><td class="tk">6.4</td></tr>
+        <tr><td>Context Engineering · Subagents</td><td class="tk">6.4</td></tr>
+        <tr><td>Context Engineering · Custom agents</td><td class="tk">6.4</td></tr>
+        <tr><td>Context Engineering · <code>/compact</code></td><td class="tk">6.5</td></tr>
+        <tr><td>Context Engineering · Anti-patterns &amp; tests</td><td class="tk">6.6</td></tr>
+        <tr><td>Context Engineering · What to add &amp; cut</td><td class="tk">6.7</td></tr>
+        <tr><td>Context Engineering · Rules compound (→ S2)</td><td class="tk">6.7</td></tr>
+        <tr><td>Graphify · The problem (beyond grep)</td><td class="tk">7.2</td></tr>
+        <tr><td>Graphify · How it works</td><td class="tk">7.1</td></tr>
+        <tr><td>Graphify · Install &amp; use</td><td class="tk">7.1</td></tr>
+        <tr><td>Graphify · When it pays off</td><td class="tk">7.2</td></tr>
+        <tr><td>Wrap-up · Key takeaways</td><td class="tk">8.1</td></tr>
+        <tr><td>Wrap-up · Homework</td><td class="tk">S.1</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering Bootcamp — Lab 1</div>
+    <div><a href="index.html">Bootcamp home</a> · <a href="lab-2-specdriven.html">Lab 2 →</a></div>
+  </div>
+</footer>
+
+<script>
+/* persist checkbox state per lab page */
+(function(){
+  var key='rtBootcampLab1';
+  var boxes=document.querySelectorAll('.task-head input[type=checkbox]');
+  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
+  });
+})();
+</script>
+</body>
+</html>

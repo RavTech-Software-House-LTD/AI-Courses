@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 2 · Spec-Driven Development with BMAD · Agentic Engineering Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#1e4d8b; /* PER-LAB accent: L1 #00c8ff · L2 #1e4d8b · L3 #7a5cff · L4 #ff7a00 · L5 #00b489 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+p code,li code,td code,.g code,.ch code,.dw code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.14),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- generic sections ---------- */
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
+
+/* ---------- setup & reset cards (ONLY place literal commands are allowed) ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+
+/* ---------- topic block ---------- */
+.topic{margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.topic-head .dot{width:12px;height:12px;border-radius:50%;background:var(--lab);flex:none}
+.topic-head h3{font-size:19px;font-weight:800}
+.topic-head .tmin{margin-left:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+/* ---------- task card ---------- */
+.task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
+.task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
+.task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.task-head .kind{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.kind.think{background:#fff3e8;color:var(--rt-accent)}
+.kind.stretch{background:#eee9ff;color:#5b3fd6}
+.task-body{padding:14px 18px 16px;display:grid;gap:10px}
+.g,.ch,.dw{font-size:14px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.g .lbl,.ch .lbl,.dw .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 0;text-align:center;margin-top:1px}
+.g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
+.ch .lbl{background:#fff3e8;color:var(--rt-accent)}
+.dw .lbl{background:#e6f7ef;color:#00795c}
+.dw ul{margin-left:18px;display:grid;gap:3px}
+.task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
+.task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
+.task-body details[open] summary{margin-bottom:5px}
+.src{font-size:11.5px;color:var(--rt-text-3)}
+.src a{color:var(--rt-text-3)}
+/* self-tracking checkbox */
+.task-head input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;cursor:pointer}
+
+/* ---------- coverage matrix ---------- */
+.matrix{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:6px 0;margin-bottom:30px}
+.matrix summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 20px}
+.matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{text-align:left;padding:8px 20px;color:var(--rt-text-3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rt-border)}
+.matrix td{padding:7px 20px;border-top:1px solid var(--rt-border);vertical-align:top}
+.matrix td.tk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-blue);white-space:nowrap}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Session 2 deck</a></div>
+    <div class="kicker">Lab 2 · Day 1 · 14:55–15:55</div>
+    <h1>Spec-Driven Development with BMAD</h1>
+    <div class="meta">
+      <span class="chip"><b>60 min</b> core + stretch</span>
+      <span class="chip">Sandbox: <b>projects/bmad-habit-demo</b></span>
+      <span class="chip"><b>51</b> deck concepts covered</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <div class="setup">
+      <h3>Before you start</h3>
+      <ul>
+        <li>From the course repo root: <code>cd projects/bmad-habit-demo</code> — this is a real, already-installed BMAD v6.9.0 run, not a template.</li>
+        <li>Confirm the sandbox's health check before touching anything: <code>npm test</code> should report 68 passing (the pre-existing suite for Story 1.1). If it doesn't, stop and flag it — don't debug someone else's baseline.</li>
+        <li>Start Claude Code inside the sandbox: <code>claude</code> — everything in today's tasks happens from inside this directory.</li>
+        <li>To undo a change and retry a task: from the repo root, <code>git checkout -- projects/bmad-habit-demo/&lt;path-you-touched&gt;</code> (e.g. a story file or a source file) — never reset the whole folder, only the specific path you changed.</li>
+      </ul>
+    </div>
+    <div class="warn"><b>Do not "fix" the sandbox.</b> Everything under <code>_bmad-output/</code>, <code>api/</code>, and <code>web/</code> from Story 1.1 is the course's reference run — a real, graded, already-reviewed artifact chain. Don't edit it, "clean it up," or complete its open action items directly. Any new work (Story 1.2 and beyond) goes <em>through the method</em> — new files land alongside the existing ones, they don't overwrite them.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
+    <p class="section-sub">60 minutes isn't enough to run all four BMAD phases live on a fresh idea — so for Analysis, Planning, and Solutioning you'll do <b>artifact archaeology</b>: read the real, already-produced documents and trace one requirement through them. For Implementation, you'll do the real thing: take Story 1.2 out of backlog and implement it for real through the BMAD dev loop. Work through topics in order; Stretch tasks are for anyone who finishes early.</p>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Orientation — from vibe coding to spec-driven</h3><span class="tmin">~7 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Where you actually left off</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Connect this morning's context-engineering work to why a written spec exists at all, and name the pivot from "prompting well" to "specifying precisely."</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>In 2–3 sentences, describe a real feature or refactor — from your own project or team — where someone skipped a written spec and went straight to prompting or coding. What ambiguity bit you later, and would a one-paragraph spec have caught it before any code was written?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've stated one concrete example naming the specific ambiguity — not "communication was bad" — and where it actually surfaced (code review, a prod bug, a rewrite).</li></ul></div>
+          <details><summary>Hint</summary>Look for a case where two people implementing "the same" feature would have honestly built different behavior — that gap is exactly what a spec exists to remove.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Where we left off → today's pivot · Today's agenda · Vibe coding &amp; why it breaks at scale · The spec is the artifact · The project constitution</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.2</span><h4>Read one requirement in EARS notation</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See EARS (Easy Approach to Requirements Syntax) used for real, in a document nobody wrote for a slide.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open the real PRD (<code>prd.md</code>) under <code>_bmad-output/planning-artifacts/prds/</code>. Pick any one Functional Requirement (FR), note which EARS pattern it's tagged with, then rewrite it in your own plain-English words — without dropping any "when," "while," or "if" clause it states.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name the exact FR number and its EARS tag.</li><li>Your plain-English rewrite has the same number of testable conditions as the original — if the FR has an "and," so does your rewrite.</li></ul></div>
+          <details><summary>Hint</summary>The FRs about Streak State (Active / At Risk / Broken / Not Started) are dense with "while" clauses — good ones to practice on.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">EARS notation — constrain the ambiguity</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.3</span><h4>Where BMAD sits in the SDD landscape</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Place BMAD against the wider spec-driven-development tooling landscape, using GitHub Spec Kit as the contrast case.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before re-reading the deck's answer, guess: what's the one structural difference between "a team of specialist agents, each producing a full-lifecycle artifact" and "a single spec.md-driven workflow"? Then check the deck's tools-landscape and Spec Kit slides — were you right?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state, in one sentence, the actual structural difference — not just "BMAD has more steps."</li></ul></div>
+          <details><summary>Hint</summary>Think about how many distinct personas or roles review the work between idea and code in each tool.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The SDD tools landscape · GitHub Spec Kit, in one slide</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>BMAD — installing and casting the method</h3><span class="tmin">~7 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Audit what the installer actually put here</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand what a BMAD install produces by examining a real installed instance, rather than reading about one.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>_bmad/</code> in the sandbox. Without running an installer yourself, work out which modules are present, what a "module" means as a unit of installation, and — separately — how you'd decide which modules to install if you ran this against your own repo tomorrow.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name every module folder under <code>_bmad/</code>.</li><li>For each, you can state one thing it's responsible for, from its own <code>config.yaml</code> or <code>module-help.csv</code>.</li></ul></div>
+          <details><summary>Hint</summary><code>_bmad/_config/manifest.yaml</code> and <code>files-manifest.csv</code> describe what got installed and why — that's your evidence trail, not the command that installed it.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">A team of specialist agents in your repo · Why it differs from plain spec-driven · Installation · The module map</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Cast six roles onto your own team</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Map BMAD's six BMM agents onto real roles, and place this specific run on BMAD's scale-adaptive spectrum.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>The six agents are Mary (analyst), John (PM), Sally (UX), Winston (architect), Amelia (dev), Murat (Test Architect). For your own project or team, name who — or what artifact — currently plays each of those six roles (a person, a doc template, "nobody," even). Then decide: given this is a single-feature greenfield habit tracker, which of BMAD's three scale-adaptive tracks do you think this run used, and why?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>All six roles are filled in for your own context, even if several honestly say "nobody today."</li><li>You've stated and justified one scale track for this run.</li></ul></div>
+          <details><summary>Hint</summary>The end-to-end pipeline shows the six agents in handoff order — that same order is the argument for which track fits a one-epic MVP.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The BMM cast — six agents · The end-to-end pipeline · Scale-adaptive — three tracks</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Analysis &amp; Planning — trace one requirement through the paper trail</h3><span class="tmin">~9 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Phase 1 — from brainstorm to brief</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See what "explore the problem before committing" produces as an artifact, not a slide.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>_bmad-output/brainstorming/</code> and then <code>brief.md</code> under <code>_bmad-output/planning-artifacts/briefs/</code>. Pick one idea or open question from the brainstorm output and trace whether — and how — it survived into the brief.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to the specific section in <code>brief.md</code> that either resolves or explicitly defers the item you picked — or state clearly that it was dropped, and why that's defensible.</li></ul></div>
+          <details><summary>Hint</summary><code>brief.md</code>'s addendum sometimes carries detail the main brief doesn't — check both files before concluding something was dropped.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 1 in focus · Explore the problem before committing · Workflows &amp; skills · Worked output — brief.md</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Phase 2 — one requirement, brief to PRD</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand what the PRD workflow adds on top of the brief, and why this run's documents were never sharded.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one Functional Requirement in <code>prd.md</code> (a different one from Task 1.2) and trace it backward to the brief-stage concept it came from. Then open the Implementation Readiness Report and find the line noting no whole-vs-sharded duplicates were found — sharding splits a large document into pieces so multiple people can work it in parallel. Decide whether this project was ever big enough to need that, and why its absence isn't flagged as a gap.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named your chosen FR and its brief-stage origin.</li><li>You have one sentence on why sharding wasn't needed here.</li></ul></div>
+          <details><summary>Hint</summary>Sharding matters when multiple people need to work the same document at once — check how many epics this project actually has.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 2 in focus · Define what to build, and for whom · The PRD workflow (bmad-prd) · Worked output — prd.md · Document sharding</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Solutioning — from decision to gate</h3><span class="tmin">~6 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>One requirement, one architecture decision, one story</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Follow a single requirement all the way to the story that will implement it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Take the FR you traced in Task 3.2. Find the Architecture Decision (AD-1 … AD-17) in <code>ARCHITECTURE-SPINE.md</code> that constrains how it must be built, then find the Acceptance Criterion in <code>epics.md</code> that cites that same AD number.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name all three: the FR number, the AD number, and the AC number (e.g. "AC 1.2.1") that all reference the same requirement.</li></ul></div>
+          <details><summary>Hint</summary>Acceptance Criteria cite their governing AD numbers right in the AC title's parentheses — that's the fastest way to walk the chain backward.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 3 in focus · Decide how to build it — then gate · Architecture, epics &amp; stories · Worked output — architecture &amp; epics</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Read the readiness gate verdict</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See what an Implementation Readiness (IR) gate checks before any code is written — and notice it's a different gate from the test-quality gate you'll see in Topic 5.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>implementation-readiness-report-2026-07-05.md</code>. Find the overall verdict and the advisory items. Without looking ahead, guess whether "READY" here means the same thing as a test-quality "PASS" — you'll confirm it in Task 5.1.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the exact verdict string and the number of advisory (non-blocking) items reported.</li></ul></div>
+          <details><summary>Hint</summary>The verdict lives in the document's frontmatter, not just the prose — check the very top of the file.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The readiness gate (IR)</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Meet the Test Architect</h3><span class="tmin">~4 min core + stretch</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Murat's verdict on Story 1.1</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand what Murat (the Test Architect) actually checks, and confirm the IR gate and the trace gate are two different checks at two different times.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>test-design-epic-1.md</code> and <code>_bmad-output/test-artifacts/traceability/gate-decision.json</code>. Find Story 1.1's gate verdict (one of PASS / CONCERNS / FAIL / WAIVED), the one specific scenario driving that verdict, and how much effort the gap would take to close.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the verdict, the scenario ID behind it, and why it's not a FAIL despite being incomplete.</li></ul></div>
+          <details><summary>Hint</summary>The rationale field spells out the exact coverage math (P0%, P1%, overall%) behind the verdict — read it before guessing.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Meet the Test Architect (Murat) · What Murat does · Quality gates — four verdicts · Where TEA plugs into the phases</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4>What WDS would have added</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand what Whiteport Design Studio (WDS) is for, and where it would have plugged in on top of the UX work this run already did.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>This sandbox has no WDS run — only the core UX workflow's output (<code>EXPERIENCE.md</code>, <code>DESIGN.md</code>). Skim those two files, then sketch, in 2–3 sentences, what a WDS pass — with its own agents and artifacts — might have added for the habit tracker beyond what's already in them.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named at least one concrete thing (an artifact type, a research step, a persona) WDS would add beyond <code>DESIGN.md</code>/<code>EXPERIENCE.md</code>.</li></ul></div>
+          <details><summary>Hint</summary>Think about the difference between "here are the finished screens' design tokens" and "here's the psychological trigger map that justified them."</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Whiteport Design Studio · Agents &amp; artifacts · WDS vs the core UX workflow</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Implementation — build Story 1.2 for real</h3><span class="tmin">~24 min core + stretch</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read the sprint file, then create Story 1.2</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand <code>sprint-status.yaml</code> as the single source of truth for what's done, in progress, and backlog — then get Story 1.2 out of backlog.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Open <code>sprint-status.yaml</code> and confirm which of Stories 1.2, 1.3, 1.4 are still <code>backlog</code>. Then study the existing <code>1-1-streak-core-vertical-slice-with-project-scaffold.md</code> story file's anatomy (Story / Acceptance Criteria / Tasks-Subtasks / Dev Notes / Dev Agent Record) — that's the shape your new story file needs. Using Claude Code inside the sandbox, get a real, implementation-ready story file created for Story 1.2, the same way 1.1's was created before any code existed.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A new story file for 1.2 exists in <code>_bmad-output/implementation-artifacts/</code>, with the same section shape as 1-1's.</li><li><code>sprint-status.yaml</code> reflects that 1.2 is no longer sitting untouched in backlog.</li></ul></div>
+          <details><summary>Hint</summary>The story-creation workflow is already installed as a skill in this sandbox — describe, in your own words, which story you want created next; you don't need an exact phrase.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">The combined flow — Phase 4 in focus · Amelia owns the loop · Sprint planning → sprint-status.yaml · The per-story loop · Story file anatomy (1-1-*.md)</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Implement Story 1.2, red to green</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Run the actual per-story dev loop — Amelia's implementation pass, optionally sharpened by Murat's ATDD discipline (write the failing acceptance tests first, then make them pass) — to turn Story 1.2 into working, tested code.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide your own approach given the clock: either run the ATDD-then-implement sequence (red tests before code, then green), or take the Quick Flow shortcut that collapses story implementation into one faster pass. Either way, end with some of Story 1.2's Acceptance Criteria genuinely implemented in <code>api/</code> and/or <code>web/</code>.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The full automated test suite is green end to end — the same health check from Setup, run again — not just your new tests; Story 1.1's suite must still pass too.</li><li>You can point to at least 3 of Story 1.2's Acceptance Criteria in code you (or Claude, under your direction) actually wrote.</li></ul></div>
+          <details><summary>Hint</summary>If time is short, don't attempt all nine ACs in <code>epics.md</code> — pick one clean vertical slice (e.g. rename plus archive) and get that fully green rather than half-finishing everything.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Quick Flow shortcut (quick-dev) · ATDD — red, green, refactor</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Regenerate the quality gate for 1.2</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See the trace/quality-gate workflow run against your own new work, instead of reading the pre-baked Story 1.1 result.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Run the traceability workflow against your Story 1.2 implementation and compare the resulting verdict to Story 1.1's CONCERNS baseline from Task 5.1. Did a partial implementation earn a worse verdict, the same, or better — and does the rationale match what you'd expect given what you actually built?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a new gate verdict for 1.2 (even a FAIL, if you only implemented part of it) and one sentence comparing it to 1.1's.</li></ul></div>
+          <details><summary>Hint</summary>A partial implementation should earn a worse verdict than 1.1's CONCERNS — if a half-built story comes back PASS, look again at which scenarios were actually exercised.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Worked output — the quality gate</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Compounding — make this run smarter next time</h3><span class="tmin">~3 min core + stretch</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Codify one lesson from today</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Connect the PLAN → DELEGATE → ASSESS → CODIFY loop to something concrete from your own lab session, using the real retro as a model.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Skim <code>epic-1-retro-2026-07-05.md</code>'s action items — notice they're specific, owned, and file-targeted (e.g. "add a named test to a named file"), never vague. Now write one action item, in that same shape, from something that went wrong or was unclear in your own Story 1.2 work this session.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Your action item names an owner, a specific file or artifact, and a concrete next step — not a vague intention.</li></ul></div>
+          <details><summary>Hint</summary>CODIFY is the step most teams skip — an ungrounded "we should communicate better" doesn't survive to the next sprint; a specific test/file/rule does.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Lessons that improve every future session · PLAN → DELEGATE → ASSESS → CODIFY · CODIFY — the critical step · BMAD makes the loop first-class</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.2</span><h4>When would you reach for Spec Kit instead?</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Consolidate today's method choice against the lighter alternative, and leave with one concrete homework commitment.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Given everything you've now seen inside a real BMAD run — agents, gates, sprint files, a retro — state one project type where you'd reach for GitHub Spec Kit's lighter single-file approach instead of BMAD's full team-of-agents pipeline, and one change you'll try on your own team's next spec within the next two weeks.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've named a concrete project type for Spec Kit — not "small projects," but what makes it small (one contributor? no separate QA? a weekend prototype?).</li><li>You've written one homework commitment with a date attached.</li></ul></div>
+          <details><summary>Hint</summary>The deciding factor is usually team size and how many genuinely separate roles exist to hand work between — not the size of the codebase.</details>
+          <div class="src">Deck: <a href="../session-2/RavTech-Session2-SpecDriven-Compounding.html">Spec Kit vs BMAD — when to use which · Takeaways &amp; homework · Resources &amp; sources</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
+    <p class="section-sub">Every titled slide of the Session 2 deck maps to a task above — nothing skipped.</p>
+    <details class="matrix">
+      <summary>Coverage matrix — 51 concepts → tasks</summary>
+      <table>
+        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
+        <tr><td>Spec-Driven Dev · Where we left off → today's pivot</td><td class="tk">1.1</td></tr>
+        <tr><td>Spec-Driven Dev · Today's agenda</td><td class="tk">1.1</td></tr>
+        <tr><td>Spec-Driven Dev · Vibe coding &amp; why it breaks at scale</td><td class="tk">1.1</td></tr>
+        <tr><td>Spec-Driven Dev · The spec is the artifact</td><td class="tk">1.1</td></tr>
+        <tr><td>Spec-Driven Dev · EARS notation — constrain the ambiguity</td><td class="tk">1.2</td></tr>
+        <tr><td>Spec-Driven Dev · The project constitution</td><td class="tk">1.1</td></tr>
+        <tr><td>Spec-Driven Dev · The SDD tools landscape</td><td class="tk">1.3</td></tr>
+        <tr><td>Spec-Driven Dev · GitHub Spec Kit, in one slide</td><td class="tk">1.3</td></tr>
+        <tr><td>BMAD · A team of specialist agents in your repo</td><td class="tk">2.1</td></tr>
+        <tr><td>BMAD · Why it differs from plain spec-driven</td><td class="tk">2.1</td></tr>
+        <tr><td>BMAD · Installation</td><td class="tk">2.1</td></tr>
+        <tr><td>BMAD · The module map</td><td class="tk">2.1</td></tr>
+        <tr><td>BMAD · The BMM cast — six agents</td><td class="tk">2.2</td></tr>
+        <tr><td>BMAD · The end-to-end pipeline</td><td class="tk">2.2</td></tr>
+        <tr><td>BMAD · Scale-adaptive — three tracks</td><td class="tk">2.2</td></tr>
+        <tr><td>Analysis · The combined flow — Phase 1 in focus</td><td class="tk">3.1</td></tr>
+        <tr><td>Analysis · Explore the problem before committing</td><td class="tk">3.1</td></tr>
+        <tr><td>Analysis · Workflows &amp; skills</td><td class="tk">3.1</td></tr>
+        <tr><td>Analysis · Worked output — brief.md</td><td class="tk">3.1</td></tr>
+        <tr><td>Planning · The combined flow — Phase 2 in focus</td><td class="tk">3.2</td></tr>
+        <tr><td>Planning · Define what to build, and for whom</td><td class="tk">3.2</td></tr>
+        <tr><td>Planning · The PRD workflow (bmad-prd)</td><td class="tk">3.2</td></tr>
+        <tr><td>Planning · Worked output — prd.md</td><td class="tk">3.2</td></tr>
+        <tr><td>Planning · Document sharding</td><td class="tk">3.2</td></tr>
+        <tr><td>Solutioning · The combined flow — Phase 3 in focus</td><td class="tk">4.1</td></tr>
+        <tr><td>Solutioning · Decide how to build it — then gate</td><td class="tk">4.1</td></tr>
+        <tr><td>Solutioning · Architecture, epics &amp; stories</td><td class="tk">4.1</td></tr>
+        <tr><td>Solutioning · The readiness gate (IR)</td><td class="tk">4.2</td></tr>
+        <tr><td>Solutioning · Worked output — architecture &amp; epics</td><td class="tk">4.1</td></tr>
+        <tr><td>Implementation · The combined flow — Phase 4 in focus</td><td class="tk">6.1</td></tr>
+        <tr><td>Implementation · Amelia owns the loop</td><td class="tk">6.1</td></tr>
+        <tr><td>Implementation · Sprint planning → sprint-status.yaml</td><td class="tk">6.1</td></tr>
+        <tr><td>Implementation · The per-story loop</td><td class="tk">6.1</td></tr>
+        <tr><td>Implementation · Story file anatomy (1-1-*.md)</td><td class="tk">6.1</td></tr>
+        <tr><td>Implementation · Worked output — the quality gate</td><td class="tk">6.3</td></tr>
+        <tr><td>Implementation · Quick Flow shortcut (quick-dev)</td><td class="tk">6.2</td></tr>
+        <tr><td>Test Architect · Meet the Test Architect (Murat)</td><td class="tk">5.1</td></tr>
+        <tr><td>Test Architect · What Murat does</td><td class="tk">5.1</td></tr>
+        <tr><td>Test Architect · ATDD — red, green, refactor</td><td class="tk">6.2</td></tr>
+        <tr><td>Test Architect · Quality gates — four verdicts</td><td class="tk">5.1</td></tr>
+        <tr><td>Test Architect · Where TEA plugs into the phases</td><td class="tk">5.1</td></tr>
+        <tr><td>Design (WDS) · Whiteport Design Studio</td><td class="tk">5.2</td></tr>
+        <tr><td>Design (WDS) · Agents &amp; artifacts</td><td class="tk">5.2</td></tr>
+        <tr><td>Design (WDS) · WDS vs the core UX workflow</td><td class="tk">5.2</td></tr>
+        <tr><td>Compounding · Lessons that improve every future session</td><td class="tk">7.1</td></tr>
+        <tr><td>Compounding · PLAN → DELEGATE → ASSESS → CODIFY</td><td class="tk">7.1</td></tr>
+        <tr><td>Compounding · CODIFY — the critical step</td><td class="tk">7.1</td></tr>
+        <tr><td>Compounding · BMAD makes the loop first-class</td><td class="tk">7.1</td></tr>
+        <tr><td>Wrap-up · Spec Kit vs BMAD — when to use which</td><td class="tk">7.2</td></tr>
+        <tr><td>Wrap-up · Takeaways &amp; homework</td><td class="tk">7.2</td></tr>
+        <tr><td>Wrap-up · Resources &amp; sources</td><td class="tk">7.2</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering Bootcamp — Lab 2</div>
+    <div><a href="lab-1-foundations.html">← Lab 1</a> · <a href="index.html">Bootcamp home</a> · <a href="lab-3-mcp-skills.html">Lab 3 →</a></div>
+  </div>
+</footer>
+
+<script>
+/* persist checkbox state per lab page */
+(function(){
+  var key='rtBootcampLab2';
+  var boxes=document.querySelectorAll('.task-head input[type=checkbox]');
+  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
+  });
+})();
+</script>
+</body>
+</html>

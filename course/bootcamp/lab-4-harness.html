@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 4 · Build the Harness · Agentic Engineering Bootcamp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#ff7a00; /* PER-LAB accent: L1 #00c8ff · L2 #1e4d8b · L3 #7a5cff · L4 #ff7a00 · L5 #00b489 */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+p code,li code,td code,.g code,.ch code,.dw code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.14),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- generic sections ---------- */
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-right:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
+
+/* ---------- setup & reset cards (ONLY place literal commands are allowed) ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-left:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+
+/* ---------- topic block ---------- */
+.topic{margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+.topic-head .dot{width:12px;height:12px;border-radius:50%;background:var(--lab);flex:none}
+.topic-head h3{font-size:19px;font-weight:800}
+.topic-head .tmin{margin-left:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+/* ---------- task card ---------- */
+.task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
+.task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
+.task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.task-head .kind{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.kind.think{background:#fff3e8;color:var(--rt-accent)}
+.kind.stretch{background:#eee9ff;color:#5b3fd6}
+.task-body{padding:14px 18px 16px;display:grid;gap:10px}
+.g,.ch,.dw{font-size:14px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.g .lbl,.ch .lbl,.dw .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 0;text-align:center;margin-top:1px}
+.g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
+.ch .lbl{background:#fff3e8;color:var(--rt-accent)}
+.dw .lbl{background:#e6f7ef;color:#00795c}
+.dw ul{margin-left:18px;display:grid;gap:3px}
+.task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
+.task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
+.task-body details[open] summary{margin-bottom:5px}
+.src{font-size:11.5px;color:var(--rt-text-3)}
+.src a{color:var(--rt-text-3)}
+/* self-tracking checkbox */
+.task-head input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;cursor:pointer}
+
+/* ---------- coverage matrix ---------- */
+.matrix{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:6px 0;margin-bottom:30px}
+.matrix summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 20px}
+.matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{text-align:left;padding:8px 20px;color:var(--rt-text-3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rt-border)}
+.matrix td{padding:7px 20px;border-top:1px solid var(--rt-border);vertical-align:top}
+.matrix td.tk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-blue);white-space:nowrap}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">← Bootcamp home</a><span>·</span><a href="../session-4/RavTech-Session4-Harness-Governance.html">Session 4 deck</a></div>
+    <div class="kicker">Lab 4 · Day 2 · 14:55–15:55</div>
+    <h1>Build the Harness</h1>
+    <div class="meta">
+      <span class="chip"><b>60 min</b> core + stretch</span>
+      <span class="chip">Sandbox: <b>projects/demo-project</b></span>
+      <span class="chip"><b>38</b> deck concepts covered</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Setup &amp; reset</h2>
+    <div class="setup">
+      <h3>Before you start</h3>
+      <ul>
+        <li><code>cd</code> into <code>projects/demo-project</code> — every task below happens inside this folder.</li>
+        <li>Confirm the green baseline before you touch anything: <code>uv run pytest -q</code> should show every test passing. If it isn't green, ask an instructor before proceeding — the harness tasks assume you're starting clean.</li>
+        <li>Reset to a clean slate any time with <code>git checkout -- .</code> — this discards edits to tracked files. Any new hook files you added yourself under <code>.claude/hooks/</code> are untracked, so this reset will <b>not</b> remove them — keep building on your own additions across tasks.</li>
+      </ul>
+    </div>
+    <div class="warn"><b>Do not "fix" the sandbox.</b> This repo contains deliberately planted flaws — for example, float arithmetic in money-handling paths — used by the audit and review tasks below. Find them when a task asks you to; don't pre-fix them, and don't be surprised when a review command flags something that's been there on purpose the whole time.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Tasks</h2>
+    <p class="section-sub">Every task is a Goal (the outcome), a Challenge (the open-ended part you design — your own hook logic, your own permission rule, your own contract wording), and a Done-when you can check yourself. Hints are nudges, not solutions. Work through the topics in order; stretch tasks at the end are for anyone who finishes early.</p>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Orientation</h3><span class="tmin">~3 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">1.1</span><h4>Name the missing piece</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Explain why Sessions 1–3 — context, compounding, tools — don't yet make it safe to let the agent run unsupervised.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Name the specific gap in your own words — something like "the agent can do more now, but nothing stops it from doing it badly." Then skim today's six topics (backpressure, hooks, permission modes, auto mode, governance, cost) and predict which one you think will matter most for your own team.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can say the one-sentence gap out loud to a teammate.</li><li>You've named the topic you predict matters most — you'll revisit this at the end of the lab.</li></ul></div>
+          <details><summary>Hint</summary>Think about what changed between Session 1 and now — capability, not safety.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Where we left off · Today's agenda</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Backpressure</h3><span class="tmin">~11 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.1</span><h4>Map the harness</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Locate all six harness components inside this sandbox: hooks, tests, types, linters, permissions, and audit logs.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>For each component, name the exact file or folder that implements it — and, for each, explain in one line what could quietly go wrong if it were missing.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to six concrete paths in the repo.</li><li>Each one has a one-line "what breaks without this" answer.</li></ul></div>
+          <details><summary>Hint</summary>Start from <code>.claude/</code> and <code>pyproject.toml</code> — the six components are spread across just those two places.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a “harness”?</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">2.2</span><h4>Feel the backpressure loop</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Introduce one small logic problem of your own design into <code>src/</code>, then let the mechanical gates push back before you tell anyone how to fix it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Choose which gate should catch your bug — a broken test assertion, a type mismatch, or a lint violation — and design it so a step-by-step checklist instruction couldn't have anticipated it, only an outcome-based constraint ("the gates must be green") could.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've watched at least one gate go red on your change, then green again.</li><li>You never wrote the fix out as a set of steps — only the failing gate's own message guided it.</li></ul></div>
+          <details><summary>Hint</summary>The three gates are the test suite, the linter, and the type checker — pick whichever failure mode is easiest for you to reason about.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Backpressure — the concept · Constraints over checklists · The test as backpressure · Types &amp; linters as backpressure</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Hooks</h3><span class="tmin">~22 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.1</span><h4>Map the lifecycle</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Using <code>.claude/settings.json</code> and the scripts under <code>.claude/hooks/</code>, build a table of every hook event actually wired in this sandbox: its cadence (session / turn / tool) and whether it's allowed to block.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Two events from the deck — <code>StopFailure</code> and <code>SubagentStop</code> — aren't installed here. Explain why a real team might still want each one, and what it would be for.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have a complete table for every hook present in <code>settings.json</code>.</li><li>You have a one-line note on each of the two events that are absent.</li></ul></div>
+          <details><summary>Hint</summary>There are seven scripts under <code>.claude/hooks/</code> — match each one to the event that fires it.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">What is a hook? · The full lifecycle · SessionStart &amp; SessionEnd · UserPromptSubmit · Stop &amp; StopFailure · SubagentStop &amp; Notification</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.2</span><h4>Build your own PreToolUse guard</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Write a new <code>PreToolUse</code> hook that blocks one dangerous action of your own choosing — something the existing guards don't already cover.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Design your own detection logic — a command pattern, a file path, an argument shape — and choose your own output form: a plain exit code, or a richer structured decision.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You ask Claude to perform the exact action you targeted and it visibly gets refused, with your reason surfaced back to it.</li><li>A safe variant of the same action proceeds normally.</li></ul></div>
+          <details><summary>Hint</summary>Every hook here is a standalone script wired by matcher — you don't need to touch the existing guards to add one alongside them.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PreToolUse — the most important hook</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.3</span><h4>Build a PostToolUse hook</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Add a new <code>PostToolUse</code> hook of your own design — either extend what gets recorded after a tool call, or write a checker that reacts to something in the result.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide whether your hook should ever talk back to Claude on its non-blocking feedback channel, or stay purely observational — and justify the choice given that this event can never block.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>After making an edit, you can show the evidence your hook produced — a new log line, or a message that changed Claude's next move.</li></ul></div>
+          <details><summary>Hint</summary>Three <code>PostToolUse</code> hooks already fire on every edit here, in a fixed order — yours becomes a fourth, not a replacement.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">PostToolUse</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.4</span><h4>Predict the contract, then verify it</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Before opening any hook's source code, predict what stdin fields would be available on an event of your choosing, and what would let it block versus not.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Verify your prediction against the real committed sample payload for that event — where were you right, and where did you assume something that turned out wrong?</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the general rule for which events can block and which can't.</li><li>You've caught at least one place your prediction needed correcting.</li></ul></div>
+          <details><summary>Hint</summary>Every event's contract has the same two halves — identifiers plus event-specific data on stdin, then an exit code and optional structured output.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuration (<code>settings.json</code>) · Inputs &amp; outputs — the contract · Common patterns</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">3.5</span><h4>Hooks on a wider ring</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Explain how the same hooks that run locally in this sandbox would behave if a CI pipeline ran them on every pull request instead.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Identify one thing that gets harder to guarantee once a hook runs in CI instead of on your own machine — matcher correctness, secret availability, or something else you notice.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain, in your own words, why a team with many repos would want to ship its hook policy as one reusable, versioned unit rather than hand-copying <code>settings.json</code> into each repo.</li></ul></div>
+          <details><summary>Hint</summary>Compare what already exists under this repo's <code>.github/workflows/</code> to what the same gates do when you run them locally.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">CI integration</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Permission Modes</h3><span class="tmin">~10 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.1</span><h4>Live the three modes</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Cycle through the permission modes in this session and observe how the same kind of request behaves differently in each.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Think of one action that would get a prompt in the default mode and might sail through in a more autonomous mode — then check whether the read-only mode makes that action impossible to attempt at all, versus merely something that gets declined.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the difference between "an action got asked about and you said no" and "an action was never offered as an option."</li><li>You've verified which mode gives you which.</li></ul></div>
+          <details><summary>Hint</summary>The mode-cycling key is named on the permission modes slide; the read-only mode's whole safety story is that the risky tools simply aren't there to call.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Three states you'll live in · Ask mode — when to use · Auto mode — how it works · Plan mode — read-only</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.2</span><h4>Design your own permission rule</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Add one new rule of your own choosing to the permissions policy in <code>.claude/settings.json</code> — something you personally think is currently too loose or too strict for this billing API.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Justify which tier you put it in — auto-granted, always-ask, or hard-blocked — thinking through what it means for a deny rule to always win over an ask rule, which always wins over an allow rule.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new rule's effect live — an action that now behaves differently than before you added it.</li></ul></div>
+          <details><summary>Hint</summary>The existing policy already has at least one example of each tier — find them before writing your own.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Configuring permissions</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">4.3</span><h4>Verify, don't assume</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Run the built-in command that lists the active hook configuration, then cross-check its listing against what's actually wired in <code>settings.json</code>.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one hook and verify its real behavior directly — by feeding it one of its own committed sample inputs — rather than trusting that it works just because it's listed.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You've confirmed with your own eyes that a specific hook does what its listing claims, using a real sample input.</li></ul></div>
+          <details><summary>Hint</summary>Every hook here ships with committed sample payloads it was built and tested against — find where they live before you improvise your own.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The <code>/hooks</code> command</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Governance</h3><span class="tmin">~8 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.1</span><h4>Draft your own contract clauses</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Read this repo's Agent Responsibility Contract, then draft two new clauses for your own team or organization — one thing the agent may do autonomously, one thing that's forbidden.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Every clause in the real contract names a specific enforcer — a hook, a permission rule, or a human process. Do the same for your two clauses; a clause with no enforcer behind it is just a wish.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two clauses, each paired with a mechanism you could actually build or point to.</li></ul></div>
+          <details><summary>Hint</summary>Notice which single row in this repo's contract is honestly labeled as convention rather than a mechanical enforcer — that's a deliberate design choice worth understanding before you write your own.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">The Agent Responsibility Contract</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.2</span><h4>Run both review commands</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Make a small change of your own, then run the diff-review command, and separately, the dedicated security-review command.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>This sandbox has more than one deliberately planted money-handling flaw. Using only what the two review commands surface, see how many you can find and explain.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>At least one review command has surfaced a specific, real finding (a file and a line) that you can explain in plain language.</li><li>You can state which of the two commands you'd reach for before opening your own pull request versus reviewing someone else's.</li></ul></div>
+          <details><summary>Hint</summary>Money-handling code is where this repo's own planted flaws live — it isn't the only place to look, but it's a good place to start.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Review commands — <code>/code-review</code> &amp; <code>/review</code> · The <code>/security-review</code> command</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">5.3</span><h4>Read the audit trail</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>After the tool calls you've made so far in this lab, inspect the audit log this sandbox has been writing all along.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find a log line that corresponds to a specific action you took, and identify one field you'd want added if this were a real compliance audit.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can point to a real line in the log matching something you did.</li><li>You can name a concrete gap in what it currently records.</li></ul></div>
+          <details><summary>Hint</summary>The log is append-only, one JSON event per line — a format built to be grepped and shipped, not read top-to-bottom.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Audit trails · Compliance &amp; observability</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Cost</h3><span class="tmin">~7 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.1</span><h4>Read the multi-model split already in place</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Inspect the model and effort level pinned for this session versus the model pinned for the money-focused review subagent.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Explain, in terms of cost mechanics — roughly what each model tier costs per token and what kind of work it suits — why the expensive model sits in the driver's seat while a cheaper model handles the focused review.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can state the reasoning in one or two sentences.</li></ul></div>
+          <details><summary>Hint</summary>One file pins the main session's model and effort level; a separate agent definition pins its own, different model.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Cost mechanics — per token · Multi-model strategy</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.2</span><h4>Design your own spend guard</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Sketch, in plain prose, what a Stop-hook-based spending guard would need to check to pause a runaway session.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Since there's no single settings key for a cost cap, decide what signal your guard would look at, and what threshold would trigger it.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can explain why cost budgets here are an operational habit — monitoring plus a stop-style gate — rather than one configuration value.</li><li>Your sketch names a concrete signal it would check.</li></ul></div>
+          <details><summary>Hint</summary>This sandbox already has a Stop hook that blocks on a different signal entirely — a spend guard would follow the same shape, checking a different condition.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Budgets &amp; spend limits</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">6.3</span><h4>Audit your own caching hygiene</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Look at this repo's constitution file and its rules, and judge whether they're lean and stable enough to benefit from prompt caching, or whether they'd quietly erode it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>From the deck's list of cost anti-patterns, name one this repo's design already avoids, and one a careless team could still fall into even here.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can name a specific anti-pattern and point to the concrete design choice (or its absence) that avoids or risks it.</li></ul></div>
+          <details><summary>Hint</summary>One hook in this sandbox intentionally adds a small, paid line to every single session — that trade-off is called out on purpose, not hidden.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Prompt caching · Anti-patterns</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot"></span><h3>Wrap-up</h3><span class="tmin">~3 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">7.1</span><h4>Name the weakest link</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Looking back at everything you built or found today, name the single weakest point in this sandbox's harness.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>It has to be something concrete — not "security in general" — a specific hook that could be bypassed, a review that wasn't run, a gap you noticed while working.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can complete the sentence "If I were a careless teammate or an attacker, I'd exploit ___" with something you actually observed today.</li><li>You've checked it against the topic you predicted mattered most back in task 1.1.</li></ul></div>
+          <details><summary>Hint</summary>Some of the gaps you need are already named honestly in this repo's own contract file — but try to find your own first.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Today's key takeaways</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-head"><span class="dot" style="background:#5b3fd6"></span><h3>Stretch — for fast finishers</h3><span class="tmin">excluded from 60 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S1</span><h4>Take the harness home</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Over the next few days, in a repo of your own — not this sandbox — install one PreToolUse guard and one PostToolUse audit hook modeled on what you built today, and run one non-trivial feature with more autonomy than you're used to.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Adapt today's designs to your own codebase's real risks — they won't be the same risks as a demo billing API.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You have two real hook files running against your own work.</li><li>You have a short note on what the more-autonomous run felt like.</li></ul></div>
+          <details><summary>Hint</summary>Start from the shape you already built today — the event, the matcher, the exit code or structured decision — and change what the logic checks.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">Homework — due before Session 5</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S2</span><h4>Build the hook that isn't here</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>This sandbox doesn't install a <code>SubagentStop</code> or a <code>StopFailure</code> hook, even though both are real events. Build one of them yourself.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide what your hook should do with the extra data each event carries — a subagent's final message, or an API error type — and whether it should ever block.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>You can demonstrate your new hook firing on the event it's meant for, even though nothing in this sandbox required you to have one.</li></ul></div>
+          <details><summary>Hint</summary>One of these two events can block; the other is telemetry-only by design — check which is which before you decide your hook's exit behavior.</details>
+          <div class="src">Deck: <a href="../session-4/RavTech-Session4-Harness-Governance.html">SubagentStop &amp; Notification · Stop &amp; StopFailure</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
+    <p class="section-sub">Every titled slide of the Session 4 deck maps to a task above — nothing skipped.</p>
+    <details class="matrix">
+      <summary>Coverage matrix — 38 concepts → tasks</summary>
+      <table>
+        <tr><th>Deck concept (kicker · title)</th><th>Task</th></tr>
+        <tr><td>Intro · Where we left off</td><td class="tk">1.1</td></tr>
+        <tr><td>Intro · Today's agenda</td><td class="tk">1.1</td></tr>
+        <tr><td>Backpressure · What is a "harness"?</td><td class="tk">2.1</td></tr>
+        <tr><td>Backpressure · Backpressure — the concept</td><td class="tk">2.2</td></tr>
+        <tr><td>Backpressure · Constraints over checklists</td><td class="tk">2.2</td></tr>
+        <tr><td>Backpressure · The test as backpressure</td><td class="tk">2.2</td></tr>
+        <tr><td>Backpressure · Types &amp; linters as backpressure</td><td class="tk">2.2</td></tr>
+        <tr><td>Hooks · What is a hook?</td><td class="tk">3.1</td></tr>
+        <tr><td>Hooks · The full lifecycle</td><td class="tk">3.1</td></tr>
+        <tr><td>Hooks · SessionStart &amp; SessionEnd</td><td class="tk">3.1</td></tr>
+        <tr><td>Hooks · UserPromptSubmit</td><td class="tk">3.1</td></tr>
+        <tr><td>Hooks · Stop &amp; StopFailure</td><td class="tk">3.1, S2</td></tr>
+        <tr><td>Hooks · PreToolUse — the most important hook</td><td class="tk">3.2</td></tr>
+        <tr><td>Hooks · PostToolUse</td><td class="tk">3.3</td></tr>
+        <tr><td>Hooks · SubagentStop &amp; Notification</td><td class="tk">3.1, S2</td></tr>
+        <tr><td>Hooks · Configuration</td><td class="tk">3.4</td></tr>
+        <tr><td>Hooks · Inputs &amp; outputs — the contract</td><td class="tk">3.4</td></tr>
+        <tr><td>Hooks · Common patterns</td><td class="tk">3.4</td></tr>
+        <tr><td>Hooks · CI integration</td><td class="tk">3.5</td></tr>
+        <tr><td>Permission Modes · Three states you'll live in</td><td class="tk">4.1</td></tr>
+        <tr><td>Permission Modes · Ask mode — when to use</td><td class="tk">4.1</td></tr>
+        <tr><td>Permission Modes · Auto mode — how it works</td><td class="tk">4.1</td></tr>
+        <tr><td>Permission Modes · Configuring permissions</td><td class="tk">4.2</td></tr>
+        <tr><td>Permission Modes · Plan mode — read-only</td><td class="tk">4.1</td></tr>
+        <tr><td>Permission Modes · The /hooks command</td><td class="tk">4.3</td></tr>
+        <tr><td>Governance · The Agent Responsibility Contract</td><td class="tk">5.1</td></tr>
+        <tr><td>Governance · Review commands — /code-review &amp; /review</td><td class="tk">5.2</td></tr>
+        <tr><td>Governance · The /security-review command</td><td class="tk">5.2</td></tr>
+        <tr><td>Governance · Audit trails</td><td class="tk">5.3</td></tr>
+        <tr><td>Governance · Compliance &amp; observability</td><td class="tk">5.3</td></tr>
+        <tr><td>Cost · Cost mechanics — per token</td><td class="tk">6.1</td></tr>
+        <tr><td>Cost · Budgets &amp; spend limits</td><td class="tk">6.2</td></tr>
+        <tr><td>Cost · Multi-model strategy</td><td class="tk">6.1</td></tr>
+        <tr><td>Cost · Prompt caching</td><td class="tk">6.3</td></tr>
+        <tr><td>Cost · Anti-patterns</td><td class="tk">6.3</td></tr>
+        <tr><td>Practice · Practice these concepts</td><td class="tk">All tasks (1.1–7.1)</td></tr>
+        <tr><td>Wrap-up · Today's key takeaways</td><td class="tk">7.1</td></tr>
+        <tr><td>Wrap-up · Homework — due before Session 5</td><td class="tk">S1</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering Bootcamp — Lab 4</div>
+    <div><a href="index.html">Bootcamp home</a> · <a href="lab-3-mcp-skills.html">← Lab 3</a> · <a href="lab-5-workflows.html">Lab 5 →</a></div>
+  </div>
+</footer>
+
+<script>
+/* persist checkbox state per lab page */
+(function(){
+  var key='rtBootcampLab4';
+  var boxes=document.querySelectorAll('.task-head input[type=checkbox]');
+  var saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  boxes.forEach(function(b,i){
+    if(saved[i])b.checked=true;
+    b.addEventListener('change',function(){saved[i]=b.checked;localStorage.setItem(key,JSON.stringify(saved));});
+  });
+})();
+</script>
+</body>
+</html>

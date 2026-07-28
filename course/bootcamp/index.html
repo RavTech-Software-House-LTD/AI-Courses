@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Engineering Bootcamp · 3-Day Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.16),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--rt-cyan);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:44px;font-weight:900;line-height:1.15;max-width:760px}
+.hero h1 .accent{color:var(--rt-cyan)}
+.hero p.sub{margin-top:16px;font-size:18px;color:#c8d6e8;max-width:700px}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- sections ---------- */
+section{padding:52px 0 8px}
+.section-title{font-size:26px;font-weight:800;margin-bottom:6px}
+.section-title .bar{display:inline-block;width:34px;height:5px;border-radius:3px;background:var(--rt-accent);margin-right:12px;vertical-align:6px}
+.section-sub{color:var(--rt-text-2);margin-bottom:26px;max-width:820px}
+
+/* ---------- arc strip (5 sessions -> 3 days) ---------- */
+.arc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:8px}
+.arc .cell{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:14px 14px 12px;box-shadow:var(--rt-shadow-sm);border-top:4px solid var(--c,var(--rt-cyan))}
+.arc .cell .sN{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--rt-cyan))}
+.arc .cell .tt{font-weight:700;font-size:14.5px;line-height:1.35;margin-top:3px}
+.arc .cell .dd{font-size:12px;color:var(--rt-text-3);margin-top:6px;font-weight:600}
+@media(max-width:840px){.arc{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- day cards ---------- */
+.day{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius-lg);box-shadow:var(--rt-shadow-md);margin-bottom:30px;overflow:hidden}
+.day-head{background:var(--rt-navy);color:#fff;padding:18px 26px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.day-head .dnum{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--rt-cyan)}
+.day-head h3{font-size:21px;font-weight:800}
+.day-head .dtime{margin-left:auto;font-size:13.5px;color:#9fb3cc;font-weight:600}
+.sched{width:100%;border-collapse:collapse}
+.sched td{padding:11px 26px;border-top:1px solid var(--rt-border);font-size:15px;vertical-align:top}
+.sched tr:first-child td{border-top:none}
+.sched td.t{white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--rt-text-2);width:130px;font-weight:500;padding-top:13px}
+.sched td .bl{font-weight:700}
+.sched td .note{display:block;font-size:13px;color:var(--rt-text-3);font-weight:400;margin-top:1px}
+.sched tr.brk td{background:var(--rt-surface-2);color:var(--rt-text-2);font-weight:600;font-size:13.5px}
+.sched tr.lab td{background:var(--rt-cyan-soft)}
+.sched tr.lab td .bl{color:var(--rt-blue)}
+.sched tr.lab td a{color:var(--rt-blue)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.tag.theory{background:var(--rt-surface-2);color:var(--rt-blue)}
+.tag.lab{background:var(--rt-cyan);color:var(--rt-navy)}
+.tag.admin{background:#fff3e8;color:var(--rt-accent)}
+.day-foot{padding:12px 26px 16px;font-size:13.5px;color:var(--rt-text-3);border-top:1px dashed var(--rt-border)}
+.day-foot b{color:var(--rt-text-2)}
+
+/* ---------- lab cards ---------- */
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.lab-card{display:block;text-decoration:none;background:var(--rt-surface);border:1px solid var(--rt-border);border-left:6px solid var(--c,var(--rt-cyan));border-radius:var(--rt-radius);padding:18px 20px;box-shadow:var(--rt-shadow-sm);transition:transform .15s,box-shadow .15s;color:var(--rt-text)}
+.lab-card:hover{transform:translateY(-3px);box-shadow:var(--rt-shadow-md)}
+.lab-card .ln{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--rt-cyan))}
+.lab-card h4{font-size:17px;font-weight:800;margin:4px 0 6px}
+.lab-card p{font-size:13.5px;color:var(--rt-text-2);line-height:1.5}
+.lab-card .when{margin-top:10px;font-size:12px;color:var(--rt-text-3);font-weight:600}
+.lab-card .when code{font-size:11px}
+
+/* ---------- setup / prereq ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:26px 30px;box-shadow:var(--rt-shadow-md)}
+.setup h3{color:#fff;font-size:19px;font-weight:800;margin-bottom:4px}
+.setup .lead{font-size:14px;color:#9fb3cc;margin-bottom:18px}
+.setup ol{margin-left:20px;display:grid;gap:10px}
+.setup li{font-size:14.5px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:2px 8px;font-size:12.5px}
+.setup .why{color:#8fa4c0;font-size:12.5px;display:block;margin-top:1px}
+.prereqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.prereq{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:14px 16px;box-shadow:var(--rt-shadow-sm);font-size:14px}
+.prereq b{display:block;margin-bottom:2px}
+.prereq span{color:var(--rt-text-2);font-size:13px}
+
+/* ---------- rules of the room ---------- */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rule{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:16px 18px;box-shadow:var(--rt-shadow-sm)}
+.rule .ic{font-size:20px}
+.rule b{display:block;margin:4px 0 2px;font-size:15px}
+.rule p{font-size:13.5px;color:var(--rt-text-2)}
+
+footer{margin-top:56px;background:var(--rt-navy-deep);color:#8fa4c0;padding:26px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">RavTech · Agentic Engineering with Claude Code</div>
+    <h1>The 3-Day <span class="accent">Bootcamp</span></h1>
+    <p class="sub">The full five-session Agentic Engineering course, condensed into three intensive days — theory and live demos in the morning and afternoon blocks, and two hours of hands-on lab work every day. Labs are challenges, not recipes: you design every prompt, rule, hook and workflow yourself.</p>
+    <div class="meta">
+      <span class="chip"><b>3</b> days · 10:00–16:00</span>
+      <span class="chip"><b>5</b> sessions</span>
+      <span class="chip"><b>6h</b> of labs (2h/day)</span>
+      <span class="chip"><b>2</b> real demo codebases</span>
+      <span class="chip">Taught in English</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Five sessions, three days</h2>
+    <p class="section-sub">Days 1–2 each carry two sessions (one before lunch, one after), each followed by its own lab. Day 3 is dedicated to Session 5 — the most hands-on material — plus a capstone lab block and the course synthesis.</p>
+    <div class="arc">
+      <div class="cell" style="--c:#00c8ff"><div class="sN">Session 1 · Day 1 AM</div><div class="tt">Foundations</div><div class="dd">Claude Code · prompting · context engineering</div></div>
+      <div class="cell" style="--c:#1e4d8b"><div class="sN">Session 2 · Day 1 PM</div><div class="tt">Spec-Driven &amp; Compounding</div><div class="dd">EARS · BMAD · CODIFY loop</div></div>
+      <div class="cell" style="--c:#7a5cff"><div class="sN">Session 3 · Day 2 AM</div><div class="tt">MCP, Skills &amp; Plugins</div><div class="dd">Extending the agent</div></div>
+      <div class="cell" style="--c:#ff7a00"><div class="sN">Session 4 · Day 2 PM</div><div class="tt">Harness &amp; Governance</div><div class="dd">Hooks · permissions · cost</div></div>
+      <div class="cell" style="--c:#00b489"><div class="sN">Session 5 · Day 3</div><div class="tt">Workflows &amp; Agent Teams</div><div class="dd">Background agents · CI · capstone</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>The daily plan</h2>
+    <p class="section-sub">Every day runs 10:00–16:00 — six hours: roughly 2¾ hours of frontal teaching with live demos, exactly 2 hours of lab time, a 45-minute lunch and two short breaks.</p>
+
+    <!-- ================= DAY 1 ================= -->
+    <div class="day">
+      <div class="day-head"><span class="dnum">Day 1</span><h3>Foundations &amp; Spec-Driven Development</h3><span class="dtime">Sessions 1–2 · 10:00–16:00</span></div>
+      <table class="sched">
+        <tr><td class="t">10:00–10:15</td><td><span class="bl">Welcome &amp; environment check</span><span class="tag admin">Setup</span><span class="note">Agenda for the three days; verify everyone's machine passes the setup checklist below.</span></td></tr>
+        <tr><td class="t">10:15–11:30</td><td><span class="bl">Session 1 — Foundations</span><span class="tag theory">Theory + demo</span><span class="note">What agents are · the Claude Code tour · prompt engineering · the context ceiling · context engineering · Graphify.</span></td></tr>
+        <tr class="brk"><td class="t">11:30–11:40</td><td>Break</td></tr>
+        <tr class="lab"><td class="t">11:40–12:40</td><td><span class="bl"><a href="lab-1-foundations.html">Lab 1 — Foundations</a></span><span class="tag lab">Lab · 1h</span><span class="note">Hands-on in the <code>demo-project</code> billing API: your own prompts, your own context layer.</span></td></tr>
+        <tr class="brk"><td class="t">12:40–13:25</td><td>Lunch</td></tr>
+        <tr><td class="t">13:25–14:45</td><td><span class="bl">Session 2 — Spec-Driven &amp; Compounding</span><span class="tag theory">Theory + demo</span><span class="note">Why vibe coding breaks · EARS · the BMAD method end-to-end · Test Architect · the compounding loop.</span></td></tr>
+        <tr class="brk"><td class="t">14:45–14:55</td><td>Break</td></tr>
+        <tr class="lab"><td class="t">14:55–15:55</td><td><span class="bl"><a href="lab-2-specdriven.html">Lab 2 — Spec-Driven with BMAD</a></span><span class="tag lab">Lab · 1h</span><span class="note">Work a real BMAD backlog in <code>bmad-habit-demo</code> — specs, gates and a story of your own.</span></td></tr>
+        <tr><td class="t">15:55–16:00</td><td><span class="bl">Day-1 wrap</span><span class="note">What compounds overnight: rules you codified today are loaded tomorrow.</span></td></tr>
+      </table>
+      <div class="day-foot"><b>Totals:</b> 2h 35m theory &amp; demos · 2h lab · 45m lunch · 20m breaks · 20m open/close</div>
+    </div>
+
+    <!-- ================= DAY 2 ================= -->
+    <div class="day">
+      <div class="day-head"><span class="dnum">Day 2</span><h3>Extending the Agent &amp; Engineering the Harness</h3><span class="dtime">Sessions 3–4 · 10:00–16:00</span></div>
+      <table class="sched">
+        <tr><td class="t">10:00–10:15</td><td><span class="bl">Day-1 recap</span><span class="tag admin">Recap</span><span class="note">Show &amp; tell: one artifact each from yesterday's labs.</span></td></tr>
+        <tr><td class="t">10:15–11:30</td><td><span class="bl">Session 3 — MCP, Skills &amp; Plugins</span><span class="tag theory">Theory + demo</span><span class="note">The MCP protocol &amp; servers · Skills and token economics · slash commands · plugins &amp; marketplaces · the decision framework.</span></td></tr>
+        <tr class="brk"><td class="t">11:30–11:40</td><td>Break</td></tr>
+        <tr class="lab"><td class="t">11:40–12:40</td><td><span class="bl"><a href="lab-3-mcp-skills.html">Lab 3 — MCP, Skills &amp; Plugins</a></span><span class="tag lab">Lab · 1h</span><span class="note">Wire your own server, author a Skill and a command, choose the right mechanism per job.</span></td></tr>
+        <tr class="brk"><td class="t">12:40–13:25</td><td>Lunch</td></tr>
+        <tr><td class="t">13:25–14:45</td><td><span class="bl">Session 4 — Harness &amp; Governance</span><span class="tag theory">Theory + demo</span><span class="note">Backpressure · the hook lifecycle · permission modes · governance &amp; review commands · cost control.</span></td></tr>
+        <tr class="brk"><td class="t">14:45–14:55</td><td>Break</td></tr>
+        <tr class="lab"><td class="t">14:55–15:55</td><td><span class="bl"><a href="lab-4-harness.html">Lab 4 — Build the Harness</a></span><span class="tag lab">Lab · 1h</span><span class="note">Design your own hooks, permission policy and audit trail around the billing API.</span></td></tr>
+        <tr><td class="t">15:55–16:00</td><td><span class="bl">Day-2 wrap</span><span class="note">Your harness stays in place — Day 3's autonomous agents will run inside it.</span></td></tr>
+      </table>
+      <div class="day-foot"><b>Totals:</b> 2h 35m theory &amp; demos · 2h lab · 45m lunch · 20m breaks · 20m open/close</div>
+    </div>
+
+    <!-- ================= DAY 3 ================= -->
+    <div class="day">
+      <div class="day-head"><span class="dnum">Day 3</span><h3>Workflows, Agent Teams &amp; Capstone</h3><span class="dtime">Session 5 · 10:00–16:00</span></div>
+      <table class="sched">
+        <tr><td class="t">10:00–10:10</td><td><span class="bl">Day-2 recap</span><span class="tag admin">Recap</span><span class="note">The harness is live — today we let agents off the chair inside it.</span></td></tr>
+        <tr><td class="t">10:10–11:40</td><td><span class="bl">Session 5 · Part 1 — Out of the chair</span><span class="tag theory">Theory + demo</span><span class="note">Background agents (<code>/goal</code>, <code>/loop</code>, headless) · Claude Code in CI &amp; GitHub Actions · Dynamic Workflows.</span></td></tr>
+        <tr class="brk"><td class="t">11:40–11:50</td><td>Break</td></tr>
+        <tr class="lab"><td class="t">11:50–12:50</td><td><span class="bl"><a href="lab-5-workflows.html">Lab 5 · Part 1 — Autonomy</a></span><span class="tag lab">Lab · 1h</span><span class="note">Send an agent to work without you: goals, loops, headless runs, CI and a workflow you author.</span></td></tr>
+        <tr class="brk"><td class="t">12:50–13:35</td><td>Lunch</td></tr>
+        <tr><td class="t">13:35–14:30</td><td><span class="bl">Session 5 · Part 2 — Agent teams &amp; adoption</span><span class="tag theory">Theory + demo</span><span class="note">Agent-team architecture &amp; coordination · risks and HITL checkpoints · pilot→rollout→scale and ROI.</span></td></tr>
+        <tr class="lab"><td class="t">14:30–15:30</td><td><span class="bl"><a href="lab-5-workflows.html#part-2">Lab 5 · Part 2 — Capstone</a></span><span class="tag lab">Lab · 1h</span><span class="note">Run your own agent team and draft the adoption plan you'll take back to your organization.</span></td></tr>
+        <tr><td class="t">15:30–16:00</td><td><span class="bl">Course synthesis &amp; wrap</span><span class="note">The 5-session arc, capstone show &amp; tell, where to go next.</span></td></tr>
+      </table>
+      <div class="day-foot"><b>Totals:</b> 2h 25m theory &amp; demos · 2h lab · 45m lunch · 10m break · 40m open/close &amp; synthesis</div>
+    </div>
+  </div>
+</section>
+
+<section id="labs">
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>The labs</h2>
+    <p class="section-sub">One lab per session, two hours of lab time per day. Each lab covers <b>every concept</b> from its session's deck as a task you solve with your own logic — a goal, an open challenge and "done-when" criteria. No copy-paste solutions anywhere: the thinking is the exercise.</p>
+    <div class="labs">
+      <a class="lab-card" style="--c:#00c8ff" href="lab-1-foundations.html">
+        <div class="ln">Lab 1 · Day 1 · 11:40</div><h4>Foundations</h4>
+        <p>The agent loop, prompt anatomy, the seven techniques, the context ceiling and a context layer you build yourself — in the demo billing API.</p>
+        <div class="when">Sandbox: <code>projects/demo-project</code></div>
+      </a>
+      <a class="lab-card" style="--c:#1e4d8b" href="lab-2-specdriven.html">
+        <div class="ln">Lab 2 · Day 1 · 14:55</div><h4>Spec-Driven with BMAD</h4>
+        <p>EARS requirements, the four BMAD phases on a real backlog, quality gates, and codifying lessons so tomorrow's sessions start smarter.</p>
+        <div class="when">Sandbox: <code>projects/bmad-habit-demo</code></div>
+      </a>
+      <a class="lab-card" style="--c:#7a5cff" href="lab-3-mcp-skills.html">
+        <div class="ln">Lab 3 · Day 2 · 11:40</div><h4>MCP, Skills &amp; Plugins</h4>
+        <p>Connect and interrogate MCP servers, author a Skill and a slash command, reason about token economics, and pick the right mechanism per job.</p>
+        <div class="when">Sandbox: <code>projects/demo-project</code></div>
+      </a>
+      <a class="lab-card" style="--c:#ff7a00" href="lab-4-harness.html">
+        <div class="ln">Lab 4 · Day 2 · 14:55</div><h4>Build the Harness</h4>
+        <p>Backpressure, your own hook designs across the lifecycle, a permission policy, review commands, audit trails and a cost strategy.</p>
+        <div class="when">Sandbox: <code>projects/demo-project</code></div>
+      </a>
+      <a class="lab-card" style="--c:#00b489" href="lab-5-workflows.html">
+        <div class="ln">Lab 5 · Day 3 · two parts</div><h4>Workflows, Agent Teams &amp; Capstone</h4>
+        <p>Part 1: background agents, CI and a Dynamic Workflow you author. Part 2: run an agent team and draft your adoption plan — the capstone.</p>
+        <div class="when">Sandbox: <code>projects/demo-project</code></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Before Day 1 — setup checklist</h2>
+    <p class="section-sub">The only copy-paste you'll ever get in this bootcamp. Run these before the first morning so lab time is spent thinking, not installing.</p>
+    <div class="setup">
+      <h3>Environment checklist</h3>
+      <div class="lead">Both demo codebases live in the course repo under <code>projects/</code>. Bring a laptop with Git, Node.js ≥ 20, Python ≥ 3.11 and <code>uv</code> installed.</div>
+      <ol>
+        <li>Install Claude Code and sign in, then verify with <code>claude doctor</code>.<span class="why">Everything in the bootcamp runs through Claude Code.</span></li>
+        <li>Clone the course repo and run <code>uv sync</code> inside <code>projects/demo-project</code>.<span class="why">Installs the billing API plus its dev gates (pytest, ruff, mypy) into a local .venv.</span></li>
+        <li>Pre-warm the SQLite MCP server: <code>uvx mcp-server-sqlite --help</code>.<span class="why">First spawn downloads ~37 packages — do it on hotel Wi-Fi, not during Lab 3.</span></li>
+        <li>Inside <code>projects/bmad-habit-demo</code>, run <code>npm install</code> and then <code>npm test</code>.<span class="why">68 tests should pass — that's the BMAD-built habit tracker you'll extend in Lab 2.</span></li>
+        <li>Have a GitHub account with permission to create a test repository.<span class="why">Day 3's CI tasks need somewhere to run a GitHub Action.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>How the labs work</h2>
+    <div class="rules">
+      <div class="rule"><div class="ic">🧠</div><b>Tasks, not tutorials</b><p>Every task gives you a goal and acceptance criteria — never the command or the prompt. Designing the solution is the skill being trained.</p></div>
+      <div class="rule"><div class="ic">✅</div><b>"Done when" is the contract</b><p>Each task states an observable outcome. You're done when you can demonstrate it, not when something merely ran.</p></div>
+      <div class="rule"><div class="ic">🪤</div><b>The sandbox bites back</b><p>The demo codebases contain deliberately planted flaws. Some tasks ask you to find them — don't "fix" things the lab didn't ask about.</p></div>
+      <div class="rule"><div class="ic">💡</div><b>Hints cost nothing</b><p>Stuck for more than a few minutes? Open the collapsed hint on the task — it nudges your thinking without handing you the answer.</p></div>
+      <div class="rule"><div class="ic">🧩</div><b>Full coverage, tracked</b><p>Every concept from all five session decks appears in exactly one lab task. Each lab ends with a coverage matrix so nothing is missed.</p></div>
+      <div class="rule"><div class="ic">🚀</div><b>Stretch tiers</b><p>Fast finishers get marked stretch tasks — harder variants of the same concepts, never new setup.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering with Claude Code — 3-Day Bootcamp</div>
+    <div>
+      <a href="lab-1-foundations.html">Lab 1</a> ·
+      <a href="lab-2-specdriven.html">Lab 2</a> ·
+      <a href="lab-3-mcp-skills.html">Lab 3</a> ·
+      <a href="lab-4-harness.html">Lab 4</a> ·
+      <a href="lab-5-workflows.html">Lab 5</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
