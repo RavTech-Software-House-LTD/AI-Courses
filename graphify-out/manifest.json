@@ -460,8 +460,8 @@
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/session-1/RavTech-Session1-Foundations.html": {
-    "mtime": 1785164029.8904414,
-    "ast_hash": "ed8fad1e03c9ddd9c05aa57c5371f1b0",
+    "mtime": 1785274756.304705,
+    "ast_hash": "05667de1f47c39df32b4c16fb6e6fa01",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/session-1/session1-spec.md": {
@@ -12492,6 +12492,41 @@
   "/Users/netanele/repos/AI-Courses/projects/bmad-habit-demo/.claude/skills/bmad-generate-project-context/steps/step-02-generate.md": {
     "mtime": 1783200451.7494767,
     "ast_hash": "e2be56f75695d014472604c14c4b8854",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/index.html": {
+    "mtime": 1785272304.6673527,
+    "ast_hash": "4176877b08bfa4918ad23e42333f68ef",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-3-mcp-skills.html": {
+    "mtime": 1785268362.0948405,
+    "ast_hash": "bcce2a9a83f44b5ece7815a4a54da864",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-1-foundations.html": {
+    "mtime": 1785268419.829223,
+    "ast_hash": "f1b16f062099f914448bc7f3fccce2b2",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-5-workflows.html": {
+    "mtime": 1785268388.3841972,
+    "ast_hash": "c70e3a5c4fccd3b637ef542e2a5d2ebf",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-4-harness.html": {
+    "mtime": 1785268408.015802,
+    "ast_hash": "d8841569e16bbc4861dd3f000b237fe7",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-2-specdriven.html": {
+    "mtime": 1785268248.1444135,
+    "ast_hash": "1d730dab013709475524a0d31012e7ce",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/bootcamp/student-project.html": {
+    "mtime": 1785267810.9087315,
+    "ast_hash": "7afbdc3eab61100ace29d413bea27289",
     "semantic_hash": ""
   }
 }
