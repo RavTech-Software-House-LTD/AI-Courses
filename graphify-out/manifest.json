@@ -410,9 +410,9 @@
     "semantic_hash": "5009c2dba5cb45c1b081bbfa5f89117b"
   },
   "/Users/netanele/repos/AI-Courses/CLAUDE.md": {
-    "mtime": 1785019873.6757157,
-    "ast_hash": "e845b60d7462d7a2f6defb8eb1d3b5d9",
-    "semantic_hash": "e845b60d7462d7a2f6defb8eb1d3b5d9"
+    "mtime": 1785278884.4612062,
+    "ast_hash": "507f07dd89a92d7291eaa56d3c6fe728",
+    "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/session-3/RavTech-Session3-MCP-Skills-Plugins.html": {
     "mtime": 1785102745.610042,
@@ -435,8 +435,8 @@
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/session-2/RavTech-Session2-SpecDriven-Compounding.html": {
-    "mtime": 1785164029.907667,
-    "ast_hash": "ebca63cfe3bc7803f9fe4d7b92a0f80f",
+    "mtime": 1785677006.345359,
+    "ast_hash": "1bb85d1dd1c1474f8c7ba9afa568e8c9",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/syllabus/RavTech-Agentic-Engineering-Syllabus.html": {
@@ -505,7 +505,7 @@
     "semantic_hash": "7df4cd4e6c6bcb69e798f1ddaecbc439"
   },
   "/Users/netanele/repos/AI-Courses/projects/demo-project/CLAUDE.md": {
-    "mtime": 1782333235.4304302,
+    "mtime": 1785325405.7125344,
     "ast_hash": "cb187a6200f39f1602de9055baf0f53f",
     "semantic_hash": "cb187a6200f39f1602de9055baf0f53f"
   },
@@ -1220,9 +1220,9 @@
     "semantic_hash": "3c0756d4813a2a4c2d8173745eaa7ec8"
   },
   "/Users/netanele/repos/AI-Courses/.claude/rules/bilingual-rtl.md": {
-    "mtime": 1785019882.9370172,
-    "ast_hash": "7bb37c9f77a9087ed5364323e4e1dd88",
-    "semantic_hash": "7bb37c9f77a9087ed5364323e4e1dd88"
+    "mtime": 1785280204.1040804,
+    "ast_hash": "ce13a464f5e3892baca00f8afa497a6b",
+    "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/.claude/rules/course-structure.md": {
     "mtime": 1782205684.6717615,
@@ -12495,33 +12495,33 @@
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/index.html": {
-    "mtime": 1785272304.6673527,
-    "ast_hash": "4176877b08bfa4918ad23e42333f68ef",
+    "mtime": 1785280674.4229975,
+    "ast_hash": "9ad8c1f0e504d1c834b04a163e7b32d8",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-3-mcp-skills.html": {
-    "mtime": 1785268362.0948405,
-    "ast_hash": "bcce2a9a83f44b5ece7815a4a54da864",
+    "mtime": 1785281168.7422247,
+    "ast_hash": "a167402153d99d97554e224cee3df797",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-1-foundations.html": {
-    "mtime": 1785268419.829223,
-    "ast_hash": "f1b16f062099f914448bc7f3fccce2b2",
+    "mtime": 1785280674.4236562,
+    "ast_hash": "b7c216187944c67e4bff61385de4e13c",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-5-workflows.html": {
-    "mtime": 1785268388.3841972,
-    "ast_hash": "c70e3a5c4fccd3b637ef542e2a5d2ebf",
+    "mtime": 1785281168.742595,
+    "ast_hash": "0e08e2fc258de5efbbce70f26b6b819d",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-4-harness.html": {
-    "mtime": 1785268408.015802,
-    "ast_hash": "d8841569e16bbc4861dd3f000b237fe7",
+    "mtime": 1785280674.4255412,
+    "ast_hash": "e39051798b4d061e78de2457d23141f2",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/lab-2-specdriven.html": {
-    "mtime": 1785268248.1444135,
-    "ast_hash": "1d730dab013709475524a0d31012e7ce",
+    "mtime": 1785281168.741813,
+    "ast_hash": "bbe67889eca657991a2d854d9c5d7cdb",
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/student-project.html": {

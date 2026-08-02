@@ -630,10 +630,85 @@ body.he-mode .t-he{display:inline!important}
           <div class="ptile" style="border-radius:0"><div class="pn"><span class="t-en">3 · agent-led</span><span class="t-he">3 · בהובלת אג'נט</span></div><div class="pt">Tasks</div><div class="pd"><span class="t-en"><code>tasks.md</code> — atomic, verifiable tasks</span><span class="t-he"><code>tasks.md</code> — משימות אטומיות וניתנות לאימות</span></div></div>
           <div class="ptile" style="border-radius:0 14px 14px 0;border-color:var(--cyan);background:#f4fbff"><div class="pn"><span class="t-en">4 · agent-led</span><span class="t-he">4 · בהובלת אג'נט</span></div><div class="pt">Implement</div><div class="pd"><span class="t-en">code + tests, task by task</span><span class="t-he">קוד + בדיקות, משימה אחר משימה</span></div></div>
         </div>
-        <p class="lead fragment" style="font-size:15.5px;margin-top:22px;text-align:center"><span class="t-en">Note the shape — <b>Specify → Plan → Tasks → Implement</b>. BMAD covers the same ground with a <b>team of specialists</b> and far deeper phases. That's where we go next.</span><span class="t-he">שימו לב לצורה — <b>Specify → Plan → Tasks → Implement</b>. BMAD מכסה את אותו טווח עם <b>צוות מומחים</b> ושלבים עמוקים בהרבה. לשם אנחנו הולכים עכשיו.</span></p>
+        <p class="lead fragment" style="font-size:15.5px;margin-top:22px;text-align:center"><span class="t-en">Note the shape — <b>Specify → Plan → Tasks → Implement</b>. Next: the actual <code>/speckit-*</code> skills that drive each phase.</span><span class="t-he">שימו לב לצורה — <b>Specify → Plan → Tasks → Implement</b>. עכשיו: ה‑skills <code>/speckit-*</code> שמניעים כל שלב.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 2</b> · Spec-Driven Dev</span><span class="t-he"><b>מפגש 2</b> · פיתוח מונחה‑מפרט</span></span></div>
-      <div class="notes-src">Spec Kit בשקופית אחת: <b>document-first</b> מ-GitHub, CLI + תבניות. ארבעה שלבים: <b>Specify → Plan → Tasks → Implement</b>, כל שלב מסתיים ב<b>סקירה אנושית + commit</b> (פלט גרוע = roll back). <b>המנגנון</b>: כי כל שלב הוא commit נפרד, "פלט גרוע" הוא לא תיקון ידני בקוד אלא roll back על השלב כולו וניסיון חוזר מהמסמך — בדיוק כמו שקוד גרוע הוא build כושל שחוזרים אליו מהמקור. נדגיש את <b>הצורה</b> — BMAD מכסה את אותו טווח עם <b>צוות מומחים</b> ושלבים עמוקים בהרבה (4 שלבים, 6 אג'נטים, שערי איכות ולא רק commit). זה המעבר ל-BMAD.</div>
+      <div class="notes-src">Spec Kit בשקופית אחת: <b>document-first</b> מ-GitHub, CLI + תבניות. ארבעה שלבים: <b>Specify → Plan → Tasks → Implement</b>, כל שלב מסתיים ב<b>סקירה אנושית + commit</b> (פלט גרוע = roll back). <b>המנגנון</b>: כי כל שלב הוא commit נפרד, "פלט גרוע" הוא לא תיקון ידני בקוד אלא roll back על השלב כולו וניסיון חוזר מהמסמך — בדיוק כמו שקוד גרוע הוא build כושל שחוזרים אליו מהמקור. מכאן נרד לשכבת הפקודות — התקנה, שש פקודות הליבה, ושלושת שערי האיכות האופציונליים. את המעבר ל-BMAD נעשה בסוף הבלוק הזה.</div>
+    </section>
+
+    <!-- 9b · SPEC KIT SETUP -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Spec-Driven Dev</span><span class="t-he">פיתוח מונחה‑מפרט</span></span></div>
+      <h2 class="s-title"><span class="t-en">Spec Kit setup (<code>specify init</code>)</span><span class="t-he">התקנת Spec Kit — <code>specify init</code></span></h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:start">
+          <div>
+            <p class="lead" style="font-size:15.5px;margin-bottom:12px"><span class="t-en">One CLI (<code>specify</code>) serves <b>30+ coding agents</b>; for Claude Code it installs the commands as <b>skills</b>:</span><span class="t-he">CLI אחד (<code>specify</code>) משרת <b>30+ אג'נטים</b>; עבור Claude Code הוא מתקין את הפקודות כ‑<b>skills</b>:</span></p>
+            <div class="term">
+              <div><span class="p">$</span> <span class="c">uv tool install specify-cli</span> <span class="d"># the `specify` CLI</span></div>
+              <div style="margin-top:8px"><span class="p">$</span> <span class="c">specify init my-app --integration claude</span></div>
+              <div style="color:#6b7686;margin:6px 0 8px">↳ scaffolds skills + templates into the project</div>
+              <div><span class="p">$</span> <span class="c">cd my-app &amp;&amp; claude</span> <span class="d"># then: /speckit-…</span></div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:12px;line-height:1.5"><span class="t-en">Skills mode is the <b>default</b> for Claude Code — invoke with a hyphen (<code>/speckit-specify</code>), not the dot form other agents use.</span><span class="t-he">מצב skills הוא <b>ברירת המחדל</b> ל‑Claude Code — מפעילים עם מקף (<code>/speckit-specify</code>), לא בצורת הנקודה שבה משתמשים אג'נטים אחרים.</span></p>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px"><span class="t-en">It creates</span><span class="t-he">זה יוצר</span></div>
+            <div class="doc">
+              <div class="bar"><span class="dot"></span><span class="dot" style="background:#3a5d85"></span><span class="dot" style="background:#4a76a8"></span><span class="nm">project tree</span></div>
+              <div class="body" style="font-size:11.5px;line-height:1.7">
+                <div><span class="o">📁 .claude/skills/</span></div>
+                <div style="padding-left:14px"><span class="h">speckit-constitution/ … speckit-converge/</span></div>
+                <div style="padding-left:14px"><span class="d">10 skills, one folder + SKILL.md each</span></div>
+                <div style="margin-top:4px"><span class="o">📁 .specify/</span></div>
+                <div style="padding-left:14px"><span class="k">memory/</span>constitution.md <span class="d">— principles</span></div>
+                <div style="padding-left:14px"><span class="h">templates/ scripts/</span> <span class="d">— the machinery</span></div>
+                <div style="margin-top:4px"><span class="o">📁 specs/001-feature/</span> <span class="d">— per feature</span></div>
+                <div style="padding-left:14px">spec.md · plan.md · tasks.md</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 2</b> · Spec-Driven Dev</span><span class="t-he"><b>מפגש 2</b> · פיתוח מונחה‑מפרט</span></span></div>
+      <div class="notes-src">התקנה בשני צעדים: <code>uv tool install specify-cli</code> נותן את ה-CLI בשם <code>specify</code>; ואז <code>specify init my-app --integration claude</code> מוריד את התבניות ויוצר שלוש שכבות: <b>הסקילים</b> ב-<code>.claude/skills</code> (עשר תיקיות <code>speckit-*</code>, כל אחת עם SKILL.md), <b><code>.specify/</code></b> עם ה-constitution והתבניות/סקריפטים, ו-<b><code>specs/</code></b> שתתמלא תיקייה ממוספרת לכל פיצ'ר. <b>נקודה חשובה</b>: ב-Claude Code זה מותקן כ-skills כברירת מחדל (בלי שום דגל) — מפעילים עם <b>מקף</b>: <code>/speckit-specify</code>. הצורה עם הנקודה (<code>/speckit.specify</code>) שייכת לאג'נטים אחרים שמקבלים קובצי פרומפט. הכלי עצמו קוד פתוח של GitHub, עובד עם 30+ אג'נטים (Copilot, Gemini, Cursor…).</div>
+    </section>
+
+    <!-- 9c · SPEC KIT CORE WORKFLOW -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Spec-Driven Dev</span><span class="t-he">פיתוח מונחה‑מפרט</span></span></div>
+      <h2 class="s-title"><span class="t-en">Spec Kit — the core workflow</span><span class="t-he">Spec Kit — תהליך הליבה</span></h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="card fragment" style="padding:13px 15px"><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">1 · /speckit-constitution</div><p style="font-size:13px;margin-top:3px"><span class="t-en">Project principles &amp; guardrails — once per repo</span><span class="t-he">עקרונות ומעקות לפרויקט — פעם אחת לריפו</span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">.specify/memory/constitution.md</div></div>
+          <div class="card fragment" style="padding:13px 15px"><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">2 · /speckit-specify</div><p style="font-size:13px;margin-top:3px"><span class="t-en">What &amp; why — requirements + user stories, no tech yet</span><span class="t-he">מה ולמה — דרישות וסיפורי משתמש, עדיין בלי טכנולוגיה</span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">specs/001-feature/spec.md</div></div>
+          <div class="card fragment" style="padding:13px 15px"><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">3 · /speckit-plan</div><p style="font-size:13px;margin-top:3px"><span class="t-en">How — technical plan for <em>your</em> chosen stack</span><span class="t-he">איך — תוכנית טכנית לסטאק <em>שאתם</em> בחרתם</span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">plan.md · research.md · contracts/</div></div>
+          <div class="card fragment" style="padding:13px 15px"><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">4 · /speckit-tasks</div><p style="font-size:13px;margin-top:3px"><span class="t-en">Breaks the plan into small verifiable tasks; <code>[P]</code> = parallelizable</span><span class="t-he">מפרק את התוכנית למשימות קטנות וניתנות לאימות; <code>[P]</code> = ניתן במקביל</span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">tasks.md</div></div>
+          <div class="card fragment" style="padding:13px 15px;border-color:#bce6ff;background:#f4fbff"><div class="mono" style="color:var(--accent);font-weight:700;font-size:13px">5 · /speckit-implement</div><p style="font-size:13px;margin-top:3px"><span class="t-en">Executes the tasks one by one, ticking each <code>[X]</code></span><span class="t-he">מבצע את המשימות אחת‑אחת ומסמן כל <code>[X]</code></span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">working code, task by task</div></div>
+          <div class="card fragment" style="padding:13px 15px;border-color:#bce6ff;background:#f4fbff"><div class="mono" style="color:var(--accent);font-weight:700;font-size:13px">6 · /speckit-converge</div><p style="font-size:13px;margin-top:3px"><span class="t-en">Audits code vs spec/plan/tasks; appends the gaps as new tasks</span><span class="t-he">מבקר את הקוד מול spec/plan/tasks; מוסיף את הפערים כמשימות חדשות</span></p><div class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px">tasks.md (appended)</div></div>
+        </div>
+        <p class="lead fragment" style="font-size:14.5px;margin-top:18px;text-align:center"><span class="t-en">The finishing loop: <code>implement</code> ⇄ <code>converge</code> until no gaps remain — also how you point Spec Kit at an <b>existing codebase</b>. Bonus: <code>/speckit-taskstoissues</code> turns <code>tasks.md</code> into GitHub issues (GitHub MCP).</span><span class="t-he">לולאת הסיום: <span style="direction:ltr;unicode-bidi:isolate"><code>implement</code> ⇄ <code>converge</code></span> עד שלא נשארים פערים — כך גם מכוונים את Spec Kit על <b>קוד קיים</b>. בונוס: <code>/speckit-taskstoissues</code> הופך את <code>tasks.md</code> ל‑issues ב‑GitHub (דרך GitHub MCP).</span></p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 2</b> · Spec-Driven Dev</span><span class="t-he"><b>מפגש 2</b> · פיתוח מונחה‑מפרט</span></span></div>
+      <div class="notes-src">שש פקודות הליבה, בסדר: <b>constitution</b> (פעם אחת לריפו — עקרונות ומעקות שכל שאר הפקודות מכבדות), <b>specify</b> (מה ולמה — יוצר תיקיית פיצ'ר ממוספרת אוטומטית עם spec.md, ויכול לפתוח branch), <b>plan</b> (איך — תוכנית לסטאק שבחרתם, בתוספת research/data-model/contracts), <b>tasks</b> (פירוק למשימות; <code>[P]</code> = אפשר במקביל), <b>implement</b> (מבצע ומסמן <code>[X]</code>), <b>converge</b> (משווה את הקוד למסמכים ומוסיף פערים כמשימות). <b>המנגנון החשוב</b>: לולאת implement⇄converge — מריצים שוב ושוב עד ש-converge לא מוצא כלום; זו גם הדרך להצמיד spec לקוד קיים (brownfield). <b>taskstoissues</b> הופך את tasks.md ל-issues ב-GitHub (דורש GitHub MCP). ציטוט מהמניפסט של Spec Kit: "Specifications don't serve code — code serves specifications."</div>
+    </section>
+
+    <!-- 9d · SPEC KIT ENHANCEMENT SKILLS -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Spec-Driven Dev</span><span class="t-he">פיתוח מונחה‑מפרט</span></span></div>
+      <h2 class="s-title"><span class="t-en">Spec Kit — enhancement skills</span><span class="t-he">Spec Kit — skills משלימים</span></h2>
+      <div class="s-body">
+        <p class="lead" style="font-size:15.5px;margin-bottom:14px"><span class="t-en">Three <b>optional quality gates</b> you slot into the core rail — each de-risks the next step before it runs:</span><span class="t-he">שלושה <b>שערי איכות אופציונליים</b> שמשבצים בתוך מסלול הליבה — כל אחד מוריד סיכון מהצעד הבא לפני שהוא רץ:</span></p>
+        <div class="mono" style="direction:ltr;background:#f4f8fc;border:1px solid var(--border);border-radius:12px;padding:11px 16px;font-size:12.5px;text-align:center;color:var(--navy);margin-bottom:16px">constitution → specify → <b style="color:var(--accent)">clarify?</b> → plan → <b style="color:var(--accent)">checklist?</b> → tasks → <b style="color:var(--accent)">analyze?</b> → implement ⇄ converge</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="card fragment" style="padding:14px 16px"><div style="font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--accent);margin-bottom:4px"><span class="t-en">before <code>/speckit-plan</code></span><span class="t-he">לפני <code>/speckit-plan</code></span></div><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">/speckit-clarify</div><p style="font-size:13px;margin-top:4px"><span class="t-en">Asks up to 5 targeted questions about underspecified areas and writes the answers back into <code>spec.md</code>.</span><span class="t-he">שואל עד 5 שאלות ממוקדות על אזורים לא מוגדרים דיים וכותב את התשובות חזרה ל‑<code>spec.md</code>.</span></p></div>
+          <div class="card fragment" style="padding:14px 16px"><div style="font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--accent);margin-bottom:4px"><span class="t-en">after <code>/speckit-plan</code></span><span class="t-he">אחרי <code>/speckit-plan</code></span></div><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">/speckit-checklist</div><p style="font-size:13px;margin-top:4px"><span class="t-en">"Unit tests for English" — per-domain checklists (<code>ux.md</code>, <code>api.md</code>…) validating the requirements are complete, clear &amp; consistent.</span><span class="t-he">"unit tests לאנגלית" — צ'קליסטים לפי תחום (<code>ux.md</code>, <code>api.md</code>…) שמוודאים שהדרישות שלמות, ברורות ועקביות.</span></p></div>
+          <div class="card fragment" style="padding:14px 16px"><div style="font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--accent);margin-bottom:4px"><span class="t-en">after tasks · before implement</span><span class="t-he">אחרי tasks · לפני implement</span></div><div class="mono" style="color:var(--blue);font-weight:700;font-size:13px">/speckit-analyze</div><p style="font-size:13px;margin-top:4px"><span class="t-en">Non-destructive report checking <code>spec.md</code>, <code>plan.md</code> &amp; <code>tasks.md</code> tell the same story — before any code is written.</span><span class="t-he">דוח לא‑הרסני שבודק ש‑<code>spec.md</code>, <code>plan.md</code> ו‑<code>tasks.md</code> מספרים את אותו סיפור — לפני שנכתב קוד.</span></p></div>
+        </div>
+        <p class="lead fragment" style="font-size:15px;margin-top:18px;text-align:center"><span class="t-en">That's Spec Kit — <b>document-first</b>: one agent, and <em>you</em> decide when to run a gate. BMAD covers the same ground with a <b>team of specialists</b> and far deeper phases. That's where we go next.</span><span class="t-he">זה Spec Kit — <b>document-first</b>: אג'נט אחד, ו<em>אתם</em> מחליטים מתי להריץ שער. BMAD מכסה את אותו טווח עם <b>צוות מומחים</b> ושלבים עמוקים בהרבה. לשם אנחנו הולכים עכשיו.</span></p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 2</b> · Spec-Driven Dev</span><span class="t-he"><b>מפגש 2</b> · פיתוח מונחה‑מפרט</span></span></div>
+      <div class="notes-src">שלושת ה-skills המשלימים הם <b>שערי איכות ידניים</b> — אתם מחליטים אם ומתי: <b>clarify</b> לפני plan — עד 5 שאלות ממוקדות על עמימות בspec, והתשובות נכתבות חזרה ל-spec.md (זול לגלות עמימות כאן, יקר לגלות אותה באמצע implement); <b>checklist</b> אחרי plan — "unit tests לאנגלית", צ'קליסטים לפי תחום (ux, api, security) שבודקים שלמות/בהירות/עקביות של הדרישות; <b>analyze</b> אחרי tasks ולפני implement — דוח עקביות צולב בין שלושת המסמכים, לא משנה שום קובץ. <b>הניגוד המרכזי מול BMAD</b>: ב-Spec Kit אג'נט אחד ואתם מפעילים שערים בעצמכם; ב-BMAD השערים מובנים בפייפליין וכל שלב מאויש בפרסונה מומחית. זה המעבר ל-BMAD.</div>
     </section>
 
 
