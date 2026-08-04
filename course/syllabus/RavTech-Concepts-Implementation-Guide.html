@@ -149,7 +149,7 @@ td .ev{margin-top:.5mm;border-left-width:2px}
       <p><b>6 items, optional.</b> The Level 7–8 material from Session 5 plus the heavier Session 2–3 frameworks. Attempt these once the Must tier is genuinely done.</p>
     </div>
   </div>
-  <div class="tip"><b>Evidence, not artifacts.</b> Creating the file is the easy half. Every item below has an <b>Evidence</b> line stating what makes it real — usually a <i>reason</i>: which mistake this rule prevents, why this skill’s description would actually fire, why this belonged in a hook rather than a prompt. An empty <code>.claude/</code> folder full of plausible files scores zero. This is Session 1’s own test for a rule (specific · has a good/bad example · prevents a mistake you have actually seen) applied to everything.</div>
+  <div class="tip"><b>Evidence, not artifacts.</b> Creating the file is the easy half. Every item below has an <b>Evidence</b> line stating what makes it real — usually a <i>reason</i>: which mistake this rule prevents, why this skill’s description would actually fire, why this belonged in a hook rather than a prompt. An empty <code>.claude/</code> folder full of plausible files scores zero. This is Session 1’s own test for a rule (specific · has a good/bad example · prevents a mistake you have actually seen) applied to everything. <b>Build these as you go</b>, at the point in the project where each concept earns its place — a <code>.claude/</code> layer assembled the night before submission is plainly visible in the git history, and is scored as such.</div>
 
   <div class="sech"><span class="n">2</span><h2>The target repo</h2><div class="rule"></div><span class="tag">every requirement, in one picture</span></div>
   <div class="term">your-part-2-project/
@@ -243,8 +243,8 @@ td .ev{margin-top:.5mm;border-left-width:2px}
   <div class="g2">
     <div class="card">
       <h4><span class="id">M5</span>One feature, spec-first <span class="tier must">must</span></h4>
-      <p>Pick <b>one real feature</b> and build it spec-first: write the spec, <b>commit it</b>, then implement. Acceptance criteria in <b>EARS</b> — <i>ubiquitous</i> “The system shall X” · <i>event-driven</i> “When E, the system shall X” · <i>state-driven</i> “While S…” · <i>optional</i> “Where C…” · <i>unwanted</i> “If X, then the system shall Y”. Include an explicit <b>out-of-scope</b> section; that is what stops the agent inventing features.</p>
-      <div class="ev"><span class="lb">Evidence</span> — <b>Git history proves the order</b>: the spec commit is earlier than the implementation commit. Every acceptance criterion is in one of the five EARS shapes and is testable as written. A spec written after the code is worth nothing here — it is documentation, not a spec.</div>
+      <p>Pick <b>one real feature</b> and build it spec-first: write the spec, <b>commit it</b>, then implement. Acceptance criteria in <b>EARS</b> — the five shapes are <i>ubiquitous</i> “The system shall X”, <i>event-driven</i> “When E…”, <i>state-driven</i> “While S…”, <i>optional</i> “Where C…” and <i>unwanted</i> “If X, then the system shall Y”. Include an explicit <b>out-of-scope</b> section; that is what stops the agent inventing features.</p>
+      <div class="ev"><span class="lb">Evidence</span> — <b>The order is provable</b>: the spec commit precedes the implementation commit. If your team squashes or rewrites history, a dated header in the spec plus the PR timeline does the same job — just say which you’re relying on. A spec written after the code is worth nothing here: that is documentation, not a spec.</div>
       <span class="mth">specs/&lt;feature&gt;.md</span> <span class="mth">git log --reverse</span>
     </div>
     <div class="card">
@@ -261,7 +261,6 @@ td .ev{margin-top:.5mm;border-left-width:2px}
 <span class="o">---</span>
 <span class="cy">paths</span>: [<span class="o">"src/api/**"</span>, <span class="o">"src/billing/**"</span>]
 <span class="o">---</span>
-<span class="c"># loads only when a matching file is read</span>
 
 <span class="c"># .claude/rules/money.md — ALWAYS-ON (M2)</span>
 <span class="c"># no `paths` key at all → loaded every session</span>
@@ -327,7 +326,7 @@ Never use float for money. Use integer cents.
   <div class="g2">
     <div class="card">
       <h4><span class="id">M9</span>A blocking <code>PreToolUse</code> hook <span class="tier must">must</span></h4>
-      <p>A script that reads the event JSON <b>on stdin</b>, inspects <code>tool_name</code> / <code>tool_input</code>, and <b>exits 2</b> to block a genuinely dangerous action in your project — a destructive command, an edit to a file the agent has no business touching, a write to production config. Wired in <code>settings.json</code> under <code>hooks.PreToolUse</code> with a matcher.</p>
+      <p>A script <b>in any language</b> — the hook is just an executable — that reads the event JSON <b>on stdin</b>, inspects <code>tool_name</code> / <code>tool_input</code>, and <b>exits 2</b> to block a genuinely dangerous action in your project — a destructive command, an edit to a file the agent has no business touching, a write to production config. Wired in <code>settings.json</code> under <code>hooks.PreToolUse</code> with a matcher.</p>
       <div class="ev"><span class="lb">Evidence</span> — It really blocks. <b>Test it and say so:</b> pipe a sample event into the script, or attempt the action and show the refusal. The message on stderr explains to the agent what to do instead.</div>
       <span class="mth">.claude/hooks/</span> <span class="mth">exit 2</span>
     </div>
@@ -366,7 +365,7 @@ Never use float for money. Use integer cents.
     <span class="cy">"PostToolUse"</span>: [{ <span class="cy">"matcher"</span>: <span class="o">"Write|Edit"</span>, <span class="cy">"hooks"</span>: [
       { <span class="cy">"type"</span>: <span class="o">"command"</span>,
         <span class="cy">"command"</span>: <span class="o">".claude/hooks/audit.py"</span> }]}] } }</div>
-      <div class="tip" style="margin-top:1.6mm"><b>The hook outranks the permission list.</b> <code>PreToolUse</code> runs <i>before</i> permission rules are evaluated, so an <code>exit 2</code> beats even an explicit <code>allow</code>. The hook is the floor; the permission lists are the routine policy above it — that is how M12’s contract gets enforced for real.</div>
+      <div class="tip" style="margin-top:1.6mm"><b>The hook outranks the permission list.</b> <code>PreToolUse</code> runs <i>before</i> permission rules are evaluated, so an <code>exit 2</code> beats even an explicit <code>allow</code> — the hook is the floor.</div>
     </div>
     <div>
       <div class="term"><span class="c"># .claude/hooks/guard.py — the whole idea of M9</span>
