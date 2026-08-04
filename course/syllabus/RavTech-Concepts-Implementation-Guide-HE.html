@@ -111,6 +111,17 @@ td b{white-space:nowrap}
 .tier.stretch{background:var(--g2)}
 .ev{margin-top:1.1mm;font-size:7.1pt;color:#33465F;border-inline-start:2px solid var(--cyan);padding-inline-start:2mm}
 .ev .lb{font-size:6.2pt;font-weight:800;color:var(--blue)}
+
+/* page-5 checklist */
+.chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm}
+.chk{display:flex;gap:5px;padding:.8mm 1.6mm;border:1px solid var(--l1);border-radius:5px;background:var(--l3);line-height:1.3}
+.chk .box{flex:none;width:3.1mm;height:3.1mm;border:1.3px solid var(--blue);border-radius:1.5px;background:#fff;margin-top:.5mm}
+.chk .cid{flex:none;font-family:'JetBrains Mono',monospace;font-size:6.4pt;font-weight:700;color:var(--blue);direction:ltr;padding-top:.3mm}
+.chk .nm{font-size:7.5pt;font-weight:700;color:var(--navy)}
+.chk .hint{display:block;font-size:6.9pt;color:var(--g1);line-height:1.3}
+.chk .pth{font-family:'JetBrains Mono',monospace;font-size:5.9pt;color:var(--blue);direction:ltr;unicode-bidi:isolate}
+.signrow{display:flex;gap:5mm;margin:0 0 2.6mm;font-size:7.2pt;color:var(--g2)}
+.signrow span{flex:1;border-bottom:1px solid var(--l1);padding-bottom:2mm}
 </style>
 </head>
 <body>
@@ -202,7 +213,7 @@ td b{white-space:nowrap}
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">1</span> מתוך <span class="ltr">4</span></span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">1</span> מתוך <span class="ltr">5</span></span></div>
 </div>
 
 <!-- ================= עמוד 2 — Must: context + specs ================= -->
@@ -291,7 +302,7 @@ Never use float for money. Use integer cents.
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">2</span> מתוך <span class="ltr">4</span></span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">2</span> מתוך <span class="ltr">5</span></span></div>
 </div>
 
 <!-- ================= עמוד 3 — Must: tools + harness ================= -->
@@ -378,7 +389,7 @@ sys.exit(<span class="gr">0</span>)</div>
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">3</span> מתוך <span class="ltr">4</span></span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">3</span> מתוך <span class="ltr">5</span></span></div>
 </div>
 
 <!-- ================= עמוד 4 — Should, Stretch, scoring, traps, self-check ================= -->
@@ -447,7 +458,59 @@ sys.exit(<span class="gr">0</span>)</div>
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">4</span> מתוך <span class="ltr">4</span></span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">4</span> מתוך <span class="ltr">5</span></span></div>
+</div>
+
+<!-- ================= PAGE 5 — the tick-list ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Checklist — כל מה שמסמנים לפני ההגשה</span><span class="r">27 פריטים · Must 13 · Should 7 · Stretch 7</span></div>
+
+  <div class="note" style="margin:0 0 2.6mm"><b>סמנו פריט רק כששורת ה-<i>Evidence</i> שלו בעמודים הקודמים מתקיימת</b> — לא רק כשהקובץ קיים. העמוד הזה הוא ה-inventory; ה-self-check בעמוד 4 מכסה את התהליך. הדפיסו, סמנו תוך כדי עבודה, והגישו יחד עם ה-repo.</div>
+
+  <div class="signrow"><span>שם</span><span>Repo</span><span>תאריך</span></div>
+
+  <div class="sech"><span class="n">13</span><h2>Must <span class="tier must">Must</span></h2><div class="rule"></div><span class="tag">כולם נדרשים</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">M1</span><span><span class="nm">ה-constitution</span><span class="hint">חמישה sections בסדר; Forbidden ראשון<br><span class="pth">./CLAUDE.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M2</span><span><span class="nm">שני rules, שני scopes</span><span class="hint">אחד always-on + אחד path-scoped<br><span class="pth">​.claude/rules/*.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M3</span><span><span class="nm">Skill אחד</span><span class="hint">ה-description אומר what · when · keywords<br><span class="pth">.claude/skills/&lt;name&gt;/SKILL.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M4</span><span><span class="nm">Subagent אחד</span><span class="hint">‏<code>tools</code> מצומצם בכוונה<br><span class="pth">.claude/agents/&lt;name&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M5</span><span><span class="nm">Feature אחד, spec תחילה</span><span class="hint">EARS criteria; ה-commit של ה-spec קודם<br><span class="pth">specs/&lt;feature&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M6</span><span><span class="nm">ה-CODIFY log</span><span class="hint">3+ entries, כל אחד מתוארך ומנומק<br><span class="pth">CLAUDE.md + rules</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M7</span><span><span class="nm">Slash command אחד</span><span class="hint">מקבל arguments; החליף task חוזר<br><span class="pth">.claude/commands/&lt;name&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M8</span><span><span class="nm">ה-MCP decision</span><span class="hint">Server, <b>או</b> נימוק כתוב לפי ה-ladder<br><span class="pth">.mcp.json</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M9</span><span><span class="nm">PreToolUse hook חוסם</span><span class="hint">קורא stdin, ‏<code>exit 2</code>, ובדקתם אותו<br><span class="pth">.claude/hooks/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M10</span><span><span class="nm">PostToolUse audit hook</span><span class="hint">JSON object לשורה, entries אמיתיים<br><span class="pth">.claude/hooks/*.jsonl</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M11</span><span><span class="nm">Permissions policy</span><span class="hint">allow / ask / deny, ספציפי לפרויקט<br><span class="pth">.claude/settings.json</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M12</span><span><span class="nm">Agent Responsibility Contract</span><span class="hint">CAN / REQUIRES / FORBIDDEN + escalation<br><span class="pth">contract.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M13</span><span><span class="nm">IMPLEMENTATION.md</span><span class="hint">כל 27 השורות, כל אחת עם <i>Why</i> אמיתי<br><span class="pth">./IMPLEMENTATION.md</span></span></span></div>
+  </div>
+
+  <div class="sech"><span class="n">14</span><h2>Should <span class="tier should">Should</span></h2><div class="rule"></div><span class="tag">או נימוק כתוב לדילוג</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">S1</span><span><span class="nm">Plan Mode בשינוי הגדול</span><span class="hint">ה-plan נשמר, נכתב לפני השינוי</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S2</span><span><span class="nm">Nested <code>CLAUDE.md</code></span><span class="hint">Context שהוא באמת local ל-subtree<br><span class="pth">src/…/CLAUDE.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S3</span><span><span class="nm">‏<code>/code-review</code> לפני PR</span><span class="hint">Findings מתועדים: fixed או rejected</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S4</span><span><span class="nm">‏<code>/security-review</code> פעם אחת</span><span class="hint">הורץ על קוד אמיתי, התוצאה תועדה</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S5</span><span><span class="nm">Headless run אחד</span><span class="hint">‏<code>claude -p</code> ב-script שצורך JSON<br><span class="pth">scripts/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S6</span><span><span class="nm">Claude Code ב-CI</span><span class="hint">ה-workflow באמת רץ לפחות פעם אחת<br><span class="pth">.github/workflows/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S7</span><span><span class="nm">Cost discipline</span><span class="hint">Model routing + מספר מ-<code>/cost</code><br><span class="pth">IMPLEMENTATION.md</span></span></span></div>
+  </div>
+
+  <div class="sech"><span class="n">15</span><h2>Stretch <span class="tier stretch">Stretch</span></h2><div class="rule"></div><span class="tag">בונוס</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">X1</span><span><span class="nm">Custom MCP server</span><span class="hint">Tools צרים עם schema<br><span class="pth">mcp_servers/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X2</span><span><span class="nm">BMAD או Spec Kit run מלא</span><span class="hint">כל artifact של כל phase נשמר<br><span class="pth">_bmad/ · specs/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X3</span><span><span class="nm">Dynamic Workflow</span><span class="hint">מפזר subagents על רשימה אמיתית<br><span class="pth">.claude/workflows/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X4</span><span><span class="nm">Agent Team run</span><span class="hint">File-ownership clause ב-spawn prompt</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X5</span><span><span class="nm">Plugin</span><span class="hint">כל ה-setup מותקן ב-step אחד<br><span class="pth">.claude-plugin/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X6</span><span><span class="nm">Background run</span><span class="hint">‏<code>/goal</code> או <code>/loop</code> — ולמה לא השני</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X7</span><span><span class="nm">Codebase knowledge graph</span><span class="hint">Query אחד ש-grep היה מפספס<br><span class="pth">graphify-out/</span></span></span></div>
+  </div>
+
+  <div class="tip"><b>ספרו.</b> כל תיבות ה-Must מסומנות = רף המעבר. תיבת Should לא מסומנת דורשת שורה ב-<code>IMPLEMENTATION.md</code> שמסבירה למה. תיבות Stretch לא מסומנות לא עולות דבר.</div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — מושגי חלק 1 · Implementation Guide</span><span>עמוד <span class="ltr">5</span> מתוך <span class="ltr">5</span></span></div>
 </div>
 
 </body>

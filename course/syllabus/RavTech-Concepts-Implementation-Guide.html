@@ -114,6 +114,17 @@ td b{white-space:nowrap}
 .ev{margin-top:1.1mm;font-size:7.1pt;color:#33465F;border-left:2px solid var(--cyan);padding-left:2mm}
 .ev .lb{font-size:6.2pt;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--blue)}
 td .ev{margin-top:.5mm;border-left-width:2px}
+
+/* page-5 checklist */
+.chkgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm}
+.chk{display:flex;gap:5px;padding:1.1mm 1.8mm;border:1px solid var(--l1);border-radius:5px;background:var(--l3)}
+.chk .box{flex:none;width:3.1mm;height:3.1mm;border:1.3px solid var(--blue);border-radius:1.5px;background:#fff;margin-top:.5mm}
+.chk .cid{flex:none;font-family:'JetBrains Mono',monospace;font-size:6.4pt;font-weight:700;color:var(--blue);direction:ltr;padding-top:.3mm}
+.chk .nm{font-size:7.5pt;font-weight:700;color:var(--navy)}
+.chk .hint{display:block;font-size:6.9pt;color:var(--g1);line-height:1.3}
+.chk .pth{font-family:'JetBrains Mono',monospace;font-size:5.9pt;color:var(--blue);direction:ltr;unicode-bidi:isolate}
+.signrow{display:flex;gap:5mm;margin:0 0 2.6mm;font-size:7.2pt;color:var(--g2)}
+.signrow span{flex:1;border-bottom:1px solid var(--l1);padding-bottom:2mm}
 </style>
 </head>
 <body>
@@ -204,7 +215,7 @@ td .ev{margin-top:.5mm;border-left-width:2px}
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 1 of 4</span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 1 of 5</span></div>
 </div>
 
 <!-- ================= PAGE 2 — MUST: context + specs ================= -->
@@ -293,7 +304,7 @@ Never use float for money. Use integer cents.
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 2 of 4</span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 2 of 5</span></div>
 </div>
 
 <!-- ================= PAGE 3 — MUST: tools + harness ================= -->
@@ -380,7 +391,7 @@ sys.exit(<span class="gr">0</span>)</div>
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 3 of 4</span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 3 of 5</span></div>
 </div>
 
 <!-- ================= PAGE 4 — should, stretch, scoring, traps, self-check ================= -->
@@ -449,7 +460,59 @@ sys.exit(<span class="gr">0</span>)</div>
     </div>
   </div>
 
-  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 4 of 4</span></div>
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 4 of 5</span></div>
+</div>
+
+<!-- ================= PAGE 5 — the tick-list ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Checklist — everything you tick before you hand in</span><span class="r">27 items · Must 13 · Should 7 · Stretch 7</span></div>
+
+  <div class="note" style="margin:0 0 2.6mm"><b>Tick an item only when its <i>Evidence</i> line on the previous pages is satisfied</b> — not merely when the file exists. This page is the inventory; the self-check on page 4 covers the process. Print it, tick it as you go, and hand it in with the repo.</div>
+
+  <div class="signrow"><span>Name</span><span>Repo</span><span>Date</span></div>
+
+  <div class="sech"><span class="n">13</span><h2>Must <span class="tier must">Must</span></h2><div class="rule"></div><span class="tag">every one of these</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">M1</span><span><span class="nm">The constitution</span><span class="hint">Five sections, in order; Forbidden first<br><span class="pth">./CLAUDE.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M2</span><span><span class="nm">Two rules, two scopes</span><span class="hint">One always-on + one <code>paths:</code>-scoped<br><span class="pth">​.claude/rules/*.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M3</span><span><span class="nm">One Skill</span><span class="hint">Description says what · when · keywords<br><span class="pth">.claude/skills/&lt;name&gt;/SKILL.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M4</span><span><span class="nm">One subagent</span><span class="hint"><code>tools</code> deliberately narrowed<br><span class="pth">.claude/agents/&lt;name&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M5</span><span><span class="nm">One feature, spec-first</span><span class="hint">EARS criteria; spec commit precedes the code<br><span class="pth">specs/&lt;feature&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M6</span><span><span class="nm">The CODIFY log</span><span class="hint">3+ entries, each dated with a reason<br><span class="pth">CLAUDE.md + rules</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M7</span><span><span class="nm">One slash command</span><span class="hint">Takes arguments; replaced a repeated task<br><span class="pth">.claude/commands/&lt;name&gt;.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M8</span><span><span class="nm">The MCP decision</span><span class="hint">A server, <b>or</b> a written ladder justification<br><span class="pth">.mcp.json</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M9</span><span><span class="nm">Blocking PreToolUse hook</span><span class="hint">Reads stdin, <code>exit 2</code>, and you tested it<br><span class="pth">.claude/hooks/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M10</span><span><span class="nm">PostToolUse audit hook</span><span class="hint">One JSON object per line, real entries<br><span class="pth">.claude/hooks/*.jsonl</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M11</span><span><span class="nm">Permissions policy</span><span class="hint">allow / ask / deny, specific to this project<br><span class="pth">.claude/settings.json</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M12</span><span><span class="nm">Agent Responsibility Contract</span><span class="hint">CAN / REQUIRES / FORBIDDEN + escalation<br><span class="pth">contract.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">M13</span><span><span class="nm">IMPLEMENTATION.md</span><span class="hint">All 27 rows, each with a real <i>Why</i><br><span class="pth">./IMPLEMENTATION.md</span></span></span></div>
+  </div>
+
+  <div class="sech"><span class="n">14</span><h2>Should <span class="tier should">Should</span></h2><div class="rule"></div><span class="tag">or a stated reason for skipping</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">S1</span><span><span class="nm">Plan Mode on the biggest change</span><span class="hint">Plan saved, written before the change</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S2</span><span><span class="nm">Nested <code>CLAUDE.md</code></span><span class="hint">Context genuinely local to one subtree<br><span class="pth">src/…/CLAUDE.md</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S3</span><span><span class="nm"><code>/code-review</code> before a PR</span><span class="hint">Findings recorded: fixed or rejected</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S4</span><span><span class="nm"><code>/security-review</code> once</span><span class="hint">Run on real code, outcome recorded</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S5</span><span><span class="nm">One headless run</span><span class="hint"><code>claude -p</code> in a script consuming JSON<br><span class="pth">scripts/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S6</span><span><span class="nm">Claude Code in CI</span><span class="hint">The workflow actually ran at least once<br><span class="pth">.github/workflows/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">S7</span><span><span class="nm">Cost discipline</span><span class="hint">Model routing + a number from <code>/cost</code><br><span class="pth">IMPLEMENTATION.md</span></span></span></div>
+  </div>
+
+  <div class="sech"><span class="n">15</span><h2>Stretch <span class="tier stretch">Stretch</span></h2><div class="rule"></div><span class="tag">bonus</span></div>
+  <div class="chkgrid">
+    <div class="chk"><span class="box"></span><span class="cid">X1</span><span><span class="nm">Custom MCP server</span><span class="hint">Narrow, purpose-named tools with a schema<br><span class="pth">mcp_servers/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X2</span><span><span class="nm">Full BMAD or Spec Kit run</span><span class="hint">Every phase artifact kept<br><span class="pth">_bmad/ · specs/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X3</span><span><span class="nm">A Dynamic Workflow</span><span class="hint">Fans subagents over a real list<br><span class="pth">.claude/workflows/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X4</span><span><span class="nm">An Agent Team run</span><span class="hint">File-ownership clause in the spawn prompt</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X5</span><span><span class="nm">A plugin</span><span class="hint">Whole setup installable in one step<br><span class="pth">.claude-plugin/</span></span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X6</span><span><span class="nm">A background run</span><span class="hint"><code>/goal</code> or <code>/loop</code> — and why the other was wrong</span></span></div>
+    <div class="chk"><span class="box"></span><span class="cid">X7</span><span><span class="nm">Codebase knowledge graph</span><span class="hint">One query that grep would have got wrong<br><span class="pth">graphify-out/</span></span></span></div>
+  </div>
+
+  <div class="tip"><b>Count them up.</b> Every Must box ticked is the pass bar. Unticked Should boxes need a line in <code>IMPLEMENTATION.md</code> saying why. Unticked Stretch boxes cost nothing.</div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 5 of 5</span></div>
 </div>
 
 </body>
