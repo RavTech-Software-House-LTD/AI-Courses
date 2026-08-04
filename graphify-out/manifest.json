@@ -12495,7 +12495,7 @@
     "semantic_hash": ""
   },
   "/Users/netanele/repos/AI-Courses/course/bootcamp/index.html": {
-    "mtime": 1785280674.4229975,
+    "mtime": 1785708814.1602125,
     "ast_hash": "9ad8c1f0e504d1c834b04a163e7b32d8",
     "semantic_hash": ""
   },
@@ -12527,6 +12527,26 @@
   "/Users/netanele/repos/AI-Courses/course/bootcamp/student-project.html": {
     "mtime": 1785267810.9087315,
     "ast_hash": "7afbdc3eab61100ace29d413bea27289",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/syllabus/RavTech-Concepts-Implementation-Guide-HE.html": {
+    "mtime": 1785865550.1166394,
+    "ast_hash": "f33db3f604bb583857db722937476427",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/syllabus/RavTech-Concepts-Implementation-Guide.html": {
+    "mtime": 1785864502.125593,
+    "ast_hash": "08557b7b0a7e1c8ed5dc1ae398196474",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/syllabus/RavTech-Concepts-Implementation-Guide-HE.pdf": {
+    "mtime": 1785865562.2447736,
+    "ast_hash": "7704d8a23e54c04c717eb679b30cb322",
+    "semantic_hash": ""
+  },
+  "/Users/netanele/repos/AI-Courses/course/syllabus/RavTech-Concepts-Implementation-Guide.pdf": {
+    "mtime": 1785864528.3882215,
+    "ast_hash": "4dac8186764f3a2d75d9f7944b6909dd",
     "semantic_hash": ""
   }
 }
