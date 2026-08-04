@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agentic Engineering — What to Implement in Your Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800&family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1F3D; --deep:#0E2138; --blue:#1E4D8B; --cyan:#00C8FF; --orange:#FF7A00;
+  --g1:#51637C; --g2:#7C8AA3; --l1:#DCE6F1; --l2:#EAF1F9; --l3:#F4F8FC; --red:#DC4B3E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Rubik','Heebo',system-ui,sans-serif;color:#23364F;font-size:8.2pt;line-height:1.36;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;padding:8mm 11mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+b,strong{color:var(--navy)}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:var(--l2);border-radius:3px;padding:0 3px;color:var(--deep);white-space:nowrap}
+h1,h2,h3,h4{font-family:'Heebo','Rubik',sans-serif}
+
+/* page footer */
+.pfoot{position:absolute;left:11mm;right:11mm;bottom:5mm;display:flex;justify-content:space-between;
+  font-size:6.6pt;color:var(--g2);border-top:1px solid var(--l1);padding-top:1.4mm}
+.pfoot b{color:var(--g1);font-weight:600}
+
+/* page-1 banner */
+.banner{background:linear-gradient(120deg,var(--navy) 55%,var(--blue));color:#fff;margin:-8mm -11mm 4mm;padding:6mm 11mm 5.5mm}
+.banner .kick{font-size:7.4pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.banner h1{font-size:18.5pt;font-weight:800;letter-spacing:-.4px;margin:1.3mm 0 .9mm}
+.banner h1 .qr{color:var(--orange)}
+.banner .sub{font-size:8.2pt;color:var(--l1)}
+.banner .chips{display:flex;gap:5px;margin-top:2.6mm;flex-wrap:nowrap}
+.banner .chip{font-size:6.7pt;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:1px 8px;color:#fff;white-space:nowrap}
+.banner .chip b{color:var(--cyan);font-weight:700}
+
+/* page header (pages 2-4) */
+.ptop{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.4mm;border-bottom:2px solid var(--navy);padding-bottom:1.2mm}
+.ptop .l{font-family:'Heebo';font-size:11pt;font-weight:800;color:var(--navy)}
+.ptop .r{font-size:6.9pt;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--g2)}
+
+/* section headers */
+.sech{display:flex;align-items:center;gap:6px;margin:3mm 0 1.6mm}
+.sech:first-of-type{margin-top:0}
+.sech .n{width:14px;height:14px;border-radius:4px;background:var(--navy);color:var(--cyan);font-size:7.6pt;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.sech h2{font-size:10.5pt;font-weight:800;color:var(--navy);letter-spacing:-.2px}
+.sech .rule{flex:1;height:1px;background:var(--l1)}
+.sech .tag{font-size:6.4pt;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue);background:var(--l2);border-radius:10px;padding:1px 7px}
+
+/* grids + cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8mm}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm}
+.card{background:var(--l3);border:1px solid var(--l1);border-radius:7px;padding:1.6mm 2.2mm}
+.card h4{font-size:8.4pt;font-weight:700;color:var(--navy);margin-bottom:.7mm}
+.card h4 .em{font-size:6.8pt;font-weight:600;color:var(--blue)}
+.card p{font-size:7.5pt;color:#33465F}
+.card .mth{display:inline-block;margin-top:1mm;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--blue);background:#fff;border:1px solid var(--l1);border-radius:3px;padding:.5px 4px;white-space:nowrap}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:7.3pt}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:left;padding:1mm 1.8mm;font-size:7.1pt}
+td{border:1px solid var(--l1);padding:.9mm 1.8mm;vertical-align:top;background:#fff}
+tr:nth-child(even) td{background:var(--l3)}
+td b{white-space:nowrap}
+
+/* terminal / code blocks */
+.term{background:var(--deep);color:var(--l1);font-family:'JetBrains Mono',monospace;font-size:6.8pt;line-height:1.5;
+  border-radius:7px;padding:1.8mm 2.4mm;white-space:pre-wrap}
+.term .c{color:var(--g2)}
+.term .cy{color:var(--cyan)}
+.term .o{color:var(--orange)}
+.term .gr{color:#7BE0AD}
+
+/* callouts */
+.warn,.tip,.note{border-radius:0 6px 6px 0;padding:1.2mm 2.2mm;font-size:7.5pt;margin-top:1.4mm}
+.warn{border-left:3px solid var(--red);background:#FDF1F0}
+.warn b{color:var(--red)}
+.tip{border-left:3px solid var(--orange);background:#FFF6EC}
+.note{border-left:3px solid var(--cyan);background:#EAF7FC}
+
+/* misc */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;align-items:start}
+.steps{counter-reset:st}
+.steps li{list-style:none;position:relative;padding-left:18px;margin-bottom:1mm;font-size:7.6pt}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:13px;height:13px;border-radius:50%;
+  background:var(--blue);color:#fff;font-weight:700;font-size:6.9pt;display:flex;align-items:center;justify-content:center}
+.xlist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-left:13px;position:relative}
+.xlist li::before{content:'✕';position:absolute;left:0;color:var(--red);font-weight:700}
+.cklist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-left:14px;position:relative}
+.cklist li::before{content:'☐';position:absolute;left:0;color:var(--blue);font-weight:700;font-size:8.6pt;top:-1px}
+
+/* decision ladder */
+.ladder{display:flex;flex-direction:column;gap:.8mm}
+.rung{display:flex;align-items:center;gap:2mm;background:var(--l3);border:1px solid var(--l1);border-radius:6px;padding:.85mm 2mm}
+.rung .w{flex:none;width:80px;font-weight:700;font-size:7.4pt;color:#fff;text-align:center;border-radius:4px;padding:.8mm 0}
+.rung .q{font-size:7.6pt}
+.rung .ex{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--g1);white-space:nowrap}
+
+/* ---- additions for this handout ---- */
+/* requirement id chip + tier badge */
+.card h4 .id{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:6.5pt;font-weight:600;
+  background:var(--navy);color:var(--cyan);border-radius:3px;padding:.3mm 4px;margin-right:4px;vertical-align:1px}
+.tier{display:inline-block;font-size:6pt;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  border-radius:9px;padding:.3mm 6px;color:#fff;vertical-align:1.5px;margin-left:3px}
+.tier.must{background:var(--navy)}
+.tier.should{background:var(--blue)}
+.tier.stretch{background:var(--g2)}
+/* the evidence line — what will actually be looked for */
+.ev{margin-top:1.1mm;font-size:7.1pt;color:#33465F;border-left:2px solid var(--cyan);padding-left:2mm}
+.ev .lb{font-size:6.2pt;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--blue)}
+td .ev{margin-top:.5mm;border-left-width:2px}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 — the deal, the target repo, the required file ================= -->
+<div class="page">
+  <div class="banner">
+    <div class="kick">Agentic Engineering · Part 1 → Part 2</div>
+    <h1>What to Implement in Your Project <span class="qr">· Implementation Guide</span></h1>
+    <div class="sub">Everything from Sessions 1–5, restated as <b style="color:#fff">artifacts your Part-2 repo must contain</b> — and the evidence each one has to show.</div>
+    <div class="chips">
+      <span class="chip"><b>13</b> Must</span><span class="chip"><b>8</b> Should</span><span class="chip"><b>6</b> Stretch</span>
+      <span class="chip"><b>1</b> required file: IMPLEMENTATION.md</span><span class="chip">any stack · any framework</span>
+    </div>
+  </div>
+
+  <div class="note" style="margin:0 0 2.6mm">
+    <b>The deal.</b> Part 1 taught the practice; Part 2 is where you apply it. You build the project with your new instructor as normal — <b>this document does not change what you build, only how you build it.</b> When you hand the repo back, these are the artifacts that will be looked for. Every requirement is stack-agnostic: the paths below are Claude Code's, not any language's, so they work whether the project is Python, TypeScript, Java or anything else.
+  </div>
+
+  <div class="sech"><span class="n">1</span><h2>The three tiers</h2><div class="rule"></div><span class="tag">what's required vs. what earns credit</span></div>
+  <div class="g3">
+    <div class="card">
+      <h4>Must <span class="tier must">must</span></h4>
+      <p><b>13 items, all required.</b> Each one works on any project of any size, so “it didn’t fit my stack” is not an accepted reason. A missing Must item is a missing concept.</p>
+    </div>
+    <div class="card">
+      <h4>Should <span class="tier should">should</span></h4>
+      <p><b>8 items — do them unless the project genuinely can’t.</b> If you skip one, say so in <code>IMPLEMENTATION.md</code> and give the reason. A stated reason counts; silence doesn’t.</p>
+    </div>
+    <div class="card">
+      <h4>Stretch <span class="tier stretch">stretch</span></h4>
+      <p><b>6 items, optional.</b> The Level 7–8 material from Session 5 plus the heavier Session 2–3 frameworks. Attempt these once the Must tier is genuinely done.</p>
+    </div>
+  </div>
+  <div class="tip"><b>Evidence, not artifacts.</b> Creating the file is the easy half. Every item below has an <b>Evidence</b> line stating what makes it real — usually a <i>reason</i>: which mistake this rule prevents, why this skill’s description would actually fire, why this belonged in a hook rather than a prompt. An empty <code>.claude/</code> folder full of plausible files scores zero. This is Session 1’s own test for a rule (specific · has a good/bad example · prevents a mistake you have actually seen) applied to everything.</div>
+
+  <div class="sech"><span class="n">2</span><h2>The target repo</h2><div class="rule"></div><span class="tag">every requirement, in one picture</span></div>
+  <div class="term">your-part-2-project/
+├── <span class="cy">CLAUDE.md</span>                      <span class="c">M1  the constitution — 5 ordered sections</span>
+├── <span class="cy">IMPLEMENTATION.md</span>              <span class="c">M13 concept → path → why (the required deliverable)</span>
+├── <span class="cy">contract.md</span>                    <span class="c">M12 Agent Responsibility Contract</span>
+├── <span class="cy">.mcp.json</span>                      <span class="c">M8  …or a written justification for not needing one</span>
+├── <span class="o">specs/</span>                         <span class="c">M5  the spec that came BEFORE the code (EARS)</span>
+├── <span class="o">src/…/</span><span class="cy">CLAUDE.md</span>                <span class="c">S3  nested memory for one subtree                     [should]</span>
+├── <span class="o">.github/workflows/</span>claude.yml   <span class="c">S7  Claude in CI                                      [should]</span>
+├── <span class="o">graphify-out/</span>                  <span class="c">S1  codebase knowledge graph                          [should]</span>
+└── <span class="o">.claude/</span>
+    ├── <span class="cy">settings.json</span>              <span class="c">M9·M10·M11  hooks wiring + permissions</span>
+    ├── <span class="o">rules/</span>                     <span class="c">M2  one always-on + one paths:-scoped</span>
+    ├── <span class="o">skills/</span>&lt;name&gt;/<span class="cy">SKILL.md</span>     <span class="c">M3  conditional expertise</span>
+    ├── <span class="o">agents/</span>&lt;name&gt;.md           <span class="c">M4  a subagent with deliberately scoped tools</span>
+    ├── <span class="o">commands/</span>&lt;name&gt;.md         <span class="c">M7  a slash command taking arguments</span>
+    ├── <span class="o">hooks/</span>                     <span class="c">M9  blocking guard · M10 audit</span>
+    └── <span class="o">workflows/</span>&lt;name&gt;.js        <span class="c">X3  a Dynamic Workflow                                [stretch]</span></div>
+  <div class="warn" style="margin-top:1.6mm"><b>Commit the <code>.claude/</code> layer.</b> It is project infrastructure, not personal configuration — it must be in git history, not added the night before submission. Use <code>.claude/settings.local.json</code> (gitignored) only for machine-specific values, and never commit a token in <code>.mcp.json</code>: use <code>${VAR}</code> expansion instead.</div>
+
+  <div class="sech"><span class="n">3</span><h2><code>IMPLEMENTATION.md</code> — the one file you must add</h2><span class="tier must">M13 · must</span><div class="rule"></div><span class="tag">your map through the repo</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c"># IMPLEMENTATION.md — copy this skeleton</span>
+
+<span class="cy">## Agentic engineering — what I implemented</span>
+
+| ID | Concept | Tier | Where | Why I did it this way |
+|----|---------|------|-------|-----------------------|
+| M1 | CLAUDE.md | must | ./CLAUDE.md | … |
+| M2 | Scoped rule | must | .claude/rules/api.md | … |
+| …  | …       | …    | …     | …                     |
+
+<span class="cy">## Skipped, and why</span>
+<span class="c">- S6 headless run — no CI in this project because …</span>
+
+<span class="cy">## What I'd do differently next time</span>
+<span class="c">- 3–5 sentences. Honest beats impressive.</span></div>
+    </div>
+    <div>
+      <p style="font-size:7.6pt">One row per item, all 27. The <b>Why</b> column is the part that is actually read — it is where you show you understood the concept rather than copied a path.</p>
+      <div class="card" style="margin-top:1.4mm">
+        <h4 style="color:var(--red)">✕ A “Why” that scores nothing</h4>
+        <p><i>“Added a path-scoped rule because the course required a path-scoped rule.”</i> — restates the requirement; shows no judgment.</p>
+      </div>
+      <div class="card" style="margin-top:1.4mm">
+        <h4 style="color:#0A7A55">✓ A “Why” that scores</h4>
+        <p><i>“Scoped to <code>src/api/**</code> because the agent kept adding unvalidated query params — twice, on 12 &amp; 19 Aug. It’s scoped, not always-on, because the rule is meaningless in the UI code and would cost tokens in every session.”</i> — names the mistake, the date, and the scoping decision.</p>
+      </div>
+      <div class="note"><b>Keep it current as you go.</b> Writing all 27 rows the night before submission is obvious in the text, and the dates in your Why column won’t match your git history.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 1 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 2 — MUST: context + specs ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Must — Context engineering &amp; Specs</span><span class="r">Sessions 1–2 · M1–M6</span></div>
+
+  <div class="sech"><span class="n">4</span><h2>Context engineering</h2><div class="rule"></div><span class="tag">Session 1 · make the repo explain itself</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M1</span>The constitution <span class="tier must">must</span></h4>
+      <p>A <code>CLAUDE.md</code> at the repo root with the <b>five sections in this order</b> — 1 Forbidden · 2 Conventions · 3 Stack &amp; architecture · 4 Command cheatsheet · 5 Open questions. Order matters: what the agent must never do comes first. Keep it <b>concise, not complete</b> — it is re-sent on every single turn, so every unnecessary line is a recurring cost.</p>
+      <div class="ev"><span class="lb">Evidence</span> — All five sections present and non-empty. The Forbidden section names things specific to <i>this</i> project, not generic advice. <code>README.md</code> still exists separately: README is “what” for humans, CLAUDE.md is “how” for the agent.</div>
+      <span class="mth">./CLAUDE.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M2</span>Two rules, two scopes <span class="tier must">must</span></h4>
+      <p>Two files in <code>.claude/rules/</code>: one <b>always-on</b> — a constraint true everywhere — and one <b>path-scoped</b>, carrying a <code>paths:</code> frontmatter key so it loads only when the agent reads a matching file. <b>Any rule without a <code>paths</code> key is always-on</b>, whether or not it has other frontmatter. Scoping is the single biggest token-saving lever in the course.</p>
+      <div class="ev"><span class="lb">Evidence</span> — The scoped rule’s <code>paths:</code> glob actually matches files in your repo, and the rule would be <i>useless</i> outside that path — that is what justifies scoping it. Both rules pass the three-question test: specific · good/bad example · prevents a real mistake.</div>
+      <span class="mth">.claude/rules/*.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M3</span>One Skill <span class="tier must">must</span></h4>
+      <p>A <code>SKILL.md</code> in its own folder under <code>.claude/skills/</code> — <b>the folder name is what you invoke</b>. The <code>description</code> sits in context from session start; the body loads only when the skill fires. Use it for a <b>repeatable procedure</b> in your project, not for a fact — a fact belongs in a rule.</p>
+      <div class="ev"><span class="lb">Evidence</span> — The <code>description</code> says <i>what it does</i>, <i>when to use it</i>, and <i>the words you would actually type</i> — plus a negative clause if it could collide with another skill or agent. Description quality is the whole routing mechanism: a vague one never fires and the skill is dead weight.</div>
+      <span class="mth">.claude/skills/&lt;name&gt;/SKILL.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M4</span>One subagent <span class="tier must">must</span></h4>
+      <p>A markdown file in <code>.claude/agents/</code> with <code>name</code>, <code>description</code> and — the important part — a <b>deliberately narrowed <code>tools</code> list</b>. Omitting <code>tools</code> inherits everything; listing them is what makes a reviewer genuinely read-only. The body is the agent’s system prompt.</p>
+      <div class="ev"><span class="lb">Evidence</span> — You can state what this agent is <i>prevented</i> from doing and why that matters. Bonus: it earns its keep by protecting the main context window — heavy reading happens in its window, only a summary returns to yours.</div>
+      <span class="mth">.claude/agents/&lt;name&gt;.md</span>
+    </div>
+  </div>
+
+  <div class="sech"><span class="n">5</span><h2>Spec-driven &amp; compounding</h2><div class="rule"></div><span class="tag">Session 2 · the spec is the artifact</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M5</span>One feature, spec-first <span class="tier must">must</span></h4>
+      <p>Pick <b>one real feature</b> and build it spec-first: write the spec, <b>commit it</b>, then implement. Acceptance criteria in <b>EARS</b> — <i>ubiquitous</i> “The system shall X” · <i>event-driven</i> “When E, the system shall X” · <i>state-driven</i> “While S…” · <i>optional</i> “Where C…” · <i>unwanted</i> “If X, then the system shall Y”. Include an explicit <b>out-of-scope</b> section; that is what stops the agent inventing features.</p>
+      <div class="ev"><span class="lb">Evidence</span> — <b>Git history proves the order</b>: the spec commit is earlier than the implementation commit. Every acceptance criterion is in one of the five EARS shapes and is testable as written. A spec written after the code is worth nothing here — it is documentation, not a spec.</div>
+      <span class="mth">specs/&lt;feature&gt;.md</span> <span class="mth">git log --reverse</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M6</span>The CODIFY log <span class="tier must">must</span></h4>
+      <p>The compounding loop is <b>PLAN → DELEGATE → ASSESS → CODIFY</b>, and CODIFY is the step everyone skips. At least <b>three</b> lines across <code>CLAUDE.md</code> and your rules must each record a real failure you hit, <b>with a date and a reason</b>.</p>
+      <div class="ev"><span class="lb">Evidence</span> — Compare: <i>“Use modern Python”</i> (worthless) vs <i>“Async functions always use <code>async def</code>, never the decorator form — codified 14 Aug, the agent got this wrong three times in one session.”</i> Each entry names a specific mistake, dates it, and would demonstrably have prevented the mistake had it existed earlier.</div>
+      <span class="mth">./CLAUDE.md</span> <span class="mth">.claude/rules/</span>
+    </div>
+  </div>
+  <div class="sech"><span class="n">6</span><h2>Exact syntax — M2 · M3 · M4</h2><div class="rule"></div><span class="tag">the three shapes people get wrong</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c"># .claude/rules/api.md — PATH-SCOPED (M2)</span>
+<span class="o">---</span>
+<span class="cy">paths</span>: [<span class="o">"src/api/**"</span>, <span class="o">"src/billing/**"</span>]
+<span class="o">---</span>
+<span class="c"># loads only when a matching file is read</span>
+
+<span class="c"># .claude/rules/money.md — ALWAYS-ON (M2)</span>
+<span class="c"># no `paths` key at all → loaded every session</span>
+Never use float for money. Use integer cents.
+
+<span class="c"># .claude/skills/billing-audit/SKILL.md (M3)</span>
+<span class="o">---</span>
+<span class="cy">name</span>: billing-audit        <span class="c"># display label only</span>
+<span class="cy">description</span>: <span class="o">Audit invoice totals for rounding</span>
+  <span class="o">errors. Use when the user mentions invoices,</span>
+  <span class="o">totals or "check the billing math".</span>
+<span class="o">---</span>
+
+<span class="c"># .claude/agents/money-reviewer.md (M4)</span>
+<span class="o">---</span>
+<span class="cy">name</span>: money-reviewer       <span class="c"># THIS is the identity</span>
+<span class="cy">description</span>: <span class="o">Reviews money handling. Read-only.</span>
+<span class="cy">tools</span>: Read, Grep, Glob   <span class="c"># comma-separated string</span>
+<span class="o">---</span>
+<span class="c"># body = the agent's system prompt</span></div>
+    </div>
+    <div>
+      <div class="warn" style="margin-top:0"><b>Name resolution is opposite for skills and agents.</b> A <b>skill</b> is invoked by its <b>directory name</b> — frontmatter <code>name</code> is only a display label. A <b>subagent</b> is identified by its frontmatter <code>name</code>, and its <b>filename doesn’t have to match</b>. Getting this backwards is why a skill “that exists” never runs.</div>
+      <div class="card" style="margin-top:1.6mm">
+        <h4>Omitting <code>tools</code> is a real decision</h4>
+        <p>Leave <code>tools</code> out and the subagent <b>inherits every tool you have</b>, including <code>Write</code>, <code>Edit</code> and <code>Bash</code>. Listing them is the only thing that makes a “read-only reviewer” actually read-only — which is exactly the claim M4 asks you to defend.</p>
+      </div>
+      <div class="tip"><b>Neither skill field is strictly required</b> — but omit <code>description</code> and it falls back to your first paragraph, and <b>the description is the only thing deciding whether the skill ever fires</b>. Treat it as required even though the parser doesn’t.</div>
+      <div class="note"><b>Sessions 1 and 2 are the load-bearing ones.</b> Everything on the next page — hooks, permissions, MCP — is worth far less on a repo the agent doesn’t understand. If your time is short, over-invest here.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 2 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 3 — MUST: tools + harness ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Must — Connecting the agent &amp; the harness</span><span class="r">Sessions 3–4 · M7–M12</span></div>
+
+  <div class="sech"><span class="n">7</span><h2>Connecting the agent</h2><div class="rule"></div><span class="tag">Session 3 · reach for the lightest tool that works</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M7</span>One slash command <span class="tier must">must</span></h4>
+      <p>A markdown file in <code>.claude/commands/</code> — filename becomes the command. The body is a prompt template that <b>takes arguments</b> (<code>$ARGUMENTS</code>, or positional <code>$1</code>). Pick a prompt you genuinely retyped more than twice during the project.</p>
+      <div class="ev"><span class="lb">Evidence</span> — It is parameterised, not a frozen one-off prompt, and you can name the repeated task it replaced. A command that was created for this checklist and never invoked is visible in the repo’s history.</div>
+      <span class="mth">.claude/commands/&lt;name&gt;.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M8</span>The MCP decision <span class="tier must">must</span></h4>
+      <p><b>Either</b> configure a server in <code>.mcp.json</code> (project-scoped and committed — GitHub, a database, an issue tracker) <b>or</b> write a short justification for why a rule, command or skill was the lighter correct choice for your project. Both satisfy this item; only silence fails it.</p>
+      <div class="ev"><span class="lb">Evidence</span> — If you configured one: no secrets in the file (use <code>${VAR}</code>), and you can say what the agent could do afterwards that it could not before. If you didn’t: your justification references the ladder below and names the alternative you used instead.</div>
+      <span class="mth">.mcp.json</span> <span class="mth">IMPLEMENTATION.md</span>
+    </div>
+  </div>
+  <div class="ladder" style="margin-top:1.6mm">
+    <div class="rung"><span class="w" style="background:#51637C">Rule</span><span class="q">Always-on <b>constraint or convention</b></span><span class="ex">.claude/rules/…</span></div>
+    <div class="rung"><span class="w" style="background:#1E4D8B">Slash command</span><span class="q">Repeatable <b>prompt shortcut</b> you type yourself</span><span class="ex">.claude/commands/…</span></div>
+    <div class="rung"><span class="w" style="background:#0A84C1">Skill</span><span class="q"><b>Conditional expertise</b> that loads only when relevant</span><span class="ex">.claude/skills/…</span></div>
+    <div class="rung"><span class="w" style="background:#0A1F3D">Plugin</span><span class="q">Bundled <b>multi-capability extension</b> to share with a team</span><span class="ex">.claude-plugin/</span></div>
+    <div class="rung"><span class="w" style="background:#FF7A00">MCP server</span><span class="q"><b>External API or data source</b> the agent must reach</span><span class="ex">.mcp.json</span></div>
+  </div>
+  <div class="sech"><span class="n">8</span><h2>The harness</h2><div class="rule"></div><span class="tag">Session 4 · make the repo push back</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M9</span>A blocking <code>PreToolUse</code> hook <span class="tier must">must</span></h4>
+      <p>A script that reads the event JSON <b>on stdin</b>, inspects <code>tool_name</code> / <code>tool_input</code>, and <b>exits 2</b> to block a genuinely dangerous action in your project — a destructive command, an edit to a file the agent has no business touching, a write to production config. Wired in <code>settings.json</code> under <code>hooks.PreToolUse</code> with a matcher.</p>
+      <div class="ev"><span class="lb">Evidence</span> — It really blocks. <b>Test it and say so:</b> pipe a sample event into the script, or attempt the action and show the refusal. The message on stderr explains to the agent what to do instead.</div>
+      <span class="mth">.claude/hooks/</span> <span class="mth">exit 2</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M10</span>A <code>PostToolUse</code> audit hook <span class="tier must">must</span></h4>
+      <p>Runs after the fact, so it <b>cannot block</b> — its job is the record. Append <b>one JSON object per line</b> (JSONL) for every file the agent wrote or edited: timestamp, tool, path. That file is your audit trail, and it is greppable.</p>
+      <div class="ev"><span class="lb">Evidence</span> — The log file exists with real entries accumulated during development, not a single hand-written test line. You can answer “what did the agent change on day 3?” from it.</div>
+      <span class="mth">.claude/hooks/</span> <span class="mth">*.jsonl</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M11</span>A permission policy <span class="tier must">must</span></h4>
+      <p>A <code>permissions</code> block in <code>.claude/settings.json</code> with <code>defaultMode</code> plus meaningful <code>allow</code> / <code>ask</code> / <code>deny</code> lists. <b><code>deny</code> wins over everything.</b> Read-only tools and your test command belong in <code>allow</code>; anything that leaves the machine (pushes, network calls) belongs in <code>ask</code>; secrets and destructive commands in <code>deny</code>.</p>
+      <div class="ev"><span class="lb">Evidence</span> — The lists are <i>specific to this project</i> — your actual test runner, your actual secret paths. An <code>allow</code> list so broad that nothing is ever asked is the same as having no policy.</div>
+      <span class="mth">.claude/settings.json</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M12</span>The Agent Responsibility Contract <span class="tier must">must</span></h4>
+      <p>A short plain-English <code>contract.md</code> in three sections — <b>CAN without approval</b> · <b>REQUIRES explicit approval</b> · <b>FORBIDDEN</b> — plus escalation rules (“stop and ask after 3 consecutive failed tool calls”). One or two pages, written for a human.</p>
+      <div class="ev"><span class="lb">Evidence</span> — <b>It matches M9 and M11.</b> The contract is the prose; the hook and the permission lists are its mechanical enforcement. A contract that forbids something your <code>deny</code> list happily allows is the failure mode this item tests for.</div>
+      <span class="mth">contract.md</span>
+    </div>
+  </div>
+  <div class="sech"><span class="n">9</span><h2>Exact syntax — M9 · M10 · M11</h2><div class="rule"></div><span class="tag">wiring the harness together</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c">// .claude/settings.json — M9 · M10 · M11 in one file</span>
+{ <span class="cy">"permissions"</span>: {
+    <span class="cy">"defaultMode"</span>: <span class="o">"acceptEdits"</span>,
+    <span class="cy">"allow"</span>: [<span class="o">"Read"</span>, <span class="o">"Grep"</span>, <span class="o">"Bash(npm run test *)"</span>],
+    <span class="cy">"ask"</span>:   [<span class="o">"Bash(git push *)"</span>],
+    <span class="cy">"deny"</span>:  [<span class="o">"Read(./.env)"</span>, <span class="o">"Bash(curl *)"</span>] },
+  <span class="cy">"hooks"</span>: {
+    <span class="cy">"PreToolUse"</span>:  [{ <span class="cy">"matcher"</span>: <span class="o">"Bash"</span>, <span class="cy">"hooks"</span>: [
+      { <span class="cy">"type"</span>: <span class="o">"command"</span>,
+        <span class="cy">"command"</span>: <span class="o">".claude/hooks/guard.py"</span> }]}],
+    <span class="cy">"PostToolUse"</span>: [{ <span class="cy">"matcher"</span>: <span class="o">"Write|Edit"</span>, <span class="cy">"hooks"</span>: [
+      { <span class="cy">"type"</span>: <span class="o">"command"</span>,
+        <span class="cy">"command"</span>: <span class="o">".claude/hooks/audit.py"</span> }]}] } }</div>
+      <div class="tip" style="margin-top:1.6mm"><b>The hook outranks the permission list.</b> <code>PreToolUse</code> runs <i>before</i> permission rules are evaluated, so an <code>exit 2</code> beats even an explicit <code>allow</code>. The hook is the floor; the permission lists are the routine policy above it — that is how M12’s contract gets enforced for real.</div>
+    </div>
+    <div>
+      <div class="term"><span class="c"># .claude/hooks/guard.py — the whole idea of M9</span>
+e = json.load(sys.stdin)     <span class="c"># STDIN, not env vars</span>
+cmd = e[<span class="o">"tool_input"</span>].get(<span class="o">"command"</span>, <span class="o">""</span>)
+<span class="c"># fields: tool_name · tool_input · permission_mode</span>
+<span class="cy">if</span> <span class="o">"rm -rf"</span> <span class="cy">in</span> cmd:
+    print(<span class="o">"Blocked: delete paths."</span>, file=sys.stderr)
+    sys.exit(<span class="gr">2</span>)              <span class="c"># 2 BLOCKS. 1 would NOT.</span>
+sys.exit(<span class="gr">0</span>)</div>
+      <div class="warn"><b><code>exit 2</code> blocks. <code>exit 1</code> does not.</b> A hook that exits 1 reports a non-blocking error and <b>the tool still runs</b> — the most common way a harness looks complete while enforcing nothing. Verify the exit code before you claim M9. Note <code>tool_response</code> exists only on <code>PostToolUse</code>: there is no response before the tool runs, which is exactly why Pre can block and Post cannot.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 3 of 4</span></div>
+</div>
+
+<!-- ================= PAGE 4 — should, stretch, scoring, traps, self-check ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">Should · Stretch · how it’s scored</span><span class="r">Sessions 1–5 · S1–S8 · X1–X6</span></div>
+
+  <div class="sech"><span class="n">10</span><h2>Should — do these unless the project genuinely can’t</h2><div class="rule"></div><span class="tag">skipping is fine; skipping silently isn’t</span></div>
+  <table>
+    <tr><th style="width:5%">ID</th><th style="width:26%">What to build</th><th>Evidence — what makes it count</th><th style="width:9%">Session</th></tr>
+    <tr><td><b>S1</b></td><td><b>A codebase knowledge graph</b><br><code>graphify .</code> → <code>graphify-out/</code><br><span style="font-size:6.6pt;color:var(--g1)">install <code>graphifyy</code> — two y’s; the binary is <code>graphify</code>. The first build needs an LLM API key; <code>graphify update .</code> afterwards does not.</span></td><td>You ran at least one query against it and it answered something grep would have got wrong — typically “what else calls this?” before a refactor. Name the query and what it found.</td><td>1</td></tr>
+    <tr><td><b>S2</b></td><td><b>Plan Mode on the biggest change</b><br>plan saved to a file</td><td>The saved plan is from <i>before</i> the change, and you can point to something in it you rejected or corrected before any code was written. That rejection is the entire value of the mode.</td><td>1</td></tr>
+    <tr><td><b>S3</b></td><td><b>A nested <code>CLAUDE.md</code></b><br>in one subdirectory</td><td>It holds context that is genuinely local to that subtree — and therefore doesn’t belong in the root file, where it would load every session whether needed or not.</td><td>1</td></tr>
+    <tr><td><b>S4</b></td><td><b><code>/code-review</code> before a PR</b><br>on your own working diff</td><td>The findings are recorded and you say which you fixed and which you consciously rejected. “Rejected, because…” scores as well as “fixed”.</td><td>4</td></tr>
+    <tr><td><b>S5</b></td><td><b><code>/security-review</code> at least once</b><br>on the branch diff</td><td>Run on real code, with the outcome recorded — including “no findings”, which is a legitimate result worth stating.</td><td>4</td></tr>
+    <tr><td><b>S6</b></td><td><b>One headless run</b><br><code>claude -p "…" --output-format json</code></td><td>Wrapped in a script that does something useful unattended and consumes the JSON output. The point is Claude as a callable step in a pipeline, not as a chat window.</td><td>5</td></tr>
+    <tr><td><b>S7</b></td><td><b>Claude Code in CI</b><br><code>.github/workflows/</code></td><td>The workflow ran at least once on a real PR or issue — check the Actions tab. A committed YAML file that never triggered doesn’t count.</td><td>5</td></tr>
+    <tr><td><b>S8</b></td><td><b>Cost discipline</b><br>model routing · <code>/context</code> · <code>/compact</code> vs <code>/clear</code></td><td>A short note on how you managed spend: which model you used for which kind of task, and when you cleared versus compacted. A number from <code>/cost</code> or <code>/usage</code> makes it concrete.</td><td>4–5</td></tr>
+  </table>
+
+  <div class="sech"><span class="n">11</span><h2>Stretch — bonus, once the Must tier is genuinely done</h2><div class="rule"></div><span class="tag">Levels 7–8 · attempt what fits your project</span></div>
+  <div class="g3">
+    <div class="card"><h4><span class="id">X1</span>A custom MCP server <span class="tier stretch">stretch</span></h4><p>Wrap your own project’s data or API. Type hints become the schema, the docstring becomes the tool description — <b>no schema, no reliable tool</b>. Prefer a few narrow, purpose-named tools over one that takes arbitrary input.</p></div>
+    <div class="card"><h4><span class="id">X2</span>A full BMAD or Spec Kit run <span class="tier stretch">stretch</span></h4><p>Drive one feature through the whole framework and keep every phase artifact — brief → PRD → architecture → stories, or specify → plan → tasks → implement. The artifacts are the deliverable, not the code.</p></div>
+    <div class="card"><h4><span class="id">X3</span>A Dynamic Workflow <span class="tier stretch">stretch</span></h4><p>A JS orchestration script fanning subagents over a real list — files to migrate, suites to run, PRs to triage. Default to <code>pipeline()</code>; use <code>parallel()</code> only when a stage truly needs every prior result at once.</p></div>
+    <div class="card"><h4><span class="id">X4</span>An Agent Team run <span class="tier stretch">stretch</span></h4><p>Experimental, and teammates share one working tree — so the interesting part is the <b>file-ownership clause</b> in your spawn prompt. Document how you partitioned files and whether coordination actually paid for itself.</p></div>
+    <div class="card"><h4><span class="id">X5</span>A plugin <span class="tier stretch">stretch</span></h4><p>Bundle your commands, skills, agents and hooks into one installable, versioned unit so a teammate gets the whole setup in one step — and a bad version can be rolled back.</p></div>
+    <div class="card"><h4><span class="id">X6</span>A background run <span class="tier stretch">stretch</span></h4><p><code>/goal</code> for work with a <b>verifiable</b> finish line (“all tests pass”), <code>/loop</code> for monitoring that never finishes. Document which you chose and why the other one was wrong.</p></div>
+  </div>
+
+  <div class="sech"><span class="n">12</span><h2>How it’s scored · the traps · final check</h2><div class="rule"></div></div>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th style="width:22%">Tier</th><th style="width:26%">Scoring</th><th>The bar</th></tr>
+        <tr><td><b>Must</b> (13)</td><td>Pass / fail, per item</td><td>Artifact exists <b>and</b> its evidence line is satisfied</td></tr>
+        <tr><td><b>Should</b> (8)</td><td>Credit each</td><td>Done, or skipped with a stated reason</td></tr>
+        <tr><td><b>Stretch</b> (6)</td><td>Bonus</td><td>Attempted and honestly written up</td></tr>
+      </table>
+      <p style="font-size:7.4pt;margin-top:1.4mm;color:var(--g1)">A partial attempt described accurately in <code>IMPLEMENTATION.md</code> is worth more than a complete-looking artifact you can’t explain. <b>The write-up is assessed alongside the repo, not after it.</b></p>
+      <div class="warn"><b>Six ways to fail while looking finished</b>
+        <ul class="xlist" style="margin-top:.9mm">
+          <li>A rule so generic it prevents nothing — “write clean code”.</li>
+          <li>A skill whose description is too vague to ever fire.</li>
+          <li><b><code>exit 1</code> instead of <code>exit 2</code></b> — the tool still runs.</li>
+          <li>An <code>allow</code> list so broad nothing is ever asked.</li>
+          <li>A spec committed <i>after</i> the implementation.</li>
+          <li>Ten MCP servers where one, or none, was right.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>☑ Final self-check — before you hand it in</h4>
+        <ul class="cklist" style="margin-top:.9mm">
+          <li><b>All 13 Must items</b> exist, and each has a <i>Why</i> row you would defend out loud.</li>
+          <li>The <code>.claude/</code> layer is <b>committed</b>, and its history is spread across the project — not one final commit.</li>
+          <li>Your <b>spec commit precedes</b> your implementation commit for M5.</li>
+          <li>You have <b>actually triggered</b> the M9 hook and seen it block.</li>
+          <li><code>contract.md</code>, the <code>deny</code> list and the hook <b>agree with each other</b>.</li>
+          <li><b>No secrets</b> in <code>.mcp.json</code>, <code>settings.json</code> or any committed file.</li>
+          <li>Every <b>skipped Should</b> item has a stated reason.</li>
+          <li><code>IMPLEMENTATION.md</code> is at the repo root and covers <b>all 27 items</b>.</li>
+        </ul>
+      </div>
+      <div class="note"><b>One last thing.</b> The point was never the checklist. It was that a repo which explains itself, pushes back when the agent is wrong, and records what it learns gets <i>better</i> to work in over time — while one that doesn’t gets worse. Part 2’s project is the first place you get to prove that on work that isn’t ours.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>Agentic Engineering</b> — Part 1 Concepts · Implementation Guide</span><span>Page 4 of 4</span></div>
+</div>
+
+</body>
+</html>
