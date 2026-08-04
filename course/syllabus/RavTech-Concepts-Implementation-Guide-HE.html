@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>הנדסה אג׳נטית — מה ליישם בפרויקט שלכם</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800&family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1F3D; --deep:#0E2138; --blue:#1E4D8B; --cyan:#00C8FF; --orange:#FF7A00;
+  --g1:#51637C; --g2:#7C8AA3; --l1:#DCE6F1; --l2:#EAF1F9; --l3:#F4F8FC; --red:#DC4B3E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:'Heebo','Rubik',system-ui,sans-serif;color:#23364F;font-size:8.2pt;line-height:1.45;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;padding:8mm 11mm 12mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+b,strong{color:var(--navy)}
+code{font-family:'JetBrains Mono',monospace;font-size:.9em;background:var(--l2);border-radius:3px;padding:0 3px;color:var(--deep);
+  white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3,h4{font-family:'Heebo','Rubik',sans-serif}
+/* Latin / numeric / arrow fragments inside Hebrew prose */
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* page footer */
+.pfoot{position:absolute;left:11mm;right:11mm;bottom:5mm;display:flex;justify-content:space-between;
+  font-size:6.6pt;color:var(--g2);border-top:1px solid var(--l1);padding-top:1.4mm}
+.pfoot b{color:var(--g1);font-weight:600}
+
+/* page-1 banner */
+.banner{background:linear-gradient(-120deg,var(--navy) 55%,var(--blue));color:#fff;margin:-8mm -11mm 4mm;padding:6mm 11mm 5.5mm}
+.banner .kick{font-size:7.4pt;font-weight:700;letter-spacing:1px;color:var(--cyan)}
+.banner h1{font-size:18.5pt;font-weight:800;margin:1.3mm 0 .9mm}
+.banner h1 .qr{color:var(--orange)}
+.banner .sub{font-size:8.2pt;color:var(--l1)}
+.banner .chips{display:flex;gap:5px;margin-top:2.6mm;flex-wrap:nowrap}
+.banner .chip{font-size:6.7pt;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:1px 8px;color:#fff;white-space:nowrap}
+.banner .chip b{color:var(--cyan);font-weight:700}
+
+/* page header (pages 2-4) */
+.ptop{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 2.4mm;border-bottom:2px solid var(--navy);padding-bottom:1.2mm}
+.ptop .l{font-family:'Heebo';font-size:11pt;font-weight:800;color:var(--navy)}
+.ptop .r{font-size:6.9pt;font-weight:600;color:var(--g2)}
+
+/* section headers */
+.sech{display:flex;align-items:center;gap:6px;margin:3mm 0 1.6mm}
+.sech:first-of-type{margin-top:0}
+.sech .n{width:14px;height:14px;border-radius:4px;background:var(--navy);color:var(--cyan);font-size:7.6pt;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex:none;direction:ltr}
+.sech h2{font-size:10.5pt;font-weight:800;color:var(--navy)}
+.sech .rule{flex:1;height:1px;background:var(--l1)}
+.sech .tag{font-size:6.4pt;font-weight:700;color:var(--blue);background:var(--l2);border-radius:10px;padding:1px 7px}
+
+/* grids + cards */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.8mm}
+.card{background:var(--l3);border:1px solid var(--l1);border-radius:7px;padding:1.6mm 2.2mm}
+.card h4{font-size:8.4pt;font-weight:700;color:var(--navy);margin-bottom:.7mm}
+.card p{font-size:7.5pt;color:#33465F}
+.card .mth{display:inline-block;margin-top:1mm;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--blue);background:#fff;
+  border:1px solid var(--l1);border-radius:3px;padding:.5px 4px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:7.3pt}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:start;padding:1mm 1.8mm;font-size:7.1pt}
+td{border:1px solid var(--l1);padding:.9mm 1.8mm;vertical-align:top;background:#fff}
+tr:nth-child(even) td{background:var(--l3)}
+td b{white-space:nowrap}
+
+/* terminal / code blocks — ALWAYS LTR, content stays English */
+.term{background:var(--deep);color:var(--l1);font-family:'JetBrains Mono',monospace;font-size:6.8pt;line-height:1.5;
+  border-radius:7px;padding:1.8mm 2.4mm;white-space:pre-wrap;direction:ltr;unicode-bidi:isolate;text-align:left}
+.term .c{color:var(--g2)}
+.term .cy{color:var(--cyan)}
+.term .o{color:var(--orange)}
+.term .gr{color:#7BE0AD}
+
+/* callouts — logical borders/radii so they flip with direction */
+.warn,.tip,.note{padding:1.2mm 2.2mm;font-size:7.5pt;margin-top:1.4mm;
+  border-start-start-radius:0;border-start-end-radius:6px;border-end-end-radius:6px;border-end-start-radius:0}
+.warn{border-inline-start:3px solid var(--red);background:#FDF1F0}
+.warn b{color:var(--red)}
+.tip{border-inline-start:3px solid var(--orange);background:#FFF6EC}
+.note{border-inline-start:3px solid var(--cyan);background:#EAF7FC}
+
+/* misc */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm;align-items:start}
+.xlist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-inline-start:13px;position:relative}
+.xlist li::before{content:'✕';position:absolute;inset-inline-start:0;color:var(--red);font-weight:700}
+.cklist li{list-style:none;margin-bottom:.9mm;font-size:7.6pt;padding-inline-start:14px;position:relative}
+.cklist li::before{content:'☐';position:absolute;inset-inline-start:0;color:var(--blue);font-weight:700;font-size:8.6pt;top:-1px}
+
+/* decision ladder */
+.ladder{display:flex;flex-direction:column;gap:.8mm}
+.rung{display:flex;align-items:center;gap:2mm;background:var(--l3);border:1px solid var(--l1);border-radius:6px;padding:.85mm 2mm}
+.rung .w{flex:none;width:86px;font-weight:700;font-size:7.4pt;color:#fff;text-align:center;border-radius:4px;padding:.8mm 0}
+.rung .q{font-size:7.6pt}
+.rung .ex{margin-inline-start:auto;font-family:'JetBrains Mono',monospace;font-size:6.3pt;color:var(--g1);white-space:nowrap;
+  direction:ltr;unicode-bidi:isolate}
+
+/* ---- additions for this handout ---- */
+.card h4 .id{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:6.5pt;font-weight:600;direction:ltr;
+  background:var(--navy);color:var(--cyan);border-radius:3px;padding:.3mm 4px;margin-inline-end:4px;vertical-align:1px}
+.tier{display:inline-block;font-size:6pt;font-weight:800;border-radius:9px;padding:.3mm 6px;color:#fff;
+  vertical-align:1.5px;margin-inline-start:3px}
+.tier.must{background:var(--navy)}
+.tier.should{background:var(--blue)}
+.tier.stretch{background:var(--g2)}
+.ev{margin-top:1.1mm;font-size:7.1pt;color:#33465F;border-inline-start:2px solid var(--cyan);padding-inline-start:2mm}
+.ev .lb{font-size:6.2pt;font-weight:800;color:var(--blue)}
+</style>
+</head>
+<body>
+
+<!-- ================= עמוד 1 — העסקה, ה-repo, הקובץ הנדרש ================= -->
+<div class="page">
+  <div class="banner">
+    <div class="kick">הנדסה אג׳נטית · חלק 1 ← חלק 2</div>
+    <h1>מה ליישם בפרויקט שלכם <span class="qr">· מדריך יישום</span></h1>
+    <div class="sub">כל מה שנלמד בסשנים <span class="ltr">1–5</span>, מנוסח מחדש כ<b style="color:#fff">ארטיפקטים שחייבים להימצא ב-repo של חלק 2</b> — ומה כל אחד מהם צריך להוכיח.</div>
+    <div class="chips">
+      <span class="chip"><b>13</b> חובה</span><span class="chip"><b>7</b> מומלץ</span><span class="chip"><b>7</b> העשרה</span>
+      <span class="chip">קובץ חובה אחד: IMPLEMENTATION.md</span><span class="chip">כל סטאק · כל שפה</span>
+    </div>
+  </div>
+
+  <div class="note" style="margin:0 0 2.6mm">
+    <b>העסקה.</b> חלק 1 לימד את השיטה; חלק 2 הוא המקום ליישם אותה. אתם בונים את הפרויקט עם המרצה החדש כרגיל — <b>המסמך הזה לא משנה <i>מה</i> אתם בונים, רק <i>איך</i> אתם בונים את זה.</b> כשתגישו את ה-repo, אלה הארטיפקטים שנחפש בו. כל דרישה כאן היא אגנוסטית לסטאק: הנתיבים למטה שייכים ל-Claude Code ולא לשפה כלשהי, ולכן הם עובדים בין אם הפרויקט כתוב ב-Python, ב-TypeScript, ב-Java או בכל דבר אחר.
+  </div>
+
+  <div class="sech"><span class="n">1</span><h2>שלוש הרמות</h2><div class="rule"></div><span class="tag">מה נדרש מול מה שמזכה בנקודות</span></div>
+  <div class="g3">
+    <div class="card">
+      <h4>חובה <span class="tier must">חובה</span></h4>
+      <p><b>13 פריטים, כולם נדרשים.</b> כל אחד מהם מתאים לכל פרויקט בכל גודל, ולכן ״זה לא התאים לסטאק שלי״ אינו נימוק קביל. פריט חובה חסר = מושג חסר.</p>
+    </div>
+    <div class="card">
+      <h4>מומלץ <span class="tier should">מומלץ</span></h4>
+      <p><b>7 פריטים — בצעו אותם אלא אם הפרויקט באמת לא מאפשר.</b> אם דילגתם על אחד, כתבו זאת ב-<code>IMPLEMENTATION.md</code> יחד עם הסיבה. נימוק כתוב נחשב; שתיקה לא.</p>
+    </div>
+    <div class="card">
+      <h4>העשרה <span class="tier stretch">העשרה</span></h4>
+      <p><b>7 פריטים, רשות.</b> החומר של רמות <span class="ltr">7–8</span> מסשן 5, הפריימוורקים הכבדים יותר מסשנים <span class="ltr">2–3</span>, וגרף הידע מסשן 1. גשו אליהם רק אחרי שרמת החובה באמת הושלמה.</p>
+    </div>
+  </div>
+  <div class="tip"><b>ראיות, לא ארטיפקטים.</b> יצירת הקובץ היא החצי הקל. לכל פריט למטה יש שורת <b>ראיה</b> שמגדירה מה הופך אותו לאמיתי — בדרך כלל <i>נימוק</i>: איזו טעות הכלל הזה מונע, למה התיאור של ה-Skill הזה באמת ייתפס, למה זה שייך ל-hook ולא לפרומפט. תיקיית <code>.claude/</code> מלאה בקבצים משכנעים אך ריקים מקבלת אפס. זה בדיוק המבחן שלמדנו בסשן 1 לגבי כלל (ספציפי · יש בו דוגמה טובה/רעה · מונע טעות שבאמת קרתה) — כאן הוא חל על הכול. <b>בנו את זה תוך כדי העבודה</b>, בנקודה שבה כל מושג מצדיק את מקומו — שכבת <code>.claude/</code> שהורכבה בלילה שלפני ההגשה בולטת להיסטוריית ה-git, ותיבדק בהתאם.</div>
+
+  <div class="sech"><span class="n">2</span><h2>ה-repo שאליו מכוונים</h2><div class="rule"></div><span class="tag">כל הדרישות בתמונה אחת</span></div>
+  <div class="term">your-part-2-project/
+├── <span class="cy">CLAUDE.md</span>                      <span class="c">M1  the constitution — 5 ordered sections</span>
+├── <span class="cy">IMPLEMENTATION.md</span>              <span class="c">M13 concept → path → why (the required deliverable)</span>
+├── <span class="cy">contract.md</span>                    <span class="c">M12 Agent Responsibility Contract</span>
+├── <span class="cy">.mcp.json</span>                      <span class="c">M8  …or a written justification for not needing one</span>
+├── <span class="o">specs/</span>                         <span class="c">M5  the spec that came BEFORE the code (EARS)</span>
+├── <span class="o">src/…/</span><span class="cy">CLAUDE.md</span>                <span class="c">S2  nested memory for one subtree                     [should]</span>
+├── <span class="o">.github/workflows/</span>claude.yml   <span class="c">S6  Claude in CI                                      [should]</span>
+├── <span class="o">graphify-out/</span>                  <span class="c">X7  codebase knowledge graph                          [stretch]</span>
+└── <span class="o">.claude/</span>
+    ├── <span class="cy">settings.json</span>              <span class="c">M9·M10·M11  hooks wiring + permissions</span>
+    ├── <span class="o">rules/</span>                     <span class="c">M2  one always-on + one paths:-scoped</span>
+    ├── <span class="o">skills/</span>&lt;name&gt;/<span class="cy">SKILL.md</span>     <span class="c">M3  conditional expertise</span>
+    ├── <span class="o">agents/</span>&lt;name&gt;.md           <span class="c">M4  a subagent with deliberately scoped tools</span>
+    ├── <span class="o">commands/</span>&lt;name&gt;.md         <span class="c">M7  a slash command taking arguments</span>
+    ├── <span class="o">hooks/</span>                     <span class="c">M9  blocking guard · M10 audit</span>
+    └── <span class="o">workflows/</span>&lt;name&gt;.js        <span class="c">X3  a Dynamic Workflow                                [stretch]</span></div>
+  <div class="warn" style="margin-top:1.6mm"><b>שכבת <code>.claude/</code> חייבת להיכנס ל-git.</b> זו תשתית של הפרויקט, לא הגדרה אישית — היא צריכה להופיע בהיסטוריה, לא להתווסף בלילה שלפני ההגשה. השתמשו ב-<code>.claude/settings.local.json</code> (ב-gitignore) רק לערכים ספציפיים למחשב שלכם, ולעולם אל תכניסו טוקן ל-<code>.mcp.json</code> — השתמשו בהרחבת <code>${VAR}</code> במקום.</div>
+
+  <div class="sech"><span class="n">3</span><h2><code>IMPLEMENTATION.md</code> — הקובץ היחיד שחייבים להוסיף</h2><span class="tier must">M13 · חובה</span><div class="rule"></div><span class="tag">המפה שלכם ב-repo</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c"># IMPLEMENTATION.md — copy this skeleton</span>
+
+<span class="cy">## Agentic engineering — what I implemented</span>
+
+| ID | Concept | Tier | Where | Why I did it this way |
+|----|---------|------|-------|-----------------------|
+| M1 | CLAUDE.md | must | ./CLAUDE.md | … |
+| M2 | Scoped rule | must | .claude/rules/api.md | … |
+| …  | …       | …    | …     | …                     |
+
+<span class="cy">## Skipped, and why</span>
+<span class="c">- S5 headless run — no CI in this project because …</span>
+
+<span class="cy">## What I'd do differently next time</span>
+<span class="c">- 3–5 sentences. Honest beats impressive.</span></div>
+      <p style="font-size:7pt;margin-top:1.2mm;color:var(--g1)">אפשר למלא את הטבלה בעברית — רק שמרו על מזהי הפריטים והנתיבים באנגלית.</p>
+    </div>
+    <div>
+      <p style="font-size:7.6pt">שורה אחת לכל פריט, כל <span class="ltr">27</span>. עמודת ה-<b>Why</b> היא החלק שבאמת נקרא — שם אתם מראים שהבנתם את המושג ולא רק העתקתם נתיב.</p>
+      <div class="card" style="margin-top:1.4mm">
+        <h4 style="color:var(--red)">✕ ״Why״ שלא מזכה בכלום</h4>
+        <p><i>״הוספתי כלל מוגבל-נתיב כי הקורס דרש כלל מוגבל-נתיב.״</i> — חזרה על הדרישה; לא מציג שום שיקול דעת.</p>
+      </div>
+      <div class="card" style="margin-top:1.4mm">
+        <h4 style="color:#0A7A55">✓ ״Why״ שכן מזכה</h4>
+        <p><i>״הגבלתי ל-<code>src/api/**</code> כי הסוכן הוסיף שוב ושוב פרמטרים ללא ולידציה — פעמיים, ב-12 וב-19 באוגוסט. הכלל מוגבל-נתיב ולא תמידי, כי הוא חסר משמעות בקוד ה-UI והיה עולה טוקנים בכל סשן.״</i> — מזהה את הטעות, מתארך אותה, ומנמק את ההגבלה.</p>
+      </div>
+      <div class="note"><b>עדכנו תוך כדי תנועה.</b> כתיבת כל <span class="ltr">27</span> השורות בלילה שלפני ההגשה ניכרת בטקסט, והתאריכים בעמודת ה-Why לא יתאימו להיסטוריית ה-git שלכם.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>הנדסה אג׳נטית</b> — מושגי חלק 1 · מדריך יישום</span><span>עמוד <span class="ltr">1</span> מתוך <span class="ltr">4</span></span></div>
+</div>
+
+<!-- ================= עמוד 2 — חובה: הקשר + מפרטים ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">חובה — הנדסת הקשר ומפרטים</span><span class="r">סשנים <span class="ltr">1–2</span> · <span class="ltr">M1–M6</span></span></div>
+
+  <div class="sech"><span class="n">4</span><h2>הנדסת הקשר</h2><div class="rule"></div><span class="tag">סשן 1 · שה-repo יסביר את עצמו</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M1</span>החוקה <span class="tier must">חובה</span></h4>
+      <p>קובץ <code>CLAUDE.md</code> בשורש ה-repo, עם <b>חמישה חלקים בסדר הזה</b> — 1 אסור · 2 מוסכמות · 3 סטאק וארכיטקטורה · 4 פקודות שימושיות · 5 שאלות פתוחות. הסדר חשוב: מה שאסור לסוכן לעשות מופיע ראשון. שמרו על הקובץ <b>תמציתי, לא מלא</b> — הוא נשלח מחדש בכל תור, ולכן כל שורה מיותרת היא עלות חוזרת.</p>
+      <div class="ev"><span class="lb">ראיה</span> — כל חמשת החלקים קיימים ולא ריקים. חלק ה״אסור״ מציין דברים ספציפיים ל<i>פרויקט הזה</i>, לא עצות כלליות. <code>README.md</code> עדיין קיים בנפרד: ה-README הוא ה״מה״ לבני אדם, ו-CLAUDE.md הוא ה״איך״ לסוכן.</div>
+      <span class="mth">./CLAUDE.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M2</span>שני כללים, שני היקפים <span class="tier must">חובה</span></h4>
+      <p>שני קבצים ב-<code>.claude/rules/</code>: אחד <b>תמידי</b> — אילוץ שנכון בכל מקום — ואחד <b>מוגבל-נתיב</b>, שנושא מפתח <code>paths:</code> ב-frontmatter כך שהוא נטען רק כשהסוכן קורא קובץ תואם. <b>כל כלל ללא מפתח <code>paths</code> הוא תמידי</b>, גם אם יש לו frontmatter אחר. הגבלת היקף היא המנוף היחיד הגדול ביותר לחיסכון בטוקנים בכל הקורס.</p>
+      <div class="ev"><span class="lb">ראיה</span> — התבנית ב-<code>paths:</code> באמת תואמת קבצים ב-repo שלכם, והכלל היה <i>חסר תועלת</i> מחוץ לנתיב הזה — וזה מה שמצדיק את ההגבלה. שני הכללים עוברים את מבחן שלוש השאלות: ספציפי · דוגמה טובה/רעה · מונע טעות אמיתית.</div>
+      <span class="mth">.claude/rules/*.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M3</span>Skill אחד <span class="tier must">חובה</span></h4>
+      <p>קובץ <code>SKILL.md</code> בתיקייה משלו תחת <code>.claude/skills/</code> — <b>שם התיקייה הוא מה שמפעילים</b>. ה-<code>description</code> יושב בהקשר מתחילת הסשן; גוף הקובץ נטען רק כשה-Skill נתפס. השתמשו בזה ל<b>פרוצדורה חוזרת</b> בפרויקט שלכם, לא לעובדה — עובדה שייכת לכלל.</p>
+      <div class="ev"><span class="lb">ראיה</span> — ה-<code>description</code> אומר <i>מה הוא עושה</i>, <i>מתי להשתמש בו</i>, ו<i>אילו מילים תקלידו בפועל</i> — בתוספת משפט שלילה אם הוא עלול להתנגש עם Skill או סוכן אחר. איכות התיאור היא כל מנגנון הניתוב: תיאור מעורפל לעולם לא ייתפס, וה-Skill הופך למשקל מת.</div>
+      <span class="mth">.claude/skills/&lt;name&gt;/SKILL.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M4</span>סוכן-משנה אחד <span class="tier must">חובה</span></h4>
+      <p>קובץ markdown ב-<code>.claude/agents/</code> עם <code>name</code>, <code>description</code> ו— החלק החשוב — רשימת <code>tools</code> <b>מצומצמת בכוונה</b>. השמטת <code>tools</code> יורשת הכול; דווקא הרישום המפורש הוא מה שהופך reviewer לקריאה-בלבד באמת. גוף הקובץ הוא ה-system prompt של הסוכן.</p>
+      <div class="ev"><span class="lb">ראיה</span> — אתם יכולים לומר ממה הסוכן הזה <i>מנוע</i> ולמה זה משנה. בונוס: הוא מצדיק את עצמו בכך שהוא מגן על חלון ההקשר הראשי — הקריאה הכבדה מתרחשת בחלון שלו, ורק סיכום חוזר אליכם.</div>
+      <span class="mth">.claude/agents/&lt;name&gt;.md</span>
+    </div>
+  </div>
+
+  <div class="sech"><span class="n">5</span><h2>פיתוח מונחה-מפרט והנדסה מצטברת</h2><div class="rule"></div><span class="tag">סשן 2 · המפרט הוא הארטיפקט</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M5</span>פיצ׳ר אחד, מפרט קודם <span class="tier must">חובה</span></h4>
+      <p>בחרו <b>פיצ׳ר אמיתי אחד</b> ובנו אותו מפרט-תחילה: כתבו את המפרט, <b>עשו לו commit</b>, ורק אז ממשו. קריטריוני קבלה ב-<b>EARS</b> — חמש התבניות הן <span class="ltr"><i>ubiquitous</i> “The system shall X”</span>, <span class="ltr"><i>event-driven</i> “When E…”</span>, <span class="ltr"><i>state-driven</i> “While S…”</span>, <span class="ltr"><i>optional</i> “Where C…”</span> ו-<span class="ltr"><i>unwanted</i> “If X, then the system shall Y”</span>. הוסיפו חלק מפורש של <b>מחוץ להיקף</b>; זה מה שעוצר את הסוכן מלהמציא פיצ׳רים.</p>
+      <div class="ev"><span class="lb">ראיה</span> — <b>הסדר ניתן להוכחה</b>: ה-commit של המפרט קודם ל-commit של המימוש. אם הצוות שלכם עושה squash או משכתב היסטוריה, כותרת מתוארכת במפרט יחד עם ציר הזמן של ה-PR עושה את אותה עבודה — רק ציינו על מה אתם נשענים. מפרט שנכתב אחרי הקוד לא שווה כאן דבר: זה תיעוד, לא מפרט.</div>
+      <span class="mth">specs/&lt;feature&gt;.md</span> <span class="mth">git log --reverse</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M6</span>יומן ה-CODIFY <span class="tier must">חובה</span></h4>
+      <p>לולאת ההצטברות היא <b>PLAN → DELEGATE → ASSESS → CODIFY</b>, ו-CODIFY הוא השלב שכולם מדלגים עליו. לפחות <b>שלוש</b> שורות לאורך <code>CLAUDE.md</code> והכללים שלכם חייבות לתעד כישלון אמיתי שנתקלתם בו, <b>עם תאריך ועם נימוק</b>.</p>
+      <div class="ev"><span class="lb">ראיה</span> — השוו: <i>״להשתמש ב-Python מודרני״</i> (חסר ערך) מול <i>״פונקציות אסינכרוניות תמיד ב-<code>async def</code>, לעולם לא בצורת הדקורטור — קודד ב-14 באוגוסט, הסוכן טעה בזה שלוש פעמים בסשן אחד.״</i> כל רשומה מציינת טעות ספציפית, מתארכת אותה, והייתה מונעת את הטעות אילו הייתה קיימת קודם.</div>
+      <span class="mth">./CLAUDE.md</span> <span class="mth">.claude/rules/</span>
+    </div>
+  </div>
+  <div class="sech"><span class="n">6</span><h2>תחביר מדויק — <span class="ltr">M2 · M3 · M4</span></h2><div class="rule"></div><span class="tag">שלוש הצורות שהכי מתבלבלים בהן</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c"># .claude/rules/api.md — PATH-SCOPED (M2)</span>
+<span class="o">---</span>
+<span class="cy">paths</span>: [<span class="o">"src/api/**"</span>, <span class="o">"src/billing/**"</span>]
+<span class="o">---</span>
+
+<span class="c"># .claude/rules/money.md — ALWAYS-ON (M2)</span>
+<span class="c"># no `paths` key at all → loaded every session</span>
+Never use float for money. Use integer cents.
+
+<span class="c"># .claude/skills/billing-audit/SKILL.md (M3)</span>
+<span class="o">---</span>
+<span class="cy">name</span>: billing-audit        <span class="c"># display label only</span>
+<span class="cy">description</span>: <span class="o">Audit invoice totals for rounding</span>
+  <span class="o">errors. Use when the user mentions invoices,</span>
+  <span class="o">totals or "check the billing math".</span>
+<span class="o">---</span>
+
+<span class="c"># .claude/agents/money-reviewer.md (M4)</span>
+<span class="o">---</span>
+<span class="cy">name</span>: money-reviewer       <span class="c"># THIS is the identity</span>
+<span class="cy">description</span>: <span class="o">Reviews money handling. Read-only.</span>
+<span class="cy">tools</span>: Read, Grep, Glob   <span class="c"># comma-separated string</span>
+<span class="o">---</span></div>
+    </div>
+    <div>
+      <div class="warn" style="margin-top:0"><b>פתרון השם הפוך בין Skills לסוכנים.</b> ‏<b>Skill</b> מופעל לפי <b>שם התיקייה</b> — ה-<code>name</code> ב-frontmatter הוא רק תווית תצוגה. <b>סוכן-משנה</b> מזוהה לפי ה-<code>name</code> שב-frontmatter, ו<b>שם הקובץ שלו לא חייב להתאים</b>. בלבול בין השניים הוא הסיבה שבגללה Skill ״שקיים״ אף פעם לא רץ.</div>
+      <div class="card" style="margin-top:1.6mm">
+        <h4>השמטת <code>tools</code> היא החלטה אמיתית</h4>
+        <p>אם משמיטים <code>tools</code>, סוכן-המשנה <b>יורש כל כלי שיש לכם</b>, כולל <code>Write</code>,‏ <code>Edit</code> ו-<code>Bash</code>. הרישום המפורש הוא הדבר היחיד שהופך ״reviewer לקריאה בלבד״ לקריאה בלבד באמת — וזו בדיוק הטענה ש-M4 מבקש מכם להגן עליה.</p>
+      </div>
+      <div class="tip"><b>אף אחד משני שדות ה-Skill אינו חובה טכנית</b> — אבל אם תשמיטו <code>description</code>, הוא ייפול חזרה לפסקה הראשונה שלכם, ו<b>התיאור הוא הדבר היחיד שמכריע אם ה-Skill ייתפס אי פעם</b>. התייחסו אליו כחובה גם אם הפרסר לא מתעקש.</div>
+      <div class="note"><b>סשנים 1 ו-2 הם הנושאים במשקל.</b> כל מה שבעמוד הבא — hooks, הרשאות, MCP — שווה הרבה פחות על repo שהסוכן לא מבין. אם הזמן שלכם קצר, השקיעו כאן ביתר.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>הנדסה אג׳נטית</b> — מושגי חלק 1 · מדריך יישום</span><span>עמוד <span class="ltr">2</span> מתוך <span class="ltr">4</span></span></div>
+</div>
+
+<!-- ================= עמוד 3 — חובה: כלים + רתמה ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">חובה — חיבור הסוכן והרתמה</span><span class="r">סשנים <span class="ltr">3–4</span> · <span class="ltr">M7–M12</span></span></div>
+
+  <div class="sech"><span class="n">7</span><h2>חיבור הסוכן לעולם</h2><div class="rule"></div><span class="tag">סשן 3 · הכלי הקל ביותר שפותר את הבעיה</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M7</span>פקודת slash אחת <span class="tier must">חובה</span></h4>
+      <p>קובץ markdown ב-<code>.claude/commands/</code> — שם הקובץ הופך לשם הפקודה. הגוף הוא תבנית פרומפט ש<b>מקבלת ארגומנטים</b> (<code>$ARGUMENTS</code>, או <code>$1</code> לפי מיקום). בחרו פרומפט שבאמת הקלדתם מחדש יותר מפעמיים במהלך הפרויקט.</p>
+      <div class="ev"><span class="lb">ראיה</span> — הפקודה פרמטרית, לא פרומפט חד-פעמי קפוא, ואתם יכולים לנקוב במשימה החוזרת שהיא החליפה. פקודה שנוצרה בשביל הצ׳קליסט הזה ומעולם לא הופעלה — נראית בהיסטוריה של ה-repo.</div>
+      <span class="mth">.claude/commands/&lt;name&gt;.md</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M8</span>החלטת ה-MCP <span class="tier must">חובה</span></h4>
+      <p><b>או</b> הגדירו שרת ב-<code>.mcp.json</code> (בהיקף פרויקט ומוכנס ל-git — GitHub, בסיס נתונים, מערכת תיקוט) <b>או</b> כתבו נימוק קצר לכך שכלל, פקודה או Skill היו הבחירה הקלה והנכונה יותר לפרויקט שלכם. שתי הדרכים מספקות את הפריט; רק שתיקה נכשלת בו.</p>
+      <div class="ev"><span class="lb">ראיה</span> — אם הגדרתם שרת: אין סודות בקובץ (השתמשו ב-<code>${VAR}</code>), ואתם יכולים לומר מה הסוכן יכול לעשות אחר כך שלא יכול היה קודם. אם לא: הנימוק מפנה לסולם שלמטה ונוקב בחלופה שבה השתמשתם.</div>
+      <span class="mth">.mcp.json</span> <span class="mth">IMPLEMENTATION.md</span>
+    </div>
+  </div>
+  <div class="ladder" style="margin-top:1.6mm">
+    <div class="rung"><span class="w" style="background:#51637C">כלל</span><span class="q">אילוץ או מוסכמה <b>תמידיים</b></span><span class="ex">.claude/rules/…</span></div>
+    <div class="rung"><span class="w" style="background:#1E4D8B">פקודת slash</span><span class="q"><b>קיצור דרך לפרומפט</b> חוזר שאתם מקלידים בעצמכם</span><span class="ex">.claude/commands/…</span></div>
+    <div class="rung"><span class="w" style="background:#0A84C1">Skill</span><span class="q"><b>מומחיות מותנית</b> שנטענת רק כשהיא רלוונטית</span><span class="ex">.claude/skills/…</span></div>
+    <div class="rung"><span class="w" style="background:#0A1F3D">Plugin</span><span class="q"><b>הרחבה רב-יכולתית</b> ארוזה, לשיתוף עם צוות</span><span class="ex">.claude-plugin/</span></div>
+    <div class="rung"><span class="w" style="background:#FF7A00">שרת MCP</span><span class="q"><b>API או מקור נתונים חיצוני</b> שהסוכן חייב להגיע אליו</span><span class="ex">.mcp.json</span></div>
+  </div>
+  <div class="sech"><span class="n">8</span><h2>הרתמה</h2><div class="rule"></div><span class="tag">סשן 4 · שה-repo ידחוף בחזרה</span></div>
+  <div class="g2">
+    <div class="card">
+      <h4><span class="id">M9</span>‏<code>PreToolUse</code> חוסם <span class="tier must">חובה</span></h4>
+      <p>סקריפט <b>בכל שפה</b> — ה-hook הוא פשוט קובץ הרצה — שקורא את ה-JSON של האירוע <b>מ-stdin</b>, בודק את <code>tool_name</code> / <code>tool_input</code>, ו<b>יוצא עם 2</b> כדי לחסום פעולה מסוכנת באמת בפרויקט שלכם: פקודה הרסנית, עריכה של קובץ שלסוכן אין עסק איתו, כתיבה לקונפיג של production. מחווט ב-<code>settings.json</code> תחת <code>hooks.PreToolUse</code> עם matcher.</p>
+      <div class="ev"><span class="lb">ראיה</span> — הוא באמת חוסם. <b>בדקו זאת וכתבו שבדקתם:</b> הזרימו אירוע לדוגמה לסקריפט, או נסו לבצע את הפעולה והראו את הסירוב. ההודעה ב-stderr מסבירה לסוכן מה לעשות במקום.</div>
+      <span class="mth">.claude/hooks/</span> <span class="mth">exit 2</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M10</span>‏<code>PostToolUse</code> לתיעוד <span class="tier must">חובה</span></h4>
+      <p>רץ אחרי מעשה, ולכן <b>אינו יכול לחסום</b> — תפקידו הוא הרישום. הוסיפו <b>אובייקט JSON אחד בכל שורה</b> (JSONL) לכל קובץ שהסוכן כתב או ערך: חותמת זמן, כלי, נתיב. הקובץ הזה הוא שביל הביקורת שלכם, וניתן לחפש בו ב-grep.</p>
+      <div class="ev"><span class="lb">ראיה</span> — קובץ הלוג קיים עם רשומות אמיתיות שנצברו במהלך הפיתוח, לא שורת בדיקה אחת שנכתבה ביד. אפשר לענות ממנו על ״מה הסוכן שינה ביום השלישי?״</div>
+      <span class="mth">.claude/hooks/</span> <span class="mth">*.jsonl</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M11</span>מדיניות הרשאות <span class="tier must">חובה</span></h4>
+      <p>בלוק <code>permissions</code> ב-<code>.claude/settings.json</code> עם <code>defaultMode</code> ורשימות <code>allow</code> / <code>ask</code> / <code>deny</code> בעלות משמעות. <b><code>deny</code> גובר על הכול.</b> כלים לקריאה בלבד ופקודת הבדיקות שלכם שייכים ל-<code>allow</code>; כל דבר שיוצא מהמחשב (push, קריאות רשת) שייך ל-<code>ask</code>; סודות ופקודות הרסניות ל-<code>deny</code>.</p>
+      <div class="ev"><span class="lb">ראיה</span> — הרשימות <i>ספציפיות לפרויקט הזה</i> — מריץ הבדיקות האמיתי שלכם, נתיבי הסודות האמיתיים שלכם. רשימת <code>allow</code> רחבה עד כדי כך ששום דבר לא נשאל — שקולה לחוסר מדיניות.</div>
+      <span class="mth">.claude/settings.json</span>
+    </div>
+    <div class="card">
+      <h4><span class="id">M12</span>חוזה האחריות של הסוכן <span class="tier must">חובה</span></h4>
+      <p>קובץ <code>contract.md</code> קצר בשפה פשוטה, בשלושה חלקים — <b>מותר ללא אישור</b> · <b>מחייב אישור מפורש</b> · <b>אסור</b> — ובנוסף כללי הסלמה (״עצור ושאל אחרי 3 קריאות כלי כושלות ברצף״). עמוד או שניים, כתובים לבן אדם.</p>
+      <div class="ev"><span class="lb">ראיה</span> — <b>הוא תואם ל-M9 ול-M11.</b> החוזה הוא הפרוזה; ה-hook ורשימות ההרשאות הם האכיפה המכנית שלו. חוזה שאוסר משהו שרשימת ה-<code>deny</code> שלכם מתירה בשמחה — זה בדיוק כשל שהפריט הזה בודק.</div>
+      <span class="mth">contract.md</span>
+    </div>
+  </div>
+  <div class="sech"><span class="n">9</span><h2>תחביר מדויק — <span class="ltr">M9 · M10 · M11</span></h2><div class="rule"></div><span class="tag">חיווט הרתמה יחד</span></div>
+  <div class="cols">
+    <div>
+      <div class="term"><span class="c">// .claude/settings.json — M9 · M10 · M11 in one file</span>
+{ <span class="cy">"permissions"</span>: {
+    <span class="cy">"defaultMode"</span>: <span class="o">"acceptEdits"</span>,
+    <span class="cy">"allow"</span>: [<span class="o">"Read"</span>, <span class="o">"Grep"</span>, <span class="o">"Bash(npm run test *)"</span>],
+    <span class="cy">"ask"</span>:   [<span class="o">"Bash(git push *)"</span>],
+    <span class="cy">"deny"</span>:  [<span class="o">"Read(./.env)"</span>, <span class="o">"Bash(curl *)"</span>] },
+  <span class="cy">"hooks"</span>: {
+    <span class="cy">"PreToolUse"</span>:  [{ <span class="cy">"matcher"</span>: <span class="o">"Bash"</span>, <span class="cy">"hooks"</span>: [
+      { <span class="cy">"type"</span>: <span class="o">"command"</span>,
+        <span class="cy">"command"</span>: <span class="o">".claude/hooks/guard.py"</span> }]}],
+    <span class="cy">"PostToolUse"</span>: [{ <span class="cy">"matcher"</span>: <span class="o">"Write|Edit"</span>, <span class="cy">"hooks"</span>: [
+      { <span class="cy">"type"</span>: <span class="o">"command"</span>,
+        <span class="cy">"command"</span>: <span class="o">".claude/hooks/audit.py"</span> }]}] } }</div>
+      <div class="tip" style="margin-top:1.6mm"><b>ה-hook גובר על רשימת ההרשאות.</b> ‏<code>PreToolUse</code> רץ <i>לפני</i> שכללי ההרשאות נבדקים, ולכן <code>exit 2</code> מנצח אפילו <code>allow</code> מפורש — ה-hook הוא הרצפה.</div>
+    </div>
+    <div>
+      <div class="term"><span class="c"># .claude/hooks/guard.py — the whole idea of M9</span>
+e = json.load(sys.stdin)     <span class="c"># STDIN, not env vars</span>
+cmd = e[<span class="o">"tool_input"</span>].get(<span class="o">"command"</span>, <span class="o">""</span>)
+<span class="c"># fields: tool_name · tool_input · permission_mode</span>
+<span class="cy">if</span> <span class="o">"rm -rf"</span> <span class="cy">in</span> cmd:
+    print(<span class="o">"Blocked: delete paths."</span>, file=sys.stderr)
+    sys.exit(<span class="gr">2</span>)              <span class="c"># 2 BLOCKS. 1 would NOT.</span>
+sys.exit(<span class="gr">0</span>)</div>
+      <div class="warn"><b><code>exit 2</code> חוסם. <code>exit 1</code> לא.</b> hook שיוצא עם 1 מדווח על שגיאה שאינה חוסמת, ו<b>הכלי בכל זאת רץ</b> — הדרך הנפוצה ביותר שבה רתמה נראית שלמה אך לא אוכפת דבר. ודאו את קוד היציאה לפני שאתם מצהירים על M9. שימו לב ש-<code>tool_response</code> קיים רק ב-<code>PostToolUse</code>: אין תגובה לפני שהכלי רץ, וזו בדיוק הסיבה ש-Pre יכול לחסום ו-Post לא.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>הנדסה אג׳נטית</b> — מושגי חלק 1 · מדריך יישום</span><span>עמוד <span class="ltr">3</span> מתוך <span class="ltr">4</span></span></div>
+</div>
+
+<!-- ================= עמוד 4 — מומלץ, העשרה, ניקוד, מלכודות, בדיקה עצמית ================= -->
+<div class="page">
+  <div class="ptop"><span class="l">מומלץ · העשרה · איך זה נבדק</span><span class="r">סשנים <span class="ltr">1–5</span> · <span class="ltr">S1–S7</span> · <span class="ltr">X1–X7</span></span></div>
+
+  <div class="sech"><span class="n">10</span><h2>מומלץ — בצעו אלא אם הפרויקט באמת לא מאפשר</h2><div class="rule"></div><span class="tag">לדלג זה בסדר; לדלג בשקט לא</span></div>
+  <table>
+    <tr><th style="width:5%">מזהה</th><th style="width:26%">מה לבנות</th><th>ראיה — מה הופך את זה לנחשב</th><th style="width:9%">סשן</th></tr>
+    <tr><td><b>S1</b></td><td><b>Plan Mode בשינוי הגדול ביותר</b><br>התוכנית נשמרה לקובץ</td><td>התוכנית השמורה היא מ<i>לפני</i> השינוי, ואתם יכולים להצביע על משהו בתוכה שדחיתם או תיקנתם לפני שנכתבה שורת קוד. הדחייה הזו היא כל הערך של המצב הזה.</td><td>1</td></tr>
+    <tr><td><b>S2</b></td><td><b><code>CLAUDE.md</code> מקונן</b><br>בתת-תיקייה אחת</td><td>הוא מחזיק הקשר שהוא באמת מקומי לאותו ענף — ולכן לא שייך לקובץ השורש, שם היה נטען בכל סשן בין אם צריך ובין אם לא.</td><td>1</td></tr>
+    <tr><td><b>S3</b></td><td><b><code>/code-review</code> לפני PR</b><br>על ה-diff שלכם</td><td>הממצאים מתועדים ואתם אומרים אילו תיקנתם ואילו דחיתם במודע. ״נדחה, כי…״ מזכה בדיוק כמו ״תוקן״.</td><td>4</td></tr>
+    <tr><td><b>S4</b></td><td><b><code>/security-review</code> לפחות פעם אחת</b><br>על ה-diff של הענף</td><td>הורץ על קוד אמיתי, עם תיעוד התוצאה — כולל ״ללא ממצאים״, שהיא תוצאה לגיטימית שראוי לציין.</td><td>4</td></tr>
+    <tr><td><b>S5</b></td><td><b>הרצה אחת ב-headless</b><br><code>claude -p "…" --output-format json</code></td><td>עטוף בסקריפט שעושה משהו מועיל ללא השגחה וצורך את פלט ה-JSON. הרעיון הוא Claude כשלב שניתן לקרוא לו בתוך pipeline, לא כחלון צ׳אט.</td><td>5</td></tr>
+    <tr><td><b>S6</b></td><td><b>Claude Code ב-CI</b><br><code>.github/workflows/</code></td><td>ה-workflow רץ לפחות פעם אחת על PR או issue אמיתי — בדקו בלשונית Actions. קובץ YAML שנכנס ל-git ומעולם לא הופעל אינו נחשב.</td><td>5</td></tr>
+    <tr><td><b>S7</b></td><td><b>משמעת עלויות</b><br>ניתוב מודלים · <code>/context</code> · <code>/compact</code> מול <code>/clear</code></td><td>פסקה קצרה על ניהול ההוצאה: באיזה מודל השתמשתם לאיזה סוג משימה, ומתי ניקיתם מול מתי כיווצתם. מספר מתוך <code>/cost</code> או <code>/usage</code> הופך את זה למוחשי.</td><td><span class="ltr">4–5</span></td></tr>
+  </table>
+
+  <div class="sech"><span class="n">11</span><h2>העשרה — בונוס, אחרי שרמת החובה באמת הושלמה</h2><div class="rule"></div><span class="tag">בונוס · נסו מה שמתאים לפרויקט</span></div>
+  <div class="g3">
+    <div class="card"><h4><span class="id">X1</span>שרת MCP משלכם <span class="tier stretch">העשרה</span></h4><p>עטפו את הנתונים או ה-API של הפרויקט שלכם. רמזי הטיפוסים הופכים לסכימה וה-docstring הופך לתיאור הכלי — <b>אין סכימה, אין כלי אמין</b>. עדיפים כמה כלים צרים בעלי שם ייעודי על פני אחד שמקבל קלט שרירותי.</p></div>
+    <div class="card"><h4><span class="id">X2</span>הרצה מלאה של BMAD או Spec Kit <span class="tier stretch">העשרה</span></h4><p>הריצו פיצ׳ר אחד דרך כל הפריימוורק ושמרו כל ארטיפקט של כל שלב — brief → PRD → architecture → stories, או specify → plan → tasks → implement. הארטיפקטים הם התוצר, לא הקוד.</p></div>
+    <div class="card"><h4><span class="id">X3</span>Dynamic Workflow <span class="tier stretch">העשרה</span></h4><p>סקריפט תזמור ב-JS שמפזר סוכני-משנה על רשימה אמיתית — קבצים להגירה, חבילות בדיקות, PRs למיון. ברירת המחדל היא <code>pipeline()</code>; השתמשו ב-<code>parallel()</code> רק כששלב באמת זקוק לכל התוצאות הקודמות בבת אחת.</p></div>
+    <div class="card"><h4><span class="id">X4</span>הרצת צוות סוכנים <span class="tier stretch">העשרה</span></h4><p>ניסיוני, וחברי הצוות חולקים עץ עבודה אחד — ולכן החלק המעניין הוא <b>סעיף בעלות הקבצים</b> בפרומפט ההקמה. תעדו איך חילקתם את הקבצים והאם התיאום באמת השתלם.</p></div>
+    <div class="card"><h4><span class="id">X5</span>Plugin <span class="tier stretch">העשרה</span></h4><p>ארזו את הפקודות, ה-Skills, הסוכנים וה-hooks שלכם ליחידה אחת מותקנת ומגורסת, כך שחבר צוות יקבל את כל המערך בצעד אחד — וגרסה גרועה ניתנת לגלגול לאחור.</p></div>
+    <div class="card"><h4><span class="id">X6</span>הרצה ברקע <span class="tier stretch">העשרה</span></h4><p><code>/goal</code> לעבודה עם קו סיום <b>שניתן לאימות</b> (״כל הבדיקות עוברות״), <code>/loop</code> לניטור שלעולם אינו נגמר. תעדו במה בחרתם ולמה השני היה שגוי.</p></div>
+    <div class="card" style="grid-column:1/-1"><h4><span class="id">X7</span>גרף ידע של הקוד <span class="tier stretch">העשרה</span></h4><p>בנו גרף מתמשך של ה-repo ותשאלו אותו לפני ריפקטור — <span class="ltr"><code>graphify .</code></span> יוצר <code>graphify-out/</code>, ואז <span class="ltr"><code>graphify query "what calls X?"</code></span>. התקינו <code>graphifyy</code> (עם שני y; הבינארי נקרא <code>graphify</code>) — הבנייה הראשונה דורשת מפתח API של מודל, ואילו <code>graphify update .</code> אחריה כבר לא. משתלם ברגע שה-repo גדול מכדי ש-grep יענה עליו.</p></div>
+  </div>
+
+  <div class="sech"><span class="n">12</span><h2>איך זה נבדק · המלכודות · בדיקה עצמית</h2><div class="rule"></div></div>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><th style="width:22%">רמה</th><th style="width:26%">ניקוד</th><th>הרף</th></tr>
+        <tr><td><b>חובה</b> <span class="ltr">(13)</span></td><td>עובר / נכשל, לכל פריט</td><td>הארטיפקט קיים <b>וגם</b> שורת הראיה שלו מתקיימת</td></tr>
+        <tr><td><b>מומלץ</b> <span class="ltr">(7)</span></td><td>זיכוי לכל פריט</td><td>בוצע, או שדולג עם נימוק כתוב</td></tr>
+        <tr><td><b>העשרה</b> <span class="ltr">(7)</span></td><td>בונוס</td><td>נוסה ותועד בכנות</td></tr>
+      </table>
+      <p style="font-size:7.4pt;margin-top:1.4mm;color:var(--g1)">ניסיון חלקי שתואר בדיוק ב-<code>IMPLEMENTATION.md</code> שווה יותר מארטיפקט שנראה שלם ואתם לא יודעים להסביר. <b>הכתיבה נבדקת יחד עם ה-repo, לא אחריו.</b></p>
+      <div class="warn"><b>שש דרכים להיכשל תוך כדי מראה מוגמר</b>
+        <ul class="xlist" style="margin-top:.9mm">
+          <li>כלל כה כללי שאינו מונע דבר — ״לכתוב קוד נקי״.</li>
+          <li>Skill שהתיאור שלו מעורפל מכדי להיתפס אי פעם.</li>
+          <li><b><code>exit 1</code> במקום <code>exit 2</code></b> — הכלי בכל זאת רץ.</li>
+          <li>רשימת <code>allow</code> רחבה כל כך ששום דבר לא נשאל.</li>
+          <li>מפרט שנכנס ל-git <i>אחרי</i> המימוש.</li>
+          <li>עשרה שרתי MCP במקום שאחד, או אפס, היו הנכונים.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h4>☑ בדיקה עצמית אחרונה — לפני ההגשה</h4>
+        <ul class="cklist" style="margin-top:.9mm">
+          <li><b>כל 13 פריטי החובה</b> קיימים, ולכל אחד יש שורת <i>Why</i> שהייתם מגנים עליה בעל פה.</li>
+          <li>שכבת <code>.claude/</code> <b>נמצאת ב-git</b>, וההיסטוריה שלה פרושה על פני הפרויקט — לא commit אחד בסוף.</li>
+          <li>ה-commit של המפרט <b>קודם</b> ל-commit של המימוש עבור M5.</li>
+          <li><b>הפעלתם בפועל</b> את ה-hook של M9 וראיתם אותו חוסם.</li>
+          <li><code>contract.md</code>, רשימת ה-<code>deny</code> וה-hook <b>מסכימים זה עם זה</b>.</li>
+          <li><b>אין סודות</b> ב-<code>.mcp.json</code>, ב-<code>settings.json</code> או בכל קובץ אחר שנכנס ל-git.</li>
+          <li>לכל פריט <b>מומלץ שדולג</b> יש נימוק כתוב.</li>
+          <li><code>IMPLEMENTATION.md</code> נמצא בשורש ה-repo ומכסה את <b>כל <span class="ltr">27</span> הפריטים</b>.</li>
+        </ul>
+      </div>
+      <div class="note"><b>דבר אחרון.</b> העיקר מעולם לא היה הצ׳קליסט. העיקר הוא ש-repo שמסביר את עצמו, דוחף בחזרה כשהסוכן טועה, ומתעד את מה שהוא לומד — נעשה <i>נוח יותר</i> לעבודה עם הזמן, בעוד שאחד שלא עושה זאת נעשה גרוע יותר. הפרויקט של חלק 2 הוא המקום הראשון שבו תוכלו להוכיח את זה על עבודה שאינה שלנו.</div>
+    </div>
+  </div>
+
+  <div class="pfoot"><span><b>הנדסה אג׳נטית</b> — מושגי חלק 1 · מדריך יישום</span><span>עמוד <span class="ltr">4</span> מתוך <span class="ltr">4</span></span></div>
+</div>
+
+</body>
+</html>

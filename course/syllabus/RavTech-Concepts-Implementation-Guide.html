@@ -125,7 +125,7 @@ td .ev{margin-top:.5mm;border-left-width:2px}
     <h1>What to Implement in Your Project <span class="qr">· Implementation Guide</span></h1>
     <div class="sub">Everything from Sessions 1–5, restated as <b style="color:#fff">artifacts your Part-2 repo must contain</b> — and the evidence each one has to show.</div>
     <div class="chips">
-      <span class="chip"><b>13</b> Must</span><span class="chip"><b>8</b> Should</span><span class="chip"><b>6</b> Stretch</span>
+      <span class="chip"><b>13</b> Must</span><span class="chip"><b>7</b> Should</span><span class="chip"><b>7</b> Stretch</span>
       <span class="chip"><b>1</b> required file: IMPLEMENTATION.md</span><span class="chip">any stack · any framework</span>
     </div>
   </div>
@@ -142,11 +142,11 @@ td .ev{margin-top:.5mm;border-left-width:2px}
     </div>
     <div class="card">
       <h4>Should <span class="tier should">should</span></h4>
-      <p><b>8 items — do them unless the project genuinely can’t.</b> If you skip one, say so in <code>IMPLEMENTATION.md</code> and give the reason. A stated reason counts; silence doesn’t.</p>
+      <p><b>7 items — do them unless the project genuinely can’t.</b> If you skip one, say so in <code>IMPLEMENTATION.md</code> and give the reason. A stated reason counts; silence doesn’t.</p>
     </div>
     <div class="card">
       <h4>Stretch <span class="tier stretch">stretch</span></h4>
-      <p><b>6 items, optional.</b> The Level 7–8 material from Session 5 plus the heavier Session 2–3 frameworks. Attempt these once the Must tier is genuinely done.</p>
+      <p><b>7 items, optional.</b> The Level 7–8 material from Session 5, the heavier Session 2–3 frameworks, and the Session 1 knowledge graph. Attempt these once the Must tier is genuinely done.</p>
     </div>
   </div>
   <div class="tip"><b>Evidence, not artifacts.</b> Creating the file is the easy half. Every item below has an <b>Evidence</b> line stating what makes it real — usually a <i>reason</i>: which mistake this rule prevents, why this skill’s description would actually fire, why this belonged in a hook rather than a prompt. An empty <code>.claude/</code> folder full of plausible files scores zero. This is Session 1’s own test for a rule (specific · has a good/bad example · prevents a mistake you have actually seen) applied to everything. <b>Build these as you go</b>, at the point in the project where each concept earns its place — a <code>.claude/</code> layer assembled the night before submission is plainly visible in the git history, and is scored as such.</div>
@@ -158,9 +158,9 @@ td .ev{margin-top:.5mm;border-left-width:2px}
 ├── <span class="cy">contract.md</span>                    <span class="c">M12 Agent Responsibility Contract</span>
 ├── <span class="cy">.mcp.json</span>                      <span class="c">M8  …or a written justification for not needing one</span>
 ├── <span class="o">specs/</span>                         <span class="c">M5  the spec that came BEFORE the code (EARS)</span>
-├── <span class="o">src/…/</span><span class="cy">CLAUDE.md</span>                <span class="c">S3  nested memory for one subtree                     [should]</span>
-├── <span class="o">.github/workflows/</span>claude.yml   <span class="c">S7  Claude in CI                                      [should]</span>
-├── <span class="o">graphify-out/</span>                  <span class="c">S1  codebase knowledge graph                          [should]</span>
+├── <span class="o">src/…/</span><span class="cy">CLAUDE.md</span>                <span class="c">S2  nested memory for one subtree                     [should]</span>
+├── <span class="o">.github/workflows/</span>claude.yml   <span class="c">S6  Claude in CI                                      [should]</span>
+├── <span class="o">graphify-out/</span>                  <span class="c">X7  codebase knowledge graph                          [stretch]</span>
 └── <span class="o">.claude/</span>
     ├── <span class="cy">settings.json</span>              <span class="c">M9·M10·M11  hooks wiring + permissions</span>
     ├── <span class="o">rules/</span>                     <span class="c">M2  one always-on + one paths:-scoped</span>
@@ -185,7 +185,7 @@ td .ev{margin-top:.5mm;border-left-width:2px}
 | …  | …       | …    | …     | …                     |
 
 <span class="cy">## Skipped, and why</span>
-<span class="c">- S6 headless run — no CI in this project because …</span>
+<span class="c">- S5 headless run — no CI in this project because …</span>
 
 <span class="cy">## What I'd do differently next time</span>
 <span class="c">- 3–5 sentences. Honest beats impressive.</span></div>
@@ -385,22 +385,21 @@ sys.exit(<span class="gr">0</span>)</div>
 
 <!-- ================= PAGE 4 — should, stretch, scoring, traps, self-check ================= -->
 <div class="page">
-  <div class="ptop"><span class="l">Should · Stretch · how it’s scored</span><span class="r">Sessions 1–5 · S1–S8 · X1–X6</span></div>
+  <div class="ptop"><span class="l">Should · Stretch · how it’s scored</span><span class="r">Sessions 1–5 · S1–S7 · X1–X7</span></div>
 
   <div class="sech"><span class="n">10</span><h2>Should — do these unless the project genuinely can’t</h2><div class="rule"></div><span class="tag">skipping is fine; skipping silently isn’t</span></div>
   <table>
     <tr><th style="width:5%">ID</th><th style="width:26%">What to build</th><th>Evidence — what makes it count</th><th style="width:9%">Session</th></tr>
-    <tr><td><b>S1</b></td><td><b>A codebase knowledge graph</b><br><code>graphify .</code> → <code>graphify-out/</code><br><span style="font-size:6.6pt;color:var(--g1)">install <code>graphifyy</code> — two y’s; the binary is <code>graphify</code>. The first build needs an LLM API key; <code>graphify update .</code> afterwards does not.</span></td><td>You ran at least one query against it and it answered something grep would have got wrong — typically “what else calls this?” before a refactor. Name the query and what it found.</td><td>1</td></tr>
-    <tr><td><b>S2</b></td><td><b>Plan Mode on the biggest change</b><br>plan saved to a file</td><td>The saved plan is from <i>before</i> the change, and you can point to something in it you rejected or corrected before any code was written. That rejection is the entire value of the mode.</td><td>1</td></tr>
-    <tr><td><b>S3</b></td><td><b>A nested <code>CLAUDE.md</code></b><br>in one subdirectory</td><td>It holds context that is genuinely local to that subtree — and therefore doesn’t belong in the root file, where it would load every session whether needed or not.</td><td>1</td></tr>
-    <tr><td><b>S4</b></td><td><b><code>/code-review</code> before a PR</b><br>on your own working diff</td><td>The findings are recorded and you say which you fixed and which you consciously rejected. “Rejected, because…” scores as well as “fixed”.</td><td>4</td></tr>
-    <tr><td><b>S5</b></td><td><b><code>/security-review</code> at least once</b><br>on the branch diff</td><td>Run on real code, with the outcome recorded — including “no findings”, which is a legitimate result worth stating.</td><td>4</td></tr>
-    <tr><td><b>S6</b></td><td><b>One headless run</b><br><code>claude -p "…" --output-format json</code></td><td>Wrapped in a script that does something useful unattended and consumes the JSON output. The point is Claude as a callable step in a pipeline, not as a chat window.</td><td>5</td></tr>
-    <tr><td><b>S7</b></td><td><b>Claude Code in CI</b><br><code>.github/workflows/</code></td><td>The workflow ran at least once on a real PR or issue — check the Actions tab. A committed YAML file that never triggered doesn’t count.</td><td>5</td></tr>
-    <tr><td><b>S8</b></td><td><b>Cost discipline</b><br>model routing · <code>/context</code> · <code>/compact</code> vs <code>/clear</code></td><td>A short note on how you managed spend: which model you used for which kind of task, and when you cleared versus compacted. A number from <code>/cost</code> or <code>/usage</code> makes it concrete.</td><td>4–5</td></tr>
+    <tr><td><b>S1</b></td><td><b>Plan Mode on the biggest change</b><br>plan saved to a file</td><td>The saved plan is from <i>before</i> the change, and you can point to something in it you rejected or corrected before any code was written. That rejection is the entire value of the mode.</td><td>1</td></tr>
+    <tr><td><b>S2</b></td><td><b>A nested <code>CLAUDE.md</code></b><br>in one subdirectory</td><td>It holds context that is genuinely local to that subtree — and therefore doesn’t belong in the root file, where it would load every session whether needed or not.</td><td>1</td></tr>
+    <tr><td><b>S3</b></td><td><b><code>/code-review</code> before a PR</b><br>on your own working diff</td><td>The findings are recorded and you say which you fixed and which you consciously rejected. “Rejected, because…” scores as well as “fixed”.</td><td>4</td></tr>
+    <tr><td><b>S4</b></td><td><b><code>/security-review</code> at least once</b><br>on the branch diff</td><td>Run on real code, with the outcome recorded — including “no findings”, which is a legitimate result worth stating.</td><td>4</td></tr>
+    <tr><td><b>S5</b></td><td><b>One headless run</b><br><code>claude -p "…" --output-format json</code></td><td>Wrapped in a script that does something useful unattended and consumes the JSON output. The point is Claude as a callable step in a pipeline, not as a chat window.</td><td>5</td></tr>
+    <tr><td><b>S6</b></td><td><b>Claude Code in CI</b><br><code>.github/workflows/</code></td><td>The workflow ran at least once on a real PR or issue — check the Actions tab. A committed YAML file that never triggered doesn’t count.</td><td>5</td></tr>
+    <tr><td><b>S7</b></td><td><b>Cost discipline</b><br>model routing · <code>/context</code> · <code>/compact</code> vs <code>/clear</code></td><td>A short note on how you managed spend: which model you used for which kind of task, and when you cleared versus compacted. A number from <code>/cost</code> or <code>/usage</code> makes it concrete.</td><td>4–5</td></tr>
   </table>
 
-  <div class="sech"><span class="n">11</span><h2>Stretch — bonus, once the Must tier is genuinely done</h2><div class="rule"></div><span class="tag">Levels 7–8 · attempt what fits your project</span></div>
+  <div class="sech"><span class="n">11</span><h2>Stretch — bonus, once the Must tier is genuinely done</h2><div class="rule"></div><span class="tag">bonus · attempt what fits your project</span></div>
   <div class="g3">
     <div class="card"><h4><span class="id">X1</span>A custom MCP server <span class="tier stretch">stretch</span></h4><p>Wrap your own project’s data or API. Type hints become the schema, the docstring becomes the tool description — <b>no schema, no reliable tool</b>. Prefer a few narrow, purpose-named tools over one that takes arbitrary input.</p></div>
     <div class="card"><h4><span class="id">X2</span>A full BMAD or Spec Kit run <span class="tier stretch">stretch</span></h4><p>Drive one feature through the whole framework and keep every phase artifact — brief → PRD → architecture → stories, or specify → plan → tasks → implement. The artifacts are the deliverable, not the code.</p></div>
@@ -408,6 +407,7 @@ sys.exit(<span class="gr">0</span>)</div>
     <div class="card"><h4><span class="id">X4</span>An Agent Team run <span class="tier stretch">stretch</span></h4><p>Experimental, and teammates share one working tree — so the interesting part is the <b>file-ownership clause</b> in your spawn prompt. Document how you partitioned files and whether coordination actually paid for itself.</p></div>
     <div class="card"><h4><span class="id">X5</span>A plugin <span class="tier stretch">stretch</span></h4><p>Bundle your commands, skills, agents and hooks into one installable, versioned unit so a teammate gets the whole setup in one step — and a bad version can be rolled back.</p></div>
     <div class="card"><h4><span class="id">X6</span>A background run <span class="tier stretch">stretch</span></h4><p><code>/goal</code> for work with a <b>verifiable</b> finish line (“all tests pass”), <code>/loop</code> for monitoring that never finishes. Document which you chose and why the other one was wrong.</p></div>
+    <div class="card" style="grid-column:1/-1"><h4><span class="id">X7</span>A codebase knowledge graph <span class="tier stretch">stretch</span></h4><p>Build a persistent graph of your repo and query it before a refactor — <code>graphify .</code> writes <code>graphify-out/</code>, then <code>graphify query "what calls X?"</code>. Install <code>graphifyy</code> (two y’s; the binary is <code>graphify</code>) — the first build needs an LLM API key, <code>graphify update .</code> afterwards does not. Earns its keep once the repo outgrows what grep can answer.</p></div>
   </div>
 
   <div class="sech"><span class="n">12</span><h2>How it’s scored · the traps · final check</h2><div class="rule"></div></div>
@@ -416,8 +416,8 @@ sys.exit(<span class="gr">0</span>)</div>
       <table>
         <tr><th style="width:22%">Tier</th><th style="width:26%">Scoring</th><th>The bar</th></tr>
         <tr><td><b>Must</b> (13)</td><td>Pass / fail, per item</td><td>Artifact exists <b>and</b> its evidence line is satisfied</td></tr>
-        <tr><td><b>Should</b> (8)</td><td>Credit each</td><td>Done, or skipped with a stated reason</td></tr>
-        <tr><td><b>Stretch</b> (6)</td><td>Bonus</td><td>Attempted and honestly written up</td></tr>
+        <tr><td><b>Should</b> (7)</td><td>Credit each</td><td>Done, or skipped with a stated reason</td></tr>
+        <tr><td><b>Stretch</b> (7)</td><td>Bonus</td><td>Attempted and honestly written up</td></tr>
       </table>
       <p style="font-size:7.4pt;margin-top:1.4mm;color:var(--g1)">A partial attempt described accurately in <code>IMPLEMENTATION.md</code> is worth more than a complete-looking artifact you can’t explain. <b>The write-up is assessed alongside the repo, not after it.</b></p>
       <div class="warn"><b>Six ways to fail while looking finished</b>
