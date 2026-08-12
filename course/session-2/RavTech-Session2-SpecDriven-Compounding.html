@@ -1890,6 +1890,7 @@ const FLOW=[
   {id:2,name:'PLANNING',req:true,steps:[
     {id:'prd',lane:'bmad',label:'PRD',agent:'John',req:true,note:'create · update · validate'},
     {id:'ux',lane:'bmad',label:'UX',agent:'Sally'},
+    {id:'bmad-spec',lane:'bmad',label:'bmad-spec',agent:'Amelia',opt:true,note:'Story Breakdown → stories.yaml — leaner alt., bypasses sprint-planning'},
   ]},
   {id:3,name:'SOLUTIONING',req:true,steps:[
     {id:'architecture',lane:'bmad',label:'architecture',agent:'Winston',req:true},
@@ -1899,7 +1900,6 @@ const FLOW=[
     {id:'create-epics',lane:'bmad',label:'create-epics-and-stories',agent:'John',req:true},
   ]},
   {id:4,name:'IMPLEMENTATION',steps:[
-    {id:'bmad-spec',lane:'bmad',label:'bmad-spec',agent:'Amelia',opt:true,note:'Story Breakdown → stories.yaml — leaner alt., bypasses sprint-planning',group:'sprint'},
     {id:'sprint-planning',lane:'bmad',label:'sprint-planning',agent:'Amelia',req:true,note:'John · Winston · Amelia — readiness gate + generate tracking',group:'sprint'},
     {id:'epic-test-design',lane:'tea',label:'epic test-design',agent:'Murat',opt:true,group:'sprint'},
     {id:'build',lane:'bmad',label:'build',agent:'Amelia',req:true,note:'clarify → plan → implement → review → present',group:'story'},
