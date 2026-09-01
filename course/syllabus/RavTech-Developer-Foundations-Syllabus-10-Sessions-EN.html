@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Foundations — Python, JavaScript, Data &amp; Cloud | RavTech</title>
+<meta name="description" content="A 10-session, hands-on course that takes you from your first line of Python to a full-stack application running in the cloud — Python, databases, Node.js, React, cloud and DevOps.">
+<link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/69033bb7c3427caaeea09a3b/f22fc851f_favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rt-navy:        #0a1f3d;
+    --rt-navy-deep:   #061530;
+    --rt-blue:        #1e4d8b;
+    --rt-cyan:        #00c8ff;
+    --rt-cyan-soft:   #4dd9ff;
+    --rt-accent:      #ff7a00;
+    --rt-bg:          #f6f9fc;
+    --rt-surface:     #ffffff;
+    --rt-surface-2:   #eef3f9;
+    --rt-text:        #0b1a33;
+    --rt-text-soft:   #4a5870;
+    --rt-text-muted:  #7c8aa3;
+    --rt-border:      #dde6f0;
+    --rt-shadow-sm:   0 1px 3px rgba(10,31,61,0.08), 0 1px 2px rgba(10,31,61,0.04);
+    --rt-shadow-md:   0 4px 16px rgba(10,31,61,0.10), 0 2px 6px rgba(10,31,61,0.06);
+    --rt-shadow-lg:   0 12px 40px rgba(10,31,61,0.16), 0 4px 12px rgba(10,31,61,0.08);
+    --rt-radius:      14px;
+    --rt-radius-sm:   8px;
+    --rt-grad:        linear-gradient(135deg, var(--rt-navy) 0%, var(--rt-blue) 60%, var(--rt-cyan) 100%);
+    --rt-grad-soft:   linear-gradient(135deg, #0a1f3d 0%, #1e4d8b 100%);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Rubik', 'Heebo', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--rt-text);
+    background: var(--rt-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  code, pre, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+  code { background: var(--rt-surface-2); color: var(--rt-navy); padding: 2px 6px; border-radius: 4px; font-size: 0.86em; font-weight: 500; }
+
+  /* ===== Top Bar ===== */
+  .topbar {
+    background: var(--rt-grad-soft);
+    color: #fff;
+    padding: 14px 0;
+    box-shadow: var(--rt-shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand-mark {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--rt-cyan) 0%, #4dd9ff 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 24px rgba(0, 200, 255, 0.5);
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand-tag { font-size: 11px; color: var(--rt-cyan-soft); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .topbar-links { display: flex; gap: 22px; font-size: 14px; align-items: center; }
+  .topbar-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .topbar-links a:hover { color: var(--rt-cyan-soft); }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--rt-grad);
+    color: #fff;
+    padding: 80px 32px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(0,200,255,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(30,77,139,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(0,200,255,0.18);
+    border: 1px solid rgba(0,200,255,0.3);
+    color: var(--rt-cyan-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 54px;
+    line-height: 1.12;
+    font-weight: 800;
+    margin: 0 0 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 .h1-sub { display: inline-block; margin-top: 6px; font-size: 0.6em; font-weight: 600; color: rgba(255,255,255,0.88); letter-spacing: 0; }
+  .hero h1 .accent { background: linear-gradient(120deg, var(--rt-cyan) 0%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub {
+    font-size: 21px;
+    color: rgba(255,255,255,0.92);
+    max-width: 840px;
+    margin: 0 0 36px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; }
+  .meta-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--rt-radius);
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+  }
+  .meta-card .label { font-size: 12px; color: var(--rt-cyan-soft); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .meta-card .value { font-size: 19px; font-weight: 700; line-height: 1.3; }
+
+  /* ===== Container / Section ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 70px 0; }
+  section.alt { background: var(--rt-surface-2); }
+  .section-eyebrow { font-size: 13px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-size: 38px; font-weight: 800; color: var(--rt-navy); margin: 0 0 16px; line-height: 1.2; letter-spacing: -0.5px; }
+  .section-lead { font-size: 18px; color: var(--rt-text-soft); max-width: 800px; margin: 0 0 44px; line-height: 1.7; }
+  .section-lead strong { color: var(--rt-navy); }
+
+  /* ===== Statement bands (dark) ===== */
+  .band { background: var(--rt-navy); color: #fff; padding: 76px 0; position: relative; overflow: hidden; }
+  .band::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 85% 15%, rgba(0,200,255,0.14) 0%, transparent 55%);
+  }
+  .band .container { position: relative; z-index: 1; }
+  .band .section-eyebrow { color: var(--rt-cyan); }
+  .band h2 { font-size: 36px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.5px; line-height: 1.2; }
+  .band p.band-lead { font-size: 18px; color: rgba(255,255,255,0.82); max-width: 800px; margin: 0 0 34px; line-height: 1.7; }
+  .band p.band-lead strong { color: #fff; }
+  .band code { background: rgba(255,255,255,0.12); color: var(--rt-cyan-soft); }
+
+  .shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .shift-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--rt-radius);
+    padding: 22px;
+  }
+  .shift-card h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: #fff; }
+  .shift-card p { margin: 0; font-size: 14.5px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .shift-card .then { display: block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rt-cyan); font-weight: 700; margin-bottom: 6px; }
+
+  /* ===== Levels grid ===== */
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+  .level-card {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .level-card:hover { transform: translateY(-3px); box-shadow: var(--rt-shadow-md); border-color: var(--rt-cyan); }
+  .level-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--rt-grad); }
+  .level-num { font-size: 12px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 1.5px; text-transform: uppercase; }
+  .level-title { font-size: 18px; font-weight: 700; color: var(--rt-navy); margin: 6px 0 8px; }
+  .level-desc { font-size: 14px; color: var(--rt-text-soft); line-height: 1.6; margin: 0 0 16px; }
+  .level-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .level-tier { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; }
+  .level-sess { font-size: 10px; font-weight: 700; color: var(--rt-blue); background: rgba(0,200,255,0.14); border-radius: 10px; padding: 3px 8px; white-space: nowrap; }
+  /* Six path stages read better as 3+3 than 4+2 */
+  #path .levels-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .tier-foundation { background: #e8f0fe; color: #1e4d8b; }
+  .tier-core { background: #e0f7fa; color: #006978; }
+  .tier-advanced { background: #fff3e0; color: #c25e00; }
+  .tier-frontier { background: linear-gradient(135deg, #fde2f3, #e3d7ff); color: #7c3aed; }
+
+  /* ===== Sessions ===== */
+  .sessions-intro { background: linear-gradient(135deg, var(--rt-surface) 0%, var(--rt-surface-2) 100%); border-radius: var(--rt-radius); padding: 24px 28px; border-left: 4px solid var(--rt-cyan); margin-bottom: 36px; }
+  .sessions-intro p { margin: 0 0 14px; color: var(--rt-text-soft); font-size: 15.5px; }
+  .sessions-intro p:last-child { margin-bottom: 0; }
+  .sessions-intro strong { color: var(--rt-navy); }
+
+  .session {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    margin-bottom: 16px;
+    box-shadow: var(--rt-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .session:hover, .session[open] { box-shadow: var(--rt-shadow-md); }
+  .session summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--rt-surface);
+    transition: background 0.2s;
+  }
+  .session summary::-webkit-details-marker { display: none; }
+  .session summary::marker { content: ''; }
+  .session summary:hover { background: var(--rt-surface-2); }
+  .session[open] summary { background: var(--rt-surface-2); border-bottom: 1px solid var(--rt-border); }
+  .session-num {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: var(--rt-grad);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    box-shadow: 0 4px 12px rgba(10,31,61,0.2);
+  }
+  .session-head { flex: 1; min-width: 0; }
+  .session-tag { font-size: 12px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px; display: block; }
+  .session-title { font-size: 21px; font-weight: 700; color: var(--rt-navy); margin: 0; line-height: 1.3; }
+  .session-toggle {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--rt-surface-2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rt-navy);
+    transition: transform 0.3s, background 0.2s;
+  }
+  .session[open] .session-toggle { transform: rotate(180deg); background: var(--rt-cyan); color: #fff; }
+
+  .session-body { padding: 28px; }
+  .session-block { margin-bottom: 26px; }
+  .session-block:last-child { margin-bottom: 0; }
+  .block-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700;
+    color: var(--rt-navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: var(--rt-surface-2);
+    border-radius: 6px;
+    border-left: 3px solid var(--rt-cyan);
+    text-transform: uppercase;
+  }
+  .block-label.label-demo { border-left-color: var(--rt-accent); }
+  .block-label.label-practice { border-left-color: #10b981; }
+  .block-label.label-hw { border-left-color: #8b5cf6; }
+  .block-label.label-outcomes { border-left-color: var(--rt-blue); }
+  .session-block ul { margin: 8px 0; padding-left: 24px; }
+  .session-block li { margin-bottom: 6px; color: var(--rt-text); line-height: 1.7; }
+  .session-block li strong { color: var(--rt-navy); }
+  .session-block p { margin: 8px 0; color: var(--rt-text); line-height: 1.7; }
+
+  /* ===== Outcome cards ===== */
+  .out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 8px; }
+  .out-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--rt-radius);
+    padding: 24px;
+  }
+  .out-card .num { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rt-cyan); }
+  .out-card h4 { margin: 8px 0 10px; font-size: 19px; font-weight: 700; color: #fff; }
+  .out-card p { margin: 0 0 12px; font-size: 14.5px; color: rgba(255,255,255,0.78); line-height: 1.65; }
+  .out-card ul { margin: 0; padding-left: 20px; }
+  .out-card li { font-size: 14px; color: rgba(255,255,255,0.78); margin-bottom: 5px; line-height: 1.6; }
+  .out-card li strong { color: #fff; }
+
+  /* ===== Audience two-column ===== */
+  .aud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .aud-col {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    padding: 26px 28px;
+  }
+  .aud-col.no { background: #fdfbfa; border-color: #f0dcd6; }
+  .aud-col h3 { margin: 0 0 16px; font-size: 19px; font-weight: 700; color: var(--rt-navy); display: flex; align-items: center; gap: 10px; }
+  .aud-col ul { list-style: none; margin: 0; padding: 0; }
+  .aud-col li { position: relative; padding-left: 26px; margin-bottom: 11px; font-size: 15px; line-height: 1.6; color: var(--rt-text); }
+  .aud-col li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #10b981; font-weight: 800; }
+  .aud-col.no li::before { content: '—'; color: #dc4b3e; }
+
+  /* ===== Toolkit table ===== */
+  .plugins-table { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .plugin-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 110px;
+    gap: 20px;
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius-sm);
+    padding: 16px 20px;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .plugin-row:hover { border-color: var(--rt-cyan); box-shadow: var(--rt-shadow-sm); }
+  .plugin-header { background: var(--rt-navy); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; }
+  .plugin-header:hover { border-color: var(--rt-border); box-shadow: none; }
+  .plugin-name { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--rt-navy); font-size: 14.5px; }
+  .plugin-purpose { font-size: 14px; color: var(--rt-text); line-height: 1.6; }
+  .plugin-session { text-align: center; }
+  .session-pill { display: inline-block; padding: 4px 12px; background: linear-gradient(135deg, var(--rt-blue), var(--rt-cyan)); color: #fff; border-radius: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+
+  /* ===== Prerequisites ===== */
+  .prereq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .prereq-item { background: var(--rt-surface); border: 1px solid var(--rt-border); border-radius: var(--rt-radius-sm); padding: 18px; display: flex; align-items: flex-start; gap: 12px; }
+  .prereq-icon { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--rt-cyan), var(--rt-cyan-soft)); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; font-size: 18px; }
+  .prereq-text { font-size: 14px; color: var(--rt-text); line-height: 1.55; }
+
+  /* ===== Footer ===== */
+  footer { background: var(--rt-navy-deep); color: rgba(255,255,255,0.85); padding: 50px 32px 30px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+  .footer-brand { max-width: 380px; }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.7; margin: 0; }
+  .footer-links h4 { color: #fff; font-size: 14px; font-weight: 700; margin: 0 0 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .footer-links ul { list-style: none; padding: 0; margin: 0; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rt-cyan-soft); }
+  .footer-bottom { max-width: 1100px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; }
+
+  /* ===== Scroll reveal ===== */
+  [data-anim] { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  [data-anim].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-anim] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    .topbar, footer, .session-toggle, .topbar-links { display: none; }
+    body { background: #fff; font-size: 12pt; }
+    .hero, .band { background: #fff !important; color: #000; padding: 24px 20px; }
+    .hero h1, .band h2 { font-size: 24pt; color: #0a1f3d; }
+    .hero h1 .h1-sub { display: inline-block; margin-top: 6px; font-size: 0.6em; font-weight: 600; color: rgba(255,255,255,0.88); letter-spacing: 0; }
+  .hero h1 .accent { color: #1e4d8b; -webkit-text-fill-color: #1e4d8b; }
+    .hero-sub, .band p.band-lead { color: #333; }
+    .meta-card, .shift-card, .out-card { border: 1px solid #ccc; color: #000; }
+    .meta-card .value, .shift-card h4, .out-card h4 { color: #0a1f3d; }
+    .shift-card p, .out-card p, .out-card li { color: #333; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+    .session { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    details summary + * { display: block !important; }
+    .session-body { display: block !important; padding: 16px; }
+    [data-anim] { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 720px) {
+    .topbar-links { display: none; }
+    .hero { padding: 60px 24px 70px; }
+    .hero h1 { font-size: 34px; }
+    .hero-sub { font-size: 17px; }
+    .section-title, .band h2 { font-size: 28px; }
+    .container { padding: 0 20px; }
+    section, .band { padding: 50px 0; }
+    .session summary { padding: 18px; gap: 14px; }
+    .session-num { width: 44px; height: 44px; font-size: 18px; }
+    .session-title { font-size: 17px; }
+    .session-body { padding: 20px; }
+    .plugin-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+    .plugin-header { display: none; }
+    .plugin-name::before { content: 'Tool: '; color: var(--rt-text-muted); font-family: 'Rubik', sans-serif; font-weight: 600; }
+    .plugin-purpose::before { content: 'Why: '; color: var(--rt-text-muted); font-weight: 600; }
+    .plugin-session { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+          <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">RavTech</span>
+        <span class="brand-tag">Software Development Services</span>
+      </span>
+    </a>
+    <nav class="topbar-links">
+      <a href="#overview">Overview</a>
+      <a href="#path">The Path</a>
+      <a href="#sessions">Curriculum</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#stack">Stack</a>
+      <a href="#audience">Who it's for</a>
+      <a href="#prereq">Prerequisites</a>
+      <a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Professional Training Program · 2026</span>
+    <h1><span class="accent">Developer</span> Foundations<br><span class="h1-sub">From your first line of Python to a full-stack app in the cloud</span></h1>
+    <p class="hero-sub">
+      Ten sessions that build a working developer from the ground up. You'll learn
+      <strong>Python</strong> properly — the language and then its depth — then <strong>databases and
+      SQL</strong>, a <strong>Node.js</strong> API, a <strong>React</strong> front end, <strong>cloud</strong>
+      fundamentals, and the <strong>DevOps</strong> practice that gets it all running and keeps it running.
+      Everything is built on one real project, and it ends up deployed.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-card"><span class="label">Structure</span><span class="value">10 sessions</span></div>
+      <div class="meta-card"><span class="label">Path</span><span class="value">6 stages</span></div>
+      <div class="meta-card"><span class="label">Each session</span><span class="value">Theory · Live build · Lab</span></div>
+      <div class="meta-card"><span class="label">Entry level</span><span class="value">No experience needed</span></div>
+      <div class="meta-card"><span class="label">Delivery</span><span class="value">English or Hebrew</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BAND: THE GAP ===== -->
+<section class="band">
+  <div class="container" data-anim>
+    <div class="section-eyebrow">Why this course</div>
+    <h2>Learning to code isn't the hard part</h2>
+    <p class="band-lead">
+      Plenty of people can write a script that works on their own laptop. Far fewer can ship something other
+      people depend on — where the data has to survive a restart, the API has to answer someone else's request,
+      the interface has to be usable, the deploy has to be repeatable, and when it breaks at eleven at night
+      somebody has to be able to tell <em>why</em>. <strong>That distance is what separates a beginner from a
+      junior developer who gets hired</strong>, and closing it is the entire point of this course.
+    </p>
+    <div class="shift-grid">
+      <div class="shift-card">
+        <span class="then">Where most self-teaching stops</span>
+        <h4>It runs on my machine</h4>
+        <p>Tutorials finish at the working script. Nobody shows you what happens when the data has to persist, when a second person needs to run it, or when it has to survive being restarted.</p>
+      </div>
+      <div class="shift-card">
+        <span class="then">What this course adds</span>
+        <h4>It runs for other people</h4>
+        <p>A real schema behind it, an API in front of it, an interface on top, tests that catch you before your users do, and a pipeline that puts it all live without you copying files around.</p>
+      </div>
+      <div class="shift-card">
+        <span class="then">What you end up with</span>
+        <h4>Something you can show</h4>
+        <p>Not exercises. One application, built across ten sessions, deployed and running — in a repository you can hand to an interviewer and talk through with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-eyebrow">Overview</div>
+    <h2 class="section-title">What you'll actually learn</h2>
+    <p class="section-lead">
+      This is a full-stack foundations course, taught in the order a real system gets built. You start with
+      <strong>Python</strong> as a first language and go far enough into it to write code other people can
+      maintain. Then you learn <strong>how data is stored and queried</strong>, put an <strong>API</strong> in
+      front of it, build a <strong>user interface</strong> that consumes that API, and finish by learning where
+      software actually runs and how it gets there safely. No topic is introduced before you need it.
+    </p>
+
+    <div class="sessions-intro" data-anim>
+      <p>
+        <strong>How a session is built.</strong> A <strong>theory block</strong> introduces the concepts and,
+        just as importantly, the mistakes — the ones beginners reliably make and the reasons behind them. Then a
+        <strong>live build</strong>, where the instructor writes the code in front of you, including the parts
+        that don't work first time. Then a <strong>hands-on lab</strong> where you do it yourself with help in
+        the room.
+      </p>
+      <p>
+        <strong>Between sessions</strong> there's <strong>homework</strong> that extends what you just built.
+        It's where the learning actually consolidates, and the course is designed on the assumption that you do it.
+      </p>
+      <p>
+        <strong>One project, start to finish.</strong> Rather than ten disconnected exercises, a single small
+        application grows through the whole course: it gets a data model, then a database, then an API, then a
+        front end, then tests, then a pipeline, and finally a deployment. By the last session you've seen every
+        layer and how they fit together.
+      </p>
+      <p>
+        <strong>Two deliberate ordering choices</strong> that differ from how these topics are usually taught.
+        <strong>Databases come before the backend</strong> — writing an API over a schema you don't understand
+        teaches habits that are painful to unlearn, so you learn to model and query data first. And the
+        <strong>JavaScript session opens by teaching JavaScript to someone who just learned Python</strong>:
+        <code>this</code>, closures, callbacks and the event loop are genuinely confusing coming from Python, and
+        that is where courses like this usually lose people. We spend the time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE PATH ===== -->
+<section id="path" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">The map</div>
+    <h2 class="section-title">Six stages, one path</h2>
+    <p class="section-lead">
+      The ten sessions group into six stages. Each one depends on the one before it, which is why the order
+      matters as much as the content. Each card shows the sessions that cover it.
+    </p>
+
+    <div class="levels-grid">
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 1</div>
+        <div class="level-title">Language</div>
+        <p class="level-desc">Python as a first language: the syntax, the data structures, functions, objects, files and errors — and a first test suite, from the very beginning.</p>
+        <div class="level-foot"><span class="level-tier tier-foundation">Foundation</span><span class="level-sess">Sessions 1–3</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 2</div>
+        <div class="level-title">Depth</div>
+        <p class="level-desc">The Python that separates working code from professional code: generators, decorators, context managers, type hints, async, and packaging.</p>
+        <div class="level-foot"><span class="level-tier tier-foundation">Foundation</span><span class="level-sess">Session 4</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 3</div>
+        <div class="level-title">Data</div>
+        <p class="level-desc">Where information actually lives. Relational modeling and SQL, then ORMs, migrations, document stores and caching — and how to choose between them.</p>
+        <div class="level-foot"><span class="level-tier tier-core">Core</span><span class="level-sess">Sessions 5–6</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 4</div>
+        <div class="level-title">Backend</div>
+        <p class="level-desc">A second language and a real API. JavaScript and TypeScript for Python people, the Node runtime, and a REST service with validation, auth and tests.</p>
+        <div class="level-foot"><span class="level-tier tier-core">Core</span><span class="level-sess">Session 7</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 5</div>
+        <div class="level-title">Frontend</div>
+        <p class="level-desc">The part people see. React components, state and hooks, fetching from the API you just built, forms, routing, and a production build.</p>
+        <div class="level-foot"><span class="level-tier tier-advanced">Applied</span><span class="level-sess">Session 8</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Stage 6</div>
+        <div class="level-title">Operations</div>
+        <p class="level-desc">Where software runs and how it gets there. Cloud primitives and access control, then Git workflow, CI, containers, deployment and knowing what broke.</p>
+        <div class="level-foot"><span class="level-tier tier-frontier">Professional</span><span class="level-sess">Sessions 9–10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SESSIONS ===== -->
+<section id="sessions">
+  <div class="container">
+    <div class="section-eyebrow">Ten sessions</div>
+    <h2 class="section-title">The full curriculum</h2>
+    <p class="section-lead">
+      Every session lists its theory block in full, the live build that follows it, the hands-on lab, the
+      homework, and what you'll be able to do afterwards. Click any session to expand it — or press
+      <strong>Cmd/Ctrl + E</strong> to open them all.
+    </p>
+
+    <!-- SESSION 1 -->
+    <details class="session" open>
+      <summary>
+        <div class="session-num">1</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 1 · Language</span>
+          <h3 class="session-title">Getting Started — Your Toolkit &amp; First Programs</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What a program actually is</strong> — source code, an interpreter, and what happens between typing a line and seeing output</li>
+            <li>Setting up a machine you can work on: an editor, a terminal, and Python installed properly rather than however it got there</li>
+            <li><strong>The terminal, without fear</strong> — moving around the filesystem, creating and inspecting files, running commands, reading the output when it goes wrong</li>
+            <li><strong>Version control from day one</strong> — what Git is for, initialising a repository, staging and committing, and why you'll be grateful for it by session three. Not a workflow yet — just the habit</li>
+            <li><strong>Virtual environments</strong> — why every project gets its own, and what goes wrong when they don't</li>
+            <li><strong>Variables and types</strong> — numbers, strings, booleans, <code>None</code>; what a type is and why Python cares even though it doesn't make you declare one</li>
+            <li>Operators, expressions, and the difference between an expression and a statement</li>
+            <li><strong>Strings properly</strong> — indexing, slicing, the methods you'll use constantly, and f-strings</li>
+            <li><strong>Control flow</strong> — <code>if</code> / <code>elif</code> / <code>else</code>; truthiness and the values that surprise you</li>
+            <li><strong>Loops</strong> — <code>for</code> over a sequence, <code>while</code> with a condition, <code>break</code> and <code>continue</code>, and how to avoid the infinite one</li>
+            <li>Input and output: reading from the user, printing usefully, and the difference between printing and returning</li>
+            <li><strong>Reading an error message</strong> — the single most valuable skill in this session. Tracebacks, reading them bottom-up, and the four errors you'll see this week</li>
+            <li><strong>Debugging without a debugger</strong> — print statements, narrowing down, and forming a hypothesis instead of changing things randomly</li>
+            <li>Code style and why it isn't cosmetic: naming, indentation, comments that earn their place</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A machine set up from nothing — editor, terminal, Python, a virtual environment, a Git repository with a first commit → a small command-line program written live, with the instructor deliberately hitting a <code>TypeError</code> and an <code>IndentationError</code> and reading the tracebacks out loud → the program refactored from something that works into something readable, and committed.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant sets up their own environment and writes a small interactive program — a unit converter or a number-guessing game — committing at least twice. Help in the room for the setup problems that always happen on somebody's machine.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Extend your program with input validation so it can't be crashed by a bad entry. Deliberately break it three ways, read each traceback, and write down in your own words what each one was telling you. Commit each fix separately.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A working development environment you set up yourself; comfort in the terminal; the ability to write, run and commit a small program; and — the important one — the ability to read an error instead of being stopped by it.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 2 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">2</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 1 · Language</span>
+          <h3 class="session-title">Data Structures &amp; Functions</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Lists</strong> — creating, indexing, slicing, mutating; the methods worth memorising; sorting with a key</li>
+            <li><strong>Dictionaries</strong> — the workhorse of Python. Keys and values, lookup, safe access, iteration, and nesting</li>
+            <li><strong>Tuples and sets</strong> — immutability and why it's useful; set operations, and using a set to make a slow membership test fast</li>
+            <li><strong>Choosing the right structure</strong> — a practical guide to when a list, a dict, a set or a tuple is the honest answer, and what it costs when you pick wrong</li>
+            <li><strong>Mutability, and the bug it causes</strong> — references vs. copies, why two names can point at the same list, and the mutable-default-argument trap</li>
+            <li><strong>Comprehensions</strong> — list, dict and set comprehensions; when they're clearer than a loop and when they've gone too far</li>
+            <li><strong>Functions</strong> — defining, calling, parameters vs. arguments, return values, and why a function that both returns and prints is usually a mistake</li>
+            <li>Default arguments, keyword arguments, <code>*args</code> and <code>**kwargs</code></li>
+            <li><strong>Scope</strong> — local, enclosing, global; what actually happens when you assign inside a function</li>
+            <li>Docstrings, and writing a function signature that explains itself</li>
+            <li><strong>Modules and imports</strong> — splitting code across files, what an import really does, absolute vs. relative imports, and the <code>__name__</code> guard</li>
+            <li><strong>A tour of the standard library</strong> — the modules you'll reach for constantly: dates and times, paths, randomness, math, collections, and JSON</li>
+            <li><strong>Third-party packages</strong> — installing with pip, pinning what you installed, and reading a library's documentation well enough to use it</li>
+            <li>Decomposition: taking a problem that's too big and finding the functions hiding inside it</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A messy 60-line script pulled apart into named functions, then into modules — with the mutable-default-argument bug introduced deliberately, hit, diagnosed and fixed in front of the room → a real dataset loaded from a JSON file and summarised with dictionaries and comprehensions → a third-party package installed and used, starting from its documentation rather than a tutorial.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants take a provided single-file script and refactor it into functions across two modules, choosing appropriate data structures — then explain to a neighbour why each choice was the right one.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Build a small program that reads a data file, aggregates it, and reports a summary — using at least a dict and a set, and structured as functions rather than one long block. Then find a standard-library module you haven't used, and replace some of your own code with it.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Fluency in Python's core data structures and a real instinct for choosing between them; code organised into functions and modules rather than a single script; and the ability to pick up an unfamiliar library from its documentation.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 3 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">3</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 1 · Language</span>
+          <h3 class="session-title">Objects, Files, Errors &amp; Your First Tests</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Why objects</strong> — the point at which passing dictionaries around stops scaling, and what a class actually buys you</li>
+            <li><strong>Classes</strong> — attributes, methods, <code>__init__</code>, and what <code>self</code> really is</li>
+            <li>Instance vs. class attributes, and the shared-mutable-state bug that follows from confusing them</li>
+            <li><strong>Dunder methods</strong> — <code>__repr__</code> and <code>__str__</code> (and why every class you write should have a <code>__repr__</code>), equality, and comparison</li>
+            <li><strong>Dataclasses</strong> — the modern default for a class that mostly holds data, and how much boilerplate they remove</li>
+            <li><strong>Inheritance and composition</strong> — how inheritance works, and why "prefer composition" is advice worth taking seriously as a beginner</li>
+            <li><strong>Modeling</strong> — turning a description of a problem into a small set of classes, and knowing when a function would have been enough</li>
+            <li><strong>Exceptions</strong> — what an exception is, <code>try</code> / <code>except</code> / <code>else</code> / <code>finally</code>, and catching a specific exception rather than everything</li>
+            <li>Raising your own; defining a custom exception type; and the difference between an error you can recover from and one you should let crash</li>
+            <li><strong>Files</strong> — opening, reading, writing, the <code>with</code> statement, text vs. binary, and encodings (and why they bite you exactly once)</li>
+            <li>Working with paths portably instead of gluing strings together</li>
+            <li><strong>Structured data</strong> — reading and writing JSON and CSV, and the shape of the data you get back</li>
+            <li><strong>Testing, from the beginning</strong> — why tests are how you go faster rather than slower; the anatomy of a test; arrange, act, assert</li>
+            <li>Writing tests with pytest: test discovery, assertions, fixtures for shared setup, and testing that an exception is raised</li>
+            <li><strong>What's worth testing</strong> — the logic that matters, the edge cases you actually hit, and why chasing a coverage number is the wrong goal</li>
+            <li>Project layout: where source, tests and configuration live in a project someone else can navigate</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A domain modelled live from a plain-English description into a small set of dataclasses → persistence added by reading and writing JSON, including handling a corrupted file properly instead of crashing → a test suite written afterwards, catching a real bug in the code just written → the whole thing restructured into a proper project layout and committed.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants model a small domain of their own as classes, persist it to JSON, and write at least four tests — including one that asserts an exception is raised for invalid input.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Take your session 2 program and rewrite it around classes with proper error handling and a real test suite. Then break something on purpose and confirm a test catches it — if none does, that's the test you were missing.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>The ability to model a problem as objects and know when not to; error handling that fails deliberately rather than accidentally; reading and writing real data files; and a working test suite — the habit this whole course depends on.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 4 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">4</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 2 · Depth</span>
+          <h3 class="session-title">Advanced Python</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Iterators and iterables</strong> — what actually happens in a <code>for</code> loop, and the protocol underneath it</li>
+            <li><strong>Generators</strong> — <code>yield</code>, lazy evaluation, and processing a file too large to fit in memory; generator expressions</li>
+            <li><strong>Decorators</strong> — functions as values, closures, and building a decorator from first principles rather than memorising the syntax. Timing, logging and caching as worked examples</li>
+            <li><strong>Context managers</strong> — what <code>with</code> guarantees, writing your own, and the cleanup problems it solves</li>
+            <li><strong>Type hints</strong> — annotating functions and classes, the common types, optionals and unions, and running a type checker. Why they pay for themselves the moment someone else reads your code</li>
+            <li><strong>Concurrency, honestly</strong> — the difference between doing many things at once and doing one thing faster; when the problem is waiting (I/O) and when it's computing</li>
+            <li><strong><code>async</code> and <code>await</code></strong> — the event loop, coroutines, running tasks concurrently, and the mistake of putting blocking code inside async code</li>
+            <li>Threads and processes in one honest paragraph each: what each is for, and the constraint that makes threads less useful in Python than you'd expect</li>
+            <li><strong>Packaging</strong> — turning a folder of scripts into an installable project; project metadata, dependencies, and an entry point someone can actually run</li>
+            <li><strong>Performance</strong> — measuring before optimising, profiling to find the real hot spot, and why the bottleneck is almost never where you guessed</li>
+            <li>Idiomatic Python: the patterns that make code read as though it was written by someone who's done this before</li>
+            <li><strong>Anti-patterns</strong> — catching every exception, clever one-liners nobody can read, premature optimisation, and inheritance used where composition belonged</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A file too large to load rewritten as a generator pipeline, with memory use measured before and after → a caching decorator built step by step from a plain function → type hints added across an existing module and a type checker run, catching two real bugs → a slow function profiled, the actual hot spot found somewhere nobody predicted, and fixed → the project packaged so it installs and runs as a command.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants write a generator that streams a large file, wrap a function in a decorator they wrote themselves, and add type hints to their session 3 project until the type checker is clean.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Package your project so a classmate can install and run it from a clean machine. Add type hints throughout and get the type checker passing. Then find the slowest thing your program does, profile it, and report what you expected versus what you found.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Python that reads as professional rather than beginner; generators, decorators and context managers used deliberately; type-checked code; a genuine understanding of when concurrency helps; and an installable project.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 5 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">5</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 3 · Data</span>
+          <h3 class="session-title">Databases &amp; SQL</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Why a database and not a file</strong> — concurrent access, durability, querying without loading everything, and integrity guarantees a JSON file cannot give you</li>
+            <li>The landscape in one slide: relational, document, key-value, and where each genuinely belongs</li>
+            <li><strong>Relational modeling</strong> — tables, rows, columns, and choosing types that mean something</li>
+            <li><strong>Keys</strong> — primary keys, foreign keys, and what referential integrity actually prevents</li>
+            <li><strong>Relationships</strong> — one-to-many, many-to-many and the join table it requires, and one-to-one (and why it's usually a sign to merge)</li>
+            <li><strong>Normalization</strong> — the duplication problem, the first few normal forms in plain language, and the deliberate denormalisation you'll sometimes want later</li>
+            <li><strong>Reading and writing SQL</strong> — <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>; <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, and the <code>WHERE</code> clause you must never forget</li>
+            <li><strong>Joins</strong> — inner and outer, what each row in the result means, and drawing the result before you write the query</li>
+            <li><strong>Aggregation</strong> — <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>GROUP BY</code>, and <code>HAVING</code> vs. <code>WHERE</code></li>
+            <li>Subqueries and common table expressions, for the queries that don't fit in one step</li>
+            <li><strong>Indexes</strong> — what one is, why it makes reads fast and writes slower, and which columns are worth indexing</li>
+            <li><strong>Query plans</strong> — asking the database what it intends to do, and recognising a full table scan when you see one</li>
+            <li><strong>Transactions</strong> — atomicity in practice, commit and rollback, and the classic transfer-between-accounts example that makes it click</li>
+            <li><strong>Connecting from Python</strong> — running queries from code, cursors and results, and <strong>parameterised queries</strong> — never building SQL with string concatenation, and the injection attack that explains why</li>
+            <li>Constraints as a safety net: not-null, unique, checks, and letting the database enforce what your code might forget</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A schema designed live from a plain-English description of a domain, including a many-to-many relationship and the join table it needs → real data loaded and queried, building up from a simple <code>SELECT</code> to a multi-table join with aggregation → a slow query diagnosed by reading its plan, an index added, and the improvement measured → a transaction shown rolling back halfway through → SQL injection demonstrated against a naive query, then closed with parameterisation.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants design and create a schema for the project they've been building, load it with data, and write five queries of increasing difficulty — ending with one that joins three tables and aggregates.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Move your project's data out of JSON and into a real database, with proper keys and constraints. Write the queries your application needs, connect to it from Python using parameterised queries, and check the plan of your slowest query.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>The ability to design a sound relational schema; SQL you can read and write without a reference open; an understanding of indexes and transactions rather than a vague awareness of them; and safe database access from application code.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 6 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">6</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 3 · Data</span>
+          <h3 class="session-title">ORMs, Migrations, NoSQL &amp; Caching</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>The object-relational mismatch</strong> — why your classes and your tables don't line up naturally, and what an ORM is trying to solve</li>
+            <li><strong>Mapping with SQLAlchemy</strong> — models, columns, relationships, and the session that tracks your changes</li>
+            <li>Querying through the ORM: filtering, ordering, joining, and reading the SQL it generates — because you should always be able to see it</li>
+            <li><strong>The N+1 query problem</strong> — the single most common performance bug in application code. How it happens invisibly, how to spot it, and eager loading as the fix</li>
+            <li><strong>When to drop to raw SQL</strong> — the reporting query the ORM makes worse, and why that's a normal thing to do rather than a defeat</li>
+            <li><strong>Migrations</strong> — your schema is code and belongs in version control; generating a migration, reviewing what it's about to do, applying it, and rolling it back</li>
+            <li>The migration that loses data, and how to write one that doesn't: adding before removing, backfilling, and deploying schema changes safely</li>
+            <li><strong>Seeding and fixtures</strong> — getting a realistic database into a new environment, and test data that doesn't lie to you</li>
+            <li><strong>Testing against a database</strong> — isolation between tests, transactional rollback, and why sharing one database across a test suite ends badly</li>
+            <li><strong>NoSQL</strong> — document stores, what a document is, and the trade you're making: schema flexibility now for query flexibility later</li>
+            <li>When a document store is genuinely the right answer, and the far more common case where a relational database with a JSON column would have done</li>
+            <li><strong>Caching</strong> — where the time actually goes in a slow application, and putting a fast store in front of a slow one</li>
+            <li>Redis as a cache: keys, values, expiry, and the patterns worth knowing</li>
+            <li><strong>The two hard parts of caching</strong> — invalidation (knowing when the cached answer became wrong) and staleness (deciding how wrong is acceptable). Cache keys, TTLs, and the stampede when everything expires at once</li>
+            <li><strong>Choosing a data store deliberately</strong> — a decision framework: shape of the data, shape of the queries, consistency requirements, and scale you actually have rather than the one you imagine</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>The session 5 schema mapped to ORM models, with the generated SQL displayed alongside every query → an <strong>N+1 problem created accidentally and then measured</strong> — dozens of queries where one would do — and fixed with eager loading → a migration generated, reviewed, applied and rolled back → a slow endpoint cached in Redis, then deliberately served stale data to make invalidation concrete → the same data modelled as documents, and an honest comparison of which fits.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants convert their raw SQL to ORM models, write a migration that changes the schema without losing data, and hunt for an N+1 in their own code by watching the query log.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Put your project fully on the ORM with migrations under version control, and add tests that run against a real database with proper isolation. Add caching to your slowest read path, and write down how you'd know the cache had gone stale.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Comfort with an ORM without losing sight of the SQL underneath; schema changes managed as code; the ability to recognise and fix an N+1; caching applied with its trade-offs understood; and a defensible answer to "which database should this use?"</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 7 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">7</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 4 · Backend</span>
+          <h3 class="session-title">JavaScript, TypeScript &amp; Node.js APIs</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>JavaScript for someone who just learned Python</strong> — this block exists because it's where courses like this usually lose people:
+              <ul>
+                <li>What maps across cleanly (variables, functions, loops, objects ≈ dicts, arrays ≈ lists) and what doesn't</li>
+                <li><code>let</code>, <code>const</code> and why <code>var</code> is history; block scope and hoisting</li>
+                <li><strong>Equality</strong> — <code>==</code> versus <code>===</code>, coercion, and the comparison table that becomes a meme for good reason</li>
+                <li><code>null</code> versus <code>undefined</code>, and the optional-chaining operators that make them bearable</li>
+                <li><strong>Functions as values</strong> — callbacks, arrow functions, and closures (which you already met writing decorators)</li>
+                <li><strong><code>this</code></strong> — the genuinely confusing part. What it binds to, how arrow functions change the answer, and the rule that keeps you out of trouble</li>
+                <li>Array methods you'll use constantly: <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code> — comprehensions by another name</li>
+                <li>Destructuring, spread and rest; template literals</li>
+              </ul>
+            </li>
+            <li><strong>The runtime</strong> — JavaScript in the browser versus JavaScript on a server, and what Node.js actually is</li>
+            <li><strong>The event loop</strong> — single-threaded but not blocking; the call stack, the queue, and why one slow synchronous line freezes everything</li>
+            <li><strong>Asynchrony</strong> — callbacks and the nesting they cause; promises; <code>async</code>/<code>await</code>; error handling in async code; running things concurrently rather than one after another</li>
+            <li><strong>npm and modules</strong> — the package manifest, dependencies versus dev dependencies, the lock file and why it's committed, and running scripts. A brief, honest word on dependency bloat and supply-chain risk</li>
+            <li><strong>TypeScript</strong> — why a typed layer over JavaScript; basic types, interfaces and type aliases; typing function signatures; how the compiler fits into the workflow; and the escape hatches you should use sparingly</li>
+            <li><strong>HTTP, properly</strong> — request and response, methods, status codes that mean what they say, headers, and what actually travels over the wire</li>
+            <li><strong>REST</strong> — resources, predictable URLs, and using the right method for the right thing</li>
+            <li><strong>Building an API with Express</strong> — routing, route parameters and query strings, request bodies, middleware and the order it runs in</li>
+            <li><strong>Validation at the boundary</strong> — never trusting input, validating shape and type before it reaches your logic, and returning a useful error</li>
+            <li><strong>Error handling</strong> — a central error handler, mapping failures to correct status codes, and not leaking internals in a response</li>
+            <li><strong>Authentication and authorisation</strong> — the difference between them; hashing passwords (and never storing them); tokens, how they're carried, and what they should and shouldn't contain</li>
+            <li>Connecting the API to the database from session 6; configuration and secrets kept out of the source</li>
+            <li><strong>Testing an API</strong> — unit tests for logic, integration tests that make real requests, and what's worth mocking</li>
+            <li>CORS, explained before it blocks you in the next session</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>The same small program written in Python and then in JavaScript, side by side, with every difference called out → <code>this</code> broken deliberately inside a callback, then fixed, so the rule sticks → a blocking line dropped into a server to freeze every other request, proving what the event loop means → a REST API built live over the session 6 database: routes, validation, a central error handler, login with hashed passwords and tokens → TypeScript added to an existing route and the compiler catching a real mistake → integration tests written against a running server.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants build a small REST API over their own database with full create-read-update-delete, input validation, correct status codes, and at least three integration tests.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Complete your API: authentication, validation on every endpoint, consistent error responses, and configuration read from the environment rather than hard-coded. Convert at least one module to TypeScript. Then try to break your own API with bad input and fix whatever gets through.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A second language you can read and write, including the parts that trip up Python developers; a real understanding of the event loop and async; a working, tested, authenticated REST API over your own database; and enough TypeScript to be useful.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 8 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">8</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 5 · Frontend</span>
+          <h3 class="session-title">React — Building the Interface</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What the browser gives you</strong> — the document, the DOM, and how a page becomes pixels. Just enough to understand what React is doing for you</li>
+            <li><strong>Why a framework</strong> — the pain of updating the DOM by hand as an app grows, and the declarative alternative: describe what the screen should look like for a given state, and let the library work out the change</li>
+            <li><strong>Components and JSX</strong> — a component as a function returning markup; composing small components into a screen; the JSX rules that surprise people</li>
+            <li><strong>Props</strong> — passing data down, and why they're read-only</li>
+            <li><strong>State</strong> — data that changes over time, the state hook, and why you never mutate state directly</li>
+            <li><strong>Rendering</strong> — what triggers a re-render, what React does with the result, and why keys on lists matter more than they look</li>
+            <li><strong>Events and forms</strong> — handling input, controlled components, validation and feedback, and submitting to an API</li>
+            <li><strong>Effects</strong> — synchronising with things outside React; the dependency array; cleanup; and — importantly — <strong>when not to use an effect</strong>, since overusing them is the most common beginner mistake</li>
+            <li><strong>The rules of hooks</strong>, and the reasoning behind them rather than the rule as a rule</li>
+            <li><strong>Fetching data</strong> — calling the API built in session 7, and handling the three states every request has: loading, success, and error. Race conditions when a request comes back after you've moved on</li>
+            <li><strong>State that's shared</strong> — lifting state up; passing through context when prop drilling gets painful; and a brief look at when a state library earns its place</li>
+            <li>Distinguishing server data from UI state, and why treating them the same causes trouble</li>
+            <li><strong>Routing</strong> — multiple pages in a single-page app, route parameters, navigation, and protecting a route behind a login</li>
+            <li><strong>Composition patterns</strong> — custom hooks to share logic, and keeping components small enough to understand</li>
+            <li><strong>Styling</strong> — the main approaches and how to choose; responsive layout; and accessibility basics that cost nothing if you do them from the start</li>
+            <li><strong>Tooling and the build</strong> — the dev server and hot reload, what a production build produces, environment variables in a front end (and why nothing secret goes there), and deploying static assets</li>
+            <li>Debugging with the browser devtools: the component tree, state inspection, and the network tab as your first stop</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A list rendered by hand with DOM manipulation, then rewritten as a component, to make the case for the framework concretely → a front end built live against the session 7 API: list, detail, a form that creates a record, with loading and error states handled properly rather than assumed away → CORS hit exactly as promised, diagnosed in the network tab, and fixed on the server → an unnecessary effect written, shown to cause a render loop, and removed → routing and a protected route added → a production build produced and the output inspected.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants build a front end against their own API — a list view, a detail view and a form — with loading and error states on every request rather than only the happy path.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Finish your interface: routing, a login flow against your API's tokens, form validation with real feedback, and a responsive layout. Then use it on a phone-sized screen and with a throttled connection, and fix what that reveals.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A working front end talking to your own API; components, props, state and hooks used correctly rather than copied; data fetching with every state handled; routing and authenticated views; and the devtools skills to debug what you see.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 9 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">9</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 6 · Operations</span>
+          <h3 class="session-title">Cloud Basics</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What "the cloud" actually is</strong> — someone else's computers, rented by the hour, with an API in front of them. Demystified rather than sold</li>
+            <li><strong>The service models</strong> — infrastructure, platform and software as a service, and what you give up and gain at each step</li>
+            <li><strong>Regions and availability zones</strong> — why geography matters for latency, for resilience, and for the law</li>
+            <li><strong>Compute options</strong>, from most to least control:
+              <ul>
+                <li>Virtual machines — full control, full responsibility</li>
+                <li>Containers as a service — you bring an image, the platform runs it</li>
+                <li>Serverless functions — you bring a function; cold starts and the constraints that come with it</li>
+                <li>Managed application platforms — the pragmatic default for a first deployment</li>
+                <li>A decision framework, and why "start simpler than you think you need" is usually right</li>
+              </ul>
+            </li>
+            <li><strong>Object storage</strong> — what it's for and what it isn't, buckets and objects, public versus private, and serving files to users</li>
+            <li><strong>Networking</strong> — private networks and subnets, security groups as a firewall, public versus private addresses, and load balancers</li>
+            <li><strong>DNS and TLS</strong> — how a domain name resolves, pointing one at your service, and what a certificate is actually asserting</li>
+            <li><strong>Identity and access</strong> — users, roles and policies; <strong>least privilege</strong> as a habit rather than a slogan; why long-lived credentials in a repository are the most common cloud incident there is</li>
+            <li><strong>Managed databases</strong> — what the provider handles (backups, patching, failover) and what remains yours; connecting privately rather than over the open internet</li>
+            <li><strong>Environments</strong> — development, staging and production, and keeping them genuinely separate</li>
+            <li><strong>Configuration and secrets</strong> — environment variables, a secrets manager, and rotating a credential you've leaked</li>
+            <li><strong>Cost</strong> — how you're actually billed; the resources that quietly cost money while you sleep; setting a budget alert on day one; and reading a bill to find the line that surprises you</li>
+            <li><strong>The shared responsibility model</strong> — where the provider's security ends and yours begins</li>
+            <li>Console versus command line versus infrastructure as code — a first look at describing infrastructure in files, and why clicking through a console doesn't survive contact with a team</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>An account toured live with a budget alert set before anything is created → the session 7 API deployed to a managed platform, with a managed database beside it and a private connection between them → a secret moved out of the code and into a secrets manager → an over-permissive access policy written, then narrowed to least privilege, with the resulting failure fixed properly rather than by widening it again → a domain pointed at the service with a certificate issued → the same infrastructure then described in a file, showing what "click-ops" doesn't give you.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants deploy their own API and database to the cloud with a budget alert configured, all secrets outside the repository, and access scoped narrowly.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Get your full application running in the cloud — API, database and front end — reachable at a real URL. Audit it: is anything public that shouldn't be, is any credential in the repository's history, and what will this cost per month? Write down the answers.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A real application running in the cloud that you deployed yourself; a working grasp of compute, storage, networking, identity and managed services; secrets handled properly; and enough cost awareness not to be surprised by a bill.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 10 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">10</div>
+        <div class="session-head">
+          <span class="session-tag">Stage 6 · Operations</span>
+          <h3 class="session-title">DevOps Fundamentals</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What DevOps means beyond the job title</strong> — shortening the distance between writing a change and it being live, safely and repeatably</li>
+            <li><strong>Git for more than one person</strong> — the model underneath the commands: commits, branches, merges, and what a conflict actually is</li>
+            <li>Branching that scales past yourself: short-lived branches, why long-running ones hurt, and rebasing versus merging stated plainly</li>
+            <li><strong>The pull request</strong> — proposing a change, requesting review, and giving review that helps. Commit messages someone can read in six months</li>
+            <li>Undoing things without panic: reverting, resetting, recovering a commit you thought you'd lost, and the difference between changing history and adding to it</li>
+            <li><strong>Continuous integration</strong> — running your tests on every push, on a machine that isn't yours. Why "it works on my machine" stops being an argument</li>
+            <li>Building a pipeline: triggers, jobs and steps; caching to keep it fast; and a failure that blocks a merge</li>
+            <li><strong>What belongs in CI</strong> — tests, linting, type checking, a security scan of dependencies, and a build that proves the thing actually assembles</li>
+            <li><strong>Containers</strong> — the problem they solve, and the difference between a container and a virtual machine</li>
+            <li>Writing an image definition: base images, layers and caching, keeping images small, and not running as root</li>
+            <li>Running a multi-service stack locally — API, database and cache together — so a new developer is productive in one command</li>
+            <li><strong>Continuous delivery</strong> — from a passing pipeline to a running deployment; build once and promote the same artifact through environments</li>
+            <li><strong>Deployment strategies</strong> — rolling, blue-green and canary in plain language, health checks that gate a release, and <strong>a rollback you've actually practised</strong></li>
+            <li>Database changes and deployment together: why the migration and the code that needs it can't ship carelessly, and the expand-then-contract pattern</li>
+            <li><strong>Observability</strong> — the difference between logs, metrics and traces, and what each answers. Structured logging you can search; the handful of metrics worth watching; and alerts that mean something rather than alerts everyone ignores</li>
+            <li><strong>When it breaks</strong> — a calm first ten minutes: is it up, what changed, what do the logs say. Rolling back first and diagnosing after. Writing a blameless post-mortem, and fixing the cause rather than the symptom</li>
+            <li><strong>Where this goes next</strong> — infrastructure as code, orchestration, and the practices you'll meet on a real team, so the vocabulary isn't new when you get there</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live build</span>
+          <p>A real merge conflict created and resolved, then a commit "lost" and recovered → a pull request opened and reviewed live → a CI pipeline built from scratch: tests, linting, type checking and a dependency scan, with a deliberately failing test blocking the merge → the application containerised and the whole stack brought up locally in one command → deployment wired to the pipeline, then <strong>a bad change shipped on purpose, caught by a health check, and rolled back</strong> → structured logging and a metric added, and the resulting alert traced back to its cause.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants add a CI pipeline to their own repository that runs their tests, containerise their application, and practise a rollback until it's boring.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Finish the pipeline end to end: every push runs your tests, and a merge to the main branch deploys automatically. Containerise the whole stack so someone else can run it in one command. Add logging and one metric, then deliberately break production and practise finding it, rolling back, and writing up what happened.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A Git workflow that works on a team; a pipeline that tests and deploys your work automatically; a containerised stack that runs anywhere; a rollback you've rehearsed rather than read about; and the ability to answer "what's wrong with it?" from evidence.</p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ===== OUTCOMES ===== -->
+<section id="outcomes" class="band">
+  <div class="container" data-anim>
+    <div class="section-eyebrow">What you leave with</div>
+    <h2>Two things, and neither of them is a certificate</h2>
+    <p class="band-lead">
+      Everything you build during the course is one real application, built in the order a real system gets
+      built. By the last session it's running on the internet, and the repository behind it is one you can
+      open in front of an interviewer and talk through line by line — because you wrote all of it.
+    </p>
+    <div class="out-grid">
+      <div class="out-card">
+        <span class="num">Deliverable 01</span>
+        <h4>A deployed full-stack application</h4>
+        <p>Not a tutorial clone. A small application you designed, built and shipped, with every layer in place:</p>
+        <ul>
+          <li><strong>A data model</strong> in a real database, with keys, constraints and migrations</li>
+          <li><strong>An API</strong> with validation, authentication, error handling and tests</li>
+          <li><strong>A front end</strong> that consumes it, with loading and error states handled</li>
+          <li><strong>A test suite</strong> that runs on every push and can block a bad merge</li>
+          <li><strong>A pipeline</strong> that builds, tests and deploys without you touching a server</li>
+          <li><strong>Running in the cloud</strong> at a real address, with secrets kept out of the code</li>
+          <li><strong>Logs and a metric</strong>, so you can answer "what's it doing right now?"</li>
+        </ul>
+      </div>
+      <div class="out-card">
+        <span class="num">Deliverable 02</span>
+        <h4>A repository that reads as professional</h4>
+        <p>The thing that actually gets a junior developer hired is evidence of how they work, not what they know:</p>
+        <ul>
+          <li><strong>A README</strong> that gets a stranger running the project</li>
+          <li><strong>Setup that works</strong> on a machine that isn't yours — one command</li>
+          <li><strong>Commit history</strong> that reads as a series of deliberate changes</li>
+          <li><strong>Pull requests</strong> with descriptions and review comments on them</li>
+          <li><strong>Tests and a passing pipeline</strong> visible from the front page</li>
+          <li><strong>Configuration and secrets</strong> handled the way a workplace expects</li>
+          <li><strong>Decisions written down</strong> — why this database, why this structure</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDIENCE ===== -->
+<section id="audience">
+  <div class="container">
+    <div class="section-eyebrow">Fit</div>
+    <h2 class="section-title">Who this course is for</h2>
+    <p class="section-lead">
+      It's built for people at the start of a development career who want to be genuinely employable rather
+      than merely familiar with a language. It moves quickly, but it assumes nothing.
+    </p>
+    <div class="aud-grid">
+      <div class="aud-col" data-anim>
+        <h3>A strong fit if you're…</h3>
+        <ul>
+          <li>Changing career into software and want a complete, ordered path rather than a pile of tutorials</li>
+          <li>Self-taught and can write code, but have never connected a database, deployed anything, or written a test</li>
+          <li>A computer science student with the theory and none of the practice — you can explain a hash table but have never shipped</li>
+          <li>A bootcamp graduate who can build a front end but goes quiet when the conversation turns to schemas, pipelines or production</li>
+          <li>In a technical adjacent role — QA, support, data, IT — and moving toward development</li>
+          <li>A junior developer who was hired on potential and wants to close the gaps fast</li>
+          <li>Willing to do the homework — the course assumes you build between sessions</li>
+        </ul>
+      </div>
+      <div class="aud-col no" data-anim>
+        <h3>Probably not for you if…</h3>
+        <ul>
+          <li>You're an experienced developer wanting a deep dive into one topic — this is breadth with enough depth to work, by design</li>
+          <li>You want a specific framework in exhaustive detail rather than the fundamentals underneath it</li>
+          <li>You're looking for an overview to inform a decision rather than to build things yourself</li>
+          <li>You can't commit time between sessions; the labs and homework are where most of the learning lands</li>
+          <li>You want a certificate rather than a working application and a repository</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STACK ===== -->
+<section id="stack" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">The tools</div>
+    <h2 class="section-title">What you'll be working with</h2>
+    <p class="section-lead">
+      Mainstream, widely-used tools chosen because they're what teams actually hire for — and because the
+      concepts behind them transfer to whatever your first employer happens to use. Every one is introduced
+      in the session where it's needed, and used on the project you're building.
+    </p>
+
+    <div class="plugins-table">
+      <div class="plugin-row plugin-header">
+        <div>Tool</div>
+        <div>What you'll use it for</div>
+        <div>Session</div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Python</div>
+        <div class="plugin-purpose">Your first language, taken from syntax through to generators, decorators, type hints and async. Chosen because it's readable enough to learn on and serious enough to be paid for.</div>
+        <div class="plugin-session"><span class="session-pill">Sessions 1–4</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">pytest</div>
+        <div class="plugin-purpose">Testing from session three onwards, not bolted on at the end. Fixtures, assertions, and testing that the failure cases fail properly.</div>
+        <div class="plugin-session"><span class="session-pill">Sessions 3–4</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">PostgreSQL &amp; SQL</div>
+        <div class="plugin-purpose">Relational modeling, joins, aggregation, indexes, query plans and transactions — SQL you can write without a reference open.</div>
+        <div class="plugin-session"><span class="session-pill">Session 5</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">SQLAlchemy &amp; Redis</div>
+        <div class="plugin-purpose">Mapping objects to tables, migrations as version-controlled code, spotting an N+1 — and putting a cache in front of a slow read.</div>
+        <div class="plugin-session"><span class="session-pill">Session 6</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Node.js, TypeScript &amp; Express</div>
+        <div class="plugin-purpose">A second language and a real REST API: routing, validation, authentication, error handling and integration tests, with types over the top.</div>
+        <div class="plugin-session"><span class="session-pill">Session 7</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">React &amp; Vite</div>
+        <div class="plugin-purpose">Components, state and hooks; fetching from your own API with loading and error states; forms, routing, and a production build.</div>
+        <div class="plugin-session"><span class="session-pill">Session 8</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">A major cloud provider</div>
+        <div class="plugin-purpose">Compute, object storage, networking, identity and access, and a managed database — with a budget alert and secrets kept out of the repository.</div>
+        <div class="plugin-session"><span class="session-pill">Session 9</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Git, GitHub Actions &amp; Docker</div>
+        <div class="plugin-purpose">A branching and pull-request workflow that works on a team, a pipeline that tests and deploys every change, and a containerised stack that runs anywhere.</div>
+        <div class="plugin-session"><span class="session-pill">Session 10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREREQUISITES ===== -->
+<section id="prereq">
+  <div class="container">
+    <div class="section-eyebrow">Before you start</div>
+    <h2 class="section-title">What you need to bring</h2>
+    <p class="section-lead">
+      Deliberately very little. <strong>No prior programming experience is assumed</strong> — session one starts
+      with an empty machine and a blank file.
+    </p>
+    <div class="prereq-grid">
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A laptop you control</strong><br>macOS, Windows or Linux, with permission to install software on it</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Basic computer literacy</strong><br>Files, folders, installing an application — that's the bar</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Reading English</strong><br>Documentation and error messages are in English, wherever the course is taught</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Time between sessions</strong><br>The homework is where it consolidates; the course is built assuming you do it</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A free GitHub account</strong><br>Used from session one for version control, and later for reviews and pipelines</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A cloud account</strong><br>Set up in session nine; the free tier covers the course, and you'll set a budget alert first</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>An idea, loosely</strong><br>Optional. If you have something you'd like to build, you can use it as your project</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Comfort being stuck</strong><br>Not a joke. Debugging is most of the job, and this course teaches it deliberately</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+            <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">RavTech</span>
+          <span class="brand-tag">Software Development Services</span>
+        </span>
+      </a>
+      <p>End-to-end software development services — project delivery, R&amp;D extension, staff augmentation, expert consulting and technical training. Helping businesses of every size build what they set out to build.</p>
+    </div>
+    <div class="footer-links">
+      <h4>RavTech</h4>
+      <ul>
+        <li><a href="https://www.ravtech.co.il" target="_blank" rel="noopener">Home</a></li>
+        <li><a href="https://www.ravtech.co.il/Services" target="_blank" rel="noopener">Services</a></li>
+        <li><a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>This course</h4>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#path">The path</a></li>
+        <li><a href="#sessions">Curriculum</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#audience">Who it's for</a></li>
+        <li><a href="#prereq">Prerequisites</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    RavTech · 2026
+  </div>
+</footer>
+
+<script>
+  // Smooth-scroll for in-page nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Expand all / collapse all on Cmd/Ctrl+E
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+      e.preventDefault();
+      const sessions = document.querySelectorAll('details.session');
+      const allOpen = Array.from(sessions).every(s => s.open);
+      sessions.forEach(s => s.open = !allOpen);
+    }
+  });
+
+  // Expand every session for printing, restore afterwards.
+  // A closed <details> is not rendered at all, so CSS alone cannot force it open.
+  let printRestore = [];
+  const expandForPrint = () => {
+    printRestore = [...document.querySelectorAll('details.session')].map(d => {
+      const was = d.open; d.open = true; return [d, was];
+    });
+    document.querySelectorAll('[data-anim]').forEach(el => el.classList.add('in'));
+  };
+  const restoreAfterPrint = () => { printRestore.forEach(([d, was]) => d.open = was); printRestore = []; };
+  window.addEventListener('beforeprint', expandForPrint);
+  window.addEventListener('afterprint', restoreAfterPrint);
+  if (window.matchMedia) {
+    const mq = window.matchMedia('print');
+    const onChange = (e) => e.matches ? expandForPrint() : restoreAfterPrint();
+    mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener(onChange);
+  }
+
+  // Scroll reveal
+  const animated = document.querySelectorAll('[data-anim]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    animated.forEach(el => io.observe(el));
+  } else {
+    animated.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
