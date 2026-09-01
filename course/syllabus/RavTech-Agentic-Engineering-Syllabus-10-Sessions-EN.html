@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Engineering with Claude Code — 10-Session Course | RavTech</title>
+<meta name="description" content="A 10-session, hands-on course that takes working developers from AI autocomplete to autonomous agent teams, built entirely on Claude Code.">
+<link rel="icon" href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/render/image/public/base44-prod/public/69033bb7c3427caaeea09a3b/f22fc851f_favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rt-navy:        #0a1f3d;
+    --rt-navy-deep:   #061530;
+    --rt-blue:        #1e4d8b;
+    --rt-cyan:        #00c8ff;
+    --rt-cyan-soft:   #4dd9ff;
+    --rt-accent:      #ff7a00;
+    --rt-bg:          #f6f9fc;
+    --rt-surface:     #ffffff;
+    --rt-surface-2:   #eef3f9;
+    --rt-text:        #0b1a33;
+    --rt-text-soft:   #4a5870;
+    --rt-text-muted:  #7c8aa3;
+    --rt-border:      #dde6f0;
+    --rt-shadow-sm:   0 1px 3px rgba(10,31,61,0.08), 0 1px 2px rgba(10,31,61,0.04);
+    --rt-shadow-md:   0 4px 16px rgba(10,31,61,0.10), 0 2px 6px rgba(10,31,61,0.06);
+    --rt-shadow-lg:   0 12px 40px rgba(10,31,61,0.16), 0 4px 12px rgba(10,31,61,0.08);
+    --rt-radius:      14px;
+    --rt-radius-sm:   8px;
+    --rt-grad:        linear-gradient(135deg, var(--rt-navy) 0%, var(--rt-blue) 60%, var(--rt-cyan) 100%);
+    --rt-grad-soft:   linear-gradient(135deg, #0a1f3d 0%, #1e4d8b 100%);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Rubik', 'Heebo', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--rt-text);
+    background: var(--rt-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  code, pre, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+  code { background: var(--rt-surface-2); color: var(--rt-navy); padding: 2px 6px; border-radius: 4px; font-size: 0.86em; font-weight: 500; }
+
+  /* ===== Top Bar ===== */
+  .topbar {
+    background: var(--rt-grad-soft);
+    color: #fff;
+    padding: 14px 0;
+    box-shadow: var(--rt-shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+  .brand-mark {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--rt-cyan) 0%, #4dd9ff 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 24px rgba(0, 200, 255, 0.5);
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
+  .brand-tag { font-size: 11px; color: var(--rt-cyan-soft); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .topbar-links { display: flex; gap: 22px; font-size: 14px; align-items: center; }
+  .topbar-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .topbar-links a:hover { color: var(--rt-cyan-soft); }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--rt-grad);
+    color: #fff;
+    padding: 80px 32px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(0,200,255,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(30,77,139,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(0,200,255,0.18);
+    border: 1px solid rgba(0,200,255,0.3);
+    color: var(--rt-cyan-soft);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 54px;
+    line-height: 1.12;
+    font-weight: 800;
+    margin: 0 0 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 .h1-sub { display: inline-block; margin-top: 6px; font-size: 0.6em; font-weight: 600; color: rgba(255,255,255,0.88); letter-spacing: 0; }
+  .hero h1 .accent { background: linear-gradient(120deg, var(--rt-cyan) 0%, #ffffff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub {
+    font-size: 21px;
+    color: rgba(255,255,255,0.92);
+    max-width: 840px;
+    margin: 0 0 36px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; }
+  .meta-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--rt-radius);
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+  }
+  .meta-card .label { font-size: 12px; color: var(--rt-cyan-soft); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .meta-card .value { font-size: 19px; font-weight: 700; line-height: 1.3; }
+
+  /* ===== Container / Section ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 70px 0; }
+  section.alt { background: var(--rt-surface-2); }
+  .section-eyebrow { font-size: 13px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-size: 38px; font-weight: 800; color: var(--rt-navy); margin: 0 0 16px; line-height: 1.2; letter-spacing: -0.5px; }
+  .section-lead { font-size: 18px; color: var(--rt-text-soft); max-width: 800px; margin: 0 0 44px; line-height: 1.7; }
+  .section-lead strong { color: var(--rt-navy); }
+
+  /* ===== Statement bands (dark) ===== */
+  .band { background: var(--rt-navy); color: #fff; padding: 76px 0; position: relative; overflow: hidden; }
+  .band::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 85% 15%, rgba(0,200,255,0.14) 0%, transparent 55%);
+  }
+  .band .container { position: relative; z-index: 1; }
+  .band .section-eyebrow { color: var(--rt-cyan); }
+  .band h2 { font-size: 36px; font-weight: 800; margin: 0 0 18px; letter-spacing: -0.5px; line-height: 1.2; }
+  .band p.band-lead { font-size: 18px; color: rgba(255,255,255,0.82); max-width: 800px; margin: 0 0 34px; line-height: 1.7; }
+  .band p.band-lead strong { color: #fff; }
+  .band code { background: rgba(255,255,255,0.12); color: var(--rt-cyan-soft); }
+
+  .shift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .shift-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--rt-radius);
+    padding: 22px;
+  }
+  .shift-card h4 { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: #fff; }
+  .shift-card p { margin: 0; font-size: 14.5px; color: rgba(255,255,255,0.75); line-height: 1.65; }
+  .shift-card .then { display: block; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--rt-cyan); font-weight: 700; margin-bottom: 6px; }
+
+  /* ===== Levels grid ===== */
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 32px; }
+  .level-card {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .level-card:hover { transform: translateY(-3px); box-shadow: var(--rt-shadow-md); border-color: var(--rt-cyan); }
+  .level-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--rt-grad); }
+  .level-num { font-size: 12px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 1.5px; text-transform: uppercase; }
+  .level-title { font-size: 18px; font-weight: 700; color: var(--rt-navy); margin: 6px 0 8px; }
+  .level-desc { font-size: 14px; color: var(--rt-text-soft); line-height: 1.6; margin: 0 0 16px; }
+  .level-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .level-tier { padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; }
+  .level-sess { font-size: 10px; font-weight: 700; color: var(--rt-blue); background: rgba(0,200,255,0.14); border-radius: 10px; padding: 3px 8px; white-space: nowrap; }
+  .tier-foundation { background: #e8f0fe; color: #1e4d8b; }
+  .tier-core { background: #e0f7fa; color: #006978; }
+  .tier-advanced { background: #fff3e0; color: #c25e00; }
+  .tier-frontier { background: linear-gradient(135deg, #fde2f3, #e3d7ff); color: #7c3aed; }
+
+  /* ===== Sessions ===== */
+  .sessions-intro { background: linear-gradient(135deg, var(--rt-surface) 0%, var(--rt-surface-2) 100%); border-radius: var(--rt-radius); padding: 24px 28px; border-left: 4px solid var(--rt-cyan); margin-bottom: 36px; }
+  .sessions-intro p { margin: 0 0 14px; color: var(--rt-text-soft); font-size: 15.5px; }
+  .sessions-intro p:last-child { margin-bottom: 0; }
+  .sessions-intro strong { color: var(--rt-navy); }
+
+  .session {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    margin-bottom: 16px;
+    box-shadow: var(--rt-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .session:hover, .session[open] { box-shadow: var(--rt-shadow-md); }
+  .session summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--rt-surface);
+    transition: background 0.2s;
+  }
+  .session summary::-webkit-details-marker { display: none; }
+  .session summary::marker { content: ''; }
+  .session summary:hover { background: var(--rt-surface-2); }
+  .session[open] summary { background: var(--rt-surface-2); border-bottom: 1px solid var(--rt-border); }
+  .session-num {
+    flex-shrink: 0;
+    width: 56px; height: 56px;
+    border-radius: 12px;
+    background: var(--rt-grad);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    box-shadow: 0 4px 12px rgba(10,31,61,0.2);
+  }
+  .session-head { flex: 1; min-width: 0; }
+  .session-tag { font-size: 12px; font-weight: 700; color: var(--rt-cyan); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 4px; display: block; }
+  .session-title { font-size: 21px; font-weight: 700; color: var(--rt-navy); margin: 0; line-height: 1.3; }
+  .session-toggle {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--rt-surface-2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--rt-navy);
+    transition: transform 0.3s, background 0.2s;
+  }
+  .session[open] .session-toggle { transform: rotate(180deg); background: var(--rt-cyan); color: #fff; }
+
+  .session-body { padding: 28px; }
+  .session-block { margin-bottom: 26px; }
+  .session-block:last-child { margin-bottom: 0; }
+  .block-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700;
+    color: var(--rt-navy);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: var(--rt-surface-2);
+    border-radius: 6px;
+    border-left: 3px solid var(--rt-cyan);
+    text-transform: uppercase;
+  }
+  .block-label.label-demo { border-left-color: var(--rt-accent); }
+  .block-label.label-practice { border-left-color: #10b981; }
+  .block-label.label-hw { border-left-color: #8b5cf6; }
+  .block-label.label-outcomes { border-left-color: var(--rt-blue); }
+  .session-block ul { margin: 8px 0; padding-left: 24px; }
+  .session-block li { margin-bottom: 6px; color: var(--rt-text); line-height: 1.7; }
+  .session-block li strong { color: var(--rt-navy); }
+  .session-block p { margin: 8px 0; color: var(--rt-text); line-height: 1.7; }
+
+  /* ===== Outcome cards ===== */
+  .out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 8px; }
+  .out-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: var(--rt-radius);
+    padding: 24px;
+  }
+  .out-card .num { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rt-cyan); }
+  .out-card h4 { margin: 8px 0 10px; font-size: 19px; font-weight: 700; color: #fff; }
+  .out-card p { margin: 0 0 12px; font-size: 14.5px; color: rgba(255,255,255,0.78); line-height: 1.65; }
+  .out-card ul { margin: 0; padding-left: 20px; }
+  .out-card li { font-size: 14px; color: rgba(255,255,255,0.78); margin-bottom: 5px; line-height: 1.6; }
+  .out-card li strong { color: #fff; }
+
+  /* ===== Audience two-column ===== */
+  .aud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .aud-col {
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius);
+    padding: 26px 28px;
+  }
+  .aud-col.no { background: #fdfbfa; border-color: #f0dcd6; }
+  .aud-col h3 { margin: 0 0 16px; font-size: 19px; font-weight: 700; color: var(--rt-navy); display: flex; align-items: center; gap: 10px; }
+  .aud-col ul { list-style: none; margin: 0; padding: 0; }
+  .aud-col li { position: relative; padding-left: 26px; margin-bottom: 11px; font-size: 15px; line-height: 1.6; color: var(--rt-text); }
+  .aud-col li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #10b981; font-weight: 800; }
+  .aud-col.no li::before { content: '—'; color: #dc4b3e; }
+
+  /* ===== Toolkit table ===== */
+  .plugins-table { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+  .plugin-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 110px;
+    gap: 20px;
+    background: var(--rt-surface);
+    border: 1px solid var(--rt-border);
+    border-radius: var(--rt-radius-sm);
+    padding: 16px 20px;
+    align-items: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .plugin-row:hover { border-color: var(--rt-cyan); box-shadow: var(--rt-shadow-sm); }
+  .plugin-header { background: var(--rt-navy); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 10px 20px; }
+  .plugin-header:hover { border-color: var(--rt-border); box-shadow: none; }
+  .plugin-name { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--rt-navy); font-size: 14.5px; }
+  .plugin-purpose { font-size: 14px; color: var(--rt-text); line-height: 1.6; }
+  .plugin-session { text-align: center; }
+  .session-pill { display: inline-block; padding: 4px 12px; background: linear-gradient(135deg, var(--rt-blue), var(--rt-cyan)); color: #fff; border-radius: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+
+  /* ===== Prerequisites ===== */
+  .prereq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .prereq-item { background: var(--rt-surface); border: 1px solid var(--rt-border); border-radius: var(--rt-radius-sm); padding: 18px; display: flex; align-items: flex-start; gap: 12px; }
+  .prereq-icon { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--rt-cyan), var(--rt-cyan-soft)); display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; font-size: 18px; }
+  .prereq-text { font-size: 14px; color: var(--rt-text); line-height: 1.55; }
+
+  /* ===== Footer ===== */
+  footer { background: var(--rt-navy-deep); color: rgba(255,255,255,0.85); padding: 50px 32px 30px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 32px; }
+  .footer-brand { max-width: 380px; }
+  .footer-brand .brand { margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255,255,255,0.7); font-size: 14px; line-height: 1.7; margin: 0; }
+  .footer-links h4 { color: #fff; font-size: 14px; font-weight: 700; margin: 0 0 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .footer-links ul { list-style: none; padding: 0; margin: 0; }
+  .footer-links li { margin-bottom: 8px; }
+  .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--rt-cyan-soft); }
+  .footer-bottom { max-width: 1100px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.6); text-align: center; }
+
+  /* ===== Scroll reveal ===== */
+  [data-anim] { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+  [data-anim].in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [data-anim] { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Print ===== */
+  @media print {
+    .topbar, footer, .session-toggle, .topbar-links { display: none; }
+    body { background: #fff; font-size: 12pt; }
+    .hero, .band { background: #fff !important; color: #000; padding: 24px 20px; }
+    .hero h1, .band h2 { font-size: 24pt; color: #0a1f3d; }
+    .hero h1 .h1-sub { display: inline-block; margin-top: 6px; font-size: 0.6em; font-weight: 600; color: rgba(255,255,255,0.88); letter-spacing: 0; }
+  .hero h1 .accent { color: #1e4d8b; -webkit-text-fill-color: #1e4d8b; }
+    .hero-sub, .band p.band-lead { color: #333; }
+    .meta-card, .shift-card, .out-card { border: 1px solid #ccc; color: #000; }
+    .meta-card .value, .shift-card h4, .out-card h4 { color: #0a1f3d; }
+    .shift-card p, .out-card p, .out-card li { color: #333; }
+    section { padding: 24px 0; page-break-inside: avoid; }
+    .session { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    details summary + * { display: block !important; }
+    .session-body { display: block !important; padding: 16px; }
+    [data-anim] { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 720px) {
+    .topbar-links { display: none; }
+    .hero { padding: 60px 24px 70px; }
+    .hero h1 { font-size: 34px; }
+    .hero-sub { font-size: 17px; }
+    .section-title, .band h2 { font-size: 28px; }
+    .container { padding: 0 20px; }
+    section, .band { padding: 50px 0; }
+    .session summary { padding: 18px; gap: 14px; }
+    .session-num { width: 44px; height: 44px; font-size: 18px; }
+    .session-title { font-size: 17px; }
+    .session-body { padding: 20px; }
+    .plugin-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+    .plugin-header { display: none; }
+    .plugin-name::before { content: 'Tool: '; color: var(--rt-text-muted); font-family: 'Rubik', sans-serif; font-weight: 600; }
+    .plugin-purpose::before { content: 'Why: '; color: var(--rt-text-muted); font-weight: 600; }
+    .plugin-session { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+          <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">RavTech</span>
+        <span class="brand-tag">Software Development Services</span>
+      </span>
+    </a>
+    <nav class="topbar-links">
+      <a href="#overview">Overview</a>
+      <a href="#levels">The 8 Levels</a>
+      <a href="#sessions">Curriculum</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#audience">Who it's for</a>
+      <a href="#prereq">Prerequisites</a>
+      <a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Professional Training Program · 2026</span>
+    <h1>Agentic Engineering with <span class="accent">Claude Code</span><br><span class="h1-sub">A hands-on course for working developers</span></h1>
+    <p class="hero-sub">
+      Ten sessions that take a team from AI autocomplete to autonomous agent teams. You'll learn the eight maturity
+      levels of agentic engineering one at a time — context engineering, spec-driven development with
+      <strong>Spec Kit</strong> and <strong>BMAD-METHOD</strong>, MCP, skills and plugins, harness engineering and
+      governance, background agents, loop engineering, <strong>dynamic workflows</strong>, and agent teams — and apply
+      every one of them to real code in your own repository.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-card"><span class="label">Structure</span><span class="value">10 sessions</span></div>
+      <div class="meta-card"><span class="label">Framework</span><span class="value">8 capability levels</span></div>
+      <div class="meta-card"><span class="label">Each session</span><span class="value">Theory · Live demo · Lab</span></div>
+      <div class="meta-card"><span class="label">Audience</span><span class="value">Developers, 2+ years</span></div>
+      <div class="meta-card"><span class="label">Delivery</span><span class="value">English or Hebrew</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BAND: THE SHIFT ===== -->
+<section class="band">
+  <div class="container" data-anim>
+    <div class="section-eyebrow">Why now</div>
+    <h2>It isn't autocomplete anymore</h2>
+    <p class="band-lead">
+      The gap between teams isn't which model they use — it's how much of the engineering loop they've handed over.
+      Most developers are still typing prompts into a chat box one at a time. A small number have agents that plan,
+      run the test suite, open the pull request, and stop only when a condition they wrote is provably met.
+      <strong>That gap is a set of learnable skills</strong>, and it's what this course teaches.
+    </p>
+    <div class="shift-grid">
+      <div class="shift-card">
+        <span class="then">Where most teams are</span>
+        <h4>Prompt, paste, repeat</h4>
+        <p>The agent forgets the codebase every session, so the same context gets re-explained, the same mistakes get re-made, and nothing compounds.</p>
+      </div>
+      <div class="shift-card">
+        <span class="then">What changes first</span>
+        <h4>Context becomes an artifact</h4>
+        <p>Rules, memory and a project constitution live in the repo. The agent starts every session already knowing your conventions — and every lesson learned gets written down once.</p>
+      </div>
+      <div class="shift-card">
+        <span class="then">Where it ends up</span>
+        <h4>Work happens off the keyboard</h4>
+        <p>Specs drive implementation, a harness of tests and hooks bounds what the agent may do, and long-running goals, loops, workflows and agent teams ship work while you're doing something else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OVERVIEW ===== -->
+<section id="overview">
+  <div class="container">
+    <div class="section-eyebrow">Overview</div>
+    <h2 class="section-title">What is agentic engineering?</h2>
+    <p class="section-lead">
+      Agentic engineering is the practice of building software alongside AI agents that can plan, decide, act and
+      correct themselves — and, more importantly, of building the <strong>scaffolding that makes that safe and
+      repeatable</strong>: the context they read, the specs they follow, the tools they can reach, the constraints
+      they must satisfy, and the way several of them coordinate. The <strong>8-level maturity model</strong> is the
+      map. Teams start with a passive completion assistant and climb, level by level, to agent teams that deliver
+      whole features overnight. This course teaches each level in order, with live demonstrations on real code.
+    </p>
+
+    <div class="sessions-intro" data-anim>
+      <p>
+        <strong>Ten sessions.</strong> Each one covers a single level (or a single half of one), so the material
+        stays deep rather than broad. Nothing is a survey — every session ends with something working in your repo.
+      </p>
+      <p>
+        <strong>How a session is built.</strong> A <strong>theory block</strong> establishes the concepts, the
+        commands and the failure modes. A <strong>live demo</strong> follows, in which the instructor applies all of
+        it to a real production-shaped codebase — no slideware, no toy examples. Then a <strong>hands-on lab</strong>
+        where participants do the same on a project of their own.
+      </p>
+      <p>
+        <strong>Between sessions,</strong> participants get <strong>homework</strong> built on that session's
+        material — optional but strongly recommended, since the levels compound: session 7 assumes the harness you
+        built in session 6, which assumes the context layer from session 2.
+      </p>
+      <p>
+        <strong>The course runs on one continuous example.</strong> A single real codebase grows through all ten
+        sessions — gaining a context layer, then specs, then MCP connections, then skills and plugins, then hooks and
+        permissions, then background agents and workflows — so participants see the whole system assembled rather
+        than ten disconnected features.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 LEVELS ===== -->
+<section id="levels" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">The map</div>
+    <h2 class="section-title">Eight levels of agentic maturity</h2>
+    <p class="section-lead">
+      The levels group into four tiers — Foundation, Core Practice, Advanced and Frontier. The course moves through
+      all of them, with the pivotal transition being the one from <em>"AI that assists"</em> to <em>"AI that
+      delivers"</em>. Each card shows the session that covers it.
+    </p>
+
+    <div class="levels-grid">
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 1–2</div>
+        <div class="level-title">Tab Complete &amp; Agent IDE</div>
+        <p class="level-desc">Intelligent completion, in-editor chat, multi-file edits, Plan Mode. Useful — and the level at which most teams stall.</p>
+        <div class="level-foot"><span class="level-tier tier-foundation">Foundation</span><span class="level-sess">Session 1</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 3</div>
+        <div class="level-title">Context Engineering</div>
+        <p class="level-desc">"Every token has to fight for its place." <code>CLAUDE.md</code>, rules, the memory hierarchy, and active management of the context window.</p>
+        <div class="level-foot"><span class="level-tier tier-core">Core Practice</span><span class="level-sess">Session 2</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 4</div>
+        <div class="level-title">Compounding Engineering</div>
+        <p class="level-desc">The PLAN → DELEGATE → ASSESS → CODIFY loop. Every lesson becomes a rule, so the agent gets better at <em>your</em> codebase over time.</p>
+        <div class="level-foot"><span class="level-tier tier-core">Core Practice</span><span class="level-sess">Session 3</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 5</div>
+        <div class="level-title">MCP, Skills &amp; Plugins</div>
+        <p class="level-desc">From thinking to acting. Connect databases, issue trackers and browsers; then package your own expertise as skills, commands and plugins.</p>
+        <div class="level-foot"><span class="level-tier tier-core">Core Practice</span><span class="level-sess">Sessions 4–5</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 6</div>
+        <div class="level-title">Harness Engineering</div>
+        <p class="level-desc">Backpressure — tests, types, linters and hooks as constraints the agent must satisfy. The prerequisite for running anything autonomously.</p>
+        <div class="level-foot"><span class="level-tier tier-advanced">Advanced</span><span class="level-sess">Session 6</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 7</div>
+        <div class="level-title">Background Agents &amp; Orchestration</div>
+        <p class="level-desc">Work that happens while you don't watch: <code>/goal</code>, <code>/loop</code>, headless runs, CI integration, and JavaScript-orchestrated dynamic workflows.</p>
+        <div class="level-foot"><span class="level-tier tier-advanced">Advanced</span><span class="level-sess">Sessions 7–9</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Level 8</div>
+        <div class="level-title">Autonomous Agent Teams</div>
+        <p class="level-desc">Peer-to-peer coordination with no central dispatcher. A lead plus specialist teammates, sharing a filesystem and messaging each other.</p>
+        <div class="level-foot"><span class="level-tier tier-frontier">Frontier</span><span class="level-sess">Session 10</span></div>
+      </div>
+      <div class="level-card" data-anim>
+        <div class="level-num">Cross-cutting</div>
+        <div class="level-title">Spec-Driven Development</div>
+        <p class="level-desc">The spec is the artifact; the code is the build output. EARS requirements, a project constitution, and two frameworks: <strong>Spec Kit</strong> and <strong>BMAD-METHOD</strong>.</p>
+        <div class="level-foot"><span class="level-tier tier-frontier">Cross-cutting</span><span class="level-sess">Session 3</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SESSIONS ===== -->
+<section id="sessions">
+  <div class="container">
+    <div class="section-eyebrow">Ten sessions</div>
+    <h2 class="section-title">The full curriculum</h2>
+    <p class="section-lead">
+      Every session lists its theory block in full, the live demonstration that follows it, the hands-on lab,
+      the homework, and the concrete outcomes. Click any session to expand it — or press
+      <strong>Cmd/Ctrl + E</strong> to open them all.
+    </p>
+
+    <!-- SESSION 1 -->
+    <details class="session" open>
+      <summary>
+        <div class="session-num">1</div>
+        <div class="session-head">
+          <span class="session-tag">Foundation · Levels 1–2</span>
+          <h3 class="session-title">Tab Complete, Agent IDE &amp; Prompt Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What actually makes something an agent</strong> — the difference between a model that answers and a loop that observes, decides, acts and checks its own work</li>
+            <li>The paradigm shift: from "AI that assists" to "AI that delivers", and why the two demand completely different engineering practices</li>
+            <li><strong>The 8-level maturity model</strong> — the full map, the four tiers, and an honest read on where most teams sit today</li>
+            <li><strong>Level 1 — Tab Complete:</strong> inline completion in the editor. What it's genuinely good at, and the ceiling it hits</li>
+            <li><strong>Level 2 — Agent IDE:</strong> in-editor chat, multi-file edits, iterating against errors. Why this is where most adoption stalls</li>
+            <li>Claude Code as a CLI agent: architecture, design philosophy, and how it differs from an IDE assistant</li>
+            <li><strong>The agent loop</strong> — gather context, take action, verify, repeat; where each step can fail</li>
+            <li>Installation across platforms (macOS, Linux, Windows via WSL) and <code>claude doctor</code></li>
+            <li>IDE integration: VS Code, JetBrains, and working directly in the terminal</li>
+            <li>The slash commands you'll use daily: <code>/help</code>, <code>/init</code>, <code>/clear</code>, <code>/model</code>, <code>/resume</code>, <code>/config</code>, <code>/context</code></li>
+            <li>Configuration and where it lives: <code>settings.json</code>, project vs. user vs. managed scope</li>
+            <li><strong>Anatomy of a session</strong> — what a session actually holds, and what disappears when it ends</li>
+            <li><strong>Plan Mode</strong> — Shift+Tab, read-only exploration, reviewing a plan before a single file is touched, and when to insist on it</li>
+            <li><strong>Prompt engineering as the core skill</strong> — the anatomy of an effective prompt: role, context, task, constraints, output shape, examples</li>
+            <li>Vague vs. engineered: the same task written two ways, and why one of them costs three follow-up corrections</li>
+            <li><strong>Seven techniques</strong> that reliably improve results — specificity, worked examples, decomposition, explicit constraints, output contracts, self-checking, and iterative refinement</li>
+            <li>Prompting tips specific to Claude Code — file references, scoping to directories, asking for a plan first, requesting verification</li>
+            <li><strong>Anti-patterns</strong> — the polite-but-vague request, the wall-of-text prompt, over-constraining, and asking for ten things at once</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>Claude Code installed from scratch → <code>/init</code> run against an existing repository → an authentication module refactored using <strong>Plan Mode</strong>, reviewing and correcting the plan before any edit lands → the same task issued as a vague prompt and as an engineered one, with the two outputs compared side by side.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants install Claude Code on their own machine, run <code>/init</code> on a live project, inspect <code>/context</code>, and make a first real edit through Plan Mode — then rewrite one of their own weak prompts using the anatomy from the theory block.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Refactor a small module in real code using Plan Mode. Keep a log: what worked, where the agent lost the thread, and what you did to compensate. Rewrite three prompts you'd normally have fired off casually, and record the difference in output quality.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A clear mental model of the maturity ladder; Claude Code installed, configured and integrated with your editor; fluent use of Plan Mode; and prompts that get the right answer the first time rather than the third.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 2 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">2</div>
+        <div class="session-head">
+          <span class="session-tag">Core Practice · Level 3</span>
+          <h3 class="session-title">Context Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>The context ceiling</strong> — the single most common reason agents fail, worked through on a concrete example where the agent confidently edits the wrong file</li>
+            <li>The guiding principle: <em>every token has to fight for its place in the prompt</em></li>
+            <li><strong>Seeing your context</strong> — <code>/context</code>, reading the breakdown, and recognising when you're already in trouble</li>
+            <li>Where context actually lives: system prompt, project files, conversation history, tool results, and loaded skills</li>
+            <li>When each piece loads — at startup, on demand, or on a trigger — and why the difference matters for your token budget</li>
+            <li><strong><code>CLAUDE.md</code> — the project constitution:</strong> structure, ordering, what belongs in it and what absolutely doesn't</li>
+            <li><strong>Rules</strong> and scoping — always-on rules vs. path-scoped rules, and hierarchical <code>CLAUDE.md</code> files in subdirectories (frontend, backend, infra)</li>
+            <li><strong>The memory hierarchy</strong> — managed policy → project → user → auto-memory, and which one wins a conflict</li>
+            <li>Auto-memory: what gets remembered automatically, how to steer it, and how to correct it when it's wrong</li>
+            <li>How skills, MCP servers and subagents each consume context — and how to keep that cost bounded</li>
+            <li>Active conversation management: <code>/compact</code>, <code>/clear</code>, <code>/resume</code>, and knowing which one the situation calls for</li>
+            <li><strong>Anti-patterns</strong> — the bloated <code>CLAUDE.md</code>, contradictory rules, rules so generic they carry no information, and how to test whether a rule is actually working</li>
+            <li>What to add and what to cut: a practical rubric for deciding whether a line earns its tokens</li>
+            <li><strong>Graphify</strong> — a knowledge graph of your codebase as a persistent memory layer. Navigating by "god nodes" and communities instead of grep, and where that pays off on a large repository</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A context-ceiling failure reproduced deliberately on a real repository → <code>CLAUDE.md</code> built from nothing, rule by rule, with the before/after effect of a single rule shown live (<em>"never import the deprecated logger"</em>) → path-scoped rules added for one subdirectory → <strong>Graphify installed and a knowledge graph generated for a real project</strong>, then queried structurally → context reclaimed with <code>/compact</code> and the session resumed cleanly.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant builds a <code>CLAUDE.md</code> for their own project from its existing code and conventions, then reviews it in groups of three: what's load-bearing, what's noise, what's missing.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Work with Claude Code on your real project for a few days, then improve the <code>CLAUDE.md</code> based on what actually went wrong. Add at least three rules that each trace back to a specific mistake the agent made. Run <code>graphify install</code>, generate a graph for your repo, and document three context failures alongside how the graph helped resolve them.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>The ability to design context deliberately rather than hoping; a working memory hierarchy; a real instinct for what's worth the tokens; and a persistent structural memory layer over your codebase.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 3 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">3</div>
+        <div class="session-head">
+          <span class="session-tag">Core Practice · Level 4 + Spec-Driven Development</span>
+          <h3 class="session-title">Spec-Driven Development &amp; Compounding Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Vibe coding and why it breaks at scale</strong> — it works beautifully for a prototype and fails predictably on a system with real constraints</li>
+            <li>The core inversion of SDD: <strong>the spec is the artifact, the code is the build output</strong></li>
+            <li><strong>EARS notation</strong> — the requirement patterns that make an intention unambiguous to a machine as well as to a reviewer</li>
+            <li>The <strong>project constitution</strong>: mission, tech stack, non-negotiables, roadmap — and how it differs from <code>CLAUDE.md</code></li>
+            <li>The SDD tool landscape, and the honest trade-offs between the document-first and team-of-agents approaches</li>
+            <li><strong>GitHub Spec Kit</strong> — the document-first approach:
+              <ul>
+                <li>Setup with <code>specify init</code>, and what it scaffolds into the repo</li>
+                <li>The core workflow: <strong>Specify → Plan → Tasks → Implement</strong></li>
+                <li>The enhancement skills around it — research notes, data models, API contracts</li>
+                <li>Native integration with Claude Code</li>
+              </ul>
+            </li>
+            <li><strong>BMAD-METHOD</strong> — a team of specialist agents living inside your repository:
+              <ul>
+                <li>Why it differs from plain spec-driven work: personas with distinct responsibilities, not one assistant wearing hats</li>
+                <li>Installation and the module map — the core BMM module plus the optional Test Architect module</li>
+                <li><strong>The BMM cast:</strong> Business Analyst, Product Manager, UX Designer, System Architect, and Senior Software Engineer</li>
+                <li>The end-to-end pipeline and its <strong>four phases: Analysis → Planning → Solutioning → Implementation</strong></li>
+                <li>Scale-adaptive tracks — the process shrinks for a small change and expands for a large one</li>
+                <li><strong>Analysis:</strong> exploring the problem before committing to a solution; the project brief as its output</li>
+                <li><strong>Planning:</strong> the PRD workflow, and sharding a large document so it stays usable in context</li>
+                <li><strong>Solutioning:</strong> architecture, epics and stories; deciding <em>how</em> only after <em>what</em> is settled</li>
+                <li><strong>Implementation:</strong> sprint planning, the per-story build loop, spec file anatomy, and the quality gate at the end of each story</li>
+                <li><strong>Unattended build loops</strong> — running the story loop without a human between each step, and the conditions that make that safe</li>
+              </ul>
+            </li>
+            <li><strong>The Test Architect</strong> — acceptance-test-driven development inside the pipeline: red, green, refactor; the quality-gate verdicts; and where testing plugs into each of the four phases</li>
+            <li><strong>Spec Kit vs. BMAD</strong> — a decision framework rather than a winner</li>
+            <li><strong>Level 4 — Compounding Engineering:</strong> the <strong>PLAN → DELEGATE → ASSESS → CODIFY</strong> loop</li>
+            <li><strong>CODIFY is the step everyone skips</strong>, and the only one that makes the loop compound: every lesson becomes a durable rule instead of a memory</li>
+            <li>Subagents for parallel work — research, search and verification delegated while the main thread keeps moving</li>
+            <li>Sharing the rule library across a team: version control, reviewing rules like code, and treating the context layer as a compounding asset</li>
+            <li>Retrospectives that produce rules, and how BMAD makes the compounding loop a first-class part of the process</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A real feature specified in EARS with <strong>Spec Kit</strong>, taken through Specify → Plan → Tasks → Implement → the same feature run through a full <strong>BMAD</strong> pipeline: Analyst brief, PM requirements, Architect design, then the build loop with its quality gate → the two artifacts compared honestly, including where each one got in the way → a complete PLAN → DELEGATE → ASSESS → CODIFY cycle with parallel subagents, ending with two real lessons codified as rules.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant picks a real feature from their backlog and does both: a short EARS spec in the Spec Kit style, and a BMAD Analysis pass on the same feature. Paired peer review of the two outputs.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Run a full BMAD cycle — Analysis through Implementation — on a real feature. Document where the specialist personas helped and where they added friction, and compare the result to the Spec Kit approach. Separately, identify three recurring agent mistakes from your week's work and codify each as a rule; check afterwards whether the rules actually held.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Working command of both major SDD frameworks and the judgement to pick between them; specs an agent can implement without guessing; and a codification discipline that makes every session cheaper than the last.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 4 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">4</div>
+        <div class="session-head">
+          <span class="session-tag">Core Practice · Level 5a</span>
+          <h3 class="session-title">MCP — Model Context Protocol</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>The big picture</strong> — MCP as the open protocol that turns an agent from something that reasons about your system into something that operates it</li>
+            <li>The three primitives: <strong>tools, resources and prompts</strong> — what each is for and when a server should expose which</li>
+            <li><strong>Transports</strong> — <code>stdio</code>, HTTP and SSE: how each behaves, and which one fits a local tool vs. a hosted service</li>
+            <li>The fine print on SSE and WebSocket connections — reconnection, streaming, and where things go wrong in practice</li>
+            <li><strong>JSON-RPC under the hood</strong> — enough of the wire protocol to debug a server that isn't responding</li>
+            <li>Configuration: <code>.mcp.json</code>, and the difference between project, user and local scope</li>
+            <li>Managing servers — the <code>/mcp</code> command and the CLI equivalents for adding, listing and removing servers</li>
+            <li><strong>OAuth flows</strong> and handling credentials without leaking them into a repo</li>
+            <li><strong>Servers worth connecting</strong>, grouped by what they unlock: source control · team communications · databases and warehouses · DevOps and observability · browser automation</li>
+            <li><strong>Security</strong> — tool permissions, scoping a server to only what it needs, prompt-injection risk from tool output, audit logging, and reviewing a third-party server before you trust it</li>
+            <li><strong>Writing a custom MCP server</strong> — exposing your own internal system as tools the agent can call, and the design decisions that make a server pleasant rather than dangerous</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>Source-control, communications and database MCP servers connected live → a genuinely multi-tool task run end to end: <em>find an open issue → read the relevant code → propose a fix → open a pull request → notify the team channel</em> → then a small <strong>custom MCP server written from scratch</strong> to expose an internal data source, wired in and called from the agent in the same session.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant configures a source-control MCP server on their own project and runs real queries against it — list issues, read a file, comment on a pull request — then reviews the permission scope they granted it.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Configure at least two more MCP servers relevant to your stack (communications, database, error tracking, or browser automation). Build a small workflow that genuinely needs two of them at once, and write down the security scoping decisions you made and why.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Confident, independent configuration of MCP servers; a working understanding of the security model rather than a checkbox version of it; the ability to write a custom server for an internal system; and external tools as an ordinary part of your daily workflow.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 5 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">5</div>
+        <div class="session-head">
+          <span class="session-tag">Core Practice · Level 5b</span>
+          <h3 class="session-title">Skills &amp; Plugins</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What a skill actually is</strong> — packaged expertise the agent loads only when the situation calls for it</li>
+            <li>The <code>SKILL.md</code> format and its frontmatter: <code>name</code>, <code>description</code>, <code>allowed-tools</code>, and supporting files</li>
+            <li><strong>How skills get loaded</strong> — trigger-based, progressive disclosure, and why a skill costs almost nothing until it's needed</li>
+            <li><strong>Token economics</strong> — the real reason skills beat stuffing everything into <code>CLAUDE.md</code></li>
+            <li><strong>Writing an effective description</strong> — the single highest-leverage line in the whole file, and the difference between a skill that fires at the right moment and one that never fires at all</li>
+            <li>Authoring a skill end to end: rules, worked examples, reference files, and tool restrictions</li>
+            <li><strong>Skills vs. static rules</strong> — a decision framework for what belongs in always-on context and what should load on demand</li>
+            <li><strong>Custom slash commands</strong> in <code>.claude/commands/</code>, including commands that take arguments</li>
+            <li><strong>Plugins</strong> — what they bundle, and the manifest that describes them</li>
+            <li>Plugin anatomy: commands, skills, agents and hooks shipped as one installable unit</li>
+            <li><strong>Marketplaces</strong> — discovery, installation, and distributing your own through a repository</li>
+            <li>What a real, mature setup looks like once the novelty wears off — and how little of it is generic</li>
+            <li><strong>Building an internal team plugin</strong>: packaging your team's conventions, review standards and workflows, with versioning and a rollout path</li>
+            <li>Plugin lifecycle — updates, breaking changes, and keeping a team on the same version</li>
+            <li><strong>Recommended plugins</strong> — Graphify for structural codebase memory, graph-driven automated code review, and framework integrations worth adopting</li>
+            <li><strong>The decision framework: Skill / Plugin / MCP / Rule</strong> — four different answers to "how do I teach the agent this?", and how to pick correctly</li>
+            <li><strong>Anti-patterns in plugin adoption</strong> — installing everything, tool-namespace pollution, and skills that never trigger</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A domain skill built from scratch — description written and deliberately tested until it triggers reliably, with reference files and a tool allowlist → a custom slash command with arguments added for a repeated team task → a marketplace plugin installed and inspected → <strong>graph-driven automated code review demonstrated on a real pull request</strong> → an internal team plugin packaged and published to a shared repository, then installed fresh from the other side.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant creates a skill tailored to their own stack — an N+1 query detector, a framework configuration validator, a component performance reviewer — and tests whether it actually loads when it should.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Build a skill and a custom slash command for your team and publish them in a shared repository. Confirm that at least one colleague can install and use both without your help. Install two recommended plugins, and record your Skill / Plugin / MCP / Rule decisions in <code>CLAUDE.md</code> so the reasoning survives.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Skills that trigger when they should and stay out of the way when they shouldn't; commands matched to how your team actually works; an internal plugin your colleagues can install; and a defensible answer to "which mechanism should this be?"</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 6 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">6</div>
+        <div class="session-head">
+          <span class="session-tag">Advanced · Level 6</span>
+          <h3 class="session-title">Harness Engineering &amp; Governance</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>What a harness is</strong> — the machinery that lets an agent know, without asking you, whether it is finished and whether it is right</li>
+            <li><strong>Backpressure</strong> — the central idea of this level: tests, types and linters as forces that push back on the agent, not as documentation</li>
+            <li><strong>Constraints over checklists</strong> — "make the test suite pass" outperforms "do A, then B, then C", and why</li>
+            <li>The test as backpressure; types and linters as backpressure; what to build first if you have none of them</li>
+            <li><strong>Hooks — the full lifecycle:</strong>
+              <ul>
+                <li><code>SessionStart</code> / <code>SessionEnd</code> — loading and persisting context automatically</li>
+                <li><code>UserPromptSubmit</code> — enforcing policy before a prompt is ever processed</li>
+                <li><code>PreToolUse</code> — the most important hook: gating a tool call before it runs</li>
+                <li><code>PostToolUse</code> — reacting to a result, logging it, or sending the agent back to fix it</li>
+                <li><code>Stop</code> / <code>StopFailure</code> — deciding whether the agent is actually allowed to stop</li>
+                <li><code>SubagentStop</code> and <code>Notification</code></li>
+              </ul>
+            </li>
+            <li><strong>The hook contract</strong> — the event arrives as JSON on standard input; the exit code decides what happens, with a blocking exit distinct from a non-blocking error; structured JSON output for fine-grained permission decisions</li>
+            <li>Configuration in <code>settings.json</code>: matchers, command hooks, and scoping a hook to specific tools</li>
+            <li>Common patterns worth stealing: blocking destructive shell commands, full audit logging, auto-formatting, and validation gates before a commit</li>
+            <li><strong>CI integration</strong> — Claude Code as a quality gate in the pipeline, and hooks that mirror what CI will check anyway</li>
+            <li><strong>Permission modes</strong> — the states you'll actually live in: manual approval, accept-edits, read-only plan mode, and auto mode. Which to use when, and how the mode cycle works</li>
+            <li><strong>Auto mode</strong> — a separate classifier model that allows or blocks each action, explains a block so the agent can adapt, and hands control back to you when it blocks too often</li>
+            <li>Configuring permissions properly: allow, deny and ask rules; the default startup mode; additional directories; and the managed-policy levers an organisation can set centrally</li>
+            <li><strong>The Agent Responsibility Contract</strong> — writing down explicitly what the agent may do alone, what needs review, and what it must never touch</li>
+            <li><strong>Governance</strong> — automated review of a local diff versus review of a pull request, and a dedicated security review pass for injection, authentication and data-exposure issues</li>
+            <li><strong>Audit trails</strong>, compliance evidence, and observability: what happened, who approved it, and how to prove it later</li>
+            <li><strong>Cost</strong> — how billing actually works per token; monitoring spend rather than guessing at it; a multi-model strategy that puts a cheap model on verification and a strong one on execution; and prompt caching, which is where most of the savings actually are</li>
+            <li><strong>Anti-patterns</strong> — the wide-open agent with no harness, neglecting human-in-the-loop review, treating cost as someone else's problem, and mistaking a checklist for a constraint</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A <code>PreToolUse</code> hook written live to block dangerous shell commands, then tested against a real one → a <code>PostToolUse</code> hook that writes a complete audit log of every action → auto mode turned on for a real feature, with the classifier visibly blocking and the agent adapting → hooks wired into CI so tests, linting and types run on every commit → automated code review and a security review run against a real pull request, with the findings and the spend for the whole session discussed openly.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants add defensive hooks to a real project and build enough of a test harness that the agent can tell when it's done — then deliberately try to make the agent do something the hooks should stop.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Add tests, types, linters and hooks until a small feature can run safely in auto mode — then run one. Write your project's Agent Responsibility Contract. Run a security review over existing code and document both the findings and what the session cost.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>A production-grade agentic harness; hooks configured across the session lifecycle; safe use of auto mode; automated code and security review in your workflow; and cost you can account for rather than discover.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 7 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">7</div>
+        <div class="session-head">
+          <span class="session-tag">Advanced · Level 7</span>
+          <h3 class="session-title">Background Agents &amp; Orchestration</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Engineering out of the chair</strong> — the shift from watching an agent work to defining what "done" means and reviewing the result</li>
+            <li><strong>The <code>/goal</code> command</strong> — setting a verifiable finishing condition and letting the session keep going until it's met:
+              <ul>
+                <li>Setting, inspecting and clearing a goal; one goal per session</li>
+                <li><strong>The evaluator architecture</strong> — after every turn a small, fast model judges the transcript against your condition and returns one of three verdicts: not yet, met, or impossible. The reason for "not yet" becomes the next turn's guidance</li>
+                <li><strong>The evaluator cannot run tools</strong> — it only sees what the agent surfaced. This is the single most important design constraint: conditions must be provable in the transcript ("the test command exits zero", "the working tree is clean"), not merely true in the world</li>
+                <li>Why a separate model evaluates: the executor grading its own work is exactly the bias you're trying to remove</li>
+                <li>Safety valves — no-progress detection, and the failure classes that clear a goal rather than retrying forever</li>
+                <li>Where the cost goes, and why evaluation is the cheap part</li>
+              </ul>
+            </li>
+            <li><strong>When <code>/goal</code> is the right tool</strong> — and the shapes of work where it plainly isn't</li>
+            <li><strong>Headless mode</strong> — running Claude Code as a non-interactive command for CI, scripts and one-shot automation, including streaming output so a long run isn't a black box</li>
+            <li>Spend caps for unattended runs, and why a dollar limit belongs on anything that runs without a human</li>
+            <li><strong>Safety in background operations</strong> — permission posture when nobody is watching, kill switches, and blast-radius thinking</li>
+            <li><strong>Claude Code in CI</strong> — what it's genuinely good at in a pipeline, and what it shouldn't be trusted with</li>
+            <li><strong>The GitHub Action</strong> — setup, triggering on a mention in a pull request or issue, and the permissions it needs</li>
+            <li>Common Action patterns: fixing failing CI, triaging and labelling issues, reviewing pull requests, and scheduled technical-debt sweeps</li>
+            <li><strong>Event-driven triggers</strong> — kicking off an agent from an issue-tracker webhook or a chat message rather than from a keyboard</li>
+            <li><strong>Multi-model orchestration</strong> — choosing a model per role: implementer, reviewer, evaluator, and the cost and quality consequences of each choice</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A <code>/goal</code> set for a long migration with a transcript-provable finishing condition, then watched as the evaluator sends the agent back twice before accepting → a deliberately unprovable condition written and shown failing, to make the constraint concrete → a headless run wired into a script with a spend cap → a GitHub Action built live that responds to a mention on a pull request → the same task run with three different model assignments, comparing quality against cost.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants run a real <code>/goal</code> session with a finishing condition they've written to be verifiable from the transcript, and add one Action to a repository they own.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Run a <code>/goal</code> session on a real task and record how many turns the evaluator rejected, and why. Set up a GitHub Action that runs Claude Code on your repository for one specific job — auto-fixing CI failures, labelling pull requests, or a recurring technical-debt scan — and tune it until the value clearly exceeds the cost.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Background agents running against real work; finishing conditions written so an evaluator can actually verify them; Claude Code integrated into CI; and a deliberate model-per-role strategy instead of a default.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 8 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">8</div>
+        <div class="session-head">
+          <span class="session-tag">Advanced · Level 7</span>
+          <h3 class="session-title">Loop Engineering</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Three clocks, three primitives</strong> — the organising idea of the session. Work can be driven by <strong>time</strong> (a loop), by a <strong>condition</strong> (a goal), or by an <strong>event</strong> (a push). Choosing the wrong clock is the most common and most expensive mistake at this level</li>
+            <li><strong>The <code>/loop</code> command</strong> — an interval and a prompt, both of which are optional, where what you leave out selects the mode:
+              <ul>
+                <li><strong>Fixed interval</strong> — an interval plus a prompt runs on a schedule you control, with a one-minute floor</li>
+                <li><strong>Self-paced</strong> — give a prompt and no interval, and the agent chooses its own delay after each iteration based on what it just saw: short while a build is finishing, long while things are quiet. It prints the delay and the reason each time</li>
+                <li><strong>The maintenance loop</strong> — a bare <code>/loop</code> runs a built-in "keep the branch healthy" prompt: finish unfinished work, tend the pull request, then cleanup passes. It does not start new initiatives</li>
+                <li><strong>Making the loop yours</strong> — a project-level loop prompt file replaces the built-in behaviour, and editing it takes effect on the next iteration, so you can steer a loop that's already running</li>
+              </ul>
+            </li>
+            <li><strong>Looping a skill, not just a prompt</strong> — a loop can run a slash command on a schedule, and the rule about which commands will and won't execute unattended</li>
+            <li><strong>Termination is a design problem, not an afterthought</strong> — the agent ending its own loop when the work is done, the fallback that catches a loop that forgot to reschedule, and manual cancellation</li>
+            <li><strong>Guardrails that exist by construction</strong> — automatic expiry that bounds how long a forgotten loop can run, a cap on scheduled tasks, no backlog catch-up after a missed window, deliberate timing jitter, and a global kill switch</li>
+            <li><strong>Don't poll what already notifies you</strong> — the discipline that separates cheap loops from expensive ones:
+              <ul>
+                <li>Pushing events into a running session instead of asking on a timer</li>
+                <li>Streaming a background process's output rather than re-running a prompt to check on it</li>
+                <li>Subscribing to another session going idle, which costs nothing until it fires</li>
+              </ul>
+            </li>
+            <li><strong>Scheduled cloud agents (routines)</strong> — recurring work that runs without your machine on, without a session open, on a fresh clone:
+              <ul>
+                <li>Scheduled, API and repository-event triggers, and combining them</li>
+                <li>Cron scheduling with an hourly floor, and why the floor exists</li>
+                <li>One-time scheduled runs, and how they differ from a session-local reminder</li>
+              </ul>
+            </li>
+            <li><strong>The escalation ladder</strong> — an in-session loop, a machine-local scheduled task, a cloud routine, a CI job. A decision table across: does your machine need to be on, does a session need to be open, does it need your local files, and how often can it run</li>
+            <li><strong>Loop-shaped delivery</strong> — the unattended build loop from the spec-driven session as loop engineering applied to feature work: each iteration takes the next story, and the quality gate decides whether it continues</li>
+            <li><strong>Watchdog and observer patterns</strong> — a second agent whose only job is to judge whether the first one is actually making progress, either as a lightweight judgement over the transcript or as a full subagent allowed to run the tests itself</li>
+            <li><strong>Cost control for anything that repeats</strong> — quiet iterations should be cheap, the interval should match how fast the thing you're watching actually changes, and every loop needs an answer to "how does this end?"</li>
+            <li><strong>Anti-patterns</strong> — the one-minute poll on a process that takes twenty, the loop with no exit condition, using a recurring loop where a single condition would do, and the forgotten loop nobody remembers starting</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A fixed-interval loop set to watch a running deployment, then the same job rewritten as a <strong>self-paced loop</strong> so the agent picks its own cadence — with the printed reasoning compared against the fixed schedule → a project loop prompt file written and edited mid-run to change what the loop does on its next iteration → the same watch rebuilt as a <strong>streamed background monitor</strong> instead of a poll, with the token cost of both approaches put side by side → a cloud routine scheduled to run on a repository with no session open → a watchdog agent added over a long-running task to catch a stall.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Each participant builds one loop of each kind — a fixed-interval monitor and a self-paced task — writes an explicit termination condition for both, and then replaces one of them with an event-driven equivalent to see the difference in cost.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Take one recurring manual chore from your week — checking CI, sweeping stale branches, triaging new issues, chasing failing flaky tests — and automate it as a loop. Place it correctly on the escalation ladder, justify the interval you chose, and write down how it terminates. Then run the maintenance loop on a real branch and review what it did unattended.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>The judgement to pick time, condition or event correctly; loops that terminate on purpose rather than on expiry; recurring work moved off your calendar and onto a schedule; and a real feel for when polling is the wrong answer.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 9 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">9</div>
+        <div class="session-head">
+          <span class="session-tag">Advanced · Level 7</span>
+          <h3 class="session-title">Dynamic Workflows</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Why workflows exist</strong> — a single agent doing fifty similar things in sequence is slow, forgetful and expensive. A workflow makes the orchestration <strong>deterministic and parallel</strong> while leaving the judgement to the agents</li>
+            <li><strong>Invocation</strong> — the <code>ultracode</code> keyword in your own prompt, or simply asking for a workflow in plain language. Both are deliberate opt-ins, because a workflow can spend a great deal more than a normal turn</li>
+            <li>Why the keyword only counts from a human prompt, and not from an automated or relayed one</li>
+            <li><strong>Authoring an agent</strong> — <code>.claude/agents/</code>, the frontmatter that matters, and the fact that the file body becomes the agent's entire system prompt</li>
+            <li><strong>Workflow anatomy</strong> — a plain JavaScript script with a declarative metadata block that names it, describes it, and declares its phases</li>
+            <li><strong>The building blocks:</strong>
+              <ul>
+                <li>Spawning an agent with a label, a phase, a model and an effort level</li>
+                <li><strong>Structured output via schemas</strong> — the mechanism that makes an agent's result programmatically usable instead of prose you have to parse</li>
+                <li><strong>Parallel</strong> — a barrier: everything runs at once, and you wait for all of it</li>
+                <li><strong>Pipeline</strong> — per-item chains with no barrier between stages, so item two starts verifying while item three is still being reviewed</li>
+                <li>Phases and logging, so a long run is legible while it's happening</li>
+              </ul>
+            </li>
+            <li><strong>What a workflow script deliberately can't do</strong> — no imports, no filesystem, no clock, no randomness. Determinism is the price of being able to resume</li>
+            <li><strong>Resume</strong> — editing a script and re-running it replays the unchanged prefix from cache and only re-executes what actually changed. The single most useful feature for iterating on an expensive workflow</li>
+            <li><strong>Isolation</strong> — giving an agent its own git worktree so parallel agents don't collide on the same files</li>
+            <li><strong>Budget, precisely</strong> — the in-script budget is a <strong>token</strong> target shared across the whole run, and it is a hard ceiling: past it, spawning another agent fails. Dollar caps are a separate control, and belong on unattended runs</li>
+            <li><strong>Real limits</strong> — concurrency bounded by your machine, a ceiling on items per parallel call, a cap on total agents per run, and an advisory warning before a genuinely large run</li>
+            <li><strong>The canonical pattern</strong> — fan out across dimensions, then adversarially verify each finding as soon as its dimension finishes, so no wall-clock time is wasted waiting</li>
+            <li><strong>Real-world shape: a bulk port at scale</strong> — what it looks like when hundreds of agents work through a mechanical but judgement-heavy migration</li>
+            <li><strong>A patterns library</strong> — multi-dimensional review, bulk refactoring, dependency upgrades across many services, test generation, and research fan-out</li>
+            <li><strong>Workflow vs. <code>/goal</code> vs. agent team</strong> — the decision that matters most in this part of the course: deterministic orchestration, a single condition-driven session, or peer coordination</li>
+            <li>Saving, sharing and running workflows — project and user scope, distribution through a plugin, and the built-in research workflow as a worked example</li>
+            <li>Watching a run: pausing, stopping, restarting a single agent, and saving a run for later</li>
+            <li><strong>Governance</strong> — turning workflows off entirely at the organisation level, and the cost review a team should do before adopting them</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A multi-dimensional code review built as a workflow from an empty file: dimensions defined, an agent spawned per dimension with a schema so its findings come back structured, and each finding adversarially verified by a second agent — with the pipeline arranged so verification starts before the last review finishes → the run watched live in the progress view, one agent restarted mid-flight → the script then edited and <strong>resumed</strong>, showing the unchanged prefix replay from cache instead of re-running → a token budget set deliberately low so the ceiling is hit and the failure behaviour is visible rather than theoretical.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants write and run a workflow against their own repository — a parallel review, a dependency sweep across several services, or bulk test generation — then edit it and resume to feel the difference between a cached prefix and a full re-run.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Write a dynamic workflow for a genuinely parallel job in your project — upgrading dependencies and running tests and lint across several services at once is a good first one. Use schemas so results come back structured, set a budget, and report what the run cost against what the same work would have cost sequentially.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Workflows written in JavaScript that fan out and verify; structured agent output you can compute over; resume used as a normal part of iterating; budgets set deliberately; and a clear rule for choosing between a workflow, a goal and a team.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- SESSION 10 -->
+    <details class="session">
+      <summary>
+        <div class="session-num">10</div>
+        <div class="session-head">
+          <span class="session-tag">Frontier · Level 8 + Adoption</span>
+          <h3 class="session-title">Autonomous Agent Teams &amp; Advanced Orchestration</h3>
+        </div>
+        <span class="session-toggle">▼</span>
+      </summary>
+      <div class="session-body">
+        <div class="session-block">
+          <span class="block-label">Theory</span>
+          <ul>
+            <li><strong>Level 8, defined precisely</strong> — every paradigm up to this point routes through a central dispatcher, human or scripted. A team is peer-to-peer: agents that talk to each other. That distinction is the whole level</li>
+            <li><strong>Team architecture</strong> — a lead plus specialist teammates, each with its own context window, system prompt and tool permissions</li>
+            <li><strong>Subagents vs. teammates</strong> — the comparison that clears up most of the confusion at this level: one is a delegated task that reports back, the other is a persistent peer</li>
+            <li><strong>Fresh context, two environments</strong> — what a spawned agent inherits automatically and what it never does. The lead's conversation history is never inherited by either kind, which is why the spawn prompt matters so much</li>
+            <li><strong>Coordination mechanisms</strong> — a shared filesystem with a task file and file-level ownership, direct messaging between teammates, and task lifecycle events</li>
+            <li><strong>Multi-agent patterns</strong> — specialisation by domain, competing hypotheses with a decision at the end, and a pipeline of hand-offs. What each is good for</li>
+            <li>Setup and enablement, and the fact that this remains an experimental capability that should be treated as one</li>
+            <li><strong>Risks, honestly</strong> — risk-aversion where nobody commits, churn where two agents undo each other, conflicts on shared files, and coordination loops that burn tokens without progress</li>
+            <li><strong>When not to use a team</strong> — the decision framework, including the common case where a single well-harnessed agent is simply better</li>
+            <li><strong>Case study: competing hypotheses</strong> — several agents investigating the same bug from different angles, and what the disagreement itself tells you</li>
+            <li><strong>Human-in-the-loop checkpoints</strong> — where a person must stay in the path, and how to place checkpoints without destroying the parallelism you paid for</li>
+            <li><strong>Observer agents</strong> — a watchdog whose only job is to notice that the team has stopped making progress</li>
+            <li><strong>Bringing it together</strong> — the full pipeline end to end, from a specified feature through context, harness, background execution and review, and where each of the ten sessions plugs in</li>
+            <li><strong>Team adoption: Pilot → Rollout → Scale</strong> — choosing a pilot that will actually prove something, identifying champions, and what to standardise before scaling</li>
+            <li><strong>Measuring ROI</strong> — lead time, cycle time, defect rate, cost per feature, and developer satisfaction. What to baseline before you start, so the comparison means something</li>
+            <li><strong>Adoption anti-patterns</strong> — mandating tools without changing the process, skipping the harness and blaming the agent, measuring nothing, and treating the context layer as one person's side project</li>
+          </ul>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-demo">Live demo</span>
+          <p>A three-agent team stood up — a lead plus a backend and a frontend specialist — and pointed at a feature with genuine cross-dependencies → coordination watched through the shared task file and direct messages between teammates → <strong>a real conflict allowed to happen</strong>, with two agents reaching for the same file, and resolved live rather than edited out → an observer agent added to catch a stall → and finally the same feature costed four ways, across a single agent, a background goal, a workflow and a team, so the trade-off is a number rather than an opinion.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-practice">Hands-on lab</span>
+          <p>Participants configure a three-agent team to deliver a small feature in their own project — one implementing, one verifying, one documenting — and record where coordination helped and where it merely cost tokens.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-hw">Homework</span>
+          <p>Run an agent team on a real production task. Document the coordination patterns that emerged, the conflicts, the human interventions required, and the session cost — and compare all of it honestly against doing the same work with a single agent. Then draft your team's adoption plan: what you'd pilot, who would champion it, and which metrics you'd baseline first.</p>
+        </div>
+        <div class="session-block">
+          <span class="block-label label-outcomes">Outcomes</span>
+          <p>Agent teams configured and run on real work; a working understanding of peer coordination and its failure modes; the judgement to know when this level is the wrong answer; the full ten-session pipeline assembled as one process; and an adoption plan with metrics your organisation will actually accept.</p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ===== OUTCOMES ===== -->
+<section id="outcomes" class="band">
+  <div class="container" data-anim>
+    <div class="section-eyebrow">What you leave with</div>
+    <h2>Two things you can show your organisation</h2>
+    <p class="band-lead">
+      The course is built so that the work participants do during it is real work. By the end, each participant
+      isn't holding a certificate and a folder of notes — they're holding a feature that shipped through the
+      process, and a document that lets the rest of their team do the same thing next week.
+    </p>
+    <div class="out-grid">
+      <div class="out-card">
+        <span class="num">Deliverable 01</span>
+        <h4>A production feature, shipped through the full pipeline</h4>
+        <p>A real item from your own backlog taken end to end using every level the course teaches:</p>
+        <ul>
+          <li><strong>Specified</strong> in EARS with Spec Kit or through a BMAD pipeline</li>
+          <li><strong>Grounded</strong> in a context layer of rules and project memory</li>
+          <li><strong>Connected</strong> to your real systems through MCP</li>
+          <li><strong>Equipped</strong> with the skills and commands your stack needs</li>
+          <li><strong>Bounded</strong> by a harness of tests, types and hooks</li>
+          <li><strong>Executed</strong> by a background agent, a loop, a workflow or a team</li>
+          <li><strong>Reviewed</strong> automatically, then signed off by a human and merged</li>
+        </ul>
+      </div>
+      <div class="out-card">
+        <span class="num">Deliverable 02</span>
+        <h4>A Team Agentic Playbook</h4>
+        <p>A short document that turns what you learned into something your team can adopt without repeating the course:</p>
+        <ul>
+          <li><strong>Stack</strong> — the MCP servers, skills, hooks and plugins you standardised on</li>
+          <li><strong>Standards</strong> — your context-layer conventions and spec templates</li>
+          <li><strong>Workflows</strong> — your pipeline, step by step, as your team actually runs it</li>
+          <li><strong>Governance</strong> — the responsibility contract, review process and escalation paths</li>
+          <li><strong>Metrics</strong> — what you baseline and what you track</li>
+          <li><strong>Adoption roadmap</strong> — pilot, rollout and scale, with owners</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUDIENCE ===== -->
+<section id="audience">
+  <div class="container">
+    <div class="section-eyebrow">Fit</div>
+    <h2 class="section-title">Who this course is for</h2>
+    <p class="section-lead">
+      This is a practitioner's course. It assumes you write software professionally and want to change how you do
+      it — not an introduction to what AI is.
+    </p>
+    <div class="aud-grid">
+      <div class="aud-col" data-anim>
+        <h3>A strong fit if you're…</h3>
+        <ul>
+          <li>A working developer with a couple of years of experience and a real codebase to bring</li>
+          <li>Already using an AI assistant daily, and suspecting you're getting a fraction of what's available</li>
+          <li>A tech lead or architect who has to decide how the team adopts this, and needs the trade-offs rather than the hype</li>
+          <li>Responsible for a legacy system where context, constraints and review discipline matter more than raw generation speed</li>
+          <li>A platform or DevOps engineer who wants agents inside CI with sensible guardrails</li>
+          <li>Sceptical, and want the failure modes taught as seriously as the capabilities</li>
+        </ul>
+      </div>
+      <div class="aud-col no" data-anim>
+        <h3>Probably not for you if…</h3>
+        <ul>
+          <li>You're looking for an introduction to programming — the course assumes fluency in a real language and stack</li>
+          <li>You want a tool demo rather than a change in working practice</li>
+          <li>You can't bring a real project to work on; the labs and homework all run against your own code</li>
+          <li>You're after prompt tips only — prompting is one part of one session out of ten</li>
+          <li>You need a non-technical, strategy-level overview for management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TOOLKIT ===== -->
+<section id="toolkit" class="alt">
+  <div class="container">
+    <div class="section-eyebrow">The ecosystem</div>
+    <h2 class="section-title">Tools and frameworks you'll actually use</h2>
+    <p class="section-lead">
+      Beyond Claude Code itself, the course integrates a small set of frameworks and plugins that materially change
+      what's possible. Each is introduced in the session where it earns its place, and demonstrated live rather
+      than described.
+    </p>
+
+    <div class="plugins-table">
+      <div class="plugin-row plugin-header">
+        <div>Tool</div>
+        <div>What it gives you</div>
+        <div>Session</div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Graphify</div>
+        <div class="plugin-purpose">A knowledge graph of your codebase used as a persistent memory layer. Attacks the context ceiling directly by letting the agent navigate structure — hub nodes and related clusters — instead of grepping blindly.</div>
+        <div class="plugin-session"><span class="session-pill">Session 2</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">GitHub Spec Kit</div>
+        <div class="plugin-purpose">CLI, prompts and templates for spec-driven development. The document-first path: Specify → Plan → Tasks → Implement, integrated natively with Claude Code.</div>
+        <div class="plugin-session"><span class="session-pill">Session 3</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">BMAD-METHOD</div>
+        <div class="plugin-purpose">A team of specialist agent personas — analyst, product manager, UX, architect, engineer — running a four-phase pipeline from problem brief to shipped story, with an optional test-architecture module on top.</div>
+        <div class="plugin-session"><span class="session-pill">Session 3</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">code-review-graph</div>
+        <div class="plugin-purpose">Graph-driven automated code review. Works out the structural blast radius of a change and focuses the review on the parts of the system it actually touches.</div>
+        <div class="plugin-session"><span class="session-pill">Session 5</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">awesome-claude-code</div>
+        <div class="plugin-purpose">A curated index of plugins, skills, hooks and MCP servers. The starting point for assembling a stack that fits your team rather than installing everything.</div>
+        <div class="plugin-session"><span class="session-pill">Session 5</span></div>
+      </div>
+      <div class="plugin-row">
+        <div class="plugin-name">Workflow libraries</div>
+        <div class="plugin-purpose">Production-ready dynamic workflow scripts for the common shapes — multi-dimensional review, bulk refactoring, dependency upgrades and migrations — to adapt rather than write from scratch.</div>
+        <div class="plugin-session"><span class="session-pill">Session 9</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREREQUISITES ===== -->
+<section id="prereq">
+  <div class="container">
+    <div class="section-eyebrow">Before you start</div>
+    <h2 class="section-title">Prerequisites</h2>
+    <p class="section-lead">
+      Nothing exotic — but the labs run against real code on your own machine, so these need to be in place before
+      the first session.
+    </p>
+    <div class="prereq-grid">
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Development experience</strong><br>Around two years working in Python, TypeScript, Java or a comparable stack</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>Git &amp; the command line</strong><br>Comfortable with branches, pull requests and a terminal</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A machine you control</strong><br>macOS, Linux, or Windows with WSL — and permission to install software</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A Claude Code subscription</strong><br>Any paid plan; some later sessions use capabilities that vary by plan</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>An editor</strong><br>VS Code (recommended) or a JetBrains IDE</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A GitHub account</strong><br>For the MCP, plugin, CI and Actions work</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A real project</strong><br>Access to a working repository — every lab and every homework runs against your own code</div>
+      </div>
+      <div class="prereq-item">
+        <div class="prereq-icon">●</div>
+        <div class="prereq-text"><strong>A feature in mind</strong><br>Something real from your backlog that can carry through all ten sessions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="https://www.ravtech.co.il" target="_blank" rel="noopener">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 26V6h8c4 0 7 2.5 7 6.5 0 3-1.7 5-4.5 5.8L23 26h-4l-5.5-7H10v7H6zm4-11h4c2 0 3-1 3-2.5S16 10 14 10h-4v5z" fill="#0a1f3d"/>
+            <circle cx="24" cy="24" r="3" fill="#0a1f3d"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">RavTech</span>
+          <span class="brand-tag">Software Development Services</span>
+        </span>
+      </a>
+      <p>End-to-end software development services — project delivery, R&amp;D extension, staff augmentation, expert consulting and AI integration. Helping businesses of every size build what they set out to build.</p>
+    </div>
+    <div class="footer-links">
+      <h4>RavTech</h4>
+      <ul>
+        <li><a href="https://www.ravtech.co.il" target="_blank" rel="noopener">Home</a></li>
+        <li><a href="https://www.ravtech.co.il/Services" target="_blank" rel="noopener">Services</a></li>
+        <li><a href="https://www.ravtech.co.il/Contact" target="_blank" rel="noopener">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>This course</h4>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#levels">The 8 levels</a></li>
+        <li><a href="#sessions">Curriculum</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
+        <li><a href="#toolkit">Toolkit</a></li>
+        <li><a href="#audience">Who it's for</a></li>
+        <li><a href="#prereq">Prerequisites</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    RavTech AI · 2026
+  </div>
+</footer>
+
+<script>
+  // Smooth-scroll for in-page nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Expand all / collapse all on Cmd/Ctrl+E
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
+      e.preventDefault();
+      const sessions = document.querySelectorAll('details.session');
+      const allOpen = Array.from(sessions).every(s => s.open);
+      sessions.forEach(s => s.open = !allOpen);
+    }
+  });
+
+  // Expand every session for printing, restore afterwards.
+  // A closed <details> is not rendered at all, so CSS alone cannot force it open.
+  let printRestore = [];
+  const expandForPrint = () => {
+    printRestore = [...document.querySelectorAll('details.session')].map(d => {
+      const was = d.open; d.open = true; return [d, was];
+    });
+    document.querySelectorAll('[data-anim]').forEach(el => el.classList.add('in'));
+  };
+  const restoreAfterPrint = () => { printRestore.forEach(([d, was]) => d.open = was); printRestore = []; };
+  window.addEventListener('beforeprint', expandForPrint);
+  window.addEventListener('afterprint', restoreAfterPrint);
+  if (window.matchMedia) {
+    const mq = window.matchMedia('print');
+    const onChange = (e) => e.matches ? expandForPrint() : restoreAfterPrint();
+    mq.addEventListener ? mq.addEventListener('change', onChange) : mq.addListener(onChange);
+  }
+
+  // Scroll reveal
+  const animated = document.querySelectorAll('[data-anim]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    animated.forEach(el => io.observe(el));
+  } else {
+    animated.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
