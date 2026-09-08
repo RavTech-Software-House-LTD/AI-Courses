@@ -118,18 +118,18 @@ html,body{height:100%;overflow:hidden;background:#050d1c;font-family:'Heebo',sys
 #boot .st{margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6f86a8}
 
 /* ── bottom pill: session tabs + global counter ─────────── */
-#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:120;
+#barwrap{position:fixed;left:0;right:0;bottom:14px;height:0;z-index:120;pointer-events:none}
+html:fullscreen #barwrap,html:-webkit-full-screen #barwrap{z-index:2147483647}
+#bar{position:absolute;bottom:0;left:0;pointer-events:auto;
   display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:14px;
   max-width:calc(100vw - 20px);
-  background:rgba(6,17,38,.86);border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 12px 34px rgba(0,0,0,.5);backdrop-filter:blur(10px);
-  transition:opacity .25s,transform .25s;direction:ltr}
-#bar.hide{opacity:0;transform:translateX(-50%) translateY(20px);pointer-events:none}
+  background:#0b1c38;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 12px 34px rgba(0,0,0,.55);
+  transition:opacity .2s ease,visibility .2s;direction:ltr}
+#bar.hide{opacity:0;visibility:hidden;pointer-events:none}
 #bar.pin{border-color:rgba(0,200,255,.45)}
-html:fullscreen #bar,html:-webkit-full-screen #bar{z-index:2147483647}
 html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
-#bar::after{content:'';position:absolute;top:100%;left:-24px;right:-24px;height:34px;z-index:-1;pointer-events:auto}
-#bar button{font:inherit;font-size:11.5px;font-weight:700;color:#a9bcd6;background:transparent;
+#bar button{font:inherit;font-size:12px;font-weight:700;color:#a9bcd6;background:transparent;
   border:1px solid transparent;border-radius:9px;padding:6px 8px;cursor:pointer;white-space:nowrap;
   display:flex;align-items:center;gap:5px;transition:.15s}
 #bar button:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(0,200,255,.35)}
@@ -137,7 +137,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #bar button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 #bar button.on{background:linear-gradient(135deg,var(--blue),#2b6cc0);color:#fff;
   border-color:rgba(0,200,255,.45);box-shadow:0 3px 12px rgba(0,200,255,.22)}
-#bar button .sn{font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.75}
+#bar button .sn{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.8}
 #bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 2px;flex:none}
 #bar button .lvp{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;
   color:#fff;background:var(--lc);border-radius:5px;padding:2px 5px;letter-spacing:.2px;
@@ -145,7 +145,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #bar button.on .lvp{opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
 @media (min-width:1400px){
   #bar{gap:5px}
-  #bar button{font-size:12px;padding:6px 11px;gap:6px}
+  #bar button{padding:6px 11px;gap:6px}
   #gcount .cw{display:inline}
 }
 #gcount{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7f96b6;padding:0 6px;white-space:nowrap}
@@ -210,7 +210,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 
 <div id="frames"></div>
 
-<div id="bar"></div>
+<div id="barwrap"><div id="bar"></div></div>
 
 <div id="gmap"><div class="gh"><h2>All Sessions · Slide Map</h2>
   <span class="hs" id="gmapSub"></span>
@@ -339,7 +339,7 @@ function toggleFull(){
   }
   setTimeout(paint,120);
 }
-document.addEventListener('fullscreenchange',()=>setTimeout(paint,80));
+document.addEventListener('fullscreenchange',()=>setTimeout(()=>{paint();centerBar();},80));
 function isRTL(){
   const d=frames[cur]&&frames[cur].contentDocument;
   return d?d.documentElement.getAttribute('dir')==='rtl':false;
@@ -530,17 +530,27 @@ buildBar();
 })();
 /* ── bar auto-hides so it never covers the slide footer ── */
 const barEl=document.getElementById('bar');
+function centerBar(){
+  // offsetWidth is integral, so a rounded left keeps every glyph on a whole pixel
+  barEl.style.left=Math.max(10,Math.round((innerWidth-barEl.offsetWidth)/2))+'px';
+}
 let barPinned=false, barTimer=null;
 function peekBar(){
   if(barPinned){barEl.classList.remove('hide');clearTimeout(barTimer);return;}
   barEl.classList.remove('hide');
   clearTimeout(barTimer);
-  barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');},2600);
+  barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');
+centerBar();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centerBar);
+addEventListener('resize',centerBar);},2600);
 }
 function hideBar(){
   if(barPinned)return;
   clearTimeout(barTimer);
-  barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');},450);
+  barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');
+centerBar();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centerBar);
+addEventListener('resize',centerBar);},450);
 }
 function pinBar(){barPinned=!barPinned;barEl.classList.toggle('pin',barPinned);peekBar();
   if(barPinned){barEl.classList.remove('hide');clearTimeout(barTimer);}}
@@ -558,6 +568,9 @@ watchBar(window);
 barEl.addEventListener('mouseenter',()=>{clearTimeout(barTimer);barEl.classList.remove('hide');});
 barEl.addEventListener('mouseleave',hideBar);
 barEl.classList.add('hide');
+centerBar();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(centerBar);
+addEventListener('resize',centerBar);
 window.addEventListener('resize',paint);
 </script>
 </body>
