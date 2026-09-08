@@ -162,6 +162,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 .tbl td{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 18px;font-size:15px;color:var(--text-soft)}
 .tbl td:first-child{font-weight:700;color:var(--navy)}
 .tbl tr:last-child td{border-bottom:0}
+.tbl.compact td{padding:6.5px 14px;font-size:12.8px;line-height:1.4}
+.tbl.compact th{padding:8px 14px;font-size:13px}
 .tbl .ok{color:var(--green);font-weight:800}.tbl .no{color:var(--red);font-weight:800}.tbl .mid{color:var(--accent);font-weight:700}
 .tbl code{background:#eef3f9}
 
@@ -863,6 +865,100 @@ body.he-mode .t-he{display:inline!important}
       <div class="notes-src">השלמת החוב מהמפגש הראשון — שם אמרנו "בניית אג׳נטים ותזמור צוותים → מפגש 5", וזה הרגע. לפני שנפזר עבודה לצי של מומחים, צריך להבין <b>מה מגדיר מומחה</b>: קובץ markdown אחד ב-<code>.claude/agents/</code>. עוברים על הדוגמה האמיתית מפרויקט הדמו — <code>money-reviewer.md</code>: שימו לב ש-<code>tools: Read, Grep, Glob</code> הוא <b>קריאה בלבד</b> — ככה הופכים מבקר למבקר שלא יכול לערוך, וזו הדרך הפשוטה ביותר להפוך סוכן לבטוח. שתי נקודות מהטבלה שאנשים מפספסים: (1) <b>רק <code>name</code> ו-<code>description</code> הם חובה</b> — כל השאר אופציונלי, ו-<code>model</code> הוא <code>inherit</code> כברירת מחדל; (2) <b>ה-body הוא ה-system prompt כולו</b> — תת-סוכן מקבל אותו + פרטי סביבה בסיסיים, ולא את ה-system prompt של Claude Code עצמו. לכן אג׳נט טוב נקרא כמו <b>הוראות עבודה מלאות</b>, לא כמו הערה. נקודה שלא נכנסה לשקף: ה-<code>name</code> הוא גם מה ש-hooks מקבלים בשדה <code>agent_type</code> — אז מי שבונה hook שמסנן לפי סוג סוכן, זה המזהה. ועוד אחת שכדאי לומר כי היא השתנתה: <code>/agents</code> כבר <b>אינו אשף יצירה</b> — מאז v2.1.198 הוא רק מפנה אתכם לבקש מ-Claude או לערוך את התיקייה ידנית; הדרך המתועדת היום היא פשוט לבקש מ-Claude לכתוב את הקובץ. השורה התחתונה, וזו הסיבה שהשקף יושב כאן: <b>אותה הגדרה מוגשת לשלוש סביבות ריצה</b> — האצלה ישירה, <code>agent(prompt, {agentType})</code> בתוך workflow, ו-teammate בצוות. (מקור: docs/sub-agents.)</div>
     </section>
 
+    <!-- 19c · FULL FRONTMATTER REFERENCE -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Dynamic Workflows</span><span class="t-he">וורקפלואוז דינמיים</span></span></div>
+      <h2 class="s-title"><span class="t-en">Full frontmatter reference</span><span class="t-he">רפרנס frontmatter מלא</span></h2>
+      <div class="s-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;direction:ltr">
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.claude/agents/code-reviewer.md</span></div>
+            <div class="bd" style="font-size:11px;line-height:1.42;padding:10px 15px">
+              <div>---</div>
+              <div><span class="kw">name</span>: code-reviewer<span class="cm">          # required</span></div>
+              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span><span class="cm">  # required</span></div>
+              <div><span class="kw">tools</span>: [Read, Glob, Grep, Bash]</div>
+              <div><span class="kw">disallowedTools</span>: [Write, Edit]</div>
+              <div><span class="kw">model</span>: sonnet <span class="cm">| opus | haiku | fable | inherit</span></div>
+              <div><span class="kw">permissionMode</span>: default <span class="cm">| acceptEdits | auto</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# | dontAsk | bypassPermissions | plan</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# | manual  (alias for default, v2.1.200+)</span></div>
+              <div><span class="kw">maxTurns</span>: 20</div>
+              <div><span class="kw">skills</span>: [api-conventions] <span class="cm"># preloaded</span></div>
+              <div><span class="kw">mcpServers</span>: [slack]</div>
+              <div><span class="kw">memory</span>: project <span class="cm">| user | local</span></div>
+              <div><span class="kw">background</span>: true</div>
+              <div><span class="kw">effort</span>: high <span class="cm">| low | medium | xhigh | max</span></div>
+              <div><span class="kw">isolation</span>: worktree</div>
+              <div><span class="kw">color</span>: blue <span class="cm"># red green yellow purple …</span></div>
+              <div><span class="kw">initialPrompt</span>: <span class="st">Find the top issues.</span></div>
+              <div><span class="kw">experimental</span>: { <span class="kw">cacheTtl</span>: 5m } <span class="cm"># or 1h</span></div>
+              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }</div>
+              <div>---</div>
+              <div class="cm">// the body IS the subagent's system prompt</div>
+              <div>You are a senior code reviewer.</div>
+            </div>
+          </div>
+          <div class="term">
+            <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.claude/skills/code-review/SKILL.md</span></div>
+            <div class="bd" style="font-size:11px;line-height:1.42;padding:10px 15px">
+              <div>---</div>
+              <div><span class="kw">name</span>: code-review <span class="cm"># display only — dir wins</span></div>
+              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span></div>
+              <div><span class="kw">when_to_use</span>: <span class="st">When reviewing changed code.</span></div>
+              <div><span class="kw">argument-hint</span>: <span class="st">"[path]"</span></div>
+              <div><span class="kw">arguments</span>: [path]</div>
+              <div><span class="kw">disable-model-invocation</span>: false</div>
+              <div><span class="kw">user-invocable</span>: true <span class="cm"># show in the / menu</span></div>
+              <div><span class="kw">allowed-tools</span>: [Read, Grep] <span class="cm"># pre-approved</span></div>
+              <div><span class="kw">disallowed-tools</span>: [AskUserQuestion]</div>
+              <div><span class="kw">model</span>: inherit</div>
+              <div><span class="kw">effort</span>: high</div>
+              <div><span class="kw">context</span>: fork <span class="cm"># run in a subagent</span></div>
+              <div><span class="kw">agent</span>: code-reviewer <span class="cm"># which subagent</span></div>
+              <div><span class="kw">background</span>: false <span class="cm"># only with context: fork</span></div>
+              <div><span class="kw">paths</span>: [<span class="st">"**/*.ts"</span>] <span class="cm"># auto-activate scope</span></div>
+              <div><span class="kw">shell</span>: bash <span class="cm">| powershell</span></div>
+              <div><span class="kw">metadata</span>: { <span class="kw">category</span>: development }</div>
+              <div><span class="kw">license</span>: MIT</div>
+              <div><span class="kw">compatibility</span>: <span class="st">Repo available locally.</span> <span class="cm"># ≤500</span></div>
+              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }</div>
+              <div>---</div>
+              <div>Review the code at $path and report issues.</div>
+            </div>
+          </div>
+        </div>
+        <p class="callout" style="border-color:var(--accent);margin-top:10px;padding-top:7px;padding-bottom:7px"><span style="font-size:14.5px;color:var(--navy);font-weight:600"><span class="t-en">⚠️ Not a typo: agent keys are <b>camelCase</b>, skill keys are <b>kebab-case</b> — except <code>when_to_use</code>. A misspelled key is ignored silently.</span><span class="t-he">⚠️ לא טעות: מפתחות של אג׳נט הם <b>camelCase</b>, של skill הם <b>kebab-case</b> — חוץ מ-<code>when_to_use</code>. מפתח שגוי מתעלמים ממנו בשקט.</span></span></p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 5</b> · Dynamic Workflows</span><span class="t-he"><b>מפגש 5</b> · וורקפלואוז דינמיים</span></span></div>
+      <div class="notes-src">שקף רפרנס — לא עוברים עליו שדה-שדה, אלא מראים <b>כמה גדול המשטח</b> ומצביעים על 4–5 שדות שבאמת משנים. הכלל שחוזר מהשקף הקודם: <b>רק <code>name</code> ו-<code>description</code> הם חובה באג׳נט</b>; כל השאר אופציונלי, וב-skill אפילו ה-<code>name</code> אופציונלי (שם ההפעלה מגיע מ<b>שם התיקייה</b>). מה שכן שווה לעצור עליו: (1) <code>isolation: worktree</code> — האג׳נט רץ ב-git worktree זמני ומבודד, זה הפתרון להרצת כמה אג׳נטים במקביל בלי שידרכו אחד לשני; (2) <code>maxTurns</code> ו-<code>effort</code> — שתי ידיות של תקציב, האחת על מספר הסיבובים והשנייה על עומק החשיבה; (3) <code>skills</code> באג׳נט <b>טוען מראש</b> את התוכן המלא של ה-skill לתוך ההקשר של תת-הסוכן — זה ההפך מהטעינה-לפי-דרישה שראינו במפגש 3; (4) <code>context: fork</code> ב-skill — זו הנקודה שבה skill מפסיק להיות inline ומתחיל להיות תת-סוכן, ואז <code>agent:</code> קובע <b>איזה</b> תת-סוכן. ה-callout למטה הוא הדבר שהכי מבזבז זמן בפועל: <b>אג׳נטים ב-camelCase, skills ב-kebab-case</b>, ו-<code>when_to_use</code> חורג לשניהם עם קווים תחתונים. שדה שגוי פשוט מתעלמים ממנו בשקט — אין הודעת שגיאה — אז הבאג מתגלה רק כשמשהו לא קורה. שתי נקודות תחביר קטנות: <code>manual</code> ב-<code>permissionMode</code> הוא <b>שם נרדף ל-<code>default</code></b> (מ-v2.1.200), לא מצב שביעי; ו-<code>shell</code> מקבל רק <code>bash</code> או <code>powershell</code>. גילוי נאות לכיתה: <code>experimental.cacheTtl</code> הוא, כשמו, ניסיוני. (מקורות: docs/sub-agents, docs/skills.)</div>
+    </section>
+
+    <!-- 19d · AGENT VS SKILL -->
+    <section class="slide">
+      <div class="s-head"><span class="s-kicker"><span class="t-en">Dynamic Workflows</span><span class="t-he">וורקפלואוז דינמיים</span></span></div>
+      <h2 class="s-title"><span class="t-en">Agent vs Skill — the real differences</span><span class="t-he">אג׳נט מול Skill — ההבדלים האמיתיים</span></h2>
+      <div class="s-body">
+        <table class="tbl compact">
+          <thead><tr><th style="width:24%"><span class="t-en">Capability</span><span class="t-he">יכולת</span></th><th style="width:38%"><span class="t-en">Agent</span><span class="t-he">אג׳נט</span></th><th><span class="t-en">Skill</span><span class="t-he">Skill</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="t-en">Execution context</span><span class="t-he">הקשר ריצה</span></td><td><span class="t-en"><b>Always</b> a separate subagent context</span><span class="t-he"><b>תמיד</b> הקשר נפרד של תת-סוכן</span></td><td><span class="t-en"><b>Inline</b> by default — <code>context: fork</code> to separate</span><span class="t-he"><b>Inline</b> כברירת מחדל — <code>context: fork</code> כדי להפריד</span></td></tr>
+            <tr><td><span class="t-en">Invocation</span><span class="t-he">הפעלה</span></td><td><span class="t-en">Delegation · <code>@name</code> · <code>--agent</code> · the Agent tool</span><span class="t-he">האצלה · <code>@name</code> · <code>--agent</code> · כלי ה-Agent</span></td><td><span class="t-en"><code>/skill-name</code> and/or automatic by <code>description</code></span><span class="t-he"><code>/skill-name</code> ו/או אוטומטית לפי <code>description</code></span></td></tr>
+            <tr><td><code>name</code> · <code>description</code></td><td><span class="t-en">Both <b class="ok">required</b></span><span class="t-he">שניהם <b class="ok">חובה</b></span></td><td><span class="t-en"><code>name</code> optional (dir wins) · <code>description</code> recommended</span><span class="t-he"><code>name</code> אופציונלי (התיקייה מנצחת) · <code>description</code> מומלץ</span></td></tr>
+            <tr><td><span class="t-en">Tool control</span><span class="t-he">שליטה בכלים</span></td><td><span class="t-en"><b>Defines</b> the tool set — <span style="direction:ltr;unicode-bidi:isolate;white-space:nowrap"><code>tools</code> + <code>disallowedTools</code></span></span><span class="t-he"><b>מגדיר</b> את סט הכלים — <span style="direction:ltr;unicode-bidi:isolate;white-space:nowrap"><code>tools</code> + <code>disallowedTools</code></span></span></td><td><span class="t-en">Only <b>grants / removes</b> while active — <span style="direction:ltr;unicode-bidi:isolate;white-space:nowrap"><code>allowed-tools</code> + <code>disallowed-tools</code></span></span><span class="t-he">רק <b>מעניק / מסיר</b> בזמן שהוא פעיל — <span style="direction:ltr;unicode-bidi:isolate;white-space:nowrap"><code>allowed-tools</code> + <code>disallowed-tools</code></span></span></td></tr>
+            <tr><td><code>model</code></td><td><span class="t-en">The subagent's model</span><span class="t-he">המודל של תת-הסוכן</span></td><td><span class="t-en">Current-turn override; with <code>context: fork</code> the forked model</span><span class="t-he">דריסה לתור הנוכחי; עם <code>context: fork</code> — מודל ה-fork</span></td></tr>
+            <tr><td><code>background</code></td><td><span class="t-en">Forces background execution</span><span class="t-he">כופה ריצה ברקע</span></td><td><span class="t-en">Only with <code>context: fork</code> — wait vs background</span><span class="t-he">רק עם <code>context: fork</code> — להמתין מול רקע</span></td></tr>
+            <tr><td><code>hooks</code> · <code>effort</code></td><td><span class="t-en"><b class="ok">Yes</b> — agent-scoped lifecycle</span><span class="t-he"><b class="ok">כן</b> — מחזור חיים בתחום האג׳נט</span></td><td><span class="t-en"><b class="ok">Yes</b> — active only while the skill runs</span><span class="t-he"><b class="ok">כן</b> — פעיל רק בזמן ריצת ה-skill</span></td></tr>
+            <tr><td><span class="t-en">Agent-only</span><span class="t-he">רק באג׳נט</span></td><td colspan="2"><code>permissionMode</code> · <code>maxTurns</code> · <code>skills</code> · <code>mcpServers</code> · <code>memory</code> · <code>isolation</code> · <code>color</code> · <code>initialPrompt</code> · <code>experimental.cacheTtl</code></td></tr>
+            <tr><td><span class="t-en">Skill-only</span><span class="t-he">רק ב-Skill</span></td><td colspan="2"><code>when_to_use</code> · <code>argument-hint</code> · <code>arguments</code> · <code>disable-model-invocation</code> · <code>user-invocable</code> · <code>context</code> · <code>agent</code> · <code>paths</code> · <code>shell</code> · <code>metadata</code> · <code>license</code> · <code>compatibility</code></td></tr>
+          </tbody>
+        </table>
+        <p class="callout" style="border-color:var(--cyan);margin-top:10px;padding-top:7px;padding-bottom:7px"><span style="font-size:14.5px;color:var(--navy);font-weight:600"><span class="t-en">The one-line rule: an <b>agent</b> is <i>who</i> does the work — a whole worker with its own context and budget. A <b>skill</b> is <i>how</i> a piece of work is done — instructions injected into whoever is already working.</span><span class="t-he">הכלל במשפט: <b>אג׳נט</b> הוא <i>מי</i> עושה את העבודה — עובד שלם עם הקשר ותקציב משלו. <b>Skill</b> הוא <i>איך</i> עושים פיסת עבודה — הוראות שמוזרקות למי שכבר עובד.</span></span></p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 5</b> · Dynamic Workflows</span><span class="t-he"><b>מפגש 5</b> · וורקפלואוז דינמיים</span></span></div>
+      <div class="notes-src">זה השקף שסוגר בלבול שמלווה תלמידים מהמפגש השלישי: <b>מתי skill ומתי אג׳נט?</b> אל תנסו לזכור את הטבלה — תזכרו את המשפט בתחתית: <b>אג׳נט הוא "מי", skill הוא "איך"</b>. אג׳נט הוא עובד שלם — הקשר משלו, תקציב משלו, סט כלים משלו; skill הוא ידע שמוזרק למי שכבר עובד. מזה נגזר כמעט כל השאר בטבלה. שלוש שורות ששווה להתעכב עליהן: (1) <b>שליטה בכלים</b> — אג׳נט <b>מגדיר</b> את הסט (משמיטים <code>tools</code> ← יורש הכל), skill רק <b>מעניק או מסיר</b> באופן זמני בזמן שהוא פעיל; זו הסיבה ש-skill לא יכול להפוך משהו ל-read-only, ואג׳נט כן. (2) <b><code>context: fork</code></b> — הגשר בין השניים: skill רגיל רץ inline בהקשר הנוכחי ו"מלכלך" אותו, ועם <code>context: fork</code> הוא נשלח לתת-סוכן ו-<code>agent:</code> אפילו בוחר איזה. כלומר skill יכול <b>לגייס</b> אג׳נט. (3) <b>הפעלה</b> — אג׳נט מופעל בהאצלה או במפורש, skill יכול להיטען <b>אוטומטית</b> לפי ה-<code>description</code> — וזו בדיוק הסיבה שבמפגש השלישי אמרנו שה-description הוא הדבר הכי חשוב ב-skill. אזהרה מעשית לסיום, ואומרים אותה במפורש: את התוכן של skill או אג׳נט שהורדתם ממקור חיצוני <b>קוראים לפני שמפעילים</b> — skill עם <code>disable-model-invocation: false</code> ו-<code>allowed-tools</code> נדיב הוא למעשה קוד שרץ אצלכם בלי שביקשתם. (מקורות: docs/sub-agents, docs/skills.)</div>
+    </section>
+
     <!-- 20 · WHY WORKFLOWS -->
     <section class="slide">
       <div class="s-head"><span class="s-kicker"><span class="t-en">Dynamic Workflows</span><span class="t-he">וורקפלואוז דינמיים</span></span></div>
@@ -1519,13 +1615,13 @@ body.he-mode .t-he{display:inline!important}
         </div>
         <p style="margin-top:34px;font-size:24px;color:#fff;font-weight:600"><span class="t-en">Thank you 🙏</span><span class="t-he">תודה רבה 🙏</span></p>
       </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 5</b> · 49 / 49</span><span class="t-he"><b>מפגש 5</b> · 49 / 49</span></span></div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><span class="t-en"><b>Session 5</b> · 51 / 51</span><span class="t-he"><b>מפגש 5</b> · 51 / 51</span></span></div>
       <div class="notes-src">סוגרים את הקורס כולו. תודה ענקית לכולכם! לאן ממשיכים מכאן? <b>המשך למידה</b>: docs.anthropic.com, code.claude.com/blog, ו-awesome-claude-code. <b>פנימי</b>: סקירת 90 יום עם הצוות, המשיכו לשפר את <code>CLAUDE.md</code>, שתפו את תוכנית האימוץ. <b>להישאר עדכניים</b>: הכלים בתחום זזים כל חודש — הירשמו ל-release notes, וקודפו לקחים תוך כדי תנועה במקום לחכות לרגע מסודר. שווה להשאיר אותם עם ציפייה מכוילת: חלק ממה שראינו היום ייראה אחרת בעוד חצי שנה, וזה בסדר — <b>ההבחנות נשארות גם כשהתחביר משתנה</b>. המסר הסוגר: הקורס הוא רק ההתחלה, והדבר הכי חשוב עכשיו הוא <b>להשתמש</b> במה שלמדתם על עבודה אמיתית — הקומפאונדינג מתחיל עכשיו. תודה! 🙏</div>
     </section>
 
   </div><!-- /stage -->
 
-  <div id="counter">1 / 49</div>
+  <div id="counter">1 / 51</div>
   <div class="hud">
     <button data-act="lang">🌐 עברית (L)</button>
     <button data-act="notes">🎙 Notes (N)</button>
