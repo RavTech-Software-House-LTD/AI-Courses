@@ -15,12 +15,27 @@ Stdlib only; no dependencies.
 import re, os, base64, mimetypes, json, sys
 
 ROOT = '/Users/netanele/repos/AI-Courses'
+# The 8 Levels of Agentic Engineering, and which levels each session covers.
+# Both are taken verbatim from the canonical source — the "8 levels -> 5 live sessions"
+# section of course/syllabus/RavTech-8-Levels-Overview.html:869-910 (names at :563-820).
+LEVELS = [
+    (1, 'Tab Complete',                       '#3D7AC0'),
+    (2, 'Agent IDE',                          '#1C84C6'),
+    (3, 'Context Engineering',                '#00A6DC'),
+    (4, 'Compounding Engineering',            '#00C8FF'),
+    (5, 'MCP & Skills',                       '#2FD0DC'),
+    (6, 'Harness Engineering',                '#2E9BD8'),
+    (7, 'Background Agents & Orchestration',  '#1E6FC4'),
+    (8, 'Autonomous Agent Teams',             '#ff7a00'),
+]
+
+#    n  English title                  Hebrew title                  levels        tier           deck path
 DECKS = [
-    (1, 'Foundations',                'יסודות',                     'course/session-1/RavTech-Session1-Foundations.html'),
-    (2, 'Spec-Driven & Compounding',  'מונחה-מפרט והנדסה מצטברת',   'course/session-2/RavTech-Session2-SpecDriven-Compounding.html'),
-    (3, 'MCP, Skills & Plugins',      'MCP, Skills ותוספים',        'course/session-3/RavTech-Session3-MCP-Skills-Plugins.html'),
-    (4, 'Harness & Governance',       'הרתמה וממשל',                'course/session-4/RavTech-Session4-Harness-Governance.html'),
-    (5, 'Workflows & Agent Teams',    'Workflows וצוותי סוכנים',    'course/session-5/RavTech-Session5-Workflows-AgentTeams.html'),
+    (1, 'Foundations',                'יסודות',                     [1, 2, 3], 'Foundation → Core',   'course/session-1/RavTech-Session1-Foundations.html'),
+    (2, 'Spec-Driven & Compounding',  'מונחה-מפרט והנדסה מצטברת',   [4],       'Core Practice',       'course/session-2/RavTech-Session2-SpecDriven-Compounding.html'),
+    (3, 'MCP, Skills & Plugins',      'MCP, Skills ותוספים',        [5],       'Core Practice',       'course/session-3/RavTech-Session3-MCP-Skills-Plugins.html'),
+    (4, 'Harness & Governance',       'הרתמה וממשל',                [6],       'Advanced',            'course/session-4/RavTech-Session4-Harness-Governance.html'),
+    (5, 'Workflows & Agent Teams',    'Workflows וצוותי סוכנים',    [7, 8],    'Advanced → Frontier', 'course/session-5/RavTech-Session5-Workflows-AgentTeams.html'),
 ]
 OUT = os.path.join(ROOT, 'course/syllabus/RavTech-All-Sessions-Combined.html')
 
@@ -42,7 +57,7 @@ def inline_assets(html, deck_dir):
 
 decks_data = []
 total = 0
-for num, title_en, title_he, rel in DECKS:
+for num, title_en, title_he, lv, tier, rel in DECKS:
     full = os.path.join(ROOT, rel)
     html = open(full, encoding='utf-8').read()
     print(f'Session {num}: {os.path.getsize(full)//1024} KB')
@@ -51,14 +66,17 @@ for num, title_en, title_he, rel in DECKS:
     total += n
     print(f'  slides: {n}')
     b64 = base64.b64encode(html.encode('utf-8')).decode('ascii')
-    decks_data.append({'n': num, 'en': title_en, 'he': title_he, 'slides': n, 'b64': b64})
+    decks_data.append({'n': num, 'en': title_en, 'he': title_he, 'lv': lv, 'tier': tier, 'slides': n, 'b64': b64})
 
 print(f'TOTAL SLIDES: {total}')
 
 payload = ',\n'.join(
-    '{n:%d,en:%s,he:%s,slides:%d,b64:"%s"}' % (d['n'], json.dumps(d['en'], ensure_ascii=False),
-                                               json.dumps(d['he'], ensure_ascii=False), d['slides'], d['b64'])
+    '{n:%d,en:%s,he:%s,lv:%s,tier:%s,slides:%d,b64:"%s"}' % (
+        d['n'], json.dumps(d['en'], ensure_ascii=False), json.dumps(d['he'], ensure_ascii=False),
+        json.dumps(d['lv']), json.dumps(d['tier'], ensure_ascii=False), d['slides'], d['b64'])
     for d in decks_data)
+
+levels_js = ',\n'.join('{n:%d,name:%s,c:"%s"}' % (n, json.dumps(name), c) for n, name, c in LEVELS)
 
 SHELL = r'''<!DOCTYPE html>
 <!--
@@ -101,7 +119,8 @@ html,body{height:100%;overflow:hidden;background:#050d1c;font-family:'Heebo',sys
 
 /* ── bottom pill: session tabs + global counter ─────────── */
 #bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:120;
-  display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:14px;
+  display:flex;align-items:center;gap:3px;padding:5px 6px;border-radius:14px;
+  max-width:calc(100vw - 20px);
   background:rgba(6,17,38,.86);border:1px solid rgba(255,255,255,.14);
   box-shadow:0 12px 34px rgba(0,0,0,.5);backdrop-filter:blur(10px);
   transition:opacity .25s,transform .25s;direction:ltr}
@@ -110,17 +129,26 @@ html,body{height:100%;overflow:hidden;background:#050d1c;font-family:'Heebo',sys
 html:fullscreen #bar,html:-webkit-full-screen #bar{z-index:2147483647}
 html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #bar::after{content:'';position:absolute;top:100%;left:-24px;right:-24px;height:34px;z-index:-1;pointer-events:auto}
-#bar button{font:inherit;font-size:12px;font-weight:700;color:#a9bcd6;background:transparent;
-  border:1px solid transparent;border-radius:9px;padding:6px 11px;cursor:pointer;white-space:nowrap;
-  display:flex;align-items:center;gap:6px;transition:.15s}
+#bar button{font:inherit;font-size:11.5px;font-weight:700;color:#a9bcd6;background:transparent;
+  border:1px solid transparent;border-radius:9px;padding:6px 8px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:5px;transition:.15s}
 #bar button:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(0,200,255,.35)}
 #bar button:active{transform:translateY(1px)}
 #bar button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 #bar button.on{background:linear-gradient(135deg,var(--blue),#2b6cc0);color:#fff;
   border-color:rgba(0,200,255,.45);box-shadow:0 3px 12px rgba(0,200,255,.22)}
 #bar button .sn{font-family:'JetBrains Mono',monospace;font-size:10.5px;opacity:.75}
-#bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 3px}
-#gcount{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#7f96b6;padding:0 9px;white-space:nowrap}
+#bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 2px;flex:none}
+#bar button .lvp{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;
+  color:#fff;background:var(--lc);border-radius:5px;padding:2px 5px;letter-spacing:.2px;
+  line-height:1;opacity:.92}
+#bar button.on .lvp{opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+@media (min-width:1400px){
+  #bar{gap:5px}
+  #bar button{font-size:12px;padding:6px 11px;gap:6px}
+  #gcount .cw{display:inline}
+}
+#gcount{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7f96b6;padding:0 6px;white-space:nowrap}
 #gcount b{color:var(--cyan);font-weight:700}
 
 /* ── global map (all 230 slides) ────────────────────────── */
@@ -137,6 +165,10 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #gmap .sec h3{color:#fff;font-size:14px;font-weight:800;margin-bottom:9px;display:flex;align-items:center;gap:9px}
 #gmap .sec h3 i{width:9px;height:9px;border-radius:50%;flex:none;font-style:normal}
 #gmap .sec h3 em{font-style:normal;color:#7f96b6;font-weight:600;font-size:11.5px;font-family:'JetBrains Mono',monospace}
+#gmap .sec h3 .lvs{display:inline-flex;align-items:center;gap:4px}
+#gmap .sec h3 .lvs b{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#fff;
+  border-radius:5px;padding:2px 6px;line-height:1;font-weight:700}
+#gmap .sec h3 .lvs u{text-decoration:none;color:#8fa6c4;font-weight:600;font-size:11.5px;margin-left:3px}
 #gmap .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}
 #gmap .c{background:#fff;border-radius:8px;padding:7px 9px;cursor:pointer;border:2px solid transparent;
   min-height:56px;display:flex;flex-direction:column;gap:2px;transition:.12s}
@@ -150,13 +182,27 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:160;display:none;
   background:rgba(8,22,46,.97);border:1px solid rgba(255,255,255,.16);border-radius:16px;
   padding:22px 26px;color:#cfe0f5;box-shadow:0 24px 60px rgba(0,0,0,.6);direction:ltr;min-width:330px}
+#help{position:fixed}
 #help.on{display:block}
-#help h3{color:#fff;font-size:16px;margin-bottom:14px}
+#help h3{color:#fff;font-size:16px;margin-bottom:14px;padding-right:30px}
+#helpX{position:absolute;top:10px;right:11px;width:28px;height:28px;line-height:1;
+  font:400 20px/1 'Heebo',system-ui,sans-serif;color:#9fb4d0;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;transition:.15s}
+#helpX:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(0,200,255,.45)}
+#helpX:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
 #help table{border-collapse:collapse;font-size:13px}
 #help td{padding:4px 0}
 #help td:first-child{padding-right:18px}
 #help kbd{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.18);border-radius:5px;padding:2px 7px;color:#fff}
+#help .hlv{display:flex;align-items:center;gap:5px;padding:3px 0;font-size:12px}
+#help .hlv .hs{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#7f96b6;width:20px}
+#help .hlv b{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#fff;
+  border-radius:5px;padding:2px 5px;line-height:1;font-weight:700}
+#help .hlv .hn{color:#cfe0f5;margin-left:4px}
+.cw{display:none}
+#help .hlv .ht{margin-left:auto;font-size:10.5px;color:#6f86a8;padding-left:14px;white-space:nowrap}
 @media print{#bar,#gmap,#help,#boot{display:none!important}}
 </style>
 </head>
@@ -171,7 +217,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <button onclick="toggleMap()">Close (G)</button></div>
   <div id="gmapBody"></div></div>
 
-<div id="help"><h3>Keyboard</h3><table>
+<div id="help"><button id="helpX" onclick="toggleHelp()" title="Close (Esc)" aria-label="Close">&times;</button><h3>Keyboard</h3><table>
 <tr><td><kbd>→</kbd> <kbd>←</kbd> <kbd>Space</kbd></td><td>Next / previous slide — crosses session boundaries automatically</td></tr>
 <tr><td><kbd>1</kbd>…<kbd>5</kbd></td><td>Jump to session 1–5</td></tr>
 <tr><td><kbd>G</kbd></td><td>Global slide map — all __TOTAL__ slides of the course</td></tr>
@@ -179,7 +225,9 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 <tr><td><kbd>N</kbd></td><td>Presenter notes · <kbd>L</kbd> English / עברית</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen (whole shell — bar stays visible) · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the whole course</td></tr>
-</table></div>
+</table>
+<h3 style="margin:18px 0 10px">The 8 Levels &rarr; 5 sessions</h3>
+<div id="helpLv"></div></div>
 
 <div id="boot"><div class="bw">
   <h1>Agentic Engineering with <span>Claude Code</span></h1>
@@ -192,6 +240,13 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 const DECKS=[
 __PAYLOAD__
 ];
+/* The 8 Levels of Agentic Engineering (course/syllabus/RavTech-8-Levels-Overview.html) */
+const LEVELS=[
+__LEVELS__
+];
+const LV=Object.fromEntries(LEVELS.map(l=>[l.n,l]));
+function lvRange(lv){return lv.length===1?'L'+lv[0]:'L'+lv[0]+'–'+lv[lv.length-1];}
+function lvNames(lv){return lv.map(n=>'L'+n+' '+LV[n].name).join(' · ');}
 const TOTAL=__TOTAL__;
 const OFFSETS=[];{let a=0;for(const d of DECKS){OFFSETS.push(a);a+=d.slides;}}
 
@@ -233,6 +288,7 @@ function wire(i){
   d.addEventListener('click',ev=>{
     const fb=ev.target.closest&&ev.target.closest('[data-act="full"]');
     if(fb){ev.preventDefault();ev.stopPropagation();toggleFull();return;}
+    if(document.getElementById('help').classList.contains('on'))toggleHelp();
     paint();
   },true);
   watchBar(w);
@@ -281,9 +337,9 @@ function toggleFull(){
     const ex=document.exitFullscreen||document.webkitExitFullscreen;
     if(ex)Promise.resolve(ex.call(document)).catch(()=>{});
   }
-  setTimeout(()=>{peekBar();paint();},120);
+  setTimeout(paint,120);
 }
-document.addEventListener('fullscreenchange',()=>{peekBar();setTimeout(paint,80);});
+document.addEventListener('fullscreenchange',()=>setTimeout(paint,80));
 function isRTL(){
   const d=frames[cur]&&frames[cur].contentDocument;
   return d?d.documentElement.getAttribute('dir')==='rtl':false;
@@ -351,6 +407,19 @@ function onKey(e,from){
   dir>0?fwd():back();
 }
 document.addEventListener('keydown',e=>onKey(e,-1),true);
+document.addEventListener('mousedown',e=>{
+  const h=document.getElementById('help');
+  if(h.classList.contains('on')&&!h.contains(e.target)&&!e.target.closest('#bar'))toggleHelp();
+},true);
+
+/* ── the ladder, rendered into the help popup ── */
+(function(){
+  const h=document.getElementById('helpLv');
+  h.innerHTML=DECKS.map(d=>'<div class="hlv"><span class="hs">S'+d.n+'</span>'
+    +d.lv.map(n=>'<b style="background:'+LV[n].c+'">L'+n+'</b>').join('')
+    +'<span class="hn">'+d.lv.map(n=>LV[n].name).join(' · ')+'</span>'
+    +'<span class="ht">'+d.tier+'</span></div>').join('');
+})();
 
 /* ── bottom bar ── */
 function buildBar(){
@@ -359,22 +428,24 @@ function buildBar(){
   DECKS.forEach((d,i)=>{
     const btn=document.createElement('button');
     btn.type='button';
-    btn.innerHTML='<span class="sn">S'+d.n+'</span>'+d.en;
-    btn.title='Session '+d.n+' · '+d.en+' — jump to slide 1 of '+d.slides+'  (key '+d.n+')';
-    btn.onclick=e=>{e.preventDefault();e.stopPropagation();show(i,'first');peekBar();};
+    btn.innerHTML='<span class="sn">S'+d.n+'</span>'+d.en
+      +'<span class="lvp" style="--lc:'+LV[d.lv[d.lv.length-1]].c+'">'+lvRange(d.lv)+'</span>';
+    btn.title='Session '+d.n+' · '+d.en+'\n'+lvNames(d.lv)+'  ('+d.tier+')'
+      +'\nJump to slide 1 of '+d.slides+'   (key '+d.n+')';
+    btn.onclick=e=>{e.preventDefault();e.stopPropagation();show(i,'first');};
     b.appendChild(btn);
   });
   const sep=document.createElement('span');sep.className='sep';b.appendChild(sep);
   const g=document.createElement('span');g.id='gcount';b.appendChild(g);
-  const mb=document.createElement('button');mb.type='button';mb.textContent='Map (G)';mb.title='Slide map of all '+TOTAL+' slides (G)';mb.onclick=e=>{e.stopPropagation();toggleMap();};b.appendChild(mb);
+  const mb=document.createElement('button');mb.type='button';mb.textContent='Map';mb.title='Slide map of all '+TOTAL+' slides (G)';mb.onclick=e=>{e.stopPropagation();toggleMap();};b.appendChild(mb);
   const hb=document.createElement('button');hb.type='button';hb.textContent='?';hb.title='Keyboard shortcuts';hb.onclick=e=>{e.stopPropagation();toggleHelp();};b.appendChild(hb);
 }
 function paint(){
   const btns=document.querySelectorAll('#bar button');
   DECKS.forEach((d,i)=>{if(btns[i])btns[i].classList.toggle('on',i===cur);});
-  const p=deckPos(cur), g=OFFSETS[cur]+p+1;
+  const p=deckPos(cur), g=OFFSETS[cur]+p+1, d=DECKS[cur];
   const el=document.getElementById('gcount');
-  if(el)el.innerHTML='S'+DECKS[cur].n+' <b>'+(p+1)+'</b>/'+DECKS[cur].slides+' &nbsp;·&nbsp; course <b>'+g+'</b>/'+TOTAL;
+  if(el)el.innerHTML='S'+d.n+' <b>'+(p+1)+'</b>/'+d.slides+' · <span class="cw">course </span><b>'+g+'</b>/'+TOTAL;
   markMap(g-1);
 }
 
@@ -387,7 +458,10 @@ function buildMap(){
   let pending=DECKS.length;
   DECKS.forEach((d,i)=>{
     const sec=document.createElement('div');sec.className='sec';
-    sec.innerHTML='<h3><i style="background:'+hues[i]+'"></i>Session '+d.n+' · '+d.en+' <em>'+d.slides+' slides</em></h3><div class="grid" id="gg'+i+'"></div>';
+    sec.innerHTML='<h3><i style="background:'+hues[i]+'"></i>Session '+d.n+' · '+d.en
+      +' <span class="lvs">'+d.lv.map(n=>'<b style="background:'+LV[n].c+'">L'+n+'</b>').join('')
+      +'<u>'+lvNames(d.lv)+'</u></span>'
+      +' <em>'+d.slides+' slides</em></h3><div class="grid" id="gg'+i+'"></div>';
     body.appendChild(sec);
     mount(i,()=>{
       const doc=frames[i].contentDocument, grid=document.getElementById('gg'+i);
@@ -458,30 +532,39 @@ buildBar();
 const barEl=document.getElementById('bar');
 let barPinned=false, barTimer=null;
 function peekBar(){
-  if(barPinned)return;
+  if(barPinned){barEl.classList.remove('hide');clearTimeout(barTimer);return;}
   barEl.classList.remove('hide');
   clearTimeout(barTimer);
   barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');},2600);
 }
+function hideBar(){
+  if(barPinned)return;
+  clearTimeout(barTimer);
+  barTimer=setTimeout(()=>{if(!barPinned&&!barEl.matches(':hover'))barEl.classList.add('hide');},450);
+}
 function pinBar(){barPinned=!barPinned;barEl.classList.toggle('pin',barPinned);peekBar();
   if(barPinned){barEl.classList.remove('hide');clearTimeout(barTimer);}}
 function watchBar(win){
+  // Mouse only: pointing at the bottom strip of the screen reveals the bar.
+  // Keystrokes deliberately do NOT reveal it — presenting shouldn't flash chrome.
   win.addEventListener('mousemove',e=>{
     const h=(win===window?innerHeight:win.innerHeight);
-    if(e.clientY>h-90)peekBar(); },true);
-  win.addEventListener('keydown',peekBar,true);
+    if(e.clientY>h-90)peekBar();
+    else if(!barPinned&&!barEl.matches(':hover'))hideBar();
+  },true);
+  win.addEventListener('mouseleave',()=>{if(!barPinned)hideBar();},true);
 }
 watchBar(window);
 barEl.addEventListener('mouseenter',()=>{clearTimeout(barTimer);barEl.classList.remove('hide');});
-barEl.addEventListener('mouseleave',peekBar);
-peekBar();
+barEl.addEventListener('mouseleave',hideBar);
+barEl.classList.add('hide');
 window.addEventListener('resize',paint);
 </script>
 </body>
 </html>
 '''
 
-shell = SHELL.replace('__PAYLOAD__', payload).replace('__TOTAL__', str(total))
+shell = SHELL.replace('__PAYLOAD__', payload).replace('__LEVELS__', levels_js).replace('__TOTAL__', str(total))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(shell)
 print(f'\nWROTE {OUT}  ({os.path.getsize(OUT)//1024} KB)')
