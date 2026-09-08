@@ -107,6 +107,8 @@ html,body{height:100%;overflow:hidden;background:#050d1c;font-family:'Heebo',sys
   transition:opacity .25s,transform .25s;direction:ltr}
 #bar.hide{opacity:0;transform:translateX(-50%) translateY(20px);pointer-events:none}
 #bar.pin{border-color:rgba(0,200,255,.45)}
+html:fullscreen #bar,html:-webkit-full-screen #bar{z-index:2147483647}
+html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 #bar::after{content:'';position:absolute;top:100%;left:-24px;right:-24px;height:34px;z-index:-1;pointer-events:auto}
 #bar button{font:inherit;font-size:12px;font-weight:700;color:#a9bcd6;background:transparent;
   border:1px solid transparent;border-radius:9px;padding:6px 11px;cursor:pointer;white-space:nowrap;
@@ -175,7 +177,7 @@ html,body{height:100%;overflow:hidden;background:#050d1c;font-family:'Heebo',sys
 <tr><td><kbd>G</kbd></td><td>Global slide map — all __TOTAL__ slides of the course</td></tr>
 <tr><td><kbd>O</kbd></td><td>Current session's own overview &middot; <kbd>M</kbd> Session 2's flow map</td></tr>
 <tr><td><kbd>N</kbd></td><td>Presenter notes · <kbd>L</kbd> English / עברית</td></tr>
-<tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
+<tr><td><kbd>F</kbd></td><td>Fullscreen (whole shell — bar stays visible) · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the whole course</td></tr>
 </table></div>
 
@@ -228,7 +230,11 @@ function wire(i){
   // keep the global counter live as the deck navigates internally
   const c=d.getElementById('counter');
   if(c)new w.MutationObserver(()=>paint()).observe(c,{childList:true,subtree:true,characterData:true});
-  d.addEventListener('click',()=>paint(),true);
+  d.addEventListener('click',ev=>{
+    const fb=ev.target.closest&&ev.target.closest('[data-act="full"]');
+    if(fb){ev.preventDefault();ev.stopPropagation();toggleFull();return;}
+    paint();
+  },true);
   watchBar(w);
   // a language toggle in one deck must reach every already-mounted deck
   new w.MutationObserver(()=>{
@@ -260,6 +266,24 @@ function applyLang(i){
   if(typeof w.setLang==='function')w.setLang(lang,true);
 }
 function spreadLang(from){ frames.forEach((f,k)=>{ if(k!==from)applyLang(k); }); }
+
+/* ── fullscreen must cover the SHELL, not just the active iframe ──
+   Each deck's own F key / ⛶ button calls requestFullscreen() on ITS document,
+   which leaves the session bar (and the map/help) outside the fullscreen element
+   and therefore invisible. We intercept both and fullscreen the shell instead. */
+function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function toggleFull(){
+  const el=document.documentElement;
+  if(!isFull()){
+    const rq=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(rq)Promise.resolve(rq.call(el)).catch(()=>{});
+  }else{
+    const ex=document.exitFullscreen||document.webkitExitFullscreen;
+    if(ex)Promise.resolve(ex.call(document)).catch(()=>{});
+  }
+  setTimeout(()=>{peekBar();paint();},120);
+}
+document.addEventListener('fullscreenchange',()=>{peekBar();setTimeout(paint,80);});
 function isRTL(){
   const d=frames[cur]&&frames[cur].contentDocument;
   return d?d.documentElement.getAttribute('dir')==='rtl':false;
@@ -302,6 +326,7 @@ function onKey(e,from){
   if(/^[1-5]$/.test(k)){e.preventDefault();e.stopPropagation();show(+k-1,'first');return;}
   if(k==='g'||k==='G'||k==='ע'){e.preventDefault();e.stopPropagation();toggleMap();return;}
   if(k==='?'||k==='/'){e.preventDefault();e.stopPropagation();toggleHelp();return;}
+  if(k==='f'||k==='F'||k==='כ'){e.preventDefault();e.stopPropagation();toggleFull();return;}
   if(k==='b'||k==='B'||k==='נ'){e.preventDefault();e.stopPropagation();pinBar();return;}
   if(k==='Escape'){
     if(document.getElementById('gmap').classList.contains('on')){e.preventDefault();e.stopPropagation();toggleMap();return;}
