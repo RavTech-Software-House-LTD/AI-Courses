@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>File Browser — Image selected with EXIF</title>
+<style>
+/*
+  Illustrates:
+  DESIGN.md → Colors (full palette: surfaces, hairline, ink/secondary-ink, accent-selected,
+    surface-selected, icon-folder/file/image), Typography (toolbar-title, tree-item,
+    tree-item-folder, file-name-heading, section-heading, detail-label, detail-value),
+    Layout & Spacing (sidebar-width 260px, row-height 28px, toolbar-height 44px,
+    detail-pane-padding 24px), Shapes (rounded.sm on tree-row-selected, rounded.md on
+    exif-block), Components (toolbar, folder-picker-button [post-pick label], tree-row,
+    tree-row-selected, disclosure-triangle, detail-pane, metadata-row, section-heading,
+    exif-block)
+  EXPERIENCE.md → Information Architecture row "Detail pane — image selected",
+    Component Patterns rows [Folder-picker button (post-pick label), Sidebar tree row,
+    Disclosure triangle, Detail pane, Metadata row, Section heading, EXIF block],
+    State Patterns row "File selected — image, EXIF present" (the flow's climax state),
+    Key Flows → Flow 1 steps 3-7 (tree rendered, nested folders expanded, image selected,
+    EXIF block appears)
+
+  No new component/pattern is introduced beyond DESIGN.md's components tokens and
+  EXPERIENCE.md's Component Patterns table. The outer "browser chrome" wrapper (tab strip
+  + address bar) is a device-frame convention for this mock only, per key-screens.md — it
+  is not part of the app's own rendered surface.
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #DCDCE1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---- Device frame: browser chrome around the app ---- */
+.browser-frame {
+  width: 100%;
+  max-width: 1180px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.12);
+  background: #E4E4E9;
+}
+
+.browser-tabstrip {
+  height: 34px;
+  background: #DEDEE3;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+  border-bottom: 1px solid #C7C7CC;
+}
+
+.traffic-lights { display: flex; gap: 6px; margin-right: 8px; }
+.traffic-lights span {
+  width: 11px; height: 11px; border-radius: 50%; display: inline-block;
+}
+.traffic-lights .red { background: #FF5F57; }
+.traffic-lights .yellow { background: #FEBC2E; }
+.traffic-lights .green { background: #28C840; }
+
+.browser-tab {
+  background: #F3F3F6;
+  border-radius: 6px 6px 0 0;
+  padding: 5px 14px;
+  font-size: 11px;
+  color: #4B4B4F;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-addressbar {
+  height: 38px;
+  background: #F0F0F3;
+  border-bottom: 1px solid #C7C7CC;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.browser-nav-icon {
+  color: #9A9AA0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.browser-url {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #D2D2D7;
+  border-radius: 6px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #4B4B4F;
+  gap: 6px;
+}
+
+.browser-url .lock { font-size: 10px; color: #636366; }
+
+/* ---- App surface ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  background: #FFFFFF;
+}
+
+.toolbar {
+  height: 44px;
+  min-height: 44px;
+  background: #F6F6F8;
+  border-bottom: 1px solid #D2D2D7;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+.folder-picker-button {
+  background: #FFFFFF;
+  border: 1px solid #D2D2D7;
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1D1D1F;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.toolbar-folder-name {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1D1D1F;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* ---- Sidebar tree ---- */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #F5F5F7;
+  border-right: 1px solid #D2D2D7;
+  overflow-y: auto;
+  padding: 6px 0;
+}
+
+.tree-row {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #1D1D1F;
+  cursor: default;
+  border-radius: 4px;
+  margin: 0 4px;
+  width: calc(100% - 8px);
+}
+
+.tree-row.folder { font-weight: 500; }
+
+.tree-row.selected {
+  background: #D9E8FF;
+  color: #1D1D1F;
+}
+
+.disclosure {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #636366;
+  font-size: 9px;
+  transform: rotate(90deg);
+}
+
+.disclosure.collapsed { transform: rotate(0deg); }
+.disclosure.spacer { visibility: hidden; }
+
+.tree-icon {
+  width: 14px;
+  margin-right: 6px;
+  flex: none;
+  font-size: 12px;
+  text-align: center;
+}
+
+.icon-folder { color: #7DABF8; }
+.icon-file { color: #9A9AA0; }
+.icon-image { color: #63B76C; }
+
+.tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.depth-1 { padding-left: 12px; }
+.depth-2 { padding-left: 28px; }
+
+/* ---- Detail pane ---- */
+.detail-pane {
+  flex: 1;
+  background: #FFFFFF;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.file-name-heading {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1D1D1F;
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: #636366;
+  text-transform: uppercase;
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.section-heading.first { margin-top: 16px; }
+
+.metadata-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.metadata-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #636366;
+  width: 108px;
+  flex: none;
+}
+
+.metadata-value {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #1D1D1F;
+}
+
+.exif-block {
+  background: #F5F5F7;
+  border: 1px solid #D2D2D7;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.exif-block .metadata-row:first-child { padding-top: 0; }
+.exif-block .metadata-row:last-child { padding-bottom: 0; }
+
+.caption {
+  text-align: center;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  margin-top: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<div>
+  <div class="browser-frame">
+    <div class="browser-tabstrip">
+      <div class="traffic-lights">
+        <span class="red"></span><span class="yellow"></span><span class="green"></span>
+      </div>
+      <div class="browser-tab">File Browser</div>
+    </div>
+    <div class="browser-addressbar">
+      <span class="browser-nav-icon">&#8592;</span>
+      <span class="browser-nav-icon">&#8594;</span>
+      <span class="browser-nav-icon">&#8635;</span>
+      <div class="browser-url"><span class="lock">&#128274;</span>localhost:5173</div>
+    </div>
+
+    <div class="app" role="application" aria-label="File Browser">
+      <div class="toolbar">
+        <button class="folder-picker-button" type="button">Choose a Different Folder</button>
+        <span class="toolbar-folder-name">Personal Files</span>
+      </div>
+      <div class="app-body">
+
+        <!-- Sidebar tree -->
+        <div class="sidebar" role="tree" aria-label="Personal Files">
+
+          <div class="tree-row folder" role="treeitem" aria-expanded="true">
+            <span class="disclosure">&#9656;</span>
+            <span class="tree-icon icon-folder">&#128193;</span>
+            <span class="tree-name">Vacation Photos</span>
+          </div>
+
+          <div class="tree-row selected depth-1" role="treeitem" aria-selected="true">
+            <span class="disclosure spacer">&#9656;</span>
+            <span class="tree-icon icon-image">&#128247;</span>
+            <span class="tree-name">IMG_4821.jpg</span>
+          </div>
+
+          <div class="tree-row depth-1" role="treeitem">
+            <span class="disclosure spacer">&#9656;</span>
+            <span class="tree-icon icon-image">&#128247;</span>
+            <span class="tree-name">IMG_4830.jpg</span>
+          </div>
+
+          <div class="tree-row depth-1" role="treeitem">
+            <span class="disclosure spacer">&#9656;</span>
+            <span class="tree-icon icon-image">&#128247;</span>
+            <span class="tree-name">IMG_4855.png</span>
+          </div>
+
+          <div class="tree-row folder depth-1" role="treeitem" aria-expanded="false">
+            <span class="disclosure collapsed">&#9656;</span>
+            <span class="tree-icon icon-folder">&#128193;</span>
+            <span class="tree-name">Raw</span>
+          </div>
+
+          <div class="tree-row folder" role="treeitem" aria-expanded="false">
+            <span class="disclosure collapsed">&#9656;</span>
+            <span class="tree-icon icon-folder">&#128193;</span>
+            <span class="tree-name">Documents</span>
+          </div>
+
+          <div class="tree-row folder" role="treeitem" aria-expanded="false">
+            <span class="disclosure collapsed">&#9656;</span>
+            <span class="tree-icon icon-folder">&#128193;</span>
+            <span class="tree-name">Screenshots</span>
+          </div>
+
+          <div class="tree-row" role="treeitem">
+            <span class="disclosure spacer">&#9656;</span>
+            <span class="tree-icon icon-file">&#128196;</span>
+            <span class="tree-name">notes.txt</span>
+          </div>
+
+          <div class="tree-row" role="treeitem">
+            <span class="disclosure spacer">&#9656;</span>
+            <span class="tree-icon icon-file">&#128196;</span>
+            <span class="tree-name">budget.xlsx</span>
+          </div>
+
+        </div>
+
+        <!-- Detail pane -->
+        <div class="detail-pane">
+          <div class="file-name-heading">IMG_4821.jpg</div>
+
+          <div class="section-heading first">File Info</div>
+          <div class="metadata-row">
+            <span class="metadata-label">Name</span>
+            <span class="metadata-value">IMG_4821.jpg</span>
+          </div>
+          <div class="metadata-row">
+            <span class="metadata-label">Size</span>
+            <span class="metadata-value">4.2 MB</span>
+          </div>
+          <div class="metadata-row">
+            <span class="metadata-label">Type</span>
+            <span class="metadata-value">image/jpeg</span>
+          </div>
+          <div class="metadata-row">
+            <span class="metadata-label">Last Modified</span>
+            <span class="metadata-value">Jul 14, 2025, 3:42 PM</span>
+          </div>
+
+          <div class="section-heading">Image</div>
+          <div class="metadata-row">
+            <span class="metadata-label">Width</span>
+            <span class="metadata-value">4032 px</span>
+          </div>
+          <div class="metadata-row">
+            <span class="metadata-label">Height</span>
+            <span class="metadata-value">3024 px</span>
+          </div>
+
+          <div class="section-heading">Exif</div>
+          <div class="exif-block">
+            <div class="metadata-row">
+              <span class="metadata-label">Camera Make</span>
+              <span class="metadata-value">Apple</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Camera Model</span>
+              <span class="metadata-value">iPhone 14 Pro</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Date Taken</span>
+              <span class="metadata-value">Jul 14, 2025, 3:41:58 PM</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">GPS</span>
+              <span class="metadata-value">37.8199&deg; N, 122.4783&deg; W</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <p class="caption">Image file selected in an expanded tree — free metadata, dimensions, and EXIF block</p>
+</div>
+
+</body>
+</html>

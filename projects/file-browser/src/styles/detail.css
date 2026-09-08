@@ -1,0 +1,95 @@
+/*
+  Detail pane: file name heading, section headings, metadata rows, EXIF inset.
+
+  Every design value is read through var(--token) from tokens.css (AD-11). The
+  only literals here are structural: the 1px hairline, 0, and layout keywords.
+  Flat surfaces only — no box-shadow, no gradient. Light mode only, so no
+  prefers-color-scheme block and no breakpoints.
+
+  Imported by DetailPane.tsx, which is the only consumer of these classes.
+*/
+
+/* ---- Pane ---- */
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--spacing-detail-pane-padding);
+  background: var(--colors-surface-detail);
+}
+
+/* The empty state centers itself and carries its own padding. */
+.detail-empty {
+  padding: 0;
+}
+
+.detail-file-name {
+  font-family: var(--typography-file-name-heading-font-family);
+  font-size: var(--typography-file-name-heading-font-size);
+  font-weight: var(--typography-file-name-heading-font-weight);
+  line-height: var(--typography-file-name-heading-line-height);
+  color: var(--colors-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Sections ---- */
+
+.detail-section {
+  flex: 0 0 auto;
+}
+
+.detail-section-heading {
+  margin-top: var(--spacing-5);
+  margin-bottom: var(--spacing-2);
+  font-family: var(--typography-section-heading-font-family);
+  font-size: var(--typography-section-heading-font-size);
+  font-weight: var(--typography-section-heading-font-weight);
+  line-height: var(--typography-section-heading-line-height);
+  letter-spacing: var(--typography-section-heading-letter-spacing);
+  color: var(--colors-text-secondary);
+}
+
+/* ---- Metadata rows: label above, value below (AD-11) ---- */
+
+.metadata-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.metadata-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.metadata-row-label {
+  font-family: var(--typography-detail-label-font-family);
+  font-size: var(--typography-detail-label-font-size);
+  font-weight: var(--typography-detail-label-font-weight);
+  line-height: var(--typography-detail-label-line-height);
+  color: var(--colors-text-secondary);
+}
+
+.metadata-row-value {
+  font-family: var(--typography-detail-value-font-family);
+  font-size: var(--typography-detail-value-font-size);
+  font-weight: var(--typography-detail-value-font-weight);
+  line-height: var(--typography-detail-value-line-height);
+  color: var(--colors-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ---- EXIF inset: tonal, hairline, recessed — never floating ---- */
+
+.exif-block {
+  padding: var(--spacing-4);
+  background: var(--colors-surface-sidebar);
+  border: 1px solid var(--colors-border-hairline);
+  border-radius: var(--rounded-md);
+}

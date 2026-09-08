@@ -1,0 +1,299 @@
+/*
+  App shell: reset, full-height frame, toolbar region, two-pane split,
+  independently scrolling panes, empty state.
+
+  spec-image-preview — the split becomes three regions (sidebar, detail pane,
+  image preview pane) whenever the selection is an image; `.detail-pane`'s own
+  rule below still lives here, but `.image-preview-pane`'s rule lives in its
+  own imagePreview.css, imported only by the component that renders it, the
+  same way `.detail`'s rules live in detail.css rather than here.
+
+  Every design value is read through var(--token) from tokens.css.
+  The only literals here are structural: the 1px hairline, 0, and
+  layout keywords such as 100% and flex ratios.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: var(--colors-surface-app);
+  color: var(--colors-text-primary);
+  font-family: var(--typography-tree-item-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Frame ---- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--colors-surface-app);
+}
+
+/* ---- Toolbar ---- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex: 0 0 auto;
+  height: var(--spacing-toolbar-height);
+  min-height: var(--spacing-toolbar-height);
+  padding: 0 var(--spacing-3);
+  background: var(--colors-surface-toolbar);
+  border-bottom: 1px solid var(--colors-border-hairline);
+}
+
+/* ---- Two-pane split ---- */
+
+.app-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: var(--spacing-sidebar-width);
+  min-width: var(--spacing-sidebar-width);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--colors-surface-sidebar);
+  border-right: 1px solid var(--colors-border-hairline);
+}
+
+.detail-pane {
+  display: flex;
+  flex-direction: column;
+  /*
+    spec-image-preview — `1 1 0` rather than `1 1 auto` so that, when
+    `.image-preview-pane` (imagePreview.css) mounts as a same-valued flex
+    sibling, the two split the remaining width evenly instead of the split
+    being skewed by whichever pane's content happens to be wider. With no
+    sibling present this still fills 100% of the remaining space exactly as
+    `1 1 auto` did.
+  */
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--colors-surface-app);
+}
+
+/* ---- Empty state ---- */
+
+.empty-state {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-5);
+}
+
+.empty-state-text {
+  font-family: var(--typography-empty-state-font-family);
+  font-size: var(--typography-empty-state-font-size);
+  font-weight: var(--typography-empty-state-font-weight);
+  line-height: var(--typography-empty-state-line-height);
+  color: var(--colors-text-secondary);
+  text-align: center;
+}
+
+/* ---- Toolbar contents ---- */
+
+.picker-button {
+  flex: 0 0 auto;
+  padding: var(--spacing-1) var(--spacing-3);
+  background: var(--colors-surface-app);
+  border: 1px solid var(--colors-border-hairline);
+  border-radius: var(--rounded-sm);
+  color: var(--colors-text-primary);
+  font-family: var(--typography-toolbar-title-font-family);
+  font-size: var(--typography-toolbar-title-font-size);
+  font-weight: var(--typography-toolbar-title-font-weight);
+  line-height: var(--typography-toolbar-title-line-height);
+}
+
+.picker-button:hover:not(:disabled) {
+  background: var(--colors-surface-hover);
+}
+
+.picker-button:active:not(:disabled) {
+  background: var(--colors-surface-selected-inactive);
+}
+
+.picker-button:disabled {
+  color: var(--colors-text-disabled);
+}
+
+/*
+  {components.focus-outline} — 2px wide at 2px offset. AD-11 bans transcribing
+  the `components.*` block into tokens.css, and these two values exist nowhere
+  in the four primitive blocks, so they are written here as literals. The colour
+  still comes from a token. Story 1.7 (keyboard tree navigation) was cancelled,
+  but the picker button is still a focusable control and must show focus.
+*/
+.picker-button:focus-visible {
+  outline: 2px solid var(--colors-focus-ring);
+  outline-offset: 2px;
+}
+
+.toolbar-title {
+  flex: 0 1 auto;
+  overflow: hidden;
+  color: var(--colors-text-primary);
+  font-family: var(--typography-toolbar-title-font-family);
+  font-size: var(--typography-toolbar-title-font-size);
+  font-weight: var(--typography-toolbar-title-font-weight);
+  line-height: var(--typography-toolbar-title-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The app's only use of {colors.destructive}. */
+.toolbar-error {
+  flex: 0 1 auto;
+  color: var(--colors-destructive);
+  font-family: var(--typography-toolbar-title-font-family);
+  font-size: var(--typography-toolbar-title-font-size);
+  font-weight: var(--typography-tree-item-font-weight);
+  line-height: var(--typography-toolbar-title-line-height);
+}
+
+/* The app's only pill, and the only use of {rounded.full}. */
+.fallback-badge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--colors-surface-selected-inactive);
+  border-radius: var(--rounded-full);
+  color: var(--colors-text-secondary);
+  font-family: var(--typography-toolbar-title-font-family);
+  font-size: var(--typography-detail-label-font-size);
+  font-weight: var(--typography-tree-item-font-weight);
+  line-height: var(--typography-toolbar-title-line-height);
+  white-space: nowrap;
+}
+
+/* ---- Sidebar tree ---- */
+
+.tree,
+.tree-group {
+  list-style: none;
+}
+
+.tree {
+  padding: var(--spacing-1) 0;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: var(--spacing-row-height);
+  min-height: var(--spacing-row-height);
+  /*
+    {spacing.3} of horizontal padding, plus {spacing.4} of indent per depth
+    level with no limit. The depth is handed down as a bare count in
+    `--tree-depth` so the multiplication happens here and no spacing value is
+    computed in a component.
+  */
+  padding-right: var(--spacing-3);
+  padding-left: calc(var(--spacing-3) + var(--spacing-4) * var(--tree-depth, 0));
+  border-radius: var(--rounded-sm);
+  cursor: default;
+  user-select: none;
+}
+
+.tree-row:hover {
+  background: var(--colors-surface-hover);
+}
+
+/*
+  UX-DR5's third row state, {colors.surface-selected-inactive} for a selected
+  row while the tree does not hold focus, has no trigger: story 1.7 was
+  cancelled, so no row is focusable and the tree can never hold focus. Story 1.6
+  requires selection to be visible in Epic 1, so the active wash is used
+  unconditionally.
+*/
+.tree-row.is-selected {
+  background: var(--colors-surface-selected);
+}
+
+.tree-row-name {
+  overflow: hidden;
+  color: var(--colors-text-primary);
+  font-family: var(--typography-tree-item-font-family);
+  font-size: var(--typography-tree-item-font-size);
+  font-weight: var(--typography-tree-item-font-weight);
+  line-height: var(--typography-tree-item-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One weight heavier than a file name, at the same size. */
+.tree-row-name.is-folder {
+  font-weight: var(--typography-tree-item-folder-font-weight);
+}
+
+/*
+  {components.disclosure-triangle} size: 10px — a `components.*` value with no
+  equivalent in the four primitive blocks, so it is a literal here for the same
+  reason as the focus outline above. Both selectors share the box so file names
+  line up with their sibling folders. DESIGN.md specifies no size for the type
+  icon, so that one takes a token.
+*/
+.disclosure,
+.disclosure-spacer {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+}
+
+.disclosure {
+  fill: var(--colors-text-secondary);
+  transform: rotate(0deg);
+}
+
+/* Rotates on expand and does not change colour. */
+.disclosure.is-expanded {
+  transform: rotate(90deg);
+}
+
+.type-icon {
+  flex: 0 0 auto;
+  width: var(--spacing-4);
+  height: var(--spacing-4);
+  fill: currentcolor;
+}
+
+/* AD-23 — the tint follows `fileKind` and nothing else. */
+.type-icon-folder {
+  color: var(--colors-icon-folder);
+}
+
+.type-icon-file {
+  color: var(--colors-icon-file);
+}
+
+.type-icon-image {
+  color: var(--colors-icon-image);
+}

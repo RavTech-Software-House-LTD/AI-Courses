@@ -1,0 +1,91 @@
+/*
+  Design tokens transcribed from
+  _bmad-output/planning-artifacts/ux-designs/ux-file-browser-2026-08-20/DESIGN.md
+  frontmatter blocks: colors, typography, spacing, rounded.
+
+  Naming: --{block}-{key}. Nested typography roles emit one property per leaf,
+  kebab-cased. Aliases stay as var() references and are never flattened.
+
+  This is the single source of design values. No other file declares one.
+*/
+
+:root {
+  /* colors */
+  --colors-surface-app: #FFFFFF;
+  --colors-surface-sidebar: #F5F5F7;
+  --colors-surface-detail: #FFFFFF;
+  --colors-surface-toolbar: #F6F6F8;
+  --colors-border-hairline: #D2D2D7;
+  --colors-text-primary: #1D1D1F;
+  --colors-text-secondary: #636366;
+  --colors-text-disabled: #AEAEB2;
+  --colors-accent-selected: #0A84FF;
+  --colors-surface-selected: #D9E8FF;
+  --colors-surface-selected-inactive: #E8E8ED;
+  --colors-surface-hover: #ECECEE;
+  --colors-icon-folder: #7DABF8;
+  --colors-icon-file: #9A9AA0;
+  --colors-icon-image: #63B76C;
+  --colors-focus-ring: #0A84FF;
+  --colors-destructive: #D70015;
+
+  /* typography */
+  --typography-toolbar-title-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-toolbar-title-font-size: 13px;
+  --typography-toolbar-title-font-weight: 600;
+  --typography-toolbar-title-line-height: 1.3;
+
+  --typography-tree-item-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-tree-item-font-size: 13px;
+  --typography-tree-item-font-weight: 400;
+  --typography-tree-item-line-height: 1.4;
+
+  --typography-tree-item-folder-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-tree-item-folder-font-size: 13px;
+  --typography-tree-item-folder-font-weight: 500;
+  --typography-tree-item-folder-line-height: 1.4;
+
+  --typography-file-name-heading-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-file-name-heading-font-size: 15px;
+  --typography-file-name-heading-font-weight: 600;
+  --typography-file-name-heading-line-height: 1.3;
+
+  --typography-section-heading-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-section-heading-font-size: 11px;
+  --typography-section-heading-font-weight: 600;
+  --typography-section-heading-line-height: 1.3;
+  --typography-section-heading-letter-spacing: 0.04em;
+
+  --typography-detail-label-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-detail-label-font-size: 12px;
+  --typography-detail-label-font-weight: 400;
+  --typography-detail-label-line-height: 1.4;
+
+  --typography-detail-value-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-detail-value-font-size: 13px;
+  --typography-detail-value-font-weight: 400;
+  --typography-detail-value-line-height: 1.5;
+
+  --typography-empty-state-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --typography-empty-state-font-size: 13px;
+  --typography-empty-state-font-weight: 400;
+  --typography-empty-state-line-height: 1.5;
+
+  /* rounded */
+  --rounded-sm: 4px;
+  --rounded-md: 6px;
+  --rounded-lg: 10px;
+  --rounded-full: 9999px;
+
+  /* spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-sidebar-width: 260px;
+  --spacing-row-height: 28px;
+  --spacing-toolbar-height: 44px;
+  --spacing-detail-pane-padding: var(--spacing-5);
+}

@@ -1,0 +1,309 @@
+<title>Reading Files in the Browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Sans+3:ital,wght@0,300..700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#FBFBFC;
+  --panel:#F2F3F6;
+  --sunken:#E8EAEF;
+  --rule:#D3D7E0;
+  --ink:#191C24;
+  --ink-soft:#565D6E;
+  --ink-faint:#828A9B;
+  --accent:#0A66D6;
+  --accent-soft:#DCE8FA;
+  --parsed:#9A5B00;
+  --parsed-soft:#F7E9D2;
+  --denied:#8C2F2F;
+  --denied-soft:#F5E0E0;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#14161C;
+    --panel:#1C1F27;
+    --sunken:#23262F;
+    --rule:#333845;
+    --ink:#EDEFF4;
+    --ink-soft:#A7AEBE;
+    --ink-faint:#7A8294;
+    --accent:#79B0FF;
+    --accent-soft:#1B2E4A;
+    --parsed:#E8B168;
+    --parsed-soft:#3A2C14;
+    --denied:#E8908F;
+    --denied-soft:#3D1F1F;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#14161C;
+  --panel:#1C1F27;
+  --sunken:#23262F;
+  --rule:#333845;
+  --ink:#EDEFF4;
+  --ink-soft:#A7AEBE;
+  --ink-faint:#7A8294;
+  --accent:#79B0FF;
+  --accent-soft:#1B2E4A;
+  --parsed:#E8B168;
+  --parsed-soft:#3A2C14;
+  --denied:#E8908F;
+  --denied-soft:#3D1F1F;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  font-weight:350;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 96px}
+.col{max-width:63ch}
+
+/* ---- masthead ---- */
+header{padding:64px 0 40px;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);margin:0 0 20px;
+}
+h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(44px,7.5vw,78px);line-height:1.02;letter-spacing:-.015em;
+  margin:0 0 22px;text-wrap:balance;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.standfirst{font-size:20px;line-height:1.55;color:var(--ink-soft);margin:0;max-width:58ch}
+.standfirst strong{color:var(--ink);font-weight:600}
+
+/* ---- sections ---- */
+section{margin:0 0 60px}
+h2{
+  font-family:var(--display);font-weight:400;font-size:33px;line-height:1.15;
+  letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance;
+}
+.kicker{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 10px;
+}
+h3{font-size:17px;font-weight:700;margin:0 0 6px;letter-spacing:-.005em}
+p{margin:0 0 17px}
+code{
+  font-family:var(--mono);font-size:.855em;background:var(--sunken);
+  padding:.1em .38em;border-radius:3px;color:var(--ink);
+}
+
+/* ---- the three tiers ---- */
+.tiers{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:26px 0 8px}
+@media(min-width:760px){.tiers{grid-template-columns:repeat(3,1fr)}}
+.tier{background:var(--panel);padding:22px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.tier-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.chip{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;
+}
+.chip.free{background:var(--accent-soft);color:var(--accent)}
+.chip.parse{background:var(--parsed-soft);color:var(--parsed)}
+.chip.no{background:var(--denied-soft);color:var(--denied)}
+.tier h3{margin:0}
+.cost{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin:0}
+.fields{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.fields li{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.tier.absent .fields li{text-decoration:line-through;text-decoration-color:var(--ink-faint);opacity:.75}
+.tier p.why{font-size:14.5px;line-height:1.5;color:var(--ink-soft);margin:0}
+
+/* ---- adapter figure ---- */
+figure{margin:26px 0 10px}
+.fig-body{border:1px solid var(--rule);border-radius:8px;background:var(--panel);padding:26px 22px;overflow-x:auto}
+figcaption{font-size:14px;color:var(--ink-faint);margin-top:11px;line-height:1.5}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.s-label{font-family:var(--mono);font-size:11px;font-weight:600;fill:var(--ink)}
+.s-sub{font-family:var(--mono);font-size:9.5px;fill:var(--ink-faint)}
+.s-note{font-family:var(--body);font-size:11px;fill:var(--ink-soft);font-style:italic}
+
+/* ---- demo script ---- */
+.script{border-top:1px solid var(--rule);margin:24px 0 0;padding:0;list-style:none;counter-reset:beat}
+.script li{
+  counter-increment:beat;border-bottom:1px solid var(--rule);
+  padding:17px 0 17px 52px;position:relative;
+}
+.script li::before{
+  content:counter(beat);position:absolute;left:0;top:17px;
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);
+  width:30px;text-align:right;
+}
+.script h3{margin:0 0 3px}
+.script p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.55}
+.script li.peak h3{color:var(--parsed)}
+.script li.peak::before{color:var(--parsed)}
+
+/* ---- limits ---- */
+.limits{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:700px){.limits{grid-template-columns:1fr 1fr}}
+.limits li{
+  border-left:2px solid var(--rule);padding:2px 0 2px 15px;
+  font-size:15.5px;line-height:1.55;color:var(--ink-soft);
+}
+.limits li b{color:var(--ink);font-weight:650;display:block;font-size:15px}
+
+/* ---- pull quote ---- */
+.pull{
+  font-family:var(--display);font-size:26px;line-height:1.32;color:var(--ink);
+  border-left:2px solid var(--accent);padding:2px 0 2px 22px;margin:30px 0;
+  max-width:46ch;text-wrap:balance;
+}
+
+/* ---- stack strip ---- */
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 0;padding:0;list-style:none}
+.stack li{
+  font-family:var(--mono);font-size:12px;color:var(--ink-soft);
+  background:var(--sunken);border:1px solid var(--rule);border-radius:5px;padding:5px 10px;
+}
+.stack li b{color:var(--ink);font-weight:600}
+
+footer{border-top:1px solid var(--rule);padding-top:22px;color:var(--ink-faint);font-size:14px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Course assignment · Proof of concept</p>
+  <h1>A file explorer that <em>never uploads anything</em></h1>
+  <p class="standfirst">This demo answers one question: how much can a web page learn about a file on your machine <strong>without a server?</strong> The short answer is more than the obvious four fields — but less than your operating system knows, and the gap between those two is the interesting part.</p>
+</header>
+
+<section class="col">
+  <p class="kicker">The finding</p>
+  <h2>Three tiers of truth about a file</h2>
+  <p>Before writing any interface, the project established what a browser is actually permitted to see. Everything a file manager displays falls into one of three tiers, and the boundaries between them are set by the platform, not by how much effort you spend.</p>
+</section>
+
+<div class="tiers">
+  <div class="tier">
+    <div class="tier-head"><span class="chip free">Tier 1</span><h3>Free</h3></div>
+    <p class="cost">cost: no file read</p>
+    <ul class="fields">
+      <li>name</li><li>size <span style="opacity:.6">— bytes</span></li><li>type <span style="opacity:.6">— MIME</span></li><li>lastModified</li>
+    </ul>
+    <p class="why">Handed over with the <code>File</code> object itself. This is the tier every "browse your files" demo stops at.</p>
+  </div>
+  <div class="tier">
+    <div class="tier-head"><span class="chip parse">Tier 2</span><h3>Parsed</h3></div>
+    <p class="cost">cost: read + decode bytes</p>
+    <ul class="fields">
+      <li>width × height</li><li>Make · Model</li><li>DateTimeOriginal</li><li>GPSLatitude · GPSLongitude</li>
+    </ul>
+    <p class="why">Not given — <em>extracted</em>, by reading the file's own bytes in the page and decoding the EXIF block a camera wrote into it.</p>
+  </div>
+  <div class="tier absent">
+    <div class="tier-head"><span class="chip no">Tier 3</span><h3>Out of reach</h3></div>
+    <p class="cost">cost: impossible</p>
+    <ul class="fields">
+      <li>owner</li><li>permissions</li><li>creation date</li><li>absolute path</li>
+    </ul>
+    <p class="why">Withheld by the browser's sandbox by design. No amount of parsing recovers these — a scoping limit we didn't choose.</p>
+  </div>
+</div>
+
+<section class="col">
+  <p style="font-size:14.5px;color:var(--ink-faint);margin-top:14px">Tier 3 is why this is a <em>file explorer</em> and not a file manager. It's worth stating plainly rather than quietly omitting: the app shows no "Created" date because the browser genuinely does not have one, not because we ran out of time.</p>
+
+  <blockquote class="pull">The demo's whole job is to make the jump from Tier 1 to Tier 2 visible — live, on the grader's screen.</blockquote>
+</section>
+
+<section class="col">
+  <p class="kicker">The complication</p>
+  <h2>Two browsers, two different doors</h2>
+  <p>Getting at a folder at all is not one problem but two. The modern File System Access API — <code>showDirectoryPicker()</code> — is still Chromium-only; Safari and Firefox have no implementation. They fall back to a much older trick: an <code>&lt;input webkitdirectory&gt;</code> element that hands back one flat list of files.</p>
+  <p>These two doors behave differently enough to break an app quietly. One yields directory handles you walk on demand; the other yields a flat array with paths baked into a string. So the app defines a single interface, <code>FolderSource</code>, and makes both doors implement it. Nothing past that boundary knows which one opened.</p>
+</section>
+
+<figure>
+  <div class="fig-body">
+    <svg viewBox="0 0 660 226" role="img" aria-label="Two browser folder-access paths converge on a single FolderSource interface, which feeds one shared tree and detail view.">
+      <rect x="8" y="14" width="176" height="52" rx="6" fill="var(--sunken)" stroke="var(--rule)"/>
+      <text x="96" y="36" text-anchor="middle" class="s-label">showDirectoryPicker()</text>
+      <text x="96" y="52" text-anchor="middle" class="s-sub">Chromium only</text>
+
+      <rect x="8" y="150" width="176" height="52" rx="6" fill="var(--sunken)" stroke="var(--rule)"/>
+      <text x="96" y="172" text-anchor="middle" class="s-label">input webkitdirectory</text>
+      <text x="96" y="188" text-anchor="middle" class="s-sub">Safari · Firefox</text>
+
+      <path d="M184 40 H250 Q262 40 262 62 V102" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <path d="M184 176 H250 Q262 176 262 154 V116" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+
+      <rect x="262" y="86" width="150" height="52" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="337" y="108" text-anchor="middle" class="s-label">FolderSource</text>
+      <text x="337" y="124" text-anchor="middle" class="s-sub">one interface</text>
+
+      <path d="M412 112 H452" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+      <path d="M446 107 L453 112 L446 117 Z" fill="var(--rule)"/>
+
+      <rect x="452" y="52" width="196" height="52" rx="6" fill="var(--panel)" stroke="var(--rule)"/>
+      <text x="550" y="74" text-anchor="middle" class="s-label">one tree, one detail pane</text>
+      <text x="550" y="90" text-anchor="middle" class="s-sub">no branch on which door</text>
+
+      <rect x="452" y="120" width="196" height="52" rx="6" fill="var(--panel)" stroke="var(--rule)" stroke-dasharray="3 3"/>
+      <text x="550" y="142" text-anchor="middle" class="s-label">exifreader</text>
+      <text x="550" y="158" text-anchor="middle" class="s-sub">bytes → Tier 2</text>
+      <path d="M470 104 V120" fill="none" stroke="var(--rule)" stroke-width="1.5"/>
+
+      <text x="337" y="198" text-anchor="middle" class="s-note">the only place either browser API is named</text>
+    </svg>
+  </div>
+  <figcaption>Because the fallback is the only path two of three major browsers can take, it is treated as a first-class route rather than a degraded one — it earns a small status badge in the toolbar, not a warning.</figcaption>
+</figure>
+
+<section class="col">
+  <p class="kicker">Watch for</p>
+  <h2>The demo, beat by beat</h2>
+  <p>Seven moments, in order. The fifth is the one the whole project exists for; the sixth is the one worth pausing on, because handling absence gracefully is harder than handling presence.</p>
+</section>
+
+<ol class="script">
+  <li><h3>Cold open</h3><p>An empty two-pane window. One button: <em>Choose Folder</em>. Nothing has been loaded, and nothing will be sent anywhere.</p></li>
+  <li><h3>The OS dialog opens</h3><p>Your real system folder picker — not a web imitation. Read access only; no write permission is ever requested.</p></li>
+  <li><h3>The tree fills in</h3><p>The whole folder renders at once, nested to any depth. Arrow keys walk it; the entire app is operable without a mouse.</p></li>
+  <li><h3>A plain file — Tier 1</h3><p>Name, human-readable size, MIME type, modification date. Four facts, no file content read at all.</p></li>
+  <li class="peak"><h3>An image — Tier 2</h3><p>The same four fields, then pixel dimensions, then the camera's own record: make, model, when the shutter fired, and where. Read out of the file's bytes, in the page.</p></li>
+  <li><h3>An image with no EXIF</h3><p>Dimensions still appear; the EXIF panel simply isn't there. No error, no empty box, no "no data found" — absence is rendered as absence.</p></li>
+  <li><h3>The network panel</h3><p>Empty. Zero requests after the page itself loads. That silence is the actual result.</p></li>
+</ol>
+
+<section class="col" style="margin-top:56px">
+  <p class="kicker">Honest scope</p>
+  <h2>What this is not</h2>
+</section>
+<ul class="limits">
+  <li><b>Not a file manager.</b> No editing, moving, renaming, or writing back. Read-only, enforced at the API call.</li>
+  <li><b>No server, no accounts, no storage.</b> Refreshing the page returns it to zero — deliberately, not for lack of plumbing.</li>
+  <li><b>One deep-detail type.</b> Images only. PDF page counts and file hashes were scoped out; one showcase done properly beats three half-finished.</li>
+  <li><b>Desktop, light mode, one layout.</b> No responsive breakpoints and no dark theme, because the delivery context is a shared screen.</li>
+</ul>
+
+<section class="col" style="margin-top:52px">
+  <p class="kicker">Built with</p>
+  <h2>A deliberately boring stack</h2>
+  <p>Every version below was checked against the live registry rather than recalled. One mild surprise: TypeScript's newest release is 7.0.2, but the official Vite React template still pins the 6.x line — so the project stays on what the template ships instead of fighting it.</p>
+  <ul class="stack">
+    <li><b>Vite</b> 8.2.2</li>
+    <li><b>React</b> 19.2.8</li>
+    <li><b>TypeScript</b> ~6.0.2</li>
+    <li><b>exifreader</b> 4.44.1</li>
+    <li><b>runtime deps</b> exactly one</li>
+  </ul>
+</section>
+
+<footer>
+  <p>File Browser — a browser-only proof of concept. Planning artifacts: product brief, PRD, UX design contract, architecture spine, and a ten-story build plan.</p>
+</footer>
+
+</div>

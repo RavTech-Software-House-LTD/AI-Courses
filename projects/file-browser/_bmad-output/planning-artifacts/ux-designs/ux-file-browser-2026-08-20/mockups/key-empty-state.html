@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>File Browser — Pre-pick state</title>
+<style>
+/*
+  Illustrates:
+  DESIGN.md → Colors (surface-app, surface-sidebar, surface-toolbar, border-hairline,
+    text-primary, text-secondary), Typography (toolbar-title, empty-state),
+    Layout & Spacing (sidebar-width 260px, toolbar-height 44px),
+    Components (toolbar, folder-picker-button, empty-state)
+  EXPERIENCE.md → Information Architecture row "Pre-pick (empty app)",
+    Component Patterns row [Folder-picker button], State Patterns row
+    "Cold open, no folder picked", Voice and Tone row "Choose a folder to get started.",
+    Key Flows → Flow 1 step 1 (cold-open state)
+
+  This mock intentionally omits the browser-fallback-badge (not applicable to this
+  scenario) and does not invent any copy beyond EXPERIENCE.md's Voice and Tone table.
+  The outer "browser chrome" wrapper (tab strip + address bar) is a device-frame
+  convention for this mock only, per key-screens.md — it is not part of the app's own
+  rendered surface and does not violate DESIGN.md's "no OS window chrome" rule, which
+  applies to the app content inside the frame.
+*/
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #DCDCE1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ---- Device frame: browser chrome around the app ---- */
+.browser-frame {
+  width: 100%;
+  max-width: 1180px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.28), 0 2px 8px rgba(0,0,0,0.12);
+  background: #E4E4E9;
+}
+
+.browser-tabstrip {
+  height: 34px;
+  background: #DEDEE3;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+  border-bottom: 1px solid #C7C7CC;
+}
+
+.traffic-lights { display: flex; gap: 6px; margin-right: 8px; }
+.traffic-lights span {
+  width: 11px; height: 11px; border-radius: 50%; display: inline-block;
+}
+.traffic-lights .red { background: #FF5F57; }
+.traffic-lights .yellow { background: #FEBC2E; }
+.traffic-lights .green { background: #28C840; }
+
+.browser-tab {
+  background: #F3F3F6;
+  border-radius: 6px 6px 0 0;
+  padding: 5px 14px;
+  font-size: 11px;
+  color: #4B4B4F;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-addressbar {
+  height: 38px;
+  background: #F0F0F3;
+  border-bottom: 1px solid #C7C7CC;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.browser-nav-icon {
+  color: #9A9AA0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.browser-url {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid #D2D2D7;
+  border-radius: 6px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+  color: #4B4B4F;
+  gap: 6px;
+}
+
+.browser-url .lock { font-size: 10px; color: #636366; }
+
+/* ---- App surface ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 640px;
+  background: #FFFFFF;
+}
+
+.toolbar {
+  height: 44px;
+  min-height: 44px;
+  background: #F6F6F8;
+  border-bottom: 1px solid #D2D2D7;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.folder-picker-button {
+  background: #FFFFFF;
+  border: 1px solid #D2D2D7;
+  border-radius: 4px;
+  padding: 5px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #1D1D1F;
+  cursor: default;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #F5F5F7;
+  border-right: 1px solid #D2D2D7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.empty-state {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #636366;
+  text-align: center;
+}
+
+.detail-pane {
+  flex: 1;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.caption {
+  text-align: center;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  margin-top: 14px;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<div>
+  <div class="browser-frame">
+    <div class="browser-tabstrip">
+      <div class="traffic-lights">
+        <span class="red"></span><span class="yellow"></span><span class="green"></span>
+      </div>
+      <div class="browser-tab">File Browser</div>
+    </div>
+    <div class="browser-addressbar">
+      <span class="browser-nav-icon">&#8592;</span>
+      <span class="browser-nav-icon">&#8594;</span>
+      <span class="browser-nav-icon">&#8635;</span>
+      <div class="browser-url"><span class="lock">&#128274;</span>localhost:5173</div>
+    </div>
+
+    <div class="app" role="application" aria-label="File Browser">
+      <div class="toolbar">
+        <button class="folder-picker-button" type="button">Choose Folder</button>
+      </div>
+      <div class="app-body">
+        <div class="sidebar">
+          <p class="empty-state">Choose a folder to get started.</p>
+        </div>
+        <div class="detail-pane">
+          <p class="empty-state">Choose a folder to get started.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="caption">Cold open — no folder picked yet</p>
+</div>
+
+</body>
+</html>
