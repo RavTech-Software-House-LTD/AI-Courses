@@ -18,10 +18,10 @@ h1,h2,h3,h4{margin:0;font-family:'Rubik',sans-serif}
 .mast h1 em{font-style:normal;color:var(--cyan)}
 .mast .sub{font-size:8.6pt;color:#c3d3e6;font-weight:500}
 .facts{display:flex;gap:0;margin-top:6px;border-top:1px solid rgba(255,255,255,.18);padding-top:5px}
-.facts div{flex:1;border-left:1px solid rgba(255,255,255,.14);padding-left:8px}
+.facts div{flex:1;border-left:1px solid rgba(255,255,255,.14);padding-left:7px}
 .facts div:first-child{border-left:0;padding-left:0}
 .facts .k{font-size:6.1pt;letter-spacing:.11em;text-transform:uppercase;color:#8fb8d6}
-.facts .v{font-size:8.4pt;font-weight:700;color:#fff}
+.facts .v{font-size:8.1pt;font-weight:700;color:#fff}
 
 /* section chrome */
 .sec{margin-top:5px}
@@ -55,14 +55,12 @@ ul.tick{margin:0;padding-left:11px} ul.tick li{margin-bottom:0.5px;color:var(--m
 ul.tick li::marker{color:var(--cyan)}
 ul.no li::marker{color:var(--mut2)}
 
-/* toolkit + prereq */
+/* toolkit */
 table.tk{width:100%;border-collapse:collapse;font-size:7.4pt}
 table.tk td{border-bottom:1px solid var(--line);padding:1.9px 5px;vertical-align:top}
 table.tk tr:last-child td{border-bottom:0}
 .tkn{font-weight:700;color:var(--navy);width:120px;font-family:'JetBrains Mono',monospace;font-size:6.9pt}
 .tks{width:50px;text-align:right;color:var(--mut2);font-weight:600;white-space:nowrap}
-.pq{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px;font-size:7.4pt}
-.pq b{color:var(--navy)} .pq span{color:var(--mut)}
 
 /* deliverables */
 .dl{border:1px solid var(--line);border-left:2.5px solid var(--accent);border-radius:4px;padding:4px 6px;background:#fff}
@@ -70,20 +68,19 @@ table.tk tr:last-child td{border-bottom:0}
 .dl h4{font-size:8pt;color:var(--navy);margin:0 0 2px}
 .dl p{color:var(--mut);margin:0}
 
-/* session cards */
-.grid{column-count:2;column-gap:5.5px}
-.sess{border:1px solid var(--line);border-radius:4px;padding:4px 6px 4.5px;background:#fff;break-inside:avoid;margin-bottom:5px;display:inline-block;width:100%}
-.sh{display:flex;gap:6px;align-items:flex-start;margin-bottom:3px}
-.sn{flex:none;width:16px;height:16px;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;font-size:8pt;display:flex;align-items:center;justify-content:center;line-height:1}
-.sh h3{font-size:8.9pt;font-weight:700;color:var(--navy);letter-spacing:-.2px;line-height:1.14;margin-top:1px}
-.stag{display:inline-block;margin-bottom:1px}
-.topics{font-size:7.1pt;color:var(--mut);margin-bottom:2.5px}
+/* curriculum table */
+table.cur{width:100%;border-collapse:collapse;font-size:7.6pt;table-layout:fixed;line-height:1.32}
+table.cur th{font-family:'Rubik',sans-serif;font-size:6.3pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);text-align:left;padding:0 6px 3px;border-bottom:1.5px solid var(--cyan)}
+table.cur td{border-bottom:1px solid var(--line);padding:5px 7px;vertical-align:top}
+table.cur tbody tr:nth-child(even){background:var(--tint)}
+table.cur tr:last-child td{border-bottom:0}
+.cnum{width:18px;font-family:'Rubik',sans-serif;font-weight:700;font-size:9pt;color:var(--cyan);text-align:center;line-height:1.1}
+.cses{width:158px;overflow:hidden}
+.ctag{display:inline-block;margin-bottom:2px;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+.ctit{display:block;font-family:'Rubik',sans-serif;font-weight:700;font-size:8.4pt;color:var(--navy);letter-spacing:-.2px;line-height:1.16}
+.chrs{display:inline-block;margin-top:2px;font-size:6.4pt;font-weight:700;color:var(--blue);background:var(--tint2);border:1px solid #cfe0f2;border-radius:9px;padding:.5px 5px;line-height:1.5}
+.ctop{color:var(--mut)}
 .tp:not(:last-child)::after{content:' · ';color:var(--cyan);font-weight:700}
-.blk{font-size:7.1pt;color:var(--mut);margin-top:2px}
-.blk.out{color:var(--ink);background:var(--tint);border-radius:3px;padding:2.5px 5px;margin-top:3px}
-.bl{display:inline-block;font-size:6.1pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:.5px 4.5px;margin-right:4px;vertical-align:1.5px}
-.bl-d{background:var(--accent)} .bl-l{background:#1c6b3f} .bl-h{background:var(--mut2)} .bl-o{background:var(--navy)}
-.topics .bl{background:var(--cyan);color:var(--navy)}
 
 .foot{margin-top:4px;padding-top:2.5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:6.5pt;color:var(--mut2)}
 </style>
@@ -95,11 +92,12 @@ table.tk tr:last-child td{border-bottom:0}
   <h1>Agentic Engineering with <em>Claude Code</em></h1>
   <div class="sub">Course syllabus — a hands-on programme for working developers</div>
   <div class="facts">
-   <div><div class="k">Structure</div><div class="v">10 sessions</div></div>
+   <div><div class="k">Structure</div><div class="v">10 sessions × 16 h</div></div>
    <div><div class="k">Framework</div><div class="v">8 capability levels</div></div>
-   <div><div class="k">Each session</div><div class="v">Theory · Live demo · Lab</div></div>
-   <div><div class="k">Audience</div><div class="v">Developers, 2+ years</div></div>
+   <div><div class="k">Each session</div><div class="v">Theory · Demo · Lab</div></div>
+   <div><div class="k">Audience</div><div class="v">Developers, 2+ yrs</div></div>
    <div><div class="k">Delivery</div><div class="v">English or Hebrew</div></div>
+   <div><div class="k">Total</div><div class="v">160 hours</div></div>
   </div>
  </div>
 
@@ -144,88 +142,57 @@ table.tk tr:last-child td{border-bottom:0}
   <h2>Tools and frameworks you’ll actually use<span>The ecosystem</span></h2>
   <table class="tk"><tr><td class="tkn">Graphify</td><td>A knowledge graph of your codebase as persistent memory — navigate structure, not grep.</td><td class="tks">Session 2</td></tr><tr><td class="tkn">GitHub Spec Kit</td><td>The document-first path: Specify → Plan → Tasks → Implement, native to Claude Code.</td><td class="tks">Session 3</td></tr><tr><td class="tkn">BMAD-METHOD</td><td>Specialist agent personas running a four-phase pipeline from brief to shipped story.</td><td class="tks">Session 3</td></tr><tr><td class="tkn">code-review-graph</td><td>Graph-driven review: works out a change’s blast radius and focuses on what it touches.</td><td class="tks">Session 5</td></tr><tr><td class="tkn">awesome-claude-code</td><td>A curated index of plugins, skills, hooks and MCP servers to assemble a stack from.</td><td class="tks">Session 5</td></tr><tr><td class="tkn">Workflow libraries</td><td>Workflow scripts for the common shapes: multi-dimensional review, refactoring, upgrades.</td><td class="tks">Session 9</td></tr></table>
  </div>
- <div class="foot"><span>RavTech · Agentic Engineering with Claude Code</span><span>Page 1 of 3 · Overview, levels &amp; toolkit</span></div>
+ <div class="foot"><span>RavTech · Agentic Engineering with Claude Code</span><span>Page 1 of 2 · Overview, levels &amp; toolkit</span></div>
 </div>
 
 <!-- ============================ PAGE 2 ============================ -->
 <div class="page">
  <div class="sec" style="margin-top:0">
-  <h2>The full curriculum · Sessions 1–5<span>Ten sessions</span></h2>
-  <div class="grid"><div class="sess">
-<div class="sh"><span class="sn">1</span><div><div class="stag t-f">Foundation · Levels 1–2</div><h3>Tab Complete, Agent IDE & Prompt Engineering</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">What actually makes something an agent</span><span class="tp">The paradigm shift</span><span class="tp">The 8-level maturity model</span><span class="tp">Level 1 — Tab Complete</span><span class="tp">Level 2 — Agent IDE</span><span class="tp">Claude Code as a CLI agent</span><span class="tp">The agent loop</span><span class="tp">Installation across platforms (macOS</span><span class="tp">IDE integration: VS Code, JetBrains</span><span class="tp">The slash commands you'll use daily</span><span class="tp">Configuration and where it lives</span><span class="tp">Anatomy of a session</span><span class="tp">Plan Mode — Shift+Tab</span><span class="tp">Prompt engineering as the core skill</span><span class="tp">Vague vs. engineered</span><span class="tp">Seven techniques</span><span class="tp">Prompting tips specific to Claude Code</span><span class="tp">Anti-patterns — the polite-but-vague request</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>Claude Code installed from scratch → <code>/init</code> against an existing repository → an auth module refactored in Plan Mode → the same task as a vague and an engineered prompt, compared side by side.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Install Claude Code, run <code>/init</code> on a live project, inspect <code>/context</code>, make a first real edit through Plan Mode, then rewrite one of your own weak prompts. <span class="bl bl-h">Homework</span>Refactor a small module using Plan Mode, logging where the agent lost the thread. Rewrite three casual prompts and record the difference.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>A mental model of the ladder; Claude Code installed, configured and integrated; fluent Plan Mode; prompts that work the first time.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">2</span><div><div class="stag t-c">Core Practice · Level 3</div><h3>Context Engineering</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">The context ceiling</span><span class="tp">The guiding principle: every token fights for its place</span><span class="tp">Seeing your context</span><span class="tp">Where context actually lives</span><span class="tp">When each piece loads</span><span class="tp">CLAUDE.md — the project constitution</span><span class="tp">Rules and scoping</span><span class="tp">The memory hierarchy</span><span class="tp">Auto-memory: what gets remembered automatically</span><span class="tp">How skills, MCP servers and subagents each consume context</span><span class="tp">Active conversation management</span><span class="tp">Anti-patterns — the bloated CLAUDE.md</span><span class="tp">What to add and what to cut</span><span class="tp">Graphify</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A context-ceiling failure reproduced on a real repository → <code>CLAUDE.md</code> built rule by rule, with one rule’s before/after shown live → path-scoped rules → a Graphify graph generated and queried → context reclaimed with <code>/compact</code>.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Build a <code>CLAUDE.md</code> for your own project from its existing code and conventions, then review it in threes: what is load-bearing, what is noise, what is missing. <span class="bl bl-h">Homework</span>Improve the <code>CLAUDE.md</code> from what actually went wrong — three rules that each trace to a specific mistake. Generate a graph and document three context failures.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Context designed deliberately rather than hoped for; a working memory hierarchy; an instinct for what earns its tokens; a persistent structural memory layer.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">3</span><div><div class="stag t-c">Core Practice · Level 4 + Spec-Driven Development</div><h3>Spec-Driven Development & Compounding Engineering</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">Vibe coding and why it breaks at scale</span><span class="tp">The core inversion of SDD: spec is the artifact, code is the build output</span><span class="tp">EARS notation</span><span class="tp">The project constitution</span><span class="tp">The SDD tool landscape</span><span class="tp">GitHub Spec Kit</span><span class="tp">Specify → Plan → Tasks → Implement</span><span class="tp">The enhancement skills: research notes, data models, API contracts</span><span class="tp">Native integration with Claude Code</span><span class="tp">BMAD-METHOD</span><span class="tp">Installation and the module map</span><span class="tp">The BMM cast — Business Analyst</span><span class="tp">four phases</span><span class="tp">Scale-adaptive tracks</span><span class="tp">Analysis</span><span class="tp">Planning — the PRD workflow</span><span class="tp">Solutioning — architecture, epics and stories</span><span class="tp">Implementation — sprint planning and the per-story build loop</span><span class="tp">Unattended build loops</span><span class="tp">The Test Architect</span><span class="tp">Spec Kit vs. BMAD</span><span class="tp">Level 4 — Compounding Engineering</span><span class="tp">CODIFY is the step everyone skips</span><span class="tp">Subagents for parallel work</span><span class="tp">Sharing the rule library across a team</span><span class="tp">Retrospectives that produce rules</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A feature specified in EARS with Spec Kit through Specify → Plan → Tasks → Implement → the same feature through a full BMAD pipeline with its quality gate → the two compared honestly → a complete PLAN → DELEGATE → ASSESS → CODIFY cycle.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Take a real backlog feature and do both: a short EARS spec in the Spec Kit style and a BMAD Analysis pass. Paired peer review of the two outputs. <span class="bl bl-h">Homework</span>Run a full BMAD cycle on a real feature and compare it to Spec Kit. Codify three recurring agent mistakes as rules, then check the rules held.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Command of both major SDD frameworks and the judgement to pick between them; specs an agent can implement without guessing; a codification discipline.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">4</span><div><div class="stag t-c">Core Practice · Level 5a</div><h3>MCP — Model Context Protocol</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">MCP as the protocol that lets an agent operate your systems</span><span class="tp">The three primitives: tools, resources and prompts</span><span class="tp">Transports — stdio, HTTP and SSE</span><span class="tp">The fine print on SSE and WebSocket connections</span><span class="tp">JSON-RPC under the hood</span><span class="tp">Configuration: .mcp.json</span><span class="tp">Managing servers</span><span class="tp">OAuth flows and handling credentials without leaking them</span><span class="tp">Servers worth connecting</span><span class="tp">Security — tool permissions</span><span class="tp">Writing a custom MCP server</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>Source-control, communications and database servers connected live → a multi-tool task end to end: find an issue → read the code → propose a fix → open a pull request → notify the channel → then a custom MCP server written and called in the same session.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Configure a source-control MCP server on your own project and run real queries — list issues, read a file, comment on a PR — then review the permission scope you granted. <span class="bl bl-h">Homework</span>Configure two more servers for your stack, build a workflow that genuinely needs two at once, and write down the security scoping decisions and why.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Independent MCP configuration; a working grasp of the security model; the ability to write a custom server; external tools as an ordinary part of the workflow.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">5</span><div><div class="stag t-c">Core Practice · Level 5b</div><h3>Skills & Plugins</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">What a skill actually is</span><span class="tp">The SKILL.md format and its frontmatter</span><span class="tp">How skills get loaded</span><span class="tp">Token economics</span><span class="tp">Writing an effective description</span><span class="tp">Authoring a skill end to end</span><span class="tp">Skills vs. static rules</span><span class="tp">Custom slash commands in .claude/commands/</span><span class="tp">Plugins — what they bundle</span><span class="tp">Plugin anatomy: commands</span><span class="tp">Marketplaces — discovery, installation</span><span class="tp">What a real, mature setup looks like once the novelty wears</span><span class="tp">Building an internal team plugin</span><span class="tp">Plugin lifecycle</span><span class="tp">Recommended plugins</span><span class="tp">The decision framework: Skill / Plugin / MCP / Rule</span><span class="tp">Anti-patterns in plugin adoption</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A domain skill built from scratch, its description tested until it triggers reliably → a custom slash command with arguments → a marketplace plugin installed → graph-driven review on a real pull request → an internal team plugin packaged and published.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Create a skill for your own stack — an N+1 query detector, a config validator, a performance reviewer — and test whether it actually loads when it should. <span class="bl bl-h">Homework</span>Publish a skill and a command in a shared repository and confirm a colleague can install both unaided. Install two plugins; record your Skill / Plugin / MCP / Rule decisions.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Skills that trigger when they should and stay quiet when they should not; commands matched to your team; an internal plugin colleagues can install.</div>
-</div></div>
+  <h2>The full curriculum<span>Ten sessions · 16 h each · 160 h total</span></h2>
+  <table class="cur">
+   <thead><tr><th class="cnum">#</th><th class="cses">Session</th><th>Topics covered</th></tr></thead>
+   <tbody><tr>
+<td class="cnum">1</td>
+<td class="cses"><span class="ctag t-f">Foundation · Levels 1–2</span><span class="ctit">Tab Complete, Agent IDE & Prompt Engineering</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">What actually makes something an agent</span><span class="tp">The paradigm shift</span><span class="tp">The 8-level maturity model</span><span class="tp">Level 1 — Tab Complete</span><span class="tp">Level 2 — Agent IDE</span><span class="tp">Claude Code as a CLI agent</span><span class="tp">The agent loop</span><span class="tp">Installation across platforms (macOS</span><span class="tp">IDE integration: VS Code, JetBrains</span><span class="tp">The slash commands you'll use daily</span><span class="tp">Configuration and where it lives</span><span class="tp">Anatomy of a session</span><span class="tp">Plan Mode — Shift+Tab</span><span class="tp">Prompt engineering as the core skill</span><span class="tp">Vague vs. engineered</span><span class="tp">Seven techniques</span><span class="tp">Prompting tips specific to Claude Code</span><span class="tp">Anti-patterns — the polite-but-vague request</span></td>
+</tr><tr>
+<td class="cnum">2</td>
+<td class="cses"><span class="ctag t-c">Core Practice · Level 3</span><span class="ctit">Context Engineering</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">The context ceiling</span><span class="tp">The guiding principle: every token fights for its place</span><span class="tp">Seeing your context</span><span class="tp">Where context actually lives</span><span class="tp">When each piece loads</span><span class="tp">CLAUDE.md — the project constitution</span><span class="tp">Rules and scoping</span><span class="tp">The memory hierarchy</span><span class="tp">Auto-memory: what gets remembered automatically</span><span class="tp">How skills, MCP servers and subagents each consume context</span><span class="tp">Active conversation management</span><span class="tp">Anti-patterns — the bloated CLAUDE.md</span><span class="tp">What to add and what to cut</span><span class="tp">Graphify</span></td>
+</tr><tr>
+<td class="cnum">3</td>
+<td class="cses"><span class="ctag t-c">Core Practice · Level 4 + Spec-Driven Development</span><span class="ctit">Spec-Driven Development & Compounding Engineering</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Vibe coding and why it breaks at scale</span><span class="tp">The core inversion of SDD: spec is the artifact, code is the build output</span><span class="tp">EARS notation</span><span class="tp">The project constitution</span><span class="tp">The SDD tool landscape</span><span class="tp">GitHub Spec Kit</span><span class="tp">Specify → Plan → Tasks → Implement</span><span class="tp">The enhancement skills: research notes, data models, API contracts</span><span class="tp">Native integration with Claude Code</span><span class="tp">BMAD-METHOD</span><span class="tp">Installation and the module map</span><span class="tp">The BMM cast — Business Analyst</span><span class="tp">four phases</span><span class="tp">Scale-adaptive tracks</span><span class="tp">Analysis</span><span class="tp">Planning — the PRD workflow</span><span class="tp">Solutioning — architecture, epics and stories</span><span class="tp">Implementation — sprint planning and the per-story build loop</span><span class="tp">Unattended build loops</span><span class="tp">The Test Architect</span><span class="tp">Spec Kit vs. BMAD</span><span class="tp">Level 4 — Compounding Engineering</span><span class="tp">CODIFY is the step everyone skips</span><span class="tp">Subagents for parallel work</span><span class="tp">Sharing the rule library across a team</span><span class="tp">Retrospectives that produce rules</span></td>
+</tr><tr>
+<td class="cnum">4</td>
+<td class="cses"><span class="ctag t-c">Core Practice · Level 5a</span><span class="ctit">MCP — Model Context Protocol</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">MCP as the protocol that lets an agent operate your systems</span><span class="tp">The three primitives: tools, resources and prompts</span><span class="tp">Transports — stdio, HTTP and SSE</span><span class="tp">The fine print on SSE and WebSocket connections</span><span class="tp">JSON-RPC under the hood</span><span class="tp">Configuration: .mcp.json</span><span class="tp">Managing servers</span><span class="tp">OAuth flows and handling credentials without leaking them</span><span class="tp">Servers worth connecting</span><span class="tp">Security — tool permissions</span><span class="tp">Writing a custom MCP server</span></td>
+</tr><tr>
+<td class="cnum">5</td>
+<td class="cses"><span class="ctag t-c">Core Practice · Level 5b</span><span class="ctit">Skills & Plugins</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">What a skill actually is</span><span class="tp">The SKILL.md format and its frontmatter</span><span class="tp">How skills get loaded</span><span class="tp">Token economics</span><span class="tp">Writing an effective description</span><span class="tp">Authoring a skill end to end</span><span class="tp">Skills vs. static rules</span><span class="tp">Custom slash commands in .claude/commands/</span><span class="tp">Plugins — what they bundle</span><span class="tp">Plugin anatomy: commands</span><span class="tp">Marketplaces — discovery, installation</span><span class="tp">What a real, mature setup looks like once the novelty wears</span><span class="tp">Building an internal team plugin</span><span class="tp">Plugin lifecycle</span><span class="tp">Recommended plugins</span><span class="tp">The decision framework: Skill / Plugin / MCP / Rule</span><span class="tp">Anti-patterns in plugin adoption</span></td>
+</tr><tr>
+<td class="cnum">6</td>
+<td class="cses"><span class="ctag t-a">Advanced · Level 6</span><span class="ctit">Harness Engineering & Governance</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">What a harness is</span><span class="tp">Backpressure — the central idea of this level</span><span class="tp">Constraints over checklists</span><span class="tp">The test as backpressure</span><span class="tp">Hooks — the full lifecycle</span><span class="tp">UserPromptSubmit</span><span class="tp">PreToolUse</span><span class="tp">PostToolUse</span><span class="tp">Stop / StopFailure</span><span class="tp">SubagentStop and Notification</span><span class="tp">The hook contract</span><span class="tp">Configuration in settings.json</span><span class="tp">Common patterns worth stealing</span><span class="tp">CI integration</span><span class="tp">Permission modes</span><span class="tp">Auto mode</span><span class="tp">Configuring permissions properly</span><span class="tp">The Agent Responsibility Contract</span><span class="tp">Governance</span><span class="tp">Audit trails — compliance evidence, and observability</span><span class="tp">Cost — how billing actually works per token</span><span class="tp">Anti-patterns — the wide-open agent with no harness</span></td>
+</tr><tr>
+<td class="cnum">7</td>
+<td class="cses"><span class="ctag t-a">Advanced · Level 7</span><span class="ctit">Background Agents & Orchestration</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Engineering out of the chair</span><span class="tp">The /goal command</span><span class="tp">The evaluator architecture</span><span class="tp">The evaluator cannot run tools</span><span class="tp">Why a separate model evaluates</span><span class="tp">Safety valves</span><span class="tp">Where the cost goes, and why evaluation is the cheap part</span><span class="tp">When /goal is the right tool</span><span class="tp">Headless mode</span><span class="tp">Spend caps for unattended runs</span><span class="tp">Safety in background operations</span><span class="tp">Claude Code in CI</span><span class="tp">The GitHub Action</span><span class="tp">Common Action patterns</span><span class="tp">Event-driven triggers</span><span class="tp">Multi-model orchestration</span></td>
+</tr><tr>
+<td class="cnum">8</td>
+<td class="cses"><span class="ctag t-a">Advanced · Level 7</span><span class="ctit">Loop Engineering</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Three clocks, three primitives</span><span class="tp">The /loop command</span><span class="tp">Self-paced — give a prompt and no interval</span><span class="tp">The maintenance loop</span><span class="tp">Making the loop yours</span><span class="tp">Looping a skill, not just a prompt</span><span class="tp">Termination is a design problem, not an afterthought</span><span class="tp">Guardrails that exist by construction</span><span class="tp">Don't poll what already notifies you</span><span class="tp">Streaming a background process's output rather than</span><span class="tp">Subscribing to another session going idle</span><span class="tp">Scheduled cloud agents (routines)</span><span class="tp">Cron scheduling with an hourly floor, and why the floor exists</span><span class="tp">One-time scheduled runs</span><span class="tp">The escalation ladder</span><span class="tp">Loop-shaped delivery</span><span class="tp">Watchdog and observer patterns</span><span class="tp">Cost control for anything that repeats</span><span class="tp">Anti-patterns</span></td>
+</tr><tr>
+<td class="cnum">9</td>
+<td class="cses"><span class="ctag t-a">Advanced · Level 7</span><span class="ctit">Dynamic Workflows</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Why workflows exist</span><span class="tp">Invocation — the ultracode keyword in your own prompt</span><span class="tp">Why the keyword only counts from a human prompt</span><span class="tp">Authoring an agent</span><span class="tp">Workflow anatomy</span><span class="tp">The building blocks of a workflow script</span><span class="tp">Structured output via schemas</span><span class="tp">Parallel — a barrier: everything runs at once</span><span class="tp">Pipeline — per-item chains with no barrier between stages</span><span class="tp">Phases and logging</span><span class="tp">What a workflow script deliberately can't do</span><span class="tp">Resume — replay the cached prefix, re-run only what changed</span><span class="tp">Isolation</span><span class="tp">Budget, precisely</span><span class="tp">Real limits — concurrency bounded by your machine</span><span class="tp">The canonical pattern</span><span class="tp">Real-world shape: a bulk port at scale</span><span class="tp">A patterns library</span><span class="tp">Workflow vs. /goal vs. agent team</span><span class="tp">Saving, sharing and running workflows</span><span class="tp">Watching a run: pausing, stopping, restarting a single agent</span><span class="tp">Governance</span></td>
+</tr><tr>
+<td class="cnum">10</td>
+<td class="cses"><span class="ctag t-x">Frontier · Level 8 + Adoption</span><span class="ctit">Autonomous Agent Teams & Advanced Orchestration</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Level 8, defined precisely</span><span class="tp">Team architecture</span><span class="tp">Subagents vs. teammates</span><span class="tp">Fresh context, two environments</span><span class="tp">Coordination mechanisms</span><span class="tp">Multi-agent patterns</span><span class="tp">Setup and enablement</span><span class="tp">Risks, honestly</span><span class="tp">When not to use a team</span><span class="tp">Case study: competing hypotheses</span><span class="tp">Human-in-the-loop checkpoints</span><span class="tp">Observer agents</span><span class="tp">Bringing it together — the full ten-session pipeline</span><span class="tp">Team adoption: Pilot → Rollout → Scale</span><span class="tp">Measuring ROI — lead time, cycle time, defect rate, cost</span><span class="tp">Adoption anti-patterns</span></td>
+</tr></tbody>
+  </table>
  </div>
- <div class="foot"><span>RavTech · Agentic Engineering with Claude Code</span><span>Page 2 of 3 · Curriculum, sessions 1–5</span></div>
-</div>
-
-<!-- ============================ PAGE 3 ============================ -->
-<div class="page">
- <div class="sec" style="margin-top:0">
-  <h2>The full curriculum · Sessions 6–10<span>Ten sessions</span></h2>
-  <div class="grid"><div class="sess">
-<div class="sh"><span class="sn">6</span><div><div class="stag t-a">Advanced · Level 6</div><h3>Harness Engineering & Governance</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">What a harness is</span><span class="tp">Backpressure — the central idea of this level</span><span class="tp">Constraints over checklists</span><span class="tp">The test as backpressure</span><span class="tp">Hooks — the full lifecycle</span><span class="tp">UserPromptSubmit</span><span class="tp">PreToolUse</span><span class="tp">PostToolUse</span><span class="tp">Stop / StopFailure</span><span class="tp">SubagentStop and Notification</span><span class="tp">The hook contract</span><span class="tp">Configuration in settings.json</span><span class="tp">Common patterns worth stealing</span><span class="tp">CI integration</span><span class="tp">Permission modes</span><span class="tp">Auto mode</span><span class="tp">Configuring permissions properly</span><span class="tp">The Agent Responsibility Contract</span><span class="tp">Governance</span><span class="tp">Audit trails — compliance evidence, and observability</span><span class="tp">Cost — how billing actually works per token</span><span class="tp">Anti-patterns — the wide-open agent with no harness</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A PreToolUse hook written live to block dangerous shell commands, then tested → a PostToolUse hook writing a full audit log → auto mode on a real feature, the classifier visibly blocking and the agent adapting → hooks wired into CI.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Add defensive hooks to a real project and build enough test harness that the agent knows when it is done — then try to make it do something the hooks should stop. <span class="bl bl-h">Homework</span>Add tests, types, linters and hooks until a small feature runs safely in auto mode, then run one. Write your Agent Responsibility Contract. Run a security review and cost it.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>A production-grade harness; hooks across the session lifecycle; safe auto mode; automated code and security review; cost you can account for.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">7</span><div><div class="stag t-a">Advanced · Level 7</div><h3>Background Agents & Orchestration</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">Engineering out of the chair</span><span class="tp">The /goal command</span><span class="tp">The evaluator architecture</span><span class="tp">The evaluator cannot run tools</span><span class="tp">Why a separate model evaluates</span><span class="tp">Safety valves</span><span class="tp">Where the cost goes, and why evaluation is the cheap part</span><span class="tp">When /goal is the right tool</span><span class="tp">Headless mode</span><span class="tp">Spend caps for unattended runs</span><span class="tp">Safety in background operations</span><span class="tp">Claude Code in CI</span><span class="tp">The GitHub Action</span><span class="tp">Common Action patterns</span><span class="tp">Event-driven triggers</span><span class="tp">Multi-model orchestration</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A <code>/goal</code> set for a long migration with a transcript-provable condition, the evaluator sending the agent back twice → a deliberately unprovable condition shown failing → a headless run with a spend cap → a GitHub Action built live.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Run a real <code>/goal</code> session with a finishing condition written to be verifiable from the transcript, and add one Action to a repository you own. <span class="bl bl-h">Homework</span>Run a <code>/goal</code> session and record how many turns the evaluator rejected, and why. Set up an Action for one job — auto-fixing CI, labelling PRs, a debt scan — and tune it.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Background agents on real work; finishing conditions an evaluator can verify; Claude Code integrated into CI; a deliberate model-per-role strategy.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">8</span><div><div class="stag t-a">Advanced · Level 7</div><h3>Loop Engineering</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">Three clocks, three primitives</span><span class="tp">The /loop command</span><span class="tp">Self-paced — give a prompt and no interval</span><span class="tp">The maintenance loop</span><span class="tp">Making the loop yours</span><span class="tp">Looping a skill, not just a prompt</span><span class="tp">Termination is a design problem, not an afterthought</span><span class="tp">Guardrails that exist by construction</span><span class="tp">Don't poll what already notifies you</span><span class="tp">Streaming a background process's output rather than</span><span class="tp">Subscribing to another session going idle</span><span class="tp">Scheduled cloud agents (routines)</span><span class="tp">Cron scheduling with an hourly floor, and why the floor exists</span><span class="tp">One-time scheduled runs</span><span class="tp">The escalation ladder</span><span class="tp">Loop-shaped delivery</span><span class="tp">Watchdog and observer patterns</span><span class="tp">Cost control for anything that repeats</span><span class="tp">Anti-patterns</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A fixed-interval loop watching a deployment, then the same job as a self-paced loop picking its own cadence, with the printed reasoning compared → a project loop prompt file edited mid-run → the same watch rebuilt as an event-driven push.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Build one loop of each kind — a fixed-interval monitor and a self-paced task — write explicit termination for both, then replace one with an event-driven equivalent. <span class="bl bl-h">Homework</span>Automate one recurring chore as a loop. Place it on the escalation ladder, justify the interval, and write down how it terminates.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>The judgement to pick time, condition or event; loops that terminate on purpose rather than on expiry; recurring work moved onto a schedule.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">9</span><div><div class="stag t-a">Advanced · Level 7</div><h3>Dynamic Workflows</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">Why workflows exist</span><span class="tp">Invocation — the ultracode keyword in your own prompt</span><span class="tp">Why the keyword only counts from a human prompt</span><span class="tp">Authoring an agent</span><span class="tp">Workflow anatomy</span><span class="tp">The building blocks of a workflow script</span><span class="tp">Structured output via schemas</span><span class="tp">Parallel — a barrier: everything runs at once</span><span class="tp">Pipeline — per-item chains with no barrier between stages</span><span class="tp">Phases and logging</span><span class="tp">What a workflow script deliberately can't do</span><span class="tp">Resume — replay the cached prefix, re-run only what changed</span><span class="tp">Isolation</span><span class="tp">Budget, precisely</span><span class="tp">Real limits — concurrency bounded by your machine</span><span class="tp">The canonical pattern</span><span class="tp">Real-world shape: a bulk port at scale</span><span class="tp">A patterns library</span><span class="tp">Workflow vs. /goal vs. agent team</span><span class="tp">Saving, sharing and running workflows</span><span class="tp">Watching a run: pausing, stopping, restarting a single agent</span><span class="tp">Governance</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A multi-dimensional code review built from an empty file: dimensions defined, an agent per dimension with a schema so findings return structured, each finding adversarially verified — verification starting before the last review finishes.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Write and run a workflow against your own repository — a parallel review, a dependency sweep, or bulk test generation — then edit it and resume. <span class="bl bl-h">Homework</span>Write a workflow for a genuinely parallel job. Use schemas so results return structured, set a budget, and report the run’s cost against the sequential equivalent.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Workflows that fan out and verify; structured agent output you can compute over; resume as routine; a clear rule for choosing workflow, goal or team.</div>
-</div><div class="sess">
-<div class="sh"><span class="sn">10</span><div><div class="stag t-x">Frontier · Level 8 + Adoption</div><h3>Autonomous Agent Teams & Advanced Orchestration</h3></div></div>
-<div class="topics"><span class="bl">Theory</span><span class="tp">Level 8, defined precisely</span><span class="tp">Team architecture</span><span class="tp">Subagents vs. teammates</span><span class="tp">Fresh context, two environments</span><span class="tp">Coordination mechanisms</span><span class="tp">Multi-agent patterns</span><span class="tp">Setup and enablement</span><span class="tp">Risks, honestly</span><span class="tp">When not to use a team</span><span class="tp">Case study: competing hypotheses</span><span class="tp">Human-in-the-loop checkpoints</span><span class="tp">Observer agents</span><span class="tp">Bringing it together — the full ten-session pipeline</span><span class="tp">Team adoption: Pilot → Rollout → Scale</span><span class="tp">Measuring ROI — lead time, cycle time, defect rate, cost</span><span class="tp">Adoption anti-patterns</span></div>
-<div class="blk"><span class="bl bl-d">Live demo</span>A three-agent team stood up — a lead plus backend and frontend specialists — pointed at a feature with genuine cross-dependencies → coordination watched through the shared task file and direct messages → a real file conflict resolved live.</div>
-<div class="blk"><span class="bl bl-l">Lab</span>Configure a three-agent team to deliver a small feature — one implementing, one verifying, one documenting — and record where coordination helped and where it merely cost tokens. <span class="bl bl-h">Homework</span>Run an agent team on a real production task. Document coordination patterns, conflicts, interventions and cost against a single agent. Draft your adoption plan.</div>
-<div class="blk out"><span class="bl bl-o">Outcome</span>Agent teams run on real work; peer coordination and its failure modes; the full ten-session pipeline assembled; an adoption plan with metrics.</div>
-</div></div>
- </div>
- <div class="sec">
-  <h2>Prerequisites<span>Before you start</span></h2>
-  <p class="lead" style="margin-bottom:2px">The labs run against real code on your own machine, so these must be in place before session 1.</p>
-  <div class="pq"><div><b>Development experience</b> — <span>~2 years in Python, TypeScript, Java or comparable</span></div><div><b>Git &amp; the command line</b> — <span>Branches, pull requests and a terminal</span></div><div><b>A machine you control</b> — <span>macOS, Linux or Windows/WSL, with install rights</span></div><div><b>A Claude Code subscription</b> — <span>Any paid plan; later sessions vary by plan</span></div><div><b>An editor</b> — <span>VS Code (recommended) or a JetBrains IDE</span></div><div><b>A GitHub account</b> — <span>For the MCP, plugin, CI and Actions work</span></div><div><b>A real project</b> — <span>A working repo; every lab runs against your code</span></div><div><b>A feature in mind</b> — <span>Something real to carry through all ten sessions</span></div></div>
- </div>
- <div class="foot"><span>RavTech · Agentic Engineering with Claude Code</span><span>Page 3 of 3 · Curriculum, sessions 6–10 · Prerequisites</span></div>
+ <div class="foot"><span>RavTech · Agentic Engineering with Claude Code</span><span>Page 2 of 2 · The full curriculum</span></div>
 </div>
