@@ -1,0 +1,197 @@
+<meta charset="utf-8">
+<title>RavTech — Cloud &amp; DevOps Engineering · Syllabus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Rubik:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1f3d;--deep:#0e2138;--blue:#1e4d8b;--cyan:#00c8ff;--accent:#ff7a00;--ink:#16283f;--mut:#51637c;--mut2:#7c8aa3;--line:#d6e0ec;--tint:#f4f8fc;--tint2:#eaf1f9}
+@page{size:Letter;margin:11mm 10mm 9mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Heebo',system-ui,sans-serif;font-size:7.8pt;line-height:1.26;color:var(--ink);background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+code{font-family:'JetBrains Mono',monospace;font-size:.92em;background:var(--tint2);color:var(--blue);padding:0 .22em;border-radius:2px}
+.page{break-after:page} .page:last-child{break-after:auto}
+h1,h2,h3,h4{margin:0;font-family:'Rubik',sans-serif}
+
+/* masthead */
+.mast{background:var(--navy);color:#fff;padding:5px 11px 6px;border-radius:5px;margin-bottom:6px}
+.mast .brand{font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.mast h1{font-size:17pt;font-weight:800;letter-spacing:-.4px;line-height:1.05;margin:3px 0 2px}
+.mast h1 em{font-style:normal;color:var(--cyan)}
+.mast .sub{font-size:8.6pt;color:#c3d3e6;font-weight:500}
+.facts{display:flex;gap:0;margin-top:5px;border-top:1px solid rgba(255,255,255,.18);padding-top:4px}
+.facts div{flex:1;border-left:1px solid rgba(255,255,255,.14);padding-left:7px}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts .k{font-size:6.1pt;letter-spacing:.11em;text-transform:uppercase;color:#8fb8d6}
+.facts .v{font-size:8.1pt;font-weight:700;color:#fff}
+
+/* section chrome */
+.sec{margin-top:4px}
+.sec>h2{font-size:10.2pt;font-weight:700;color:var(--navy);letter-spacing:-.2px;padding-bottom:2px;border-bottom:1.5px solid var(--cyan);margin-bottom:3px}
+.sec>h2 span{float:right;font-size:6.7pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);padding-top:3px}
+.lead{color:var(--mut);font-size:8.1pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+p{margin:0 0 3px}
+
+/* phase chips — colours echo the lifecycle colour-coding of the course */
+.p-ai,.p-code,.p-build,.p-pack,.p-deploy,.p-orch,.p-obs{font-size:6.2pt;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:1px 5px;border-radius:9px;white-space:nowrap}
+.p-ai{background:#e3f7ff;color:#0b6f92}
+.p-code{background:#eceff3;color:#4a5768}
+.p-build{background:#f0e4fb;color:#6b2fa0}
+.p-pack{background:#e2ecfb;color:#1e4d8b}
+.p-deploy{background:#fdecdd;color:#a3510a}
+.p-orch{background:#e4eafb;color:#33409c}
+.p-obs{background:#e7f5ec;color:#1c6b3f}
+
+/* lifecycle table */
+table.lv{width:100%;border-collapse:collapse;font-size:7.5pt}
+table.lv td{border-bottom:1px solid var(--line);padding:2px 5px;vertical-align:top}
+table.lv tr:last-child td{border-bottom:0}
+.lnum{width:132px;white-space:nowrap}
+.ldesc{color:var(--mut)}
+.lsess{width:78px;color:var(--mut2);font-weight:600;text-align:right;white-space:nowrap}
+
+/* generic mini cards */
+.mini{border:1px solid var(--line);border-radius:4px;padding:3.5px 6px;background:var(--tint)}
+.mini p{color:var(--mut);margin:0}
+ul.tick{margin:0;padding-left:11px} ul.tick li{margin-bottom:0.5px;color:var(--mut)}
+ul.tick li::marker{color:var(--cyan)}
+ul.no li::marker{color:var(--mut2)}
+
+/* toolkit */
+table.tk{width:100%;border-collapse:collapse;font-size:7.4pt}
+table.tk td{border-bottom:1px solid var(--line);padding:1.5px 5px;vertical-align:top}
+table.tk tr:last-child td{border-bottom:0}
+.tkn{font-weight:700;color:var(--navy);width:120px;font-family:'JetBrains Mono',monospace;font-size:6.9pt}
+.tks{width:56px;text-align:right;color:var(--mut2);font-weight:600;white-space:nowrap}
+
+/* deliverables */
+.dl{border:1px solid var(--line);border-left:2.5px solid var(--accent);border-radius:4px;padding:4px 6px;background:#fff}
+.dl .no{font-family:'JetBrains Mono',monospace;font-size:6.6pt;color:var(--accent);font-weight:600}
+.dl h4{font-size:8pt;color:var(--navy);margin:0 0 2px}
+.dl p{color:var(--mut);margin:0}
+
+/* curriculum table */
+table.cur{width:100%;border-collapse:collapse;font-size:7.2pt;table-layout:fixed;line-height:1.29}
+table.cur th{font-family:'Rubik',sans-serif;font-size:6.3pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);text-align:left;padding:0 6px 3px;border-bottom:1.5px solid var(--cyan)}
+table.cur td{border-bottom:1px solid var(--line);padding:3.6px 6px;vertical-align:top}
+table.cur tbody tr:nth-child(even){background:var(--tint)}
+table.cur tr:last-child td{border-bottom:0}
+.cnum{width:18px;font-family:'Rubik',sans-serif;font-weight:700;font-size:9pt;color:var(--cyan);text-align:center;line-height:1.1}
+.cses{width:150px;overflow:hidden}
+.ctag{display:inline-block;margin-bottom:2px;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+.ctit{display:block;font-family:'Rubik',sans-serif;font-weight:700;font-size:8pt;color:var(--navy);letter-spacing:-.2px;line-height:1.16}
+.chrs{display:inline-block;margin-top:2px;font-size:6.4pt;font-weight:700;color:var(--blue);background:var(--tint2);border:1px solid #cfe0f2;border-radius:9px;padding:.5px 5px;line-height:1.5}
+.ctop{color:var(--mut)}
+.tp:not(:last-child)::after{content:' · ';color:var(--cyan);font-weight:700}
+.cai{margin-top:1.5px;color:var(--blue);font-style:italic}
+.aik{font-style:normal;display:inline-block;font-size:6.1pt;font-weight:700;letter-spacing:.09em;color:var(--navy);background:var(--cyan);border-radius:6px;padding:.5px 4.5px;margin-right:4px;vertical-align:1px}
+
+.note{margin-top:3px;font-size:7pt;color:var(--mut);background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+.foot{margin-top:3px;padding-top:2px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:6.5pt;color:var(--mut2)}
+</style>
+
+<!-- ============================ PAGE 1 ============================ -->
+<div class="page">
+ <div class="mast">
+  <div class="brand">RavTech · Professional Training Program · 2026</div>
+  <h1>Cloud &amp; <em>DevOps Engineering</em></h1>
+  <div class="sub">A beginner’s course — from your first terminal command to a monitored service running in the cloud</div>
+  <div class="facts">
+   <div><div class="k">Structure</div><div class="v">10 modules × 16 h</div></div>
+   <div><div class="k">Framework</div><div class="v">6 lifecycle phases</div></div>
+   <div><div class="k">Each module</div><div class="v">Theory · Demo · Lab</div></div>
+   <div><div class="k">Audience</div><div class="v">Beginners</div></div>
+   <div><div class="k">Delivery</div><div class="v">English or Hebrew</div></div>
+   <div><div class="k">Total</div><div class="v">160 hours</div></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <h2>Introduction<span>What the course is</span></h2>
+  <div class="two">
+   <div><p><b>This course takes you from “I can write Java” to “my service runs in the cloud, and I can prove it works.”</b> It assumes no web, cloud, Linux, networking or DevOps background — all of it is built from zero — and follows the path code takes in reality: written, built and tested, packaged, deployed, orchestrated, observed.</p><p>Everything is built on <b>one project</b>: a small Tasks API in deliberately plain Java — no framework, so attention stays on the cloud and DevOps around it. It grows module by module — run locally, built by CI, containerised, deployed to AWS from infrastructure code, orchestrated on Kubernetes, then instrumented end to end.</p></div>
+   <div><p><b>The first two modules teach AI tooling, and they are not a detour.</b> Claude Code is introduced as a daily instrument and used in every module that follows — to explain code you have never seen, to draft the YAML, Dockerfiles, Terraform and manifests you are about to learn, and above all to be checked.</p><p><b>Judgement is taught as seriously as generation.</b> A beginner who cannot read what an agent produced is not faster, only less safe — an over-permissive IAM policy or an invented Terraform resource costs real money. The AI modules drill one loop: prompt, read, validate, correct.</p></div>
+  </div>
+  <div class="mini" style="margin-top:4px"><p><b>How each module is built —</b> a <b>theory</b> block introducing the concepts and the failure modes; a <b>live demo</b> applying it to the shared Tasks API; a <b>guided lab</b> worked through together, then an <b>independent lab</b> on your own copy; and <b>homework</b> that builds on the module. Every module ends with something running that did not run before.</p></div>
+ </div>
+
+ <div class="sec">
+  <h2>The path: how code reaches users<span>The map</span></h2>
+  <p class="lead" style="margin-bottom:3px">The modules follow the lifecycle a real change goes through, with AI tooling taught first and then used throughout.</p>
+  <table class="lv"><tr><td class="lnum"><span class="p-ai">AI-Assisted Engineering</span></td><td class="ldesc">Claude Code as a daily tool: read an unfamiliar repo, generate config, verify before you trust it.</td><td class="lsess">Modules 1–2</td></tr><tr><td class="lnum"><span class="p-code">Code</span></td><td class="ldesc">HTTP, the terminal, Linux and Git — the ground everything else stands on.</td><td class="lsess">Module 3</td></tr><tr><td class="lnum"><span class="p-build">Build &amp; Test</span></td><td class="ldesc">Continuous integration: every push builds the JAR and runs the tests.</td><td class="lsess">Module 4</td></tr><tr><td class="lnum"><span class="p-pack">Package</span></td><td class="ldesc">Docker — one image that runs the same on every machine.</td><td class="lsess">Module 5</td></tr><tr><td class="lnum"><span class="p-deploy">Deploy</span></td><td class="ldesc">AWS core services, data and events, then infrastructure as code and automated delivery.</td><td class="lsess">Modules 6–8</td></tr><tr><td class="lnum"><span class="p-orch">Orchestrate</span></td><td class="ldesc">Kubernetes and EKS — running containers declaratively, at scale.</td><td class="lsess">Module 9</td></tr><tr><td class="lnum"><span class="p-obs">Observe</span></td><td class="ldesc">Logs, metrics and traces across the whole chain, closing with the capstone.</td><td class="lsess">Module 10</td></tr></table>
+ </div>
+
+ <div class="sec">
+  <h2>What you leave with<span>Deliverables</span></h2>
+  <div class="two">
+   <div class="dl"><div class="no">Deliverable 01</div><h4>A service you built, running in the cloud</h4><p>The Tasks API taken end to end: built and tested by CI on every push, packaged as a Docker image, deployed to AWS from Terraform, orchestrated on Kubernetes, and instrumented with logs, metrics and traces you can read — demonstrated live in the final module.</p></div><div class="dl"><div class="no">Deliverable 02</div><h4>A repository you can show an employer</h4><p>The repo itself as evidence. <b>Pipeline</b>: <code>ci.yml</code> and the deploy workflow. <b>Packaging</b>: a multi-stage <code>Dockerfile</code>. <b>Infrastructure</b>: Terraform and Kubernetes manifests. <b>Observability</b>: dashboards and alarms. <b>AI practice</b>: a <code>CLAUDE.md</code> and a log of where you caught the agent being wrong.</p></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <h2>Who this course is for<span>Fit</span></h2>
+  <div class="two">
+   <div><p class="lead" style="margin-bottom:2px"><b style="color:var(--navy)">A strong fit if…</b></p><ul class="tick"><li>You finished ~3 months of Java and want to know what happens next</li><li>You write classes and loops, and have never opened a terminal</li><li>You want to use AI tools properly, not paste from a chat box</li><li>You are aiming at a first junior developer or DevOps role</li><li>You learn by building one real thing, not ten exercises</li></ul></div>
+   <div><p class="lead" style="margin-bottom:2px"><b style="color:var(--navy)">Probably not for you if…</b></p><ul class="tick no"><li>You have not programmed before — Java is assumed throughout</li><li>You already run production infrastructure; this starts from zero</li><li>You want a certification cram course; this is hands-on</li><li>You cannot install software or open a cloud account</li></ul></div>
+  </div>
+ </div>
+
+ <div class="sec">
+  <h2>Tools you will actually use<span>The stack</span></h2>
+  <table class="tk"><tr><td class="tkn">Claude Code</td><td>The AI agent used throughout, driven from the terminal.</td><td class="tks">Module 1</td></tr><tr><td class="tkn">Java 17 + Maven</td><td>The language you know, and the build tool CI runs for you.</td><td class="tks">Module 3</td></tr><tr><td class="tkn">Git &amp; GitHub</td><td>Version control, Pull Requests, review, branch protection.</td><td class="tks">Module 3</td></tr><tr><td class="tkn">GitHub Actions</td><td>The CI/CD engine: build, test, push, deploy.</td><td class="tks">Module 4</td></tr><tr><td class="tkn">Docker &amp; Compose</td><td>Packaging the service into an image that runs anywhere.</td><td class="tks">Module 5</td></tr><tr><td class="tkn">AWS</td><td>IAM, EC2, Lambda, S3, DynamoDB, SQS/SNS, ECR, CloudWatch.</td><td class="tks">Module 6</td></tr><tr><td class="tkn">LocalStack</td><td>AWS emulated locally, so practice is free.</td><td class="tks">Module 7</td></tr><tr><td class="tkn">Terraform</td><td>Infrastructure as code — the environment, reproducible.</td><td class="tks">Module 8</td></tr><tr><td class="tkn">Kubernetes</td><td><code>kubectl</code>, manifests, Helm and Amazon EKS.</td><td class="tks">Module 9</td></tr><tr><td class="tkn">OpenTelemetry</td><td>Auto-instrumented traces into X-Ray, plus dashboards.</td><td class="tks">Module 10</td></tr></table>
+  <div class="note"><b>A note on cloud cost —</b> AWS accounts opened since July 2025 use the Free Plan: up to $200 of credit for six months, plus 30+ always-free services. Budgets and billing alarms are set up in module 6 before anything launches, LocalStack replaces the metered services for practice, and every module ends with <code>terraform destroy</code>.</div>
+ </div>
+
+ <div class="foot"><span>RavTech · Cloud &amp; DevOps Engineering</span><span>Page 1 of 2 · Overview, path &amp; stack</span></div>
+</div>
+
+<!-- ============================ PAGE 2 ============================ -->
+<div class="page">
+ <div class="sec" style="margin-top:0">
+  <h2>The full curriculum<span>10 modules · 16 h each · 160 h total</span></h2>
+  <table class="cur">
+   <thead><tr><th class="cnum">#</th><th class="cses">Module</th><th>Topics covered</th></tr></thead>
+   <tbody><tr>
+<td class="cnum">1</td>
+<td class="cses"><span class="ctag p-ai">AI Foundations</span><span class="ctit">AI Coding Agents &amp; Claude Code Fundamentals</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">What makes something an agent — a loop, not a chat box</span><span class="tp">Claude Code, Copilot, Cursor, ChatGPT — where they differ</span><span class="tp">Installing Claude Code — <code>claude</code>, <code>/help</code>, <code>claude doctor</code></span><span class="tp">Explain-first — making an unfamiliar repo explain itself</span><span class="tp">Why you must be able to read what the agent wrote</span><span class="tp">Prompt anatomy — context, task, constraints, output shape</span><span class="tp">Vague vs. engineered — the same request written twice</span><span class="tp">Plan Mode — read-only exploration before a file is touched</span><span class="tp">Permission prompts — what the agent is allowed to change</span><span class="tp">Reading the diff before you accept it</span><span class="tp"><code>/init</code> and <code>CLAUDE.md</code> — the project constitution</span><span class="tp">The context ceiling — why the agent forgets your repo</span><span class="tp">Hallucination on ground you know — the method that does not exist</span><span class="tp">Git as the undo button — <code>git diff</code>, <code>git checkout</code></span><div class="cai"><span class="aik">AI</span>the agent reads Java — the one language you can already judge it on</div></td>
+</tr><tr>
+<td class="cnum">2</td>
+<td class="cses"><span class="ctag p-ai">AI Foundations</span><span class="ctit">AI for the DevOps Stack — Generating &amp; Verifying</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Asking for an artifact, not a paragraph</span><span class="tp">Grounding the agent — Java version, port, region, account</span><span class="tp">Reading a generated workflow YAML — jobs, steps, runners</span><span class="tp">Reading a generated <code>Dockerfile</code> line by line</span><span class="tp">Reading a generated Terraform resource block</span><span class="tp">Reading a generated Kubernetes manifest</span><span class="tp">The cheap check — <code>lint</code>, <code>validate</code>, <code>--dry-run</code></span><span class="tp">Making the agent cite the documentation it used</span><span class="tp">Hallucinated Terraform resources and AWS APIs</span><span class="tp"><code>"Action": "*"</code> — the over-permissive generated policy</span><span class="tp">Least privilege as a prompt constraint</span><span class="tp">Code that bills — the instance size the agent picked for you</span><span class="tp">Destructive commands you never allowlist</span><span class="tp">Secrets that must never enter a prompt or a repository</span><span class="tp"><code>CLAUDE.md</code> for infrastructure conventions — region, tags, naming</span><div class="cai"><span class="aik">AI</span>prompt → read → validate → correct, the loop used in every module after this</div></td>
+</tr><tr>
+<td class="cnum">3</td>
+<td class="cses"><span class="ctag p-code">Code</span><span class="ctit">Foundations: HTTP, Terminal, Linux &amp; Git</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Why DevOps — the “works on my machine” problem</span><span class="tp">Client and server — what a server actually is</span><span class="tp">HTTP from scratch — request, response, ports, <code>localhost</code></span><span class="tp">Methods: <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code></span><span class="tp">Status codes — 2xx, 4xx, 5xx and what they tell you</span><span class="tp">JSON as the wire format</span><span class="tp"><code>curl</code> — talking to a server without a browser</span><span class="tp">The terminal — navigating, files, wildcards</span><span class="tp">Linux essentials — permissions, users, <code>chmod</code></span><span class="tp">Environment variables and the <code>PATH</code></span><span class="tp">Git — repositories, commits and history</span><span class="tp"><code>clone</code>, <code>commit</code>, <code>push</code> and the starter repo</span><span class="tp">What “the cloud” is — IaaS, PaaS, SaaS, regions and zones</span><span class="tp">A tour of the Tasks API — <code>HttpServer</code>, handlers, storage</span><div class="cai"><span class="aik">AI</span>have the agent explain HTTP, <code>curl</code> output and every Linux command</div></td>
+</tr><tr>
+<td class="cnum">4</td>
+<td class="cses"><span class="ctag p-build">Build &amp; Test</span><span class="ctit">Continuous Integration with GitHub Actions</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Branches — working without breaking <code>main</code></span><span class="tp">Pull Requests and code review</span><span class="tp">What CI/CD is, and why you automate from day one</span><span class="tp">Maven — building the Tasks API into a JAR</span><span class="tp">Unit tests — the safety net CI runs for you</span><span class="tp">Linting and code style as a gate</span><span class="tp">YAML — the syntax every tool ahead uses</span><span class="tp">Actions anatomy — workflows, events, jobs, steps</span><span class="tp">Runners — where your build actually executes</span><span class="tp"><code>.github/workflows/ci.yml</code> — the first pipeline</span><span class="tp">Caching dependencies for a faster build</span><span class="tp">Repository secrets, and what must never be committed</span><span class="tp">Status checks and branch protection</span><span class="tp">Reading a red build and fixing it</span><div class="cai"><span class="aik">AI</span>author <code>ci.yml</code> with the agent, then debug the red build together</div></td>
+</tr><tr>
+<td class="cnum">5</td>
+<td class="cses"><span class="ctag p-pack">Package</span><span class="ctit">Containerization with Docker</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">The packaging problem — dependencies, versions, environments</span><span class="tp">Containers vs. virtual machines</span><span class="tp">Docker architecture — client, daemon, registry</span><span class="tp">Images vs. containers</span><span class="tp">Layers and the build cache</span><span class="tp"><code>Dockerfile</code> — <code>FROM</code>, <code>COPY</code>, <code>RUN</code></span><span class="tp"><code>EXPOSE</code>, <code>CMD</code> and <code>ENTRYPOINT</code></span><span class="tp"><code>.dockerignore</code> and the build context</span><span class="tp">Running with <code>-p</code> and <code>-e</code></span><span class="tp"><code>docker ps</code>, <code>docker logs</code>, <code>docker exec</code></span><span class="tp">Volumes and data that outlives a container</span><span class="tp"><code>docker-compose</code> — several services, one command</span><span class="tp">Docker Hub — pushing and pulling images</span><span class="tp">Extending the CI pipeline to build the image</span><div class="cai"><span class="aik">AI</span>make the agent explain each <code>Dockerfile</code> layer and the build cache</div></td>
+</tr><tr>
+<td class="cnum">6</td>
+<td class="cses"><span class="ctag p-deploy">Deploy</span><span class="ctit">AWS Core: IAM, Cost, EC2 &amp; Lambda</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">The AWS console — a guided tour</span><span class="tp">The AWS Free Plan and the credit model</span><span class="tp">Budgets, billing alarms, tagging and cost hygiene</span><span class="tp">IAM — users, groups, roles and policies</span><span class="tp">Access keys vs. roles</span><span class="tp">Least privilege in practice</span><span class="tp">Reading an IAM policy document</span><span class="tp">AWS CLI v2 — configuring and calling AWS</span><span class="tp">EC2 — a virtual machine you rent by the hour</span><span class="tp">Security Groups — the firewall around an instance</span><span class="tp">Connecting over SSH and running the Tasks API</span><span class="tp">Lambda — serverless compute</span><span class="tp">Event-driven execution and per-use pricing</span><span class="tp">EC2 vs. Lambda — choosing between them</span><div class="cai"><span class="aik">AI</span>review every generated IAM policy; price the instance before you launch it</div></td>
+</tr><tr>
+<td class="cnum">7</td>
+<td class="cses"><span class="ctag p-deploy">Deploy</span><span class="ctit">Data &amp; Events: S3, DynamoDB, SQS/SNS &amp; LocalStack</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Where state lives once the container is disposable</span><span class="tp">S3 — buckets, objects and keys</span><span class="tp">Relational vs. NoSQL</span><span class="tp">RDS — a managed relational database</span><span class="tp">DynamoDB — tables, items and partition keys</span><span class="tp">The AWS SDK for Java — calling AWS from code</span><span class="tp">Networking — VPC, subnets, Security Groups</span><span class="tp">SQS — queues and decoupling</span><span class="tp">Visibility timeouts, retries and dead-letter queues</span><span class="tp">SNS — publish/subscribe and fan-out</span><span class="tp">Event-driven architecture: <code>API → SQS → Lambda → SNS</code></span><span class="tp">Idempotency — handling the same message twice</span><span class="tp">LocalStack — AWS on your laptop, at no cost</span><span class="tp">Running the whole event chain locally</span><div class="cai"><span class="aik">AI</span>verify the AWS SDK calls the agent claims exist against the real docs</div></td>
+</tr><tr>
+<td class="cnum">8</td>
+<td class="cses"><span class="ctag p-deploy">Deploy</span><span class="ctit">Infrastructure as Code &amp; Continuous Delivery</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Multi-stage builds — build with Maven, ship a slim JRE</span><span class="tp">Amazon ECR — a private registry: <code>login</code>, <code>tag</code>, <code>push</code></span><span class="tp">Infrastructure as Code — replacing console clicks</span><span class="tp">Terraform — providers, resources and variables</span><span class="tp"><code>init</code>, <code>plan</code>, <code>apply</code>, <code>destroy</code></span><span class="tp">Reading a <code>terraform plan</code> before you apply it</span><span class="tp">Terraform state, and why losing it hurts</span><span class="tp">Provisioning ECR, EC2 and a Security Group as code</span><span class="tp">CD concepts — environments, promotion, approvals</span><span class="tp">GitHub OIDC ↔ IAM Role — deploying without long-lived keys</span><span class="tp">The pipeline: build → push → <code>terraform apply</code> → deploy</span><span class="tp">Smoke tests after every deployment</span><span class="tp">Rollback — what to do when a deploy goes wrong</span><span class="tp"><code>terraform destroy</code> and end-of-module cleanup</span><div class="cai"><span class="aik">AI</span>read <code>terraform plan</code> with the agent before you ever type <code>apply</code></div></td>
+</tr><tr>
+<td class="cnum">9</td>
+<td class="cses"><span class="ctag p-orch">Orchestrate</span><span class="ctit">Kubernetes &amp; Amazon EKS</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Why orchestration — beyond one container on one box</span><span class="tp">Cluster anatomy — control plane, nodes, desired state</span><span class="tp"><code>kubectl</code> — your interface to the cluster</span><span class="tp">Pods — the smallest deployable unit</span><span class="tp">Deployments, ReplicaSets and Services</span><span class="tp">Ingress and routing traffic into the cluster</span><span class="tp">ConfigMaps — configuration outside the image</span><span class="tp">Liveness and readiness probes</span><span class="tp">Resource requests and limits</span><span class="tp">Horizontal Pod Autoscaling</span><span class="tp">Writing manifests and validating with <code>--dry-run</code></span><span class="tp">Helm — charts, values and releases</span><span class="tp">Amazon EKS — a managed control plane</span><span class="tp">Deploying the Tasks API to EKS from ECR</span><span class="tp">GitOps — ArgoCD and Flux</span><div class="cai"><span class="aik">AI</span>generate manifests, then validate with <code>kubectl --dry-run=client</code></div></td>
+</tr><tr>
+<td class="cnum">10</td>
+<td class="cses"><span class="ctag p-obs">Observe</span><span class="ctit">Observability: Logs, Metrics, Traces + Capstone</span><span class="chrs">16 h</span></td>
+<td class="ctop"><span class="tp">Why observability — debugging what you cannot attach to</span><span class="tp">Monitoring vs. observability</span><span class="tp">The three pillars: logs, metrics, traces</span><span class="tp">Structured logging in JSON</span><span class="tp">CloudWatch Logs — log groups and streams</span><span class="tp">Querying with Logs Insights</span><span class="tp">Metrics — counters, gauges and percentiles</span><span class="tp">Dashboards and alarms that page someone</span><span class="tp">Distributed tracing and spans</span><span class="tp">OpenTelemetry auto-instrumentation (<code>-javaagent</code>)</span><span class="tp">AWS X-Ray — reading a trace</span><span class="tp">Following one request across <code>API → SQS → Lambda</code></span><span class="tp">Capstone — push to production and watch it end to end</span><span class="tp">Cleanup checklist and cost hygiene</span><div class="cai"><span class="aik">AI</span>let the agent write the Logs Insights queries and walk you through the trace</div></td>
+</tr></tbody>
+  </table>
+ </div>
+ <div class="foot"><span>RavTech · Cloud &amp; DevOps Engineering</span><span>Page 2 of 2 · The full curriculum</span></div>
+</div>
