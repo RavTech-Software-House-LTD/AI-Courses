@@ -1,0 +1,269 @@
+<title>The BMAD Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ═══ BMAD flow diagram — static rendering of the deck's M-overlay (.fc-* rules copied from RavTech-All-Sessions-Combined.html) ═══ */
+.flowwrap{overflow-x:auto;background:#0b2142;border-radius:var(--r);box-shadow:var(--sh-md);padding:22px 20px 26px;direction:ltr}
+.fchart{display:flex;flex-direction:column;align-items:center;gap:11px;padding:2px 0 4px;color:#dce8f6;min-width:860px}
+.fc-pill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Heebo';font-weight:800;font-size:13px;padding:8px 17px;border-radius:22px;border:1px solid;white-space:nowrap;line-height:1.2}
+.fc-pill.q{background:#241a45;color:#c9b8ff;border-color:#6e6bf2}
+.fc-pill.done{background:#10362a;color:#34d89e;border-color:#2bbd7e}
+.fc-no{font-size:9px;color:#ff8f80;font-weight:700;margin-top:1px}
+.fc-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 18px}
+.fc-legend .lg{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#bcd0e8}
+.fc-legend .lg::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--lc,#888)}
+.fc-legend .lg.or{color:#cfe0f2}
+.fc-legend .lg.or::before{display:none}
+.fc-subtitle{font-size:11.5px;color:#9fb4d2;text-align:center;max-width:880px;line-height:1.4;margin:-2px auto 2px}
+.fc-row{display:flex;align-items:flex-start;gap:7px;justify-content:center;max-width:100%}
+.fc-arrow{color:#5a6f8f;font-size:15px;font-weight:800}
+.fc-arrow.big{align-self:flex-start;margin-top:64px}
+.fc-col{flex:0 0 auto;width:212px;display:flex;flex-direction:column;gap:0;border:1.5px solid var(--pc);border-radius:14px;padding:12px 12px 15px;background:rgba(255,255,255,.018)}
+.fc-phead{font-size:13px;font-weight:800;color:#fff;text-align:center}
+.fc-pdesc{font-size:10px;font-style:italic;color:#9fb4d2;text-align:center;margin:3px 2px 9px;line-height:1.35}
+.fc-conn{font-size:12px;color:#5a6f8f;text-align:center;line-height:1;margin:3px 0}
+.fc-conn::before{content:"↓"}
+.fc-conn.dot::before{content:"⋮";font-size:13px;opacity:.65}
+.ln-bmad{--lc:var(--cyan)}
+.fc-card{display:block;background:#0d2240;border:1px solid var(--lc);border-left:3px solid var(--lc);border-radius:9px;padding:7px 9px;text-align:center;box-shadow:none}
+.fc-card.is-opt{opacity:.6;border-style:dashed}
+.fn-t{font-size:11.5px;font-weight:800;color:#eaf2fb;line-height:1.25}
+.fn-ic{margin-right:2px}
+.fn-star{color:#ffd24a}
+.fn-a{font-size:10px;color:#bcd0e8;margin-top:2px}
+.fn-r{color:#8aa2c4}
+.fn-d{font-size:9px;font-style:italic;color:#86a0c0;margin-top:1px}
+.fc-cc{margin-top:7px}
+.fc-cc-l{font-size:10px;font-weight:800;color:#ffb877}
+.fc-p4{width:auto;max-width:1000px;margin-top:4px}
+.fc-sprint{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:7px 0}
+.fc-box{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 11px 11px;margin:9px 0;background:rgba(255,255,255,.02)}
+.fc-box-h{font-size:11px;font-weight:800;color:#cfe0f2;text-align:center;margin-bottom:9px}
+.fc-box-b,.fc-loop{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.fc-box-b .fc-card,.fc-loop .fc-card,.fc-sprint .fc-card{flex:0 1 auto;min-width:150px;max-width:190px}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">The BMAD Flow</h1>
+    <p class="lead">BMAD is a <b>relay race with four legs and five runners</b>: the analyst hands a brief to the PM, the PM hands a PRD to the architect, the architect hands epics to the developer — and the developer runs laps until every story is done. Each baton is a file; each runner is a skill.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">The picture</span><span style="font-size:13px;color:var(--text-muted)">the deck's four-phase flow, BMAD lane only (TEA nodes excluded, as the deck's map filters them)</span></div>
+    <div class="flowwrap">
+      <div class="fchart">
+        <div class="fc-subtitle">The BMAD Method — ⭐ marks required steps · dashed, dimmed cards are optional add-on steps</div>
+        <div class="fc-legend"><span class="lg ln-bmad">BMAD</span><span class="lg or">⭐ Required</span></div>
+
+        <div class="fc-row">
+          <div class="fc-col" style="--pc:#34D89E">
+            <div class="fc-phead">📊 Phase 1: ANALYSIS</div>
+            <div class="fc-pdesc">Optional phase for brainstorming, research, and project setup</div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🗂️</span>Project Context</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div><div class="fn-d">(Setup / Refresh / Record / Audit)</div></div>
+            <div class="fc-conn dot"></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">🧠</span>Brainstorming</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div><div class="fn-d">(Optional)</div></div>
+            <div class="fc-conn dot"></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">🔨</span>Forge Idea</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div><div class="fn-d">(Optional)</div></div>
+            <div class="fc-conn dot"></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">🔬</span>Deep Recon</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div><div class="fn-d">(Optional — 6 type packs)</div></div>
+            <div class="fc-conn dot"></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">📝</span>PRFAQ</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div><div class="fn-d">(Optional)</div></div>
+            <div class="fc-conn"></div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">📄</span>Product Brief</div><div class="fn-a">Mary <span class="fn-r">(Analyst)</span></div></div>
+          </div>
+          <div class="fc-arrow big">→</div>
+          <div class="fc-col" style="--pc:#2FD9C9">
+            <div class="fc-phead">📋 Phase 2: PLANNING</div>
+            <div class="fc-pdesc">Required phase for PRD creation and UX design</div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">📝</span>PRD <span class="fn-star">⭐</span></div><div class="fn-a">John <span class="fn-r">(PM)</span></div><div class="fn-d">(Create / Update / Validate)</div></div>
+            <div class="fc-conn"></div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🎨</span>UX</div><div class="fn-a">Sally <span class="fn-r">(UX Designer)</span></div></div>
+            <div class="fc-conn dot"></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">📐</span>Spec (Story Breakdown)</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Optional — interactive-only, bypasses sprint-planning)</div></div>
+          </div>
+          <div class="fc-arrow big">→</div>
+          <div class="fc-col" style="--pc:#9D9BFF">
+            <div class="fc-phead">🏛️ Phase 3: SOLUTIONING</div>
+            <div class="fc-pdesc">Required phase for architecture and epics/stories</div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🏛️</span>Architecture <span class="fn-star">⭐</span></div><div class="fn-a">Winston <span class="fn-r">(Architect)</span></div></div>
+            <div class="fc-conn"></div>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">📚</span>Create Epics &amp; Stories <span class="fn-star">⭐</span></div><div class="fn-a">John <span class="fn-r">(PM)</span></div></div>
+          </div>
+          <div class="fc-arrow big">→</div>
+          <span class="fc-pill q" style="margin-top:52px">Ready?<span class="fc-no">No ↩</span></span>
+        </div>
+
+        <div class="fc-col fc-p4" style="--pc:#FFA445">
+          <div class="fc-phead">🔧 Phase 4: IMPLEMENTATION</div>
+          <div class="fc-pdesc">Sprint execution with the readiness gate, build, and retrospectives</div>
+          <div class="fc-sprint">
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">📅</span>Sprint Planning <span class="fn-star">⭐</span></div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Readiness gate + tracking)</div></div>
+          </div>
+          <div class="fc-box">
+            <div class="fc-box-h">🔄 Story Cycle</div>
+            <div class="fc-box-b">
+              <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🛠️</span>Build <span class="fn-star">⭐</span></div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Clarify → Plan → Implement → Review → Present)</div></div>
+              <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">🔎</span>Walkthrough (was Checkpoint Preview)</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Optional)</div></div>
+              <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🔍</span>Code Review</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Optional — build already reviews)</div></div>
+              <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🧪</span>QA E2E Tests</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(not needed if TEA)</div></div>
+            </div>
+          </div>
+          <div class="fc-loop">
+            <span class="fc-pill q">More Stories?<span class="fc-no">Yes ↩</span></span><span class="fc-arrow">→</span>
+            <span class="fc-pill q">Epic Done?</span><span class="fc-arrow">→</span>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">📈</span>Retrospective</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div></div>
+            <div class="fc-card ln-bmad is-opt"><div class="fn-t"><span class="fn-ic">🤖</span>bmad-loop run</div><div class="fn-a">Amelia <span class="fn-r">(Developer)</span></div><div class="fn-d">(Unattended alternative)</div></div>
+            <span class="fc-arrow">→</span><span class="fc-pill q">More Epics?<span class="fc-no">Yes ↩</span></span><span class="fc-arrow">→</span>
+            <span class="fc-pill done">✅ Done</span>
+          </div>
+          <div class="fc-loop fc-cc">
+            <span class="fc-cc-l">← Scope Change →</span>
+            <div class="fc-card ln-bmad"><div class="fn-t"><span class="fn-ic">🔄</span>Correct Course</div><div class="fn-a">John <span class="fn-r">(PM)</span></div><div class="fn-d">(On scope change)</div></div>
+            <span class="fc-cc-l">sprint-planning</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Leg</th><th>Phase</th><th>Required ⭐</th><th>Optional</th><th>Runner (agent)</th><th>Baton it hands on</th></tr>
+      <tr><td class="k">1</td><td><b>Analysis</b> — optional phase</td><td>—</td><td>project-context · brainstorming · forge-idea · deep-recon · PRFAQ · product-brief</td><td>📊 Mary (Analyst)</td><td><code>brief.md</code></td></tr>
+      <tr><td class="k">2</td><td><b>Planning</b> — required</td><td>PRD</td><td>UX · bmad-spec (Story Breakdown, bypasses sprint-planning)</td><td>📋 John (PM) · 🎨 Sally (UX Designer) · 💻 Amelia (spec)</td><td><code>prd.md</code> · <code>DESIGN.md</code> + <code>EXPERIENCE.md</code></td></tr>
+      <tr><td class="k">3</td><td><b>Solutioning</b> — required</td><td>architecture · create-epics-and-stories</td><td>—</td><td>🏗️ Winston (Architect) · 📋 John (PM)</td><td><code>ARCHITECTURE-SPINE.md</code> · <code>epics.md</code></td></tr>
+      <tr><td class="k">4</td><td><b>Implementation</b> — the laps</td><td>sprint-planning (readiness gate) · build</td><td>walkthrough · code-review · QA E2E · bmad-loop run (unattended) · correct-course on scope change</td><td>💻 Amelia (Developer) · 📋 John (correct-course)</td><td><code>sprint-status.yaml</code> · one <code>spec-*.md</code> per story · retrospective</td></tr>
+      <tr><td class="k">gate</td><td colspan="5">The <b>Ready? → No ↩</b> pill: sprint-planning's readiness gate sends you back to Solutioning until PRD, UX, architecture and epics are complete.</td></tr>
+      <tr><td class="k">loops</td><td colspan="5"><b>More stories? Yes ↩</b> to the Story Cycle · <b>Epic done? → Retrospective</b> · <b>More epics? Yes ↩</b> · <b>bmad-loop run</b> is the unattended alternative to the manual build chain (it runs <code>bmad-build-auto</code> per story)</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">DEMO-REPORT · L4 BMAD · LEVEL5-WALKTHROUGH.md line 28</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/skills/</code></td><td>33 skill directories; <b>29 start with <code>bmad-</code></b> — one per box on the picture (<code>bmad-product-brief</code>, <code>bmad-prd</code>, <code>bmad-architecture</code>, <code>bmad-build</code>, <code>bmad-retrospective</code> …).</td><td>The runners are files. Every card above is a folder you can <code>ls</code>.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-help/SKILL.md</code></td><td>The orientation skill: reads the catalog (<code>_bmad/_config/bmad-help.csv</code>), the merged config and the existing artifacts to say where you are and what to run next.</td><td>The race marshal — the one skill that knows the whole picture.</td></tr>
+          <tr><td class="k"><code>_bmad-output/</code></td><td>The run's outputs, one folder per leg: <code>brainstorming/</code> (Phase 1), <code>planning-artifacts/</code> with <code>briefs/</code> · <code>prds/</code> · <code>ux-designs/</code> · <code>architecture/</code> + <code>epics.md</code> (Phases 1–3), <code>implementation-artifacts/</code> with <code>sprint-status.yaml</code> and the <code>spec-*.md</code> files (Phase 4).</td><td>The batons, as they were actually handed over on 2026-08-20 → 2026-09-07.</td></tr>
+          <tr><td class="k"><code>_bmad/</code></td><td>The installed method itself: <code>config.toml</code> (sets <code>output_folder</code>), <code>scripts/</code> (the <code>uv run</code> resolvers every skill calls on activation), <code>render/</code>, <code>bmm/</code>, <code>core/</code>.</td><td>Skills are the interface; this is the engine they call.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser — the 29 boxes, as directories</span>
+<span class="p">$</span> ls .claude/skills | grep bmad
+<span class="d"># then inside claude — the marshal tells you where this project stands</span>
+<span class="p">you ›</span> /bmad-help</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>29 <code>bmad-*</code> lines, alphabetical, from <code>bmad-advanced-elicitation</code> to <code>bmad-walkthrough</code>. Then <code>/bmad-help</code> reports which phase the project is in (epic-1 is done in <code>sprint-status.yaml</code>), what's completed, and the next recommended skill with how to invoke it — offering to run it for you.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing — both are read-only. Decline the "run it now" offer; any BMAD write lands in <code>_bmad-output/**</code>, which is edit-forbidden.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha — the 29 boxes have a price:</b> every skill's description sits in context on every turn. <code>LEVEL5-WALKTHROUGH.md</code> line 28 uses exactly these 29 <code>bmad-*</code> skills as Level 5's "skill bloat" cost lesson. Show it with <code>/context</code> (skills row) or <code>/doctor</code>.</div>
+  </section>
+
+  <p class="takeaway">Four legs, five runners, one baton per hand-off — <b>brief → PRD → spine → epics → story specs</b>. The readiness gate keeps you from running the laps before the track is built; <em>bmad-loop</em> runs the laps without you.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source: the deck's BMAD flow overlay (FLOW data, v6.11.0)</span></div>
+</div>

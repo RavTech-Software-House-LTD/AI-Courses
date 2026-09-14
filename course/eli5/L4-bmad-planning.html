@@ -1,0 +1,202 @@
+<title>Planning — Phase 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Planning — Phase 2</h1>
+    <p class="lead">Planning is the <b>order ticket written before the kitchen starts</b>. John writes down what to build and for whom, in words a non-engineer can read; Sally joins only if there's a screen to design. If the ticket starts describing <b>how</b> to cook, it has drifted into the next phase.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A PRD page with numbered FR rows and a fence around out-of-scope">
+          <rect class="fl" x="40" y="10" width="140" height="112" rx="4"/>
+          <text class="lbl" x="52" y="28" font-size="9">PRD</text>
+          <rect class="cy" x="52" y="36" width="34" height="12" rx="2"/><text x="55" y="45" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">FR-1</text><path class="st" d="M92 42 h70"/>
+          <rect class="cy" x="52" y="54" width="34" height="12" rx="2"/><text x="55" y="63" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">FR-2</text><path class="st" d="M92 60 h60"/>
+          <rect class="cy" x="52" y="72" width="34" height="12" rx="2"/><text x="55" y="81" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">FR-3</text><path class="st" d="M92 78 h66"/>
+          <rect x="52" y="94" width="116" height="20" rx="3" fill="none" stroke="#dc4b3e" stroke-width="1.5" stroke-dasharray="3 2"/><text x="58" y="107" font-family="JetBrains Mono" font-size="8" fill="#dc4b3e">out of scope</text>
+        </svg>
+        <div class="h">📝 What, not how</div><p>Numbered requirements with <b>testable consequences</b>, and an explicit out-of-scope fence against agent feature-creep.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Two documents: DESIGN.md for looks, EXPERIENCE.md for behaviour">
+          <rect class="fl" x="18" y="18" width="84" height="96" rx="4"/><text class="lbl" x="26" y="36" font-size="8">DESIGN.md</text>
+          <rect class="cy" x="28" y="46" width="14" height="14" rx="2"/><rect class="or" x="46" y="46" width="14" height="14" rx="2"/><rect class="ok" x="64" y="46" width="14" height="14" rx="2"/>
+          <text class="lbl" x="28" y="78" font-size="8">Aa 13px</text><text class="lbl" x="28" y="96" font-size="8">radius 6</text>
+          <rect class="fl" x="118" y="18" width="84" height="96" rx="4"/><text class="lbl" x="126" y="36" font-size="8">EXPERIENCE.md</text>
+          <circle class="st" cx="138" cy="60" r="6"/><path class="st" d="M144 60 h16"/><circle class="st" cx="168" cy="60" r="6"/><path class="st" d="M168 66 v14"/><circle class="st" cx="168" cy="88" r="6"/>
+          <text class="lbl" x="128" y="104" font-size="8">pick → tree → detail</text>
+        </svg>
+        <div class="h">🎨 Two spines</div><p><b>How it looks</b> (tokens, components) and <b>how it works</b> (IA, states, flows). Only when the feature has a UI.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A small five-field spec kernel next to a big PRD">
+          <rect class="fl" x="14" y="14" width="70" height="104" rx="4"/><text class="lbl" x="22" y="30" font-size="8">PRD · big</text>
+          <path class="st" d="M22 40 h50 M22 50 h44 M22 60 h50 M22 70 h36 M22 80 h50 M22 90 h44 M22 100 h30"/>
+          <path class="st" d="M92 66 h24"/><path class="st" d="M110 60 l6 6 l-6 6"/>
+          <rect class="cy" x="126" y="30" width="80" height="72" rx="4" opacity=".25"/><rect x="126" y="30" width="80" height="72" rx="4" fill="none" stroke="#0a1f3d" stroke-width="2"/>
+          <text class="lbl" x="134" y="46" font-size="8">Why</text><text class="lbl" x="134" y="58" font-size="8">Capabilities</text><text class="lbl" x="134" y="70" font-size="8">Constraints</text><text class="lbl" x="134" y="82" font-size="8">Non-goals</text><text class="lbl" x="134" y="94" font-size="8">Success</text>
+        </svg>
+        <div class="h">📐 Spec, at small scale</div><p>Five fields instead of a PRD. Optional <b>Story Breakdown</b> writes <code>stories.yaml</code> and skips sprint-planning.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One skill with three intents: create, update, validate">
+          <rect class="cy" x="20" y="48" width="70" height="34" rx="6"/><text x="30" y="70" font-family="JetBrains Mono" font-size="9" fill="#0a1f3d" font-weight="700">bmad-prd</text>
+          <path class="st" d="M90 65 h20 M110 65 l0 -36 h20 M110 65 h20 M110 65 l0 36 h20"/>
+          <rect class="fl" x="132" y="18" width="70" height="22" rx="4"/><text class="lbl" x="140" y="33" font-size="9">Create</text>
+          <rect class="fl" x="132" y="54" width="70" height="22" rx="4"/><text class="lbl" x="140" y="69" font-size="9">Update</text>
+          <rect class="fl" x="132" y="90" width="70" height="22" rx="4"/><text class="lbl" x="140" y="105" font-size="9">Validate</text>
+          <circle class="ok" cx="194" cy="101" r="4"/>
+        </svg>
+        <div class="h">♻️ One skill, three intents</div><p>Fresh, revising, or checking — the skill detects which. <b>Update</b> keeps a decision log; <b>Validate</b> critiques without changing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">The workflows in this phase</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Workflow</th><th>Who</th><th>What it produces</th><th>Skill on disk</th></tr>
+      <tr><td class="k">📝 PRD ★<br><span style="font-weight:400;font-size:12.5px">Create / Update / Validate</span></td><td>📋 John (PM)</td><td><code>prd.md</code> in a dated run folder: features with globally numbered FRs, non-goals, MVP scope, success metrics with counter-metrics; <code>addendum.md</code> for tech-how overflow, <code>.memlog.md</code> as the decision trail. Length scales with stakes — about two pages for a hobby/course project.</td><td><code>.claude/skills/bmad-prd/</code></td></tr>
+      <tr><td class="k">🎨 UX</td><td>🎨 Sally (UX Designer)</td><td>Two peer contracts: <code>DESIGN.md</code> (YAML tokens — colors, typography, rounded, spacing, components — per the Google Labs spec) and <code>EXPERIENCE.md</code> (IA, voice, component and state patterns, key flows), plus illustrative <code>mockups/</code>. Both spines win over any mock.</td><td><code>.claude/skills/bmad-ux/</code></td></tr>
+      <tr><td class="k">📐 Spec (Story Breakdown)<br><span style="font-weight:400;font-size:12.5px">optional · interactive-only</span></td><td>📊 Mary (Analyst)</td><td><code>SPEC.md</code> — the five-field kernel (Why, Capabilities, Constraints, Non-goals, Success signal) derived from an append-only <code>.memlog.md</code>, plus companions; Story Breakdown adds <code>stories.yaml</code>, dispatched straight into <code>bmad-build-auto</code> per story.</td><td><code>.claude/skills/bmad-spec/</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">captured BMAD run · no runbook scripts this phase</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code></td><td>The captured PRD (146 lines): vision, JTBD, glossary, four features each nesting one FR with "Consequences (testable)", non-goals, MVP in/out, SM-1/SM-2 plus a counter-metric, open questions, assumptions index.</td><td>FR-1…FR-4 are the IDs every later artifact cites. Note: this PRD's FRs are prose + testable bullets, not EARS keyword form.</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/ux-designs/ux-file-browser-2026-08-20/DESIGN.md</code></td><td>Sally's visual spine: frontmatter tokens (surfaces, hairline, accent-selected, typography) then the markdown body.</td><td>These tokens were transcribed one-for-one into <code>src/styles/tokens.css</code> — the design contract became code.</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/ux-designs/ux-file-browser-2026-08-20/EXPERIENCE.md</code></td><td>The behaviour spine: IA table, voice and tone do/don't, component and state patterns, the single journey UJ-1.</td><td>Its header records a reversal dated 2026-09-07: a later spec added an image preview pane the spine had ruled out. Upstream docs get updated, not silently contradicted.</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/ux-designs/ux-file-browser-2026-08-20/mockups/key-file-selected-exif.html</code></td><td>Open it in a browser: the "image selected, EXIF present" key screen. Its header comment lists exactly which DESIGN/EXPERIENCE rows it illustrates.</td><td>Mocks illustrate; the spines are the contract and win on conflict.</td></tr>
+          <tr><td class="k"><code>_bmad-output/implementation-artifacts/spec-image-preview.md</code></td><td>A <code>bmad-build</code> spec (frontmatter <code>type: feature</code>, <code>route: dispatch</code>): a frozen Intent block, boundaries, an I/O matrix, tasks, a review triage log.</td><td>What "a lightweight spec instead of a PRD" looks like at the lowest scale. It is <em>not</em> a <code>bmad-spec</code> output — no <code>SPEC.md</code> or <code>stories.yaml</code> exists in this repo.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-prd/SKILL.md</code></td><td>The PRD skill: Brain dump → Stakes → Working mode; PRD Discipline ("Capabilities, not implementation"); the Reviewer Gate.</td><td>Validate runs a rubric walker plus an adversarial reviewer as parallel subagents and grades the PRD Excellent / Good / Fair / Poor.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-spec/SKILL.md</code></td><td>The spec kernel skill: workspace layout, memlog derivation, the eight Spec Law rules, optional Story Breakdown.</td><td>"SPEC.md is derived from the memlog, never hand-edited" — the log accumulates, the artifact re-renders.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Open the mockup, then run the PRD skill's checking intent:</p>
+<div class="term"><span class="d"># from projects/file-browser — on a throwaway copy, see the gotcha</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> /bmad-prd
+<span class="p">you ›</span> validate the PRD</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>John greets you, detects <b>Validate</b>, and dispatches the rubric walker and the adversarial reviewer as subagents against <code>prd.md</code>. Back comes a one-line gate verdict, the critical/high findings walked one by one, medium/low rolled into a tail, and <code>validation-report.html</code> opened in your browser — then an offer to roll findings into an Update.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>On a throwaway copy, nothing. If you ran it here, <code>git -C ../.. status --short projects/file-browser</code> shows the new review files — remove them.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> Validate never edits <code>prd.md</code>, but it <em>does</em> write <code>review-rubric.md</code>, <code>review-*.md</code> and <code>validation-report.{html,md}</code> next to it — inside <code>_bmad-output/**</code>, which <code>CLAUDE.md</code> forbids editing. Run it on a throwaway copy, or just show the files.</div>
+    <div class="callout"><b>Rehearse first —</b> no runbook scripts a BMAD phase; the validate run is dry-run-documented, not captured. It needs <code>uv</code> and subagents; without subagents the reviewers run sequentially.</div>
+  </section>
+
+  <p class="takeaway"><b>Readable by a non-engineer? Good.</b> The PRD says what and for whom; the NFRs it carries are what drive Winston's architecture next.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source slides 71–74</span></div>
+</div>

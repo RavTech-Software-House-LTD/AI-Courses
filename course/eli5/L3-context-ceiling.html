@@ -1,0 +1,204 @@
+<title>Context Ceiling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00A6DC; /* Level 3 accent = LV[3].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep is-now" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 3 · Context Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Context Ceiling</h1>
+    <p class="lead">The model is a <b>brilliant expert with no memory and one small desk</b>. Every turn you carry the whole stack of papers back to that desk; whatever doesn't fit on it <b>does not exist</b> to the expert — and tomorrow the desk is empty again.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A tall pile of papers beside a small desk holding a few">
+          <rect class="fl" x="14" y="22" width="70" height="96" rx="3"/><path class="st" d="M24 40 h50 M24 54 h50 M24 68 h50 M24 82 h50 M24 96 h30"/>
+          <text class="lbl" x="18" y="16" font-size="9">your project</text>
+          <rect class="st" x="118" y="70" width="88" height="8" rx="2"/><path class="st" d="M124 78 v40 M200 78 v40"/>
+          <rect class="cy" x="132" y="58" width="60" height="12" rx="2"/><rect class="fl" x="136" y="46" width="52" height="12" rx="2"/><rect class="fl" x="140" y="34" width="44" height="12" rx="2"/>
+          <text class="lbl" x="120" y="28" font-size="9">the desk</text>
+        </svg>
+        <div class="h">📐 One small desk</div><p>Your project is a library; the desk fits <b>a slice</b>. Only what sits on the desk exists to the model.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Papers shipped from the desk to the cloud and a reply back">
+          <rect class="fl" x="14" y="34" width="70" height="62" rx="4"/><path class="st" d="M24 50 h50 M24 64 h50 M24 78 h34"/>
+          <text class="lbl" x="18" y="112" font-size="9">your computer</text>
+          <path class="fl" d="M140 80 a18 18 0 0 1 4 -36 a24 24 0 0 1 46 6 a16 16 0 0 1 -4 30 z"/>
+          <text class="lbl" x="142" y="70" font-size="9">model</text>
+          <path class="st" d="M90 52 h40 l-7 -7 M130 52 l-7 7"/><path class="st" d="M130 78 h-40 l7 -7 M90 78 l7 7"/>
+          <text class="lbl" x="92" y="46" font-size="8">whole desk ▶</text><text class="lbl" x="92" y="94" font-size="8">◀ reply</text>
+          <text class="lbl" x="118" y="120" font-size="9">every single turn</text>
+        </svg>
+        <div class="h">♻️ Empty every morning</div><p>The model is <b>stateless</b>. The whole desk ships out every turn and the reply comes back. Nothing is remembered.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Five callers, two found and three missed">
+          <rect class="fl" x="14" y="12" width="120" height="106" rx="4"/><text class="lbl" x="22" y="26" font-size="8">the desk</text>
+          <circle class="ok" cx="34" cy="46" r="8"/><text class="lbl" x="50" y="50" font-size="9">auth.py</text>
+          <circle class="ok" cx="34" cy="70" r="8"/><text class="lbl" x="50" y="74" font-size="9">api/users.py</text>
+          <circle class="no" cx="160" cy="46" r="8"/><text class="lbl" x="172" y="50" font-size="8">billing</text>
+          <circle class="no" cx="160" cy="70" r="8"/><text class="lbl" x="172" y="74" font-size="8">admin</text>
+          <circle class="no" cx="160" cy="94" r="8"/><text class="lbl" x="172" y="98" font-size="8">webhooks</text>
+          <text class="lbl" x="22" y="106" font-size="9">2 of 5 found</text>
+        </svg>
+        <div class="h">⚠️ Confident and wrong</div><p>The grep found <b>2 of 5</b> callers; three were off the desk. CI fails 4 hours later in someone else's branch.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="An agent box with an empty dashed slot above it">
+          <rect class="fl" x="50" y="70" width="120" height="44" rx="6"/><text class="lbl" x="82" y="96" font-size="11">the agent</text>
+          <rect x="50" y="18" width="120" height="40" rx="6" fill="none" stroke="#ff7a00" stroke-width="2.2" stroke-dasharray="6 5"/>
+          <text x="110" y="44" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="16" fill="#ff7a00">?</text>
+          <path class="st" d="M110 58 v12"/>
+        </svg>
+        <div class="h">🧠 Not a bug — a missing layer</div><p>The agent did its job with what it saw. What's missing is a <b>layer above it</b> that decides what it sees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the desk</td><td>the <b>context window</b> — finite, ~200K–1M tokens; its size is a model property</td></tr>
+      <tr><td class="k">the papers on it</td><td>system prompt · <code>CLAUDE.md</code> · rules · files read · your messages — <code>/context</code> lists them with a cost each</td></tr>
+      <tr><td class="k">the library</td><td>your repo — millions of tokens; only a slice fits, the rest is invisible</td></tr>
+      <tr><td class="k">empty every morning</td><td>the model is <b>stateless</b>: the whole window is sent every turn — and <b>paid</b> every turn</td></tr>
+      <tr><td class="k">what changes overnight</td><td>each turn items are <b>＋ added, ～ changed, － removed</b>; your computer's copy of the window stays in sync</td></tr>
+      <tr><td class="k">the missed callers</td><td>grep found 2 of 5 call sites; the other 3 were outside the window → CI fails later, in another team's branch</td></tr>
+      <tr><td class="k">the missing layer</td><td><b>context engineering</b> — the rest of Level 3</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 82–87</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>src/lib/types.ts</code></td><td>The shared domain shapes. <code>TreeNode</code> is a closed union discriminated on <code>kind</code> (AD-18): <code>'folder'</code> or <code>'file'</code>.</td><td>The definition site. Every other file in this list consumes <code>kind</code> — a rename here ripples everywhere.</td></tr>
+          <tr><td class="k"><code>src/lib/fileKind.ts</code></td><td>The single file classifier (AD-23); its first branch is <code>node.kind === 'folder'</code>.</td><td>A call site inside the core — the first one the grep hits.</td></tr>
+          <tr><td class="k"><code>src/state/appReducer.ts</code></td><td>The one application store (AD-6). Pure reducer; tests <code>rootNode.kind</code> to decide what a picked folder means.</td><td>A call site in a different layer — the store, not the core.</td></tr>
+          <tr><td class="k"><code>src/components/TreeRow.tsx</code></td><td>One <code>role="treeitem"</code> per entry; <code>const isFolder = node.kind === 'folder'</code> — never <code>children</code>, never the extension.</td><td>A call site in the UI layer — three layers, one discriminant.</td></tr>
+          <tr><td class="k"><code>checks/adapter-parity.ts</code></td><td>The project's one committed regression gate. Renders every tree as <code>kind path name</code> and branches on <code>node.kind</code>.</td><td>Lives <b>outside</b> <code>src/</code>. A grep scoped to <code>src</code> alone misses it — the slide's miss, in miniature.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Launch Claude from the project folder, then in a second terminal count the call sites yourself:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> /context                                  <span class="d"># fresh start — everything listed is paid every turn</span>
+<span class="p">$</span> grep -rn "\.kind\b\|kind ===" src checks      <span class="d"># 14+ sites, across src/ and checks/</span>
+<span class="p">you ›</span> Rename the `kind` discriminant to `nodeType` everywhere.</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><code>/context</code> lists the window by category, each with a token cost, before you have asked anything. Then Claude greps, opens <code>types.ts</code>, <code>fileKind.ts</code>, <code>findNode.ts</code>, <code>entryOrder.ts</code>, <code>TreeRow.tsx</code>, <code>SidebarTree.tsx</code>, <code>appReducer.ts</code> and <code>checks/</code>, and proposes the rename at every site. <b>On this small repo it finds all of them</b> — that success is the contrast with the large-repo miss on slide 24.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><b>Reject the rename</b> before any edit lands. If one did: <code>git checkout -- src checks</code>.</p></dd>
+    </dl>
+    <div class="callout"><b>Do not accept the rename.</b> <code>kind</code> is the one folder/file discriminant this repo's <code>CLAUDE.md</code> forbids replacing (AD-18). The point of the demo is the <em>count</em> and the <em>spread</em> across layers, not the change — say so before Claude offers to apply it.</div>
+  </section>
+
+  <p class="takeaway">Keep the picture — <b>a small desk, emptied and refilled every turn</b>. The agent can only be right about what's on it. Deciding what goes on it is the next page: <b>Context Engineering</b>.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 3</b> · Context Engineering · source slides 23–24</span></div>
+</div>

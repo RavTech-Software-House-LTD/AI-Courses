@@ -1,0 +1,204 @@
+<title>Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2FD0DC; /* Level 5 accent = LV[5].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep is-now" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 5 · MCP &amp; Skills</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Skills</h1>
+    <p class="lead">A skill is a <b>recipe card in a kitchen drawer</b>. The index of card titles sits on the counter all day; you pull one card out only when you cook that dish, and the card can point at a longer cookbook page you open only if a step needs it.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A folder holding one card and two support pages">
+          <path class="fl" d="M20 30 h50 l10 10 h120 v78 h-180 z"/>
+          <rect class="fl" x="36" y="56" width="52" height="60" rx="3"/><rect class="cy" x="36" y="56" width="52" height="14" rx="3"/><text class="lbl" x="40" y="88" font-size="8">SKILL.md</text>
+          <rect class="fl" x="100" y="66" width="44" height="50" rx="3"/><text class="lbl" x="103" y="92" font-size="7">references/</text>
+          <rect class="fl" x="152" y="66" width="44" height="50" rx="3"/><text class="lbl" x="156" y="92" font-size="7">examples/</text>
+          <path class="st" d="M88 80 h10 M144 80 h6"/>
+        </svg>
+        <div class="h">📑 The drawer</div><p>One folder per capability: the card (<code>SKILL.md</code>) plus <b>references and examples</b> read only on demand.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A small index always present, a big body loaded only on use">
+          <rect class="fl" x="20" y="24" width="70" height="26" rx="4"/><text class="lbl" x="26" y="41" font-size="8">name · desc</text>
+          <text class="lbl" x="22" y="66" font-size="8">always loaded</text>
+          <rect class="fl" x="120" y="24" width="80" height="90" rx="4"/><path class="st" d="M130 40 h60 M130 54 h60 M130 68 h60 M130 82 h60 M130 96 h40"/>
+          <text class="lbl" x="122" y="124" font-size="8">body on invoke</text>
+          <circle class="ok" cx="55" cy="90" r="10"/><path d="M49 90 l4 4 l8 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="h">🗂️ Index on the counter</div><p>Every skill's <b>name and description</b> load always (budgeted at ~1% of the window). The body loads only when the skill fires.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A magnifier reading labels and picking one">
+          <rect class="fl" x="20" y="22" width="120" height="18" rx="3"/><rect class="fl" x="20" y="48" width="120" height="18" rx="3"/><rect class="cy" x="20" y="74" width="120" height="18" rx="3"/><rect class="fl" x="20" y="100" width="120" height="18" rx="3"/>
+          <text class="lbl" x="26" y="35" font-size="8">"reviews code"</text><text class="lbl" x="26" y="61" font-size="8">"helps with tests"</text><text class="lbl" x="26" y="87" font-size="8">audit · spine · AD-…</text><text class="lbl" x="26" y="113" font-size="8">"does things"</text>
+          <circle class="st" cx="172" cy="80" r="18"/><path class="st" d="M185 93 l16 16"/>
+        </svg>
+        <div class="h">🔍 Picked by its label</div><p>Claude <b>reads the descriptions and chooses</b> — no similarity ranking. A vague label never fires; a specific one fires exactly when it should.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A drawer overflowing with cards">
+          <rect class="fl" x="30" y="60" width="160" height="50" rx="5"/>
+          <rect class="no" x="40" y="30" width="14" height="40" rx="2"/><rect class="no" x="58" y="26" width="14" height="44" rx="2"/><rect class="no" x="76" y="32" width="14" height="38" rx="2"/><rect class="no" x="94" y="24" width="14" height="46" rx="2"/><rect class="no" x="112" y="30" width="14" height="40" rx="2"/><rect class="no" x="130" y="28" width="14" height="42" rx="2"/><rect class="no" x="148" y="34" width="14" height="36" rx="2"/>
+          <rect class="ok" x="168" y="40" width="14" height="30" rx="2"/>
+          <text class="lbl" x="44" y="92" font-size="9">29 × bmad-*</text><text class="lbl" x="150" y="92" font-size="8">4 own</text>
+          <text class="lbl" x="36" y="124" font-size="8">every description is paid, every turn</text>
+        </svg>
+        <div class="h">⚠️ Too many cards</div><p>This repo has <b>33 skill dirs, 29 of them BMAD</b> — kept on purpose so the listing cost is visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the recipe card</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code> — the invocation name is the <b>directory</b> name</td></tr>
+      <tr><td class="k">the label</td><td>frontmatter — <code>name</code> · <code>description</code> · <code>argument-hint</code> · <code>allowed-tools</code> — the always-loaded part (~60 tokens here)</td></tr>
+      <tr><td class="k">the cooking steps</td><td>the body — the skill's system prompt, loaded on activation, then stays across turns (trimmed to 5k tokens per skill after compaction)</td></tr>
+      <tr><td class="k">the cookbook pages</td><td><code>references/ad-checklist.md</code> · <code>examples/sample-report.md</code> — read only when a step points at them</td></tr>
+      <tr><td class="k">what's on the counter</td><td><code>/context</code> skills row; <code>/doctor</code> estimates the listing cost; <code>/skill-doctor</code> shows per-skill cost + how often each fired</td></tr>
+      <tr><td class="k">"not this dish"</td><td>the negative clause in the description — <b>"Not for reviewing a diff or a PR — that is the layer-reviewer agent's job"</b> — the only thing routing between skill and agent</td></tr>
+      <tr><td class="k">a card kept out of the index</td><td><code>disable-model-invocation: true</code> (<code>generate-fixture</code>) — not in <code>/context</code>, zero idle cost; <code>/generate-fixture</code> still runs</td></tr>
+      <tr><td class="k">borrowed knives</td><td><code>allowed-tools</code> pre-approves tools for the invoking turn only (clears on your next message); an <code>ask</code> rule in <code>settings.json</code> still outranks it</td></tr>
+      <tr><td class="k">card vs sticky note</td><td>skill vs rule — <code>.claude/rules/architecture.md</code> is always-on and &lt;100 tokens (a constraint); the skill is a procedure paid only when run</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL5-WALKTHROUGH.md lines 21–31</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/skills/architecture-audit/SKILL.md</code></td><td>Frontmatter + a three-step audit of the codebase against AD-1…AD-23; the header comment explains the three levels of progressive disclosure.</td><td>The description carries what · when · keywords · the negative; <code>allowed-tools: Read, Grep, Glob, Bash(npm run *), Bash(npm test)</code>.</td></tr>
+          <tr><td class="k"><code>.claude/skills/architecture-audit/references/ad-checklist.md</code></td><td>One greppable check per architecture decision, with the file set and what a hit means.</td><td>Level 3 — read only when step 1 asks for it.</td></tr>
+          <tr><td class="k"><code>.claude/skills/architecture-audit/examples/sample-report.md</code></td><td>A worked report: PASS/FAIL table, findings as <code>file:line · AD · fix</code>, one summary line.</td><td>The output shape the audit will copy — an example beats a paragraph of instructions.</td></tr>
+          <tr><td class="k"><code>.claude/skills/generate-fixture/SKILL.md</code></td><td>Builds a synthetic QA folder in <code>/tmp/fb-fixture/</code>; <code>disable-model-invocation: true</code>.</td><td>The opposite lever: a skill whose description never sits in context.</td></tr>
+          <tr><td class="k"><code>.claude/skills/</code></td><td>33 directories — <code>add-detail-handler</code>, <code>architecture-audit</code>, <code>deep-layer-check</code>, <code>generate-fixture</code> and 29 <code>bmad-*</code>.</td><td>The skill-bloat lesson, live: ~32 descriptions in every turn.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> tree .claude/skills/architecture-audit
+<span class="p">$</span> head -8 .claude/skills/architecture-audit/SKILL.md
+<span class="p">$</span> claude                                  <span class="d"># fresh session</span>
+<span class="p">you ›</span> /context                              <span class="d"># note the skills row and the total</span>
+<span class="p">you ›</span> /architecture-audit AD-22
+<span class="p">you ›</span> /context                              <span class="d"># the body is now in the window</span>
+<span class="p">you ›</span> /doctor
+<span class="p">you ›</span> /skill-doctor</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>The first <code>/context</code> shows the skills row (33 dirs, <code>generate-fixture</code> absent); the audit prints a PASS/FAIL table in the sample-report shape for AD-22 and runs <code>npm test</code>; the second <code>/context</code> is bigger by the skill body. <code>/skill-doctor</code> puts a token cost and a usage count next to every skill — the 29 BMAD rows are the point.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing — the skill's tools are read-only plus <code>npm run</code> / <code>npm test</code>. The before/after <code>/context</code> comparison needs a fresh session.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> <code>allowed-tools</code> is a pre-approval for the invoking turn only, and a <code>settings.json</code> <code>ask</code> rule still outranks it — so a skill can still prompt you once. Write the description before the body: the description is the routing rule; the body is only read after it wins.</div>
+  </section>
+
+  <p class="takeaway">Descriptions are <b>paid always</b>, bodies <b>only on use</b> — write the description like a routing rule, and keep the drawer small.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 5</b> · MCP &amp; Skills · source slides 118–125</span></div>
+</div>

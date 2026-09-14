@@ -1,0 +1,202 @@
+<title>Permission Modes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2E9BD8; /* Level 6 accent = LV[6].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep is-now" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 6 · Harness Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Permission Modes</h1>
+    <p class="lead">A permission mode is <b>how much of the house you let the helper walk through alone</b>. <b>Ask</b>: knock before every door. <b>Auto</b>: a doorman checks each trip and waves the safe ones through. <b>Plan</b>: look around all you like, touch nothing.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A door with a knock and a yes/no choice">
+          <rect class="fl" x="70" y="18" width="80" height="102" rx="4"/><circle class="st" cx="138" cy="72" r="4"/>
+          <text class="lbl" x="14" y="56" font-size="9">edit?</text><text class="lbl" x="14" y="76" font-size="9">shell?</text><text class="lbl" x="14" y="96" font-size="9">network?</text>
+          <rect class="ok" x="166" y="48" width="24" height="20" rx="3"/><text x="178" y="62" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="11" fill="#fff">Y</text>
+          <rect class="no" x="166" y="76" width="24" height="20" rx="3"/><text x="178" y="90" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="11" fill="#fff">N</text>
+          <text class="lbl" x="76" y="112" font-size="8">reads: no knock</text>
+        </svg>
+        <div class="h">🙋 Ask</div><p>Every edit, shell command or network call shows you the args; you press <b>Y / N</b>. Reads never knock.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A doorman with a checklist">
+          <circle class="cy" cx="50" cy="40" r="16"/><path class="st" d="M50 56 v38 M50 68 l-20 14 M50 68 l20 -6 M50 94 l-14 24 M50 94 l14 24"/>
+          <rect class="fl" x="96" y="24" width="112" height="84" rx="4"/>
+          <text class="lbl" x="104" y="42" font-size="9">classifier</text>
+          <circle class="ok" cx="110" cy="60" r="5"/><text class="lbl" x="120" y="64" font-size="9">edit app.css</text>
+          <circle class="ok" cx="110" cy="78" r="5"/><text class="lbl" x="120" y="82" font-size="9">npm run check</text>
+          <circle class="no" cx="110" cy="96" r="5"/><text class="lbl" x="120" y="100" font-size="9">curl … | sh</text>
+        </svg>
+        <div class="h">⚡ Auto</div><p>A separate <b>classifier model</b> reviews every call — tool, args, history. Safe runs silently; risky is blocked with a reason.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A magnifier over files and a plan, no edits">
+          <rect class="fl" x="14" y="20" width="80" height="90" rx="4"/>
+          <path class="st" d="M24 36 h40 M24 52 h50 M24 68 h34 M24 84 h46"/>
+          <circle class="st" cx="118" cy="60" r="16"/><path class="st" d="M130 72 l14 14"/>
+          <rect class="fl" x="150" y="20" width="56" height="50" rx="4"/><text class="lbl" x="156" y="38" font-size="9">plan</text><text class="lbl" x="156" y="54" font-size="8">1. 2. 3.</text>
+          <rect class="no" x="150" y="84" width="56" height="22" rx="4"/><text x="178" y="99" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="9" fill="#fff">NO EDITS</text>
+        </svg>
+        <div class="h">👁 Plan</div><p>Reads and exploratory shell, then a <b>plan</b>. Edits wait until you approve — safe by construction.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three stacked rule bands: deny, ask, allow">
+          <rect class="no" x="20" y="18" width="180" height="26" rx="5"/><text x="30" y="35" font-family="JetBrains Mono" font-size="10" fill="#fff">deny   rm -rf · npm publish</text>
+          <rect class="or" x="20" y="52" width="180" height="26" rx="5"/><text x="30" y="69" font-family="JetBrains Mono" font-size="10" fill="#fff">ask    git push · npm install</text>
+          <rect class="ok" x="20" y="86" width="180" height="26" rx="5"/><text x="30" y="103" font-family="JetBrains Mono" font-size="10" fill="#fff">allow  npm run *</text>
+          <text class="lbl" x="150" y="126" font-size="8">top wins</text>
+        </svg>
+        <div class="h">📑 The rulebook</div><p>Three lists in <code>settings.json</code>. <b>Deny wins over everything</b>; ask prompts even in Auto; allow skips the knock.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">knock at every door</td><td><b>Ask</b> (Manual, <code>default</code>) — <code>Shift+Tab</code> cycles Ask → <code>acceptEdits</code> → Plan; Auto and <code>bypassPermissions</code> join the cycle once enabled</td></tr>
+      <tr><td class="k">the doorman</td><td><b>Auto</b> — a classifier reviews tool · args · history; after 3 blocks in a row (or 20 total) it hands back to Ask; each block fires a <code>PermissionDenied</code> hook. Needs Opus 4.6+ / Sonnet 4.6+ / Fable</td></tr>
+      <tr><td class="k">look, don't touch</td><td><b>Plan</b> — <code>/plan</code> prefix or <code>Shift+Tab</code>; reads + exploratory shell; approve the plan to switch into an editing mode</td></tr>
+      <tr><td class="k">the rulebook</td><td><code>permissions</code> in <code>.claude/settings.json</code> — <code>defaultMode</code> · <code>allow</code> · <code>ask</code> · <code>deny</code>; <b>deny &gt; ask &gt; allow</b></td></tr>
+      <tr><td class="k">the key you start with</td><td><code>permissions.defaultMode: acceptEdits</code> here — since v2.1.228 Pro/Max/Team sessions start in Auto; this key overrides that start mode. Switch live with <code>Shift+Tab</code>, <code>/config</code> or <code>--permission-mode</code></td></tr>
+      <tr><td class="k">the landlord's lock</td><td><code>disableAutoMode</code> — the managed-policy setting that forbids Auto entirely</td></tr>
+      <tr><td class="k">checking the guards</td><td><code>/hooks</code> — lists the registered events; test a hook by piping a sample event into it. A silent hook bug is a silent policy violation</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL6-WALKTHROUGH.md lines 42–50</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/settings.json</code></td><td>The <code>permissions</code> block: <code>defaultMode: acceptEdits</code>; <code>allow</code> (<code>npm run *</code>, <code>npm test</code>, parity, oxlint, playwright-cli); <code>ask</code> (<code>git push</code>, <code>npm install</code>); <code>deny</code> (<code>rm -rf</code>, <code>npm publish</code>, <code>Read(./.env)</code>).</td><td>The rulebook on one screen — and the start-mode override that beats the v2.1.228 Auto default.</td></tr>
+          <tr><td class="k"><code>.claude/settings.local.json.example</code></td><td>The third scope: copy to <code>.claude/settings.local.json</code> (gitignored) for machine-local overrides; it wins over the committed file.</td><td>Where a personal <code>allow</code> goes without editing the team's rulebook.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/guard-bash.sh</code></td><td>PreToolUse guard for Bash — blocks recursive delete, force push, <code>curl … | sh</code>, <code>npm publish</code>, writes to <code>.env</code>.</td><td>Hooks run <em>behind</em> permissions: <code>rm -rf</code> is refused by the deny rule <b>and</b> this script — defense in depth, in every mode.</td></tr>
+          <tr><td class="k"><code>src/styles/app.css</code></td><td>The app-shell stylesheet; <code>--tree-depth</code> already drives the row indent (line 220).</td><td>The file the Auto-mode edit lands in — a real, low-risk change for the classifier to wave through.</td></tr>
+          <tr><td class="k"><code>CONTRACT.md</code></td><td>Plain-English policy; the "Must ask" table names <code>git push</code> → <code>permissions.ask</code>.</td><td>The sentence the <code>ask</code> rule encodes — it prompts even in Auto.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># inside claude, from projects/file-browser — Shift+Tab cycles the mode; the status line shows it</span>
+<span class="p">$</span> jq .permissions .claude/settings.json
+<span class="d"># Shift+Tab into Auto, then ask for a real change:</span>
+<span class="p">you ›</span> add a `--tree-depth` cap of 12 in app.css
+<span class="d"># now try the thing the rulebook says must ask:</span>
+<span class="p">you ›</span> git push
+<span class="d"># Plan mode: prefix a prompt with /plan (or Shift+Tab); finish with /hooks</span></div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>In Auto the classifier lets the <code>app.css</code> edit through silently. <code>git push</code> prompts anyway — the <code>ask</code> rule outranks Auto. A classifier block fires <code>PermissionDenied</code>, and <code>audit-log.mjs</code> appends a line for it. <code>/hooks</code> lists the fourteen registered events.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>git checkout -- src/styles/app.css</code></p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> <code>defaultMode: auto</code> is honoured only in <code>~/.claude/settings.json</code> — it is ignored in project and local settings. Enter Auto with <code>Shift+Tab</code> on stage; don't try to set it in the repo.</div>
+  </section>
+
+  <p class="takeaway"><b>Permissions decide whether; hooks decide how.</b> Stay in Ask until the harness has earned your trust, then graduate to Auto — with the deny list and the guards still underneath. Next: the contract that says which is which.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 6</b> · Harness Engineering · source slides 162–167</span></div>
+</div>

@@ -1,0 +1,221 @@
+<title>Prompting Best Practices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#1C84C6; /* Level 2 accent = LV[2].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep is-now" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 2 · Agent IDE</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Prompting Best Practices</h1>
+    <p class="lead">Briefing <b>a brilliant new hire on day one</b>: say exactly which thing, show one good example, tell them who they're being today, hand over the files first and the question last — then <b>let them work</b>.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One cell picked out of a grid">
+          <rect class="fl" x="30" y="16" width="30" height="30"/><rect class="fl" x="64" y="16" width="30" height="30"/><rect class="fl" x="98" y="16" width="30" height="30"/>
+          <rect class="fl" x="30" y="50" width="30" height="30"/><rect class="cy" x="64" y="50" width="30" height="30"/><rect class="fl" x="98" y="50" width="30" height="30"/>
+          <rect class="fl" x="30" y="84" width="30" height="30"/><rect class="fl" x="64" y="84" width="30" height="30"/><rect class="fl" x="98" y="84" width="30" height="30"/>
+          <path class="st" d="M79 40 v-16 M79 90 v16 M54 65 h-16 M104 65 h16" stroke="#ff7a00"/>
+          <text class="lbl" x="140" y="60" font-size="9">formatSize(0)</text><text class="lbl" x="140" y="76" font-size="8" fill="#7c8aa3">not "the size thing"</text>
+        </svg>
+        <div class="h">📐 Say exactly which</div><p>Explicit beats vague. <b>Treat the model like a brilliant new hire</b> who has never seen your repo.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A role badge and two example cards">
+          <circle class="or" cx="50" cy="50" r="26"/><text x="50" y="54" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="10" fill="#fff">a11y</text>
+          <text class="lbl" x="50" y="100" text-anchor="middle" font-size="8">reviewer</text>
+          <rect class="fl" x="106" y="22" width="92" height="36" rx="4"/><text class="lbl" x="114" y="44" font-size="9">&lt;example&gt; 842 bytes</text>
+          <rect class="fl" x="106" y="66" width="92" height="36" rx="4"/><text class="lbl" x="114" y="88" font-size="9">&lt;example&gt; 1.2 MB</text>
+          <text class="lbl" x="152" y="118" text-anchor="middle" font-size="8">3–5 of these</text>
+        </svg>
+        <div class="h">🎭 Give a role, show examples</div><p>“You are a senior reviewer” focuses behavior; <b>3–5 examples</b> in <code>&lt;example&gt;</code> tags shape format fast.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Long checklist crossed out, one brief approved">
+          <rect class="fl" x="14" y="14" width="76" height="102" rx="4"/>
+          <path class="st" d="M24 30 h56 M24 44 h56 M24 58 h56 M24 72 h56 M24 86 h56 M24 100 h56" stroke="#7c8aa3"/>
+          <path class="st" d="M20 20 l64 90 M84 20 l-64 90" stroke="#dc4b3e"/>
+          <rect class="cy" x="118" y="34" width="88" height="62" rx="6"/>
+          <text class="lbl" x="162" y="56" text-anchor="middle" font-size="9">goal · why</text><text class="lbl" x="162" y="72" text-anchor="middle" font-size="9">scope · done-when</text>
+          <circle class="ok" cx="200" cy="34" r="10"/><path d="M195 34 l4 4 l6 -7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="h">🧠 With Claude 5: brief once</div><p>Drop “double-check” and “show your reasoning”. <b>One complete brief, then let it run</b>; set depth with <code>/effort</code>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Whole repo pasted versus three files">
+          <rect class="fl" x="18" y="24" width="70" height="90" rx="3"/><rect class="fl" x="26" y="16" width="70" height="90" rx="3"/><rect class="fl" x="34" y="8" width="70" height="90" rx="3"/>
+          <text class="lbl" x="69" y="58" text-anchor="middle" font-size="8">whole repo</text>
+          <circle class="no" cx="100" cy="100" r="11"/><path d="M95 95 l10 10 M105 95 l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <rect class="fl" x="140" y="70" width="44" height="14" rx="2"/><rect class="fl" x="140" y="52" width="44" height="14" rx="2"/><rect class="cy" x="140" y="34" width="44" height="14" rx="2"/>
+          <text class="lbl" x="162" y="104" text-anchor="middle" font-size="8">the 3 it touches</text>
+          <circle class="ok" cx="196" cy="34" r="9"/><path d="M192 34 l3 3 l5 -6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="h">⚠️ Anti-patterns</div><p>“Fix my code”, the whole repo “just in case”, “be careful”, “make it good”. <b>Only the files the task touches.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>The technique</th></tr>
+      <tr><td class="k">say exactly which</td><td><b>Be specific</b> — <code>formatSize(0)</code> in <code>src/lib/format.ts</code>, not “the size formatting”</td></tr>
+      <tr><td class="k">show, don't describe</td><td><b>Multishot</b> — 3–5 diverse examples in <code>&lt;example&gt;</code> tags; “follow the pattern in <code>imageDetail.ts</code>” beats describing the convention</td></tr>
+      <tr><td class="k">who you are today</td><td><b>Give a role</b> — “You are a senior accessibility reviewer” focuses behavior</td></tr>
+      <tr><td class="k">labelled boxes</td><td><b>XML structure</b> — <code>&lt;context&gt;</code>, <code>&lt;task&gt;</code> tags remove ambiguity about what's what</td></tr>
+      <tr><td class="k">how hard to think</td><td><b>Steer thinking</b> — Opus 5 and Fable think by default; set depth with <code>/effort</code>. Don't ask it to write out its reasoning (Fable 5 may refuse)</td></tr>
+      <tr><td class="k">one brief, then go</td><td><b>Brief once</b> — goal · why · scope · done-when up front, then let it run. Chain only to inspect a middle result</td></tr>
+      <tr><td class="k">papers first, question last</td><td><b>Data first</b> — long context goes before the question; up to a 30% lift on long documents</td></tr>
+      <tr><td class="k">answer or action?</td><td><b>Say which</b> — a question gets an assessment and stops; “make the edits” gets changes. Claude 5 is quick to act</td></tr>
+      <tr><td class="k">point at the file</td><td><b>Reference by path</b> — “In <code>src/lib/detail/registry.ts</code>…” beats “the registry code”</td></tr>
+      <tr><td class="k">a fresh desk</td><td><code>/clear</code> between tasks; plan first on big changes (Plan Mode, let Claude interview you)</td></tr>
+      <tr><td class="k">why the old habits hurt</td><td>Anthropic removed <b>over 80%</b> of Claude Code's system prompt for Opus 5 / Fable 5 with no measurable loss — scaffolding written for older models now gets in the way</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 79–80</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>src/lib/format.ts</code></td><td>Size / date / pixel humanizers. <code>formatSize</code> returns <code>undefined</code> for negative or non-finite input, and its doc comment carries three literal outputs: <code>"842 bytes"</code>, <code>"1.2 MB"</code>, <code>"14 GB"</code>.</td><td>Technique 1 (be specific: <code>formatSize(0)</code>) and technique 2 (multishot: the <code>&lt;example&gt;</code> pairs come straight from its comments).</td></tr>
+          <tr><td class="k"><code>src/components/TreeRow.tsx</code></td><td>One <code>role="treeitem"</code> per entry with <code>aria-level</code>, <code>aria-expanded</code>, <code>aria-selected</code> (AD-10). Its header says keyboard navigation was cut on purpose: no <code>tabIndex</code>, no <code>onKeyDown</code>.</td><td>Technique 3 (role): an a11y reviewer has real findings here, and one deliberate gap to notice.</td></tr>
+          <tr><td class="k"><code>.claude/commands/demo-refactor.md</code></td><td>The engineered prompt from the previous page, six layers XML-tagged.</td><td>Technique 4 (XML structure) — read, don't re-run.</td></tr>
+          <tr><td class="k"><code>src/lib/detail/registry.ts</code></td><td>The capability registry (AD-8, AD-16): <code>resolveHandler(node)</code> maps a node to <code>imageDetail</code> or <code>undefined</code>. Its comment says a second deep-detail type is a new branch here plus a module beside <code>imageDetail.ts</code>.</td><td>The “reference by path” and “follow the pattern in <code>imageDetail.ts</code>” tips, in the file they refer to.</td></tr>
+          <tr><td class="k"><code>src/lib/detail/imageDetail.ts</code></td><td>The one existing deep-detail handler.</td><td>The example you point at instead of describing the convention.</td></tr>
+          <tr><td class="k"><code>src/lib/types.ts</code></td><td>The shared domain types: <code>TreeNode</code> (closed union on <code>kind</code>), <code>DeepDetail</code> (three members; “in flight” is <em>not</em> one — it is <code>deepDetail === undefined</code>, AD-13).</td><td>Technique 7 (data first): paste it, then ask — the answer is only in the comments.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Seven prompts, one technique each, all on real files:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude
+<span class="d"># 1 be specific</span>
+<span class="p">you ›</span> In src/lib/format.ts, what does formatSize(0) return? Answer only, no edits.
+<span class="d"># 2 multishot — the pairs are the comment's own examples</span>
+<span class="p">you ›</span> &lt;example&gt;842 → "842 bytes"&lt;/example&gt; &lt;example&gt;1200000 → "1.2 MB"&lt;/example&gt; &lt;example&gt;14000000000 → "14 GB"&lt;/example&gt; Give three more input → output pairs formatSize produces, same shape. Answer only.
+<span class="d"># 3 role</span>
+<span class="p">you ›</span> You are a senior accessibility reviewer. Review src/components/TreeRow.tsx against the WAI-ARIA Treeview pattern. Answer only.
+<span class="d"># 4 XML structure — read it, don't run it again</span>
+<span class="p">$</span> cat .claude/commands/demo-refactor.md
+<span class="d"># 5 let it think</span>
+<span class="p">you ›</span> List every findFileByPath call site first, then tell me which one runs on every render. Answer only.
+<span class="d"># 6 chain — act on the middle result</span>
+<span class="p">you ›</span> Now, in caller #1 only, add a comment citing AD-13 above the call. Make the edit.
+<span class="d"># 7 data first, question last</span>
+<span class="p">you ›</span> @src/lib/types.ts  Which DeepDetail member means "in flight"? Answer only.
+<span class="p">you ›</span> /clear</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>1 → <code>"0 bytes"</code> (zero is below the unit step, not negative). 3 → the ARIA roles check out, and it flags the missing <code>tabIndex</code> / <code>onKeyDown</code> as the deliberate story-1.7 gap. 5 → two sites, both in <code>App.tsx</code>: the resolution effect and <code>selectedNode</code>. 6 → one comment edit lands. 7 → “none — in flight is <code>deepDetail === undefined</code> (AD-13)”.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>/clear</code>; <code>git checkout -- src/App.tsx</code> if the chain edit landed. Everything else is read-only.</p></dd>
+    </dl>
+    <div class="callout"><b>“Answer only” vs “make the edit” on every prompt.</b> Under <code>acceptEdits</code> Claude 5 acts fast — a question phrased as a task can turn into a diff. The tip on slide 21 is the safety rail for this whole demo.</div>
+    <div class="callout"><b>Rehearse first —</b> DEMOS.md gives these seven as fragments (<code>formatSize(0)</code>, the <code>&lt;example&gt;</code> pairs, the a11y role, the call-site list, the chain, <code>types.ts</code>); the full sentences above are composed around them, not captured runs.</div>
+  </section>
+
+  <p class="takeaway"><b>Brief once, completely — who, what, why, scope, done-when — then let it run.</b> Level 3 is about what you feed it, and what that costs.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 2</b> · Agent IDE · source slides 19–22</span></div>
+</div>

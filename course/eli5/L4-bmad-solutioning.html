@@ -1,0 +1,206 @@
+<title>Solutioning — Phase 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Solutioning — Phase 3</h1>
+    <p class="lead">Solutioning is <b>drawing the load-bearing walls before the rooms</b>. Winston fixes only the decisions that would let two builders diverge — numbered, so every later story can cite them — and John slices the PRD into epics and stories that <b>inherit those walls instead of re-deriving them</b>.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A spine of numbered decisions with ribs">
+          <path class="st" d="M110 14 v104"/>
+          <rect class="cy" x="96" y="22" width="28" height="14" rx="3"/><text x="99" y="32" font-family="JetBrains Mono" font-size="8" fill="#0a1f3d" font-weight="700">AD-1</text>
+          <rect class="cy" x="96" y="50" width="28" height="14" rx="3"/><text x="99" y="60" font-family="JetBrains Mono" font-size="8" fill="#0a1f3d" font-weight="700">AD-2</text>
+          <rect class="cy" x="96" y="78" width="28" height="14" rx="3"/><text x="99" y="88" font-family="JetBrains Mono" font-size="8" fill="#0a1f3d" font-weight="700">AD-3</text>
+          <rect class="cy" x="96" y="106" width="28" height="14" rx="3"/><text x="97" y="116" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">AD-23</text>
+          <path class="st" d="M96 29 h-40 M124 29 h40 M96 57 h-30 M124 57 h30 M96 85 h-40 M124 85 h40"/>
+          <text class="lbl" x="20" y="47" font-size="8">Binds</text><text class="lbl" x="150" y="47" font-size="8">Prevents</text><text class="lbl" x="150" y="75" font-size="8">Rule</text>
+        </svg>
+        <div class="h">🏛️ A spine, not a doc dump</div><p>Only the invariants: <b>Binds · Prevents · Rule</b> per decision. Stack and file tree are seed the code owns once it exists.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A PRD plus spine feeding epics that split into stories">
+          <rect class="fl" x="12" y="30" width="40" height="30" rx="4"/><text class="lbl" x="18" y="49" font-size="8">PRD</text>
+          <rect class="fl" x="12" y="70" width="40" height="30" rx="4"/><text class="lbl" x="16" y="89" font-size="8">spine</text>
+          <path class="st" d="M52 45 h20 M52 85 h20 M72 45 v40 M72 65 h18"/>
+          <rect class="cy" x="90" y="52" width="44" height="26" rx="4"/><text x="96" y="69" font-family="JetBrains Mono" font-size="8" fill="#0a1f3d" font-weight="700">epic 1</text>
+          <path class="st" d="M134 65 h14 M148 30 v70 M148 30 h12 M148 65 h12 M148 100 h12"/>
+          <rect class="fl" x="160" y="20" width="48" height="20" rx="3"/><text class="lbl" x="166" y="34" font-size="8">1.1</text>
+          <rect class="fl" x="160" y="55" width="48" height="20" rx="3"/><text class="lbl" x="166" y="69" font-size="8">1.2</text>
+          <rect class="fl" x="160" y="90" width="48" height="20" rx="3"/><text class="lbl" x="166" y="104" font-size="8">1.3 …</text>
+        </svg>
+        <div class="h">📚 Epics and stories</div><p>PRD requirements and architecture decisions become right-sized stories with acceptance criteria. <b>Where a story and an AD disagree, the AD wins.</b></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Two builders obeying the same rule but producing incompatible parts">
+          <rect class="fl" x="70" y="10" width="80" height="20" rx="4"/><text class="lbl" x="82" y="24" font-size="8">the same AD</text>
+          <path class="st" d="M90 30 l-30 26 M130 30 l30 26"/>
+          <rect class="fl" x="20" y="56" width="70" height="40" rx="4"/><text class="lbl" x="28" y="74" font-size="8">Unit A</text><text class="lbl" x="28" y="88" font-size="8">useState</text>
+          <rect class="fl" x="130" y="56" width="70" height="40" rx="4"/><text class="lbl" x="138" y="74" font-size="8">Unit B</text><text class="lbl" x="138" y="88" font-size="8">reducer</text>
+          <path d="M90 76 h40" stroke="#dc4b3e" stroke-width="3" stroke-linecap="round"/><path d="M104 68 l12 16 M116 68 l-12 16" stroke="#dc4b3e" stroke-width="3" stroke-linecap="round"/>
+          <text class="lbl" x="56" y="118" font-size="9">15 pairs found · 3 critical</text>
+        </svg>
+        <div class="h">🔍 Adversarial review</div><p>Reviewers try to build <b>two compliant units that still collide</b>. Each finding must name the AD that would have prevented it.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A gate with three verdicts: pass, concerns, fail">
+          <path class="st" d="M20 100 h180 M60 100 v-60 M160 100 v-60 M60 40 h100"/>
+          <path class="st" d="M110 40 v60"/>
+          <circle class="ok" cx="40" cy="24" r="12"/><text class="lbl" x="18" y="122" font-size="8">PASS</text>
+          <circle class="or" cx="110" cy="24" r="12"/><text class="lbl" x="80" y="122" font-size="8">CONCERNS</text>
+          <circle class="no" cx="180" cy="24" r="12"/><text class="lbl" x="170" y="122" font-size="8">FAIL</text>
+          <text class="lbl" x="66" y="70" font-size="8">Ready?</text>
+        </svg>
+        <div class="h">✅ The Ready? gate</div><p>"Could a developer build this without inventing decisions nothing records?" <b>PASS / CONCERNS / FAIL</b> — it now lives inside sprint-planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">The workflows in this phase</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Workflow</th><th>Who</th><th>What it produces</th><th>Skill on disk</th></tr>
+      <tr><td class="k">🏛️ Architecture ★</td><td>🏗️ Winston (Architect)</td><td><code>ARCHITECTURE-SPINE.md</code>: a named paradigm, dependency rules, and stable <code>AD-n</code> decisions (Binds / Prevents / Rule, <code>[ADOPTED]</code> when reality already settled it), distilled from the run's memlog at the end; a Reviewer Gate (lint + rubric walker + adversarial lenses) before hand-off; optional human-facing renderings such as an HTML explainer.</td><td><code>.claude/skills/bmad-architecture/</code></td></tr>
+      <tr><td class="k">📚 Create Epics &amp; Stories ★</td><td>📋 John (PM)</td><td><code>epics.md</code>: FR/NFR inventory, UX design requirements, an FR coverage map, then epics each broken into stories with acceptance criteria — built step-file by step-file (validate prerequisites → design epics → create stories → final validation), with progress tracked in the file's <code>stepsCompleted</code> frontmatter.</td><td><code>.claude/skills/bmad-create-epics-and-stories/</code></td></tr>
+      <tr><td class="k">✅ Ready? gate<br><span style="font-weight:400;font-size:12.5px">a mode of sprint-planning (Phase 4)</span></td><td>💻 Amelia (Developer)</td><td>A PASS / CONCERNS / FAIL verdict on the whole plan; on FAIL, findings ordered by severity naming the skill that fixes each. Readiness-only intent reports and stops; the full intent continues into <code>sprint-status.yaml</code>.</td><td><code>.claude/skills/bmad-sprint-planning/references/readiness-gate.md</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">captured BMAD run · no runbook scripts this phase</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/architecture/architecture-file-browser-2026-09-02/ARCHITECTURE-SPINE.md</code></td><td>The captured spine (391 lines): frontmatter binds FR-1…FR-4 and names its sources; a ports-and-adapters paradigm with a layer table and a mermaid dependency graph; then AD-1 onward.</td><td><code>CLAUDE.md</code> cites AD-1…AD-23 as the project's law and <code>/explain-ad 13</code> reads one live. Show AD-2's "capability detection is a try/catch, not a typeof" — a real trade-off, fixed once.</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/architecture/architecture-file-browser-2026-09-02/explainer.html</code></td><td>Open in a browser: "Reading Files in the Browser", the human-facing rendering listed as the spine's companion.</td><td>Finalize step 5 — the spine is the build deliverable; a rendering is produced only for a stated audience.</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/architecture/architecture-file-browser-2026-09-02/reviews/review-adversarial.md</code></td><td>One Reviewer Gate lens: fifteen constructible divergence pairs, three demo-breaking, each ending in a named proposed AD.</td><td>P1 shows <code>deepDetail</code> with two legitimate owners — the reason the store now path-stamps async results (AD-13).</td></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/epics.md</code></td><td>John's breakdown (565 lines): requirements inventory, NFRs derived and sourced, fourteen UX-DRs, FR coverage map, two epics with stories.</td><td>"Every story is bound by the Spine's ADs. Where they disagree, the AD wins — raise it rather than diverging."</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-architecture/SKILL.md</code></td><td>The architecture skill: the one test for what belongs, Coaching path by default, memlog → distilled spine, Reviewer Gate.</td><td>"Record decisions, not rationale" — rationale lives in the memlog, the spine stays terse enough for small agents.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-create-epics-and-stories/SKILL.md</code></td><td>A step-file workflow: one step loaded at a time, halts at menus, state in frontmatter.</td><td>The four <code>stepsCompleted</code> entries at the top of <code>epics.md</code> are this skill's footprint.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-sprint-planning/references/readiness-gate.md</code></td><td>The gate itself, 20 lines: inventory the artifacts, ask the one question, deliver PASS / CONCERNS / FAIL.</td><td>The standalone readiness-check skill is gone; this reference is where "IR" lives now.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Walk the four artifacts, then run the gate in readiness-only mode:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> /bmad-sprint-planning
+<span class="p">you ›</span> check implementation readiness</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>Amelia loads only the readiness reference, scans <code>_bmad-output/planning-artifacts</code> for the brief, PRD, UX spines, architecture and epics, asks whether a developer could implement these epics without inventing decisions, and reports <b>PASS</b>, <b>CONCERNS</b> (with where each gap lives) or <b>FAIL</b> — then stops. No tracking file is generated in this mode.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing. On FAIL it offers to save findings to <code>implementation-readiness.md</code> — decline.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> the demo-project checkout still carries an older <code>bmad-check-implementation-readiness</code> skill; this repo doesn't. Say so — "IR" is a mode of sprint-planning here, not a skill.</div>
+    <div class="callout"><b>Rehearse first —</b> no runbook scripts a BMAD phase; the readiness run is dry-run-documented, not captured. It needs <code>uv</code> for the customization resolver.</div>
+  </section>
+
+  <p class="takeaway"><b>Stories cite ADs instead of re-deriving design.</b> That's what keeps each spec self-contained yet consistent — and it's why Phase 4 can hand stories to an agent one at a time.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source slides 76–79</span></div>
+</div>

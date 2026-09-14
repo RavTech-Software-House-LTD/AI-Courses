@@ -1,0 +1,208 @@
+<title>Agentic Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#3D7AC0; /* Level 1 accent = LV[1].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep is-now" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 1 · Tab Complete</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Agentic Engineering</h1>
+    <p class="lead">Autocomplete is a vending machine: one coin, one answer. An agent is <b>a helper you send to fetch something</b> — it looks, tries, checks the result, and tries again <b>until the job is done</b>.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Model plus tools plus loop equals agent">
+          <rect class="fl" x="10" y="22" width="48" height="40" rx="6"/><text class="lbl" x="34" y="46" text-anchor="middle">model</text>
+          <text class="lbl" x="68" y="47" font-size="16">+</text>
+          <rect class="fl" x="80" y="22" width="48" height="40" rx="6"/><text class="lbl" x="104" y="46" text-anchor="middle">tools</text>
+          <text class="lbl" x="138" y="47" font-size="16">+</text>
+          <rect class="fl" x="150" y="22" width="48" height="40" rx="6"/><text class="lbl" x="174" y="46" text-anchor="middle">loop</text>
+          <path class="st" d="M104 66 v16 M98 76 l6 8 l6 -8"/>
+          <rect class="cy" x="50" y="90" width="108" height="30" rx="8"/><text x="104" y="110" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="13" fill="#0a1f3d">= agent</text>
+        </svg>
+        <div class="h">📐 Three parts</div><p>A <b>model</b> that decides, <b>tools</b> that touch files and run code, and a <b>loop</b>. That sum is an agent.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Act, observe, repeat until done">
+          <circle class="st" cx="90" cy="66" r="42" stroke-dasharray="5 5"/>
+          <circle class="cy" cx="90" cy="24" r="12"/><text class="lbl" x="90" y="28" text-anchor="middle" font-size="9">act</text>
+          <circle class="or" cx="127" cy="87" r="12"/><text class="lbl" x="127" y="91" text-anchor="middle" font-size="9">see</text>
+          <circle class="fl" cx="53" cy="87" r="12"/><text class="lbl" x="53" y="91" text-anchor="middle" font-size="9">fix</text>
+          <path class="st" d="M108 33 l6 -8 M114 25 l1 10"/>
+          <path class="st" d="M132 66 h44 M170 60 l6 6 l-6 6"/>
+          <circle class="ok" cx="196" cy="66" r="14"/><path d="M189 66 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <text class="lbl" x="196" y="100" text-anchor="middle" font-size="9">done</text>
+        </svg>
+        <div class="h">♻️ The loop</div><p>Act, look at what happened, adjust, act again. <b>The loop is what makes it an agent</b>, not the model.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="AI writes, you review">
+          <rect class="fl" x="18" y="22" width="64" height="84" rx="4"/>
+          <path class="st" d="M30 42 h40 M30 56 h40 M30 70 h28 M30 84 h36" stroke="#00c8ff"/>
+          <text class="lbl" x="50" y="120" text-anchor="middle" font-size="9">AI writes</text>
+          <path class="st" d="M92 64 h34 M120 58 l6 6 l-6 6"/>
+          <circle class="cy" cx="164" cy="42" r="13"/><path class="st" d="M164 55 v30 M164 66 l-16 12 M164 66 l16 8 M164 85 l-12 20 M164 85 l12 20"/>
+          <circle class="st" cx="190" cy="70" r="9"/><path class="st" d="M196 77 l10 10"/>
+          <text class="lbl" x="170" y="120" text-anchor="middle" font-size="9">you review</text>
+        </svg>
+        <div class="h">🎭 Who writes, who reviews</div><p>It used to suggest while you typed. Now <b>it writes and you review</b> — across many files, with a memory.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Eight steps, no skipping">
+          <rect class="cy" x="10" y="108" width="24" height="14"/><rect class="cy" x="34" y="96" width="24" height="26"/>
+          <rect class="fl" x="58" y="84" width="24" height="38"/><rect class="fl" x="82" y="72" width="24" height="50"/><rect class="fl" x="106" y="60" width="24" height="62"/>
+          <rect class="fl" x="130" y="48" width="24" height="74"/><rect class="fl" x="154" y="36" width="24" height="86"/>
+          <rect class="or" x="178" y="24" width="24" height="98"/>
+          <text class="lbl" x="22" y="118" text-anchor="middle" font-size="9">1</text><text class="lbl" x="190" y="36" text-anchor="middle" font-size="9" fill="#fff">8</text>
+          <path class="st" d="M46 90 Q110 -10 172 36" stroke-dasharray="4 4" stroke="#dc4b3e"/>
+          <circle class="no" cx="110" cy="22" r="11"/><path d="M105 17 l10 10 M115 17 l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="h">⚠️ Eight steps, no skipping</div><p>Steps 1–2 are the foundation. <b>Jumping ahead is the classic failure</b> — this course climbs one step at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In the real thing</th></tr>
+      <tr><td class="k">the helper</td><td>an <b>agent</b> — “LLMs using tools based on environmental feedback in a loop” (Anthropic, <em>Building Effective Agents</em>)</td></tr>
+      <tr><td class="k">looking and touching</td><td><b>tools</b> — read/write files, run code, search, call APIs; in Claude Code: <code>Read</code>, <code>Grep</code>, <code>Edit</code>, <code>Bash</code> …</td></tr>
+      <tr><td class="k">try, check, try again</td><td>the <b>loop</b> — act → observe → repeat until the goal is met; you'll see it as <code>⏺</code> action / <code>⎿</code> result lines</td></tr>
+      <tr><td class="k">you check after</td><td><b>human in the review loop</b> — AI writes, human reviews; multi-file, repo-level, with persistent context</td></tr>
+      <tr><td class="k">the practice, not the toy</td><td><b>agentic engineering</b> — prompting · context · tools · safety · workflows, not one feature</td></tr>
+      <tr><td class="k">the eight steps</td><td>the <b>maturity model</b>: 1 Tab Complete · 2 Agent IDE · 3 Context Eng. · 4 Compounding · 5 MCP &amp; Skills · 6 Harness Eng. · 7 Background Agents · 8 Agent Teams</td></tr>
+      <tr><td class="k">the receipt</td><td>a <b>PostToolUse hook</b> writing one line per action to <code>logs/agent-audit.jsonl</code> — the first taste of Level 6</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md line 67 · README.md lines 88–96</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>README.md</code></td><td>The project's human-facing page. Its “Growth across the course” table (lines 88–96) lists one <code>.claude/</code> layer per level, 1–3 through 7–8, all ✅.</td><td>The eight steps made physical: the same small app grows a layer per level. Show it once, then come back at every level.</td></tr>
+          <tr><td class="k"><code>src/lib/format.ts</code></td><td>Framework-free helpers that humanize sizes, dates and pixel counts at render time. <code>formatPixels</code> is the last exported function; every function is already doc-commented except its callers' expectations.</td><td>The target of the one-turn demo — small, pure, no React, so the edit is safe and the diff is three lines.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/audit-log.mjs</code></td><td>A 40-line Node script wired to PostToolUse (matcher <code>*</code>) and eight other events in <code>.claude/settings.json</code>. Appends one JSON line per event; always exits 0.</td><td>The receipt printer. Proof that the loop's every tool call is observable — without the agent knowing or caring.</td></tr>
+          <tr><td class="k"><code>logs/agent-audit.jsonl</code></td><td>The audit trail: <code>ts</code> · <code>session_id</code> · <code>event</code> · <code>tool</code> · <code>target</code> · <code>detail</code>. Gitignored; it appears after the first hook run.</td><td>The last line is the Edit you just watched — the loop, logged.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> Add a one-line doc comment above `formatPixels` in src/lib/format.ts.
+<span class="d"># then, in a second terminal</span>
+<span class="p">$</span> tail -1 logs/agent-audit.jsonl</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>One loop turn: <code>⏺ Read(src/lib/format.ts)</code> → <code>⎿ Read … lines</code> → <code>⏺ Edit</code> → <code>⎿</code> with the inline diff, and the status bar underneath. The PostToolUse audit hook fires silently; the <code>tail</code> line shows <code>"event":"PostToolUse"</code>, <code>"tool":"Edit"</code> and the file path as <code>target</code>.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>git checkout -- src/lib/format.ts</code></p></dd>
+    </dl>
+    <div class="callout"><b>The edit lands without a prompt</b> because <code>.claude/settings.json</code> sets <code>permissions.defaultMode: acceptEdits</code> — that is why the reset line exists. And launch <code>claude</code> from the file-browser folder: it sits inside the AI-Courses git repo, so <code>/context</code> shows two project <code>CLAUDE.md</code> files. Say so — it is the memory hierarchy in action.</div>
+  </section>
+
+  <p class="takeaway"><b>Model + tools + loop.</b> Everything from Level 2 upward is engineering around that one loop — the bench it runs on, what you feed it, and the rails you put around it.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 1</b> · Tab Complete · source slides 2–5</span></div>
+</div>

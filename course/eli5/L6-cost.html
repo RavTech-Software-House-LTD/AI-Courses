@@ -1,0 +1,202 @@
+<title>Cost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2E9BD8; /* Level 6 accent = LV[6].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep is-now" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 6 · Harness Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Cost</h1>
+    <p class="lead">Tokens are <b>the meter running in a taxi</b>: every word in and every word out is billed, the bigger car costs more per mile, and the driver <b>remembers the route</b> for a while — so a repeat trip is nearly free.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A taxi meter showing input and output rates">
+          <rect class="fl" x="30" y="20" width="160" height="90" rx="8"/>
+          <rect class="or" x="42" y="32" width="136" height="24" rx="4"/><text x="110" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fff">METER · per token</text>
+          <text class="lbl" x="44" y="78">in   $5 / M</text><text class="lbl" x="44" y="98">out  $25 / M</text>
+          <text class="lbl" x="146" y="98" font-size="8">Opus 5</text>
+        </svg>
+        <div class="h">📐 The meter</div><p>Priced per <b>input + output token</b>, per model. Output costs about five times input.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three cars of increasing size and price">
+          <text class="lbl" x="14" y="30" font-size="9">per M input tokens</text>
+          <rect class="cy" x="14" y="80" width="40" height="22" rx="6"/><circle class="st" cx="24" cy="104" r="4"/><circle class="st" cx="44" cy="104" r="4"/><text class="lbl" x="14" y="72" font-size="9">Haiku $1</text>
+          <rect class="cy" x="74" y="70" width="56" height="32" rx="7"/><circle class="st" cx="86" cy="106" r="5"/><circle class="st" cx="118" cy="106" r="5"/><text class="lbl" x="74" y="62" font-size="9">Sonnet $2</text>
+          <rect class="or" x="146" y="58" width="64" height="44" rx="8"/><circle class="st" cx="160" cy="108" r="6"/><circle class="st" cx="196" cy="108" r="6"/><text class="lbl" x="146" y="50" font-size="9">Opus $5</text>
+        </svg>
+        <div class="h">🎭 The right car</div><p>Haiku to explore, Sonnet to implement, Opus to plan and review. <b>Cheap models do the cheap work.</b></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A route driven once at full fare, then repeated from memory">
+          <circle class="fl" cx="34" cy="62" r="14"/><text class="lbl" x="26" y="66" font-size="8">ctx</text>
+          <circle class="fl" cx="186" cy="62" r="14"/><text class="lbl" x="172" y="66" font-size="8">reply</text>
+          <path class="st" d="M48 54 q62 -44 124 0"/><text class="lbl" x="62" y="28" font-size="9">1st trip · full fare</text>
+          <path d="M172 70 q-62 44 -124 0" fill="none" stroke="#2bbd7e" stroke-width="2.2" stroke-linecap="round"/><text class="lbl" x="60" y="116" font-size="9" style="fill:#2bbd7e">repeat · cached · 10%</text>
+        </svg>
+        <div class="h">♻️ The remembered route</div><p>Repeated prefixes — <code>CLAUDE.md</code>, system prompt, stable context — are cached. A cached read costs <b>about a tenth</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="No budget key in settings; the cap lives in headless mode">
+          <rect class="fl" x="14" y="16" width="100" height="98" rx="4"/><text class="lbl" x="22" y="34" font-size="8">settings.json</text>
+          <text class="lbl" x="22" y="60" font-size="8">"maxCostUsd"</text><path d="M20 57 h74" stroke="#dc4b3e" stroke-width="2.2" stroke-linecap="round"/>
+          <text class="lbl" x="22" y="84" font-size="8" style="fill:#dc4b3e">no such key</text>
+          <rect x="126" y="40" width="82" height="48" rx="6" fill="#0a0a0a"/><text x="134" y="60" font-family="JetBrains Mono" font-size="8" fill="#7ee787">claude -p</text><text x="134" y="76" font-family="JetBrains Mono" font-size="7" fill="#d4d4d4">--max-budget-usd 1</text>
+        </svg>
+        <div class="h">⚠️ No cap in the dashboard</div><p>Interactive sessions have <b>no budget key</b>. Hard caps live in headless runs and org limits; you watch the meter instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the meter</td><td>tokens in + out, priced per million; read it with <code>/cost</code> (alias of <code>/usage</code>) and <code>/statusline</code></td></tr>
+      <tr><td class="k">the small car</td><td><b>Haiku 4.5</b> — <b>$1</b> in / <b>$5</b> out per M tokens — search, subagent fan-out</td></tr>
+      <tr><td class="k">the everyday car</td><td><b>Sonnet 5</b> — <b>$2</b> / <b>$10</b> (the launch price is now permanent) — daily implementation work</td></tr>
+      <tr><td class="k">the big car</td><td><b>Opus 5</b> — <b>$5</b> / <b>$25</b> — planning, hard synthesis, security review</td></tr>
+      <tr><td class="k">the limo</td><td><b>Fable 5.1</b> — <b>$10</b> / <b>$50</b> — long-horizon autonomous runs</td></tr>
+      <tr><td class="k">the remembered route</td><td><b>prompt caching</b> — a cache read is <b>0.1×</b> the base input price (<b>0.025×</b> on Fable 5.1); a cache write is 1.25× (5-minute) or 2× (1-hour). TTL 1 h on a subscription, 5 min on API / cloud / subagents; each hit resets it</td></tr>
+      <tr><td class="k">the night-shift fare</td><td><b>Batch API</b> — 50% off input and output; an API feature for asynchronous jobs, not something an interactive session uses</td></tr>
+      <tr><td class="k">the second dial</td><td><code>/effort</code> — low · medium · <b>high</b> (default) · xhigh · max; <code>/model</code> picks who works, <code>/effort</code> picks how hard it thinks</td></tr>
+      <tr><td class="k">the missing cap</td><td>no <code>maxCostUsd</code> key in <code>settings.json</code> — hard caps live in headless (<code>claude -p --max-budget-usd</code>) and org spend limits; a Stop hook is the interactive pattern</td></tr>
+      <tr><td class="k">prices checked</td><td><b>2026-09-14</b> against <code>platform.claude.com/docs/en/about-claude/pricing</code> — they match slide 173 exactly</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL6-WALKTHROUGH.md lines 62–69</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/settings.json</code></td><td>Lines 2–3: <code>"model": "opus"</code>, <code>"effortLevel": "high"</code>.</td><td>The session default — the big car at the default effort; <code>/model</code> and <code>/effort</code> override it mid-session.</td></tr>
+          <tr><td class="k"><code>.claude/agents/layer-reviewer.md</code></td><td>The read-only reviewer agent: <code>model: sonnet</code>, <code>effort: medium</code>, <code>maxTurns: 20</code>.</td><td>A subagent on a different, cheaper model than the main session — multi-model by declaration.</td></tr>
+          <tr><td class="k"><code>.claude/workflows/spine-sweep.js</code></td><td>The dynamic workflow: Scan on <code>haiku</code>, Audit / Verify / Synthesize on <code>sonnet</code>.</td><td>Routing haiku → sonnet inside one job — the slide-175 strategy in code.</td></tr>
+          <tr><td class="k"><code>scripts/spine-audit.sh</code></td><td>Headless audit: <code>claude -p</code> with <code>--allowedTools Read Grep Glob</code>, <code>--max-turns 15</code>, <code>--max-budget-usd 1</code>, <code>--output-format json</code>.</td><td>The only hard cap in the repo — and it is headless-only. The JSON envelope carries <code>total_cost_usd</code>.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/session-start.mjs</code></td><td>The SessionStart context injector — one short, constant line.</td><td>It sits in the cached prefix. Its header says it: keep it STABLE — a hook that dumps a changing report busts the cache every session.</td></tr>
+          <tr><td class="k"><code>CONTRACT.md</code></td><td>Accountability § Cost: no <code>settings.json</code> budget key; <code>--max-budget-usd</code> for headless, <code>/usage</code> + statusline interactively, org limits above both.</td><td>The policy sentence behind the whole page.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># inside claude, from projects/file-browser — read the meter, then the dials</span>
+<span class="p">you ›</span> /cost
+<span class="p">you ›</span> /statusline
+<span class="p">you ›</span> /model
+<span class="d"># outside the session — the rails and the cache-prefix point</span>
+<span class="p">$</span> cat scripts/spine-audit.sh
+<span class="p">$</span> cat .claude/hooks/session-start.mjs</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><code>/cost</code> shows this session's spend, plan limits and the "Prompt cache" line; <code>/model</code> shows <code>opus</code> from <code>settings.json</code> and lets you switch. The script's header spells out each rail and why <code>--max-budget-usd</code> is headless-only; the hook's header repeats the stability rule.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing — everything here is read-only.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> there is no <code>maxCostUsd</code> or budget key in <code>settings.json</code> — don't invent one on stage. Hard caps are <code>claude -p --max-budget-usd</code> and org spend limits; interactively, <code>stop-gate.mjs</code> is the <em>pattern</em> a spend-stop hook would follow.</div>
+  </section>
+
+  <p class="takeaway"><b>Right car, remembered route, meter in view.</b> Most overruns are habits, not architecture. That closes Level 6 — the harness is built; Level 7 puts it to work in the background.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 6</b> · Harness Engineering · source slides 173–178</span></div>
+</div>

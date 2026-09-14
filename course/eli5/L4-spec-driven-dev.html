@@ -1,0 +1,209 @@
+<title>Spec-Driven Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Spec-Driven Dev</h1>
+    <p class="lead">A spec is the <b>recipe card you keep in the drawer</b>. The cake is baked from it, eaten, and baked again next week — nobody protects the cake, everybody protects the card. Levels 1–3 managed the kitchen; Level 4 writes the card.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A vague request leaves blanks the agent fills with its own defaults">
+          <rect class="fl" x="14" y="16" width="120" height="40" rx="8"/><path class="st" d="M40 56 l-8 12 l18 -12"/>
+          <text class="lbl" x="22" y="33" font-size="9">build a billing</text><text class="lbl" x="22" y="47" font-size="9">system…</text>
+          <circle class="no" cx="160" cy="26" r="11"/><text x="160" y="30" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="13" fill="#fff">?</text>
+          <circle class="no" cx="190" cy="48" r="11"/><text x="190" y="52" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="13" fill="#fff">?</text>
+          <circle class="no" cx="164" cy="70" r="11"/><text x="164" y="74" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="13" fill="#fff">?</text>
+          <text class="lbl" x="14" y="92" font-size="7.5">currency? rounding? compliance?</text>
+          <path class="st" d="M20 104 h60 M20 114 h44"/><path class="st" d="M100 104 h60 M100 114 h30" stroke-dasharray="4 3"/>
+          <text class="lbl" x="170" y="118" font-size="8" fill="#dc4b3e">defaults</text>
+        </svg>
+        <div class="h">⚠️ Vibe coding</div><p>Prompt on gut feel, no explicit requirements. <b>The agent fills the blanks with its defaults — not yours.</b></p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Spec goes in, an agent turns it into code, code into a binary">
+          <rect class="cy" x="10" y="44" width="52" height="40" rx="6"/><text x="36" y="68" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="11" fill="#0a1f3d">spec</text>
+          <path class="st" d="M66 64 h14"/>
+          <circle class="fl" cx="102" cy="64" r="18"/><text class="lbl" x="102" y="68" text-anchor="middle" font-size="9">agent</text>
+          <path class="st" d="M124 64 h14"/>
+          <rect class="fl" x="142" y="44" width="42" height="40" rx="6" stroke-dasharray="4 3"/><text class="lbl" x="163" y="68" text-anchor="middle" font-size="9">code</text>
+          <path class="st" d="M188 64 h12"/><rect class="fl" x="202" y="52" width="12" height="24" rx="2"/>
+          <path class="or" d="M28 22 l5 8 l9 1 l-7 6 l2 9 l-9 -5 l-9 5 l2 -9 l-7 -6 l9 -1 z"/>
+          <text class="lbl" x="10" y="108" font-size="8.5">protect this</text><text class="lbl" x="112" y="108" font-size="8.5">regenerate this</text>
+        </svg>
+        <div class="h">📐 The spec is the artifact</div><p>Version-controlled, reviewed, evolved. <b>Code is the build output</b> — when the spec is good, regeneration is cheap.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Five sentence templates narrow a wide cloud of meanings to one">
+          <path class="fl" d="M12 18 h196 l-40 88 h-116 z" stroke-dasharray="4 3"/>
+          <text class="lbl" x="22" y="34" font-size="8.5">The system shall X</text>
+          <text class="lbl" x="34" y="50" font-size="8.5">When E, … shall X</text>
+          <text class="lbl" x="46" y="66" font-size="8.5">While S, … shall X</text>
+          <text class="lbl" x="58" y="82" font-size="8.5">Where C, … shall X</text>
+          <text class="lbl" x="70" y="98" font-size="8.5">If X, then … shall Y</text>
+          <rect class="cy" x="80" y="110" width="60" height="14" rx="4"/><text x="110" y="120" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="8.5" fill="#0a1f3d">one meaning</text>
+        </svg>
+        <div class="h">📑 EARS notation</div><p>Five sentence templates from aerospace. <b>The restriction is the clarity</b> — a clear trigger, scope and effect.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three founding documents standing on a foundation slab">
+          <rect class="st" x="20" y="100" width="180" height="14" rx="3"/><text class="lbl" x="110" y="111" text-anchor="middle" font-size="8.5">CLAUDE.md (tactical)</text>
+          <rect class="fl" x="28" y="30" width="50" height="62" rx="4"/><text class="lbl" x="53" y="50" text-anchor="middle" font-size="8">MISSION</text><path class="st" d="M36 62 h34 M36 72 h24"/>
+          <rect class="fl" x="85" y="30" width="50" height="62" rx="4"/><text class="lbl" x="110" y="50" text-anchor="middle" font-size="8">STACK</text><path class="st" d="M93 62 h34 M93 72 h20"/>
+          <rect class="fl" x="142" y="30" width="50" height="62" rx="4"/><text class="lbl" x="167" y="50" text-anchor="middle" font-size="8">ROADMAP</text><path class="st" d="M150 62 h34 M150 72 h28"/>
+          <circle class="or" cx="53" cy="20" r="5"/><circle class="or" cx="110" cy="20" r="5"/><circle class="or" cx="167" cy="20" r="5"/>
+        </svg>
+        <div class="h">🏛️ The constitution</div><p>Strategic, durable context that <b>onboards humans as well as agents</b> — why, with what, and what's next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In practice</th></tr>
+      <tr><td class="k">the blanks</td><td>five failure modes at scale — <b>drift</b> · <b>hallucination</b> · <b>regenerate-from-scratch</b> · <b>onboarding cost</b> · <b>lost context</b> (the <em>why</em> gets compacted away)</td></tr>
+      <tr><td class="k">the recipe card</td><td>the <b>spec</b> — the source of truth, version-controlled and reviewed. Traditional: source → compiler → binary. Spec-driven: <b>spec → AI agent → source → binary</b></td></tr>
+      <tr><td class="k">the cake</td><td><b>code as build output</b> — disposable once the spec is good</td></tr>
+      <tr><td class="k">the five sentences</td><td><b>EARS</b> (Easy Approach to Requirements Syntax): Ubiquitous · Event-driven (<em>When</em>) · State-driven (<em>While</em>) · Optional (<em>Where</em>) · Unwanted (<em>If … then</em>)</td></tr>
+      <tr><td class="k">one meaning</td><td>AI interprets language probabilistically → <b>ambiguity = variance in output</b>. EARS collapses the interpretation space</td></tr>
+      <tr><td class="k">the three documents</td><td><code>MISSION.md</code> (why, the north star) · <code>STACK.md</code> (what technologies, and what's off-limits) · <code>ROADMAP.md</code> (done · next · deferred)</td></tr>
+      <tr><td class="k">the bigger card</td><td>BMAD produces richer versions automatically — <b>brief, PRD, architecture</b>. Writing them by hand is the cheapest way to start</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 126–129 · the BMAD run in <code>_bmad-output/</code></span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <p>The spec chain that built this app, top to bottom. Open them in this order — each one is the input to the next.</p>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/planning-artifacts/briefs/brief-file-browser-2026-08-20/brief.md</code></td><td>The product brief: executive summary, the problem, the solution. Marks every guess with <code>[ASSUMPTION: …]</code>.</td><td>The start of the chain — MISSION in BMAD's clothes. Assumptions are tagged, not hidden.</td></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code></td><td>The PRD: vision, jobs-to-be-done, user journeys, FRs grouped by feature. Links back to the brief.</td><td>The requirements the whole build binds to. FRs here are prose plus acceptance bullets — <b>not</b> EARS (say so).</td></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/planning-artifacts/architecture/architecture-file-browser-2026-09-02/ARCHITECTURE-SPINE.md</code></td><td>The architecture spine: a paradigm line plus numbered decisions <b>AD-1 … AD-23</b>. Its frontmatter lists <code>binds: FR-1…FR-4</code> and <code>sources:</code> (PRD, UX, brief).</td><td>STACK, as decisions with a number each — the code cites them as <code>// AD-13</code>.</td></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/planning-artifacts/epics.md</code></td><td>Epic breakdown: FR/NFR inventory, then stories with <b>Given / When / Then</b> acceptance criteria. "Where a story and an AD disagree, <b>the AD wins</b>."</td><td>ROADMAP, as stories. Every story is bound by the spine.</td></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/implementation-artifacts/spec-1-3-read-a-folder-through-the-file-system-access-api.md</code></td><td>One story's spec: frontmatter (<code>status: 'done'</code>, <code>baseline_revision</code>, <code>context:</code> pointing at the spine), Intent, Boundaries, Code Map, Tasks &amp; Acceptance.</td><td>The card the cake was baked from. Its ACs are <code>grep</code> commands — checkable, not advisory.</td></tr>
+          <tr><td class="k"><code>CLAUDE.md</code></td><td>§1 <b>Forbidden</b>: no upward import from the core, <code>kind</code> is the only folder/file test, no network/persistence/writes, absence is <code>undefined</code>, never edit <code>_bmad-output/**</code>.</td><td>The constitution — durable "never"s that outlive any one session.</td></tr>
+        </table></div>
+        <p style="margin-top:10px">For EARS, show <b>one real clause from the bmad-habit-demo run's <code>prd.md</code></b> (it is on the slide): <em>"While a Habit has no Completions at all, the system shall report Streak State Not Started…"</em> (FR-17, state-driven). Contrast it with file-browser's prose FRs.</p>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Inside <code>claude</code>, launched from the project root:</p>
+<div class="term"><span class="d"># the spine, read live — one decision, four short parts</span>
+<span class="p">you ›</span> /explain-ad 13</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>The command reads the spine, finds <b>AD-13 — "Deep detail is store-owned, path-stamped, and never partially applied"</b>, then greps <code>src</code> and <code>checks</code> for citations. The answer has four parts: the decision in one sentence, why, the files that cite it (<code>App.tsx</code>, <code>appReducer.ts</code>, <code>DetailPane.tsx</code>, <code>types.ts</code>, <code>findNode.ts</code>), and the one mistake it prevents.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing. Every file above is read-only on stage, and <code>/explain-ad</code> is granted only <code>Read, Grep</code>.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> <code>_bmad-output/**</code> is edit-forbidden — <code>CLAUDE.md</code> §1 calls it "frozen planning history", human-managed. If a demo tempts you to "fix" a spec live, do it on a throwaway copy.</div>
+  </section>
+
+  <p class="takeaway">Protect the card, not the cake — <b>the spec is what you version, review and hand to the next agent</b>. EARS makes each sentence mean one thing; the constitution makes the "never"s outlive the session.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source slides 49–54</span></div>
+</div>

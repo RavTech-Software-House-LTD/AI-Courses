@@ -1,0 +1,227 @@
+<title>Context Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00A6DC; /* Level 3 accent = LV[3].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep is-now" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 3 · Context Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Context Engineering</h1>
+    <p class="lead">Context engineering is <b>deciding what goes on the desk each morning</b>: a few rules pinned to the wall, folders that open only when you walk to that shelf, and a helper you send into the archive so their fifty boxes never land on your desk.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Notes pinned to a wall beside folders on a shelf">
+          <rect class="fl" x="12" y="14" width="92" height="104" rx="3"/><text class="lbl" x="22" y="30" font-size="9">the wall</text>
+          <rect class="fl" x="24" y="40" width="30" height="24" rx="2"/><circle class="or" cx="39" cy="40" r="3"/>
+          <rect class="fl" x="62" y="40" width="30" height="24" rx="2"/><circle class="or" cx="77" cy="40" r="3"/>
+          <rect class="fl" x="24" y="74" width="30" height="24" rx="2"/><circle class="or" cx="39" cy="74" r="3"/>
+          <text class="lbl" x="22" y="112" font-size="8">paid every turn</text>
+          <path class="st" d="M120 66 h88"/><path class="st" d="M120 108 h88"/>
+          <rect class="fl" x="126" y="40" width="20" height="26" rx="2"/><rect class="fl" x="152" y="40" width="20" height="26" rx="2"/><rect class="cy" x="178" y="40" width="20" height="26" rx="2"/>
+          <rect class="fl" x="126" y="82" width="20" height="26" rx="2"/><rect class="fl" x="152" y="82" width="20" height="26" rx="2"/><rect class="fl" x="178" y="82" width="20" height="26" rx="2"/>
+          <text class="lbl" x="120" y="30" font-size="9">the shelf</text><text class="lbl" x="120" y="122" font-size="8">free until fetched</text>
+        </svg>
+        <div class="h">🗂️ Wall vs shelf</div><p>Notes on the wall are read <b>every turn</b>. Folders on the shelf cost nothing until you walk over and open one.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A one-page constitution with the top lines highlighted">
+          <rect class="fl" x="60" y="10" width="100" height="112" rx="4"/>
+          <rect class="or" x="70" y="22" width="80" height="6" rx="2"/><rect class="or" x="70" y="34" width="66" height="6" rx="2"/>
+          <path class="st" d="M70 52 h74 M70 64 h60 M70 76 h74 M70 88 h50 M70 100 h64 M70 112 h30"/>
+          <text class="lbl" x="6" y="30" font-size="8">forbidden</text><text class="lbl" x="6" y="60" font-size="8">must-do</text><text class="lbl" x="6" y="82" font-size="8">stack</text><text class="lbl" x="6" y="104" font-size="8">commands</text>
+          <text class="lbl" x="166" y="30" font-size="8">↑ read</text><text class="lbl" x="166" y="42" font-size="8">  best</text>
+        </svg>
+        <div class="h">📑 The constitution</div><p>One short page, always on the wall. <b>Forbidden first</b> — the top of the page gets the most reliable attention.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Drawers showing labels, one pulled open">
+          <rect class="fl" x="20" y="14" width="120" height="30" rx="3"/><rect class="cy" x="30" y="24" width="50" height="10" rx="2"/>
+          <rect class="fl" x="20" y="50" width="120" height="30" rx="3"/><rect class="cy" x="30" y="60" width="50" height="10" rx="2"/>
+          <rect class="fl" x="20" y="86" width="120" height="30" rx="3"/><rect class="fl" x="30" y="96" width="50" height="10" rx="2"/>
+          <rect class="fl" x="150" y="50" width="56" height="30" rx="3"/><path class="st" d="M158 60 h40 M158 68 h40 M158 76 h24"/>
+          <path class="st" d="M140 65 h8"/>
+          <text class="lbl" x="152" y="44" font-size="8">full body</text>
+          <text class="lbl" x="86" y="106" font-size="7">no label</text>
+        </svg>
+        <div class="h">🧩 Labels, not contents</div><p>Skills and agents show only a <b>name and description</b>. Open one and the whole body arrives. A drawer can even hide its label.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A helper walks to an archive of boxes and brings back one note">
+          <rect class="fl" x="12" y="30" width="60" height="70" rx="4"/><text class="lbl" x="20" y="22" font-size="9">your desk</text>
+          <path class="st" d="M22 50 h40 M22 62 h40 M22 74 h24"/>
+          <circle class="cy" cx="110" cy="52" r="9"/><path class="st" d="M110 61 v22 M110 68 l-10 8 M110 68 l10 8 M110 83 l-8 14 M110 83 l8 14"/>
+          <rect class="fl" x="146" y="30" width="62" height="70" rx="4"/><text class="lbl" x="150" y="22" font-size="9">the archive</text>
+          <rect class="fl" x="152" y="40" width="14" height="14"/><rect class="fl" x="170" y="40" width="14" height="14"/><rect class="fl" x="188" y="40" width="14" height="14"/>
+          <rect class="fl" x="152" y="58" width="14" height="14"/><rect class="fl" x="170" y="58" width="14" height="14"/><rect class="fl" x="188" y="58" width="14" height="14"/>
+          <rect class="fl" x="152" y="76" width="14" height="14"/><rect class="fl" x="170" y="76" width="14" height="14"/><rect class="fl" x="188" y="76" width="14" height="14"/>
+          <path class="st" d="M96 112 h-16 l5 -5 M80 112 l5 5"/><rect class="ok" x="98" y="106" width="22" height="12" rx="2"/><text class="lbl" x="124" y="116" font-size="8">1 note back</text>
+        </svg>
+        <div class="h">🎭 Send a helper</div><p>The helper reads <b>fifty boxes</b> in the archive. Only a five-line note lands on your desk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the desk</td><td>the context window — <code>/context</code> shows it by category: system · MCP · agents · memory · skills · messages</td></tr>
+      <tr><td class="k">on the wall</td><td>loaded at session start, <b>paid every turn</b>: <code>CLAUDE.md</code> · rules with no <code>paths:</code> · <code>MEMORY.md</code> (first 200 lines) · skill and agent <em>descriptions</em> · MCP tool <em>names</em></td></tr>
+      <tr><td class="k">on the shelf</td><td><b>on demand</b>: <code>paths:</code> rules · a <code>SKILL.md</code> body · an MCP tool's schema · nested <code>sub/CLAUDE.md</code> · a subagent's summary</td></tr>
+      <tr><td class="k">the constitution</td><td><code>./CLAUDE.md</code> — Forbidden → Conventions → Stack → Commands → Open questions; re-injected after every compaction</td></tr>
+      <tr><td class="k">wall or shelf, same note</td><td><code>.claude/rules/*.md</code> — no frontmatter = always-on; a <code>paths:</code> block = loads only when a matching file is read</td></tr>
+      <tr><td class="k">the stack of pages</td><td><b>memory hierarchy</b>: managed policy → <code>~/.claude/CLAUDE.md</code> → <code>./CLAUDE.md</code> (+ every ancestor) → <code>sub/CLAUDE.md</code> on demand</td></tr>
+      <tr><td class="k">notes the expert leaves itself</td><td><b>auto-memory</b> — <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code>; <code>/memory</code> opens it, <code>/context</code> shows what loaded</td></tr>
+      <tr><td class="k">a drawer with no label</td><td><code>disable-model-invocation: true</code> — the skill's description leaves context; typing <code>/skill-name</code> still runs it</td></tr>
+      <tr><td class="k">the helper</td><td>a <b>subagent</b> — its own window, a short summary back; a custom one is a markdown file in <code>.claude/agents/</code> with its own <code>tools:</code></td></tr>
+      <tr><td class="k">tidying the desk</td><td><code>/compact</code> keeps the thread as a summary (steer it: <code>/compact focus on …</code>); <code>/clear</code> wipes it</td></tr>
+      <tr><td class="k">is this note worth the wall?</td><td>the rule test — specific? has an example? prevents a real mistake? says why? Any "no" → refine or delete</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 89–106</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>CLAUDE.md</code></td><td>The root constitution, ~70 lines. Its header says why: loaded every turn, re-injected after <code>/compact</code>, first lines carry the most weight. Forbidden → Conventions → Stack → Commands.</td><td>The always-on layer. Rule 1 (no upward import from <code>src/lib/</code>) is what the agent will catch later.</td></tr>
+          <tr><td class="k"><code>.claude/rules/architecture.md</code></td><td>Always-on rule file — <b>no frontmatter</b>. Each rule names a type or API, shows a Bad/Good pair, and its comment says it prevents a mistake that actually happened.</td><td>Visible in <code>/context</code> from turn one. Rule 5 carries a dated <b>Reason:</b> line — the bridge to Level 4.</td></tr>
+          <tr><td class="k"><code>.claude/rules/sources.md</code></td><td>Path-scoped rule: <code>paths: ["src/lib/sources/**"]</code>. Its comment: costs zero tokens until a file under <code>src/lib/sources/</code> is read.</td><td>The biggest token-saving lever, proven live — absent, then present after one Read.</td></tr>
+          <tr><td class="k"><code>src/lib/CLAUDE.md</code></td><td>Nested subtree memory. Loaded only when Claude reads a file under <code>src/lib/</code>; carries the layer-table reasoning so the root stays short.</td><td>Memory hierarchy layer 4 — the on-demand one.</td></tr>
+          <tr><td class="k"><code>.claude/skills/generate-fixture/SKILL.md</code></td><td>A skill with <code>disable-model-invocation: true</code>. Its comment: the description is <b>not</b> in <code>/context</code>, Claude never picks it alone, <code>/generate-fixture</code> still runs.</td><td>The hide-a-drawer-label lever from slide 33.</td></tr>
+          <tr><td class="k"><code>.claude/agents/layer-reviewer.md</code></td><td>A custom agent: <code>tools: Read, Grep, Glob</code>, <code>model: sonnet</code>, five rules to check, one line per finding, <code>CLEAN</code> if none.</td><td>Own window, short summary back. The tool list <b>is</b> the policy — no Edit/Write/Bash means read-only.</td></tr>
+          <tr><td class="k"><code>demo/layer-violation.patch</code></td><td>Plants <code>import { version as reactVersion } from 'react'</code> into <code>src/lib/format.ts</code>. The import is used, so <code>tsc</code> and <code>oxlint</code> stay green.</td><td>Gives the agent a real violation to find — one no compiler catches.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>One session, in this order. Shell lines run in a second terminal from <code>projects/file-browser</code>:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> /context                                  <span class="d"># system · MCP (3) · agents (5) · memory · skills (33 dirs) · messages</span>
+<span class="p">$</span> find .claude -maxdepth 2 -not -path '*/skills/bmad-*'
+<span class="p">$</span> ls .mcp.json CLAUDE.md src/lib/CLAUDE.md
+<span class="p">$</span> cat CLAUDE.md                              <span class="d"># Forbidden → Conventions → Stack → Commands → Open questions</span>
+<span class="p">you ›</span> Read src/lib/sources/pickFolder.ts and summarize the capability check.
+<span class="p">you ›</span> /context                                  <span class="d"># sources.md is now loaded</span>
+<span class="p">you ›</span> Read src/lib/format.ts
+<span class="p">you ›</span> /context                                  <span class="d"># src/lib/CLAUDE.md appears — the lazy subfolder layer</span>
+<span class="p">you ›</span> /memory                                   <span class="d"># lists MEMORY.md and the CLAUDE.md locations; toggles auto-memory</span>
+<span class="p">you ›</span> /generate-fixture                         <span class="d"># hidden from /context — still runs</span>
+<span class="p">you ›</span> /mcp                                      <span class="d"># design-tokens · fs-raw · context7 — names loaded, schemas deferred</span>
+<span class="p">$</span> patch -p1 &lt; demo/layer-violation.patch
+<span class="p">you ›</span> Use the layer-reviewer agent to review src/lib.
+<span class="p">you ›</span> /compact focus on the layer review</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>The skills row counts 33 directories but only 32 descriptions — <code>generate-fixture</code> is the missing one. <code>sources.md</code> and <code>src/lib/CLAUDE.md</code> are absent from the first <code>/context</code> and present after the matching Read. The layer-reviewer runs in its own window and returns a short list flagging <code>format.ts</code> importing react. After <code>/compact</code> the token count drops and <code>CLAUDE.md</code> is re-read from disk and re-injected.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>patch -R -p1 &lt; demo/layer-violation.patch</code>, then <code>git -C ../.. status --short projects/file-browser</code> to confirm clean.</p></dd>
+    </dl>
+    <div class="callout"><b>Say out loud:</b> <code>/context</code> shows <em>two</em> project <code>CLAUDE.md</code> files and extra rules, because this folder sits inside the <code>AI-Courses</code> repo and the ancestor's files load too — that is the memory hierarchy in action, not a bug. And <code>CLAUDE.md</code> is read once per session: an edit you make mid-demo lands only after <code>/clear</code>, <code>/compact</code> or a restart.</div>
+  </section>
+
+  <p class="takeaway">One rule decides everything: <b>pick the cheapest mechanism that still guarantees the instruction is there the moment it's needed</b>. Pin little, shelve much, send helpers. Rules that write themselves → Level 4.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 3</b> · Context Engineering · source slides 25–40</span></div>
+</div>

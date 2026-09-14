@@ -1,0 +1,197 @@
+<title>Decision Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2FD0DC; /* Level 5 accent = LV[5].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep is-now" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 5 · MCP &amp; Skills</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Decision Framework</h1>
+    <p class="lead">Choosing a tool is <b>choosing a rung on a ladder</b>: a sticky note on the monitor, a speed-dial button, a recipe card, a toolbox, a new appliance plugged into the wall. Climb only as high as the problem forces you — <b>take the lightest rung that fits</b>.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A five-rung ladder, lightest at the bottom">
+          <path class="st" d="M70 12 V122 M150 12 V122"/>
+          <path class="st" d="M70 110 H150 M70 88 H150 M70 66 H150 M70 44 H150 M70 22 H150"/>
+          <text class="lbl" x="158" y="114" font-size="8">rule</text><text class="lbl" x="158" y="92" font-size="8">command</text><text class="lbl" x="158" y="70" font-size="8">skill</text><text class="lbl" x="158" y="48" font-size="8">plugin</text><text class="lbl" x="158" y="26" font-size="8">MCP</text>
+          <text class="lbl" x="14" y="114" font-size="8">lightest</text><text class="lbl" x="14" y="26" font-size="8">heaviest</text>
+        </svg>
+        <div class="h">📐 The ladder</div><p>Order of weight, lightest first: <b>rule → command → skill → plugin → MCP</b>. Walk up; stop at the first that fits.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One question at each rung">
+          <rect class="fl" x="14" y="14" width="192" height="18" rx="3"/><text class="lbl" x="20" y="27" font-size="8">always-on constraint?  → rule</text>
+          <rect class="fl" x="14" y="36" width="192" height="18" rx="3"/><text class="lbl" x="20" y="49" font-size="8">repeatable one-liner?  → command</text>
+          <rect class="fl" x="14" y="58" width="192" height="18" rx="3"/><text class="lbl" x="20" y="71" font-size="8">occasional procedure?  → skill</text>
+          <rect class="fl" x="14" y="80" width="192" height="18" rx="3"/><text class="lbl" x="20" y="93" font-size="8">bundle to share?       → plugin</text>
+          <rect class="cy" x="14" y="102" width="192" height="18" rx="3"/><text class="lbl" x="20" y="115" font-size="8">external data surface? → MCP</text>
+        </svg>
+        <div class="h">🧠 One question per rung</div><p>Each rung answers a different need. The MCP question is the only one about <b>tools</b>; every other rung is <b>instructions</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A shelf overloaded with too many servers">
+          <path class="st" d="M16 100 H204"/>
+          <rect class="no" x="22" y="70" width="16" height="30" rx="2"/><rect class="no" x="42" y="62" width="16" height="38" rx="2"/><rect class="no" x="62" y="74" width="16" height="26" rx="2"/><rect class="no" x="82" y="58" width="16" height="42" rx="2"/><rect class="no" x="102" y="68" width="16" height="32" rx="2"/><rect class="no" x="122" y="60" width="16" height="40" rx="2"/><rect class="no" x="142" y="72" width="16" height="28" rx="2"/><rect class="no" x="162" y="64" width="16" height="36" rx="2"/><rect class="no" x="182" y="70" width="16" height="30" rx="2"/>
+          <text class="lbl" x="60" y="40" font-size="9">30+ MCPs</text><text class="lbl" x="40" y="120" font-size="8">every tool name, every turn</text>
+        </svg>
+        <div class="h">⚠️ Too heavy</div><p><b>MCP pollution</b> is the most common anti-pattern; then skill bloat, unverified plugins, no internal plugin, version chaos.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three small counters for this repo">
+          <rect class="fl" x="14" y="30" width="58" height="70" rx="6"/><text x="43" y="66" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="26" fill="#0a1f3d">3</text><text class="lbl" x="28" y="88" font-size="8">MCP</text>
+          <rect class="fl" x="81" y="30" width="58" height="70" rx="6"/><text x="110" y="66" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="26" fill="#0a1f3d">1</text><text class="lbl" x="92" y="88" font-size="8">plugin</text>
+          <rect class="fl" x="148" y="30" width="58" height="70" rx="6"/><text x="177" y="66" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="26" fill="#0a1f3d">4</text><text class="lbl" x="158" y="88" font-size="8">skills</text>
+          <circle class="ok" cx="192" cy="40" r="7"/>
+          <text class="lbl" x="44" y="118" font-size="8">+29 BMAD skills, on purpose</text>
+        </svg>
+        <div class="h">✅ This repo</div><p><b>3 MCP servers, 1 plugin, 4 hand-written skills</b> — a small, curated footprint, not an accident.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>Rung</th><th>Live file in this repo</th><th>Why this altitude</th></tr>
+      <tr><td class="k">sticky note on the monitor</td><td><b>CLAUDE.md rule</b></td><td><code>.claude/rules/architecture.md</code></td><td>constraint paid every turn — must be always-on</td></tr>
+      <tr><td class="k">speed-dial button</td><td><b>Slash command</b></td><td><code>.claude/commands/explain-ad.md</code> → <code>/explain-ad</code></td><td>one-line repeatable trigger, no procedure to teach</td></tr>
+      <tr><td class="k">recipe card</td><td><b>Skill</b></td><td><code>.claude/skills/architecture-audit/</code></td><td>a procedure needed occasionally — body should cost nothing until then</td></tr>
+      <tr><td class="k">toolbox for a teammate</td><td><b>Plugin</b></td><td><code>marketplace/a11y-toolkit/</code></td><td>skill + command + agent + hook forming one capability, versioned &amp; distributable</td></tr>
+      <tr><td class="k">appliance in the wall</td><td><b>MCP server</b></td><td><code>mcp_servers/design-tokens.ts</code></td><td>an external <em>data surface</em> needs tools, not instructions</td></tr>
+      <tr><td class="k">the counting rule</td><td colspan="3">a typical team needs <b>4–8 MCPs, not 30</b>; this repo's 3 sit well under that band. The 29 <code>bmad-*</code> skills are the skill-bloat counter-example, kept so the cost is visible</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL5-WALKTHROUGH.md lines 52–64 · DEMOS.md §3</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/rules/architecture.md</code></td><td>Five always-on invariants with Bad/Good code pairs: no upward import from the core, <code>kind</code> is the only discriminant, absence is <code>undefined</code>, no network/storage/writes, total sibling order.</td><td>Rung 1. A constraint, under 100 tokens each, paid every turn because it must never be forgotten.</td></tr>
+          <tr><td class="k"><code>.claude/commands/explain-ad.md</code></td><td>Explains one AD from the spine and greps where the code cites it; <code>arguments: [ad]</code>, read-only tools.</td><td>Rung 2. A repeatable one-liner — there is no procedure to teach, just a prompt to save.</td></tr>
+          <tr><td class="k"><code>.claude/skills/architecture-audit/SKILL.md</code></td><td>A three-step audit procedure with a checklist and a sample report beside it; the header comment says why it is a skill and not a rule or an MCP.</td><td>Rung 3. Same invariants as the rule, but as a procedure whose body costs nothing until invoked.</td></tr>
+          <tr><td class="k"><code>marketplace/a11y-toolkit/.claude-plugin/plugin.json</code></td><td>The manifest of a bundle holding a skill, a command, an agent and a hook.</td><td>Rung 4. One capability, versioned and installable as a unit.</td></tr>
+          <tr><td class="k"><code>mcp_servers/design-tokens.ts</code></td><td>A TypeScript MCP server exposing three read-only tools, one resource and one prompt over <code>tokens.css</code>.</td><td>Rung 5. A data surface the model must <em>query</em> — instructions could not replace it.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser — talk-only: open the five rungs side by side, lightest first</span>
+<span class="p">$</span> cat .claude/rules/architecture.md
+<span class="p">$</span> cat .claude/commands/explain-ad.md
+<span class="p">$</span> cat .claude/skills/architecture-audit/SKILL.md
+<span class="p">$</span> cat marketplace/a11y-toolkit/.claude-plugin/plugin.json
+<span class="p">$</span> cat mcp_servers/design-tokens.ts</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>The same invariants at three altitudes: the rule states "no hex outside <code>tokens.css</code>" in a few lines; the skill's checklist greps for it; the MCP server answers it as a tool (<code>find_hardcoded_colors</code>). Each file's header comment says which rung it is and why.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing — nothing runs.</p></dd>
+    </dl>
+    <div class="callout"><b>The confusing pair is rule vs skill.</b> Both carry the same invariants, but the rule is a constraint (&lt;100 tokens, every turn) and the skill is a procedure (paid only when run). <code>/codify</code> makes the call for you: "a <em>procedure</em> rather than a constraint → propose a skill instead and stop."</div>
+  </section>
+
+  <p class="takeaway"><b>Reach for the lightest tool that solves the problem</b> — and count: 4–8 MCPs, not 30.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 5</b> · MCP &amp; Skills · source slides 137–138</span></div>
+</div>

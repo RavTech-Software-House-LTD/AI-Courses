@@ -1,0 +1,149 @@
+<title>ELI5 · The 8 Levels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2E9BD8; /* Level 6 accent = LV[6].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.lv{border:1px solid var(--border);border-left:6px solid var(--lc);border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-sm);padding:18px 22px;display:grid;gap:12px}
+.lv-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lv-h b{font-size:22px;font-weight:800;color:var(--navy)}
+.lv-h .n{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:#fff;background:var(--lc);padding:3px 9px;border-radius:6px}
+.lv-h .cnt{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tl a{display:block;text-decoration:none;color:inherit;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;background:var(--bg);transition:border-color .15s,background .15s}
+.tl a:hover,.tl a:focus-visible{border-color:var(--lc);background:var(--surface);outline:none}
+.tl a b{display:block;font-size:15.5px;font-weight:800;color:var(--navy);margin-bottom:3px}
+.tl a span{font-size:13px;color:var(--text-soft)}
+.levels{display:grid;gap:16px}
+</style>
+<div class="page">
+<div class="topicbar"><span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span><span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span><span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span><span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span><span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span><span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span><span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span><span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span></div>
+<header><div class="s-head"><span class="s-kicker">Agentic Engineering · ELI5</span></div><h1 class="s-title" style="margin:6px 0 14px">The 8 Levels, explained simply</h1><p class="lead">One page per topic, each on the RavTech theme: <b>a picture story</b>, the <b>grown-up names</b>, and a <b>live demo card</b> that tells you which files to open in <code>projects/file-browser</code>, what to run, what you'll see, and how to reset.</p></header>
+<div class="levels">
+<section class="lv" style="--lc:#3D7AC0"><div class="lv-h"><span class="n">L1</span><b>Tab Complete</b><span class="cnt">1 topic</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/6ed4d451-2a69-476b-b8de-7bddd8f5fdf7"><b>🧠 Agentic Engineering</b><span>what an agent is, the loop, the 8 levels</span></a>
+</div></section>
+<section class="lv" style="--lc:#1C84C6"><div class="lv-h"><span class="n">L2</span><b>Agent IDE</b><span class="cnt">3 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/6d4aab0b-8f96-4ffa-82b7-9f1f89066ba4"><b>💻 Claude Code</b><span>install, commands, settings, Plan Mode</span></a>
+<a href="https://claude.ai/code/artifact/7107b108-4f28-4d09-92a4-da62c83c22e0"><b>💻 Prompt Engineering</b><span>anatomy of a prompt, vague vs engineered</span></a>
+<a href="https://claude.ai/code/artifact/37e3089c-d0d6-40b2-bcd5-b67dba282291"><b>💻 Prompting Best Practices</b><span>seven techniques, anti-patterns</span></a>
+</div></section>
+<section class="lv" style="--lc:#00A6DC"><div class="lv-h"><span class="n">L3</span><b>Context Engineering</b><span class="cnt">3 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/04685232-6246-4768-bdf9-2ea550361455"><b>🗂️ Context Ceiling</b><span>why the window fills up</span></a>
+<a href="https://claude.ai/code/artifact/5b4075ef-0554-4dca-b82d-a86d0ea511c6"><b>🗂️ Context Engineering</b><span>CLAUDE.md, rules, memory, skills, subagents, /compact</span></a>
+<a href="https://claude.ai/code/artifact/6ded30d9-ec3a-4e41-b159-fec334ce8add"><b>🗂️ Graphify</b><span>beyond grep; when it pays off</span></a>
+</div></section>
+<section class="lv" style="--lc:#00C8FF"><div class="lv-h"><span class="n">L4</span><b>Compounding Engineering</b><span class="cnt">7 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/df839bd2-0ae2-488a-913a-77aa4e43c3c2"><b>📐 Spec-Driven Dev</b><span>the spec is the artifact, EARS, the constitution</span></a>
+<a href="https://claude.ai/code/artifact/f758e3f2-5282-4c1c-b476-0c7ec9a8b291"><b>📐 Intent-Driven Development</b><span>intent is the source of truth, code is generated</span></a>
+<a href="https://claude.ai/code/artifact/5ddb205d-24da-4e41-b00e-5c970136fbbb"><b>📐 The BMAD Flow</b><span>the four-phase diagram</span></a>
+<a href="https://claude.ai/code/artifact/e1130398-60da-4d4b-9fa9-9488e050d20f"><b>📐 Analysis — Phase 1</b><span>project context → product brief</span></a>
+<a href="https://claude.ai/code/artifact/7153aedf-4fb3-47b9-aa3b-7828ed6a56ff"><b>📐 Planning — Phase 2</b><span>PRD, UX, Spec</span></a>
+<a href="https://claude.ai/code/artifact/80ce0ed3-1350-4eb7-aacf-47c35a4264dc"><b>📐 Solutioning — Phase 3</b><span>architecture, epics, the Ready? gate</span></a>
+<a href="https://claude.ai/code/artifact/23486696-5830-4878-bf26-f92dc782a390"><b>📐 Implementation — Phase 4</b><span>sprint planning, build, review, retro, build-auto</span></a>
+</div></section>
+<section class="lv" style="--lc:#2FD0DC"><div class="lv-h"><span class="n">L5</span><b>MCP &amp; Skills</b><span class="cnt">6 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/7b83a5fb-92a8-4b64-bc58-1b5fb738dca6"><b>🔌 MCP</b><span>servers, tools, transports, security</span></a>
+<a href="https://claude.ai/code/artifact/a9c3a144-7423-435b-8b50-2a20a7471608"><b>🔌 Skills</b><span>SKILL.md, loading, token economics</span></a>
+<a href="https://claude.ai/code/artifact/d8fe5d32-2780-4a7f-a5db-407eefeb5fad"><b>🔌 Slash Commands</b><span>custom commands and arguments</span></a>
+<a href="https://claude.ai/code/artifact/54649cbf-fa97-46e0-956b-301df00209c1"><b>🔌 Plugins &amp; Marketplaces</b><span>plugin.json, marketplaces, lifecycle</span></a>
+<a href="https://claude.ai/code/artifact/e1247f2e-cf34-4970-8770-b4dd0180ccfb"><b>🔌 Decision Framework</b><span>rule / command / skill / plugin / MCP</span></a>
+<a href="https://claude.ai/code/artifact/d45fa29b-54a7-4f5e-866d-f38f7081eda8"><b>🔌 Agent vs Skill</b><span>frontmatter, context, when to use each</span></a>
+</div></section>
+<section class="lv" style="--lc:#2E9BD8"><div class="lv-h"><span class="n">L6</span><b>Harness Engineering</b><span class="cnt">5 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/7dbc2e7f-0bca-4a40-817f-66311a489ed9"><b>🛡️ Backpressure</b><span>tests, types, linters as the harness</span></a>
+<a href="https://claude.ai/code/artifact/d8244dd6-7cf9-4410-93d4-5ea320654d5a"><b>🛡️ Hooks</b><span>events, the stdin/exit-code contract, patterns</span></a>
+<a href="https://claude.ai/code/artifact/68112c84-06f4-4858-a479-63ba3b2b1790"><b>🛡️ Permission Modes</b><span>ask / auto / plan; allow, ask, deny</span></a>
+<a href="https://claude.ai/code/artifact/e25db83d-2a77-4a28-868e-dd418a3bd1ec"><b>🛡️ Governance</b><span>the contract, review commands, audit trail</span></a>
+<a href="https://claude.ai/code/artifact/4711d21f-53cf-4fb6-9a01-34fcc0b89d4e"><b>🛡️ Cost</b><span>prices, budgets, multi-model, effort, caching</span></a>
+</div></section>
+<section class="lv" style="--lc:#1E6FC4"><div class="lv-h"><span class="n">L7</span><b>Background Agents &amp; Orchestration</b><span class="cnt">3 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/4abed383-eaa2-4db1-a7c6-ed8b2959e992"><b>🔁 Background Agents</b><span>/goal, /loop, headless, safety</span></a>
+<a href="https://claude.ai/code/artifact/90cc50b6-6c36-4b0a-a7c7-01d79962bf3e"><b>🔁 Loop Engineering</b><span>generate → verify → refine, gates, termination</span></a>
+<a href="https://claude.ai/code/artifact/b85bca00-d8c5-4526-a276-70487082549c"><b>🔁 Dynamic Workflows</b><span>ultracode, script building blocks</span></a>
+</div></section>
+<section class="lv" style="--lc:#ff7a00"><div class="lv-h"><span class="n">L8</span><b>Autonomous Agent Teams</b><span class="cnt">2 topics</span></div><div class="tl">
+<a href="https://claude.ai/code/artifact/1d19cf96-4f4c-4fcc-a3e4-dd490d554033"><b>👥 Agent Teams</b><span>teammates, coordination, the watchdog</span></a>
+<a href="https://claude.ai/code/artifact/9ce3cc57-8a33-4e86-8c1c-0cb40e63cd2e"><b>👥 Adoption &amp; ROI</b><span>pilot → rollout → scale, measuring cost</span></a>
+</div></section>
+</div>
+<p class="takeaway">Climb in order — <b>each level is the harness for the next</b>. Every card ends with the same question: which files do I open, and what will the room see?</p>
+<div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>31 pages</b> · source: RavTech-All-Sessions-Combined.html · demos: projects/file-browser</span></div></div>

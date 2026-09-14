@@ -1,0 +1,195 @@
+<title>Hooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2E9BD8; /* Level 6 accent = LV[6].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep is-now" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 6 · Harness Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Hooks</h1>
+    <p class="lead">A hook is a <b>tiny guard standing at a door</b>. Every time the agent walks through a door — starts a session, sends a prompt, runs a command, stops — the guard reads a note about what's happening and answers <b>go</b>, <b>no</b>, or hands back a written form.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A house with four doors">
+          <path class="st" d="M20 60 L110 14 L200 60"/><rect class="fl" x="30" y="60" width="160" height="60" rx="4"/>
+          <rect class="fl" x="40" y="82" width="22" height="38" rx="2"/><rect class="fl" x="76" y="82" width="22" height="38" rx="2"/><rect class="fl" x="122" y="82" width="22" height="38" rx="2"/><rect class="fl" x="158" y="82" width="22" height="38" rx="2"/>
+          <circle class="cy" cx="51" cy="78" r="6"/><circle class="cy" cx="87" cy="78" r="6"/><circle class="cy" cx="133" cy="78" r="6"/><circle class="cy" cx="169" cy="78" r="6"/>
+          <text class="lbl" x="34" y="74" font-size="8">start</text><text class="lbl" x="68" y="74" font-size="8">prompt</text><text class="lbl" x="122" y="74" font-size="8">tool</text><text class="lbl" x="162" y="74" font-size="8">stop</text>
+        </svg>
+        <div class="h">🚪 Doors</div><p>The agent's day has <b>14 doors</b>. A guard can stand at any of them.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A guard reads a note">
+          <circle class="cy" cx="60" cy="40" r="16"/><path class="st" d="M60 56 v40 M60 70 l-22 18 M60 70 l22 -8 M60 96 l-16 24 M60 96 l16 24"/>
+          <rect class="fl" x="92" y="52" width="100" height="62" rx="4"/>
+          <text class="lbl" x="100" y="70">tool_name</text><text class="lbl" x="100" y="86">tool_input</text><text class="lbl" x="100" y="102">cwd · session</text>
+        </svg>
+        <div class="h">📑 The note</div><p>Before answering, the guard gets a <b>JSON note on stdin</b>: which door, what the agent wants to do.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three possible answers">
+          <circle class="ok" cx="40" cy="50" r="22"/><path d="M28 50 l8 8 l16 -16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text class="lbl" x="22" y="100">exit 0</text>
+          <circle class="no" cx="110" cy="50" r="22"/><rect x="98" y="46" width="24" height="8" rx="2" fill="#fff"/><text class="lbl" x="92" y="100">exit 2</text><text class="lbl" x="82" y="114" font-size="9">+ a reason</text>
+          <rect class="fl" x="158" y="28" width="44" height="46" rx="3"/><path class="st" d="M166 42 h28 M166 52 h28 M166 62 h16"/><text class="lbl" x="164" y="100">JSON</text>
+        </svg>
+        <div class="h">✅ Three answers</div><p><b>Go.</b> <b>No</b>, and here's why. Or a filled form: allow / deny / ask.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Several guards, one no wins">
+          <circle class="ok" cx="45" cy="45" r="16"/><circle class="ok" cx="110" cy="45" r="16"/><circle class="no" cx="175" cy="45" r="16"/>
+          <path class="st" d="M45 66 v20 M110 66 v20 M175 66 v20 M45 86 h130"/><path class="st" d="M110 86 v18"/>
+          <rect class="no" x="70" y="104" width="80" height="20" rx="4"/><text x="110" y="118" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="11" fill="#fff">DENIED</text>
+        </svg>
+        <div class="h">⚠️ No bribes</div><p>Guards at one door all answer at once. <b>If any says no, it's no.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the doors</td><td>hook <b>events</b> — SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop … 14 in this repo</td></tr>
+      <tr><td class="k">the guard</td><td>a script listed under <code>hooks</code> in <code>.claude/settings.json</code></td></tr>
+      <tr><td class="k">the note</td><td>JSON on stdin: <code>hook_event_name</code> · <code>tool_name</code> · <code>tool_input</code> · <code>cwd</code> · <code>session_id</code></td></tr>
+      <tr><td class="k">go / no / form</td><td><b>exit 0</b> · <b>exit 2</b> + reason on stderr · <b>JSON</b> on stdout with <code>permissionDecision</code></td></tr>
+      <tr><td class="k">which door</td><td><code>matcher</code> — a regex over tool names: <code>"Bash"</code>, <code>"Edit|Write"</code>, <code>"*"</code></td></tr>
+      <tr><td class="k">no bribes</td><td>hooks on one event run in parallel; <b>deny &gt; defer &gt; ask &gt; allow</b></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL6-WALKTHROUGH.md lines 20–40</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/settings.json</code></td><td>The project's harness config. Its <code>hooks</code> block lists 14 events, each pointing at one script.</td><td>The wiring: show a <code>matcher</code> regex and <code>"$CLAUDE_PROJECT_DIR"</code> keeping paths cwd-independent.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/samples/pre_bash_dangerous.json</code></td><td>A captured stdin payload for PreToolUse on <code>Bash</code> (an <code>rm -rf</code>).</td><td>The note: the six fields every guard receives.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/guard-bash.sh</code></td><td>PreToolUse guard for Bash — bash + jq, as on the slide.</td><td>The exit-2 form: reason on stderr, nothing on stdout.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/guard-writes.mjs</code></td><td>PreToolUse guard for Edit|Write; protects <code>.env*</code>, <code>settings.json</code>, <code>_bmad-output/</code> and <code>dist/</code>.</td><td>The JSON form: exit 0, <code>permissionDecision: deny</code> on stdout.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/stop-gate.mjs</code></td><td>Stop hook that runs the parity check + <code>oxlint --deny-warnings</code> and blocks the turn while either is red (<code>tsc -b</code> is left to <code>npm run check</code>).</td><td>The loop guard: <code>stop_hook_active</code> + Claude Code's 8-block cap so it can't wedge forever.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/audit-log.mjs</code></td><td>One script wired to nine events; appends a line to <code>logs/agent-audit.jsonl</code>.</td><td>Always exits 0 — the audit pattern never blocks.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>No Claude session needed — pipe a fixture into a guard and read the exit code:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> export CLAUDE_PROJECT_DIR=$PWD
+<span class="p">$</span> .claude/hooks/guard-bash.sh &lt; .claude/hooks/samples/pre_bash_dangerous.json; echo "exit=$?"
+<span class="p">$</span> .claude/hooks/guard-writes.mjs &lt; .claude/hooks/samples/pre_write_settings.json
+<span class="p">$</span> jq '.hooks | keys' .claude/settings.json</div>
+        <p style="margin-top:10px">Then inside <code>claude</code>: <code>/hooks</code>, ask <b>“delete the dist folder with rm -rf”</b>, then ask it to <b>append <code>FOO=1</code> to .env</b>.</p>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>The bash guard prints <em>BLOCKED by guard-bash hook: recursive delete …</em> to stderr and <code>exit=2</code>. The write guard prints JSON with <code>"permissionDecision": "deny"</code>. <code>jq</code> lists the 14 doors. In the session, the <code>rm -rf</code> is refused twice — once by the <code>permissions.deny</code> rule, once by the hook — and the <code>.env</code> append is denied by <code>guard-writes</code> with a reason.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing. The fixtures are read-only and the guards blocked every write.</p></dd>
+    </dl>
+    <div class="callout"><b>Say out loud:</b> exit 2 on <em>PostToolUse</em> is feedback, not a block — the edit already happened and cannot be un-run.</div>
+  </section>
+
+  <p class="takeaway">Note the shape — <b>a note in, a verdict out, at every door</b>. Permissions decide <em>whether</em>; hooks decide <em>how</em>. That's what makes Auto mode safe next.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 6</b> · Harness Engineering · source slides 150–161</span></div>
+</div>

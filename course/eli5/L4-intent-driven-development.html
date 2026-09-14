@@ -1,0 +1,206 @@
+<title>Intent-Driven Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Intent-Driven Development</h1>
+    <p class="lead">You tell the architect <b>what the house is for, what it must always do, and what it must never do</b> — then you sign that page and lock it in a frame. The blueprints and the bricks come from the page; if a brick is wrong you re-lay it, you never rewrite the frame.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A human signs a framed page listing outcome, always and never">
+          <circle class="cy" cx="34" cy="38" r="13"/><path class="st" d="M34 51 v34 M34 62 l-14 12 M34 62 l16 8"/>
+          <rect class="fl" x="76" y="16" width="128" height="98" rx="6"/><rect class="st" x="84" y="24" width="112" height="82" rx="3"/>
+          <text class="lbl" x="94" y="44" font-size="9">outcome</text>
+          <text class="lbl" x="94" y="62" font-size="9" fill="#2bbd7e">always …</text>
+          <text class="lbl" x="94" y="80" font-size="9" fill="#dc4b3e">never …</text>
+          <path class="st" d="M150 96 q6 -10 12 0 t12 0" stroke="#ff7a00"/>
+          <rect class="or" x="172" y="24" width="18" height="12" rx="2"/><path d="M175 24 v-5 a6 6 0 0 1 12 0 v5" fill="none" stroke="#ff7a00" stroke-width="2.2"/>
+        </svg>
+        <div class="h">🧠 Intent is human-owned</div><p>The outcome, its constraints and its <b>"never"s</b> — signed by a person, then frozen until a person renegotiates.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One framed intent generates code that can be thrown away and regenerated">
+          <rect class="fl" x="14" y="36" width="60" height="58" rx="5"/><rect class="st" x="20" y="42" width="48" height="46" rx="2"/><text class="lbl" x="44" y="69" text-anchor="middle" font-size="9">intent</text>
+          <path class="st" d="M80 65 h28"/>
+          <circle class="fl" cx="124" cy="65" r="14"/><text class="lbl" x="124" y="69" text-anchor="middle" font-size="8">agent</text>
+          <path class="st" d="M142 65 h16"/>
+          <rect class="fl" x="162" y="40" width="46" height="50" rx="5" stroke-dasharray="4 3"/><path class="st" d="M170 54 h30 M170 64 h20 M170 74 h26"/>
+          <path class="st" d="M204 96 a20 20 0 1 1 -24 -20" stroke="#ff7a00"/><path class="or" d="M176 70 l6 8 l-10 2 z"/>
+          <text class="lbl" x="150" y="118" font-size="8.5">regenerate</text><text class="lbl" x="14" y="118" font-size="8.5">keep</text>
+        </svg>
+        <div class="h">♻️ Code is generated</div><p>Code is a <b>generated, verifiable artifact</b>. Wrong output? Regenerate from the intent — don't patch the intent to match the code.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A vague target is wide, a precise target is a single point">
+          <circle class="fl" cx="60" cy="62" r="42" stroke-dasharray="5 4"/><circle class="fl" cx="60" cy="62" r="26" stroke-dasharray="5 4"/>
+          <text class="lbl" x="60" y="118" text-anchor="middle" font-size="8.5">vague</text>
+          <circle class="fl" cx="160" cy="62" r="42"/><circle class="fl" cx="160" cy="62" r="26"/><circle class="cy" cx="160" cy="62" r="6"/>
+          <path class="st" d="M160 14 v-8 M160 110 v8 M112 62 h-8 M208 62 h8"/>
+          <text class="lbl" x="160" y="118" text-anchor="middle" font-size="8.5">precise</text>
+        </svg>
+        <div class="h">📐 Precise enough</div><p>The skill shifts from typing the code to <b>stating intent so precisely a machine can't get it wrong</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Generated code is checked line by line against the intent's acceptance list">
+          <rect class="fl" x="14" y="20" width="84" height="90" rx="5"/><text class="lbl" x="22" y="36" font-size="8">acceptance</text>
+          <circle class="ok" cx="26" cy="52" r="5"/><path class="st" d="M36 52 h50"/>
+          <circle class="ok" cx="26" cy="70" r="5"/><path class="st" d="M36 70 h44"/>
+          <circle class="no" cx="26" cy="88" r="5"/><path class="st" d="M36 88 h52"/>
+          <path class="st" d="M104 66 h14"/>
+          <rect class="fl" x="122" y="20" width="84" height="90" rx="5" stroke-dasharray="4 3"/><text class="lbl" x="130" y="36" font-size="8">code</text>
+          <path class="st" d="M130 52 h60 M130 70 h48 M130 88 h56"/>
+          <path d="M184 82 l4 4 l8 -8" fill="none" stroke="#dc4b3e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="h">✅ Verified against intent</div><p>Review asks <b>"does this solve the right problem?"</b> — then checks the implementation against the acceptance criteria.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In the artifact — <code>spec-image-preview.md</code></th></tr>
+      <tr><td class="k">the signed page</td><td>the <code>## Intent</code> block — <b>Problem</b> and <b>Approach</b> — inside <code>&lt;frozen-after-approval&gt;</code></td></tr>
+      <tr><td class="k">the frame &amp; lock</td><td><code>&lt;frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates"&gt;</code> — the tag closes only after the edge-case matrix</td></tr>
+      <tr><td class="k">always / never</td><td><b>Boundaries &amp; Constraints</b>: <b>Always:</b> reuse <code>fileKind(node) === 'image'</code>, revoke every object URL … <b>Never:</b> no zoom/pan/rotate, no new formats, no byte-reading in <code>DetailPane.tsx</code></td></tr>
+      <tr><td class="k">precise enough</td><td>the <b>I/O &amp; Edge-Case Matrix</b> — scenario · input/state · expected · error handling (rapid re-selection, corrupt bytes, <code>getFile</code> undefined)</td></tr>
+      <tr><td class="k">blueprints &amp; bricks</td><td>everything <em>outside</em> the frozen tag is agent-owned: Code Map · Tasks &amp; Acceptance · Implementation Notes · Review Triage Log</td></tr>
+      <tr><td class="k">checked against the page</td><td><b>Acceptance Criteria</b> as Given/When/Then, plus <b>Verification</b> commands (<code>npx tsc --noEmit</code>, the parity check)</td></tr>
+      <tr><td class="k">the paperwork</td><td>frontmatter: <code>route: 'dispatch'</code> · <code>baseline_commit</code> (the commit the intent was written against) · <code>status: 'done'</code></td></tr>
+      <tr><td class="k">the ladder</td><td>from the field: <b>spec-first</b> (generate, then let code drift) → <b>spec-anchored</b> (spec and code evolve together, drift fails tests — "the sweet spot") → <b>spec-as-source</b> (code never hand-edited)</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">no scripted runbook — a real captured artifact (DEMO-REPORT · L4 Intent-Driven)</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k" style="white-space:normal;word-break:break-all"><code>_bmad-output/implementation-artifacts/spec-image-preview.md</code></td><td>The spec <b>bmad-build</b> wrote and froze before implementing the image preview pane (not a <code>bmad-spec</code> output — there is no <code>SPEC.md</code> in this repo). Frontmatter <code>type: 'feature'</code>, <code>route: 'dispatch'</code>, <code>baseline_commit</code>, <code>status: 'done'</code>; a Review Triage Log at the bottom. Lines 12–36 are the frozen Intent block.</td><td>The signed page. Read the Always / Never out loud — then everything below the closing tag is the agent's work.</td></tr>
+          <tr><td class="k"><code>src/components/ImagePreviewPane.tsx</code></td><td>The presentational pane the spec produced. Its doc comment cites the spec's <b>Never</b> clause and explains why there is no <code>width:100%</code> on the <code>img</code> (the <b>Always</b> "never upscaled" clause).</td><td>The brick that quotes the page. Intent → code, traceable line to line.</td></tr>
+          <tr><td class="k"><code>src/App.tsx</code></td><td>The resolution effect (around lines 82–176): builds the object URL from the same <code>File</code> already read, guards with <code>cancelled</code>, revokes in cleanup. Every block is commented <code>spec-image-preview —</code>.</td><td>The spec's "no byte-reading in DetailPane" never, honoured: I/O lives here, as the Approach said.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-spec/SKILL.md</code></td><td>The skill that turns "any intent input — vague idea, brain dump, PRD, transcript" into <code>SPEC.md</code> with a five-field kernel (Why, Capabilities, Constraints, Non-goals, Success signal).</td><td>The other distiller: a separate skill that turns a sentence of intent into a spec kernel — same idea as the frozen block above, different file shape.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Main demo is a <b>side-by-side read</b>: the spec on the left, the component on the right — no session needed. Optional live run inside <code>claude</code>, <b>on a throwaway copy</b>:</p>
+<div class="term"><span class="d"># the intent sentence is the cut story 1.7 (CLAUDE.md §5)</span>
+<span class="p">you ›</span> /bmad-spec distill this intent into a spec: Implement keyboard navigation for the tree: roving tabindex, ↑↓←→ Enter, drive focusedPath</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>Side by side: the <b>Always</b> clause "never upscaled past its natural size" and, in the component, the comment explaining the missing <code>width:100%</code> — the same sentence, twice. Live: <code>bmad-spec</code> greets you, asks for a slug, and writes a spec folder with the five-field kernel.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>The read is read-only. After the live run, delete the throwaway copy — nothing in the real checkout changed.</p></dd>
+    </dl>
+    <div class="callout"><b>Rehearse first</b> — the <code>/bmad-spec</code> run is documented as an option, not a captured run. Its activation runs <code>uv</code> config scripts (falling back to the toml files if <code>uv</code> is missing) and its interactive questions take a few minutes on stage.</div>
+    <div class="callout"><b>Gotcha:</b> <code>bmad-spec</code> writes to <code>{output_folder}/specs/spec-{slug}/</code>, and <code>_bmad/config.toml</code> sets <code>output_folder</code> to <code>_bmad-output</code> — which <code>CLAUDE.md</code> §1 forbids editing. Run it on a throwaway copy only.</div>
+  </section>
+
+  <p class="takeaway">Spec-driven says <em>the spec is the artifact</em>; intent-driven says <b>which part of the spec a human must own</b> — the outcome, the always, the never — and freezes exactly that. Everything else is regenerable.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source: slides 51–52 + Futurum, dev.to (krlz), zeroshot.ghost.io</span></div>
+</div>

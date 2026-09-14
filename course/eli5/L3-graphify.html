@@ -1,0 +1,205 @@
+<title>Graphify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00A6DC; /* Level 3 accent = LV[3].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep is-now" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 3 · Context Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Graphify</h1>
+    <p class="lead">Grep is <b>knocking on every door in town</b> and writing down who answered. Graphify is <b>a map of the town</b> — which streets connect, which square everyone crosses, which neighbourhoods belong together — and the map is still on the wall tomorrow.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A long flat list of identical matches">
+          <rect class="fl" x="20" y="10" width="180" height="110" rx="4"/>
+          <path class="st" d="M32 28 h120 M32 42 h136 M32 56 h110 M32 70 h128 M32 84 h118 M32 98 h124"/>
+          <circle class="no" cx="182" cy="28" r="3"/><circle class="no" cx="182" cy="42" r="3"/><circle class="no" cx="182" cy="56" r="3"/><circle class="no" cx="182" cy="70" r="3"/><circle class="no" cx="182" cy="84" r="3"/><circle class="no" cx="182" cy="98" r="3"/>
+          <text class="lbl" x="32" y="114" font-size="9">… 3,400 more — which ones matter?</text>
+        </svg>
+        <div class="h">⚠️ Every door, no map</div><p>Grep returns <b>thousands of flat matches</b>. The agent samples a few, misses the structure, and forgets it all next session.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Nodes joined by typed edges">
+          <path class="st" d="M50 40 L110 30 M110 30 L170 50 M50 40 L80 95 M110 30 L80 95 M170 50 L150 100 M80 95 L150 100"/>
+          <circle class="cy" cx="50" cy="40" r="10"/><circle class="cy" cx="110" cy="30" r="10"/><circle class="cy" cx="170" cy="50" r="10"/><circle class="cy" cx="80" cy="95" r="10"/><circle class="cy" cx="150" cy="100" r="10"/>
+          <text class="lbl" x="70" y="26" font-size="8">imports</text><text class="lbl" x="134" y="36" font-size="8">calls</text><text class="lbl" x="104" y="104" font-size="8">calls</text>
+          <text class="lbl" x="18" y="122" font-size="9">modules · functions · imports · calls</text>
+        </svg>
+        <div class="h">📐 A typed map</div><p>Every file is parsed into <b>nodes and edges</b>: modules, functions, imports, calls. Docs get edges inferred by an LLM.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One large hub node and two clustered neighbourhoods">
+          <path class="st" d="M110 60 L40 30 M110 60 L46 60 M110 60 L44 92 M110 60 L176 36 M110 60 L184 66 M110 60 L172 96"/>
+          <circle class="or" cx="110" cy="60" r="18"/>
+          <circle class="cy" cx="40" cy="30" r="7"/><circle class="cy" cx="46" cy="60" r="7"/><circle class="cy" cx="44" cy="92" r="7"/>
+          <circle class="ok" cx="176" cy="36" r="7"/><circle class="ok" cx="184" cy="66" r="7"/><circle class="ok" cx="172" cy="96" r="7"/>
+          <ellipse cx="44" cy="61" rx="24" ry="46" fill="none" stroke="#00c8ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <ellipse cx="178" cy="66" rx="24" ry="46" fill="none" stroke="#2bbd7e" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text class="lbl" x="92" y="98" font-size="8">god node</text>
+        </svg>
+        <div class="h">🧩 The busy square</div><p>Hubs everyone crosses are <b>god nodes</b> — change with care. Streets that ship together form <b>communities</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A map pinned to a wall with a refresh arrow">
+          <rect class="fl" x="30" y="20" width="120" height="90" rx="4"/><circle class="or" cx="90" cy="20" r="4"/>
+          <path class="st" d="M50 50 L90 40 L130 60 M60 90 L90 40 M130 60 L110 88"/>
+          <circle class="cy" cx="50" cy="50" r="5"/><circle class="cy" cx="90" cy="40" r="5"/><circle class="cy" cx="130" cy="60" r="5"/><circle class="cy" cx="60" cy="90" r="5"/><circle class="cy" cx="110" cy="88" r="5"/>
+          <path class="st" d="M186 46 a20 20 0 1 1 -14 -18"/><path class="st" d="M172 22 l0 8 l-8 -2"/>
+          <text class="lbl" x="160" y="90" font-size="8">--update</text><text class="lbl" x="160" y="104" font-size="8">--watch</text>
+          <text class="lbl" x="40" y="124" font-size="9">graph.json</text>
+        </svg>
+        <div class="h">💾 Still there tomorrow</div><p>The map is a file that <b>survives sessions</b>. Re-draw only the changed streets, or let it redraw itself as you work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Graphify</th></tr>
+      <tr><td class="k">knocking on every door</td><td><code>grep -r "validateToken" .</code> — 3,412 matches across 280 files, flat and unranked; each session re-discovers the codebase from scratch</td></tr>
+      <tr><td class="k">the map</td><td>a <b>typed graph</b> — tree-sitter AST for code (modules · functions · imports · calls), plus LLM-inferred edges for docs</td></tr>
+      <tr><td class="k">the busy square</td><td><b>god nodes</b> — highly connected hubs (like <code>auth</code>); change them carefully</td></tr>
+      <tr><td class="k">the neighbourhoods</td><td><b>communities</b> — clusters that ship together</td></tr>
+      <tr><td class="k">still on the wall</td><td><code>graph.json</code> persists; <code>--update</code> re-extracts only changed files, <code>--watch</code> auto-syncs</td></tr>
+      <tr><td class="k">drawing the map</td><td><code>pip install graphifyy &amp;&amp; graphify install</code> (two y's; <code>install</code> registers the <code>/graphify</code> skill) then <code>graphify .</code> → <code>graphify-out/</code>: <code>graph.html</code> · <code>GRAPH_REPORT.md</code> · <code>graph.json</code></td></tr>
+      <tr><td class="k">asking the map</td><td><code>graphify query "…"</code> · <code>graphify explain "…"</code> · or just ask inside Claude Code. Polyglot: Python · TS · Go · Rust · Java · more</td></tr>
+      <tr><td class="k">when a map is worth it</td><td><b>high leverage</b>: tens of thousands of LOC+, high coupling, frequent refactors, multi-team monorepos. <b>Lower</b>: small services, greenfield, isolated scripts</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 108–121</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>src/lib/</code></td><td>The framework-free core: <code>types.ts</code>, <code>fileKind.ts</code>, <code>format.ts</code>, <code>detail/</code>, <code>sources/</code>. It is the folder the graph indexes.</td><td>Show the folder tree first so the god nodes and communities that appear are recognisable.</td></tr>
+          <tr><td class="k"><code>src/lib/fileKind.ts</code></td><td>The single file classifier (AD-23). Both the tree row's icon and the deep-detail dispatch derive from it.</td><td>A <b>god node</b>: many callers, one function — the hub the graph paints orange.</td></tr>
+          <tr><td class="k"><code>src/state/appReducer.ts</code></td><td>The single application store (AD-6). Every cross-component change is a named action through this reducer.</td><td>The other god node — everything in <code>components/</code> points at it.</td></tr>
+          <tr><td class="k"><code>DEMOS.md</code></td><td>The project's live-demo runbook. Lines 108–121 are the Graphify sequence, command by command, with the honesty note at the end.</td><td>The script you are about to run — keep it open beside the terminal.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Start with the flat grep so the graph has something to beat:</p>
+<div class="term"><span class="d"># from projects/file-browser — prereq once: pip install graphifyy &amp;&amp; graphify install</span>
+<span class="p">$</span> grep -rn "kind" src | wc -l                 <span class="d"># grep is flat and unranked</span>
+<span class="p">you ›</span> /graphify src                            <span class="d"># inside Claude Code; CLI form: graphify src → src/graphify-out/ (gitignored)</span>
+<span class="p">$</span> open src/graphify-out/graph.html             <span class="d"># god nodes: TreeNode, fileKind, appReducer · communities: sources / detail / components</span>
+<span class="p">$</span> graphify query "what calls findFileByPath" --graph src/graphify-out/graph.json
+<span class="p">$</span> graphify explain "sources" --graph src/graphify-out/graph.json
+<span class="d"># later: graphify src --update re-extracts changed files only; --watch auto-syncs</span></div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>A number from grep with no ranking behind it. Then <code>graph.html</code> opens with <code>TreeNode</code>, <code>fileKind</code> and <code>appReducer</code> drawn as hubs and <code>sources</code> / <code>detail</code> / <code>components</code> as separate communities. <code>query</code> answers with the callers of <code>findFileByPath</code>; <code>explain</code> summarises the <code>sources</code> cluster — both from <code>graph.json</code>, no session needed.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing to un-plant. <code>src/graphify-out/</code> is gitignored and must be built fresh on the demo machine.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> omit a trailing <code>?</code> in <code>graphify query</code> — the matcher misses it. And install <em>before</em> class: the package is <code>graphifyy</code> with two y's, the CLI and skill are <code>graphify</code>; use <code>pipx</code> if pip is externally-managed.</div>
+    <div class="callout"><b>Say it honestly:</b> this repo is ~3.4K LOC, so here the demo shows the <em>mechanics</em>. The payoff is real above ~50K LOC and on tightly coupled code — that is the slide's high-leverage column, not this project.</div>
+  </section>
+
+  <p class="takeaway">Grep answers <b>where</b>; a graph answers <b>what depends on what</b> — and remembers it. From here on the course assumes Graphify is installed for non-trivial demos.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 3</b> · Context Engineering · source slides 41–44</span></div>
+</div>

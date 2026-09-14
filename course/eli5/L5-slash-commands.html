@@ -1,0 +1,196 @@
+<title>Slash Commands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2FD0DC; /* Level 5 accent = LV[5].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep is-now" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 5 · MCP &amp; Skills</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Slash Commands</h1>
+    <p class="lead">A slash command is a <b>speed-dial button</b>. One press sends a message you wrote once, with the blanks filled in from whatever you typed after the name — and a few facts looked up before the call even connects.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A markdown file becomes a slash command">
+          <rect class="fl" x="22" y="26" width="64" height="80" rx="4"/><path class="st" d="M32 44 h44 M32 58 h44 M32 72 h30"/><text class="lbl" x="26" y="120" font-size="8">explain-ad.md</text>
+          <path class="st" d="M96 66 H130"/><path class="st" d="M130 66 l-6 -4 M130 66 l-6 4"/>
+          <rect class="cy" x="140" y="50" width="66" height="30" rx="15"/><text x="173" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0a1f3d">/explain-ad</text>
+        </svg>
+        <div class="h">📐 Just a file</div><p>A markdown file in <code>.claude/commands/</code> becomes a command. <b>Filename → name.</b> The body is the prompt.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A template with numbered blanks filled from what you typed">
+          <rect class="fl" x="18" y="22" width="184" height="50" rx="4"/>
+          <text class="lbl" x="26" y="42" font-size="9">Create src/</text><rect class="or" x="86" y="32" width="24" height="14" rx="3"/><text x="98" y="43" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#fff">$1</text>
+          <text class="lbl" x="114" y="42" font-size="9">/</text><rect class="or" x="122" y="32" width="24" height="14" rx="3"/><text x="134" y="43" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#fff">$0</text><text class="lbl" x="150" y="42" font-size="9">.tsx</text>
+          <text class="lbl" x="26" y="62" font-size="8">0-based · $ARGUMENTS = the whole string</text>
+          <text class="lbl" x="18" y="100" font-size="9">/new-component</text><rect class="or" x="118" y="90" width="56" height="14" rx="3"/><text x="146" y="101" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#fff">Breadcrumb</text>
+          <text class="lbl" x="176" y="100" font-size="8">…</text>
+          <path class="st" d="M146 88 V50 M146 50 l-4 4 M146 50 l4 4"/>
+        </svg>
+        <div class="h">🧩 Fill the blanks</div><p><code>$0</code> and <code>$1</code> are positional and <b>0-based</b>; <code>arguments: [ad]</code> names one so <code>$ad</code> reads better.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Some work happens before Claude reads the prompt">
+          <path class="st" d="M16 70 H204"/><circle class="or" cx="50" cy="70" r="9"/><circle class="or" cx="100" cy="70" r="9"/><circle class="cy" cx="160" cy="70" r="9"/>
+          <text class="lbl" x="30" y="48" font-size="8">!`ls …`</text><text class="lbl" x="76" y="48" font-size="8">@tokens.css</text><text class="lbl" x="134" y="48" font-size="8">Claude reads</text>
+          <text class="lbl" x="22" y="100" font-size="8">expanded first</text><text class="lbl" x="134" y="100" font-size="8">then the turn</text>
+        </svg>
+        <div class="h">🚀 Facts first</div><p><code>!</code> runs a shell command and <code>@</code> inlines a file <b>before Claude sees the prompt</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A permission prompt with nobody there to answer">
+          <rect class="fl" x="30" y="30" width="160" height="60" rx="6"/><text class="lbl" x="42" y="52" font-size="9">Allow Bash(…)?</text>
+          <rect class="fl" x="42" y="62" width="40" height="18" rx="3"/><text class="lbl" x="52" y="75" font-size="8">Yes</text><rect class="fl" x="90" y="62" width="40" height="18" rx="3"/><text class="lbl" x="102" y="75" font-size="8">No</text>
+          <circle class="no" cx="170" cy="70" r="11"/><path d="M164 64 l12 12 M176 64 l-12 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <text class="lbl" x="44" y="114" font-size="8">nobody home before the turn starts</text>
+        </svg>
+        <div class="h">⚠️ Nobody to say yes</div><p><code>!</code> expansion runs before any turn and <b>cannot answer an ask prompt</b>. Keep it to allow-listed, read-only commands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the button</td><td>a <code>.md</code> file in <code>.claude/commands/</code> — <code>explain-ad.md</code> → <code>/explain-ad</code>, <code>new-component.md</code> → <code>/new-component</code></td></tr>
+      <tr><td class="k">the saved message</td><td>the body — a prompt template, pure text, no logic; the command is the <b>trigger</b>, not the capability</td></tr>
+      <tr><td class="k">the blanks</td><td><code>$ARGUMENTS</code> (whole string) · <code>$0 $1</code> (0-based, shorthand for <code>$ARGUMENTS[N]</code>) · <code>arguments: [ad]</code> → <code>$ad</code> (<code>$ad == $0</code>)</td></tr>
+      <tr><td class="k">facts looked up first</td><td><code>!`ls src/components src/components/detail`</code> runs before Claude sees the prompt; <code>@src/styles/tokens.css</code> pulls a file in</td></tr>
+      <tr><td class="k">what the button may touch</td><td><code>allowed-tools: Read, Grep</code> / <code>Bash(ls *)</code> — pre-approved for that turn; the <code>!</code> line needs its command allow-listed</td></tr>
+      <tr><td class="k">the label in the menu</td><td><code>description</code> + <code>argument-hint</code> — what the <code>/</code> menu shows</td></tr>
+      <tr><td class="k">the new address</td><td>commands and skills have converged: <code>.claude/skills/</code> is the preferred home, <code>.claude/commands/</code> still works — same frontmatter except <code>name</code> and <code>paths</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL5-WALKTHROUGH.md lines 33–38</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/commands/explain-ad.md</code></td><td>Explains one numbered architecture decision from the spine and greps for where the code cites it. <code>arguments: [ad]</code>, <code>allowed-tools: Read, Grep</code>.</td><td>The named-argument form: <code>$ad == $0 == $ARGUMENTS[0]</code>. Read-only, safe to run any time.</td></tr>
+          <tr><td class="k"><code>.claude/commands/new-component.md</code></td><td>Scaffolds a presentational React component: <code>$0</code>/<code>$1</code>, a <code>!`ls …`</code> line, <code>@src/styles/tokens.css</code>, <code>allowed-tools: Bash(ls *)</code>.</td><td>Everything at once. Its header comment explains why pre-processing must stay read-only.</td></tr>
+          <tr><td class="k"><code>.claude/commands/codify.md</code></td><td>The CODIFY step of the compounding loop: turns a one-sentence lesson into a dated rule in <code>.claude/rules/</code>.</td><td>The <code>$ARGUMENTS</code> whole-string form, and a command as the last arrow of Level 4.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> cat .claude/commands/explain-ad.md
+<span class="p">$</span> cat .claude/commands/new-component.md
+<span class="p">$</span> claude
+<span class="p">you ›</span> /explain-ad 13
+<span class="p">you ›</span> /new-component Breadcrumb components</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><code>/explain-ad 13</code> answers in four short parts: the decision, why, the files that cite <code>AD-13</code>, the mistake it prevents. <code>/new-component Breadcrumb components</code> shows the existing components and the token file already inlined, then writes <code>src/components/Breadcrumb.tsx</code> and <code>src/styles/Breadcrumb.css</code>, runs typecheck + oxlint, and shows the diff.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>/explain-ad</code> is read-only. After <code>/new-component</code>: <code>git status</code>, then remove the generated <code>Breadcrumb.tsx</code> and <code>Breadcrumb.css</code>.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> positional args are 0-based — <code>$0</code> is the first — and the <code>!`…`</code> line runs before any assistant turn, so a command whose bash is gated by an <code>ask</code> rule fails closed there. Keep pre-processing to read-only commands you have allow-listed (like <code>ls</code>).</div>
+  </section>
+
+  <p class="takeaway">A command is <b>the trigger, not the capability</b> — keep the body a prompt, and put new ones under <code>.claude/skills/</code> going forward.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 5</b> · MCP &amp; Skills · source slides 126–127</span></div>
+</div>

@@ -1,0 +1,216 @@
+<title>Claude Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#1C84C6; /* Level 2 accent = LV[2].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep is-now" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 2 · Agent IDE</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Claude Code</h1>
+    <p class="lead">Claude Code is <b>a workbench in your terminal</b>: the tools are laid out, a notebook remembers where you left off, three drawers hold the settings, and a <b>“plan first” switch</b> lets it look before it cuts.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Reason, act, observe, repeat">
+          <circle class="cy" cx="40" cy="55" r="22"/><text class="lbl" x="40" y="59" text-anchor="middle" font-size="9">reason</text>
+          <path class="st" d="M66 55 h20 M82 50 l5 5 l-5 5"/>
+          <circle class="or" cx="110" cy="55" r="22"/><text class="lbl" x="110" y="59" text-anchor="middle" font-size="9">act</text>
+          <path class="st" d="M136 55 h20 M152 50 l5 5 l-5 5"/>
+          <circle class="fl" cx="180" cy="55" r="22"/><text class="lbl" x="180" y="59" text-anchor="middle" font-size="9">observe</text>
+          <path class="st" d="M180 80 v24 h-140 v-22 M35 88 l5 -6 l5 6" stroke-dasharray="4 4"/>
+          <text class="lbl" x="110" y="118" text-anchor="middle" font-size="9">until done</text>
+        </svg>
+        <div class="h">🚀 Same loop, typed tools</div><p>Reason, act with one <b>typed tool</b>, read the result, repeat. Typed schemas are safer than raw shell.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A session with five parts">
+          <rect x="12" y="10" width="170" height="110" rx="6" fill="#0a1f3d"/>
+          <text x="20" y="26" font-family="JetBrains Mono" font-size="8" fill="#9aa7b8">Claude Code v2.1 · Opus 5 · ~/repo</text>
+          <text x="20" y="44" font-family="JetBrains Mono" font-size="8" fill="#fff">&gt; add a /health endpoint</text>
+          <text x="20" y="60" font-family="JetBrains Mono" font-size="8" fill="#00c8ff">⏺ Read(src/app.py)  ⎿ 42 lines</text>
+          <text x="20" y="76" font-family="JetBrains Mono" font-size="8" fill="#7ee787">+ @app.get("/health")</text>
+          <rect x="12" y="98" width="170" height="22" rx="0" fill="#1e4d8b"/><text x="20" y="112" font-family="JetBrains Mono" font-size="7.5" fill="#fff">⏵⏵ accept edits · 12.4k/1000k</text>
+          <circle class="or" cx="200" cy="24" r="8"/><text x="200" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">1</text>
+          <circle class="or" cx="200" cy="42" r="8"/><text x="200" y="45" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">2</text>
+          <circle class="or" cx="200" cy="58" r="8"/><text x="200" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">3</text>
+          <circle class="or" cx="200" cy="74" r="8"/><text x="200" y="77" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">4</text>
+          <circle class="or" cx="200" cy="109" r="8"/><text x="200" y="112" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">5</text>
+        </svg>
+        <div class="h">🗂️ Reading a session</div><p>Header, your prompt, <b>⏺ action / ⎿ result</b> lines, the inline diff, and a status bar with mode, model and budget.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three settings drawers">
+          <rect class="fl" x="30" y="14" width="160" height="30" rx="4"/><rect class="st" x="102" y="27" width="16" height="4" rx="2"/><text class="lbl" x="38" y="33" font-size="9">~/.claude/</text>
+          <rect class="fl" x="30" y="50" width="160" height="30" rx="4"/><rect class="st" x="102" y="63" width="16" height="4" rx="2"/><text class="lbl" x="38" y="69" font-size="9">.claude/  (git)</text>
+          <rect class="cy" x="30" y="86" width="160" height="30" rx="4"/><rect class="st" x="102" y="99" width="16" height="4" rx="2"/><text class="lbl" x="38" y="105" font-size="9">.claude/settings.local</text>
+          <path class="st" d="M204 20 v90 M200 104 l4 6 l4 -6"/><text class="lbl" x="208" y="62" font-size="8" transform="rotate(90 208 62)">wins</text>
+        </svg>
+        <div class="h">📑 Three drawers</div><p><b>User</b>, <b>project</b> (committed), <b>local</b> (machine-only). Lower drawers override upper ones.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Plan mode: read allowed, write locked">
+          <rect class="fl" x="14" y="20" width="84" height="90" rx="6"/>
+          <text class="lbl" x="56" y="42" text-anchor="middle" font-size="9">Read · Grep</text><text class="lbl" x="56" y="56" text-anchor="middle" font-size="9">Glob · ls</text>
+          <circle class="ok" cx="56" cy="86" r="14"/><path d="M49 86 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <rect class="fl" x="122" y="20" width="84" height="90" rx="6"/>
+          <text class="lbl" x="164" y="42" text-anchor="middle" font-size="9">Write · Edit</text>
+          <rect class="no" x="150" y="76" width="28" height="22" rx="4"/><path class="st" d="M156 76 v-8 a8 8 0 0 1 16 0 v8" stroke="#dc4b3e"/>
+          <text class="lbl" x="164" y="122" text-anchor="middle" font-size="8">until you approve</text>
+        </svg>
+        <div class="h">🔍 Look before cutting</div><p>Plan Mode: reads and read-only shell run; <b>Write and Edit are blocked</b> until you approve the plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the workbench</td><td>Anthropic's agentic <b>CLI</b> — <code>curl -fsSL https://claude.ai/install.sh | bash</code> or <code>brew install --cask claude-code</code>; check with <code>claude doctor</code> and <code>claude --version</code>; VS Code / JetBrains extensions wrap the same runtime</td></tr>
+      <tr><td class="k">the loop</td><td><b>Reason → Act → Observe</b>, one typed tool per step: filesystem, bash, web fetch, MCP servers, subagents</td></tr>
+      <tr><td class="k">the notebook</td><td>persistent context and the <b>memory hierarchy</b> — <code>/resume</code>, <code>/memory</code>, <code>/context</code>, <code>/compact</code></td></tr>
+      <tr><td class="k">the shortcuts</td><td><b>slash commands</b> — ten built-ins (<code>/help /init /clear /model /resume /memory /context /compact /mcp /agents</code>) plus your own in <code>.claude/commands/</code> (today preferably <code>.claude/skills/</code>)</td></tr>
+      <tr><td class="k">the drawers</td><td><code>~/.claude/settings.json</code> · <code>.claude/settings.json</code> · <code>.claude/settings.local.json</code>; keys: <code>permissions</code>, <code>model</code>, <code>effortLevel</code>, <code>hooks</code>, <code>enabledPlugins</code>; edit with <code>/config</code></td></tr>
+      <tr><td class="k">the model dial</td><td><code>/model</code> — Sonnet · Opus · Haiku · Fable; <code>/effort</code> sets how hard it thinks. This repo pins <code>"model": "opus"</code>, <code>"effortLevel": "high"</code></td></tr>
+      <tr><td class="k">the plan switch</td><td><b>Plan Mode</b> — <code>/plan</code> or Shift+Tab until the bar reads <em>plan mode on</em>; enforced at the tool level, nothing written until you accept</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · DEMOS.md lines 62–71</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/settings.json</code></td><td>The committed project drawer: <code>model: opus</code>, <code>effortLevel: high</code>, <code>permissions</code> (allow / ask / deny, <code>defaultMode: acceptEdits</code>), a <code>hooks</code> block on 14 events, <code>env</code>, a local marketplace and one enabled plugin.</td><td>Scope 2 of three. Every key the slide names is here, in a real file the whole team shares.</td></tr>
+          <tr><td class="k"><code>.claude/settings.local.json.example</code></td><td>A template for the machine-local drawer: one extra <code>allow</code> rule and a <code>TOKENS_CSS</code> env var. Its <code>_comment</code> says it wins over the committed file.</td><td>Scope 3. Copy it to <code>.claude/settings.local.json</code> (gitignored) to show precedence live.</td></tr>
+          <tr><td class="k"><code>.claude/commands/</code></td><td>Four Markdown commands: <code>codify.md</code>, <code>demo-refactor.md</code>, <code>explain-ad.md</code>, <code>new-component.md</code> — frontmatter <code>description</code>, optional <code>argument-hint</code> / <code>arguments</code> / <code>allowed-tools</code>. The fifth custom command, <code>/a11y</code>, ships from the plugin in <code>marketplace/a11y-toolkit/commands/a11y.md</code>.</td><td>What “your own slash commands” looks like: a file with a description is a command. <code>/help</code> lists them next to the built-ins.</td></tr>
+          <tr><td class="k"><code>CLAUDE.md</code></td><td>The project memory, loaded every turn and re-injected after <code>/compact</code>. Kept short on purpose; must-never rules lead (§1 Forbidden), conventions follow (§2).</td><td>The notebook. <code>/memory</code> opens it; <code>/context</code> shows what it costs. Why <code>/init</code> must not run here.</td></tr>
+          <tr><td class="k"><code>src/state/appReducer.ts</code></td><td>The single application store (AD-6): a pure reducer whose <code>AppState</code> already carries <code>focusedPath</code>. Keyboard navigation was cut (story 1.7), so nothing drives it.</td><td>What the plan will enumerate — <code>focusedPath</code> already exists, so a good plan says “drive it”, not “add it”.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> claude --version
+<span class="p">$</span> claude doctor
+<span class="p">$</span> claude auth status
+<span class="p">$</span> cp .claude/settings.local.json.example .claude/settings.local.json   <span class="d"># scope 3, optional</span>
+<span class="p">$</span> claude
+<span class="p">you ›</span> /doctor
+<span class="p">you ›</span> /model
+<span class="p">you ›</span> /help
+<span class="p">you ›</span> /config
+<span class="p">you ›</span> /plan
+<span class="p">you ›</span> Implement keyboard navigation for the tree (cut story 1.7): roving tabindex, ↑↓←→ Enter, drive `focusedPath`.</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><code>claude doctor</code> checks install health and validates settings; in-session <code>/doctor</code> is the full checkup (MCP, skills, plugins, context cost). <code>/help</code> lists the built-ins and the five custom commands. The plan enumerates <code>TreeRow.tsx</code>, <code>SidebarTree.tsx</code>, <code>appReducer.ts</code> (<code>focusedPath</code> already exists) and <code>App.tsx</code>; Reads and an exploratory shell command run, while Write and Edit stay blocked until you approve. <b>Reject — it stays a plan.</b></p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Reject the plan (nothing touched disk); delete <code>.claude/settings.local.json</code> if you copied it — it is gitignored either way.</p></dd>
+    </dl>
+    <div class="callout"><b>Two traps.</b> <code>/init</code> only on a throwaway copy — this repo already has a <code>CLAUDE.md</code>. And <code>/agents</code> no longer opens a wizard (since v2.1.198); it prints a reminder to ask Claude to write the agent for you.</div>
+  </section>
+
+  <p class="takeaway">Same loop as Level 1, now on a bench with <b>a notebook, three drawers and a plan switch</b>. Level 3 is about what you put in the notebook.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 2</b> · Agent IDE · source slides 8–15</span></div>
+</div>

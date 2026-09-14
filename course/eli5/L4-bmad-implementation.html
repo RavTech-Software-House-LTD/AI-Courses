@@ -1,0 +1,220 @@
+<title>Implementation — Phase 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Implementation — Phase 4</h1>
+    <p class="lead">Implementation is <b>one heartbeat file and one loop</b>. Sprint-planning checks the plan is buildable and writes <code>sprint-status.yaml</code>; then, story by story, Amelia runs <b>build</b> — clarify, plan, implement, review, present — until the epic is done and a retrospective judges it on the evidence it left behind. Run the loop by hand, or let <b>build-auto</b> run it unattended.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A YAML heartbeat file with per-story statuses">
+          <rect class="fl" x="28" y="10" width="164" height="112" rx="4"/>
+          <text class="lbl" x="38" y="28" font-size="8">sprint-status.yaml</text>
+          <text class="lbl" x="38" y="46" font-size="8">epic-1:</text><rect class="ok" x="110" y="38" width="30" height="11" rx="2"/><text x="113" y="47" font-family="JetBrains Mono" font-size="7" fill="#fff" font-weight="700">done</text>
+          <text class="lbl" x="46" y="62" font-size="8">1-1 …:</text><rect class="ok" x="110" y="54" width="30" height="11" rx="2"/><text x="113" y="63" font-family="JetBrains Mono" font-size="7" fill="#fff" font-weight="700">done</text>
+          <text class="lbl" x="46" y="78" font-size="8">1-7 …:</text><rect class="or" x="110" y="70" width="40" height="11" rx="2"/><text x="112" y="79" font-family="JetBrains Mono" font-size="7" fill="#fff" font-weight="700">skipped</text>
+          <text class="lbl" x="46" y="94" font-size="8">retro:</text><rect class="fl" x="110" y="86" width="42" height="11" rx="2"/><text class="lbl" x="113" y="95" font-size="7">optional</text>
+          <path class="st" d="M38 108 h60"/>
+        </svg>
+        <div class="h">📅 The heartbeat</div><p><code>sprint-status.yaml</code> is a real file in the repo — <b>diff it, review it</b>, and you always know where the agent is.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Five steps in a loop: clarify, plan, implement, review, present">
+          <rect class="fl" x="8" y="44" width="34" height="26" rx="4"/><text class="lbl" x="12" y="61" font-size="7">clarify</text>
+          <rect class="fl" x="50" y="44" width="34" height="26" rx="4"/><text class="lbl" x="58" y="61" font-size="7">plan</text>
+          <rect class="cy" x="92" y="44" width="34" height="26" rx="4"/><text x="94" y="61" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">impl.</text>
+          <rect class="fl" x="134" y="44" width="34" height="26" rx="4"/><text class="lbl" x="138" y="61" font-size="7">review</text>
+          <rect class="fl" x="176" y="44" width="36" height="26" rx="4"/><text class="lbl" x="178" y="61" font-size="7">present</text>
+          <path class="st" d="M42 57 h8 M84 57 h8 M126 57 h8 M168 57 h8"/>
+          <path class="st" d="M194 70 v30 h-168 v-30"/><path class="st" d="M22 74 l4 6 l4 -6"/>
+          <text class="lbl" x="62" y="116" font-size="8">↺ repeat per story</text>
+          <text class="lbl" x="60" y="30" font-size="8">→ spec.md, frozen intent</text>
+        </svg>
+        <div class="h">🛠️ The per-story loop</div><p>One workflow, five steps, a spec file per story. Plan ends with a <b>route gate</b>: clean design → one-shot, flagged → full spec + approval.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A retrospective reading diffs and commits and stamping a verdict">
+          <rect class="fl" x="14" y="20" width="40" height="30" rx="3"/><text class="lbl" x="18" y="38" font-size="7">diff</text>
+          <rect class="fl" x="14" y="56" width="40" height="30" rx="3"/><text class="lbl" x="18" y="74" font-size="7">commits</text>
+          <rect class="fl" x="14" y="92" width="40" height="30" rx="3"/><text class="lbl" x="18" y="110" font-size="7">specs</text>
+          <path class="st" d="M54 35 h30 M54 71 h30 M54 107 h30 M84 35 v72 M84 71 h20"/>
+          <circle class="st" cx="130" cy="71" r="22"/><path class="st" d="M116 71 l8 8 l14 -16"/>
+          <rect x="160" y="56" width="50" height="30" rx="4" fill="none" stroke="#dc4b3e" stroke-width="2" transform="rotate(-8 185 71)"/>
+          <text x="166" y="75" font-family="JetBrains Mono" font-size="7" fill="#dc4b3e" font-weight="700" transform="rotate(-8 185 71)">rejected</text>
+        </svg>
+        <div class="h">📈 Retro on evidence</div><p>Every finding carries a source. Verdict: accepted, accepted-with-open-items, or rejected — <b>an unfinished story forces rejected</b>.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A robot running dev pass, review pass, gate, then the next story">
+          <rect class="fl" x="12" y="30" width="36" height="24" rx="4"/><text class="lbl" x="20" y="46" font-size="7">dev</text>
+          <rect class="fl" x="58" y="30" width="44" height="24" rx="4"/><text class="lbl" x="62" y="46" font-size="7">review</text>
+          <path class="st" d="M48 42 h10 M102 42 h10"/>
+          <path class="st" d="M112 42 l12 -14 l12 14 l-12 14 z"/><text class="lbl" x="118" y="45" font-size="7">ok?</text>
+          <path class="st" d="M136 42 h20"/><rect class="cy" x="156" y="30" width="52" height="24" rx="4"/><text x="160" y="46" font-family="JetBrains Mono" font-size="7" fill="#0a1f3d" font-weight="700">next story</text>
+          <path class="st" d="M124 56 v22"/><rect class="or" x="94" y="78" width="60" height="22" rx="4"/><text x="99" y="92" font-family="JetBrains Mono" font-size="7" fill="#fff" font-weight="700">CRITICAL ⏸</text>
+          <text class="lbl" x="14" y="118" font-size="8">fresh session per story · no human inside</text>
+        </svg>
+        <div class="h">🤖 Unattended</div><p><code>bmad-loop run</code> spawns a fresh session per story running <b>build-auto</b>: dev pass → review pass → gate. It pauses only on CRITICAL.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">The workflows in this phase</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Workflow</th><th>Who</th><th>What it produces</th><th>Skill on disk</th></tr>
+      <tr><td class="k">📅 Sprint Planning ★<br><span style="font-weight:400;font-size:12.5px">readiness gate + tracking</span></td><td>💻 Amelia (Developer)</td><td>The PASS / CONCERNS / FAIL readiness verdict, then <code>sprint-status.yaml</code> generated from the epics by a deterministic script; also the status view, validate and fix intents (the old standalone sprint-status is absorbed).</td><td><code>.claude/skills/bmad-sprint-planning/</code></td></tr>
+      <tr><td class="k">🛠️ Build ★<br><span style="font-weight:400;font-size:12.5px">per story · clarify → plan → implement → review → present</span></td><td>💻 Amelia (Developer)</td><td>Working, reviewed code plus a per-story spec file (<code>spec-*.md</code>: frozen intent, code map, tasks with Given/When/Then, review triage log, verification) and a synced status in <code>sprint-status.yaml</code>. The <code>SKILL.md</code> is an 8-line stub: it renders and follows <code>workflow.md</code>.</td><td><code>.claude/skills/bmad-build/</code></td></tr>
+      <tr><td class="k">🔎 Walkthrough<br><span style="font-weight:400;font-size:12.5px">optional</span></td><td>💻 Amelia (Developer)</td><td>A guided human review of a change — purpose and context first, then where to look closely and how to test it. Renamed from checkpoint-preview.</td><td><code>.claude/skills/bmad-walkthrough/</code></td></tr>
+      <tr><td class="k">🔍 Code Review<br><span style="font-weight:400;font-size:12.5px">optional — build already reviews; adds Acceptance Auditor</span></td><td>💻 Amelia (Developer)</td><td>Four independent reviewers run in parallel over a staged diff file — Blind Hunter, Edge Case Hunter, Verification Gap Reviewer, and Acceptance Auditor (only with a spec) — then triage into patch / defer / decision-needed and, when a spec is set, the story status and sprint tracking are updated.</td><td><code>.claude/skills/bmad-code-review/</code></td></tr>
+      <tr><td class="k">🧪 QA E2E Tests<br><span style="font-weight:400;font-size:12.5px">optional</span></td><td>💻 Amelia (Developer)</td><td>Automated API and end-to-end tests for implemented features. Tests only — no code review or story validation.</td><td><code>.claude/skills/bmad-qa-generate-e2e-tests/</code></td></tr>
+      <tr><td class="k">📈 Retrospective<br><span style="font-weight:400;font-size:12.5px">evidence-based · verdict</span></td><td>💻 Amelia (Developer)</td><td>A retrospective document with sourced findings (aggregate views, diff-scope review via <code>bmad-review</code>, behaviour check), action items, and a machine-readable <code>verdict</code>; then marks the retro key <code>done</code> in <code>sprint-status.yaml</code>. Team discussion via party mode is opt-in.</td><td><code>.claude/skills/bmad-retrospective/</code></td></tr>
+      <tr><td class="k">🔄 Correct Course<br><span style="font-weight:400;font-size:12.5px">on scope change → sprint-planning</span></td><td>📋 John (PM)</td><td>A Sprint Change Proposal: impact analysed across PRD, epics, architecture and UX, with a clear hand-off back to sprint-planning.</td><td><code>.claude/skills/bmad-correct-course/</code></td></tr>
+      <tr><td class="k">⚡ Build directly<br><span style="font-weight:400;font-size:12.5px">the Simple/Quick path → optional Walkthrough → Done</span></td><td>💻 Amelia (Developer)</td><td>The same <code>bmad-build</code> invoked standalone for clear-scope tasks, bypassing phases 1–3 — "bmad-build is the one official implementation path"; no separate Quick Flow track. <code>bmad-quick-dev</code> is a deprecated shim.</td><td><code>.claude/skills/bmad-build/</code></td></tr>
+      <tr><td class="k">🤖 build-auto<br><span style="font-weight:400;font-size:12.5px">unattended alternative · driven by <code>bmad-loop run</code></span></td><td>💻 Amelia (Developer)</td><td>One iteration of an unattended loop, no human interaction: clarify and route → plan → implement → review (four reviewer subagents, up to five repair loops) → present, ending in a HALT with an explicit status (<code>done</code> / <code>blocked</code> + reason) written back to the story spec. The <code>bmad-loop</code> orchestrator CLI itself is <b>not installed in this repo</b>.</td><td><code>.claude/skills/bmad-build-auto/</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">DEMOS.md reset protocol lines 38–56 · no runbook scripts a BMAD phase</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>_bmad-output/implementation-artifacts/sprint-status.yaml</code></td><td>The heartbeat (52 lines): status vocabulary in the header comments, then <code>development_status</code> — epic-1 and epic-2 <code>done</code>, both retros <code>optional</code>.</td><td>Story 1-7 reads <code>skipped  # cut by user 2026-09-06</code> — the file is honest about what wasn't delivered, and that line is why a retro would reject epic 1.</td></tr>
+          <tr><td class="k"><code>_bmad-output/implementation-artifacts/spec-1-3-read-a-folder-through-the-file-system-access-api.md</code></td><td>A per-story spec written by build (348 lines): frontmatter <code>status: done</code>, <code>baseline_revision</code>, a <code>context</code> list, <code>warnings: [oversized]</code>, then a <code>deferred</code> ledger carried forward from earlier stories.</td><td>Self-contained by design: intent, boundaries, code map, tasks with acceptance criteria — and every deferred item carries evidence, location and severity.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-build/SKILL.md</code></td><td>Eight lines: run <code>render_skill.py</code>, follow the printed <code>workflow.md</code>, HALT if <code>uv</code> is missing. <code>bmad-build-auto/SKILL.md</code> is identical.</td><td>The skill body is a launcher; the real procedure is rendered per project so paths and config are baked in.</td></tr>
+          <tr><td class="k"><code>_bmad/render/bmad-build-auto/file-browser-9a1b64436b00/dcfda84d585fc32003fc/workflow.md</code></td><td>The rendered build-auto workflow: the HALT protocol, "using subagents is mandatory", the Ready-for-Development standard, steps 01–05 next to it.</td><td>This is what runs inside each fresh session <code>bmad-loop</code> would spawn. Its absolute paths point at <code>~/Desktop/file-browser</code> — the snapshot was rendered from another checkout.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-code-review/SKILL.md</code></td><td>A step-file workflow: gather context (diff to a temp file) → review (parallel layers) → triage → present and act.</td><td>Its <code>customize.toml</code> names the four layers; Acceptance Auditor is skipped without a spec, and step 6's sprint sync is skipped too.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-retrospective/SKILL.md</code></td><td>Evidence-only retro: gather → analyse → optional team discussion → decide → finalize; <code>detect-epic</code> returns the unfinished stories.</td><td>"A claim you cannot point at is not a finding. Drop it." — and <code>pending_stories</code> forces the machine verdict to <b>rejected</b>.</td></tr>
+          <tr><td class="k"><code>demo/banned-api.patch</code></td><td>Ten lines: plants <code>localStorage.setItem('lastFolder', …)</code> inside the reducer's <code>FOLDER_PICKED</code> case.</td><td>A one-line AD-12 violation that <code>tsc</code> accepts — the review layers have something real to find.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Plant the banned API, review it with no spec (read-only), un-plant:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> patch -p1 &lt; demo/banned-api.patch
+<span class="p">$</span> claude
+<span class="p">you ›</span> /bmad-code-review
+<span class="d"># choose "Uncommitted changes", then "Continue without a spec"; at the end pick "Walk through each patch" and apply nothing</span>
+<span class="p">$</span> patch -R -p1 &lt; demo/banned-api.patch
+<span class="p">$</span> git -C ../.. status --short projects/file-browser
+<span class="d"># on a throwaway copy only (it writes into _bmad-output — see the gotcha):</span>
+<span class="p">you ›</span> /bmad-retrospective epic-1</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><b>Code review:</b> no story is in <code>review</code> status, so the cascade falls through to asking what to review; it stages the diff to a temp file, announces "Acceptance Auditor skipped — no spec file provided", runs the other three layers in parallel, and triages the <code>localStorage</code> line as a finding against the no-persistence rule. With no spec set, nothing in the story files or <code>sprint-status.yaml</code> is touched. <b>Retrospective:</b> <code>detect-epic --epic 1</code> reports story 1-7 as pending, it asks whether to retro an unfinished epic, and the machine verdict comes back <b>rejected</b> — every finding with a file, line or commit behind it.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>patch -R -p1 &lt; demo/banned-api.patch</code>, then confirm with <code>git -C ../.. status --short projects/file-browser</code>. Never "fix" the planted line in place — un-plant it.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> the retrospective is not read-only — it creates the retro document under <code>_bmad-output/implementation-artifacts/</code> as it works and updates <code>sprint-status.yaml</code> at Phase 5, both inside the edit-forbidden <code>_bmad-output/**</code>. Run it on a throwaway copy. Code review without a spec only writes temp files.</div>
+    <div class="callout"><b>Rehearse first —</b> build-auto needs <code>uv</code> and is untested on stage; show the files, don't run it. The <code>bmad-loop</code> CLI is not in this repo at all — narrate slide 87 from the rendered workflow instead.</div>
+  </section>
+
+  <p class="takeaway"><b>Match the track to the work.</b> A typo doesn't need a PRD; a payments rewrite doesn't belong in a standalone build. BMAD makes that choice explicit — and the heartbeat file makes it visible.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source slides 80–87</span></div>
+</div>

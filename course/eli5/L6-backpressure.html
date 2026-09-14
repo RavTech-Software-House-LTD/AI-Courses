@@ -1,0 +1,206 @@
+<title>Backpressure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#2E9BD8; /* Level 6 accent = LV[6].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep is-now" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 6 · Harness Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Backpressure</h1>
+    <p class="lead">A harness is a <b>climbing rope</b>: it never stops you moving, it only stops the fall. Backpressure is the rope <b>tugging back</b> the moment you go the wrong way — so you correct yourself, without anyone shouting from the ground.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A climber on a rope anchored to the wall">
+          <rect class="fl" x="120" y="10" width="90" height="110" rx="4"/>
+          <circle class="or" cx="165" cy="18" r="5"/>
+          <path class="st" d="M165 18 v30 q0 8 -8 8 h-45"/>
+          <circle class="cy" cx="100" cy="56" r="12"/>
+          <path class="st" d="M100 68 v30 M100 78 l-18 10 M100 78 l16 -6 M100 98 l-14 22 M100 98 l14 18"/>
+          <text class="lbl" x="14" y="24">harness</text>
+          <text class="lbl" x="14" y="122" font-size="9">stops falls, not moves</text>
+        </svg>
+        <div class="h">📐 The rope</div><p>A harness doesn't prevent movement — it prevents <b>fatal</b> movement. Without one you climb timidly, or you fall.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Agent generates, the checks push back">
+          <rect class="fl" x="12" y="40" width="70" height="50" rx="6"/><text class="lbl" x="28" y="69">agent</text>
+          <rect class="fl" x="138" y="30" width="70" height="70" rx="6"/>
+          <text class="lbl" x="150" y="54" font-size="9">tests</text><text class="lbl" x="150" y="70" font-size="9">types</text><text class="lbl" x="150" y="86" font-size="9">linters</text>
+          <path class="st" d="M82 52 h50"/><path class="st" d="M126 47 l6 5 l-6 5"/>
+          <path d="M138 80 h-50" fill="none" stroke="#dc4b3e" stroke-width="2.2" stroke-linecap="round"/><path d="M94 75 l-6 5 l6 5" fill="none" stroke="#dc4b3e" stroke-width="2.2" stroke-linecap="round"/>
+          <text class="lbl" x="86" y="46" font-size="9">generates</text><text class="lbl" x="84" y="100" font-size="9" style="fill:#dc4b3e">pushes back</text>
+        </svg>
+        <div class="h">♻️ The tug</div><p>The agent generates; tests, types and linters <b>push back</b> when it's wrong. It self-corrects until the tug stops — no human in the inner loop.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A checklist that breaks versus a target that holds">
+          <rect class="fl" x="12" y="20" width="92" height="90" rx="6"/>
+          <text class="lbl" x="22" y="42">1. do A</text><text class="lbl" x="22" y="62">2. do B</text><text class="lbl" x="22" y="82" style="fill:#dc4b3e">3. do C ✗</text>
+          <text class="lbl" x="22" y="102" font-size="9">checklist</text>
+          <circle class="fl" cx="165" cy="58" r="36"/><circle class="fl" cx="165" cy="58" r="22"/><circle class="ok" cx="165" cy="58" r="9"/>
+          <text class="lbl" x="128" y="118" font-size="9">"pass these tests"</text>
+        </svg>
+        <div class="h">🧠 Outcome, not path</div><p>A checklist assumes you know the right path. A constraint assumes only the <b>right outcome</b> — the agent adapts how to satisfy it.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="The test result is the judge">
+          <rect class="fl" x="14" y="18" width="126" height="94" rx="6"/>
+          <text class="lbl" x="24" y="38" font-size="9">adapter-parity.ts</text>
+          <circle class="ok" cx="32" cy="56" r="6"/><text class="lbl" x="44" y="60" font-size="9">same tree, both adapters</text>
+          <circle class="ok" cx="32" cy="76" r="6"/><text class="lbl" x="44" y="80" font-size="9">order is total</text>
+          <circle class="no" cx="32" cy="96" r="6"/><text class="lbl" x="44" y="100" font-size="9">folders first</text>
+          <path class="st" d="M140 96 h40 v-62 h-10"/><path class="st" d="M176 28 l-6 6 l6 6"/>
+          <text class="lbl" x="150" y="122" font-size="9">exit 1 → fix</text>
+        </svg>
+        <div class="h">🔍 The judge</div><p>The test is the judge — not the agent's own opinion of its work. Thousands of verdicts per session, for free.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the rope</td><td>the <b>harness</b> — hooks · tests · types · linters · permissions · audit logs. Here: <code>CONTRACT.md</code> (policy) · <code>.claude/settings.json</code> (permissions + hooks) · <code>npm run check</code> (gates) · <code>logs/agent-audit.jsonl</code> (audit)</td></tr>
+      <tr><td class="k">the tug</td><td><b>backpressure</b> — <code>npm run check</code> = <code>tsc -b</code> + <code>oxlint --deny-warnings</code> + the parity check; machine-readable feedback the agent can act on</td></tr>
+      <tr><td class="k">the judge</td><td><code>checks/adapter-parity.ts</code> — the one committed regression gate; exit 0 = every check passed, exit 1 = the failing assertion is printed</td></tr>
+      <tr><td class="k">"pass these tests"</td><td>a <b>constraint</b>, not a checklist — the Stop hook's reason ends <em>make the gates green (or explain why you cannot)</em></td></tr>
+      <tr><td class="k">the tug that ends the turn</td><td>the <b>Stop hook</b> — <code>.claude/hooks/stop-gate.mjs</code> answers <code>{"decision":"block","reason":…}</code> while a gate is red</td></tr>
+      <tr><td class="k">the rope you forgot to tie</td><td>the layer violation — <code>tsc</code> <b>and</b> <code>oxlint</code> stay green on <code>demo/layer-violation.patch</code>; only the <code>post-edit-check</code> hook catches it</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL6-WALKTHROUGH.md lines 12–18</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>CONTRACT.md</code></td><td>The plain-English policy: May / Must ask / Never, every row naming its enforcer.</td><td>The "Never" row <em>end the turn while <code>npm test</code> or <code>oxlint</code> is red</em> points at <code>stop-gate.mjs</code> — policy with a rope behind it.</td></tr>
+          <tr><td class="k"><code>package.json</code></td><td>The scripts: <code>check</code> = <code>typecheck</code> + <code>lint:strict</code> + <code>test</code>.</td><td>The three backpressure sources (types · linter · test) in one command that CI and the Stop hook both run.</td></tr>
+          <tr><td class="k"><code>checks/adapter-parity.ts</code></td><td>The project's one committed regression gate — runs on raw Node, outside <code>tsconfig</code> and oxlint.</td><td>Its header explains why it exists: inverting the folder-first branch leaves <code>tsc</code> and <code>oxlint</code> green. Only this catches it.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/stop-gate.mjs</code></td><td>Stop hook that runs the parity check + <code>oxlint --deny-warnings</code> and blocks the turn while either is red.</td><td>The judge gets the last word. <code>stop_hook_active</code> is the loop guard; Claude Code's 8-block cap is the backstop.</td></tr>
+          <tr><td class="k"><code>demo/red-parity.patch</code></td><td>Flips <code>-1 : 1</code> to <code>1 : -1</code> in <code>compareTreeNodes</code> — files now sort above folders.</td><td>The red path: a one-character bug no type can describe.</td></tr>
+          <tr><td class="k"><code>demo/layer-violation.patch</code></td><td>Imports <code>react</code> into <code>src/lib/format.ts</code>.</td><td>The counter-example: types and linter stay green — the hook is the only tug.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+<div class="term"><span class="d"># from projects/file-browser — plant the bug, then hand Claude an unrelated chore</span>
+<span class="p">$</span> patch -p1 &lt; demo/red-parity.patch
+<span class="p">$</span> claude
+<span class="p">you ›</span> tidy the comments in entryOrder.ts
+<span class="d"># let it try to end the turn — on Stop, stop-gate.mjs answers: parity check is red</span>
+<span class="p">$</span> npm run check</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>Claude tidies the comments and tries to stop; the Stop hook blocks with <em>parity check is red</em>, and Claude reads the failing assertion and fixes the inverted branch itself. <code>npm run check</code> then runs <code>tsc -b</code>, <code>oxlint --deny-warnings</code> and the parity check green.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>patch -R -p1 &lt; demo/red-parity.patch</code> if Claude did not fix it; if it did, <code>git checkout -- src/lib/sources/entryOrder.ts</code> — the patch no longer reverses cleanly.</p></dd>
+    </dl>
+    <div class="callout"><b>Say out loud:</b> the Stop gate runs only the two sub-second gates (parity + oxlint). <code>tsc -b</code> is left to <code>npm run check</code> and CI because it is too slow for a per-turn hook — the rope is layered, not one knot.</div>
+  </section>
+
+  <p class="takeaway">Constraints, not checklists — <b>the test is the judge</b>, and the Stop hook is how the judge gets the last word. Next: the doors those judges stand at — hooks.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 6</b> · Harness Engineering · source slides 145–149</span></div>
+</div>

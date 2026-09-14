@@ -1,0 +1,205 @@
+<title>Analysis — Phase 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#00C8FF; /* Level 4 accent = LV[4].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep is-now" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 4 · Compounding Engineering</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Analysis — Phase 1</h1>
+    <p class="lead">Analysis is the <b>walk around the building before anyone draws a blueprint</b>. Mary asks what the real problem is, what cannot change, and how you'll know it worked — and writes that on one page, <b>with no solution yet</b>. Every box in this phase is optional except the page itself.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A magnifier over three boxes: problem, constraints, success">
+          <circle class="st" cx="52" cy="46" r="24"/><path class="st" d="M70 64 l24 24"/>
+          <text class="lbl" x="44" y="51" font-size="16">?</text>
+          <rect class="fl" x="112" y="18" width="94" height="24" rx="4"/><text class="lbl" x="120" y="34">problem</text>
+          <rect class="fl" x="112" y="52" width="94" height="24" rx="4"/><text class="lbl" x="120" y="68">constraints</text>
+          <rect class="fl" x="112" y="86" width="94" height="24" rx="4"/><text class="lbl" x="120" y="102">success</text>
+          <circle class="cy" cx="206" cy="30" r="5"/><circle class="or" cx="206" cy="64" r="5"/><circle class="ok" cx="206" cy="98" r="5"/>
+        </svg>
+        <div class="h">🔍 Frame, don't solve</div><p>The problem with evidence, <b>what cannot change</b>, and how you'll know it worked. No solution yet.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A chain of dashed optional boxes ending in one solid box">
+          <rect class="fl" x="10" y="50" width="38" height="30" rx="4" stroke-dasharray="4 3"/><text class="lbl" x="14" y="69" font-size="8">brain</text>
+          <rect class="fl" x="58" y="50" width="38" height="30" rx="4" stroke-dasharray="4 3"/><text class="lbl" x="62" y="69" font-size="8">forge</text>
+          <rect class="fl" x="106" y="50" width="38" height="30" rx="4" stroke-dasharray="4 3"/><text class="lbl" x="110" y="69" font-size="8">recon</text>
+          <rect class="fl" x="154" y="50" width="20" height="30" rx="4" stroke-dasharray="4 3"/><text class="lbl" x="156" y="69" font-size="7">faq</text>
+          <rect class="cy" x="182" y="44" width="30" height="42" rx="4"/><text x="186" y="69" font-family="JetBrains Mono" font-size="8" fill="#0a1f3d" font-weight="700">brief</text>
+          <path class="st" d="M48 65 h10 M96 65 h10 M144 65 h10 M174 65 h8"/>
+          <text class="lbl" x="14" y="112" font-size="9">dashed = optional · solid = the output</text>
+        </svg>
+        <div class="h">🧠 Optional detours</div><p>Brainstorm, forge, recon, PRFAQ — <b>take what the fog needs</b>. A clear bug fix skips the whole phase.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A one-page document with an assumption tag">
+          <rect class="fl" x="62" y="10" width="96" height="112" rx="4"/>
+          <path class="st" d="M76 30 h52 M76 44 h68 M76 58 h60 M76 72 h40 M76 96 h68 M76 110 h30"/>
+          <rect class="or" x="112" y="64" width="40" height="14" rx="3"/><text x="115" y="74" font-family="JetBrains Mono" font-size="7" fill="#fff" font-weight="700">[ASSUME]</text>
+          <text class="lbl" x="166" y="40" font-size="9">1–2</text><text class="lbl" x="166" y="52" font-size="9">pages</text>
+        </svg>
+        <div class="h">📄 One honest page</div><p><code>brief.md</code> is a PRD precursor: scope in/out, success criteria, and <b>tagged assumptions</b> instead of invented facts.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="An AGENTS.md file with a highlighted managed block between markers">
+          <rect class="fl" x="30" y="12" width="160" height="108" rx="4"/>
+          <text class="lbl" x="40" y="30" font-size="9">AGENTS.md</text>
+          <path class="st" d="M40 42 h80"/>
+          <rect class="cy" x="38" y="52" width="144" height="40" rx="3" opacity=".25"/>
+          <text class="lbl" x="44" y="64" font-size="8">&lt;!-- begin managed --&gt;</text>
+          <text class="lbl" x="44" y="76" font-size="8">run: npm run check</text>
+          <text class="lbl" x="44" y="88" font-size="8">&lt;!-- end managed --&gt;</text>
+          <path class="st" d="M40 104 h60"/>
+        </svg>
+        <div class="h">🗂️ Project context</div><p>For brownfield work: <b>a small verified block</b> inside <code>AGENTS.md</code>, so every later agent follows the patterns already there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">The workflows in this phase</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Workflow</th><th>Who</th><th>What it produces</th><th>Skill on disk</th></tr>
+      <tr><td class="k">🗂️ Project Context<br><span style="font-weight:400;font-size:12.5px">setup · adopt · refresh · record · audit</span></td><td>📊 Mary (Analyst)</td><td>A small verified block spliced between markers in <code>AGENTS.md</code>; pitfall lines recorded from observed agent mistakes. Conversational; the user approves every write.</td><td><code>.claude/skills/bmad-project-context/</code></td></tr>
+      <tr><td class="k">🧠 Brainstorming<br><span style="font-weight:400;font-size:12.5px">optional</span></td><td>📊 Mary (Analyst)</td><td>A run folder whose <code>.memlog.md</code> logs every idea, decision and technique switch; three stances (Facilitator · Creative Partner · Ideate for me).</td><td><code>.claude/skills/bmad-brainstorming/</code></td></tr>
+      <tr><td class="k">🔨 Forge Idea<br><span style="font-weight:400;font-size:12.5px">optional</span></td><td>📊 Mary (Analyst)</td><td>A pressure-tested idea: memlog of cracks/kills/locks, optional <code>forged-idea.md</code>, and a <code>forge-report.html</code> stamped HARDENED / KILLED / CLARIFIED.</td><td><code>.claude/skills/bmad-forge-idea/</code></td></tr>
+      <tr><td class="k">🔬 Deep Recon<br><span style="font-weight:400;font-size:12.5px">optional · market / domain / technical / competitive / user-voice / academic-lit</span></td><td>📊 Mary (Analyst)</td><td>Decision-grade research three ways — Draft a prompt, Process a report, or Run it here — into <code>research.md</code> with cited claims; project files shape the questions, never the evidence.</td><td><code>.claude/skills/bmad-deep-recon/</code></td></tr>
+      <tr><td class="k">📝 PRFAQ<br><span style="font-weight:400;font-size:12.5px">optional</span></td><td>📊 Mary (Analyst)</td><td>Amazon-style working-backwards document: press release first, then customer FAQ, internal FAQ and a verdict — <code>prfaq-{project_name}.md</code>.</td><td><code>.claude/skills/bmad-prfaq/</code></td></tr>
+      <tr><td class="k">📄 Product Brief<br><span style="font-weight:400;font-size:12.5px">the phase's main output</span></td><td>📊 Mary (Analyst)</td><td><code>brief.md</code> (1–2 pages, <code>[ASSUMPTION]</code> tags) plus <code>addendum.md</code> for overflow and <code>.memlog.md</code> as the audit trail; intents Create / Update / Validate.</td><td><code>.claude/skills/bmad-product-brief/</code></td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">captured BMAD run · no runbook scripts this phase</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>_bmad-output/planning-artifacts/briefs/brief-file-browser-2026-08-20/brief.md</code></td><td>The captured brief (55 lines): executive summary, problem, scope in/out, success criteria, open questions.</td><td>The phase's output. Point at the <code>[ASSUMPTION]</code> tags — Mary inferred instead of inventing, and says so.</td></tr>
+          <tr><td class="k"><code>_bmad-output/brainstorming/brainstorm-file-browser-app-2026-08-20/.memlog.md</code></td><td>The whole brainstorm run: four log lines (a technique, two directions, one insight). It is a dotfile — the folder looks empty without <code>-a</code>.</td><td>The feasibility insight here became the brief's "Solution" paragraph. The memlog is the memory; whatever isn't logged is lost.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-product-brief/SKILL.md</code></td><td>The brief skill: three intents, Fast vs Coaching path, memlog + addendum file roles.</td><td>"Coach, do not quiz" — the skill pushes back on thin answers instead of writing the brief for you.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-project-context/SKILL.md</code></td><td>Five intents (setup · adopt · refresh · record · audit); a ledger for every existing instruction.</td><td>"No writes until step 5!" — it shows the block and the ledger before anything is spliced into <code>AGENTS.md</code>.</td></tr>
+          <tr><td class="k"><code>.claude/skills/bmad-deep-recon/SKILL.md</code></td><td>Research director, not a search engine: Draft / Process / Run, six type packs.</td><td>The research firewall: briefs and code shape <em>what to ask</em>, never <em>what is true</em>. Every claim carries a source.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Show the artifacts first, then the one read-until-you-approve workflow:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> ls -a _bmad-output/brainstorming/brainstorm-file-browser-app-2026-08-20/
+<span class="p">$</span> claude
+<span class="p">you ›</span> audit this repo's agent instructions</div>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p>There is no <code>AGENTS.md</code> in this repo, so the skill reports that <b>audit</b> doesn't match what it found (a <code>CLAUDE.md</code> with content but no managed block — that's <b>adopt</b>) and asks you to confirm. Let it run steps 1–4: it reads the rules and hooks, asks what you bring, fans out subagents to verify claims, and interviews the gaps. At step 5 it shows the complete block plus the ledger — <b>decline there</b>.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p>Nothing, as long as you decline at step 5 — the skill never writes before approval and never commits.</p></dd>
+    </dl>
+    <div class="callout"><b>Gotcha:</b> every writing workflow here (brief, brainstorm, recon, PRFAQ) lands in <code>_bmad-output/**</code>, which <code>CLAUDE.md</code> forbids editing. Run them on a throwaway copy; in this checkout only show the captured outputs.</div>
+    <div class="callout"><b>Rehearse first —</b> no runbook scripts a BMAD phase; the audit prompt above is dry-run-documented, not a captured run. Every skill starts by running <code>uv run …/_bmad/scripts/resolve_customization.py</code>, so <code>uv</code> must be installed.</div>
+  </section>
+
+  <p class="takeaway"><b>The hand-off is the artifact.</b> Mary's <code>brief.md</code> is what John reads first in Phase 2 — a problem with evidence, fences, and success criteria, not a solution.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 4</b> · Compounding Engineering · source slides 67–70</span></div>
+</div>

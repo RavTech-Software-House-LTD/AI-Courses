@@ -1,0 +1,220 @@
+<title>Agent Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..900&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RavTech deck tokens — copied from RavTech-All-Sessions-Combined.html :root ═══ */
+:root{--navy:#0a1f3d; --navy-deep:#061530; --blue:#1e4d8b;
+  --cyan:#00c8ff; --cyan-soft:#4dd9ff; --accent:#ff7a00;
+  --bg:#f6f9fc; --surface:#ffffff; --surface-2:#eef3f9;
+  --text:#0b1a33; --text-soft:#4a5870; --text-muted:#7c8aa3; --border:#dde6f0;
+  --red:#dc4b3e; --green:#2bbd7e;
+  --sh-sm:0 1px 3px rgba(10,31,61,.08),0 1px 2px rgba(10,31,61,.04);
+  --sh-md:0 4px 16px rgba(10,31,61,.10),0 2px 6px rgba(10,31,61,.06);
+  --sh-lg:0 18px 50px rgba(10,31,61,.18),0 6px 16px rgba(10,31,61,.10);
+  --r:18px; --r-sm:11px;
+  --grad:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--cyan) 100%);
+  --lv:#ff7a00; /* Level 8 accent = LV[8].c */}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',system-ui,-apple-system,sans-serif;line-height:1.5;
+  padding-block:34px 40px;padding-inline:clamp(16px,5vw,64px)}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:var(--navy);padding:1px 7px;border-radius:5px;font-weight:600;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+.page{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+
+/* ═══ slide chrome, as in the deck ═══ */
+.topicbar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.tstep{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--text-muted);white-space:nowrap;padding:4px 7px;border-radius:20px;line-height:1}
+.tstep i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.4;flex:none}
+.tstep.is-now{color:#fff;background:var(--c);padding:5px 11px;box-shadow:0 3px 10px rgba(10,31,61,.25)}
+.tstep.is-now i{background:#fff;opacity:1}
+.s-head{display:flex;align-items:center;gap:13px}
+.s-kicker{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+.s-title{font-size:40px;font-weight:800;letter-spacing:-.5px;line-height:1.1;color:var(--navy);text-wrap:balance}
+.lead{font-size:21px;color:var(--text-soft);max-width:62ch;line-height:1.5}
+.lead b{color:var(--navy);font-weight:700}
+.s-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:14px}
+.s-foot b{color:var(--blue);font-weight:700}
+.pill{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);background:rgba(30,77,139,.08);border:1px solid rgba(30,77,139,.22);padding:6px 15px;border-radius:30px}
+.sec-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+
+/* cards */
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm);padding:22px 24px}
+.card .h{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px;display:flex;align-items:center;gap:10px}
+.card p{font-size:16px;color:var(--text-soft);line-height:1.45}
+.card p b{color:var(--navy)}
+.card svg{width:100%;height:auto;display:block;margin-bottom:12px;background:var(--surface-2);border-radius:var(--r-sm)}
+.st{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{fill:var(--surface);stroke:var(--border);stroke-width:1.5}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--navy)}
+.cy{fill:var(--cyan)} .or{fill:var(--accent)} .no{fill:var(--red)} .ok{fill:var(--green)}
+
+/* table */
+.tblwrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm);border:1px solid var(--border)}
+.tbl th{background:var(--grad);color:#fff;font-size:13.5px;font-weight:800;text-align:left;padding:11px 16px;letter-spacing:.3px}
+.tbl td{padding:10px 16px;font-size:14.5px;color:var(--text-soft);background:var(--surface);border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b,.tbl td .mono{color:var(--navy)}
+.tbl td.k{font-weight:700;color:var(--navy);white-space:nowrap}
+
+/* terminal (deck .term) */
+.term{background:#0a0a0a;border:1px solid #262626;border-radius:12px;font-family:'JetBrains Mono',monospace;color:#d4d4d4;font-size:13px;line-height:1.75;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04);overflow-x:auto;direction:ltr;white-space:pre}
+.term .p{color:#00c8ff} .term .c{color:#7ee787} .term .o{color:#9aa7b8} .term .m{color:#ffb877} .term .d{color:#6b7686} .term .r{color:#ff8a80}
+
+/* demo card */
+.demo{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--cyan);border-radius:var(--r);box-shadow:var(--sh-md);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+.takeaway{text-align:center;font-size:16px;color:var(--text-soft);max-width:70ch;margin:0 auto}
+.takeaway b{color:var(--navy)}
+.demo-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-h .h{font-size:24px;font-weight:800;color:var(--navy)}
+.demo-h .proj{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#fff;background:var(--navy);padding:4px 10px;border-radius:6px}
+.demo-h .ref{margin-left:auto;font-size:13px;color:var(--text-muted)}
+.rows{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px 20px;align-items:start}
+.rows dt{font-size:12.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.rows dd{font-size:15.5px;color:var(--text-soft)}
+.rows dd p{margin-bottom:8px}
+.rows dd p:last-child{margin-bottom:0}
+.rows dd p b{color:var(--navy)}
+.callout{border-left:4px solid var(--accent);background:rgba(255,122,0,.07);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:10px 16px;font-size:14.5px;color:var(--text-soft)}
+.callout b{color:var(--navy)}
+@media (max-width:600px){.rows{grid-template-columns:minmax(0,1fr)}.rows dt{padding-top:0}.demo-h .ref{margin-left:0}.s-title{font-size:32px}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="page">
+  <div class="topicbar">
+    <span class="tstep" style="--c:#3D7AC0"><i></i>L1 Tab Complete</span>
+    <span class="tstep" style="--c:#1C84C6"><i></i>L2 Agent IDE</span>
+    <span class="tstep" style="--c:#00A6DC"><i></i>L3 Context Engineering</span>
+    <span class="tstep" style="--c:#00C8FF"><i></i>L4 Compounding Engineering</span>
+    <span class="tstep" style="--c:#2FD0DC"><i></i>L5 MCP &amp; Skills</span>
+    <span class="tstep" style="--c:#2E9BD8"><i></i>L6 Harness Engineering</span>
+    <span class="tstep" style="--c:#1E6FC4"><i></i>L7 Background Agents &amp; Orchestration</span>
+    <span class="tstep is-now" style="--c:#ff7a00"><i></i>L8 Autonomous Agent Teams</span>
+  </div>
+
+  <header>
+    <div class="s-head"><span class="s-kicker">Level 8 · Autonomous Agent Teams</span></div>
+    <h1 class="s-title" style="margin:6px 0 14px">Agent Teams</h1>
+    <p class="lead">An agent team is <b>a building crew in one house</b>: each builder owns one room, they shout across the hallway to each other instead of through you, and you are the foreman who keeps the keys to the hallway itself. Nobody gets a wall between them — so the room contracts are what stop two people painting the same door.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><span class="pill">In pictures</span></div>
+    <div class="cols">
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A single wall switch, flipped on">
+          <rect class="fl" x="70" y="18" width="80" height="96" rx="8"/>
+          <rect class="fl" x="92" y="34" width="36" height="62" rx="5"/>
+          <rect class="or" x="96" y="38" width="28" height="26" rx="3"/>
+          <text class="lbl" x="110" y="83" text-anchor="middle" font-size="9">ON</text>
+          <text class="lbl" x="110" y="124" text-anchor="middle" font-size="8">AGENT_TEAMS = "1"</text>
+        </svg>
+        <div class="h">📐 One switch</div><p>Teams are <b>off by default</b>. One env var in <code>settings.json</code> turns the crew on — nothing else changes.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="One house, four rooms, one foreman in the hallway">
+          <path class="st" d="M14 46 L110 10 L206 46"/><rect class="fl" x="22" y="46" width="176" height="74" rx="4"/>
+          <rect class="fl" x="30" y="54" width="48" height="58" rx="3"/><text class="lbl" x="54" y="86" text-anchor="middle" font-size="8">src/lib</text>
+          <rect class="fl" x="86" y="54" width="48" height="58" rx="3"/><text class="lbl" x="110" y="80" text-anchor="middle" font-size="8">compo-</text><text class="lbl" x="110" y="92" text-anchor="middle" font-size="8">nents</text>
+          <rect class="fl" x="142" y="54" width="48" height="58" rx="3"/><text class="lbl" x="166" y="86" text-anchor="middle" font-size="8">checks/</text>
+          <circle class="ok" cx="54" cy="66" r="5"/><circle class="cy" cx="110" cy="66" r="5"/><circle class="or" cx="166" cy="66" r="5"/>
+          <path class="st" d="M22 120 h176"/>
+          <circle cx="110" cy="122" r="5" fill="#0a1f3d"/><text class="lbl" x="110" y="128" text-anchor="middle" font-size="7" fill="#fff">L</text>
+        </svg>
+        <div class="h">🎭 One house, four rooms</div><p><b>One working tree, no walls.</b> Each teammate's <code>.md</code> says which files it owns — and which it must never touch.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="Three builders passing letters, a task board on the wall">
+          <rect class="fl" x="14" y="16" width="64" height="98" rx="4"/>
+          <path class="st" d="M24 32 h44 M24 50 h44 M24 68 h44"/>
+          <circle class="ok" cx="26" cy="32" r="4"/><circle class="cy" cx="26" cy="50" r="4"/><circle class="fl" cx="26" cy="68" r="4"/>
+          <text class="lbl" x="46" y="102" text-anchor="middle" font-size="8">tasks</text>
+          <circle class="ok" cx="112" cy="40" r="14"/><circle class="cy" cx="190" cy="40" r="14"/><circle class="or" cx="151" cy="100" r="14"/>
+          <path class="st" d="M128 40 h44"/><path class="st" d="M120 54 l22 34"/><path class="st" d="M182 54 l-22 34"/>
+          <rect class="fl" x="142" y="30" width="18" height="12" rx="2"/><path class="st" d="M142 30 l9 7 l9 -7"/>
+        </svg>
+        <div class="h">✉️ They talk to each other</div><p>A <b>shared task list</b> on the wall plus <b>letters by name</b>. The lead assigns; builders self-claim and message peers directly.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 220 130" aria-label="A watchdog with a magnifier and a paper log, no hammer">
+          <circle class="cy" cx="60" cy="52" r="22"/><path class="st" d="M76 68 l30 30"/>
+          <circle class="fl" cx="60" cy="52" r="13"/>
+          <rect class="fl" x="128" y="22" width="72" height="90" rx="4"/>
+          <path class="st" d="M138 40 h52 M138 56 h52 M138 72 h52 M138 88 h32"/>
+          <text class="lbl" x="164" y="108" text-anchor="middle" font-size="8">audit.jsonl</text>
+          <path class="no" d="M20 100 l14 -14 l6 6 l-14 14 z"/><path class="st" d="M14 92 l26 26" stroke="#dc4b3e"/>
+        </svg>
+        <div class="h">🔍 The watchdog</div><p>One builder carries <b>no tools that edit</b>. It reads everything, reports findings, and an audit log records every move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="pill">Now the grown-up names</span></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>In the story</th><th>In Claude Code</th></tr>
+      <tr><td class="k">the switch</td><td><code>env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS: "1"</code> in <code>.claude/settings.json</code> — experimental, off by default</td></tr>
+      <tr><td class="k">the foreman</td><td>the <b>lead</b> — your interactive session (Opus): receives the prompt, orchestrates, answers the permission prompts that bubble up</td></tr>
+      <tr><td class="k">the builders</td><td><b>teammates</b> — each a full, persistent session: <code>core-dev</code> · <code>ui-dev</code> · <code>qa-tester</code> (Sonnet), plus <code>layer-reviewer</code> read-only</td></tr>
+      <tr><td class="k">room contracts</td><td>the <b>ownership contract</b> in each <code>.claude/agents/*.md</code> body — "You own … You never edit …" — the only collision guard in one shared working tree</td></tr>
+      <tr><td class="k">task board · letters</td><td>shared task list <code>~/.claude/tasks/{team}/</code> (self-claimed, file-locked) + mailbox <code>~/.claude/teams/{team}/inboxes/</code> via <code>SendMessage</code> — tasks are locked, <b>files are not</b></td></tr>
+      <tr><td class="k">day worker vs employee</td><td><b>subagent</b>: spawns, returns a summary, gone. <b>Teammate</b>: persists, nothing returns, reports by message. Same <code>.md</code> runs as either; in-process teammate <i>appends</i> the body and ignores <code>skills:</code></td></tr>
+      <tr><td class="k">fresh start</td><td>both spawn with an <b>empty context</b> — pass key facts in the spawn prompt or they re-discover them on your tokens</td></tr>
+      <tr><td class="k">crew shapes</td><td><b>specialization</b> (the four roles) · <b>pipeline</b> (dev → qa → reviewer) · <b>debate</b> (5 <code>layer-reviewer</code>s, one hypothesis each, refuting by message)</td></tr>
+      <tr><td class="k">check-ins</td><td><code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> hooks; the agent panel (<b>x</b> stops a teammate, Enter messages it); an idle hook that exits 2 keeps the teammate working</td></tr>
+      <tr><td class="k">the watchdog</td><td><code>layer-reviewer</code> (tools: Read, Grep, Glob — no Edit) + <code>audit-log.mjs</code> → <code>logs/agent-audit.jsonl</code>. The <code>observer:</code> frontmatter experiment is undocumented — narrate only</td></tr>
+      <tr><td class="k">not this crew</td><td>simple linear task → <code>/goal</code> · structured parallel → a Workflow · production-critical → not yet; kill switches are mandatory</td></tr>
+    </table></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-h"><span class="h">See it live</span><span class="proj">projects/file-browser</span><span class="ref">runbook · LEVEL8-WALKTHROUGH.md lines 8–48</span></div>
+    <dl class="rows">
+      <dt>Files to show</dt>
+      <dd>
+        <div class="tblwrap"><table class="tbl">
+          <tr><th>Open</th><th>What it is</th><th>Why it matters here</th></tr>
+          <tr><td class="k"><code>.claude/settings.json</code></td><td>The harness config. Its <code>env</code> block holds one key: <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS: "1"</code>.</td><td>The switch. Also where <code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> point at <code>audit-log.mjs</code>.</td></tr>
+          <tr><td class="k"><code>.claude/agents/core-dev.md</code></td><td>The core specialist (Sonnet). Owns <code>src/lib/**</code>; never edits the reducer, <code>App.tsx</code>, components, or <code>checks/</code>.</td><td>The ownership contract in full — and its header comment explains body-appended vs body-as-prompt.</td></tr>
+          <tr><td class="k"><code>.claude/agents/ui-dev.md</code></td><td>The UI specialist. Owns <code>src/components/**</code> and <code>src/styles/**</code> except <code>tokens.css</code>.</td><td>Carries a <code>skills:</code> line — preloaded as a subagent, <b>ignored as a teammate</b>.</td></tr>
+          <tr><td class="k"><code>.claude/agents/qa-tester.md</code></td><td>Owns <code>checks/**</code>; reads <code>src/**</code> but never edits it, not even a one-line fix.</td><td>Files failures to the owner by <code>SendMessage</code> — the pipeline pattern in one paragraph.</td></tr>
+          <tr><td class="k"><code>.claude/agents/layer-reviewer.md</code></td><td>Five-rule architecture reviewer; tools are Read, Grep, Glob only.</td><td>The shippable watchdog: the tool list <i>is</i> the policy. Same file runs as subagent, workflow agent, or teammate.</td></tr>
+          <tr><td class="k"><code>.claude/hooks/samples/teammate_idle.json</code></td><td>A captured <code>TeammateIdle</code> payload: <code>teammate_name: core-dev</code>, <code>team_name: file-browser-kbd</code>.</td><td>The check-in note. A hook that answers exit 2 here sends the builder back to work.</td></tr>
+          <tr><td class="k"><code>LEVEL8-WALKTHROUGH.md</code></td><td>The Level 8 runbook: slide map, both paste blocks, adoption notes.</td><td>Lines 24–31 are the team prompt below; lines 38–46 are the debate variant.</td></tr>
+        </table></div>
+      </dd>
+
+      <dt>Run</dt>
+      <dd>
+        <p>Prove the switch, then paste the team block into an <b>interactive</b> <code>claude</code> session launched from <code>projects/file-browser</code>:</p>
+<div class="term"><span class="d"># from projects/file-browser</span>
+<span class="p">$</span> jq .env .claude/settings.json
+<span class="p">$</span> claude
+<span class="p">you ›</span> Spawn an agent team: one teammate using the core-dev agent type, one ui-dev,
+      one qa-tester. Task: implement keyboard navigation for the sidebar tree
+      (story 1.7 / NFR-4) — roving tabindex, ↑↓ move focus, → expands, ← collapses,
+      Enter selects, driving `focusedPath` through a new past-tense action.
+      `src/state/appReducer.ts`, `src/App.tsx` and `src/lib/types.ts` are mine —
+      message me the exact reducer case and action type instead of editing them.
+      qa-tester adds a reducer check to `checks/adapter-parity.ts` for the new
+      action. Run `npm run check` before reporting done.</div>
+        <p style="margin-top:10px">Optional: <code>/plan</code> first — teammates then plan before editing; the lead auto-approves their plans, edits still prompt you. Debate variant: the five-<code>layer-reviewer</code> block at runbook lines 38–46 (“Edit nothing”).</p>
+      </dd>
+
+      <dt>You'll see</dt>
+      <dd><p><code>jq</code> prints the single env key. In the session, the agent panel fills with three teammates; permission prompts from them land in <b>your</b> pane, and <code>core-dev</code> messages you the reducer case for <code>focusedPath</code> instead of editing <code>appReducer.ts</code>. Each teammate runs <code>npm run check</code> before it reports done.</p></dd>
+
+      <dt>Reset</dt>
+      <dd><p><code>git checkout -- src/ checks/</code></p></dd>
+    </dl>
+    <div class="callout"><b>Say out loud:</b> interactive session only — teams never run under <code>-p</code>. While the flag is on, any subagent Claude <i>names</i> launches as a teammate, and plan approval is auto-granted by the lead session, not by you.</div>
+    <div class="callout"><b>Rehearse first —</b> both team prompts are dry-run-documented, not captured runs. Run the paste once before the session so you know how long the crew takes and what it asks you.</div>
+  </section>
+
+  <p class="takeaway">Same house, no walls — <b>the room contracts are the guardrails</b>. Teams are Level 6's harness applied between peers; whether your org should adopt any of it is the next page.</p>
+
+  <div class="s-foot"><span>Agentic Engineering · ELI5</span><span><b>Level 8</b> · Autonomous Agent Teams · source slides 220–230</span></div>
+</div>
