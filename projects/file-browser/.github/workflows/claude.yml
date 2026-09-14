@@ -1,0 +1,37 @@
+# Claude Code Action — interactive mode (Level 7, "GitHub Action setup").
+#
+# No `prompt:` input → the action responds to an @claude mention in an issue or
+# PR comment (a bare `pull_request` event carries no mention, so it is not a
+# trigger here). The `if:` keeps runner minutes and tokens for explicit requests.
+# `anthropic_api_key` is underscored — a mistyped input name fails silently.
+# There is no `model:` input in v1: every CLI flag goes through `claude_args`.
+# `id-token: write` is required for the action's GitHub App auth; `actions: read`
+# lets Claude read CI results on PRs. This is the file `/install-github-app` writes.
+#
+# Inert inside the AI-Courses checkout (workflows are read at the repo root only).
+name: claude
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+jobs:
+  claude:
+    if: contains(github.event.comment.body || github.event.issue.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: "--model claude-sonnet-5 --max-turns 15"

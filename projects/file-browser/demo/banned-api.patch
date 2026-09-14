@@ -1,0 +1,10 @@
+--- a/src/state/appReducer.ts	2026-09-09 03:27:28
++++ b/src/state/appReducer.ts	2026-09-09 03:27:28
+@@ -145,6 +145,7 @@
+       if (action.token !== state.pickToken) {
+         return state;
+       }
++      localStorage.setItem('lastFolder', action.rootNode.name)
+       return {
+         ...state,
+         folderSource: action.folderSource,

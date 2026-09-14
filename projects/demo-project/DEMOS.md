@@ -4,7 +4,7 @@ Copy-paste scripts so the instructor never improvises. **Everything here reprodu
 live on this small repo.** The two demos that need a *large* codebase (slide-24
 missed-callers, Graphify at scale) live in [`SCALE-DEMOS.md`](SCALE-DEMOS.md).
 Session-3 concepts (MCP · skills · slash commands · plugins) live in
-[`SESSION3-WALKTHROUGH.md`](SESSION3-WALKTHROUGH.md).
+[`LEVEL5-WALKTHROUGH.md`](LEVEL5-WALKTHROUGH.md).
 
 > ## ⟲ Reset between runs (important)
 > The demos **edit files** and consume the planted states below. Before re-running (or

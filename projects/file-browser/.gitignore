@@ -23,3 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 .claude/worktrees/
+
+# Claude Code layer — machine-local and generated
+CLAUDE.local.md
+.claude/settings.local.json
+.mcp.local.json
+logs/
+graphify-out/
+.playwright-cli/

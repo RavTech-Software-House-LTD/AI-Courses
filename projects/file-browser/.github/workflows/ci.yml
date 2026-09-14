@@ -1,0 +1,21 @@
+# The plain CI gate — the same backpressure the Stop hook applies locally, one ring
+# further out (Level 6, "CI integration"; Level 7, "Claude Code in CI — why").
+#
+# Inert while this folder lives inside the AI-Courses checkout: GitHub reads
+# workflows only at the repository root. It runs when file-browser is pushed as
+# its own repository.
+name: ci
+on: [push, pull_request]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint:strict
+      - run: npm test

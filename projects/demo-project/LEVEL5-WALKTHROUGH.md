@@ -1,4 +1,4 @@
-# SESSION3-WALKTHROUGH.md — Session-3 live runbook (MCP · Skills · Slash commands · Plugins)
+# LEVEL5-WALKTHROUGH.md — Level-5 live runbook (MCP · Skills · Slash commands · Plugins)
 
 Copy-paste scripts so the instructor never improvises, in **slide order**. Everything
 here reproduces live on this small repo — every command below was executed and its

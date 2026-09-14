@@ -1,0 +1,27 @@
+# /security-review as a CI check (Level 6, "The /security-review command").
+#
+# Anthropic's claude-code-security-review Action runs the same dedicated security
+# pass over the PR diff (injection, XSS, auth flaws, insecure data handling,
+# dependency risks) and, with `comment-pr: true`, posts findings as PR comments.
+# Locally the equivalent is typing /security-review on the branch.
+#
+# Inert inside the AI-Courses checkout (workflows are read at the repo root only).
+name: security-review
+on:
+  pull_request:
+permissions:
+  pull-requests: write
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: anthropics/claude-code-security-review@main
+        with:
+          claude-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          comment-pr: true
+          exclude-directories: "_bmad,_bmad-output,node_modules,dist"

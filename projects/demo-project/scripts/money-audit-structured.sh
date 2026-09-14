@@ -3,6 +3,8 @@
 # as SCHEMA-VALIDATED JSON, not prose. --json-schema makes Claude's final
 # answer conform to the schema (it retries on mismatch), so a script can pipe
 # the result straight into the next tool — no regex-scraping prose.
+# --output-format json wraps it in the documented envelope: the validated answer
+# sits in `structured_output`, next to `total_cost_usd` (docs: /docs/en/headless).
 # Run from anywhere:  scripts/money-audit-structured.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,4 +37,5 @@ claude -p "Audit src/ for CLAUDE.md money violations: any float used for money
   --max-turns 15 \
   --max-budget-usd 1 \
   --json-schema "$SCHEMA" \
-  | uv run python -m json.tool
+  --output-format json \
+  | uv run python -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d['structured_output'], indent=2)); print('total_cost_usd:', d.get('total_cost_usd'), file=sys.stderr)"

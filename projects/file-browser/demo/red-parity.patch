@@ -1,0 +1,11 @@
+--- a/src/lib/sources/entryOrder.ts	2026-09-09 03:25:56
++++ b/src/lib/sources/entryOrder.ts	2026-09-09 03:25:56
+@@ -41,7 +41,7 @@
+  */
+ export function compareTreeNodes(a: TreeNode, b: TreeNode): number {
+   if (a.kind !== b.kind) {
+-    return a.kind === 'folder' ? -1 : 1;
++    return a.kind === 'folder' ? 1 : -1;
+   }
+ 
+   const byLocale = a.name.localeCompare(b.name, undefined, {

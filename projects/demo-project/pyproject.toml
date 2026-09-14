@@ -8,7 +8,7 @@ dependencies = [
     "uvicorn>=0.30",
     "httpx>=0.27",
     "pydantic>=2.7",
-    "mcp>=1.28.1",
+    "mcp>=1.28.1,<2",
 ]
 
 [tool.uv]
@@ -17,7 +17,7 @@ dependencies = [
 package = false
 
 # Session-4 backpressure layer: the three gates (`uv run pytest -q`,
-# `uv run ruff check .`, `uv run mypy`) — see SESSION4-WALKTHROUGH.md.
+# `uv run ruff check .`, `uv run mypy`) — see LEVEL6-WALKTHROUGH.md.
 [dependency-groups]
 dev = [
     "pytest>=8",

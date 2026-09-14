@@ -1,5 +1,9 @@
 # File Browser
 
+> **README vs CLAUDE.md** (Levels 1–3): this file explains **what** the project is,
+> for humans; `CLAUDE.md` prescribes **how** the agent works here, and
+> `CONTRACT.md` says what it may, must ask, and must never do.
+
 A browser-only file explorer. Pick a folder from your own machine and browse
 its full nested structure as a Finder-style tree, with file metadata — and
 image dimensions and EXIF — in a detail pane beside it.
@@ -57,3 +61,36 @@ styles read them through `var(--token)`.
 
 `src/lib/README.md` records the dependency-direction rule that keeps the core
 framework-free — read it before adding anything under `src/lib/`.
+
+## Live-demo layer (the course's real payload)
+
+Besides being a working file explorer, this repo carries a complete Claude Code
+context-engineering + harness layer so every non-SDD slide of the RavTech
+*Agentic Engineering* course (the combined 8-Levels deck) can be shown running
+here:
+
+| Runbook | Covers |
+| --- | --- |
+| `DEMOS.md` | setup, reset protocol, planted states; Levels 1–3 (Claude Code, prompting, context engineering, Graphify) + Level 4's Compounding block |
+| `LEVEL5-WALKTHROUGH.md` | Level 5 — MCP · Skills · Slash commands · Plugins & marketplaces · the decision ladder |
+| `LEVEL6-WALKTHROUGH.md` | Level 6 — Hooks · Permission modes · Governance · Cost |
+| `LEVEL7-WALKTHROUGH.md` | Level 7 — `/goal` · `/loop` · headless · GitHub Actions · Dynamic Workflows |
+| `LEVEL8-WALKTHROUGH.md` | Level 8 — Agent Teams · Adoption |
+
+(The runbook file names keep their original session numbers; the headings inside
+use the combined deck's level and slide numbers.)
+
+Where things live: `.claude/` (rules, skills, agents, commands, hooks,
+workflows, `settings.json`) · `.mcp.json` + `mcp_servers/design-tokens.ts` ·
+`marketplace/a11y-toolkit` (a real local plugin) · `.github/workflows/` ·
+`scripts/` (headless + MCP smoke) · `demo/*.patch` (planted red states).
+
+### Growth across the course
+
+| Level | Layer | Status |
+| --- | --- | --- |
+| 1–3 | `CLAUDE.md` + nested `src/lib/CLAUDE.md`, always-on + path-scoped rules, first skill, first agent | ✅ |
+| 4 | Compounding only (`/codify`, dated rules) — the BMAD run itself lives in `_bmad-output/` and is not part of this layer | ✅ |
+| 5 | `.mcp.json` (3 servers, one custom in TS), 4 skills, 4 commands, local marketplace + plugin | ✅ |
+| 6 | `CONTRACT.md`, `settings.json` permissions, 8 hook scripts on 14 lifecycle events + fixtures, CI + security review | ✅ |
+| 7–8 | `spine-sweep` workflow, `loop.md`, headless scripts, Claude Code Action, 5 agents for teams | ✅ |

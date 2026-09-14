@@ -2,7 +2,7 @@ Red-path demo patch (Session 4 — backpressure, slides 7-8).
 
 Plants two failures in src/api/users.py: an inverted auth check (2 pytest
 failures in tests/test_users.py) and an unused `import os` (ruff F401).
-mypy stays green on purpose — see SESSION4-WALKTHROUGH.md for the mypy red.
+mypy stays green on purpose — see LEVEL6-WALKTHROUGH.md for the mypy red.
 
 Apply:   patch -p1 < demo/red-path.patch
 Revert:  patch -p1 -R < demo/red-path.patch

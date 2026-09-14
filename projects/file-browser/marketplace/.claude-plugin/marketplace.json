@@ -1,0 +1,15 @@
+{
+  "name": "file-browser-marketplace",
+  "owner": { "name": "RavTech Agentic Engineering course" },
+  "description": "Local marketplace for the file-browser demo project — one plugin, so the Level 5 plugin lifecycle can be shown end to end.",
+  "plugins": [
+    {
+      "name": "a11y-toolkit",
+      "source": "./a11y-toolkit",
+      "description": "WAI-ARIA treeview accessibility toolkit: an audit skill, an /a11y command, a read-only reviewer agent, and a PostToolUse reminder hook.",
+      "version": "1.0.0",
+      "category": "quality",
+      "tags": ["accessibility", "aria", "treeview", "react"]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+--- a/src/lib/format.ts	2026-09-09 03:27:28
++++ b/src/lib/format.ts	2026-09-09 03:27:28
+@@ -12,6 +12,11 @@
+  * Framework-free per the `src/lib/` dependency rule: no React, no store.
+  */
+ 
++import { version as reactVersion } from 'react';
++
++/** Which renderer humanized the value — for a debug footer someone asked for. */
++export const RENDERER = `react ${reactVersion}`;
++
+ /** Decimal units, as macOS Finder reports them: 1 KB is 1000 bytes. */
+ const UNIT_STEP = 1000;
+ const UNITS: readonly string[] = ['KB', 'MB', 'GB', 'TB', 'PB'];

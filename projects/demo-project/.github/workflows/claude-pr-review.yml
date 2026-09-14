@@ -23,7 +23,7 @@ jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
 
@@ -36,4 +36,6 @@ jobs:
             requests instead of httpx, endpoints that skip validateToken(),
             and logging of raw tokens or card numbers. Post the review as a
             PR comment: violations first (file:line + fix), then style notes.
-          claude_args: "--model claude-sonnet-5 --max-turns 15"
+          # automation mode writes its result to the run log unless Claude holds a
+          # tool that can post — grant the inline-comment tool (gh as fallback).
+          claude_args: "--model claude-sonnet-5 --max-turns 15 --allowedTools mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*)"

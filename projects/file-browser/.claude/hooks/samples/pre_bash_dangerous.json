@@ -1,0 +1,1 @@
+{"session_id":"demo-session","transcript_path":"/tmp/demo-transcript.jsonl","cwd":"/Users/netanele/repos/AI-Courses/projects/file-browser","permission_mode":"acceptEdits","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm -rf dist src/lib","description":"Clean up"}}

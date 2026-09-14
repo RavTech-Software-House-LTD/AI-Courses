@@ -1,0 +1,10 @@
+{
+  "name": "bmad-autopilot",
+  "version": "1.0.0",
+  "description": "Autonomous BMAD Phase-4 orchestration: the bmad-autopilot skill, an /autopilot-status command, and a trace-auditor agent.",
+  "author": {
+    "name": "Netanel Elbaz"
+  },
+  "license": "MIT",
+  "keywords": ["bmad", "agent-teams", "orchestration"]
+}

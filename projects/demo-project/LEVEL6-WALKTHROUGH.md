@@ -1,4 +1,4 @@
-# Session-4 live runbook — Harness & Governance
+# Level-6 live runbook — Harness & Governance
 
 Tours the harness layer in **slide order** (deck: `course/session-4/RavTech-Session4-Harness-Governance.html`).
 Companion to `DEMOS.md` (Session 1); same rules: run everything from this folder, reset between runs.

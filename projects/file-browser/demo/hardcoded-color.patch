@@ -1,0 +1,11 @@
+--- a/src/styles/detail.css	2026-09-09 03:25:56
++++ b/src/styles/detail.css	2026-09-09 03:25:57
+@@ -20,7 +20,7 @@
+   overflow-y: auto;
+   overflow-x: hidden;
+   padding: var(--spacing-detail-pane-padding);
+-  background: var(--colors-surface-detail);
++  background: #FFFFFF;
+ }
+ 
+ /* The empty state centers itself and carries its own padding. */

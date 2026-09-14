@@ -1,0 +1,8 @@
+{
+  "name": "a11y-toolkit",
+  "version": "1.0.0",
+  "description": "WAI-ARIA treeview accessibility toolkit for file-browser: audit skill, /a11y command, read-only a11y-reviewer agent, and a hook that reminds about ARIA attributes after every component edit.",
+  "author": { "name": "RavTech Agentic Engineering course" },
+  "license": "MIT",
+  "keywords": ["accessibility", "aria", "treeview"]
+}

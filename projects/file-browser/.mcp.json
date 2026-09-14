@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "design-tokens": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--experimental-strip-types", "mcp_servers/design-tokens.ts"],
+      "env": {
+        "TOKENS_CSS": "${TOKENS_CSS:-./src/styles/tokens.css}"
+      }
+    },
+    "fs-raw": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}

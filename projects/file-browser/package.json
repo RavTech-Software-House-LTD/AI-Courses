@@ -10,7 +10,12 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "lint:strict": "oxlint --deny-warnings",
+    "typecheck": "tsc -b",
+    "test": "node --experimental-strip-types checks/adapter-parity.ts",
+    "check": "npm run typecheck && npm run lint:strict && npm test",
+    "preview": "vite preview",
+    "mcp:tokens": "node --experimental-strip-types mcp_servers/design-tokens.ts"
   },
   "dependencies": {
     "exifreader": "4.44.1",
@@ -18,6 +23,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "@playwright/cli": "^0.1.19",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
@@ -25,6 +31,7 @@
     "@vitejs/plugin-react": "6.1.1",
     "oxlint": "^1.79.0",
     "typescript": "~6.0.2",
-    "vite": "8.2.2"
+    "vite": "8.2.2",
+    "zod": "^3.25.76"
   }
 }
