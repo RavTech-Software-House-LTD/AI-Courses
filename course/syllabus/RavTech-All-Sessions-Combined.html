@@ -1741,7 +1741,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
         <div class="l13-rows lit-l13-scope">
           <div class="l13-row" style="--k:0"><code>~/.claude/settings.json</code><span><b>User</b> <small>— your defaults, every repo</small></span></div>
           <div class="l13-row" style="--k:1"><code>.claude/settings.json</code><span><b>Project</b> <small>— committed: model, effortLevel, permissions, hooks</small></span></div>
-          <div class="l13-row" style="--k:2"><code>.claude/settings.local.json</code><span><b>Local</b> <small>— this machine only, git-ignored</small></span></div>
+          <div class="l13-row" style="--k:2"><code>.claude/settings.local.json</code><span><b>Local</b> <small>— this machine only; never committed</small></span></div>
         </div>
         <p style="font-size:13px;color:var(--text-soft);margin-top:9px">Config sets the <b>harness</b> — it is <b>not</b> context. Edit with <code>/config</code> or by hand.</p>
       </div>
@@ -1856,7 +1856,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 <!-- ═══ 10 · Prompting Best Practices · What changed with Claude 5 ═══ -->
 <section class="slide" data-level="2">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
-  <h2 class="s-title">What changed with Claude 5 — old scaffolding now gets in the way</h2>
+  <h2 class="s-title">Claude 5 — drop the old scaffolding</h2>
   <div class="s-body">
     <p class="lead fragment" style="font-size:15.5px;margin-bottom:12px;max-width:none">Anthropic: <i>"We removed over 80% of Claude Code's system prompt for models like Claude Opus 5 and Claude Fable 5 with no measurable loss on our coding evaluations."</i></p>
     <div class="cmp fragment" style="font-size:14px">
@@ -2262,6 +2262,8 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
       <div class="l13-rows">
         <p class="lead fragment" style="font-size:17px">Dispatch a subagent and it gets its <b style="color:#fff">own isolated context window</b>. It does the heavy reading — only its <b style="color:var(--cyan)">short summary</b> returns to you.</p>
         <div class="card compact fragment"><div class="h">🗂️ The ultimate isolation lever</div><p>A 50-file investigation, a giant log scan, a docs trawl — none of it floods your main window.</p></div>
+        <div class="card compact fragment"><div class="h">▶ How to dispatch</div><p>Ask in plain language — "use a subagent to…" — or name one: <code style="white-space:nowrap">@agent-layer-reviewer</code>.</p></div>
+        <div class="card compact fragment"><div class="h">🎚 Keep it in check</div><p>Cap fan-out with <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> and <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>.</p></div>
       </div>
       <div class="subq fragment" id="subq">
         <div class="sn sub-main" id="subMain">
