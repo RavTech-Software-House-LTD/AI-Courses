@@ -3069,14 +3069,14 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
           </div>
           <div class="l5-cards-sm">
             <div class="card fragment" style="margin-bottom:10px"><div class="h">📦 A packaged capability</div><p>A directory bundling <b>instructions + references + examples</b> for one capability — loaded <b>by trigger</b>, not always-on.</p></div>
-            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">🏷 Frontmatter — all optional</div><p><code>name</code> · <code>description</code> · <code>argument-hint</code> · <code>allowed-tools</code>. The invocation name comes from the <b>directory name</b>.</p></div>
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">🏷 Frontmatter — all optional</div><p><code>name</code> · <code>description</code> · <code>argument-hint</code> · <code>allowed-tools</code> · more on the reference slide. <code>name</code> sets the <code>/</code> command; omit it and the <b>folder name</b> is used.</p></div>
             <div class="card fragment"><div class="h">📝 Body = the skill's system prompt</div><p>Loaded on activation; stays across turns. Lone-file skills beside it: <code>add-detail-handler</code>, <code>generate-fixture</code>, <code>deep-layer-check</code>.</p></div>
           </div>
         </div>
         <p class="take fragment">The <b>frontmatter</b> makes a skill loadable; the <b>body</b> makes it effective.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> A skill is a folder: <code>SKILL.md</code> + helper files read only when needed.<br><b>Say:</b> frontmatter (<code>name</code>, <code>description</code>, <code>argument-hint</code>, <code>allowed-tools</code>) always loaded, all optional · <code>/architecture-audit</code> name comes from the folder · body loads only on use<br><b>Rule:</b> Frontmatter makes a skill loadable; the body makes it effective.<br><b>Demo:</b> ① <code>tree .claude/skills/architecture-audit</code> — SKILL.md + references/ad-checklist.md + examples/sample-report.md ② <code>head -8 .claude/skills/architecture-audit/SKILL.md</code> — note <code>allowed-tools</code> with <code>Bash(npm run *)</code> ③ <code>ls .claude/skills | grep -v bmad-</code> — four hand-written skills<br><b>Reset:</b> none — read-only.</div>
+      <div class="notes-src"><b>Point:</b> A skill is a folder: <code>SKILL.md</code> + helper files read only when needed.<br><b>Say:</b> frontmatter (<code>name</code>, <code>description</code>, <code>argument-hint</code>, <code>allowed-tools</code>) always loaded, all optional · <code>name</code> sets the <code>/</code> command (the folder name is the fallback and also invokes it) · body loads only on use<br><b>Rule:</b> Frontmatter makes a skill loadable; the body makes it effective.<br><b>Demo:</b> ① <code>tree .claude/skills/architecture-audit</code> — SKILL.md + references/ad-checklist.md + examples/sample-report.md ② <code>head -8 .claude/skills/architecture-audit/SKILL.md</code> — note <code>allowed-tools</code> with <code>Bash(npm run *)</code> ③ <code>ls .claude/skills | grep -v bmad-</code> — four hand-written skills<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 7 · Skills — progressive disclosure & token economics (120+121) NEW anim ═══ -->
@@ -3086,7 +3086,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.15fr .85fr;align-items:center;gap:22px">
           <div class="anim-l5-drawers fragment">
-            <div class="dr d1" style="top:14px"><div class="lb">1 · description<small>always in context — every skill, every turn</small></div><div class="bx"><i>~60 tok</i></div></div>
+            <div class="dr d1" style="top:14px"><div class="lb">1 · description<small>always in context — every skill, every turn</small></div><div class="bx"><i>~100 tok</i></div></div>
             <div class="dr d2" style="top:76px"><div class="lb">2 · body<small>only the chosen skill, on invocation</small></div><div class="bx"><i>SKILL.md body</i></div></div>
             <div class="dr d3" style="top:138px"><div class="lb">3 · references<small>read only when a step needs them</small></div><div class="bx"><i>references/ad-checklist.md · examples/sample-report.md</i></div></div>
             <span class="ev e1" style="top:56px">/architecture-audit AD-22</span>
@@ -3095,16 +3095,16 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
           </div>
           <div>
             <div class="grid2" style="gap:12px;margin-bottom:12px">
-              <div class="stat" style="padding:12px 10px;border-color:rgba(43,189,126,.4)"><div class="sub" style="margin-top:0">frontmatter only</div><div class="big" style="font-size:30px;margin-top:4px;background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">~5,000</div><div class="lbl" style="font-size:11.5px;margin-top:4px">100 skills × ~50 tokens (illustrative)</div></div>
-              <div class="stat" style="padding:12px 10px;border-color:rgba(220,75,62,.4)"><div class="sub" style="margin-top:0">if all bodies loaded</div><div class="big" style="font-size:30px;margin-top:4px;background:linear-gradient(120deg,#dc4b3e,#ff9d92);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">200,000</div><div class="lbl" style="font-size:11.5px;margin-top:4px">100 × ~2,000 — impossible to always-load</div></div>
+              <div class="stat" style="padding:12px 10px;border-color:rgba(43,189,126,.4)"><div class="sub" style="margin-top:0">frontmatter only</div><div class="big" style="font-size:30px;margin-top:4px;background:linear-gradient(120deg,#2bbd7e,#7ff0bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">~10,000</div><div class="lbl" style="font-size:11.5px;margin-top:4px">100 skills × ~100 tokens (Anthropic's figure)</div></div>
+              <div class="stat" style="padding:12px 10px;border-color:rgba(220,75,62,.4)"><div class="sub" style="margin-top:0">if all bodies loaded</div><div class="big" style="font-size:30px;margin-top:4px;background:linear-gradient(120deg,#dc4b3e,#ff9d92);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">≤500,000</div><div class="lbl" style="font-size:11.5px;margin-top:4px">100 bodies, each under 5k — can't always-load</div></div>
             </div>
-            <div class="callout fragment" style="font-size:13px;padding:11px 15px">Claude picks by <b>description</b> — no similarity ranking. Description + when-to-use capped at <b>1,536 chars</b>; the listing is budgeted at <b>~1 % of the window</b>; after compaction each used skill is trimmed to 5k tokens. <code>/doctor</code> estimates the listing cost, <code>/skill-doctor</code> shows per-skill cost + usage.</div>
+            <div class="callout fragment" style="font-size:13px;padding:11px 15px">Claude picks by <b>description</b> — no similarity ranking. Description + when-to-use is cut at <b>1,536 chars</b> — key use case first. A loaded body stays in context every turn; after compaction each used skill keeps its first <b>5k tokens</b> (<b>25k</b> shared). <code>/doctor</code> estimates the listing cost, <code>/skill-doctor</code> shows per-skill cost + usage.</div>
           </div>
         </div>
         <p class="take fragment">The description is the whole loading decision — a vague one means a skill that <b>never loads</b>.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> Three loading levels — you pay for a skill's body only when it's used.<br><b>Say:</b> start: names + descriptions (~1% of context) · Claude reads descriptions and picks — no vector similarity · body stays loaded; references load only when a step points to them · 100 × ~50 = ~5,000 tokens OK; 100 × ~2,000 = 200,000 impossible<br><b>Rule:</b> Description + when-to-use capped at 1,536 chars — the description is the whole decision.<br><b>Demo:</b> ① <code>/context</code> — 33 folders, 32 descriptions (<code>generate-fixture</code> hidden) ② <code>/architecture-audit AD-22</code> ③ <code>/context</code> again — body added ④ <code>/doctor</code> — list cost; <code>/skill-doctor</code> — cost + usage per skill; 29 <code>bmad-*</code> folders show the price<br><b>Reset:</b> <code>/clear</code>.</div>
+      <div class="notes-src"><b>Point:</b> Three loading levels — you pay for a skill's body only when it's used.<br><b>Say:</b> start: names + descriptions only (~100 tokens per skill) · Claude reads descriptions and picks — no vector similarity · body stays loaded; references load only when a step points to them · 100 × ~100 = ~10,000 tokens OK; 100 bodies of up to 5k = up to 500,000, impossible<br><b>Rule:</b> Description + when-to-use capped at 1,536 chars — the description is the whole decision.<br><b>Demo:</b> ① <code>/context</code> — 33 folders, 32 descriptions (<code>generate-fixture</code> hidden) ② <code>/architecture-audit AD-22</code> ③ <code>/context</code> again — body added ④ <code>/doctor</code> — list cost; <code>/skill-doctor</code> — cost + usage per skill; 29 <code>bmad-*</code> folders show the price<br><b>Reset:</b> <code>/clear</code>.</div>
     </section>
 
     <!-- ═══ L5 · 8 · Skills — authoring (122+123+124) ═══ -->
@@ -3114,7 +3114,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
       <div class="s-body">
         <p class="lead fragment" style="font-size:16.5px;margin-bottom:12px;max-width:none">Do the task manually <b>once</b>, then: <i>"turn what we just did into a SKILL.md"</i>. Keep the body short — outcome, gotchas, done-when.</p>
         <div class="grid3 l5-cycle l5-cards-sm" style="--n:3;gap:16px">
-          <div class="card top-cyan l5-litc fragment" style="--i:0"><div class="h">🎯 Description = what · when · keywords · the negative</div><p><code>architecture-audit</code> ends with <i>"Not for reviewing a diff or a PR — that is the layer-reviewer agent's job"</i> — the only thing routing between the skill and the agent.</p></div>
+          <div class="card top-cyan l5-litc fragment" style="--i:0"><div class="h">🎯 Description = what · when · keywords · the negative</div><p>Never first or second person (<i>"I can help…"</i>) — it's injected into the system prompt. <code>architecture-audit</code> ends with <i>"Not for reviewing a diff or a PR — that is the layer-reviewer agent's job"</i> — the only thing routing between skill and agent.</p></div>
           <div class="card l5-litc fragment" style="--i:1"><div class="h">🔓 <code>allowed-tools</code></div><p><b>Pre-approves</b> the listed tools for the invoking turn only — clears on your next message. An <code>ask</code> rule in <code>settings.json</code> still outranks it; to restrict, use <code>disallowed-tools</code>.</p></div>
           <div class="card l5-litc fragment" style="--i:2"><div class="h">🙈 <code>disable-model-invocation: true</code></div><p>Manual-only via <code>/name</code>; the description never sits in context — zero idle cost. <code>generate-fixture</code> uses it.</p></div>
         </div>
@@ -3122,7 +3122,97 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
         <p class="take fragment">Don't design skills abstractly — a skill written before the work was done once misses exactly the edge cases that matter.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> A strong description routes the skill; tool grants pre-approve, not restrict.<br><b>Say:</b> description = what + when + real keywords + what it's <b>not</b> for · <code>allowed-tools</code> = pre-approval for that turn only; deny &gt; ask &gt; allow · <code>disable-model-invocation: true</code> removes description; typing it still runs<br><b>Rule:</b> Do it manually once, verify, then package. After a model upgrade: <code>/claude-api prompt-audit</code>, <code>/skill-doctor</code>, <code>/doctor</code> — cut what the model does alone.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — <code>disable-model-invocation: true</code> ② <code>/context</code> — its description isn't there ③ <code>/generate-fixture</code> — writes to <code>/tmp/fb-fixture/</code> ④ <code>claude plugin init demo-skill</code> — scaffold under <code>~/.claude/skills/</code><br><b>Reset:</b> <code>rm -rf /tmp/fb-fixture</code>; delete the created scaffold.</div>
+      <div class="notes-src"><b>Point:</b> A strong description routes the skill; tool grants pre-approve, not restrict.<br><b>Say:</b> description = what + when + real keywords + what it's <b>not</b> for, key use case first, never "I can help you…" · <code>allowed-tools</code> = pre-approval for that turn only; deny &gt; ask &gt; allow · <code>disable-model-invocation: true</code> removes description; typing it still runs<br><b>Rule:</b> Do it manually once, verify, then package. After a model upgrade: <code>/claude-api prompt-audit</code>, <code>/skill-doctor</code>, <code>/doctor</code> — cut what the model does alone.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — <code>disable-model-invocation: true</code> ② <code>/context</code> — its description isn't there ③ <code>/generate-fixture</code> — writes to <code>/tmp/fb-fixture/</code> ④ <code>claude plugin init demo-skill</code> — scaffold under <code>~/.claude/skills/</code><br><b>Reset:</b> <code>rm -rf /tmp/fb-fixture</code>; delete the created scaffold.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — structure (Anthropic skill-authoring best practices: contents list, nested references) ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Structure — small <code>SKILL.md</code>, flat references</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1.1fr .9fr;align-items:center;gap:22px">
+          <div>
+            <div class="doc l5-pre l5-doc-xs fragment" style="margin-bottom:10px">
+              <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">✓ one level deep — Claude reads whole files</span></div>
+              <div class="body">pdf-processing/
+  <span class="h">SKILL.md</span>             <span class="k">← overview + links · &lt; 500 lines</span>
+  FORMS.md              <span class="k">← linked from SKILL.md · on demand</span>
+  reference.md          <span class="k">← &gt; 100 lines? opens with a Contents list</span>
+  scripts/validate.py   <span class="k">← run it · only its output enters context</span></div>
+            </div>
+            <div class="doc l5-pre l5-doc-xs fragment" style="border-color:rgba(220,75,62,.55)">
+              <div class="bar"><span class="dot" style="background:#dc4b3e"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">✕ nested — Claude may only skim</span></div>
+              <div class="body">SKILL.md <span class="k">→</span> advanced.md <span class="k">→</span> details.md   <span class="k">← head -100, then moves on</span></div>
+            </div>
+          </div>
+          <div class="l5-cards-sm">
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">📏 Short and dense</div><p>Body under <b>500 lines</b>. Claude is already smart — ask of every paragraph <i>"does it justify its token cost?"</i> Give one default, not five options.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h">🔗 Link every file from <code>SKILL.md</code></div><p>A file reached through another file may be <b>only partly read</b>. Keep references one level deep.</p></div>
+            <div class="card fragment"><div class="h">📑 Contents first, split by domain</div><p>Reference over <b>100 lines</b> opens with a table of contents, so a partial read still sees the scope. <code>reference/sales.md</code> beats one giant file.</p></div>
+          </div>
+        </div>
+        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><b>Scripts:</b> write <i>"run <code>validate.py</code>"</i> (only its output costs tokens) or <i>"see <code>validate.py</code>"</i> (read as reference) — never leave it ambiguous. Forward slashes in every path; descriptive file names (<code>form_validation_rules.md</code>, not <code>doc2.md</code>).</div>
+        <p class="take fragment">Claude navigates a skill like a filesystem — lay it out like one.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> Keep <code>SKILL.md</code> a short table of contents; everything else is one hop away.<br><b>Say:</b> context window is a shared resource — every loaded line competes with the conversation · under 500 lines, split when you approach it · every reference linked <b>directly</b> from <code>SKILL.md</code>; nested links get previewed with <code>head -100</code> and read incompletely · reference files over 100 lines start with a Contents list · split by domain so only the relevant file loads · scripts: say "run" or "see".<br><b>Rule:</b> One level deep, under 500 lines, contents first. Descriptive file names, forward slashes, one default instead of a menu of options.<br><b>Demo:</b> ① <code>wc -l .claude/skills/*/SKILL.md | sort -n | tail -3</code> — largest is <code>bmad-correct-course</code> at 308, all under 500 ② <code>tree .claude/skills/architecture-audit</code> — both helper files are linked straight from <code>SKILL.md</code> (lines 25 and 30), none nested ③ <code>wc -l .claude/skills/architecture-audit/references/ad-checklist.md</code> — 22 lines, so no Contents list needed yet<br><b>Reset:</b> none — read-only.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — instruction design (degrees of freedom, checklists, feedback loops, dependencies) ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Instructions — match freedom to fragility</h2>
+      <div class="s-body">
+        <div class="grid3 l5-cards-sm" style="gap:14px">
+          <div class="card top-cyan fragment"><div class="h">🌾 High freedom — text</div><p>Many valid routes, context decides. <i>Code review: check structure, edge cases, readability, conventions.</i></p></div>
+          <div class="card top-cyan fragment"><div class="h">🛤 Medium — template / script with parameters</div><p>A preferred pattern, some variation allowed. <i>"Use this template and adapt it."</i></p></div>
+          <div class="card left-red fragment"><div class="h">🌉 Low — exact command</div><p>Fragile, order matters. <i><code>python scripts/migrate.py --verify --backup</code> — don't change it or add flags.</i></p></div>
+        </div>
+        <div class="grid3 l5-cards-sm" style="gap:14px;margin-top:14px">
+          <div class="card fragment"><div class="h">☑ Checklist to copy</div><p>For multi-step work, give Claude a <code>- [ ] Step 1…</code> list to paste into its reply and tick off — it stops skipping validation.</p></div>
+          <div class="card fragment"><div class="h">🔁 Validate → fix → repeat</div><p>Run the checker, fix, run again; proceed only when it passes. Batch or destructive work: <b>plan → validate the plan → execute</b>. Make errors specific.</p></div>
+          <div class="card fragment"><div class="h">📦 Dependencies &amp; scripts</div><p>List packages (<code>pip install pypdf</code>); scripts handle their own errors; no magic numbers. MCP tools by full name: <code>BigQuery:bigquery_schema</code>.</p></div>
+        </div>
+        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><b>Where it runs matters:</b> Claude Code has full network — install packages locally, not globally. The API sandbox has <b>no network and no installs</b>; claude.ai depends on the user/admin settings.</div>
+        <p class="take fragment">Narrow bridge → exact steps. Open field → a direction and trust.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> Specificity is a dial — set it by how badly a wrong move hurts.<br><b>Say:</b> narrow bridge with cliffs = low freedom, exact command (migrations) · open field = high freedom, heuristics (code review) · in between = template with parameters · checklist: Claude copies it into its answer and ticks steps — keeps it from skipping validation · feedback loop: validator → fix → rerun; for batch or destructive changes write a plan file, validate it, then execute · dependencies: don't assume a package is installed; scripts should solve errors, not punt to Claude; document every constant (no "voodoo" numbers) · MCP tool names fully qualified, <code>Server:tool</code>, or Claude may not find them.<br><b>Rule:</b> Match freedom to fragility. Anything that must be right gets a script and a validation loop.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — exact folder and file names where it must be right (low freedom), an open "short Python snippet" for the images (high freedom) ② <code>sed -n 20,35p .claude/skills/architecture-audit/SKILL.md</code> — numbered steps that read a checklist file, then a fixed report shape<br><b>Reset:</b> none — read-only.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — evals, every model, pre-flight checklist ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Test it — evals first, every model</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
+          <div class="l5-cards-sm">
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">1 · Evals before docs</div><p>Run Claude <b>without</b> the skill and note where it fails → write <b>3 scenarios</b> → measure the baseline → write the <i>minimum</i> that closes the gaps → iterate. There is no built-in runner; keep the cases as JSON.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h">2 · Every model you'll use</div><p><b>Haiku</b> — enough guidance? <b>Sonnet</b> — clear and efficient? <b>Opus</b> — does it avoid over-explaining? Instructions that work on all three win.</p></div>
+            <div class="card fragment"><div class="h">3 · Claude A writes, Claude B uses</div><p>Build with one session, test in a <b>fresh</b> one on real tasks. Watch the read order, links it ignores, files it re-reads — fix the structure, not the symptom.</p></div>
+          </div>
+          <div class="doc l5-pre l5-doc-xs fragment">
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">pre-flight checklist</span></div>
+            <div class="body"><span class="h">Description</span>
+☐ what it does <span class="o">and</span> when to use it, with key terms
+☐ third person · key use case first · ≤ 1,536 chars
+<span class="h">Name</span> <span class="k">(portable spec: ≤ 64 chars, a–z 0–9 -)</span>
+☐ specific, consistent — <span class="a">processing-pdfs</span>, not <span class="o">helper</span>
+<span class="h">Body</span>
+☐ under 500 lines · references one level deep
+☐ one term per concept · concrete examples, not abstract
+☐ nothing time-sensitive — park old behaviour under "old patterns"
+<span class="h">Code</span>
+☐ errors handled · constants justified · packages listed
+☐ validation step on anything critical
+<span class="h">Testing</span>
+☐ ≥ 3 evals · Haiku, Sonnet, Opus · real tasks · team feedback</div>
+          </div>
+        </div>
+        <p class="take fragment">A skill is software: baseline it, test every model, re-audit after upgrades.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> Write the tests first — otherwise you document problems Claude never had.<br><b>Say:</b> evaluation-driven: gaps first, then three scenarios, baseline, minimal instructions, iterate · Anthropic ships no runner — you build the harness · models differ: what's enough for Opus can be too thin for Haiku, and what Haiku needs can be noise for Opus · Claude A / Claude B: A drafts and refines the skill, B (fresh session) runs it; bring B's misses back to A · the limits on the checklist (name ≤ 64 chars lowercase/digits/hyphens, description ≤ 1,024) are the portable Agent Skills spec; Claude Code itself lists up to 1,536 chars of description + <code>when_to_use</code>.<br><b>Rule:</b> Evals before docs; every model; one fresh-session test before you ship.<br><b>Demo:</b> ① in a fresh session: "Use the architecture-audit skill on AD-22" — note which files Claude reads and in what order ② <code>/context</code> — body now loaded ③ rerun with <code>/model haiku</code> and compare the report against <code>examples/sample-report.md</code><br><b>Reset:</b> <code>/clear</code>; <code>/model</code> back to the default.</div>
     </section>
 
     <!-- ═══ L5 · 9 · Slash Commands — custom commands with arguments (126+127) ═══ -->
@@ -3355,7 +3445,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
             <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.claude/skills/code-review/SKILL.md</span></div>
             <div class="bd" style="font-size:11px;line-height:1.42;padding:10px 15px">
               <div>---</div>
-              <div><span class="kw">name</span>: code-review <span class="cm"># display only — dir wins</span></div>
+              <div><span class="kw">name</span>: code-review <span class="cm"># sets the /command · default: dir</span></div>
               <div><span class="kw">description</span>: <span class="st">Reviews code quality</span></div>
               <div><span class="kw">when_to_use</span>: <span class="st">When reviewing changed code.</span></div>
               <div><span class="kw">argument-hint</span>: <span class="st">"[path]"</span></div>
@@ -3383,7 +3473,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <p class="callout fragment" style="border-color:var(--accent);margin-top:10px;padding-top:7px;padding-bottom:7px"><span style="font-size:14.5px;color:var(--navy);font-weight:600">⚠️ Not a typo: agent keys are <b>camelCase</b>, skill keys are <b>kebab-case</b> — except <code>when_to_use</code>. A misspelled key is ignored silently.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Agent vs Skill</span></div>
-      <div class="notes-src"><b>Point:</b> Reference slide — show how big the surface is, point at 4–5 fields that matter.<br><b>Say:</b> Agent: only <code>name</code> + <code>description</code> required; skill name comes from the <b>folder name</b> · <code>isolation: worktree</code> (parallel agents) · <code>maxTurns</code> + <code>effort</code> (budget) · <code>skills</code> preloads full content · <code>context: fork</code> + <code>agent:</code>.<br><b>Rule:</b> Agents camelCase, skills kebab-case, <code>when_to_use</code> uses underscores; wrong keys are silently ignored. <code>manual</code> = <code>default</code> (v2.1.200); <code>shell</code> is only <code>bash</code>/<code>powershell</code>; <code>experimental.cacheTtl</code> is experimental.<br><b>Demo:</b> ① <code>head -12 .claude/agents/layer-reviewer.md</code> — camelCase keys: tools · model · effort · maxTurns · color ② <code>head -12 .claude/skills/deep-layer-check/SKILL.md</code> — kebab-case keys: context: fork · agent · paths · user-invocable<br><b>Reset:</b> none — read-only.</div>
+      <div class="notes-src"><b>Point:</b> Reference slide — show how big the surface is, point at 4–5 fields that matter.<br><b>Say:</b> Agent: only <code>name</code> + <code>description</code> required; skill <code>name</code> sets the <code>/</code> command (default: the <b>folder name</b>) · <code>isolation: worktree</code> (parallel agents) · <code>maxTurns</code> + <code>effort</code> (budget) · <code>skills</code> preloads full content · <code>context: fork</code> + <code>agent:</code>.<br><b>Rule:</b> Agents camelCase, skills kebab-case, <code>when_to_use</code> uses underscores; wrong keys are silently ignored. <code>manual</code> = <code>default</code> (v2.1.200); <code>shell</code> is only <code>bash</code>/<code>powershell</code>; <code>experimental.cacheTtl</code> is experimental.<br><b>Demo:</b> ① <code>head -12 .claude/agents/layer-reviewer.md</code> — camelCase keys: tools · model · effort · maxTurns · color ② <code>head -12 .claude/skills/deep-layer-check/SKILL.md</code> — kebab-case keys: context: fork · agent · paths · user-invocable<br><b>Reset:</b> none — read-only.</div>
     </section>
 
 
@@ -3423,14 +3513,14 @@ You are the architecture reviewer for **file-browser** … Check only these five
           <div>
             <div class="tag fragment" style="background:rgba(0,200,255,.14);color:#0a7ea4;margin-bottom:8px">Key takeaways</div>
             <div class="nrow fragment"><span class="num">1</span><div class="nt"><b>MCP</b> is the universal protocol<span class="sub">one client, many servers — ration them: every tool name sits in context all session</span></div></div>
-            <div class="nrow fragment"><span class="num">2</span><div class="nt"><b>Skills</b> load by description<span class="sub">progressive disclosure — invest in the description; audit after every model upgrade</span></div></div>
+            <div class="nrow fragment"><span class="num">2</span><div class="nt"><b>Skills</b> load by description<span class="sub">progressive disclosure — invest in the description; keep <code>SKILL.md</code> lean, test on every model, audit after each upgrade</span></div></div>
             <div class="nrow fragment"><span class="num">3</span><div class="nt"><b>Commands</b> trigger, <b>plugins</b> bundle<span class="sub">a markdown file with <code>$0</code>-based args; a folder with one manifest, versioned</span></div></div>
             <div class="nrow fragment"><span class="num">4</span><div class="nt"><b>Agent = who, skill = how</b>; take the lightest rung<span class="sub">rule → command → skill → plugin → MCP</span></div></div>
           </div>
           <div>
             <div class="tag fragment" style="background:rgba(255,122,0,.14);color:#b85410;margin-bottom:8px">Homework — before Level 6 · ~4–5 hrs</div>
             <div class="nrow fragment"><span class="num">1</span><div class="nt">Configure GitHub MCP + 2 others for your stack<span class="sub">Slack / DB / Sentry / Playwright</span></div></div>
-            <div class="nrow fragment"><span class="num">2</span><div class="nt">Build one custom skill and one weekly slash command<span class="sub">do the task manually once, then package it</span></div></div>
+            <div class="nrow fragment"><span class="num">2</span><div class="nt">Build one custom skill and one weekly slash command<span class="sub">do the task manually once, package it, then test it with 3 evals on 2 models</span></div></div>
             <div class="nrow fragment"><span class="num">3</span><div class="nt">Install codebase-memory-mcp + code-review-graph on a real repo<span class="sub">use them on your next PR review</span></div></div>
             <div class="nrow fragment"><span class="num">4</span><div class="nt">Document your rule / skill / plugin / MCP choices in <code>CLAUDE.md</code><span class="sub">bring to Level 6: 3 MCPs · 1 skill · 1 command · a graph-based review</span></div></div>
           </div>
@@ -3438,7 +3528,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <p class="take fragment">The heaviest tool is the least often the right one — most daily needs are solved by a rule, a command or a skill.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Wrap-up</span></div>
-      <div class="notes-src"><b>Point:</b> Four takeaways from Level 5.<br><b>Say:</b> <b>MCP</b> — one client, many servers; ration them · <b>Skills</b> load by description; revisit after model upgrades · <b>Commands</b> = markdown trigger (<code>$0</code>), <b>plugins</b> bundle it all · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP.<br><b>Rule:</b> The heaviest tool (MCP) is least often the right choice.<br>Homework (~4–5 h): GitHub MCP + 2 more; one skill + weekly slash command; codebase-memory-mcp + code-review-graph on a real repo; document choices in CLAUDE.md. Bring to Level 6: 3 MCPs, skill, command, graph-based review.</div>
+      <div class="notes-src"><b>Point:</b> Four takeaways from Level 5.<br><b>Say:</b> <b>MCP</b> — one client, many servers; ration them · <b>Skills</b> load by description; lean body, evals on every model, revisit after upgrades · <b>Commands</b> = markdown trigger (<code>$0</code>), <b>plugins</b> bundle it all · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP.<br><b>Rule:</b> The heaviest tool (MCP) is least often the right choice.<br>Homework (~4–5 h): GitHub MCP + 2 more; one skill + weekly slash command; codebase-memory-mcp + code-review-graph on a real repo; document choices in CLAUDE.md. Bring to Level 6: 3 MCPs, skill, command, graph-based review.</div>
     </section>
 
     <!-- ══════════════════ LEVEL 6 ══════════════════ -->
