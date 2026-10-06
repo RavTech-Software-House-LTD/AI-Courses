@@ -3158,61 +3158,132 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
       <div class="notes-src"><b>Point:</b> Keep <code>SKILL.md</code> a short table of contents; everything else is one hop away.<br><b>Say:</b> context window is a shared resource — every loaded line competes with the conversation · under 500 lines, split when you approach it · every reference linked <b>directly</b> from <code>SKILL.md</code>; nested links get previewed with <code>head -100</code> and read incompletely · reference files over 100 lines start with a Contents list · split by domain so only the relevant file loads · scripts: say "run" or "see".<br><b>Rule:</b> One level deep, under 500 lines, contents first. Descriptive file names, forward slashes, one default instead of a menu of options.<br><b>Demo:</b> ① <code>wc -l .claude/skills/*/SKILL.md | sort -n | tail -3</code> — largest is <code>bmad-correct-course</code> at 308, all under 500 ② <code>tree .claude/skills/architecture-audit</code> — both helper files are linked straight from <code>SKILL.md</code> (lines 25 and 30), none nested ③ <code>wc -l .claude/skills/architecture-audit/references/ad-checklist.md</code> — 22 lines, so no Contents list needed yet<br><b>Reset:</b> none — read-only.</div>
     </section>
 
-    <!-- ═══ L5 · Skills — instruction design (degrees of freedom, checklists, feedback loops, dependencies) ═══ -->
+    <!-- ═══ L5 · Skills — degrees of freedom (one skill, several levels) ═══ -->
     <section class="slide" data-level="5">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title">Instructions — match freedom to fragility</h2>
       <div class="s-body">
         <div class="grid3 l5-cards-sm" style="gap:14px">
-          <div class="card top-cyan fragment"><div class="h">🌾 High freedom — text</div><p>Many valid routes, context decides. <i>Code review: check structure, edge cases, readability, conventions.</i></p></div>
-          <div class="card top-cyan fragment"><div class="h">🛤 Medium — template / script with parameters</div><p>A preferred pattern, some variation allowed. <i>"Use this template and adapt it."</i></p></div>
-          <div class="card left-red fragment"><div class="h">🌉 Low — exact command</div><p>Fragile, order matters. <i><code>python scripts/migrate.py --verify --backup</code> — don't change it or add flags.</i></p></div>
+          <div class="card top-cyan fragment"><div class="h">🌾 High freedom — plain text</div><p>Many valid routes, context decides. <i>Code review: check structure, edge cases, readability, conventions.</i></p></div>
+          <div class="card top-cyan fragment"><div class="h">🛤 Medium — template with settings</div><p>A preferred shape, some variation fine. <i>Weekly client report: chart yes/no, markdown or HTML.</i></p></div>
+          <div class="card left-red fragment"><div class="h">🌉 Low — an exact command</div><p>Fragile, order matters. <i><code>python scripts/migrate.py --verify --backup</code> — don't change it or add flags.</i></p></div>
         </div>
-        <div class="grid3 l5-cards-sm" style="gap:14px;margin-top:14px">
-          <div class="card fragment"><div class="h">☑ Checklist to copy</div><p>For multi-step work, give Claude a <code>- [ ] Step 1…</code> list to paste into its reply and tick off — it stops skipping validation.</p></div>
-          <div class="card fragment"><div class="h">🔁 Validate → fix → repeat</div><p>Run the checker, fix, run again; proceed only when it passes. Batch or destructive work: <b>plan → validate the plan → execute</b>. Make errors specific.</p></div>
-          <div class="card fragment"><div class="h">📦 Dependencies &amp; scripts</div><p>List packages (<code>pip install pypdf</code>); scripts handle their own errors; no magic numbers. MCP tools by full name: <code>BigQuery:bigquery_schema</code>.</p></div>
+        <div class="cols" style="grid-template-columns:1.2fr .8fr;align-items:center;gap:20px;margin-top:14px">
+          <div class="doc l5-pre l5-doc-xs fragment">
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">one invoicing skill, three levels</span></div>
+            <div class="body"><span class="h">1 · Draft the cover note</span>        <span class="a">high</span>    <span class="k">← the wording is Claude's call</span>
+<span class="h">2 · Fill the invoice template</span>   <span class="o">medium</span>  <span class="k">← fixed shape, some variation</span>
+<span class="h">3 · Run create_invoice.py</span>       <span class="o">low</span>     <span class="k">← money: exact command, no new flags</span></div>
+          </div>
+          <div class="l5-cards-sm"><div class="card top-orange fragment"><div class="h">❓ Ask it for every step</div><p><b>"What happens if Claude does this differently?"</b> Not much → loosen it. Something consequential → lock it down, usually with a <b>script</b> — it runs the same way on every model.</p></div></div>
         </div>
-        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><b>Where it runs matters:</b> Claude Code has full network — install packages locally, not globally. The API sandbox has <b>no network and no installs</b>; claude.ai depends on the user/admin settings.</div>
-        <p class="take fragment">Narrow bridge → exact steps. Open field → a direction and trust.</p>
+        <p class="take fragment">Narrow bridge → exact steps. Open field → a direction and trust. One skill can have both.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> Specificity is a dial — set it by how badly a wrong move hurts.<br><b>Say:</b> narrow bridge with cliffs = low freedom, exact command (migrations) · open field = high freedom, heuristics (code review) · in between = template with parameters · checklist: Claude copies it into its answer and ticks steps — keeps it from skipping validation · feedback loop: validator → fix → rerun; for batch or destructive changes write a plan file, validate it, then execute · dependencies: don't assume a package is installed; scripts should solve errors, not punt to Claude; document every constant (no "voodoo" numbers) · MCP tool names fully qualified, <code>Server:tool</code>, or Claude may not find them.<br><b>Rule:</b> Match freedom to fragility. Anything that must be right gets a script and a validation loop.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — exact folder and file names where it must be right (low freedom), an open "short Python snippet" for the images (high freedom) ② <code>sed -n 20,35p .claude/skills/architecture-audit/SKILL.md</code> — numbered steps that read a checklist file, then a fixed report shape<br><b>Reset:</b> none — read-only.</div>
+      <div class="notes-src"><b>Point:</b> Specificity is a dial — set it per step, by how badly a wrong move hurts.<br><b>Say:</b> narrow bridge with cliffs = low freedom, exact command (migrations, invoices, deleting things) · open field = high freedom, plain goal (code review, drafting a post) · in between = template with settings (weekly report) · one skill mixes levels — the invoice skill drafts freely, then runs a locked script · the question per step: what if Claude does this differently? · low freedom usually means a script, not more prose — scripts run the same on every model.<br><b>Rule:</b> Match freedom to fragility, step by step. Anything that must be right gets a script.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — exact folder and file names where it must be right (low), an open "short Python snippet" for the images (high) ② <code>sed -n 5,9p .claude/skills/bmad-architecture/scripts/lint_spine.py</code> — the docstring says why a script: LLMs miscount IDs, a grep does not<br><b>Reset:</b> none — read-only.</div>
     </section>
 
-    <!-- ═══ L5 · Skills — evals, every model, pre-flight checklist ═══ -->
+    <!-- ═══ L5 · Skills — checklists, feedback loops, self-improvement ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Checklists &amp; loops — the skill checks itself</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1fr 1fr;align-items:center;gap:22px">
+          <div class="doc l5-pre l5-doc-xs fragment">
+            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">SKILL.md · research workflow</span></div>
+            <div class="body"><span class="k">Copy this checklist into your reply and tick it off:</span>
+
+- [ ] 1  Read all source documents
+- [ ] 2  Identify key themes
+- [ ] 3  Cross-reference claims
+- [ ] 4  Write the structured summary
+- [ ] 5  <span class="h">Verify citations</span>
+         <span class="o">↳ any incomplete? go back to step 3</span>
+         <span class="k">← stops a failed step being ticked off</span></div>
+          </div>
+          <div class="l5-cards-sm">
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">☑ Checklist — only where order matters</div><p>Check the data <i>before</i> building the report on it. Order doesn't matter? Leave the list out. One goal per line, not a script.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h">🔁 Validate → fix → repeat</div><p>Run the check, fix, run again; finish only when it passes. The checker can be a script — or just a document, like a style guide or brand voice.</p></div>
+            <div class="card top-orange fragment"><div class="h">🌱 The loop teaches the skill</div><p>A draft failed for a reason the document lacks? Claude proposes a new rule at the end of the run. You approve it — the next run is checked against it.</p></div>
+          </div>
+        </div>
+        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><b>Batch or destructive work:</b> plan → validate the plan → execute. Make errors specific — <i>"Field 'x' not found. Available: a, b, c"</i> — so Claude can fix them itself.</div>
+        <p class="take fragment">A checklist keeps the order. A loop keeps the quality.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> Give multi-step skills a checklist and a way back — so the skill verifies its own work.<br><b>Say:</b> Claude copies the checklist into its answer and ticks steps off — it stops skipping validation · use it only when order matters; a goal per line, not a script · the "go back to step 3" line is what stops a failed step being ticked · validate → fix → repeat; the validator can be a document (style guide, brand voice) · self-improving: when a draft fails for a reason the document doesn't cover, ask Claude for a new rule at the end of the run, approve it, next run checks against it · batch or destructive work: write a plan file, validate it, then execute.<br><b>Rule:</b> Checklist for order, loop for quality, and always a line that says where to go back to.<br><b>Demo:</b> ① <code>sed -n 25,33p .claude/skills/architecture-audit/SKILL.md</code> — three ordered steps: read the checklist, run the checks plus <code>npm test</code> and <code>npm run lint:strict</code> with PASS/FAIL, write the report in a fixed shape ② in session: <code>/architecture-audit AD-22</code> — watch the PASS/FAIL table come out in the shape of <code>examples/sample-report.md</code><br><b>Reset:</b> <code>/clear</code>.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — portability (dependencies) ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Portable — works on a teammate's machine, day one</h2>
+      <div class="s-body">
+        <div class="cols" style="grid-template-columns:1.1fr .9fr;align-items:center;gap:22px">
+          <div>
+            <div class="doc l5-pre l5-doc-xs fragment" style="margin-bottom:10px;border-color:rgba(220,75,62,.55)">
+              <div class="bar"><span class="dot" style="background:#dc4b3e"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">✕ works on your laptop only</span></div>
+              <div class="body">Use the PDF library to process the file.   <span class="k">← installed 6 months ago, forgotten</span></div>
+            </div>
+            <div class="doc l5-pre l5-doc-xs fragment">
+              <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">✓ the install sits beside the script</span></div>
+              <div class="body">Install the required package, then run the script:
+  <span class="a">pip install pypdf</span>
+  <span class="a">python scripts/analyze_form.py input.pdf</span>   <span class="k">← run it, don't read it</span></div>
+            </div>
+          </div>
+          <div class="l5-cards-sm">
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">📦 One install line per script</div><p>Already installed? It's skipped — so it's free. A shared or sold skill then works on day one, with no setup help.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h">🌐 Where it runs</div><p>Claude Code: full network — install locally, not globally. API sandbox: <b>no network, no installs</b>. claude.ai: depends on user/admin settings.</p></div>
+            <div class="card fragment"><div class="h">🔧 Scripts that solve, not defer</div><p>Handle errors, justify every constant, name MCP tools in full: <code>BigQuery:bigquery_schema</code>.</p></div>
+          </div>
+        </div>
+        <p class="take fragment">If it only works on your laptop, it isn't finished.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> A skill that depends on something you installed once will break on someone else's machine.<br><b>Say:</b> never assume a tool is installed — say "install the package", with its name, beside the script that needs it · if it's already there the step is skipped · Claude Code has full network, install locally not globally · the API sandbox has no network and no package installs · claude.ai follows the user/admin settings · scripts should solve errors rather than leave them to Claude, and every constant needs a reason · MCP tools by full name, <code>Server:tool</code>, or Claude may not find them.<br><b>Rule:</b> Spell out dependencies where they're used — the test is a fresh machine.<br><b>Demo:</b> ① <code>head -5 .claude/skills/bmad-architecture/scripts/lint_spine.py</code> — the script declares its own Python requirement in its header ② <code>grep -n "uv run" .claude/skills/bmad-architecture/SKILL.md | head -3</code> — SKILL.md calls its scripts through <code>uv run</code>, so the environment travels with the skill<br><b>Reset:</b> none — read-only.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — evals, every model ═══ -->
     <section class="slide" data-level="5">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title">Test it — evals first, every model</h2>
       <div class="s-body">
-        <div class="cols" style="grid-template-columns:1fr 1fr;align-items:start;gap:22px">
-          <div class="l5-cards-sm">
-            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">1 · Evals before docs</div><p>Run Claude <b>without</b> the skill and note where it fails → write <b>3 scenarios</b> → measure the baseline → write the <i>minimum</i> that closes the gaps → iterate. There is no built-in runner; keep the cases as JSON.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h">2 · Every model you'll use</div><p><b>Haiku</b> — enough guidance? <b>Sonnet</b> — clear and efficient? <b>Opus</b> — does it avoid over-explaining? Instructions that work on all three win.</p></div>
-            <div class="card fragment"><div class="h">3 · Claude A writes, Claude B uses</div><p>Build with one session, test in a <b>fresh</b> one on real tasks. Watch the read order, links it ignores, files it re-reads — fix the structure, not the symptom.</p></div>
-          </div>
-          <div class="doc l5-pre l5-doc-xs fragment">
-            <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">pre-flight checklist</span></div>
-            <div class="body"><span class="h">Description</span>
-☐ what it does <span class="o">and</span> when to use it, with key terms
-☐ third person · key use case first · ≤ 1,536 chars
-<span class="h">Name</span> <span class="k">(portable spec: ≤ 64 chars, a–z 0–9 -)</span>
-☐ specific, consistent — <span class="a">processing-pdfs</span>, not <span class="o">helper</span>
-<span class="h">Body</span>
-☐ under 500 lines · references one level deep
-☐ one term per concept · concrete examples, not abstract
-☐ nothing time-sensitive — park old behaviour under "old patterns"
-<span class="h">Code</span>
-☐ errors handled · constants justified · packages listed
-☐ validation step on anything critical
-<span class="h">Testing</span>
-☐ ≥ 3 evals · Haiku, Sonnet, Opus · real tasks · team feedback</div>
-          </div>
+        <div class="callout fragment" style="font-size:14px;padding:11px 18px;margin-bottom:12px"><b>Models changed.</b> Older models skipped steps, so we wrote numbered lists and CAPS. Newer reasoning models find that <b>too prescriptive</b> — it can make the output worse. Drop whatever they do better without.</div>
+        <div class="grid3 l5-cards-sm" style="gap:14px">
+          <div class="card top-cyan fragment"><div class="h">Haiku — enough guidance?</div><p>Misses a step → make that step clearer, or turn it into a <b>script</b> (it runs the same on every model).</p></div>
+          <div class="card top-cyan fragment"><div class="h">Sonnet — clear and efficient?</div><p>Wobbly or wordy → tighten the wording until it's both.</p></div>
+          <div class="card top-cyan fragment"><div class="h">Opus — does it avoid over-explaining?</div><p>Worse <b>with</b> the skill than without → cut instructions until the skill wins.</p></div>
         </div>
-        <p class="take fragment">A skill is software: baseline it, test every model, re-audit after upgrades.</p>
+        <div class="grid2 l5-cards-sm" style="gap:14px;margin-top:14px">
+          <div class="card fragment"><div class="h">1 · Evals before docs</div><p>Run Claude <b>without</b> the skill and note where it fails → write <b>3 scenarios</b> → baseline → write the <i>minimum</i> that closes the gaps → iterate. No built-in runner; keep the cases as JSON.</p></div>
+          <div class="card fragment"><div class="h">2 · Claude A writes, Claude B uses</div><p>Build in one session, test in a <b>fresh</b> one on real tasks. Watch the read order, ignored links, re-read files — fix the structure, not the symptom.</p></div>
+        </div>
+        <p class="take fragment">Run your most-used skill on the same task, on every model you'll use — and compare.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> Write the tests first — otherwise you document problems Claude never had.<br><b>Say:</b> evaluation-driven: gaps first, then three scenarios, baseline, minimal instructions, iterate · Anthropic ships no runner — you build the harness · models differ: what's enough for Opus can be too thin for Haiku, and what Haiku needs can be noise for Opus · Claude A / Claude B: A drafts and refines the skill, B (fresh session) runs it; bring B's misses back to A · the limits on the checklist (name ≤ 64 chars lowercase/digits/hyphens, description ≤ 1,024) are the portable Agent Skills spec; Claude Code itself lists up to 1,536 chars of description + <code>when_to_use</code>.<br><b>Rule:</b> Evals before docs; every model; one fresh-session test before you ship.<br><b>Demo:</b> ① in a fresh session: "Use the architecture-audit skill on AD-22" — note which files Claude reads and in what order ② <code>/context</code> — body now loaded ③ rerun with <code>/model haiku</code> and compare the report against <code>examples/sample-report.md</code><br><b>Reset:</b> <code>/clear</code>; <code>/model</code> back to the default.</div>
+      <div class="notes-src"><b>Point:</b> A skill's result depends on the model under it — test on every model you plan to use.<br><b>Say:</b> six to eight months ago older models skipped steps, so we used numbered lists and capital letters; newer high-end reasoning models find skills written for older models too prescriptive and can do worse — remove instructions when the model does better without them · smaller models haven't moved as far, so one skill must sit where all three work · Haiku: enough guidance? a missed step needs to be clearer or a script · Sonnet: clear and efficient? · Opus: avoids over-explaining? if it does worse with the skill than without, cut instructions until it wins · evals first: gaps without the skill, three scenarios, baseline, minimal instructions, iterate — Anthropic ships no runner · Claude A drafts and refines, Claude B (fresh session) runs it; bring B's misses back to A.<br><b>Rule:</b> Evals before docs; same task on every model; cut what a model does better without.<br><b>Demo:</b> ① in a fresh session: "Use the architecture-audit skill on AD-22" — note which files Claude reads and in what order ② <code>/model haiku</code>, rerun, compare the report with <code>examples/sample-report.md</code> ③ <code>/model</code> back to the default — the gap you see is what to clarify or script<br><b>Reset:</b> <code>/clear</code>; <code>/model</code> back to the default.</div>
+    </section>
+
+    <!-- ═══ L5 · Skills — pre-flight checklist ═══ -->
+    <section class="slide" data-level="5">
+      <div class="s-head"><span class="s-kicker">Skills</span></div>
+      <h2 class="s-title">Pre-flight checklist — before you share a skill</h2>
+      <div class="s-body">
+        <div class="grid3 l5-cards-sm" style="gap:14px">
+          <div class="card top-cyan fragment"><div class="h">Description</div><p>☐ what it does <b>and</b> when to use it, with key terms<br>☐ third person, key use case first (≤ 1,536 chars)</p></div>
+          <div class="card top-cyan fragment"><div class="h">Name</div><p>☐ specific and consistent — <code>processing-pdfs</code>, not <code>helper</code><br>☐ portable spec: ≤ 64 chars, a–z 0–9 and hyphens</p></div>
+          <div class="card top-cyan fragment"><div class="h">Body &amp; files</div><p>☐ under 500 lines · references one level deep<br>☐ contents list on files over 100 lines<br>☐ nothing time-sensitive</p></div>
+        </div>
+        <div class="grid3 l5-cards-sm" style="gap:14px;margin-top:14px">
+          <div class="card fragment"><div class="h">Instructions</div><p>☐ freedom matched to each step's fragility<br>☐ checklist only where order matters, with a go-back line<br>☐ validate → fix → repeat on what must be right</p></div>
+          <div class="card fragment"><div class="h">Code &amp; portability</div><p>☐ scripts handle their own errors<br>☐ an install line beside each script<br>☐ MCP tools by full name</p></div>
+          <div class="card fragment"><div class="h">Testing</div><p>☐ at least 3 evals · every model you'll use<br>☐ a fresh-session run on real tasks<br>☐ cut what the model does better without</p></div>
+        </div>
+        <p class="take fragment">Most of these fixes are about layout and checks — not about better wording.</p>
+      </div>
+      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
+      <div class="notes-src"><b>Point:</b> One page to audit any skill — yours or one you're about to install.<br><b>Say:</b> walk the six boxes · most fixes are layout and checks, not wording — contents list, flat references, checklists, loops, install lines · the limits in the Name box (≤ 64 chars, lowercase, digits, hyphens; description ≤ 1,024) are the portable Agent Skills spec; Claude Code itself lists up to 1,536 chars of description + <code>when_to_use</code>.<br><b>Rule:</b> Run this list on every skill before you share it, and again after every model upgrade.<br><b>Demo:</b> ① <code>head -6 .claude/skills/architecture-audit/SKILL.md</code> — tick the Description box: what, when, keywords, and the "not for" line ② <code>wc -l .claude/skills/*/SKILL.md | sort -n | tail -3</code> — Body box: the largest is under 500<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 9 · Slash Commands — custom commands with arguments (126+127) ═══ -->
