@@ -1,0 +1,6 @@
+{
+  "name": "fb-draw",
+  "version": "0.1.0",
+  "description": "Course demo: every place a mod can draw — pane, band, status line, toast, log line, spinner",
+  "author": { "name": "RavTech" }
+}

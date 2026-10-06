@@ -1,0 +1,4 @@
+{
+  "description": "fb-prompts hooks module",
+  "modules": ["./register.ts"]
+}

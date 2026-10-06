@@ -1,0 +1,6 @@
+{
+  "name": "fb-prompts",
+  "version": "0.1.0",
+  "description": "Course demo: rewrite, enrich or drop a prompt, edit the system prompt, pick a subagent's model, add a line under the answer",
+  "author": { "name": "RavTech" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "fb-background",
+  "version": "0.1.0",
+  "description": "Course demo: timers, a store kept between sessions, files, processes, network, sound, settings-hook events",
+  "author": { "name": "RavTech" }
+}

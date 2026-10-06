@@ -1,0 +1,6 @@
+{
+  "name": "fb-guard",
+  "version": "0.1.0",
+  "description": "Course demo mod: refuses edits to the human-managed files CLAUDE.md forbids, shows a band above the prompt, and adds /guard",
+  "author": { "name": "RavTech" }
+}

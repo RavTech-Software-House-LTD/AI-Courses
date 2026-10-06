@@ -1,0 +1,4 @@
+{
+  "description": "fb-background hooks module",
+  "modules": ["./register.ts"]
+}

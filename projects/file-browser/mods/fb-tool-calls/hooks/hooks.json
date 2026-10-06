@@ -1,0 +1,4 @@
+{
+  "description": "fb-tool-calls hooks module",
+  "modules": ["./register.ts"]
+}

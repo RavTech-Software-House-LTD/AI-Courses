@@ -1,0 +1,6 @@
+{
+  "name": "fb-tools",
+  "version": "0.1.0",
+  "description": "Course demo: a slash command, a tool for Claude, model calls, starting a turn, messaging another session",
+  "author": { "name": "RavTech" }
+}

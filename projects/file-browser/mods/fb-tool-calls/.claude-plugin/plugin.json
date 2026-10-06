@@ -1,0 +1,6 @@
+{
+  "name": "fb-tool-calls",
+  "version": "0.1.0",
+  "description": "Course demo: block, rewrite, answer, react to, ask about, and decide on tool calls",
+  "author": { "name": "RavTech" }
+}

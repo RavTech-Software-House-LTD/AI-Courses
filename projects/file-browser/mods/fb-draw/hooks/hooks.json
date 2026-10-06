@@ -1,0 +1,4 @@
+{
+  "description": "fb-draw hooks module",
+  "modules": ["./register.ts"]
+}

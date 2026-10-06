@@ -49,6 +49,29 @@ Live counterparts for slides 103–136 of the combined deck. Launch `claude` fro
 | 131 Lifecycle | `claude plugin disable a11y-toolkit@file-browser-marketplace` → `/a11y` gone → `enable` → `/reload-plugins` · `claude --plugin-dir ./marketplace/a11y-toolkit` | disable to debug without uninstalling; `uninstall --keep-data` keeps plugin data. Roll back by re-pointing the marketplace entry at an older tag/SHA and `/plugin update`. |
 | 132–133 Graphify · code-review-graph | `DEMOS.md` §1 Graphify block | code-review-graph builds its *own* graph (MCP + CLI); ~65× median fewer tokens per review question is its own benchmark. |
 
+## Mods (combined deck, slides 63–70)
+
+A mod is a plugin whose JS/TS runs inside Claude Code (v2.1.287+). Six demo
+mods in `mods/`, one per slide group; load one at a time with
+`claude --plugin-dir mods/<name>` (use `command claude` if your alias adds
+flags). Every folder passes `claude plugin validate`; `claude plugin test` runs
+its `tests/`.
+
+| Slide | Mod | Run → see |
+| --- | --- | --- |
+| 63 What a mod can do | — | `ls mods` — six folders, one per group |
+| 64 Anatomy | `fb-guard` | "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast + deny · band `fb-guard · N tool calls · 1 blocked` · `/guard` |
+| 65 Draw | `fb-draw` | "list src/lib and read fileKind.ts" → spinner `· 3 tools…`, status `last tool: Read`, band, dim `● fb-draw: $ …` lines · "write hello to /tmp/fb-note.txt" → toast · `/fb-pane` → pane, **Clear** |
+| 66 Tool calls | `fb-tool-calls` | "run git push --force --dry-run" → refused · "run npm install" → runs with `--no-audit --no-fund` · "npm run dev" → skipped · edit `src/lib/sources/entryOrder.ts` → toast · "run rm -rf dist" → question, pick **Refuse** · "run npm test" → no permission prompt |
+| 67 Prompts & turns | `fb-prompts` | "summarize AD-13 in @spine" → path expanded · "what PR title fits this branch?" → branch known · a prompt with `sk-ant-…` → not sent · answers cite AD-n · Explore subagent on Haiku · `done in Ns` under each answer |
+| 68 Commands, tools & models | `fb-tools` | `/fb-ad 13` · "use the ad tool for decision 22" · `/fb-triage the export button does nothing` → `Label: bug` · `/fb-tldr` · `/fb-audit-soon` → a turn starts a minute later · `/fb-id` in a second session, `/fb-ping <id>` here |
+| 69 Background & system | `fb-background` | toast `session #N` · status `changed files: N` within 30 s · `/fb-info` · `/fb-latest react` · spoken "Claude is done" after a long turn · dim `transcript: …` line after each answer |
+| 70 Build, load & trust | `fb-guard` | `claude plugin validate ./mods/fb-guard` → `hooks:` / `calls:` · `cd mods/fb-guard && claude plugin test` → 2 pass · edit `register.ts`, save → reload line |
+
+Reset: `git checkout src/lib/sources/entryOrder.ts package-lock.json mods/`;
+`rm /tmp/fb-note.txt`. `.claude-plugin/types/` and `tsconfig.json`, written
+into a mod on load, are gitignored.
+
 ## Decision framework (slides 135–136)
 
 | Rung | Live artifact | Why this altitude |
