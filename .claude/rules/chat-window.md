@@ -21,7 +21,7 @@ For example, Session 1 slide 8's "task ✓/✗ files" panel is an **action log, 
 1. **Full window** — title bar (clay sunburst logo + serif "Claude" + model pill) above a composer. Use when the chat box is the slide's focus (slide 10). Optional: number each prompt line with a `.num` chip to map it to an outside legend.
 2. **Composer-only** — just the `.cwin-field` card + clay send button, no title bar. Use for inline prompt inputs, especially several side by side (slide 11). The clay send button carries the Claude identity without repeating the chrome.
 
-Keep the model pill on the latest model (currently **Opus 5**).
+Keep the model pill on the latest model (currently **Opus 5.5**).
 
 ## Canonical CSS — copy into each deck's `<style>`
 
