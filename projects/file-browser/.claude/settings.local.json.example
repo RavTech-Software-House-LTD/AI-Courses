@@ -1,9 +1,0 @@
-{
-  "_comment": "Levels 1-3 'Configuration (settings.json)': the THIRD scope. Copy to .claude/settings.local.json (gitignored) for machine-local overrides — it wins over the committed .claude/settings.json. Typical content:",
-  "permissions": {
-    "allow": ["Bash(open http://localhost:5173)"]
-  },
-  "env": {
-    "TOKENS_CSS": "./src/styles/tokens.css"
-  }
-}
