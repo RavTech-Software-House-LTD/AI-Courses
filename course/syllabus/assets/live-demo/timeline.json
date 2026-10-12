@@ -4488,7 +4488,41 @@
 },
 {
 "t": "caption",
-"text": "Homework: one project of your own, all three. Bring ①: a **before/after prompt** — six layers"
+"text": "Homework: **one project** — your own repo or a new one. 8 milestones, and one **benchmark task** planned three times: cold → context → graph"
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**M0 · harness** — one setting shared with the team (committed), one kept personal, one machine-only. Here: file-browser's shared settings"
+},
+{
+"t": "file.open",
+"path": ".claude/settings.json",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 2,
+"to": 5
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**M1 · run 1, cold** — count every place to change yourself (Y), then plan it with no `CLAUDE.md` and score: *found X of Y*"
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**M2 · prompt craft** — a one-liner vs six layers, each in a fresh session · a Claude 5 rewrite · one brief on two models"
 },
 {
 "t": "tree.expand",
@@ -4510,11 +4544,15 @@
 },
 {
 "t": "caption",
-"text": "②: `CLAUDE.md` (run `/init`, then trim) + one **always-on** + one **path-scoped** rule — check with `/context`"
+"text": "**M3 · plan, then build** — send one plan back with a reason, approve the next, checks green, commit"
 },
 {
-"t": "tree.expand",
-"path": ".claude/rules"
+"t": "wait",
+"ms": 2000
+},
+{
+"t": "caption",
+"text": "**M4 · context layer** — `CLAUDE.md` in five ordered sections, Forbidden first, each line from a mistake *you* saw…"
 },
 {
 "t": "file.open",
@@ -4532,22 +4570,62 @@
 },
 {
 "t": "caption",
-"text": "③: one **skill** for a task you repeat — `.claude/skills/<name>/SKILL.md`"
+"text": "…plus one always-on and one `paths:` rule — prove the scoped one loads only after a matching read. Then **run 2**"
 },
 {
 "t": "tree.expand",
-"path": ".claude/skills"
+"path": ".claude/rules"
+},
+{
+"t": "file.open",
+"path": ".claude/rules/sources.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 1,
+"to": 3
 },
 {
 "t": "wait",
 "ms": 2500
 },
 {
+"t": "caption",
+"text": "**M5 · extend** — a skill that fires without being named · an MCP server *used* on a real task · a custom agent with narrowed tools"
+},
+{
+"t": "tree.expand",
+"path": ".claude/skills"
+},
+{
+"t": "file.open",
+"path": ".claude/agents/layer-reviewer.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 4,
+"to": 5
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**M6 · protect the window** — send a big read to a subagent, compare context with vs without · `/compact` with a focus, before/after"
+},
+{
+"t": "wait",
+"ms": 2000
+},
+{
 "t": "claude.show"
 },
 {
 "t": "caption",
-"text": "④: three **graph answers** — who calls it? what is dead? which files are hubs?"
+"text": "**M7 · run 3, with the graph** — three structural questions, grep vs graph. Who calls it?"
 },
 {
 "t": "term.cmd",
@@ -4560,7 +4638,7 @@
 },
 {
 "t": "caption",
-"text": "two callers this time: `App` (hop 2) and `findFileByPath` (hop 1) — compare that with grep"
+"text": "two callers: `App` (hop 2) and `findFileByPath` (hop 1) — compare with grep, and check index coverage before calling anything dead"
 },
 {
 "t": "wait",
@@ -4568,7 +4646,7 @@
 },
 {
 "t": "caption",
-"text": "Levels 1–3 done — `/context` is your mirror. Fresh window, your project: see you at Level 4"
+"text": "Bring to Level 4: repo tagged `l3-m0…m7` · `LAB-LOG.md` · your X-of-Y trend — full brief behind the slide's link. Fresh window, your project"
 },
 {
 "t": "claude.type",

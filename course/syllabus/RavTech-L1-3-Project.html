@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levels 1–3 Project · Agentic Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Rubik:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rt-navy:#0a1f3d; --rt-navy-deep:#0e2138; --rt-blue:#1e4d8b;
+  --rt-cyan:#00c8ff; --rt-cyan-soft:#e3f6ff; --rt-accent:#ff7a00;
+  --rt-bg:#f4f8fc; --rt-surface:#ffffff; --rt-surface-2:#eaf1f9;
+  --rt-text:#0a1f3d; --rt-text-2:#51637c; --rt-text-3:#7c8aa3;
+  --rt-border:#dce6f1; --rt-red:#dc4b3e;
+  --rt-radius:14px; --rt-radius-lg:20px;
+  --rt-shadow-sm:0 2px 8px rgba(10,31,61,.06);
+  --rt-shadow-md:0 8px 24px rgba(10,31,61,.10);
+  --rt-grad:linear-gradient(135deg,#0a1f3d 0%,#1e4d8b 60%,#0e2138 100%);
+  --lab:#00c8ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo','Rubik',sans-serif;background:var(--rt-bg);color:var(--rt-text);line-height:1.6}
+code,.mono{font-family:'JetBrains Mono',monospace}
+p code,li code,td code,.g code,.ch code,.dw code,.cardx code{background:var(--rt-surface-2);border:1px solid var(--rt-border);border-radius:5px;padding:1px 6px;font-size:.86em;color:var(--rt-blue);overflow-wrap:anywhere}
+a{color:var(--rt-blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+
+/* ---------- hero ---------- */
+.hero{background:var(--rt-grad);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 10%,rgba(0,200,255,.14),transparent 55%)}
+.hero .wrap{position:relative;z-index:1}
+.crumb{font-size:13px;margin-bottom:16px}
+.crumb a{color:var(--rt-cyan);text-decoration:none;font-weight:600}
+.crumb span{color:#6d84a3;margin:0 8px}
+.hero .kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--lab);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.18;max-width:760px}
+.hero .sub{margin-top:10px;color:#c7d6ea;font-size:16px;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(0,200,255,.35);border-radius:999px;padding:5px 15px;font-size:13px;font-weight:600;color:#e8f2fc}
+.chip b{color:var(--rt-cyan)}
+
+/* ---------- generic sections ---------- */
+section{padding:38px 0 4px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title .bar{display:inline-block;width:28px;height:5px;border-radius:3px;background:var(--lab);margin-inline-end:11px;vertical-align:5px}
+.section-sub{color:var(--rt-text-2);margin-bottom:20px;max-width:800px;font-size:14.5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cardx{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:16px 20px;font-size:14.5px;color:var(--rt-text-2)}
+.cardx h3{font-size:16px;font-weight:800;color:var(--rt-text);margin-bottom:6px}
+.cardx ul{margin-inline-start:18px;display:grid;gap:4px}
+.cardx.rec{border-top:4px solid var(--rt-cyan)}
+.cardx.alt{border-top:4px solid var(--rt-accent)}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;margin-inline-start:6px;vertical-align:2px}
+.pill.rec{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.note{background:#eaf7fc;border:1px solid #c6e9f6;border-left:5px solid var(--rt-cyan);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#1f4660;margin-top:14px}
+.warn{background:#fdf2f0;border:1px solid #f3cdc8;border-left:5px solid var(--rt-red);border-radius:var(--rt-radius);padding:14px 18px;font-size:14px;color:#7c3a33;margin-top:14px}
+.warn b{color:var(--rt-red)}
+
+/* ---------- the benchmark loop ---------- */
+.runs{display:flex;align-items:stretch;gap:10px;margin:6px 0 4px}
+.run{flex:1;background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:14px 16px;box-shadow:var(--rt-shadow-sm)}
+.run .rn{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;color:#fff;background:var(--rt-accent);border-radius:6px;padding:2px 8px;display:inline-block}
+.run h4{font-size:15.5px;font-weight:800;margin:7px 0 3px}
+.run p{font-size:13.5px;color:var(--rt-text-2);line-height:1.45}
+.run .sc{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--rt-blue);font-weight:600}
+.arrow{flex:none;align-self:center;font-size:22px;color:var(--rt-text-3)}
+
+/* ---------- setup (ONLY place literal commands are allowed) ---------- */
+.setup{background:var(--rt-navy);color:#dfeafa;border-radius:var(--rt-radius-lg);padding:20px 26px;box-shadow:var(--rt-shadow-md);margin-bottom:8px}
+.setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
+.setup ul{margin-inline-start:18px;display:grid;gap:6px;font-size:14px}
+.setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--rt-cyan);border-radius:6px;padding:1px 7px;font-size:12.5px;overflow-wrap:anywhere}
+.setup pre{margin-top:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.55;color:#cfe3f7;white-space:pre-wrap;overflow-wrap:anywhere}
+.setup pre .c{color:#7c93b5}
+
+/* ---------- topic block ---------- */
+.topic{margin-bottom:10px}
+.topic-head{display:flex;align-items:center;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.topic-head .mno{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--rt-cyan);background:var(--rt-navy);border-radius:7px;padding:3px 9px;flex:none}
+.topic-head h3{font-size:19px;font-weight:800}
+.topic-head .run-tag{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;background:var(--rt-accent);color:#fff}
+.topic-head .tmin{margin-inline-start:auto;font-size:12.5px;color:var(--rt-text-3);font-weight:700;white-space:nowrap}
+
+/* ---------- task card ---------- */
+.task{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);margin-bottom:16px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--rt-border);background:var(--rt-surface)}
+.task-head .tno{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:#fff;background:var(--lab);border-radius:7px;padding:3px 9px;flex:none}
+.task-head h4{font-size:15.5px;font-weight:800;line-height:1.3}
+.task-head .kind{margin-inline-start:auto;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:2px 8px;white-space:nowrap}
+.kind.hands{background:var(--rt-cyan-soft);color:var(--rt-blue)}
+.kind.think{background:#fff3e8;color:var(--rt-accent)}
+.kind.stretch{background:#eee9ff;color:#5b3fd6}
+.task-body{padding:14px 18px 16px;display:grid;gap:10px}
+.g,.ch,.dw{font-size:14px;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.g .lbl,.ch .lbl,.dw .lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 0;text-align:center;margin-top:1px}
+.g .lbl{background:var(--rt-surface-2);color:var(--rt-blue)}
+.ch .lbl{background:#fff3e8;color:var(--rt-accent)}
+.dw .lbl{background:#e6f7ef;color:#00795c}
+.dw ul{margin-inline-start:18px;display:grid;gap:3px}
+.task-body details{border:1px dashed var(--rt-border);border-radius:9px;padding:8px 12px;font-size:13.5px;color:var(--rt-text-2)}
+.task-body details summary{cursor:pointer;font-weight:700;color:var(--rt-text-3);font-size:12.5px}
+.task-body details[open] summary{margin-bottom:5px}
+.src{font-size:11.5px;color:var(--rt-text-3)}
+.src a{color:var(--rt-text-3)}
+.task-head input[type=checkbox]{width:17px;height:17px;accent-color:var(--lab);flex:none;cursor:pointer}
+.gate{background:#fff8ef;border:1px solid #f7dcbc;border-left:5px solid var(--rt-accent);border-radius:var(--rt-radius);padding:12px 18px;font-size:14px;color:#6b4513;margin:4px 0 14px}
+.gate b{color:var(--rt-accent)}
+
+/* ---------- lab log + tables ---------- */
+.logtpl{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;color:var(--rt-blue);white-space:pre-wrap;box-shadow:var(--rt-shadow-sm)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);overflow:hidden;box-shadow:var(--rt-shadow-sm)}
+.tbl th{text-align:left;padding:9px 14px;background:var(--rt-navy);color:#fff;font-size:12px;letter-spacing:.04em}
+.tbl td{padding:8px 14px;border-top:1px solid var(--rt-border);vertical-align:top;color:var(--rt-text-2)}
+.tbl td b{color:var(--rt-text)}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ex .bad,.ex .good{border-radius:var(--rt-radius);padding:12px 16px;font-size:13.5px}
+.ex .bad{background:#fdf2f0;border:1px solid #f3cdc8;color:#7c3a33}
+.ex .good{background:#e9f8f1;border:1px solid #bfe8d4;color:#155a40}
+.ex b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+
+/* ---------- coverage matrix ---------- */
+.matrix{background:var(--rt-surface);border:1px solid var(--rt-border);border-radius:var(--rt-radius);box-shadow:var(--rt-shadow-sm);padding:6px 0;margin-bottom:30px}
+.matrix summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 20px}
+.matrix table{width:100%;border-collapse:collapse;font-size:13px}
+.matrix th{text-align:left;padding:8px 20px;color:var(--rt-text-3);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rt-border)}
+.matrix td{padding:7px 20px;border-top:1px solid var(--rt-border);vertical-align:top}
+.matrix td.n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-text-3);white-space:nowrap}
+.matrix td.tk{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--rt-blue)}
+
+footer{margin-top:48px;background:var(--rt-navy-deep);color:#8fa4c0;padding:22px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rt-cyan);text-decoration:none}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:27px}
+  .cols,.ex{grid-template-columns:1fr}
+  .runs{flex-direction:column}
+  .arrow{transform:rotate(90deg)}
+  .g,.ch,.dw{grid-template-columns:1fr;gap:4px}
+  .g .lbl,.ch .lbl,.dw .lbl{justify-self:start;padding:2px 8px}
+  .task-head{flex-wrap:wrap}
+  .matrix td,.matrix th{padding:7px 12px}
+  .tbl{display:block;overflow-x:auto}
+}
+@media print{
+  body{background:#fff}
+  .task,.run,.cardx{break-inside:avoid;box-shadow:none}
+  .task-head input{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="crumb"><a href="RavTech-All-Sessions-Combined.html#29">← Course deck · slide 29</a><span>·</span><a href="RavTech-ContextMap.html">Context Map</a><span>·</span><a href="RavTech-Concepts-Implementation-Guide.html">Implementation Guide</a></div>
+    <div class="kicker">Levels 1–3 · Homework project</div>
+    <h1>One project, every concept</h1>
+    <p class="sub">Everything from slides 1–28 — Claude Code, prompting, the context ceiling, context engineering and the knowledge graph — practised on one real codebase, with proof for each step.</p>
+    <div class="meta">
+      <span class="chip"><b>~5–6 h</b> core + stretch</span>
+      <span class="chip">Arena: <b>your own repo</b> or <b>a new build</b></span>
+      <span class="chip"><b>8</b> milestones · <b>28</b> slides covered</span>
+      <span class="chip">Due: <b>start of Level 4</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1 · HOW IT WORKS ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>How it works</h2>
+    <p class="section-sub">One project, eight milestones, and <b>one benchmark task you plan three times</b>. The benchmark is how you find out what each layer actually buys you — on your code, with your numbers, not the slide's.</p>
+    <div class="runs">
+      <div class="run"><span class="rn">Run 1 · M1</span><h4>Cold</h4><p>No <code>CLAUDE.md</code>, no rules, no graph. Plan Mode only. Feel the context ceiling.</p><div class="sc">found X of Y</div></div>
+      <div class="arrow">→</div>
+      <div class="run"><span class="rn">Run 2 · M4</span><h4>With context</h4><p>Same task, same words — after you've built <code>CLAUDE.md</code> and rules from the mistakes you saw.</p><div class="sc">found X of Y</div></div>
+      <div class="arrow">→</div>
+      <div class="run"><span class="rn">Run 3 · M7</span><h4>With the graph</h4><p>Same task again, with a structural index of the code Claude can query.</p><div class="sc">found X of Y</div></div>
+    </div>
+    <div class="cols" style="margin-top:16px">
+      <div class="cardx">
+        <h3>The rules of the game</h3>
+        <ul>
+          <li><b>Tasks, not tutorials.</b> No card hands you a command or a prompt to paste. You design the prompt, the rule, the skill — the hint is a nudge, not the answer.</li>
+          <li><b>Evidence, not artifacts.</b> A file that exists proves nothing. Each "Done when" names the proof: a transcript line, a screenshot, a count, a commit.</li>
+          <li><b>Build from real mistakes.</b> Every rule and every <code>CLAUDE.md</code> line should trace back to something that went wrong in an earlier milestone — with the date.</li>
+          <li><b>Commit and tag each milestone</b> (<code>l3-m0</code> … <code>l3-m7</code>), so the order you built things in is visible in git history.</li>
+        </ul>
+      </div>
+      <div class="cardx">
+        <h3>Your lab log — <code>LAB-LOG.md</code></h3>
+        <p style="margin-bottom:8px">One entry per milestone, always these four headings. The content is yours.</p>
+        <div class="logtpl">## M4 · Context layer · 2026-10-14
+### Tried
+### Evidence      → files in evidence/
+### Surprised me
+### Would change</div>
+        <p style="margin-top:8px;font-size:13.5px">Keep screenshots, saved plans and before/after prompts in <code>evidence/</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · PICK YOUR PROJECT ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Pick your project</h2>
+    <p class="section-sub">Context engineering and the knowledge graph only show their value on a codebase too big to hold in your head. Prompting and Plan Mode work anywhere. Choose the track that gets you to a real, mid-sized codebase.</p>
+    <div class="cols">
+      <div class="cardx rec">
+        <h3>Track A · Your own repo <span class="pill rec">Recommended</span></h3>
+        <p style="margin-bottom:6px">A work or side project — or a fork of an open-source project you actually use.</p>
+        <ul>
+          <li>About <b>2k–30k lines</b>, mostly one language.</li>
+          <li>Has a <b>check command</b> — tests, lint or build — that finishes in under 10 minutes.</li>
+          <li>Uses <b>git</b>, and you can branch freely.</li>
+          <li>Code you're <b>allowed to send to Claude</b> (and to an MCP server).</li>
+          <li>Already has a <code>CLAUDE.md</code>? Do run 1 on a branch with it moved aside.</li>
+        </ul>
+      </div>
+      <div class="cardx alt">
+        <h3>Track B · Build a new one</h3>
+        <p style="margin-bottom:6px">Pick something you'd use: a CLI, an API, a small web app.</p>
+        <ul>
+          <li>You write the <b>kickoff prompt</b> yourself — it's your first six-layer prompt (M2).</li>
+          <li>Your first real feature is the M3 Plan Mode task.</li>
+          <li><b>Size gate before M4:</b> about <b>15+ source files</b> and a check command. Not there yet? Build another feature first — a 300-line app can't show what rules, subagents or a graph buy.</li>
+          <li>Choose your benchmark (M1) once the code has real cross-file dependencies.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn"><b>Confidential code:</b> if your employer hasn't approved sending this repo to Claude, use Track B or an open-source fork. Never commit a token — keep secrets out of <code>.mcp.json</code> and settings files.</div>
+  </div>
+</section>
+
+<!-- ============ 3 · SETUP ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Setup</h2>
+    <div class="setup">
+      <h3>Before M0 — the only copy-paste on this page</h3>
+      <ul>
+        <li>Install Claude Code (pick one), then sign in:
+<pre>curl -fsSL https://claude.ai/install.sh | bash   <span class="c"># macOS / Linux / WSL</span>
+brew install --cask claude-code                  <span class="c"># macOS, Homebrew</span>
+winget install Anthropic.ClaudeCode              <span class="c"># Windows</span>
+claude auth login</pre></li>
+        <li>Work on a branch and create the log + evidence folder:
+<pre>git switch -c l3-homework
+mkdir -p evidence &amp;&amp; touch LAB-LOG.md</pre></li>
+        <li>Track B: create an empty folder and <code>git init</code> it — the code comes later, from your own kickoff prompt.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · TASKS ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Milestones</h2>
+    <p class="section-sub">Work top to bottom. Tick each card as you finish it (saved in this browser). Each card links the slides it practises.</p>
+
+    <!-- M0 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M0</span><h3>Set up the harness</h3><span class="tmin">~30 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M0.1</span><h4>Healthy install, readable session</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Know your tool is healthy, and know which model, effort and mode you're running before any real work.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Check the install from the shell. Start a session in your project and find out which model and effort level you're on, and how to change each. Skim the in-session command list and pick out the ones this homework will need.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The shell health check reports no problems — screenshot in <code>evidence/</code>.</li><li><code>LAB-LOG.md</code> M0 names your model and effort, and how you'd change each.</li></ul></div>
+          <details><summary>Hint</summary>There's a shell-side check that runs without a session, and an in-session one that proposes fixes. The help command lists everything else.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#4">4 · Install, check &amp; commands</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M0.2</span><h4>Every setting in the right scope</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Understand that where a setting lives decides who it applies to.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Decide one setting the whole team should share for this repo (a permission, a pinned model), one that is only your personal preference, and one value that's specific to your machine. Put each in the right scope.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The shared setting is committed in the project settings file.</li><li>The personal one lives outside the repo.</li><li>The machine-only file never shows up in <code>git status</code>.</li><li><code>LAB-LOG.md</code> says which file wins when two disagree, and why that order makes sense.</li></ul></div>
+          <details><summary>Hint</summary>Three files, three scopes (slide 5). The more specific scope wins; organisation-managed policy sits above everything. Settings are configuration, not context — they don't use tokens.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#5">5 · Configuration &amp; Plan Mode</a> · <a href="RavTech-All-Sessions-Combined.html#15">15 · Where context lives</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M0.3</span><h4>Watch the loop on your own code</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See Reason → Act → Observe happen on your code, and know where you stand on the 8 levels.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Ask for one tiny real change (a doc comment, a clearer name). Read the transcript, not the summary: find where Claude read, where it acted, and whether it checked the result before saying "done". Then place your current day-to-day work on the 8 levels.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>LAB-LOG.md</code> quotes one read → edit → verify sequence from the transcript — or notes that the verify step was missing, and what you'd add to the prompt to get it.</li><li>One line: your level today, and the level you want after this course.</li></ul></div>
+          <details><summary>Hint</summary>One answer nobody checked is autocomplete. The agent part is running the check, seeing it fail, and trying again.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#2">2 · The 8 levels</a> · <a href="RavTech-All-Sessions-Combined.html#3">3 · What is an agent?</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M1 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M1</span><h3>Benchmark, cold</h3><span class="run-tag">Run 1</span><span class="tmin">~30 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M1.1</span><h4>Choose the benchmark — and count it yourself</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>A real task where missing context hurts, plus the ground truth to score every plan against.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick one real change that cuts across the codebase: a rename used across modules, a signature change, a new field threaded through several layers. Before asking Claude anything, find <b>every</b> place that has to change yourself. That list is <b>Y</b>.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>LAB-LOG.md</code> states the task in one sentence and lists the Y places as <code>file:line</code>.</li><li>Y is at least 4, spread over at least 3 files.</li></ul></div>
+          <details><summary>Hint</summary>Slide 13's missed call sites is the shape you want: a plain text search finds some of the places and misses the indirect ones (re-exports, dynamic calls, tests, config).</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#13">13 · The missed call sites</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M1.2</span><h4>Plan it with no context</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Feel the context ceiling on your own code — and get a baseline to beat.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Fresh session, no project <code>CLAUDE.md</code> and no rules. Ask for a plan for the benchmark in Plan Mode — don't let it build. Look at what fills the window when the session starts, and again after the plan.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The plan is saved as <code>evidence/run-1-plan.md</code>, with the exact prompt you used.</li><li>Scored: <b>found X of Y</b>, plus any wrong guesses it made.</li><li>Context usage at start and after planning logged (screenshots).</li><li>One sentence: why the window grew on every turn.</li><li>Tagged <code>l3-m1</code>.</li></ul></div>
+          <details><summary>Hint</summary>The model is stateless: every turn resends the whole window, and tool results are what grows fastest. Plans are saved as files you can copy.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#12">12 · The agent loop, turn by turn</a> · <a href="RavTech-All-Sessions-Combined.html#14">14 · <code>/context</code></a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M2 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M2</span><h3>Prompt craft</h3><span class="tmin">~50 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M2.1</span><h4>Vague vs six layers</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Watch each clause of a prompt remove one wrong guess.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a small real task — not the benchmark. Write the one-liner you'd normally send, then a version with all six layers. Track B: your kickoff prompt counts as the six-layer version. Run each one in its own fresh session and keep both results.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Both prompts and both diffs are in <code>evidence/</code>.</li><li><code>LAB-LOG.md</code> names the layer that made the biggest difference, and the wrong guess the vague prompt made.</li><li>At least <b>3 of the seven techniques</b> are used in the six-layer prompt and labelled.</li></ul></div>
+          <details><summary>Hint</summary>Role · Context + the reason · Task · Scope &amp; done · Format · Examples. Scope is the layer people drop most — and the one that keeps the change small.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#6">6 · Anatomy of a great prompt</a> · <a href="RavTech-All-Sessions-Combined.html#7">7 · Same task, two prompts</a> · <a href="RavTech-All-Sessions-Combined.html#8">8 · Seven techniques</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M2.2</span><h4>Answer first, then action</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Keep "tell me" and "do it" apart, and catch your own anti-patterns.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Before your next change, ask an answer-only question about the code it depends on. Then, in a separate turn, ask for the action — point at files by path and at an existing example to follow.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The transcript shows an answer turn with no edits, followed by an action turn.</li><li><code>LAB-LOG.md</code> names one slide-11 anti-pattern you caught yourself doing, and the better version.</li></ul></div>
+          <details><summary>Hint</summary>After two failed corrections in a row, the window is polluted — clearing and rewriting the prompt is faster than a third correction.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#11">11 · Tips &amp; anti-patterns</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M2.3</span><h4>Drop the old scaffolding</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Prompt current Claude models the way they're tuned to work.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Find an older prompt — yours, your team's, or one from the web — with spelled-out steps, "think step by step", "double-check your work" or capitalised MUSTs everywhere. Rewrite it for Claude 5, and set the effort level instead of asking for thinking.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The before/after pair is in <code>evidence/</code>, each change mapped to a row of slide 9.</li><li>The "after" version has a goal, a done-when, a check Claude can run, and a stated scope.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#9">9 · Claude 5 — drop the old scaffolding</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M2.4</span><h4>One brief, two models</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Choose a model for the job, not out of habit.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Send the same brief to two of the three current models, with the effort set explicitly on each. Compare how widely each explored, how far it went beyond the ask, and how it reported back.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Model and effort for each run are recorded.</li><li><code>LAB-LOG.md</code>: three lines on the difference, and which model you'd pick for which kind of job.</li></ul></div>
+          <details><summary>Hint</summary>Check the effort level again after every model switch — a pinned project setting can carry across models.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#10">10 · Three models, three temperaments</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M3</span><h3>Plan, then build</h3><span class="tmin">~45 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M3.1</span><h4>Think first, then let it build</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>A multi-file change that you review before a single file is written.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a real change that touches 3 or more files (Track B: your first real feature). Plan it in Plan Mode. Send the first plan back at least once with a concrete correction, then approve it and let Claude build. Verify with your check command.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The approved plan and your written reason for rejecting the earlier one are in <code>evidence/</code>.</li><li>The check command passes.</li><li>Committed and tagged <code>l3-m3</code> — and no file changed before you approved.</li></ul></div>
+          <details><summary>Hint</summary>More than 2 files, a refactor or a migration → plan first. In Plan Mode Claude can read and search but can't edit until you approve.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#5">5 · Configuration &amp; Plan Mode</a></div>
+        </div>
+      </div>
+      <div class="gate"><b>Track B size gate:</b> before M4, your project needs about 15+ source files and a working check command. If it doesn't have them yet, plan and build one more feature first.</div>
+    </div>
+
+    <!-- M4 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M4</span><h3>Make the repo explain itself</h3><span class="run-tag">Run 2</span><span class="tmin">~60 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M4.1</span><h4>The constitution</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>A <code>CLAUDE.md</code> the agent actually follows, short enough to pay for on every turn.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Generate a draft from the codebase, then cut it down to the five sections, in order. Give every Forbidden item its reason. Use what went wrong in M1–M3 as your source.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>CLAUDE.md</code> reads Forbidden → Conventions → Stack → Commands → Open questions.</li><li>It is shorter than the generated draft (line counts before/after logged).</li><li>A fresh session follows one of its conventions without being told — transcript excerpt in <code>evidence/</code>.</li></ul></div>
+          <details><summary>Hint</summary>Concise beats complete: the file is resent every turn. README says <i>what</i> the project is, for humans; <code>CLAUDE.md</code> says <i>how</i> to work in it, for the agent.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#17">17 · <code>CLAUDE.md</code> — the constitution</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M4.2</span><h4>Global, project or private?</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Put every instruction in the home that matches who it's for.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Sort your instructions into three piles: things you want in every project, things the team shares for this repo, and private notes for this repo only. Move at least one into each home.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>One instruction lives at user level, outside the repo.</li><li>The team instructions are committed.</li><li>The private ones are in a file git ignores.</li><li><code>LAB-LOG.md</code>: which memory layers stack, and which one loads only on demand.</li></ul></div>
+          <details><summary>Hint</summary>Slide 18's four layers stack rather than override. The private project file isn't ignored automatically — add it to <code>.gitignore</code> yourself.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#15">15 · Where context lives</a> · <a href="RavTech-All-Sessions-Combined.html#18">18 · Memory hierarchy</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M4.3</span><h4>Two rules, two scopes</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Only pay for an instruction where it applies.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write one rule that holds everywhere, and one that only matters in one part of the tree. Each must prevent a mistake you saw in M1–M3; put the date and the reason in the rule. Then prove the scoped one loads only when it should.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>One always-on and one path-scoped rule are committed under <code>.claude/rules/</code>, each with a good/bad example.</li><li>Evidence that the scoped rule did <b>not</b> load in a session that never touched its path, and <b>did</b> load right after Claude read a matching file.</li></ul></div>
+          <details><summary>Hint</summary>No frontmatter = always-on. Watch the transcript right after a matching read — the terminal shows a one-line notice when a scoped file loads.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#16">16 · When context loads</a> · <a href="RavTech-All-Sessions-Combined.html#19">19 · Rules</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M4.4</span><h4>Audit the auto-memory</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Know what Claude remembers about your project — and keep it honest.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>While you work, correct Claude on something it should remember next time. Then find what it saved, and fix or delete one line that's stale, vague or wrong.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>LAB-LOG.md</code> quotes the entry before and after your edit.</li><li>You know where that file lives on disk and how much of it loads at session start.</li></ul></div>
+          <details><summary>Hint</summary>The memory command lists every memory file — including the auto-memory folder — and opens them for editing.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#18">18 · Memory hierarchy &amp; auto-memory</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M4.5</span><h4>Benchmark, run 2</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Measure what the context layer bought you.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Fresh session, Plan Mode, the <b>exact</b> run-1 prompt. Score it against the same Y.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>evidence/run-2-plan.md</code> is saved and scored <b>found X of Y</b>, next to run 1.</li><li>Context usage after planning compared with run 1.</li><li>Tagged <code>l3-m4</code>.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#14">14 · <code>/context</code></a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M5 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M5</span><h3>Extend: skill · MCP · custom agent</h3><span class="tmin">~50 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M5.1</span><h4>A skill that fires on its own</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Package a procedure you repeat, and pay for its body only when it's used.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a procedure you repeat in this repo — a procedure, not a fact (facts belong in rules). Write it as a skill whose description fires on the words you'd naturally type.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The skill is committed under <code>.claude/skills/</code>.</li><li>A fresh session picks it up from a plain request that doesn't name it — transcript in <code>evidence/</code>.</li><li><code>LAB-LOG.md</code>: why the description fires, what it must not collide with, and its token cost.</li></ul></div>
+          <details><summary>Hint</summary>The description is the whole routing mechanism: what it does, when to use it, the words you'd type. The skills list can sort by token cost.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#20">20 · Skills</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M5.2</span><h4>Connect one MCP server — and use it</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Give Claude a capability its built-in tools don't have.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Choose a server that earns its place in this project — docs for your framework, your database, your issue tracker, a browser. Configure it at the right scope, keep every secret out of git, then finish one real task that needed it.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The server shows as connected.</li><li>The transcript shows one of its tools doing real work on that task.</li><li>No token is committed.</li><li><code>LAB-LOG.md</code> notes what it costs in context.</li></ul></div>
+          <details><summary>Hint</summary>Project servers go in a file at the repo root; values like <code>${API_KEY}</code> expand from your environment. Tool names load at start; schemas load only when used.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#21">21 · MCP</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M5.3</span><h4>A specialist in one file</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>A custom agent with one job and only the tools that job needs.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Write a custom agent for a role that recurs in this repo — reviewer, test writer, doc summariser. Narrow its tools on purpose and choose its model.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The agent file is committed with an explicit tools list and a model.</li><li>It ran on a real piece of work (visible in the transcript).</li><li><code>LAB-LOG.md</code>: what it <b>cannot</b> do, and why that matters.</li></ul></div>
+          <details><summary>Hint</summary>Leave the tools list out and the agent inherits almost everything — listing them is what makes a reviewer genuinely read-only. Write the file yourself, or ask Claude to draft it.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#22">22 · Custom agents</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M6 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M6</span><h3>Protect the window</h3><span class="tmin">~30 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M6.1</span><h4>Delegate the big read</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Do the heavy reading in another window, and bring only the summary home.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Pick a read that would flood your session — reviewing a whole module, tracing a feature end to end. Delegate it to your M5 agent or a subagent.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Main-window context usage before and after the delegation is logged, with an estimate of what it would have cost inline.</li><li>The returned summary is saved in <code>evidence/</code>.</li><li><code>LAB-LOG.md</code>: one case where a subagent would be a waste.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#23">23 · Subagents</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M6.2</span><h4>Compact at a milestone</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Summarise without forgetting what matters.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>At a natural milestone, compact with your own focus instruction. Check context before and after, and find out what came back and what is gone until something triggers it again.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Context usage before/after is logged.</li><li><code>LAB-LOG.md</code>: what survived, and what dropped — including your path-scoped rule.</li><li>One sentence: when you'd clear instead of compact.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#24">24 · <code>/compact</code></a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M7 -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">M7</span><h3>Graph vs grep</h3><span class="run-tag">Run 3</span><span class="tmin">~45 min</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M7.1</span><h4>Index your repo and see its shape</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>A structural index of your code that Claude can query.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Install codebase-memory-mcp, wire it into Claude Code, and index your repo. Open the graph UI and find the files everything else depends on.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The server shows as connected, and the node/edge counts are logged.</li><li>A UI screenshot names your 3 hub files, with one line on why each is a hub.</li></ul></div>
+          <details><summary>Hint</summary>One install script wires Claude Code for you; after that, plain-language requests are enough. The UI has to be switched on once — the setting sticks.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#26">26 · Install &amp; use</a> · <a href="RavTech-All-Sessions-Combined.html#27">27 · The graph UI</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M7.2</span><h4>Three questions, two ways</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Know when a graph beats grep — and when it doesn't.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Ask three structural questions about your repo: who calls a key function, what is dead code, and what the architecture looks like. Answer each with plain search and reading, then with the graph.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A 3-row table in <code>LAB-LOG.md</code>: question · search answer · graph answer · which was right · context cost.</li><li>Index coverage was checked before any "this is dead code" claim.</li></ul></div>
+          <details><summary>Hint</summary>An empty graph result means "not found in the index", not "doesn't exist". The 15 tools fall into five jobs: index, find, trace, understand, trust.</details>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#25">25 · Beyond grep</a> · <a href="RavTech-All-Sessions-Combined.html#28">28 · The commands</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M7.3</span><h4>Benchmark, run 3</h4><span class="kind hands">Hands-on</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See the whole curve: cold → context → graph.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Fresh session, Plan Mode, the exact run-1 prompt — now with the graph available.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li><code>evidence/run-3-plan.md</code> is saved and scored <b>found X of Y</b>.</li><li><code>LAB-LOG.md</code> has the three runs side by side (found, wrong guesses, context used) and one paragraph on what made the difference.</li><li>Tagged <code>l3-m7</code>.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#13">13 · The missed call sites</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">M7.4</span><h4>Close the loop</h4><span class="kind think">Thinking</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Lock in the mental model before Level 4 builds on it.</div></div>
+          <div class="ch"><span class="lbl">Challenge</span><div>Closed book: draw what loads at session start and what loads on demand. Only then check it against slide 16 and correct it in another colour.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A photo or file of the map, with corrections, is in <code>evidence/</code>.</li><li>A 5-line reflection in <code>LAB-LOG.md</code>.</li><li>The first rows of <code>IMPLEMENTATION.md</code> (see below) are written.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#16">16 · When context loads</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRETCH -->
+    <div class="topic">
+      <div class="topic-head"><span class="mno">S</span><h3>Stretch — once the core is done</h3><span class="tmin">optional</span></div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.1</span><h4>A nested <code>CLAUDE.md</code></h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Conventions that belong to one subtree stay in that subtree.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A subfolder with its own conventions has its own <code>CLAUDE.md</code>, and you have proof it loads only when Claude works there.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#18">18 · Memory hierarchy</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.2</span><h4>A manual-only skill</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Some procedures should never fire by surprise.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>A second skill that only runs when you call it, and <code>LAB-LOG.md</code> says why it shouldn't auto-fire and what that saves in context.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#20">20 · Skills</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.3</span><h4>The graph from the shell</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Use the graph where there is no chat — scripts and CI.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>Two graph tools run from the shell, including one graph query that answers something plain search can't.</li></ul></div>
+          <div class="src">Slides: <a href="RavTech-All-Sessions-Combined.html#28">28 · The commands</a></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.4</span><h4>Ship the benchmark</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>Find out whether a good plan turns into a clean change.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>The benchmark task is built from your run-3 plan, checks green, merged — and <code>LAB-LOG.md</code> notes every place the plan was still wrong.</li></ul></div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="task-head"><input type="checkbox"><span class="tno">S.5</span><h4>Grep vs graph at scale</h4><span class="kind stretch">Stretch</span></div>
+        <div class="task-body">
+          <div class="g"><span class="lbl">Goal</span><div>See where the graph's advantage really opens up.</div></div>
+          <div class="dw"><span class="lbl">Done when</span><ul><li>M7.2 repeated on an open-source repo of 100k+ lines, with the context cost of both approaches compared.</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5 · BRING TO LEVEL 4 ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Bring to Level 4</h2>
+    <p class="section-sub">This repo is the one you keep building in Level 4 and beyond — bring it, not slides about it.</p>
+    <table class="tbl">
+      <tr><th>Bring</th><th>What it shows</th></tr>
+      <tr><td><b>The repo</b>, tagged <code>l3-m0</code> … <code>l3-m7</code></td><td>The order you built things in — rules that came from real mistakes appear <i>after</i> those mistakes.</td></tr>
+      <tr><td><b><code>LAB-LOG.md</code></b> + <code>evidence/</code></td><td>One entry per milestone, with the proof each "Done when" asked for.</td></tr>
+      <tr><td><b>The benchmark trend</b></td><td>Run 1 → 2 → 3: found X of Y, wrong guesses, context used.</td></tr>
+      <tr><td><b>The first <code>IMPLEMENTATION.md</code> rows</b></td><td>M1 <code>CLAUDE.md</code>, M2 rules, M3 skill, M4 subagent from the <a href="RavTech-Concepts-Implementation-Guide.html">Implementation Guide</a> — each with a "Why" that names the mistake and the date.</td></tr>
+    </table>
+    <div class="note"><b>How it's checked:</b> at the start of Level 4, two milestones are picked at random and you show the proof live — the transcript line, the screenshot, the commit. The test is the Implementation Guide's: <b>evidence, not artifacts</b>.</div>
+    <div class="ex">
+      <div class="bad"><b>✕ A "Why" that shows nothing</b>"Added a path-scoped rule because the homework asked for one."</div>
+      <div class="good"><b>✓ A "Why" that shows judgment</b>"Scoped to <code>src/api/**</code> because in run 1 the plan missed the request validators twice (14 Oct). Scoped, not always-on: it means nothing in the UI code and would cost tokens every turn."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · COVERAGE ============ -->
+<section>
+  <div class="wrap">
+    <h2 class="section-title"><span class="bar"></span>Concept coverage</h2>
+    <p class="section-sub">Every slide from 1 to 28 maps to at least one task above — nothing skipped.</p>
+    <details class="matrix" id="coverage">
+      <summary>Coverage matrix — 28 slides → tasks</summary>
+      <table>
+        <tr><th>#</th><th>Slide (topic · title)</th><th>Tasks</th></tr>
+        <tr data-demo="foundations"><td class="n">1</td><td>Foundations — prompts, Claude Code &amp; context</td><td class="tk">M0.1 · M0.3</td></tr>
+        <tr data-demo="eight-levels"><td class="n">2</td><td>Agentic Engineering · The 8 levels</td><td class="tk">M0.3</td></tr>
+        <tr data-demo="what-is-an-agent"><td class="n">3</td><td>Agentic Engineering · What is an agent?</td><td class="tk">M0.3</td></tr>
+        <tr data-demo="install-commands"><td class="n">4</td><td>Claude Code · Install, check &amp; commands</td><td class="tk">M0.1</td></tr>
+        <tr data-demo="config-plan-mode"><td class="n">5</td><td>Claude Code · Configuration &amp; Plan Mode</td><td class="tk">M0.2 · M3.1</td></tr>
+        <tr data-demo="prompt-anatomy"><td class="n">6</td><td>Prompt Engineering · Anatomy of a great prompt</td><td class="tk">M2.1</td></tr>
+        <tr data-demo="two-prompts"><td class="n">7</td><td>Prompt Engineering · Same task, two prompts</td><td class="tk">M2.1</td></tr>
+        <tr data-demo="seven-techniques"><td class="n">8</td><td>Prompting Best Practices · Seven techniques</td><td class="tk">M2.1</td></tr>
+        <tr data-demo="claude5-scaffolding"><td class="n">9</td><td>Prompting Best Practices · Claude 5 — drop the old scaffolding</td><td class="tk">M2.3</td></tr>
+        <tr data-demo="three-models"><td class="n">10</td><td>Prompting Best Practices · Three models, three temperaments</td><td class="tk">M2.4</td></tr>
+        <tr data-demo="tips-anti-patterns"><td class="n">11</td><td>Prompting Best Practices · Tips &amp; anti-patterns</td><td class="tk">M2.2 · M3.1</td></tr>
+        <tr data-demo="agent-loop-window"><td class="n">12</td><td>Context Ceiling · The agent loop, turn by turn</td><td class="tk">M1.2</td></tr>
+        <tr data-demo="missed-call-sites"><td class="n">13</td><td>Context Ceiling · The missed call sites</td><td class="tk">M1.1 · M1.2 · M7.3</td></tr>
+        <tr data-demo="context-command"><td class="n">14</td><td>Context Engineering · <code>/context</code></td><td class="tk">M1.2 · M4.5 · M6.2</td></tr>
+        <tr data-demo="where-context-lives"><td class="n">15</td><td>Context Engineering · Where context lives</td><td class="tk">M0.2 · M4.2</td></tr>
+        <tr data-demo="when-context-loads"><td class="n">16</td><td>Context Engineering · When context loads</td><td class="tk">M4.3 · M7.4</td></tr>
+        <tr data-demo="claude-md"><td class="n">17</td><td>Context Engineering · <code>CLAUDE.md</code> — the constitution</td><td class="tk">M4.1</td></tr>
+        <tr data-demo="memory-hierarchy"><td class="n">18</td><td>Context Engineering · Memory hierarchy &amp; auto-memory</td><td class="tk">M4.2 · M4.4</td></tr>
+        <tr data-demo="rules"><td class="n">19</td><td>Context Engineering · Rules</td><td class="tk">M4.3</td></tr>
+        <tr data-demo="skills"><td class="n">20</td><td>Context Engineering · Skills</td><td class="tk">M5.1</td></tr>
+        <tr data-demo="mcp"><td class="n">21</td><td>Context Engineering · MCP</td><td class="tk">M5.2</td></tr>
+        <tr data-demo="custom-agents"><td class="n">22</td><td>Context Engineering · Custom agents</td><td class="tk">M5.3</td></tr>
+        <tr data-demo="subagents"><td class="n">23</td><td>Context Engineering · Subagents</td><td class="tk">M6.1</td></tr>
+        <tr data-demo="compact"><td class="n">24</td><td>Context Engineering · <code>/compact</code></td><td class="tk">M6.2</td></tr>
+        <tr data-demo="beyond-grep"><td class="n">25</td><td>Knowledge Graph · Beyond grep</td><td class="tk">M7.2</td></tr>
+        <tr data-demo="graph-install"><td class="n">26</td><td>Knowledge Graph · Install &amp; use</td><td class="tk">M7.1</td></tr>
+        <tr data-demo="graph-ui"><td class="n">27</td><td>Knowledge Graph · The graph UI</td><td class="tk">M7.1</td></tr>
+        <tr data-demo="graph-commands"><td class="n">28</td><td>Knowledge Graph · The commands</td><td class="tk">M7.2</td></tr>
+      </table>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>RavTech · Agentic Engineering — Levels 1–3 project</div>
+    <div><a href="RavTech-All-Sessions-Combined.html#29">Back to the deck</a></div>
+  </div>
+</footer>
+
+<script>
+/* persist checkbox state (per-viewer convenience only) */
+(function(){
+  var key='rtL13Project';
+  var boxes=document.querySelectorAll('.task-head input[type=checkbox]');
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){saved={}}
+  boxes.forEach(function(b){
+    var id=b.parentNode.querySelector('.tno').textContent;
+    if(saved[id])b.checked=true;
+    b.addEventListener('change',function(){
+      saved[id]=b.checked;
+      try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
+    });
+  });
+})();
+/* printing: collapsed <details> can't be forced open by CSS — open them for print, restore after */
+(function(){
+  var opened=[];
+  window.addEventListener('beforeprint',function(){
+    opened=[];
+    document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;opened.push(d)});
+  });
+  window.addEventListener('afterprint',function(){
+    opened.forEach(function(d){d.open=false});opened=[];
+  });
+})();
+</script>
+</body>
+</html>

@@ -731,6 +731,11 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 .l13-tag.cy{background:var(--cyan);color:#06243f}
 .l13-tag.or{background:var(--accent);color:#fff}
 .l13-tag.gr{background:var(--surface-2);color:var(--text-muted)}
+/* ── slide 29 · homework milestone map ── */
+.l13-hw td{font-size:13px;padding:6px 12px}
+.l13-hw td.k{white-space:nowrap}
+.l13-hw td.sl{white-space:nowrap;color:var(--text-muted);font-size:12px}
+.l13-hw .l13-tag{font-size:9.5px;padding:2px 7px;margin-left:6px;vertical-align:1px}
 
 /* ── slide 2 · the agent loop: three nodes on a rail + a travelling lit dot ── */
 .anim-l13-loop{position:relative;height:84px}
@@ -2496,21 +2501,24 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 <!-- ═══ Wrap-up · Levels 1–3 homework ═══ -->
 <section class="slide" data-level="3" data-demo="homework">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-  <h2 class="s-title">Homework — apply it to your own project</h2>
+  <h2 class="s-title">Homework — one project, every concept</h2>
   <div class="s-body">
-    <p class="lead fragment" style="font-size:16px;margin:0 0 14px;max-width:none">Pick a <b>new or existing project</b> and do all three:</p>
-    <div class="grid3" style="gap:16px;align-items:stretch">
-      <div class="card fragment top-cyan" style="padding:16px 18px"><div class="h" style="font-size:18px">✍️ Prompt Engineering</div>
-        <ol style="margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--text-soft)"><li style="margin:0 0 7px">Rewrite one vague prompt with all <b>six layers</b>. Run both and compare.</li><li style="margin:0 0 7px">Ask for an <b>answer</b> first, then for the <b>action</b>.</li><li style="margin:0 0 7px">Do one multi-file change in <b>Plan Mode</b>.</li></ol></div>
-      <div class="card fragment top-orange" style="padding:16px 18px"><div class="h" style="font-size:18px">🧠 Context Engineering</div>
-        <ol style="margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--text-soft)"><li style="margin:0 0 7px">Run <code>/init</code>, then trim <code>CLAUDE.md</code> to what matters.</li><li style="margin:0 0 7px">Add one <b>always-on</b> rule and one <b>path-scoped</b> rule. Check with <code>/context</code>.</li><li style="margin:0 0 7px">Create one <b>skill</b> for a task you repeat.</li><li style="margin:0 0 7px">Send a big read to a <b>subagent</b>; <code>/compact</code> at a milestone.</li></ol></div>
-      <div class="card fragment " style="padding:16px 18px"><div class="h" style="font-size:18px">🕸️ Knowledge Graph</div>
-        <ol style="margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.45;color:var(--text-soft)"><li style="margin:0 0 7px">Install <b>codebase-memory-mcp</b> and index the project.</li><li style="margin:0 0 7px">Ask: who calls a key function? What is dead code? Compare with grep.</li><li style="margin:0 0 7px">Open the <b>graph UI</b> and find the hub files.</li></ol></div>
-    </div>
-    <p class="take fragment" style="margin-top:16px;max-width:none"><b>Bring next session:</b> before/after prompt · <code>CLAUDE.md</code> + rules · your skill · 3 graph answers.</p>
+    <p class="lead fragment" style="font-size:16px;margin:0 0 12px;max-width:none">Your <b>own repo</b> — or <b>build a new one</b>. Pick <b>one benchmark task</b> and plan it three times: <b>cold</b> → <b>with context</b> → <b>with the graph</b>. Count what it finds.</p>
+    <table class="tbl tight l13-hw fragment">
+      <tr><th>#</th><th>Milestone</th><th>Slides</th><th>Done when — the proof is in your repo</th></tr>
+      <tr><td class="k">M0</td><td class="k">Set up the harness</td><td class="sl">1–5 · 15</td><td><code>claude doctor</code> clean · one setting committed to the project, one kept personal · one agent loop annotated</td></tr>
+      <tr><td class="k">M1</td><td class="k">Benchmark, cold<span class="l13-tag or">run 1</span></td><td class="sl">3 · 12–14</td><td>Plan Mode, no <code>CLAUDE.md</code>: the plan found <b>X of Y</b> places to change · <code>/context</code> baseline logged</td></tr>
+      <tr><td class="k">M2</td><td class="k">Prompt craft</td><td class="sl">6–11</td><td>Vague vs six-layer prompt, both diffs kept · a Claude 5 rewrite · one brief on two models</td></tr>
+      <tr><td class="k">M3</td><td class="k">Plan, then build</td><td class="sl">5 · 11</td><td>A 3+ file change: one plan rejected with a reason, then approved · checks green · committed</td></tr>
+      <tr><td class="k">M4</td><td class="k">Context layer<span class="l13-tag or">run 2</span></td><td class="sl">14–19</td><td>Trimmed <code>CLAUDE.md</code> · always-on + <code>paths:</code> rule from real mistakes · a fresh session obeys · <b>X of Y</b></td></tr>
+      <tr><td class="k">M5</td><td class="k">Extend</td><td class="sl">20–22</td><td>A skill fires without being named · an MCP server <b>used</b> on a real task · a narrow custom agent ran</td></tr>
+      <tr><td class="k">M6</td><td class="k">Protect the window</td><td class="sl">23–24</td><td>A big read sent to a subagent, context with vs without · <code>/compact</code> with a focus, before/after</td></tr>
+      <tr><td class="k">M7</td><td class="k">Graph vs grep<span class="l13-tag or">run 3</span></td><td class="sl">25–28</td><td>3 structural questions, grep vs graph · coverage checked before "dead code" · <b>X of Y</b></td></tr>
+    </table>
+    <p class="take fragment" style="margin-top:14px;max-width:none"><b>Bring to Level 4:</b> repo tagged <code>l3-m0</code>…<code>l3-m7</code> · <code>LAB-LOG.md</code> · your X-of-Y trend · first <code>IMPLEMENTATION.md</code> rows · ⏱ ~5–6 h core<br><a href="RavTech-L1-3-Project.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ Full brief — task cards, hints &amp; stretch</a></p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Homework = apply three topics to one project of their own — new or existing.<br><b>Say:</b> prompt engineering · context engineering · knowledge graph · short tasks, they choose how<br><b>Rule:</b> bring the artifacts — they carry into Level 4.<br><b>Reset:</b> none</div>
+  <div class="notes-src"><b>Point:</b> One project, 8 milestones, every slide from 1–28 practised — and one benchmark task planned three times (cold → context → graph) so they <i>measure</i> what the layers buy.<br><b>Say:</b> track A = your own repo or an open-source fork (2k–30k lines, has a check command) · track B = build new, but grow it to ~15 files before M4 · benchmark = a real change touching 4+ files; count the places yourself first, then score each plan "found X of Y" · evidence, not artifacts — every file needs a dated reason it exists · full brief: <code>RavTech-L1-3-Project.html</code><br><b>Rule:</b> open Level 4 by picking two milestones at random and asking students to show the proof live.<br><b>Demo:</b> ① press <b>D</b> — the homework chapter walks file-browser as "what good looks like" per milestone ② open the brief from the slide link<br><b>Reset:</b> none</div>
 </section>
 
     <!-- ══════════════════ LEVEL 4 ══════════════════ -->
