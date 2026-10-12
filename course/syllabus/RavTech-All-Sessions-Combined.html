@@ -20,6 +20,9 @@
     navigate). Diagram loops animate paint/layout properties only (left/top/width/background/visibility) — the
     scaled #stage blurs transform/opacity animations — gated on .slide.active, off under prefers-reduced-motion.
   • Live demos (projects/file-browser) live only in each slide's presenter notes (N): Demo steps + Reset.
+  • Levels 1–3 also have an animated live demo (RavTech-L1-3-Live-Demo.html, an IDE replica, one chapter per slide):
+    D (or the ▶ Demo chip in the notes panel) opens it at the chapter named by the <section>'s data-demo id —
+    keep the id and the chapter id in sync when adding or retitling a Levels 1–3 slide.
   • English only (Hebrew/RTL support removed 2026-09-17).
   • The BMAD flow map (W) is data-driven from FLOW and available on Level 4 slides; .flowmap-mount[data-phase]
     elements are filled by the engine.
@@ -75,6 +78,10 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 #notes.open{transform:none}
 #notes h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;font-family:'Heebo'}
 #notes .body{font-size:18px;line-height:1.7;font-weight:300}
+.notes-demo{margin-left:12px;font:700 11.5px 'Heebo';color:#0a1f3d;background:var(--cyan);border:0;border-radius:20px;padding:3px 10px;cursor:pointer;letter-spacing:0;text-transform:none;vertical-align:middle}
+.notes-demo:hover{background:#fff}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:80;font-family:'Heebo';font-size:14px;font-weight:600;color:#e8f1fb;background:rgba(5,13,28,.94);border:1px solid rgba(0,200,255,.35);padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translateX(-50%)}
 #notes .body b{color:#fff;font-weight:600}
 #notes .body code{background:rgba(255,255,255,.12);color:#bfe9ff}
 .notes-src{display:none}
@@ -1636,7 +1643,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 
     <!-- ══════════════════ LEVEL 13 ══════════════════ -->
 <!-- ═══ 1 · HERO · Levels 1–3 ═══ -->
-<section class="slide hero" data-level="1">
+<section class="slide hero" data-level="1" data-demo="foundations">
   <svg viewBox="0 0 1280 720" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.4" aria-hidden="true">
     <g stroke="#2a4d7a" stroke-width="1" fill="none"><path d="M120,120 L360,230 L300,440 M360,230 L640,160 L900,320 M640,160 L740,420 M900,320 L1140,220"/></g>
     <g fill="#00c8ff"><circle cx="120" cy="120" r="5"/><circle cx="360" cy="230" r="7"/><circle cx="640" cy="160" r="6"/><circle cx="900" cy="320" r="8"/><circle cx="1140" cy="220" r="5"/><circle cx="300" cy="440" r="5"/><circle cx="740" cy="420" r="5"/></g>
@@ -1655,7 +1662,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 2 · Agentic Engineering · What is an agent? ═══ -->
-<section class="slide dark" data-level="1">
+<section class="slide dark" data-level="1" data-demo="eight-levels">
   <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
   <h2 class="s-title">The 8 levels — how much responsibility moves to the agent</h2>
   <div class="s-body">
@@ -1684,7 +1691,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> Levels differ by how much responsibility moves to the agent, not "how much AI".<br><b>Say:</b> level 1 = line completion → level 8 = agent teams without close supervision · not linear: level 5 in one repo, level 2 in another<br><b>Rule:</b> jumping past level 3 without mastering it is the most common failure — skills and subagents before basic context give worse results than level 2.<br><b>Demo:</b> ① open <code>projects/file-browser/README.md</code> at "Growth across the course" ② same small repo gains a <code>.claude/</code> layer per level: CLAUDE.md + rules (1–3), <code>/codify</code> (4), <code>.mcp.json</code> + marketplace (5), hooks + CONTRACT.md (6), workflow + team agents (7–8) ③ <code>ls .claude</code> — everything from today is already there<br><b>Reset:</b> none — read only</div>
 </section>
 
-<section class="slide" data-level="1">
+<section class="slide" data-level="1" data-demo="what-is-an-agent">
   <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
   <h2 class="s-title">What is an agent? — a model, tools, and a loop</h2>
   <div class="s-body">
@@ -1711,7 +1718,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 
 <!-- ═══ 4 · Claude Code · The agent loop, turn by turn (ported .ctxrt round-trip) ═══ -->
 <!-- ═══ 5 · Claude Code · Install, check, commands ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="install-commands">
   <div class="s-head"><span class="s-kicker">Claude Code</span></div>
   <h2 class="s-title">Install, check, and the commands you'll live in</h2>
   <div class="s-body">
@@ -1744,7 +1751,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 6 · Claude Code · Configuration & Plan Mode ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="config-plan-mode">
   <div class="s-head"><span class="s-kicker">Claude Code</span></div>
   <h2 class="s-title">Configuration &amp; Plan Mode — set the harness, then think first</h2>
   <div class="s-body">
@@ -1773,7 +1780,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 7 · Prompt Engineering · Anatomy of a great prompt (ported .cwin) ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="prompt-anatomy">
   <div class="s-head"><span class="s-kicker">Prompt Engineering</span></div>
   <h2 class="s-title">Anatomy of a great prompt — six layers, one message</h2>
   <div class="s-body">
@@ -1818,7 +1825,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 8 · Prompt Engineering · Same task, two prompts ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="two-prompts">
   <div class="s-head"><span class="s-kicker">Prompt Engineering</span></div>
   <h2 class="s-title">Same task, two prompts — every clause removes a wrong guess</h2>
   <div class="s-body">
@@ -1847,7 +1854,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 9 · Prompting Best Practices · Seven techniques ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="seven-techniques">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
   <h2 class="s-title">Seven techniques — they stack, none rescues a bad prompt alone</h2>
   <div class="s-body">
@@ -1867,7 +1874,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 10 · Prompting Best Practices · What changed with Claude 5 ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="claude5-scaffolding">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
   <h2 class="s-title">Claude 5 — drop the old scaffolding</h2>
   <div class="s-body">
@@ -1887,7 +1894,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 10b · Prompting Best Practices · Opus 5.5 / Sonnet 5.5 / Fable 5.1 (new 2026-10-08) ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="three-models">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
   <h2 class="s-title">Three models, three temperaments — one brief</h2>
   <div class="s-body">
@@ -1918,7 +1925,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 11 · Prompting Best Practices · Tips & anti-patterns ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="tips-anti-patterns">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
   <h2 class="s-title">Tips &amp; anti-patterns — ask for an answer, or for an action</h2>
   <div class="s-body">
@@ -1943,7 +1950,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 12 · Context Ceiling · The core problem (ported .dc-rack LEDs + new ceiling tank) ═══ -->
-<section class="slide" data-level="2">
+<section class="slide" data-level="2" data-demo="agent-loop-window">
   <div class="s-head"><span class="s-kicker">Context Ceiling</span></div>
   <h2 class="s-title">The agent loop, turn by turn — the whole window ships every time</h2>
   <div class="s-body">
@@ -1988,7 +1995,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> Every action is the same cycle — think → act (schema'd tool call) → observe → repeat — and the whole window ships each turn.<br><b>Say:</b> Claude Code = Anthropic's official agentic CLI; ideas carry to Cursor, Aider, Codex CLI, Gemini CLI · animation: window sent → reply added → agent edits files → sends again with the reply<br><b>Rule:</b> skip "observe" and the agent acts blind — "too fast" runs drift.<br><b>Demo:</b> no new run — reuse the "What is an agent?" session: ① point at the status line (mode, model, tokens used) — that token count is the whole window, resent every turn ② ask one short follow-up and watch the count grow by that turn<br><b>Reset:</b> none</div>
 </section>
 
-<section class="slide dark" data-level="2">
+<section class="slide dark" data-level="2" data-demo="missed-call-sites">
   <div class="s-head"><span class="s-kicker">Context Ceiling</span></div>
   <h2 class="s-title">Worked example — the missed call sites</h2>
   <div class="s-body">
@@ -2013,7 +2020,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> A worked example: an agent misses call sites that sit outside its window.<br><b>Say:</b> task: make <code>validateToken()</code> async · grep found 2 of 5 call sites — too many hits to fit, the agent read only part · CI broke 4 hours later, in another team's branch — hard to trace<br><b>Rule:</b> not an agent bug — a missing capability layer above it. That layer is context engineering.<br><b>Demo:</b> ① Shift+Tab to <i>plan mode on</i> first — the repo defaults to <code>acceptEdits</code>, so without it the rename just happens ② prompt <code>Rename the kind discriminant to nodeType everywhere.</code> + in terminal <code>grep -rn "\.kind\b\|kind ===" src checks</code> — ~30 hits in 11 files: <code>checks/adapter-parity.ts</code> (15), <code>TypeIcon.tsx DetailPane.tsx TreeRow.tsx SidebarTree.tsx findNode.ts fileKind.ts entryOrder.ts fsaSource.ts webkitSource.ts appReducer.ts</code> (the type itself, <code>types.ts</code>, uses <code>kind:</code> and needs its own search) ③ small repo: the plan finds them all — contrast with a big-repo miss ④ <b>reject the plan</b><br><b>Reset:</b> none if rejected in plan mode; if anything was written — <code>git checkout -- src checks</code></div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="context-command">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title"><code>/context</code> — see what fills the window</h2>
   <div class="s-body">
@@ -2028,7 +2035,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> <code>/context</code> shows exactly what is in the window.<br><b>Say:</b> categories depend on setup: system · memory · skills · custom agents · MCP tools · messages · autocompact buffer (left: no MCP row; middle: no buffer row) · default window: Sonnet 4.6 / Opus 4.6 200K (1M only via <code>[1m]</code>, plan-gated); Fable 5.x, Sonnet 5+, Haiku 5.5, Opus 4.7+ run 1M by default — on the Anthropic API <i>and</i> on Bedrock / Google Cloud / Foundry (<code>CLAUDE_CODE_DISABLE_1M_CONTEXT=1</code> forces 200K); native-1M models auto-compact at ~967K — a model property, not caching · messages is what grows as you work (7% → 33%)<br><b>Rule:</b> when messages nears most of the window, <code>/compact</code> — don't wait for the agent to forget. Run it when the agent "feels off".<br><b>Demo:</b> ① <code>/context</code> — system · MCP (3 servers) · agents (5) · memory (CLAUDE.md ×2 + <code>architecture.md</code>) · skills (33 folders = 4 manual + 29 BMAD; <code>generate-fixture</code> hidden — check the visible count live before class, commands may also be listed) · messages; say: two project CLAUDE.md because the folder sits inside the AI-Courses repo<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="where-context-lives">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Where context lives — global vs project</h2>
   <div class="s-body">
@@ -2063,7 +2070,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> Context lives in two homes: global <code>~/.claude/</code> and project <code>./.claude/</code>.<br><b>Say:</b> global = applies to every project (personal prefs) · project = this repo only, committed to git for the team · CLAUDE.md, rules, skills, agents, auto-memory, MCP<br><b>Rule:</b> matters in every project → global; specific to this team or stack → project.<br><b>Demo:</b> ① <code>find .claude -maxdepth 2 -not -path '*/skills/bmad-*'</code> and <code>ls .mcp.json CLAUDE.md src/lib/CLAUDE.md</code> — where each thing lives ② open the interactive Context Map — click a file to see when it loads and what it costs<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide dark" data-level="3">
+<section class="slide dark" data-level="3" data-demo="when-context-loads">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">When context loads — at start or on demand</h2>
   <div class="s-body">
@@ -2100,7 +2107,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> Context loads on two shelves: at session start (paid every turn) or on demand (free until triggered).<br><b>Say:</b> start: system prompt, CLAUDE.md, always-on rules, MEMORY.md, skill/agent names+descriptions, MCP tool names · after <code>/compact</code> CLAUDE.md, unscoped rules and memory reload from disk, but the skill list does not · on demand: <code>paths:</code> rules, skill body, MCP schemas, file reads, subagent summaries · fixed cost vs variable cost<br><b>Rule:</b> before adding to CLAUDE.md — needed every turn? If not, a <code>paths:</code> rule.<br><b>Demo:</b> ① <code>/context</code> — note Memory files ② <code>Read src/lib/format.ts</code> → <code>/context</code>: <code>src/lib/CLAUDE.md</code> appears — loaded on demand (the Memory hierarchy slide refers back to this)<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="claude-md">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title"><code>CLAUDE.md</code> — the constitution</h2>
   <div class="s-body">
@@ -2150,7 +2157,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> <code>CLAUDE.md</code> loads every session and after every compaction — your highest-leverage artifact.<br><b>Say:</b> README = "what" for humans; CLAUDE.md = "how" for the agent · order: Forbidden (each with its why) → Conventions → Stack → Commands → Open questions · top of file gets the most reliable attention (primacy)<br><b>Rule:</b> loaded every turn — concise wins.<br><b>Demo:</b> ① <code>cat CLAUDE.md</code> — 72 lines, Forbidden → Conventions → Stack → Commands → Open questions<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="memory-hierarchy">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Memory hierarchy &amp; auto-memory — four layers stack</h2>
   <div class="s-body">
@@ -2175,7 +2182,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> Claude walks up from cwd and stacks every CLAUDE.md — four layers.<br><b>Say:</b> ① managed policy — enforced (macOS <code>/Library/Application Support/ClaudeCode/</code>, Linux/WSL <code>/etc/claude-code/</code>, Windows <code>C:\Program Files\ClaudeCode\</code>) ② user <code>~/.claude/CLAUDE.md</code> ③ project <code>./CLAUDE.md</code> + parents, read last · ④ <code>sub/CLAUDE.md</code> loads lazily when Claude reads a file there · auto-memory: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code>, first 200 lines / 25KB each session<br><b>Rule:</b> layers 1–3 stack, don't override; only managed policy is enforced. Auto-memory can drift — check it, try two weeks before dismissing.<br><b>Demo:</b> ① refer back to the "When context loads" run: Memory files showed user + two project CLAUDE.md (folder inside AI-Courses repo) = layers 2–3 stacking; <code>src/lib/CLAUDE.md</code> appeared only after reading <code>format.ts</code> = layer 4 — no re-run ② <code>/memory</code> — shows locations, toggles auto-memory ③ <code>cat .gitignore</code> — <code>CLAUDE.local.md</code> and <code>.claude/settings.local.json</code> listed by hand<br><b>Reset:</b> none — read only</div>
 </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="rules">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Rules — always-on or path-scoped</h2>
   <div class="s-body">
@@ -2215,7 +2222,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> A rule file in <code>.claude/rules/</code> loads two ways — the frontmatter decides.<br><b>Say:</b> <code>.claude/rules/</code> team, <code>~/.claude/rules/</code> global · same file, same body · no frontmatter = always-on · <code>paths:</code> (array of globs) = loads only when a matching file is read · after <code>/compact</code> a path-scoped rule drops until a matching file is read again<br><b>Rule:</b> the biggest token-saving lever — the rule stays out of context until you touch matching files.<br><b>Demo:</b> ① <code>cat .claude/rules/architecture.md</code> — no frontmatter; in <code>/context</code> from turn one ② <code>head -3 .claude/rules/sources.md</code> — <code>paths: ["src/lib/sources/**"]</code>; absent in <code>/context</code> ③ <code>Read src/lib/sources/pickFolder.ts and summarize the capability check.</code> → <code>/context</code> again: <code>sources.md</code> loaded<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="skills">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Skills — pay for the body only when used</h2>
   <div class="s-body">
@@ -2247,7 +2254,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> A skill is a folder with a <code>SKILL.md</code> — the trick is how it loads.<br><b>Say:</b> name + description always in context (tiny) · full body loads only when invoked · dozens installed, pay almost nothing<br><b>Rule:</b> the description decides whether the skill ever runs — vague never gets picked, specific does. Manual-only? <code>disable-model-invocation: true</code> drops the description too.<br><b>Demo:</b> ① <code>/context</code> — shows <code>add-detail-handler</code> and <code>architecture-audit</code> but <b>not</b> <code>generate-fixture</code> (<code>disable-model-invocation: true</code>); type <code>/generate-fixture</code> — still runs<br><b>Reset:</b> <code>/clear</code>; if <code>/generate-fixture</code> created a folder — delete it</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="mcp">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">MCP — new tools, loaded lazily</h2>
   <div class="s-body">
@@ -2283,7 +2290,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> MCP servers add tools and load lazily, like the rest.<br><b>Say:</b> <code>.mcp.json</code> (project, committed) or <code>~/.claude.json</code> (user); manage with <code>/mcp</code> · tool names at start (cheap), full schemas deferred · stdio = local process (<code>command</code>+<code>args</code>); HTTP = remote (<code>type</code>+<code>url</code>) · <code>${VAR}</code> expands from env — commit the file, keep secrets out<br><b>Rule:</b> a chatty server adds thousands of tokens — <code>/context</code> shows the MCP tools cost; <code>/doctor</code> flags unused servers.<br><b>Demo:</b> ① <code>cat .mcp.json</code> — two stdio servers (<code>design-tokens</code>, <code>fs-raw</code>) + one HTTP (<code>context7</code>); <code>${TOKENS_CSS:-…}</code> expands from env ② <code>/mcp</code> — server list and status<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="custom-agents">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Custom agents — a specialist in one file</h2>
   <div class="s-body">
@@ -2299,7 +2306,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> A custom agent is a markdown file in <code>.claude/agents/</code> — a specialist with its own prompt, tools and fresh window.<br><b>Say:</b> names + descriptions cost a little context (Custom agents in <code>/context</code>) · good fits: code-reviewer, test-writer, security-auditor — repeatable, specialized jobs<br><b>Rule:</b> install the ones you use, not everything. Building and orchestrating → levels 7–8.<br><b>Demo:</b> ① <code>ls .claude/agents</code> — five agents ② <code>cat .claude/agents/layer-reviewer.md</code> — <code>tools: Read, Grep, Glob</code> makes it read-only; <code>model: sonnet</code>, <code>maxTurns: 20</code><br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide dark" data-level="3">
+<section class="slide dark" data-level="3" data-demo="subagents">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Subagents — a fresh window, a short summary back</h2>
   <div class="s-body">
@@ -2347,7 +2354,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> A subagent gets an isolated window, does the heavy reading, and returns only a short summary.<br><b>Say:</b> animation: main at 8,000 → subagent reads 50 files (~47K) → 5-line summary → main grows only 120 · the <code>layer-reviewer</code> agent from the last slide is what we dispatch<br><b>Rule:</b> Opus 5 delegates more readily than prior models (its guide: "do not use subagents to verify or double-check your own work"; Opus 5.5 starts from the same patterns) — caps: <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> and <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code>; don't spawn one just to "double-check". Teams → levels 7–8.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/layer-violation.patch</code> — plants a react import in <code>src/lib/format.ts</code> (used, so tsc/oxlint stay green) ② <code>Use the layer-reviewer agent to review src/lib.</code> (or <code>@agent-layer-reviewer review src/lib</code>) — own window, short summary flags <code>format.ts</code><br><b>Reset:</b> <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> to confirm clean</div>
 </section>
 
-<section class="slide dark" data-level="3">
+<section class="slide dark" data-level="3" data-demo="compact">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title"><code>/compact</code> — summarize, don't forget</h2>
   <div class="s-body">
@@ -2366,7 +2373,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
     </section>
 
 <!-- ═══ 24 · Knowledge Graph · Beyond grep ═══ -->
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="beyond-grep">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">Beyond grep — a knowledge graph of your code, over MCP</h2>
   <div class="s-body">
@@ -2405,7 +2412,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 25 · Knowledge Graph · Install & use ═══ -->
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="graph-install">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">Install &amp; use — one command wires Claude Code</h2>
   <div class="s-body">
@@ -2437,7 +2444,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ Knowledge Graph · The graph UI ═══ -->
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="graph-ui">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">See it — the built-in graph UI</h2>
   <div class="s-body">
@@ -2456,7 +2463,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ 26 · Knowledge Graph · The commands ═══ -->
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="graph-commands">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">The commands — 15 MCP tools, also a CLI</h2>
   <div class="s-body">
@@ -2487,7 +2494,7 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 </section>
 
 <!-- ═══ Wrap-up · Levels 1–3 homework ═══ -->
-<section class="slide" data-level="3">
+<section class="slide" data-level="3" data-demo="homework">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
   <h2 class="s-title">Homework — apply it to your own project</h2>
   <div class="s-body">
@@ -4855,12 +4862,14 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <div class="hud">
     <button data-act="notes">🎙 Notes (N)</button>
     <button data-act="flowmap" hidden>🗺 Flow (W)</button>
+    <button data-act="demo" hidden>▶ Demo (D)</button>
     <button data-act="full">⛶ Full (F)</button>
   </div>
 </div>
-<div id="notes"><h4>🎙 Notes</h4><div class="body" id="notesBody"></div></div>
+<div id="notes"><h4>🎙 Notes <button id="notesDemo" class="notes-demo" hidden title="Open the live demo at this slide (D)">▶ Demo (D)</button></h4><div class="body" id="notesBody"></div></div>
 <div id="flowmap"></div>
 <div id="lightbox"><img id="lbImg" src="" alt=""></div>
+<div id="toast"></div>
 
 <div id="barwrap"><div id="bar"></div></div>
 
@@ -4875,6 +4884,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 <tr><td><kbd>M</kbd></td><td>Slide map — all slides, grouped by level</td></tr>
 <tr><td><kbd>W</kbd></td><td>BMAD flow map (Level 4 slides)</td></tr>
 <tr><td><kbd>N</kbd></td><td>Presenter notes</td></tr>
+<tr><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–3); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the course</td></tr>
 </table>
@@ -4905,6 +4915,7 @@ function render(){
   const _cur=slides[si];
   setFlowActive(fm,{steps:_cur.dataset.step?_cur.dataset.step.split(','):null});
   flowBtn.hidden=LEVELS[levelOf(si)].key!=='L4';      // the BMAD flow map belongs to the Level 4 slides
+  const _dk=!!_cur.dataset.demo; demoBtn.hidden=!_dk; notesDemo.hidden=!_dk;   // live demo exists for this slide (Levels 1–3)
   paint();
 }
 function next(){ if(si<slides.length-1){si++;fi=frags().length;render();} }
@@ -4930,6 +4941,7 @@ addEventListener('keydown',e=>{
   else if(['PageUp','ArrowUp'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
+  else if(e.key==='d'||e.key==='D'){e.preventDefault();openDemo();}   // live demo (IDE replica) at this slide's chapter
   else if(e.key==='w'||e.key==='W'){if(LEVELS[levelOf(si)].key==='L4')toggleFlowmap();}   // BMAD flow map — Level 4 slides only
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
@@ -4943,9 +4955,22 @@ document.querySelector('.hud').addEventListener('click',e=>{
   const a=e.target.dataset.act; if(!a)return;
   if(a==='notes')document.getElementById('notes').classList.toggle('open');
   if(a==='flowmap')toggleFlowmap();
+  if(a==='demo')openDemo();
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 const flowBtn=document.querySelector('.hud [data-act="flowmap"]');
+// ── live demo (RavTech-L1-3-Live-Demo.html): one chapter per Levels 1–3 slide, keyed by data-demo on the <section>.
+//    D (or the ▶ Demo chip) opens the player in a reusable window named rtDemo and re-seeks it via postMessage.
+const demoBtn=document.querySelector('.hud [data-act="demo"]'), notesDemo=document.getElementById('notesDemo');
+const DEMO_URL='RavTech-L1-3-Live-Demo.html'; let demoWin=null, _toastT=0;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400);}
+function openDemo(){
+  const id=slides[si].dataset.demo; if(!id){toast('No live demo for this slide');return;}
+  if(demoWin&&!demoWin.closed){ try{demoWin.postMessage({type:'rtDemo.chapter',chapter:id,play:false},'*');}catch(_){} demoWin.focus(); return; }
+  demoWin=window.open(DEMO_URL+'?chapter='+encodeURIComponent(id),'rtDemo');
+}
+notesDemo.addEventListener('click',e=>{e.stopPropagation();openDemo();});
+addEventListener('message',e=>{ if(e.data&&e.data.type==='rtDeck.goto'&&Number.isInteger(e.data.slide)) goto(e.data.slide-1); });
 
 
 // ===== topic steppers — each session keeps its OWN topic vocabulary/colors (verbatim TOPICS arrays) =====
