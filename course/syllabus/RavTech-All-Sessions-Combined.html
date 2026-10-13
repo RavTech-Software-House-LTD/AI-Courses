@@ -2654,7 +2654,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         </div>
       </div>
     </div>
-    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework()">▶ Open the homework · <kbd>H</kbd></button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework()">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Wrap-up</span></div>
   <div class="notes-src"><b>Point:</b> Twelve exercises, one per Levels 1–3 idea — and every development prompt ships a real feature in a real project.<br><b>Say:</b> recommended project = they <b>build their own file-browser</b> (browser-only: folder → Finder-style tree, detail pane, image EXIF + preview; read-only, no server) with Claude Code first — their own way, not one of the 12 — plus a check command (typecheck + lint + a few tests); nothing to download · or their own project, if it has a check command · project rules (framework-free <code>src/lib</code>, no network / storage / writes, styles only via CSS variables, checks green) feed exercises 6 and 8 · exercises 2–4 and 10 each add one feature from the list (keyboard navigation, line count, PDF pages…) · 10 and 12 land in the committed <code>.mcp.json</code>, so teammates get them too · no card hands over a prompt or a command — they design them; the setup card is the only copy-paste<br><b>Rule:</b> a development prompt isn't done until the feature works, the checks are green, and it's committed.<br><b>Demo:</b> ① press <b>H</b> — walk the overlay: Read this first → the project spec, rules + feature list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps ② press <b>D</b> — the homework chapter of the live demo<br><b>Reset:</b> <b>H</b> / <b>Esc</b> closes the overlay; ticks are saved per browser (<code>rtL13Homework</code>)</div>
@@ -5267,7 +5267,6 @@ claude</pre></li>
 <tr><td><kbd>1</kbd>…<kbd>8</kbd></td><td>Jump to a level (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> all open Levels 1–3)</td></tr>
 <tr><td><kbd>M</kbd></td><td>Slide map — all slides, grouped by level</td></tr>
 <tr><td><kbd>W</kbd></td><td>BMAD flow map (Level 4 slides)</td></tr>
-<tr><td><kbd>H</kbd></td><td>Homework — the Levels 1–3 brief, full screen (Levels 1–3 slides) · <kbd>H</kbd> / <kbd>Esc</kbd> close</td></tr>
 <tr><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–3); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the course</td></tr>
@@ -5340,7 +5339,6 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home'){goto(0);} else if(e.key==='End'){goto(slides.length-1);}
   else if(e.key==='d'||e.key==='D'){e.preventDefault();openDemo();}   // live demo (IDE replica) at this slide's chapter
   else if(e.key==='w'||e.key==='W'){if(LEVELS[levelOf(si)].key==='L4')toggleFlowmap();}   // BMAD flow map — Level 4 slides only
-  else if(e.key==='h'||e.key==='H'){if(LEVELS[levelOf(si)].key==='L1–3'){e.preventDefault();toggleHomework();}}   // homework overlay — Levels 1–3 slides only
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 const notesEl=document.getElementById('notes');
@@ -5755,7 +5753,6 @@ function toggleHomework(){ if(hw.classList.toggle('open')) hwBody.focus({prevent
 function hwKey(e){   // true = the overlay consumed the key
   const k=e.key;
   if(k==='Escape'){ if(document.getElementById('help').classList.contains('on'))toggleHelp(); else toggleHomework(); return true; }
-  if(k==='h'||k==='H'){ e.preventDefault(); toggleHomework(); return true; }
   if(['?','/','f','F','b','B'].includes(k)) return false;   // help, fullscreen and the bar pin still work
   if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('#hwOverlay input,#hwOverlay summary,#hwOverlay a,#hwOverlay button')) return true;   // let the focused control act
   const pg=hwBody.clientHeight*.85, dy={ArrowDown:60,ArrowUp:-60,PageDown:pg,' ':pg,PageUp:-pg}[k];
