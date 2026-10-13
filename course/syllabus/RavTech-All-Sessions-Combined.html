@@ -23,6 +23,10 @@
   • Levels 1–3 also have an animated live demo (RavTech-L1-3-Live-Demo.html, an IDE replica, one chapter per slide):
     D (or the ▶ Demo chip in the notes panel) opens it at the chapter named by the <section>'s data-demo id —
     keep the id and the chapter id in sync when adding or retitling a Levels 1–3 slide.
+  • The Levels 1–3 homework is a full-screen overlay (#hwOverlay, static markup beside #gmap): H on a Levels 1–3 slide or
+    slide 29's button opens it; H / Esc / ✕ close. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+    prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
+    the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
   • The BMAD flow map (W) is data-driven from FLOW and available on Level 4 slides; .flowmap-mount[data-phase]
     elements are filled by the engine.
@@ -95,7 +99,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   #stage{transform:none!important;width:1280px;height:auto;box-shadow:none;border-radius:0}
   .slide{display:flex!important;position:relative;inset:auto;page-break-after:always;width:1280px;height:720px;overflow:hidden}
   .fragment{opacity:1!important;transform:none!important}
-  #progress,#counter,.hud,#notes,#flowmap,#barwrap,#gmap,#help{display:none!important}
+  #progress,#counter,.hud,#notes,#flowmap,#barwrap,#gmap,#help,#hwOverlay{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
 .hud button[hidden]{display:none}
@@ -601,7 +605,7 @@ html:fullscreen #barwrap,html:-webkit-full-screen #barwrap{z-index:2147483647}
   transition:opacity .2s ease,visibility .2s;direction:ltr}
 #bar.hide{opacity:0;visibility:hidden;pointer-events:none}
 #bar.pin{border-color:rgba(0,200,255,.45)}
-html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
+html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2147483646}
 #bar button{font:inherit;font-size:12px;font-weight:700;color:#a9bcd6;background:transparent;
   border:1px solid transparent;border-radius:9px;padding:6px 8px;cursor:pointer;white-space:nowrap;
   display:flex;align-items:center;gap:5px;transition:.15s}
@@ -731,11 +735,126 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
 .l13-tag.cy{background:var(--cyan);color:#06243f}
 .l13-tag.or{background:var(--accent);color:#fff}
 .l13-tag.gr{background:var(--surface-2);color:var(--text-muted)}
-/* ── slide 29 · homework milestone map ── */
-.l13-hw td{font-size:13px;padding:6px 12px}
-.l13-hw td.k{white-space:nowrap}
-.l13-hw td.sl{white-space:nowrap;color:var(--text-muted);font-size:12px}
-.l13-hw .l13-tag{font-size:9.5px;padding:2px 7px;margin-left:6px;vertical-align:1px}
+/* ── slide 29 · homework: 12 exercises in three columns + the button that opens #hwOverlay ── */
+.l13-hwgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.l13-hwgrid .l13-rows{gap:7px}
+.l13-hwgrid .l13-row{padding:7px 11px;font-size:13.5px;gap:9px}
+.l13-hwgrid .l13-row small{margin-left:auto;font-size:11.5px;color:var(--text-muted);white-space:nowrap}
+.l13-hwgrid .l13-tag{font-size:9px;padding:2px 6px;margin-left:4px;vertical-align:1px}
+.l13-hwn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;
+  background:var(--navy);color:var(--cyan);font:700 11.5px 'JetBrains Mono',monospace}
+.l13-hwcta{display:flex;align-items:center;gap:18px;margin-top:20px}
+.l13-hwcta span{font-size:13.5px;line-height:1.45;color:var(--text-soft)}
+.l13-hwbtn{flex:none;font:800 15px 'Heebo',system-ui,sans-serif;color:#06243f;background:var(--cyan);border:0;border-radius:24px;
+  padding:11px 22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,200,255,.35)}
+.l13-hwbtn:hover{background:var(--cyan-soft)}
+.l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
+
+/* ── Levels 1–3 homework overlay (#hwOverlay · key H on Levels 1–3 slides · slide-29 button) ──
+   A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
+   #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
+#hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
+  font-family:'Heebo',system-ui,sans-serif;color:var(--text);direction:ltr}
+#hwOverlay.open{display:flex}
+#hwHead{flex:none;position:relative;display:flex;align-items:center;gap:20px;padding:16px 74px 13px 64px;
+  background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%);border-bottom:1px solid rgba(255,255,255,.08)}
+#hwHead .hl{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.3px}
+#hwHead .hl b{color:var(--cyan)}
+#hwHead .hs{font-size:12px;color:#9fb4d2;font-weight:500;margin-top:2px}
+#hwHead .hs b{color:#fff}
+#hwProg{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9fb4d2;white-space:nowrap}
+#hwProg b{color:var(--cyan)}
+#hwClose{position:absolute;top:50%;right:18px;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;padding:0;color:#9fb4d2;
+  background:rgba(5,13,28,.7);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+#hwClose:hover{color:#fff;border-color:var(--cyan)}
+#hwBody{flex:1;overflow:auto;outline:none}
+#hwOverlay .hw-wrap{max-width:980px;margin:0 auto;padding:30px 24px 64px}
+#hwOverlay a{color:var(--blue)}
+#hwOverlay .hw-kick{font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+#hwOverlay h1{font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.4px;color:var(--navy);margin:6px 0 8px}
+#hwOverlay .hw-sub{font-size:16px;line-height:1.55;color:var(--text-soft);max-width:780px}
+#hwOverlay ul{padding-left:20px;display:grid;gap:5px}
+/* A · read this first — the one thing nobody may miss */
+#hwOverlay .hw-must{margin:24px 0 4px;background:#fff7f0;border:2px solid var(--accent);border-radius:var(--r);
+  padding:20px 24px 20px;box-shadow:var(--sh-md)}
+#hwOverlay .hw-flag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#fff;background:var(--accent);border-radius:6px;padding:3px 10px}
+#hwOverlay .hw-must h2{font-size:25px;font-weight:900;line-height:1.2;color:var(--navy);margin:11px 0 7px}
+#hwOverlay .hw-must p{font-size:16px;line-height:1.55;color:var(--text)}
+#hwOverlay .hw-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+#hwOverlay .hw-steps div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 13px;
+  font-size:13.5px;line-height:1.4;color:var(--text-soft)}
+#hwOverlay .hw-steps b{display:block;font-size:15px;color:var(--navy)}
+#hwOverlay .hw-steps i{font-style:normal;font:700 11px 'JetBrains Mono',monospace;color:var(--accent);margin-right:5px}
+#hwOverlay .hw-seq{grid-template-columns:repeat(3,1fr);margin-top:0}
+#hwOverlay .hw-must .hw-fine{margin-top:13px;font-size:14px;color:var(--text-soft)}
+/* sections, cards, feature list */
+#hwOverlay .hw-sec{margin-top:38px}
+#hwOverlay .hw-sec>h2{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;color:var(--navy);margin-bottom:5px}
+#hwOverlay .hw-letter{flex:none;font:700 12px 'JetBrains Mono',monospace;color:var(--cyan);background:var(--navy);border-radius:7px;padding:3px 9px}
+#hwOverlay .hw-lead{font-size:14.5px;line-height:1.55;color:var(--text-soft);max-width:820px;margin-bottom:16px}
+#hwOverlay .hw-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+#hwOverlay .hw-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--sh-sm);
+  padding:16px 20px;font-size:14.5px;line-height:1.55;color:var(--text-soft)}
+#hwOverlay .hw-card h3{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:var(--navy);margin-bottom:6px}
+#hwOverlay .hw-card.hw-rec{border-top:4px solid var(--cyan)}
+#hwOverlay .hw-card.hw-rules{border-top:4px solid var(--accent)}
+#hwOverlay .hw-card b{color:var(--navy)}
+#hwOverlay .hw-feats{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:14px}
+#hwOverlay .hw-feats li{display:flex;gap:10px;align-items:baseline;background:var(--surface);border:1px solid var(--border);
+  border-radius:11px;padding:9px 13px;font-size:14px;line-height:1.45;color:var(--text-soft);box-shadow:var(--sh-sm)}
+#hwOverlay .hw-feats li:first-child{grid-column:1/-1}
+#hwOverlay .hw-feats li>i{flex:none;font-style:normal;font:700 11px 'JetBrains Mono',monospace;color:var(--cyan);
+  background:var(--navy);border-radius:5px;padding:1px 6px}
+#hwOverlay .hw-feats b{color:var(--navy)}
+#hwOverlay .hw-note{margin-top:14px;background:#dff6ff;border:1px solid var(--border);border-left:5px solid var(--cyan);
+  border-radius:14px;padding:12px 18px;font-size:14px;line-height:1.5;color:var(--text-soft)}
+#hwOverlay .hw-note b{color:var(--navy)}
+/* C · setup — the ONLY place with literal commands */
+#hwOverlay .hw-setup{background:var(--navy);color:#dce7f4;border-radius:var(--r);padding:20px 26px 22px;box-shadow:var(--sh-md)}
+#hwOverlay .hw-setup h3{color:#fff;font-size:16px;font-weight:800;margin-bottom:10px}
+#hwOverlay .hw-setup ol{padding-left:20px;display:grid;gap:10px;font-size:14.5px;line-height:1.5}
+#hwOverlay .hw-setup b{color:#fff}
+#hwOverlay .hw-setup code{background:rgba(0,200,255,.10);border:1px solid rgba(0,200,255,.28);color:var(--cyan);font-size:12.5px}
+#hwOverlay .hw-setup pre{margin-top:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:10px;
+  padding:12px 14px;font:500 13px/1.6 'JetBrains Mono',monospace;color:#cfe3f7;white-space:pre-wrap;overflow-wrap:anywhere}
+#hwOverlay .hw-setup pre .c{color:#7c93b5}
+/* D · exercise cards (Goal · Your challenge · Done when · Hint · Slide) */
+#hwOverlay .hw-task{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--sh-sm);
+  margin-bottom:16px;overflow:hidden}
+#hwOverlay .hw-thead{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border)}
+#hwOverlay .hw-thead input{flex:none;width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+#hwOverlay .hw-no{flex:none;font:700 12px 'JetBrains Mono',monospace;color:var(--cyan);background:var(--navy);border-radius:7px;padding:3px 9px}
+#hwOverlay .hw-task.done .hw-no{background:var(--green);color:#fff}
+#hwOverlay .hw-thead h4{font-size:16px;font-weight:800;line-height:1.3;color:var(--navy)}
+#hwOverlay .hw-thead .l13-tag{margin-left:auto;font-size:10px}
+#hwOverlay .hw-tbody{display:grid;gap:10px;padding:14px 18px 16px}
+#hwOverlay .hw-g,#hwOverlay .hw-ch,#hwOverlay .hw-dw{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;
+  font-size:14.5px;line-height:1.55;color:var(--text-soft)}
+#hwOverlay .hw-lbl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;
+  border-radius:5px;padding:3px 0;margin-top:2px}
+#hwOverlay .hw-g .hw-lbl{background:var(--surface-2);color:var(--blue)}
+#hwOverlay .hw-ch .hw-lbl{background:#fff7f0;color:var(--accent)}
+#hwOverlay .hw-dw .hw-lbl{background:#d8f5e8;color:#157a4f}
+#hwOverlay .hw-g>div,#hwOverlay .hw-ch>div{color:var(--text)}
+#hwOverlay .hw-dw ul{gap:3px}
+#hwOverlay .hw-tbody details{border:1px dashed var(--border);border-radius:9px;padding:8px 12px;font-size:14px;line-height:1.55;color:var(--text-soft)}
+#hwOverlay .hw-tbody summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--text-muted)}
+#hwOverlay .hw-tbody details[open] summary{margin-bottom:5px}
+#hwOverlay .hw-src{font-size:12.5px;color:var(--text-muted)}
+#hwOverlay .hw-src a{color:var(--blue);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(30,77,139,.35)}
+#hwOverlay .hw-src a:hover{color:var(--accent);border-color:var(--accent)}
+#hwOverlay .hw-end{margin-top:28px;text-align:center;font-size:13.5px;color:var(--text-muted)}
+@media (max-width:760px){
+  #hwHead{padding:14px 64px 12px 18px} #hwProg{display:none}
+  #hwOverlay .hw-wrap{padding:22px 16px 48px}
+  #hwOverlay .hw-steps{grid-template-columns:1fr 1fr} #hwOverlay .hw-seq{grid-template-columns:1fr}
+  #hwOverlay .hw-cols,#hwOverlay .hw-feats{grid-template-columns:1fr}
+  #hwOverlay .hw-g,#hwOverlay .hw-ch,#hwOverlay .hw-dw{grid-template-columns:1fr;gap:4px}
+  #hwOverlay .hw-lbl{justify-self:start;padding:2px 8px}
+  #hwOverlay .hw-thead{flex-wrap:wrap}
+}
 
 /* ── slide 2 · the agent loop: three nodes on a rail + a travelling lit dot ── */
 .anim-l13-loop{position:relative;height:84px}
@@ -2498,27 +2617,45 @@ html:fullscreen #gmap,html:fullscreen #help{z-index:2147483646}
   <div class="notes-src"><b>Point:</b> 15 tools in five jobs — index, find, trace, understand, trust; every one also runs as <code>cli &lt;tool&gt;</code>.<br><b>Say:</b> <code>trace_path</code> = who calls / what it calls · <code>detect_changes</code> = git diff → impacted symbols (scoped to the whole git repo — file-browser sits inside AI-Courses, so it shows deck changes; not demoed) · dead code = <code>--max-degree 0 --exclude-entry-points true --label Function</code> (without the label: 600+ folders/files) · <code>query_graph</code> = Cypher for anything else · <code>check_index_coverage</code> = was that file actually indexed<br><b>Rule:</b> an empty graph result means "not found in the index", not "doesn't exist" — check coverage before claiming dead code.<br><b>Demo:</b> ① <code>P=Users-netanele-repos-AI-Courses-projects-file-browser</code> ② <code>codebase-memory-mcp cli search_graph --project $P --name-pattern '.*Detail.*' --label Function</code> → <code>DetailPane</code>, <code>imageDetail</code> ③ <code>codebase-memory-mcp cli get_architecture --project $P</code> → 887 nodes, 1469 edges ④ <code>codebase-memory-mcp cli query_graph --project $P --query 'MATCH (f)-[:CALLS]-&gt;(g) WHERE g.name="findFileByPath" RETURN f.name, f.file_path LIMIT 5'</code> → <code>App src/App.tsx</code><br><b>Reset:</b> none — read-only</div>
 </section>
 
-<!-- ═══ Wrap-up · Levels 1–3 homework ═══ -->
+<!-- ═══ Wrap-up · Levels 1–3 homework — the full brief is the #hwOverlay (key H / the button below) ═══ -->
 <section class="slide" data-level="3" data-demo="homework">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-  <h2 class="s-title">Homework — one project, every concept</h2>
+  <h2 class="s-title">Homework — 12 exercises, real features</h2>
   <div class="s-body">
-    <p class="lead fragment" style="font-size:16px;margin:0 0 12px;max-width:none">Your <b>own repo</b> — or <b>build a new one</b>. Pick <b>one benchmark task</b> and plan it three times: <b>cold</b> → <b>with context</b> → <b>with the graph</b>. Count what it finds.</p>
-    <table class="tbl tight l13-hw fragment">
-      <tr><th>#</th><th>Milestone</th><th>Slides</th><th>Done when — the proof is in your repo</th></tr>
-      <tr><td class="k">M0</td><td class="k">Set up the harness</td><td class="sl">1–5 · 15</td><td><code>claude doctor</code> clean · one setting committed to the project, one kept personal · one agent loop annotated</td></tr>
-      <tr><td class="k">M1</td><td class="k">Benchmark, cold<span class="l13-tag or">run 1</span></td><td class="sl">3 · 12–14</td><td>Plan Mode, no <code>CLAUDE.md</code>: the plan found <b>X of Y</b> places to change · <code>/context</code> baseline logged</td></tr>
-      <tr><td class="k">M2</td><td class="k">Prompt craft</td><td class="sl">6–11</td><td>Vague vs six-layer prompt, both diffs kept · a Claude 5 rewrite · one brief on two models</td></tr>
-      <tr><td class="k">M3</td><td class="k">Plan, then build</td><td class="sl">5 · 11</td><td>A 3+ file change: one plan rejected with a reason, then approved · checks green · committed</td></tr>
-      <tr><td class="k">M4</td><td class="k">Context layer<span class="l13-tag or">run 2</span></td><td class="sl">14–19</td><td>Trimmed <code>CLAUDE.md</code> · always-on + <code>paths:</code> rule from real mistakes · a fresh session obeys · <b>X of Y</b></td></tr>
-      <tr><td class="k">M5</td><td class="k">Extend</td><td class="sl">20–22</td><td>A skill fires without being named · an MCP server <b>used</b> on a real task · a narrow custom agent ran</td></tr>
-      <tr><td class="k">M6</td><td class="k">Protect the window</td><td class="sl">23–24</td><td>A big read sent to a subagent, context with vs without · <code>/compact</code> with a focus, before/after</td></tr>
-      <tr><td class="k">M7</td><td class="k">Graph vs grep<span class="l13-tag or">run 3</span></td><td class="sl">25–28</td><td>3 structural questions, grep vs graph · coverage checked before "dead code" · <b>X of Y</b></td></tr>
-    </table>
-    <p class="take fragment" style="margin-top:14px;max-width:none"><b>Bring to Level 4:</b> repo tagged <code>l3-m0</code>…<code>l3-m7</code> · <code>LAB-LOG.md</code> · your X-of-Y trend · first <code>IMPLEMENTATION.md</code> rows · ⏱ ~5–6 h core<br><a href="RavTech-L1-3-Project.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ Full brief — task cards, hints &amp; stretch</a></p>
+    <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Every <b>development prompt</b> adds a small, real feature — you run it, the feature ships, your checks stay green. Recommended project: <b>build your own file-browser</b> with Claude Code first (the brief is inside) — or use your own project, if it has a check command.</p>
+    <div class="l13-hwgrid">
+      <div class="fragment">
+        <div class="l13-h">Harness &amp; prompts</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">1</span><span><code>settings.json</code> × 3 scopes</span><small>slide 5</small></div>
+          <div class="l13-row"><span class="l13-hwn">2</span><span>Six-layer prompt<span class="l13-tag or">feature</span></span><small>slide 6</small></div>
+          <div class="l13-row"><span class="l13-hwn">3</span><span>All seven techniques<span class="l13-tag or">feature</span></span><small>slide 8</small></div>
+          <div class="l13-row"><span class="l13-hwn">4</span><span>Claude 5–style prompt<span class="l13-tag or">feature</span></span><small>slide 9</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">Context</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">5</span><span>Read your <code>/context</code></span><small>slide 14</small></div>
+          <div class="l13-row"><span class="l13-hwn">6</span><span>Two rules + a skill</span><small>slides 19–20</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>An auto-memory entry</span><small>slides 16 · 18</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span><code>CLAUDE.md</code>, in order</span><small>slide 17</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">On demand &amp; MCP</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">9</span><span>A nested <code>CLAUDE.md</code></span><small>slides 16 · 18</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>context7 in <code>.mcp.json</code></span><small>slide 21</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>A read for a subagent</span><small>slide 23</small></div>
+          <div class="l13-row"><span class="l13-hwn">12</span><span>Code graph in <code>.mcp.json</code></span><small>slides 25–28</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework()">▶ Open the homework · <kbd>H</kbd></button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> One project, 8 milestones, every slide from 1–28 practised — and one benchmark task planned three times (cold → context → graph) so they <i>measure</i> what the layers buy.<br><b>Say:</b> track A = your own repo or an open-source fork (2k–30k lines, has a check command) · track B = build new, but grow it to ~15 files before M4 · benchmark = a real change touching 4+ files; count the places yourself first, then score each plan "found X of Y" · evidence, not artifacts — every file needs a dated reason it exists · full brief: <code>RavTech-L1-3-Project.html</code><br><b>Rule:</b> open Level 4 by picking two milestones at random and asking students to show the proof live.<br><b>Demo:</b> ① press <b>D</b> — the homework chapter walks file-browser as "what good looks like" per milestone ② open the brief from the slide link<br><b>Reset:</b> none</div>
+  <div class="notes-src"><b>Point:</b> Twelve exercises, one per Levels 1–3 idea — and every development prompt ships a real feature in a real project.<br><b>Say:</b> recommended project = they <b>build their own file-browser</b> (browser-only: folder → Finder-style tree, detail pane, image EXIF + preview; read-only, no server) with Claude Code first — their own way, not one of the 12 — plus a check command (typecheck + lint + a few tests); nothing to download · or their own project, if it has a check command · project rules (framework-free <code>src/lib</code>, no network / storage / writes, styles only via CSS variables, checks green) feed exercises 6 and 8 · exercises 2–4 and 10 each add one feature from the list (keyboard navigation, line count, PDF pages…) · 10 and 12 land in the committed <code>.mcp.json</code>, so teammates get them too · no card hands over a prompt or a command — they design them; the setup card is the only copy-paste<br><b>Rule:</b> a development prompt isn't done until the feature works, the checks are green, and it's committed.<br><b>Demo:</b> ① press <b>H</b> — walk the overlay: Read this first → the project spec, rules + feature list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps ② press <b>D</b> — the homework chapter of the live demo<br><b>Reset:</b> <b>H</b> / <b>Esc</b> closes the overlay; ticks are saved per browser (<code>rtL13Homework</code>)</div>
 </section>
 
     <!-- ══════════════════ LEVEL 4 ══════════════════ -->
@@ -4886,11 +5023,250 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <button onclick="toggleMap()">Close (M)</button></div>
   <div id="gmapBody"></div></div>
 
+<!-- Levels 1–3 homework — full-screen overlay (key H on Levels 1–3 slides, or slide 29's button; H / Esc / ✕ close).
+     Task-based by design: NO ready-made prompts or commands except in the Setup card. Ticks persist in localStorage rtL13Homework.
+     "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
+<div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Levels 1–3 homework">
+  <div id="hwHead">
+    <div><div class="hl">Levels 1–3 <b>homework</b></div><div class="hs">12 exercises · real features · press <b>H</b> / <b>Esc</b> to close</div></div>
+    <span id="hwProg"></span>
+    <button id="hwClose" type="button" aria-label="Close the homework" title="Close (H / Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="hwBody" tabindex="-1"><div class="hw-wrap">
+
+    <div class="hw-kick">Levels 1–3 · Homework</div>
+    <h1>12 exercises, real features</h1>
+    <p class="hw-sub">Twelve exercises across slides 5–28 — settings, prompting, context, memory, MCP, subagents and the code graph — on one real project. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>Every development prompt ships a real feature</h2>
+      <p>First you <b>build the base app</b> with Claude Code — your own way; that build is not one of the 12 exercises. Then exercises 2, 3, 4 and 10 each ask for a <b>development prompt</b>: a <b>real prompt you send to Claude Code in your project</b> that adds one small feature to it. The feature works in the running app, the checks pass, and you commit it. Not an essay about prompts — and not a prompt you write and never run. If the feature didn't ship, the exercise isn't done.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Run it</b>in your project, in a fresh session</div>
+        <div><i>2</i><b>It ships</b>the feature works in the app</div>
+        <div><i>3</i><b>Checks pass</b>your check command is green</div>
+        <div><i>4</i><b>Commit it</b>with the prompt saved alongside</div>
+      </div>
+      <p class="hw-fine">No card hands you a prompt or a command to paste — you design them; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project — students build it themselves; nothing to download -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Recommended project: build your own file-browser</h2>
+      <p class="hw-lead">One small, real codebase for all twelve exercises — and you build it. Big enough to need context, small enough to read.</p>
+      <div class="hw-steps hw-seq">
+        <div><i>1</i><b>Build the base app</b>from the spec below, with Claude Code — your own way. Not one of the 12 exercises.</div>
+        <div><i>2</i><b>Add a check command</b>early: typecheck + lint + a few tests, behind one command Claude can run.</div>
+        <div><i>3</i><b>Then add features</b>exercises 2, 3, 4 and 10 — each development prompt adds one feature from the list.</div>
+      </div>
+      <div class="hw-cols" style="margin-top:16px">
+        <div class="hw-card hw-rec">
+          <h3>📁 The spec — what you build</h3>
+          <p>A <b>browser-only file explorer</b>:</p>
+          <ul style="margin-top:6px">
+            <li>Pick a folder from your machine.</li>
+            <li>Browse it as a <b>Finder-style tree</b>.</li>
+            <li>A <b>detail pane</b> with file metadata — name, size, type, last modified.</li>
+            <li>For images: <b>dimensions + EXIF</b>, and an <b>image preview</b>.</li>
+          </ul>
+          <p style="margin-top:8px">No server, no network, no persistence — folder access is read-only.</p>
+          <p style="margin-top:8px">Suggested stack: <b>React + TypeScript + Vite</b> — your choice.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 Rules for your project</h3>
+          <p style="margin-bottom:6px">Every feature respects them — and they become material for exercises 6 and 8.</p>
+          <ul>
+            <li>A framework-free core: <code>src/lib/</code> never imports React (or your UI framework).</li>
+            <li>No network calls, no <code>localStorage</code> / IndexedDB, no writes.</li>
+            <li>Styling only through CSS variables in one tokens file.</li>
+            <li>Your check command — typecheck + lint + tests — stays green.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="hw-note"><b>Set up the check command early.</b> Every development prompt needs something Claude can <b>run</b> to prove the feature works (slide 9) — so build it together with the base app, before exercise 2: a typecheck, a lint, and a few tests, behind one command.</div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Pick features to add — one per development prompt</h3>
+      <p class="hw-lead" style="margin-bottom:0">Exercises 2, 3 and 4 each add a <b>different</b> feature from this list; exercise 10 adds one more.</p>
+      <ol class="hw-feats">
+        <li><i>1</i><span><b>Keyboard navigation in the tree</b> — ↑/↓ move, →/← expand/collapse, Enter selects</span></li>
+        <li><i>2</i><span><b>Line count</b> for text files in the detail pane</span></li>
+        <li><i>3</i><span><b>Page count</b> for PDFs in the detail pane</span></li>
+        <li><i>4</i><span><b>A filter box</b> above the tree</span></li>
+        <li><i>5</i><span><b>Expand-all / collapse-all</b> buttons</span></li>
+        <li><i>6</i><span><b>Relative time</b> next to the last-modified date ("3 days ago")</span></li>
+        <li><i>7</i><span><b>A breadcrumb</b> of the selected file's path</span></li>
+        <li><i>8</i><span><b>A "large file" badge</b> in the tree for files over 10 MB</span></li>
+        <li><i>9</i><span><b>A summary line</b> — total files · images</span></li>
+      </ol>
+      <div class="hw-note"><b>Your own project instead?</b> Fine — as long as it has a check command (tests, lint or build) that Claude can run. Skip the base build, and pick four small features of your own.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>You need <b>Node.js 20.19+ or 22.12+</b> (what current Vite needs), <b>git</b>, and <b>Claude Code</b> installed (slide 4).</li>
+          <li>Start in an <b>empty folder outside any repo that has its own <code>CLAUDE.md</code></b>. Claude Code also loads <code>CLAUDE.md</code> files from parent folders (slide 18), so someone else's instructions would leak into every exercise.
+<pre>mkdir file-browser &amp;&amp; cd file-browser
+git init
+claude</pre></li>
+          <li>Build the base app and its check command (section B), and commit — before exercise 2.</li>
+          <li>Commit after every exercise, so the order you built things in is visible in <code>git log</code>.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 12 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 12 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4><code>settings.json</code> at all three levels</h4><span class="l13-tag gr">Config</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Know which file a setting belongs in — and which one wins when two disagree.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Put one setting that fits each scope: a personal default in your <b>user</b> settings, something the whole team should share in the <b>project</b> settings, and something true only on your machine in the <b>local</b> settings. Then set the same key in two scopes, with different values, on purpose.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Each of the three files holds one setting that makes sense at that level.</li><li>The project file is committed; <code>git status</code> never shows the local file.</li><li>For the doubled key you can show, in a session, which value won — and say why.</li></ul></div>
+          <details><summary>Hint</summary>Pick a key with one visible value — <code>model</code>, or <code>effortLevel</code> (low · medium · high · xhigh) — not permissions: permission lists <b>merge</b> across scopes instead of overriding. Precedence: managed &gt; command-line flags &gt; local &gt; project &gt; user. Claude Code git-excludes <code>settings.local.json</code> when it creates the file — if you made it by hand, check <code>git status</code>.</details>
+          <div class="hw-src"><a href="#5" data-goto="5">Slide 5 · Configuration &amp; Plan Mode</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>A six-layer development prompt</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A prompt that ships a feature on the first run, because every layer removed a guess.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Pick a feature from the list. Write one development prompt with all six layers of slide 6 — <b>Role · Context + the reason · Task · Scope &amp; done · Format · Examples</b> — run it in a fresh session, and let it build.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works in the running app.</li><li>Your check command is green and the change is committed.</li><li>The prompt is saved with the commit, each of the six layers marked.</li></ul></div>
+          <details><summary>Hint</summary>The reason goes in Context — who it's for, what it enables. Scope &amp; done is the layer people drop: say what's in, what's out, and the check that proves it's done. Your project rules are ready-made scope lines.</details>
+          <div class="hw-src"><a href="#6" data-goto="6">Slide 6 · Anatomy of a great prompt</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>All seven techniques in one prompt</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Feel the seven techniques stack in one real prompt.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>A <b>different</b> feature. Write one development prompt that uses all seven techniques of slide 8 — <b>Be specific · Multishot · Give a role · XML structure · Dial effort, not words · Brief once · Data first</b> — label each one, run it, and let it build.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works, your check command is green, the change is committed.</li><li>Each technique is labelled in the saved prompt.</li><li>For <i>Dial effort, not words</i> you note the effort level you set for the run — the prompt itself never asks it to "think hard".</li></ul></div>
+          <details><summary>Hint</summary>Multishot = 3–5 diverse examples in <code>&lt;example&gt;</code> tags — inputs and the exact output you expect. Data first = the material (types, a component to imitate) before the question. Brief once = goal, reason, scope and done-when up front, then let it run.</details>
+          <div class="hw-src"><a href="#8" data-goto="8">Slide 8 · Seven techniques</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>A Claude 5–style development prompt</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Prompt Claude 5 the way it's tuned — a goal and a proof, not steps and adjectives.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>A <b>third</b> feature, written the way slide 9 says: a <b>goal + done-when</b> instead of steps · the <b>effort dial</b> instead of "think step by step" · <b>a check it can run</b> instead of "double-check" · <b>"Use X when… because…"</b> instead of CRITICAL / MUST · a <b>stated scope</b>, plus "note other bugs, don't fix them".</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works, your check command is green, the change is committed.</li><li>The prompt has no step list (unless the order matters), no "think step by step", no "double-check", no CRITICAL / MUST.</li><li>Claude's report lists other bugs it noticed — without fixing them — or says it found none.</li></ul></div>
+          <details><summary>Hint</summary>The check it can run already exists: your check command. For a UI feature, a look at the running app is a second one. One <code>IMPORTANT</code>, on the line it keeps skipping, is still fine.</details>
+          <div class="hw-src"><a href="#9" data-goto="9">Slide 9 · Claude 5 — drop the old scaffolding</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>What's in your context — and where it comes from</h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Know what you pay for on every turn, and which file or feature put it there.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Open a fresh session in your project and look at what fills the window. For each category, write down its size and its source — which file, folder or feature loaded it. Then send one real message and look again.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>A table in your notes: category · tokens · where it comes from.</li><li>The biggest category is named, plus one thing you'd cut — and why that's safe.</li><li>You can say which category grew after your message, and why.</li></ul></div>
+          <details><summary>Hint</summary>Slide 14's command. Categories depend on your setup — System prompt · System tools · MCP tools · Custom agents · Memory files · Skills · Messages · Free space · Autocompact buffer. <code>/memory</code>, <code>/skills</code> (press <code>t</code> to sort by tokens) and <code>/mcp</code> show where the pieces come from.</details>
+          <div class="hw-src"><a href="#14" data-goto="14">Slide 14 · <code>/context</code> — see what fills the window</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>Two rules and a skill</h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Pay for an instruction only where it applies — and package a procedure you repeat.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Turn two of your project rules (section B) into rule files: one that applies everywhere (<b>always-on</b>) and one that only matters in part of the tree (<b>path-scoped</b> — e.g. <code>src/lib/</code> or the styles). Then write <b>one skill</b> for a procedure you repeat in this project — your choice.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Both rules are committed under <code>.claude/rules/</code> — the always-on one has no frontmatter, the scoped one has <code>paths:</code>.</li><li>In a fresh session the scoped rule is absent at start and loads only after Claude reads a matching file — the terminal shows a one-line "Loaded …" notice.</li><li>The skill is listed in <code>/skills</code> and gets used — picked up from a plain request that doesn't name it, or invoked by name.</li></ul></div>
+          <details><summary>Hint</summary><code>paths:</code> takes a list of globs. A skill is a folder with a <code>SKILL.md</code>; its description decides whether it ever runs — say what it does, when to use it, and the words you'd naturally type.</details>
+          <div class="hw-src"><a href="#19" data-goto="19">Slide 19 · Rules</a> · <a href="#20" data-goto="20">Slide 20 · Skills</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>Something Claude remembers — <code>MEMORY.md</code></h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Teach Claude a project fact once — and have the next session know it.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Get one durable fact into your project's <b>auto-memory</b> — something a fresh session would otherwise get wrong (a preference, or a gotcha you hit in exercises 2–4). Then open the memory file and check what was actually written.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The entry is in your project's <code>MEMORY.md</code>, under <code>~/.claude/projects/&lt;project&gt;/memory/</code>.</li><li>A fresh session acts on it without being told.</li><li>You know how much of <code>MEMORY.md</code> loads at session start.</li></ul></div>
+          <details><summary>Hint</summary>Auto-memory is on by default. <code>/memory</code> lists the memory files — including the auto-memory folder — opens them, and toggles auto-memory. Only the first 200 lines / 25 KB load at start, so keep <code>MEMORY.md</code> short.</details>
+          <div class="hw-src"><a href="#16" data-goto="16">Slide 16 · When context loads</a> · <a href="#18" data-goto="18">Slide 18 · Memory hierarchy &amp; auto-memory</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>A <code>CLAUDE.md</code> that gets followed</h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A constitution the agent follows — short enough to pay for on every turn.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write the project's <code>CLAUDE.md</code> in slide 17's order: <b>Forbidden</b> (each with its reason) → <b>Conventions</b> → <b>Stack</b> → <b>Commands</b> → <b>Open questions</b>. Source it from your project rules (section B) and from what went wrong in exercises 2–4.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Five sections, in that order; every Forbidden line carries its reason.</li><li>Concise — every line earns its place.</li><li>A fresh session follows one of its rules without being told (transcript excerpt saved).</li></ul></div>
+          <details><summary>Hint</summary><code>/init</code> drafts one from the codebase — then cut it down. README says <i>what</i> the project is, for humans; <code>CLAUDE.md</code> says <i>how</i> to work in it, for the agent. The top of the file gets the most reliable attention.</details>
+          <div class="hw-src"><a href="#17" data-goto="17">Slide 17 · <code>CLAUDE.md</code> — the constitution</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>A nested <code>CLAUDE.md</code></h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Conventions that belong to one folder stay in that folder — and cost nothing elsewhere.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Give one subfolder — e.g. <code>src/lib/</code> — its own <code>CLAUDE.md</code> with conventions that only matter there. Prove it loads only when Claude works in that folder.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The nested file is committed.</li><li>At session start <code>/context</code> doesn't list it under Memory files.</li><li>After Claude reads a file in that folder, the terminal shows a one-line "Loaded …" notice and <code>/context</code> lists it.</li></ul></div>
+          <details><summary>Hint</summary>It's layer 4 of slide 18 — on demand, not at launch. After <code>/compact</code> it drops out until a file there is read again.</details>
+          <div class="hw-src"><a href="#16" data-goto="16">Slide 16 · When context loads</a> · <a href="#18" data-goto="18">Slide 18 · Memory hierarchy</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>context7, for the whole team</h4><span class="l13-tag ok">MCP</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Give Claude current library docs instead of its training memory — and give them to everyone who clones the repo.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Add the <b>context7</b> MCP server to the <b>project</b>, committed in <code>.mcp.json</code>. Then build one more feature with a development prompt where current docs matter (e.g. React or Vite) — and make sure the server was actually used.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>.mcp.json</code> with context7 is committed — and holds no secrets.</li><li><code>/mcp</code> shows it connected.</li><li>The feature works, your check command is green, the change is committed — and that prompt's transcript shows a context7 tool call fetching docs.</li></ul></div>
+          <details><summary>Hint</summary>context7 is a remote HTTP server — find its URL in context7's own docs. <code>claude mcp add</code> takes <code>--transport http</code> and <code>--scope project</code>; project scope writes <code>.mcp.json</code>. The first time, Claude Code asks you to approve project servers from <code>.mcp.json</code> (<code>claude mcp reset-project-choices</code> resets that choice).</details>
+          <div class="hw-src"><a href="#21" data-goto="21">Slide 21 · MCP</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>Hand the big read to a subagent</h4><span class="l13-tag cy">Context</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Do the heavy reading in another window, and bring home only the summary.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Pick a read-heavy job — map every place a function is used, or review a whole folder against your project rules. Send it to a <b>subagent</b>, and measure what it cost your main window.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The transcript shows the subagent ran, and only its summary came back.</li><li><code>/context</code> before and after: the main window grew by the summary, not by the files it read.</li><li>One line: a case where a subagent would be a waste.</li></ul></div>
+          <details><summary>Hint</summary>Ask in plain language, or name an agent with <code>@agent-…</code>. Built-in subagents (e.g. Explore, general-purpose) need no setup; <code>/agents</code> no longer opens a wizard — create an agent file directly, or ask Claude to.</details>
+          <div class="hw-src"><a href="#23" data-goto="23">Slide 23 · Subagents</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="12">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 12 done"><span class="hw-no">12</span><h4>A code graph for the whole team</h4><span class="l13-tag ok">MCP</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A structural index of your code that every teammate's Claude can query.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Install <b>codebase-memory-mcp</b> and register it in the <b>project's</b> <code>.mcp.json</code> — not only for you. Index the project and answer one structural question from the graph.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>.mcp.json</code> has a codebase-memory-mcp entry that uses the <b>command name</b> — no path into your home folder — so it works for teammates.</li><li><code>/mcp</code> shows it connected with the installer's user-level entry removed, so the project entry is the one doing the work.</li><li>The project is indexed, and one "who calls X?" question is answered by a graph tool in the transcript.</li></ul></div>
+          <details><summary>Hint</summary>Slide 26: the install script registers the server <b>for your user</b> by default — this exercise needs it in the project file. The slide's manual line uses <code>$(which …)</code>, which expands to a path in your home folder: fine for you, broken for a teammate. The bare command name works for anyone with the binary on their <code>PATH</code>. An empty graph result means "not in the index", not "doesn't exist".</details>
+          <div class="hw-src"><a href="#25" data-goto="25">Slide 25 · Beyond grep</a> · <a href="#26" data-goto="26">Slide 26 · Install &amp; use</a> · <a href="#28" data-goto="28">Slide 28 · The commands</a></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hw-end">Bring the repo to Level 4 — it's the project you keep building. Press <b>H</b> or <b>Esc</b> to return to the deck.</p>
+  </div></div>
+</div>
+
 <div id="help"><button id="helpX" onclick="toggleHelp()" title="Close (Esc)" aria-label="Close">&times;</button><h3>Keyboard</h3><table>
 <tr><td><kbd>→</kbd> <kbd>←</kbd> <kbd>Space</kbd></td><td>Next / previous slide (in Hebrew the arrows swap)</td></tr>
 <tr><td><kbd>1</kbd>…<kbd>8</kbd></td><td>Jump to a level (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> all open Levels 1–3)</td></tr>
 <tr><td><kbd>M</kbd></td><td>Slide map — all slides, grouped by level</td></tr>
 <tr><td><kbd>W</kbd></td><td>BMAD flow map (Level 4 slides)</td></tr>
+<tr><td><kbd>H</kbd></td><td>Homework — the Levels 1–3 brief, full screen (Levels 1–3 slides) · <kbd>H</kbd> / <kbd>Esc</kbd> close</td></tr>
 <tr><td><kbd>N</kbd></td><td>Presenter notes</td></tr>
 <tr><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–3); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
@@ -4933,6 +5309,7 @@ function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].quer
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const mapOpen=document.getElementById('gmap').classList.contains('on');
+  if(hw.classList.contains('open')&&hwKey(e))return;   // homework overlay owns the keyboard while open
   if(e.key==='Escape'){
     if(mapOpen){toggleMap();return;}
     if(document.getElementById('help').classList.contains('on')){toggleHelp();return;}
@@ -4951,6 +5328,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='n'||e.key==='N'){document.getElementById('notes').classList.toggle('open');}
   else if(e.key==='d'||e.key==='D'){e.preventDefault();openDemo();}   // live demo (IDE replica) at this slide's chapter
   else if(e.key==='w'||e.key==='W'){if(LEVELS[levelOf(si)].key==='L4')toggleFlowmap();}   // BMAD flow map — Level 4 slides only
+  else if(e.key==='h'||e.key==='H'){if(LEVELS[levelOf(si)].key==='L1–3'){e.preventDefault();toggleHomework();}}   // homework overlay — Levels 1–3 slides only
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 // lightbox
@@ -5356,6 +5734,40 @@ function toggleMap(){
   else m.classList.remove('on');
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
+
+// ── Levels 1–3 homework overlay (#hwOverlay): H on a Levels 1–3 slide, or slide 29's button, opens it; H / Esc / ✕ close.
+//    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer (rtL13Homework).
+const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody');
+function toggleHomework(){ if(hw.classList.toggle('open')) hwBody.focus({preventScroll:true}); }
+function hwKey(e){   // true = the overlay consumed the key
+  const k=e.key;
+  if(k==='Escape'){ if(document.getElementById('help').classList.contains('on'))toggleHelp(); else toggleHomework(); return true; }
+  if(k==='h'||k==='H'){ e.preventDefault(); toggleHomework(); return true; }
+  if(['?','/','f','F','b','B'].includes(k)) return false;   // help, fullscreen and the bar pin still work
+  if((k===' '||k==='Enter')&&e.target.closest&&e.target.closest('#hwOverlay input,#hwOverlay summary,#hwOverlay a,#hwOverlay button')) return true;   // let the focused control act
+  const pg=hwBody.clientHeight*.85, dy={ArrowDown:60,ArrowUp:-60,PageDown:pg,' ':pg,PageUp:-pg}[k];
+  if(dy!==undefined){ e.preventDefault(); hwBody.scrollBy({top:dy}); }
+  else if(k==='Home'){ e.preventDefault(); hwBody.scrollTop=0; }
+  else if(k==='End'){ e.preventDefault(); hwBody.scrollTop=hwBody.scrollHeight; }
+  return true;   // every other key (←/→, 1–8, M, N, D, W …) is swallowed — the deck never moves behind the overlay
+}
+document.getElementById('hwClose').onclick=()=>hw.classList.remove('open');
+hwBody.addEventListener('click',e=>{   // "Slide N" links: close, then jump (explicit link, not slide-click navigation)
+  const a=e.target.closest('[data-goto]'); if(!a)return;
+  e.preventDefault(); hw.classList.remove('open'); goto(+a.dataset.goto-1);
+});
+(function(){
+  const KEY='rtL13Homework', tasks=[...hw.querySelectorAll('.hw-task[data-ex]')], prog=document.getElementById('hwProg');
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ saved={}; }
+  const count=()=>{ prog.innerHTML='<b>'+tasks.filter(t=>t.classList.contains('done')).length+'</b> / '+tasks.length+' done'; };
+  tasks.forEach(t=>{
+    const b=t.querySelector('input[type=checkbox]'), id=t.dataset.ex;
+    b.checked=!!saved[id]; t.classList.toggle('done',b.checked);
+    b.addEventListener('change',()=>{ saved[id]=b.checked; t.classList.toggle('done',b.checked); count();
+      try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(_){} });
+  });
+  count();
+})();
 document.addEventListener('mousedown',e=>{
   const h=document.getElementById('help');
   if(h.classList.contains('on')&&!h.contains(e.target)&&!e.target.closest('#bar'))toggleHelp();

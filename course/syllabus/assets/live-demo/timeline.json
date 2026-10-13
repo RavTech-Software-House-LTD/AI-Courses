@@ -4488,7 +4488,7 @@
 },
 {
 "t": "caption",
-"text": "Homework: **one project** — your own repo or a new one. 8 milestones, and one **benchmark task** planned three times: cold → context → graph"
+"text": "Homework: **12 exercises**, one project — each **development prompt** builds a small feature in **your** project"
 },
 {
 "t": "wait",
@@ -4496,7 +4496,15 @@
 },
 {
 "t": "caption",
-"text": "**M0 · harness** — one setting shared with the team (committed), one kept personal, one machine-only. Here: file-browser's shared settings"
+"text": "recommended project: build your own **file-browser** — the brief is on the homework screen (**H** on slide 29)"
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**1 · `settings.json` at 3 levels** — user `~/.claude/` · project, committed (here) · local (slide 5)"
 },
 {
 "t": "file.open",
@@ -4514,19 +4522,25 @@
 },
 {
 "t": "caption",
-"text": "**M1 · run 1, cold** — count every place to change yourself (Y), then plan it with no `CLAUDE.md` and score: *found X of Y*"
+"text": "…the **local** level stays off git — `.claude/settings.local.json` is git-ignored"
+},
+{
+"t": "file.open",
+"path": ".gitignore",
+"line": 14
+},
+{
+"t": "file.highlight",
+"from": 29,
+"to": 29
 },
 {
 "t": "wait",
-"ms": 2500
+"ms": 2000
 },
 {
 "t": "caption",
-"text": "**M2 · prompt craft** — a one-liner vs six layers, each in a fresh session · a Claude 5 rewrite · one brief on two models"
-},
-{
-"t": "tree.expand",
-"path": ".claude/commands"
+"text": "**2 · six layers** — role · context · task · constraints · format · examples, each in its own tag (slide 6)"
 },
 {
 "t": "file.open",
@@ -4536,7 +4550,7 @@
 {
 "t": "file.highlight",
 "from": 12,
-"to": 36
+"to": 41
 },
 {
 "t": "wait",
@@ -4544,7 +4558,49 @@
 },
 {
 "t": "caption",
-"text": "**M3 · plan, then build** — send one plan back with a reason, approve the next, checks green, commit"
+"text": "**3 · seven techniques** — specific · examples · role · XML · effort · brief once · data first (slide 8)"
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**4 · Claude 5 style** — goal + done-when + a check it can run; `/effort`, not “think step by step” (slide 9)"
+},
+{
+"t": "file.highlight",
+"from": 22,
+"to": 34
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "claude.show"
+},
+{
+"t": "caption",
+"text": "**5 · `/context`** — write down what's loaded in your session (slide 14) — it closes this chapter"
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**6 · two rules + one skill** — `architecture.md` has no frontmatter → **always-on**…"
+},
+{
+"t": "file.open",
+"path": ".claude/rules/architecture.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 1,
+"to": 9
 },
 {
 "t": "wait",
@@ -4552,29 +4608,7 @@
 },
 {
 "t": "caption",
-"text": "**M4 · context layer** — `CLAUDE.md` in five ordered sections, Forbidden first, each line from a mistake *you* saw…"
-},
-{
-"t": "file.open",
-"path": "CLAUDE.md",
-"line": 1
-},
-{
-"t": "file.highlight",
-"from": 9,
-"to": 13
-},
-{
-"t": "wait",
-"ms": 2500
-},
-{
-"t": "caption",
-"text": "…plus one always-on and one `paths:` rule — prove the scoped one loads only after a matching read. Then **run 2**"
-},
-{
-"t": "tree.expand",
-"path": ".claude/rules"
+"text": "…`sources.md` starts with `paths:` → loads only after a matching read…"
 },
 {
 "t": "file.open",
@@ -4588,15 +4622,152 @@
 },
 {
 "t": "wait",
+"ms": 2000
+},
+{
+"t": "caption",
+"text": "…and a skill: only `name` + `description` sit in context until it runs (slides 19–20)"
+},
+{
+"t": "file.open",
+"path": ".claude/skills/add-detail-handler/SKILL.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 2,
+"to": 3
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "claude.show"
+},
+{
+"t": "caption",
+"text": "**7 · memory** — add a fact to auto-memory `MEMORY.md`, loaded each session; `/memory` opens it (slide 16)"
+},
+{
+"t": "claude.type",
+"text": "/memory"
+},
+{
+"t": "claude.ui",
+"lines": [
+"<span class=\"c-8\">❯</span> Auto-memory  true",
+"<span class=\"c-7\">❯ ~/.claude/CLAUDE.md</span>",
+"  ~/.claude/rules/context7.md",
+"  ~/.claude/rules/playwright.md",
+"  ~/repos/AI-Courses/CLAUDE.md",
+"  ~/repos/AI-Courses/.claude/rules/slide-titles.md",
+"  ~/repos/AI-Courses/.claude/rules/slide-theme.md",
+"  ~/repos/AI-Courses/.claude/rules/slide-navigation.md",
+"  ~/repos/AI-Courses/.claude/rules/bilingual-rtl.md",
+"  ~/repos/AI-Courses/.claude/rules/course-structure.md",
+"  ~/repos/AI-Courses/.claude/rules/chat-window.md",
+"  ~/repos/AI-Courses/.claude/rules/verify-facts.md",
+"  Project instructions   <span class=\"c-8\">Checked in at ./CLAUDE.md</span>",
+"  .claude/rules/architecture.md"
+],
+"dismiss": true
+},
+{
+"t": "wait",
 "ms": 2500
 },
 {
 "t": "caption",
-"text": "**M5 · extend** — a skill that fires without being named · an MCP server *used* on a real task · a custom agent with narrowed tools"
+"text": "**8 · a `CLAUDE.md` like slide 17** — five ordered sections, **Forbidden** first, each rule with its reason"
 },
 {
-"t": "tree.expand",
-"path": ".claude/skills"
+"t": "claude.ui.close"
+},
+{
+"t": "file.open",
+"path": "CLAUDE.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 9
+},
+{
+"t": "wait",
+"ms": 1200
+},
+{
+"t": "file.highlight",
+"from": 24
+},
+{
+"t": "wait",
+"ms": 900
+},
+{
+"t": "file.highlight",
+"from": 42
+},
+{
+"t": "wait",
+"ms": 900
+},
+{
+"t": "file.highlight",
+"from": 58
+},
+{
+"t": "wait",
+"ms": 900
+},
+{
+"t": "file.highlight",
+"from": 68
+},
+{
+"t": "wait",
+"ms": 2000
+},
+{
+"t": "caption",
+"text": "**9 · a nested `CLAUDE.md`** — `src/lib/CLAUDE.md` loads only when Claude reads a file under `src/lib/`"
+},
+{
+"t": "file.open",
+"path": "src/lib/CLAUDE.md",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 3,
+"to": 5
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**10 · context7 MCP** — one HTTP entry in the project's `.mcp.json`, committed with the repo"
+},
+{
+"t": "file.open",
+"path": ".mcp.json",
+"line": 1
+},
+{
+"t": "file.highlight",
+"from": 16,
+"to": 19
+},
+{
+"t": "wait",
+"ms": 2500
+},
+{
+"t": "caption",
+"text": "**11 · a subagent** — send it a task: its own window, only a summary comes back. `tools` + `model` = policy"
 },
 {
 "t": "file.open",
@@ -4613,19 +4784,20 @@
 "ms": 2500
 },
 {
-"t": "caption",
-"text": "**M6 · protect the window** — send a big read to a subagent, compare context with vs without · `/compact` with a focus, before/after"
-},
-{
-"t": "wait",
-"ms": 2000
-},
-{
 "t": "claude.show"
 },
 {
 "t": "caption",
-"text": "**M7 · run 3, with the graph** — three structural questions, grep vs graph. Who calls it?"
+"text": "**12 · codebase-memory-mcp** — install it, add it to **your** `.mcp.json`, ask a structural question…"
+},
+{
+"t": "term.cmd",
+"cmd": "codebase-memory-mcp --version",
+"out": "codebase-memory-mcp 0.10.8"
+},
+{
+"t": "wait",
+"ms": 1000
 },
 {
 "t": "term.cmd",
@@ -4638,7 +4810,7 @@
 },
 {
 "t": "caption",
-"text": "two callers: `App` (hop 2) and `findFileByPath` (hop 1) — compare with grep, and check index coverage before calling anything dead"
+"text": "…who calls `findNodeByPath`? `App` (hop 2) and `findFileByPath` (hop 1) — one query, no grep"
 },
 {
 "t": "wait",
@@ -4646,7 +4818,7 @@
 },
 {
 "t": "caption",
-"text": "Bring to Level 4: repo tagged `l3-m0…m7` · `LAB-LOG.md` · your X-of-Y trend — full brief behind the slide's link. Fresh window, your project"
+"text": "That's the twelve — press **H** on slide 29 for the full homework. Fresh window, your project:"
 },
 {
 "t": "claude.type",
