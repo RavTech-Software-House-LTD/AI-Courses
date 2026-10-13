@@ -2677,7 +2677,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Level 4 of 8: Compounding Engineering — now we produce the quality input that context amplifies.<br><b>Say:</b> context is an amplifier, not a filter — precise spec in → precise code out; vague in → vague out · main topic: <b>BMAD method</b>, install to delivery, 4 phases · running example <b>file-browser</b> (real BMAD 6.12.0 run in <code>_bmad-output/</code>); EARS examples from <b>bmad-habit-demo</b><br><b>Demo:</b> setup — <code>cd projects/file-browser &amp;&amp; claude</code> in one window, terminal for <code>ls</code>/<code>cat</code> in another; bring your <code>CLAUDE.md</code> files</div>
+  <div class="notes-src"><b>Point:</b> Level 4 of 8: Compounding Engineering — now we produce the quality input that context amplifies.<br><b>Say:</b> context is an amplifier, not a filter — precise spec in → precise code out; vague in → vague out · main topic: <b>BMAD method</b>, install to delivery, 4 phases · running example <b>file-browser</b> (real BMAD 6.12.0 run in <code>_bmad-output/</code>)<br><b>Demo:</b> setup — <code>cd projects/file-browser &amp;&amp; claude</code> in one window, terminal for <code>ls</code>/<code>cat</code> in another; bring your <code>CLAUDE.md</code> files</div>
 </section>
 
 <!-- ═══ 2 · Spec-Driven Dev — Vibe coding (051) ═══ -->
@@ -2726,10 +2726,10 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <div class="l4-pipe"><span class="lb on">Spec-driven</span><span class="ch spec">spec</span><span class="ar">→</span><span class="ch ag">AI agent</span><span class="ar">→</span><span class="ch">source code</span><span class="ar">→</span><span class="ch">binary</span></div>
     </div>
     <div class="l4-ears fragment">
-      <div class="r hd"><div>EARS pattern</div><div>Template</div><div>Example — real, from bmad-habit-demo's <span class="mn">prd.md</span></div></div>
-      <div class="r"><div class="pt">Event-driven</div><div class="tp">When E, the system shall X</div><div class="ex">When the user submits a new Habit with a name, the system shall create the Habit… <i>(FR-1)</i></div></div>
-      <div class="r"><div class="pt">State-driven</div><div class="tp">While S, the system shall X</div><div class="ex">While a Habit has no Completions at all, the system shall report Streak State Not Started… <i>(FR-17)</i></div></div>
-      <div class="r"><div class="pt">Unwanted</div><div class="tp">If X, then the system shall Y</div><div class="ex">If a day is missed, then the system shall never repair, adjust, or partially credit… <i>(FR-16)</i></div></div>
+      <div class="r hd"><div>EARS pattern</div><div>Template</div><div>Example — file-browser <span class="mn">prd.md</span> consequences, rewritten in EARS</div></div>
+      <div class="r"><div class="pt">Event-driven</div><div class="tp">When E, the system shall X</div><div class="ex">When the user selects a file in the tree, the system shall show its name, size, MIME type and last-modified date <i>(FR-3)</i></div></div>
+      <div class="r"><div class="pt">State-driven</div><div class="tp">While S, the system shall X</div><div class="ex">While no file is selected, the system shall show an empty state <i>(FR-3)</i></div></div>
+      <div class="r"><div class="pt">Unwanted</div><div class="tp">If X, then the system shall Y</div><div class="ex">If an image has no EXIF data, then the system shall omit the EXIF fields without raising an error <i>(FR-4)</i></div></div>
     </div>
     <div class="anim-l4-space fragment" style="margin-top:12px">
       <span class="lb">Interpretation space</span>
@@ -2740,7 +2740,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">AI interprets language probabilistically → ambiguity = variance in output. The spec is the source of truth; code is the build output.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Spec-Driven Dev</span></div>
-  <div class="notes-src"><b>Point:</b> The spec is the source of truth; code is a cheap build output.<br><b>Say:</b> ambiguity = output variance · EARS: trigger + scope + effect shrink interpretation · table examples are real (bmad-habit-demo FR-1, FR-17, FR-16)<br><b>Rule:</b> On a bug, first ask "did the spec say this?" — then fix code.<br><b>Demo:</b> ① <code>grep -n "ASSUMPTION" _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — every unapproved agent guess, tagged + indexed in §9 ② <code>grep -n "EARS" projects/bmad-habit-demo/_bmad-output/planning-artifacts/prds/prd-bmad-habit-demo-2026-07-05/prd.md</code> — the tagged FRs<br><b>Reset:</b> none — read-only.</div>
+  <div class="notes-src"><b>Point:</b> The spec is the source of truth; code is a cheap build output.<br><b>Say:</b> ambiguity = output variance · EARS: trigger + scope + effect shrink interpretation · BMAD's PRD writes testable consequences; EARS tightens them — rewrite one live (table = file-browser FR-3, FR-4)<br><b>Rule:</b> On a bug, first ask "did the spec say this?" — then fix code.<br><b>Demo:</b> ① <code>grep -n "ASSUMPTION" _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — every unapproved agent guess, tagged + indexed in §9 ② <code>sed -n 74,98p _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — FR-3/FR-4 consequences in plain English<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ 4 · Intent-Driven Dev — NEW topic ═══ -->
