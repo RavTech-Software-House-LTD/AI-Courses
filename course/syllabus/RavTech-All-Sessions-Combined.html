@@ -121,6 +121,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
 #fmHead .hl{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.3px}
 #fmHead .hl b{color:var(--cyan)}
 #fmHead .hs{font-size:12px;color:#9fb4d2;font-weight:500;margin-top:2px}
+#fmDocs{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,200,255,.4);border-radius:20px;padding:5px 13px}
+#fmDocs:hover{background:rgba(0,200,255,.12)}
 #fmLegend{display:flex;flex-wrap:wrap;gap:7px 13px;margin-left:auto;max-width:60%}
 #fmLegend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#bcd0e8}
 #fmLegend i{width:11px;height:11px;border-radius:3px;background:var(--c)}
@@ -5605,7 +5607,7 @@ function flowMarkupOverlay(){
 
 // build the M overlay — data-driven from flowMarkupOverlay(), same FLOW model that drives the in-slide maps
 const fm=document.getElementById('flowmap');
-fm.innerHTML='<div id="fmHead"><div class="hs">📍 where this slide sits in the method · press <b>W</b> / <b>Esc</b> to close</div></div>'
+fm.innerHTML='<div id="fmHead"><div class="hs">📍 where this slide sits in the method · press <b>W</b> / <b>Esc</b> to close</div><a id="fmDocs" href="https://jenkins-ravtech1.github.io/RavTech/BMAD-V6/bmad-documentation.html" target="_blank" rel="noopener">📘 Latest BMAD docs ↗</a></div>'
   +'<button id="fmClose" aria-label="Close flow map" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
   +'<div id="fmBody">'+flowMarkupOverlay()+'</div>';
 document.getElementById('fmClose').onclick=()=>fm.classList.remove('open');
