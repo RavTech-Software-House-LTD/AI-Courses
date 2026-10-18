@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse guard (JSON form) — denies edits to secrets, harness config and frozen history
+// PreToolUse guard (JSON form) — denies edits to secrets, harness config and build output
 // (Level 6 "Inputs & outputs — the contract").
 //
 // Contrast with guard-bash.sh: instead of `exit 2` + stderr, this one exits 0 and
@@ -17,7 +17,6 @@ function isProtected(rawPath) {
   const name = p.split('/').pop() ?? '';
   if (name.startsWith('.env')) return '.env files hold secrets';
   if (p.endsWith('.claude/settings.json')) return 'the agent may not edit its own permissions';
-  if (/(^|\/)_bmad-output\//.test(p)) return '_bmad-output/ is frozen planning history';
   if (/(^|\/)dist\//.test(p)) return 'dist/ is build output — edit src/ and rebuild';
   return undefined;
 }

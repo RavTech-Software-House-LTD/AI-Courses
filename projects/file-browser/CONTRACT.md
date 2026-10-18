@@ -26,7 +26,7 @@
 | Action | Enforcer |
 | --- | --- |
 | `rm -rf`, `npm publish`, `git push --force`, `curl … \| sh` | `permissions.deny` **and** `.claude/hooks/guard-bash.sh` (exit 2) |
-| Write to `.env*`, `.claude/settings.json`, `_bmad-output/**`, `dist/**` | `.claude/hooks/guard-writes.mjs` (`permissionDecision: deny`) |
+| Write to `.env*`, `.claude/settings.json`, `dist/**` | `.claude/hooks/guard-writes.mjs` (`permissionDecision: deny`) |
 | Paste a live-looking secret into the conversation | `.claude/hooks/prompt-guard.mjs` (exit 2, prompt erased) |
 | Import React / `src/state` / `src/components` from `src/lib/**` | `.claude/hooks/post-edit-check.mjs` (exit 2 → agent fixes it) |
 | `fetch`, `localStorage`, `createWritable`, … anywhere in `src/` | `.claude/hooks/post-edit-check.mjs` |

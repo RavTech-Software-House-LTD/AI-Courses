@@ -18,8 +18,9 @@
   `showSaveFilePicker` / `removeEntry` / `move`. `showDirectoryPicker` is always
   `{ mode: 'read' }`.
 - **Absence is `undefined`** — never `null`, `""`, or `"unknown"`.
-- Never edit `_bmad-output/**` (frozen planning history), `.claude/settings.json`,
-  or `.env*` — those are human-managed (`CONTRACT.md`).
+- Never edit `.claude/settings.json` or `.env*` — those are human-managed
+  (`CONTRACT.md`). `_bmad-output/**` is written by the BMAD workflows
+  (`bmad-*` skills) — change it through one, never by hand.
 
 ## 2. Conventions (must do)
 
