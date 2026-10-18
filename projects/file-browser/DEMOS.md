@@ -124,9 +124,12 @@ LOC and on tightly coupled code; here it is a demonstration of mechanics.
 
 ## 2. Level 4 — Compounding only (slides 92–95)
 
-Everything else in Level 4 (Spec Kit, BMAD, EARS, TEA — slides 47–91) is
-intentionally not part of this layer. The BMAD run that *built* this app is in
-`_bmad-output/` for reference only.
+Everything else in Level 4 (Spec Kit, BMAD, EARS, TEA — slides 47–91) is not
+in this runbook: the BMAD slides' live path (BMAD builds a PDF viewer in this
+folder) is in the deck's Level 4 notes and its D-key demo,
+`course/syllabus/RavTech-L4-Live-Demo.html`. The BMAD run that *built* this app
+is in `_bmad-output/`, which is written by the BMAD workflows (`bmad-*` skills)
+— change it through one, never by hand (`CLAUDE.md` §1).
 
 | Slide | Demo |
 | --- | --- |
