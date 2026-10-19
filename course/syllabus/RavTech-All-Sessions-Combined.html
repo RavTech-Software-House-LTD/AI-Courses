@@ -1048,8 +1048,8 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .anim-l4-space .meter{display:flex;align-items:center;gap:14px}
 .anim-l4-space .meter .track{flex:1}
 .anim-l4-space .rd{position:relative;width:118px;height:16px;font-size:12px;font-weight:800;color:var(--red)}
-.anim-l4-space .rd span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0}
-.anim-l4-space .rd .r0{opacity:1}
+.anim-l4-space .rd span{position:absolute;left:0;top:0;white-space:nowrap;visibility:hidden}
+.anim-l4-space .rd .r0{visibility:visible}
 .anim-l4-space .track{height:14px;border-radius:8px;background:var(--surface-2);overflow:hidden;position:relative}
 .anim-l4-space .bar{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#ff9a8c,var(--red))}
 .slide.active .anim-l4-space .bar{animation:l4-shrink 6.5s ease-in-out infinite}
@@ -1065,10 +1065,10 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 @keyframes l4-c1{0%,14%,94%,100%{background:var(--surface-2);color:var(--text-soft);border-color:var(--border);box-shadow:none}18%,90%{background:var(--cyan);color:#06243f;border-color:var(--cyan);box-shadow:0 4px 12px rgba(0,200,255,.35)}}
 @keyframes l4-c2{0%,40%,94%,100%{background:var(--surface-2);color:var(--text-soft);border-color:var(--border);box-shadow:none}44%,90%{background:var(--cyan);color:#06243f;border-color:var(--cyan);box-shadow:0 4px 12px rgba(0,200,255,.35)}}
 @keyframes l4-c3{0%,66%,94%,100%{background:var(--surface-2);color:var(--text-soft);border-color:var(--border);box-shadow:none}70%,90%{background:var(--cyan);color:#06243f;border-color:var(--cyan);box-shadow:0 4px 12px rgba(0,200,255,.35)}}
-@keyframes l4-r0{0%,16%,96%,100%{opacity:1}18%,94%{opacity:0}}
-@keyframes l4-r1{0%,16%,44%,100%{opacity:0}18%,42%{opacity:1}}
-@keyframes l4-r2{0%,42%,70%,100%{opacity:0}44%,68%{opacity:1}}
-@keyframes l4-r3{0%,68%,96%,100%{opacity:0}70%,94%{opacity:1}}
+@keyframes l4-r0{0%,16%,96%,100%{visibility:visible}18%,94%{visibility:hidden}}
+@keyframes l4-r1{0%,16%,44%,100%{visibility:hidden}18%,42%{visibility:visible}}
+@keyframes l4-r2{0%,42%,70%,100%{visibility:hidden}44%,68%{visibility:visible}}
+@keyframes l4-r3{0%,68%,96%,100%{visibility:hidden}70%,94%{visibility:visible}}
 
 /* ---- vibe-coding "unspecified" chips (slide 2): each blank flares red in turn ---- */
 .lit-l4-gaps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
