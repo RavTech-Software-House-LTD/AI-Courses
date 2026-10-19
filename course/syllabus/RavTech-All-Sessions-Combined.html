@@ -23,8 +23,8 @@
   • Levels 1–3 and Level 4 also have animated live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html — IDE
     replicas, one chapter per slide): D (or the ▶ Demo chip in the notes panel) opens the file for the slide's data-level
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
-  • The Levels 1–3 homework is a full-screen overlay (#hwOverlay, static markup beside #gmap): H on a Levels 1–3 slide or
-    slide 29's button opens it; H / Esc / ✕ close. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with two panes: slide 29's button opens
+    the Levels 1–3 pane, slide 46's the Level 4 pane (toggleHomework('l13'|'l4')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
@@ -754,12 +754,13 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l13-hwbtn:hover{background:var(--cyan-soft)}
 .l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
 
-/* ── Levels 1–3 homework overlay (#hwOverlay · key H on Levels 1–3 slides · slide-29 button) ──
+/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane) ──
    A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
    #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
 #hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
   font-family:'Heebo',system-ui,sans-serif;color:var(--text);direction:ltr}
 #hwOverlay.open{display:flex}
+#hwOverlay .hw-wrap[hidden]{display:none}
 #hwHead{flex:none;position:relative;display:flex;align-items:center;gap:20px;padding:16px 74px 13px 64px;
   background:radial-gradient(120% 120% at 50% -10%,#0c2244,#050d1c 72%);border-bottom:1px solid rgba(255,255,255,.08)}
 #hwHead .hl{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.3px}
@@ -2639,7 +2640,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
   <div class="notes-src"><b>Point:</b> 15 tools in five jobs — index, find, trace, understand, trust; every one also runs as <code>cli &lt;tool&gt;</code>.<br><b>Say:</b> <code>trace_path</code> = who calls / what it calls · <code>detect_changes</code> = git diff → impacted symbols (scoped to the whole git repo — file-browser sits inside AI-Courses, so it shows deck changes; not demoed) · dead code = <code>--max-degree 0 --exclude-entry-points true --label Function</code> (without the label: 600+ folders/files) · <code>query_graph</code> = Cypher for anything else · <code>check_index_coverage</code> = was that file actually indexed<br><b>Rule:</b> an empty graph result means "not found in the index", not "doesn't exist" — check coverage before claiming dead code.<br><b>Demo:</b> ① <code>P=Users-netanele-repos-AI-Courses-projects-file-browser</code> ② <code>codebase-memory-mcp cli search_graph --project $P --name-pattern '.*Detail.*' --label Function</code> → <code>DetailPane</code>, <code>imageDetail</code> ③ <code>codebase-memory-mcp cli get_architecture --project $P</code> → 887 nodes, 1469 edges ④ <code>codebase-memory-mcp cli query_graph --project $P --query 'MATCH (f)-[:CALLS]-&gt;(g) WHERE g.name="findFileByPath" RETURN f.name, f.file_path LIMIT 5'</code> → <code>App src/App.tsx</code><br><b>Reset:</b> none — read-only</div>
 </section>
 
-<!-- ═══ Wrap-up · Levels 1–3 homework — the full brief is the #hwOverlay (key H / the button below) ═══ -->
+<!-- ═══ Wrap-up · Levels 1–3 homework — the full brief is the #hwOverlay (the button below) ═══ -->
 <section class="slide" data-level="3" data-demo="homework">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
   <h2 class="s-title">Homework — 12 exercises, real features</h2>
@@ -2674,10 +2675,10 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         </div>
       </div>
     </div>
-    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework()">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l13')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Twelve exercises, one per Levels 1–3 idea — and every development prompt ships a real feature in a real project.<br><b>Say:</b> recommended project = they <b>build their own file-browser</b> (browser-only: folder → Finder-style tree, detail pane, image EXIF + preview; read-only, no server) with Claude Code first — their own way, not one of the 12 — plus a check command (typecheck + lint + a few tests); nothing to download · or their own project, if it has a check command · project rules (framework-free <code>src/lib</code>, no network / storage / writes, styles only via CSS variables, checks green) feed exercises 6 and 8 · exercises 2–4 and 10 each add one feature from the list (keyboard navigation, line count, PDF pages…) · 10 and 12 land in the committed <code>.mcp.json</code>, so teammates get them too · no card hands over a prompt or a command — they design them; the setup card is the only copy-paste<br><b>Rule:</b> a development prompt isn't done until the feature works, the checks are green, and it's committed.<br><b>Demo:</b> ① press <b>H</b> — walk the overlay: Read this first → the project spec, rules + feature list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps ② press <b>D</b> — the homework chapter of the live demo<br><b>Reset:</b> <b>H</b> / <b>Esc</b> closes the overlay; ticks are saved per browser (<code>rtL13Homework</code>)</div>
+  <div class="notes-src"><b>Point:</b> Twelve exercises, one per Levels 1–3 idea — and every development prompt ships a real feature in a real project.<br><b>Say:</b> recommended project = they <b>build their own file-browser</b> (browser-only: folder → Finder-style tree, detail pane, image EXIF + preview; read-only, no server) with Claude Code first — their own way, not one of the 12 — plus a check command (typecheck + lint + a few tests); nothing to download · or their own project, if it has a check command · project rules (framework-free <code>src/lib</code>, no network / storage / writes, styles only via CSS variables, checks green) feed exercises 6 and 8 · exercises 2–4 and 10 each add one feature from the list (keyboard navigation, line count, PDF pages…) · 10 and 12 land in the committed <code>.mcp.json</code>, so teammates get them too · no card hands over a prompt or a command — they design them; the setup card is the only copy-paste<br><b>Rule:</b> a development prompt isn't done until the feature works, the checks are green, and it's committed.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk the overlay: Read this first → the project spec, rules + feature list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps ② press <b>D</b> — the homework chapter of the live demo<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL13Homework</code>)</div>
 </section>
 
     <!-- ══════════════════ LEVEL 4 ══════════════════ -->
@@ -3106,34 +3107,42 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 <!-- ═══ 16 · Wrap-up (098) ═══ -->
 <section class="slide" data-level="4" data-demo="l4-homework">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-  <h2 class="s-title">Level 4 — takeaways &amp; homework</h2>
+  <h2 class="s-title">Homework — 12 exercises, one epic shipped</h2>
   <div class="s-body">
-    <div class="grid2" style="gap:26px;align-items:start">
-      <div>
-        <div class="fragment" style="font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px">Key takeaways</div>
-        <div style="display:flex;flex-direction:column;gap:9px">
-          <div class="card fragment" style="padding:11px 15px;font-size:15px"><b style="color:var(--navy)">1</b> &nbsp;Vibe coding is fine for prototypes; a spec — EARS-shaped — is required for scale.</div>
-          <div class="card fragment" style="padding:11px 15px;font-size:15px"><b style="color:var(--navy)">2</b> &nbsp;Intent first: freeze Problem, Approach, Always/Never — the agent derives the rest.</div>
-          <div class="card fragment" style="padding:11px 15px;font-size:15px"><b style="color:var(--navy)">3</b> &nbsp;BMAD = a team of agents running 4 phases over self-contained docs; match the track to the work.</div>
-          <div class="card fragment" style="padding:11px 15px;font-size:15px"><b style="color:var(--navy)">4</b> &nbsp;PLAN → DELEGATE → ASSESS → CODIFY is the loop that compounds.</div>
+    <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Keep building <b>your file-browser</b> from Levels 1–3: three warm-ups on specs and briefs, then <b>one epic-sized v2 goal</b> taken through every BMAD phase and built story by story — until the epic is done and its lessons are rules.</p>
+    <div class="l13-hwgrid">
+      <div class="fragment">
+        <div class="l13-h">Spec &amp; intent</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">1</span><span>Vibe it, count the guesses</span><small>slide 31</small></div>
+          <div class="l13-row"><span class="l13-hwn">2</span><span>Three EARS requirements</span><small>slide 32</small></div>
+          <div class="l13-row"><span class="l13-hwn">3</span><span>A three-line brief<span class="l13-tag or">feature</span></span><small>slide 34</small></div>
+          <div class="l13-row"><span class="l13-hwn">4</span><span>Install BMAD + its cost</span><small>slide 36</small></div>
         </div>
       </div>
-      <div>
-        <div class="fragment" style="font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--accent);margin-bottom:10px">Homework — before Level 5</div>
-        <div class="card fragment" style="border-left:4px solid var(--accent);padding:14px 18px">
-          <ol style="margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--text-soft);line-height:1.4">
-            <li><code>npx bmad-method install</code> in a real repo (module <code>bmm</code>)</li>
-            <li>Run all 4 phases on one backlog feature — keep the artifacts in <code>_bmad-output/</code></li>
-            <li>Codify 3 recurring agent errors into rules (date + reason + Bad/Good)</li>
-            <li>Run one full PLAN → DELEGATE → ASSESS → CODIFY loop on a real task</li>
-          </ol>
-          <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">⏱ Est. 4–5 hours · bring your 4 phase artifacts</div>
+      <div class="fragment">
+        <div class="l13-h">The four phases</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">5</span><span>Project context first</span><small>slides 37 · 39</small></div>
+          <div class="l13-row"><span class="l13-hwn">6</span><span>The brief — Mary</span><small>slide 39</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>The PRD — John</span><small>slide 40</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span>Spine, then epics</span><small>slide 41</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">Build &amp; compound</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">9</span><span>Sprint planning + gate</span><small>slide 42</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>Story 1 · <code>/bmad-build</code><span class="l13-tag or">feature</span></span><small>slide 43</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>Orchestrator + retro<span class="l13-tag or">feature</span></span><small>slide 44</small></div>
+          <div class="l13-row"><span class="l13-hwn">12</span><span>Three rules that stick</span><small>slide 45</small></div>
         </div>
       </div>
     </div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l4')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The epic choices and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Level 4 recap + homework.<br><b>Say:</b> vibe coding for prototypes, EARS spec for scale · intent first, agent derives the rest · BMAD = agent team, 4 phases, match path to work · PLAN → DELEGATE → ASSESS → CODIFY compounds<br><b>Rule:</b> Homework (~4–5 h): install BMAD (bmm) in a real repo, run 4 phases on one feature → <code>_bmad-output/</code>, codify 3 repeat errors (date + reason + Bad/Good), run one full loop. Bring all four to Level 5 (<code>/context</code> cost of 29 skills).<br><b>Demo:</b> press <b>D</b> — the pipeline copy's recap at Story 3.1's commit: 8 commits, 36 files (+2103 −399), 3.1 <code>review</code>, 3.2 still <code>backlog</code> (next <code>/bmad-build</code>), PASS 29, the PDF in the preview pane · only after a live 38–42: <code>git log --oneline main..</code> · <code>git diff --stat main.. | tail -1</code> · <code>npm run check 2&gt;&amp;1 | grep -E "^PASS|^FAIL"</code> — output depends on your run<br><b>Reset:</b> D needs none · after any live run: ① <code>git -C ../.. status --short</code> → empty (else redo that slide's Reset) ② <code>git switch main &amp;&amp; git branch -D feat/pdf-viewer</code> ③ <code>rm -rf _bmad/render/*/file-browser-a0ccdced4b41</code> — the gitignored render folders a live <code>bmad-build</code> made (<code>git status</code> won't list them; the slide 43 globs need one folder) ④ <code>git -C ../.. status --short</code> → empty</div>
+  <div class="notes-src"><b>Point:</b> Level 4 recap, then twelve exercises that ship one real epic through BMAD in their own file-browser.<br><b>Say:</b> recap — vibe coding for prototypes, an EARS spec for scale · the human owns the intent, the agent derives the rest · the brief = task + guardrails + exit criteria · BMAD = a team of agents, 4 phases, match the path to the work · every fix also becomes a rule · homework: same repo as Levels 1–3 — brownfield, so project context first · they pick one epic-sized v2 goal (2–3 stories; PDF viewer = the demo's, so they've seen one answer) · 1–3 are warm-ups without BMAD; 4–12 walk install → context → brief → PRD → spine → epics → sprint planning → <code>/bmad-build</code> → orchestrator + retro → rules · no card hands over a prompt — they talk to the agents themselves; setup is the only copy-paste<br><b>Rule:</b> the homework isn't done until the epic is <code>done</code> in <code>sprint-status.yaml</code>, the checks are green, and the retro's lessons are committed rules.<br><b>Demo:</b> press <b>D</b> — the pipeline copy's recap at Story 3.1's commit: 8 commits, 36 files (+2103 −399), 3.1 <code>review</code>, 3.2 still <code>backlog</code> (next <code>/bmad-build</code>), PASS 29, the PDF in the preview pane · only after a live 39–43: <code>git log --oneline main..</code> · <code>git diff --stat main.. | tail -1</code> · <code>npm run check 2&gt;&amp;1 | grep -E "^PASS|^FAIL"</code> — output depends on your run · ③ click <b>Open the homework</b> — walk it: Read this first → the epic list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps<br><b>Reset:</b> D needs none · after any live run: ① <code>git -C ../.. status --short</code> → empty (else redo that slide's Reset) ② <code>git switch main &amp;&amp; git branch -D feat/pdf-viewer</code> ③ <code>rm -rf _bmad/render/*/file-browser-a0ccdced4b41</code> — the gitignored render folders a live <code>bmad-build</code> made (<code>git status</code> won't list them; the slide 43 globs need one folder) ④ <code>git -C ../.. status --short</code> → empty</div>
 </section>
 
     <!-- ══════════════════ LEVEL 5 ══════════════════ -->
@@ -5076,16 +5085,17 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <button onclick="toggleMap()">Close (M)</button></div>
   <div id="gmapBody"></div></div>
 
-<!-- Levels 1–3 homework — full-screen overlay (key H on Levels 1–3 slides, or slide 29's button; H / Esc / ✕ close).
-     Task-based by design: NO ready-made prompts or commands except in the Setup card. Ticks persist in localStorage rtL13Homework.
+<!-- Homework — one full-screen overlay, two panes: .hw-wrap[data-hw="l13"] (slide 29's button) and [data-hw="l4"] (slide 46's
+     button) — toggleHomework('l13'|'l4') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
+     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework.
      "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
-<div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Levels 1–3 homework">
+<div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Homework">
   <div id="hwHead">
-    <div><div class="hl">Levels 1–3 <b>homework</b></div><div class="hs">12 exercises · real features · press <b>H</b> / <b>Esc</b> to close</div></div>
+    <div><div class="hl" id="hwTitle">Levels 1–3 <b>homework</b></div><div class="hs" id="hwSub">12 exercises · real features · <b>Esc</b> or ✕ to close</div></div>
     <span id="hwProg"></span>
-    <button id="hwClose" type="button" aria-label="Close the homework" title="Close (H / Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="hwClose" type="button" aria-label="Close the homework" title="Close (Esc)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <div id="hwBody" tabindex="-1"><div class="hw-wrap">
+  <div id="hwBody" tabindex="-1"><div class="hw-wrap" data-hw="l13">
 
     <div class="hw-kick">Levels 1–3 · Homework</div>
     <h1>12 exercises, real features</h1>
@@ -5310,8 +5320,222 @@ claude</pre></li>
       </div>
     </div>
 
-    <p class="hw-end">Bring the repo to Level 4 — it's the project you keep building. Press <b>H</b> or <b>Esc</b> to return to the deck.</p>
-  </div></div>
+    <p class="hw-end">Bring the repo to Level 4 — it's the project you keep building. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
+
+  <div class="hw-wrap" data-hw="l4" hidden>
+
+    <div class="hw-kick">Level 4 · Homework</div>
+    <h1>12 exercises, one epic — spec to ship</h1>
+    <p class="hw-sub">Twelve exercises across slides 31–45 — vibe coding vs a spec, EARS, the brief, then BMAD's four phases and the build loop — on the file-browser you built in Levels 1–3. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>One real epic, taken all the way through BMAD</h2>
+      <p>Exercises 1–3 are warm-ups without BMAD: you feel what a vague prompt costs, then fix it with EARS and a three-line brief. From exercise 4 on, you take <b>one epic-sized v2 goal</b> (section B) through every BMAD phase — context, brief, PRD, architecture, epics, sprint planning — and then build it, story by story, until the epic is done and its lessons are rules. Every artifact lands in your repo and is committed. If the epic didn't ship, the homework isn't done.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Spec it</b>a vague ask becomes testable</div>
+        <div><i>2</i><b>Plan it</b>brief → PRD → spine → epics</div>
+        <div><i>3</i><b>Build it</b>one <code>/bmad-build</code> per story</div>
+        <div><i>4</i><b>Teach it</b>the lessons become rules</div>
+      </div>
+      <p class="hw-fine">No card hands you a prompt or a command to paste — you talk to the agents yourself; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project and the epic -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Your project, and the epic you'll ship</h2>
+      <p class="hw-lead">Keep building the file-browser from Levels 1–3 — same rules, same check command. It already has code and no BMAD planning, so to BMAD it is a <b>brownfield</b> project: it gets its project context first (exercise 5).</p>
+      <div class="hw-cols">
+        <div class="hw-card hw-rec">
+          <h3>🎯 Pick one epic-sized v2 goal</h3>
+          <p>Big enough for <b>two or three stories</b> — the build loop and the retrospective need a whole epic to work on. Small enough to finish.</p>
+          <p style="margin-top:8px">It respects your project rules: no network, no storage, read-only folder access, a framework-free <code>src/lib/</code>.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 What "done" means for the epic</h3>
+          <ul>
+            <li>Every story is <code>done</code> in <code>sprint-status.yaml</code>.</li>
+            <li>The features work in the running app.</li>
+            <li>Your check command is green after every story.</li>
+            <li>The epic has a retrospective — and its lessons are rules.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">v2 goals to choose from — pick one</h3>
+      <ol class="hw-feats">
+        <li style="grid-column:auto"><i>1</i><span><b>PDF viewer</b> — the PDF in the preview pane + its page count (the live demo's epic — you've seen one answer)</span></li>
+        <li><i>2</i><span><b>Text &amp; Markdown preview</b> — line numbers, rendered Markdown, a size cap</span></li>
+        <li><i>3</i><span><b>Folder search</b> — by name and type, a results list that jumps to the file in the tree</span></li>
+        <li><i>4</i><span><b>Folder insights</b> — total size by file type, the ten largest files</span></li>
+        <li><i>5</i><span><b>Duplicate finder</b> — group same-size files, then compare their content hashes</span></li>
+        <li><i>6</i><span><b>Audio &amp; video preview</b> — a player in the pane + duration in the detail pane</span></li>
+      </ol>
+      <div class="hw-note"><b>Your own project instead?</b> Fine — it needs a check command Claude can run, and one epic-sized goal of your own with two or three stories.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>BMAD needs <b>Node.js 20.12+</b> (your Vite build already needs newer) and <b>uv</b> — its skills run Python helpers through <code>uv run</code>. Check both:
+<pre>node --version
+uv --version     <span class="c"># missing? curl -LsSf https://astral.sh/uv/install.sh | sh</span></pre></li>
+          <li>Start from a clean, committed tree, on a branch named for your epic — <code>/bmad-build</code> stops on a dirty tree or a branch that doesn't fit the work:
+<pre>cd file-browser
+git status --short          <span class="c"># must print nothing</span>
+git switch -c feat/&lt;your-epic&gt;</pre></li>
+          <li>Install BMAD interactively the first time, so you see every decision (exercise 4):
+<pre>npx bmad-method install</pre></li>
+          <li>Commit after every exercise — the BMAD artifacts too — so <code>git log</code> tells the story phase by phase.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 12 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 12 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4>Vibe it — then count the guesses</h4><span class="l13-tag gr">Spec</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>See, in your own code, how many decisions a vague prompt hands to the agent.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>On a throwaway branch, ask for your v2 goal in <b>one vague sentence</b> — no scope, no rules, no done-when — and let it build. Then read the diff and list every decision it made that you never stated.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>A list of at least five unstated decisions, each tagged with one of slide 31's failure modes.</li><li>At least one of them breaks a project rule or a decision you'd have made differently.</li><li>The throwaway branch is deleted — none of this code ships.</li></ul></div>
+          <details><summary>Hint</summary>Look past the feature itself: file placement, new dependencies, naming, error states, what happens with an empty or huge file, whether it touched code it didn't need to. <code>git diff --stat</code> shows the reach before you read the lines.</details>
+          <div class="hw-src"><a href="#31" data-goto="31">Slide 31 · Vibe coding &amp; why it breaks at scale</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>Three EARS requirements</h4><span class="l13-tag gr">Spec</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Turn "show it nicely" into sentences with exactly one testable reading.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Take three of the guesses from exercise 1 and close them with EARS requirements — one <b>event-driven</b> (<i>When…</i>), one <b>state-driven</b> (<i>While…</i>) and one <b>unwanted-behaviour</b> (<i>If…, then…</i>). Keep them; they go into your PRD in exercise 7.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Three requirements, one per pattern, each naming a trigger, the system and one effect.</li><li>For each one you can name the test that would prove it — input, action, expected result.</li><li>A teammate reading them alone would build the same thing you would.</li></ul></div>
+          <details><summary>Hint</summary>The unwanted pattern is where edge cases live — a file with no metadata, one that's too big, one the browser can't decode. If a requirement says "fast", "nicely" or "properly", it still has more than one reading.</details>
+          <div class="hw-src"><a href="#32" data-goto="32">Slide 32 · The spec is the artifact — EARS</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>A three-line brief that ships a feature</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The lightest intent that works: say what, what not, and how to prove it — then let it cook.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Pick one small feature from the Levels 1–3 list you haven't built yet. Write a brief of exactly three lines — <b>Task · Guardrails · Done when</b> — where "Done when" is something Claude can <b>run</b>. Send it and don't steer; judge the evidence it hands back, not a plan.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works in the running app; your check command is green; it's committed with the brief in the message.</li><li>The transcript shows Claude running the check itself — and re-running it after any failure.</li><li>Its closing summary says what it changed and what it assumed — and you checked one assumption.</li></ul></div>
+          <details><summary>Hint</summary>Guardrails are the "must not change" line: no new dependencies, a folder it mustn't touch, don't commit. A done-when you can't run ("looks right") turns back into a guess.</details>
+          <div class="hw-src"><a href="#34" data-goto="34">Slide 34 · The brief — task, guardrails, exit criteria</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>Install BMAD — and know what it costs</h4><span class="l13-tag gr">Config</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Know what one install command put in your repo — and in every session's context.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Install BMAD interactively (Setup, step 3) with the method module for Claude Code. Then find out what it created on disk, which files you may customise, and what it now costs every session before you type anything.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>_bmad/_config/manifest.yaml</code> lists <code>core</code> and <code>bmm</code>, and <code>claude-code</code> under its IDEs; <code>_bmad/</code> and the new skills are committed.</li><li>You've counted the <code>bmad-*</code> skills under <code>.claude/skills/</code> and written down their token cost from <code>/skills</code>.</li><li>You can say which <code>_bmad/</code> folder survives a re-install untouched — and which config file doesn't.</li></ul></div>
+          <details><summary>Hint</summary>v6 installs into <code>_bmad/</code>, not v4's <code>.bmad-core/</code>. The module you want is <code>bmm</code> (core is always added). Read the header of <code>_bmad/config.user.toml</code> before you edit it — overrides belong in <code>_bmad/custom/</code>. In <code>/skills</code>, press <code>t</code> to sort by tokens.</details>
+          <div class="hw-src"><a href="#36" data-goto="36">Slide 36 · Installation — what <code>_bmad/</code> is</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>Brownfield: project context first</h4><span class="l13-tag ok">BMAD</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Before any agent plans on existing code, it gets a verified picture of how this repo works.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Your repo already has code, a <code>CLAUDE.md</code>, rules and a skill from Levels 1–3. Run BMAD's <b>project-context</b> workflow on it, bring your project rules to the conversation, and decide deliberately what happens to the instruction files you already have.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>AGENTS.md</code> holds BMAD's verified project-context block, and it's committed.</li><li>Every project rule from section B of Levels 1–3 is in it — or you can point at the file that still holds it.</li><li>No instruction is loaded twice: if anything moved out of <code>CLAUDE.md</code>, a fresh session still follows it.</li></ul></div>
+          <details><summary>Hint</summary>It's <code>bmad-project-context</code> — <b>PC</b> on Mary's menu. It may propose shrinking <code>CLAUDE.md</code> to an import of <code>AGENTS.md</code>; that's a choice, not a must. <code>/context</code> → Memory files shows what loads.</details>
+          <div class="hw-src"><a href="#37" data-goto="37">Slide 37 · The end-to-end pipeline</a> · <a href="#39" data-goto="39">Slide 39 · Phase 1</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>Phase 1 — the brief, with Mary</h4><span class="l13-tag ok">BMAD</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Frame the problem, its constraints and what success looks like — before anyone picks a solution.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Bring your v2 goal to the analyst and produce a <b>product brief</b>. Answer her questions as the product owner — and push back wherever she fills a gap with her own assumption.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The brief is under <code>_bmad-output/planning-artifacts/</code> and committed.</li><li>It states the problem, constraints and success criteria — and names no implementation.</li><li>Every assumption it marked is either confirmed or corrected by you.</li></ul></div>
+          <details><summary>Hint</summary><code>/bmad-agent-analyst</code>, then <b>CB</b> for the brief. A brownfield brief is short — the app already exists; the brief is about what v2 adds and why.</details>
+          <div class="hw-src"><a href="#39" data-goto="39">Slide 39 · Phase 1 — explore before committing</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>Phase 2 — the PRD, with John</h4><span class="l13-tag ok">BMAD</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Define <i>what</i> to build and for whom, in requirements a test can check.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Have the PM turn your brief into a <b>PRD</b> — your three EARS requirements from exercise 2 go in. When it's written, run it again in <b>Validate</b> mode and fix what it finds. If your epic changes the UI, add the UX designer's pass.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>prd.md</code> is committed, and the validation run's findings are fixed or consciously accepted.</li><li>Every functional requirement is testable — your three EARS lines among them.</li><li>A non-engineer could read it: no file names, libraries or component names.</li></ul></div>
+          <details><summary>Hint</summary><code>/bmad-agent-pm</code>, menu code <b>PRD</b> — one skill, three intents: Create · Update · Validate. Implementation detail in a PRD means it drifted into Phase 3. UX: <code>/bmad-agent-ux-designer</code>, <b>CU</b>.</details>
+          <div class="hw-src"><a href="#40" data-goto="40">Slide 40 · Phase 2 — define what to build</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>Phase 3 — architecture, then epics</h4><span class="l13-tag ok">BMAD</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Decide <i>how</i> once, in a spine every story inherits — then cut the work into stories.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Have the architect write the <b>architecture spine</b> for your v2 goal, grounded in the PRD and the code that already exists. Only then have the PM cut the <b>epic and its stories</b>.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>ARCHITECTURE-SPINE.md</code> is committed, with numbered decisions (<code>AD-1</code>, <code>AD-2</code>…) — at least one about your existing code, not only the new feature.</li><li><code>epics.md</code> holds your epic with two or three stories, each with acceptance criteria.</li><li>The git log shows the spine committed before the epics.</li></ul></div>
+          <details><summary>Hint</summary>Winston: <code>/bmad-agent-architect</code>, <b>CA</b>. John: <b>CE</b>. CA before CE — otherwise the stories are cut by gut. A story you can't finish in one sitting is two stories.</details>
+          <div class="hw-src"><a href="#41" data-goto="41">Slide 41 · Phase 3 — decide how to build</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>Phase 4 — sprint planning and the readiness gate</h4><span class="l13-tag ok">BMAD</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Have a skeptic check the plan before any code — and get a heartbeat file you can diff.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Run <b>sprint planning</b>. Read its readiness verdict, deal with whatever it raises — in the planning docs, not by waving it through — and get your stories tracked.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You've recorded the verdict — PASS, CONCERNS or FAIL — and what you did about each concern.</li><li><code>sprint-status.yaml</code> is committed with your epic and every story in it.</li><li>You can name the statuses a story moves through, in order.</li></ul></div>
+          <details><summary>Hint</summary>Amelia: <code>/bmad-agent-dev</code>, <b>SP</b>. On FAIL, go back to the phase that owns the gap — a missing requirement is John's, a missing decision is Winston's.</details>
+          <div class="hw-src"><a href="#42" data-goto="42">Slide 42 · Phase 4 — sprint planning, then the story loop</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>Story 1 with <code>/bmad-build</code> — attended</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Watch one story go through all five steps, and own the one decision that's yours: the plan.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Build your first story with <code>/bmad-build</code> and stay with it. When it stops for approval, read the spec — especially its frozen intent and boundaries — against the story's acceptance criteria, and approve or correct it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works in the running app and your check command is green.</li><li>The story has moved past <code>in-progress</code> in <code>sprint-status.yaml</code>, and the build's commit is in <code>git log</code>.</li><li>You can name the five steps, which route the plan took, and one thing the review step found.</li></ul></div>
+          <details><summary>Hint</summary>Clarify → Plan → Implement → Review → Present. It halts on a dirty tree, so commit first. A small, clear story may take the one-shot route and never stop for approval — that's the router working, not a skipped step.</details>
+          <div class="hw-src"><a href="#43" data-goto="43">Slide 43 · <code>bmad-build</code> — the per-story loop</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>An orchestrator finishes the epic</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Coordinate instead of code: one session drives the rest of the epic and learns from it.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write your own <b>orchestrator brief</b> for a session that writes no code: it builds each remaining story in a fresh session, runs the <b>retrospective</b> when the epic is done, and turns the action items into rules. Say when it must stop and ask you.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Every story in your epic is <code>done</code>, the app works, and your check command is green.</li><li>A retrospective document with an acceptance decision — accepted, accepted with open items, or rejected — is committed.</li><li>Its action items are now entries under <code>.claude/rules/</code>, committed.</li></ul></div>
+          <details><summary>Hint</summary>Fresh session per story = a separate <code>claude -p</code> run; <code>--resume</code> answers its plan checkpoint. <code>/bmad-retrospective -H &lt;epic&gt;</code> is the headless form for orchestrators. BMAD won't carry the retro's lessons forward on its own — your brief has to.</details>
+          <div class="hw-src"><a href="#44" data-goto="44">Slide 44 · The orchestrator pattern</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="12">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 12 done"><span class="hw-no">12</span><h4>Three mistakes that happen only once</h4><span class="l13-tag cy">Compounding</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Every fix also saves the lesson where the agent reads it automatically.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Go back over everything Level 4 produced — exercise 1's guesses, the review findings, the retrospective. Pick <b>three mistakes the agent made, or would make again</b>, and codify each one where the next session can't miss it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Three rules are committed, each with a date, the reason (the commit or finding it came from), and a Bad / Good example.</li><li>At least one is also enforced by your check command — a test or a lint that fails if it's broken.</li><li>A fresh session, given a task that would trip one of them, follows the rule without being told (transcript excerpt saved).</li></ul></div>
+          <details><summary>Hint</summary>A good rule is specific, has an example, and prevents a mistake you actually saw — like slide 45's sort-order rule. Use <code>paths:</code> when it only matters in part of the tree. The retro's action items from exercise 11 are a good place to start, but don't stop there.</details>
+          <div class="hw-src"><a href="#45" data-goto="45">Slide 45 · Every fix teaches the next session</a></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hw-end">Bring the repo to Level 5 — the BMAD skills you installed are where its context costs start. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
+</div>
 </div>
 
 <div id="help"><button id="helpX" onclick="toggleHelp()" title="Close (Esc)" aria-label="Close">&times;</button><h3>Keyboard</h3><table>
@@ -5799,10 +6023,21 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── Levels 1–3 homework overlay (#hwOverlay): H on a Levels 1–3 slide, or slide 29's button, opens it; H / Esc / ✕ close.
-//    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer (rtL13Homework).
-const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody');
-function toggleHomework(){ if(hw.classList.toggle('open')) hwBody.focus({preventScroll:true}); }
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane; Esc / ✕ close.
+//    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
+const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
+const HW_PANES={
+  l13:{title:'Levels 1–3 <b>homework</b>', sub:'12 exercises · real features · <b>Esc</b> or ✕ to close', label:'Levels 1–3 homework', key:'rtL13Homework'},
+  l4: {title:'Level 4 <b>homework</b>', sub:'12 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'}};
+let hwCount=()=>{};
+function toggleHomework(which){   // no argument (Esc) or an open overlay → close; else open the named pane
+  if(hw.classList.contains('open')){ hw.classList.remove('open'); return; }
+  const id=HW_PANES[which]?which:'l13', p=HW_PANES[id];
+  hwPanes.forEach(w=>w.hidden=w.dataset.hw!==id);
+  document.getElementById('hwTitle').innerHTML=p.title; document.getElementById('hwSub').innerHTML=p.sub;
+  hw.setAttribute('aria-label',p.label); hwCount();
+  hw.classList.add('open'); hwBody.scrollTop=0; hwBody.focus({preventScroll:true});
+}
 function hwKey(e){   // true = the overlay consumed the key
   const k=e.key;
   if(k==='Escape'){ if(document.getElementById('help').classList.contains('on'))toggleHelp(); else toggleHomework(); return true; }
@@ -5820,16 +6055,20 @@ hwBody.addEventListener('click',e=>{   // "Slide N" links: close, then jump (exp
   e.preventDefault(); hw.classList.remove('open'); goto(+a.dataset.goto-1);
 });
 (function(){
-  const KEY='rtL13Homework', tasks=[...hw.querySelectorAll('.hw-task[data-ex]')], prog=document.getElementById('hwProg');
-  let saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ saved={}; }
-  const count=()=>{ prog.innerHTML='<b>'+tasks.filter(t=>t.classList.contains('done')).length+'</b> / '+tasks.length+' done'; };
-  tasks.forEach(t=>{
-    const b=t.querySelector('input[type=checkbox]'), id=t.dataset.ex;
-    b.checked=!!saved[id]; t.classList.toggle('done',b.checked);
-    b.addEventListener('change',()=>{ saved[id]=b.checked; t.classList.toggle('done',b.checked); count();
-      try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(_){} });
+  const prog=document.getElementById('hwProg');
+  hwCount=()=>{ const w=hwPanes.find(x=>!x.hidden); if(!w)return; const t=[...w.querySelectorAll('.hw-task[data-ex]')];
+    prog.innerHTML='<b>'+t.filter(x=>x.classList.contains('done')).length+'</b> / '+t.length+' done'; };
+  hwPanes.forEach(w=>{
+    const KEY=HW_PANES[w.dataset.hw].key; let saved={};
+    try{ saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(_){ saved={}; }
+    w.querySelectorAll('.hw-task[data-ex]').forEach(t=>{
+      const b=t.querySelector('input[type=checkbox]'), id=t.dataset.ex;
+      b.checked=!!saved[id]; t.classList.toggle('done',b.checked);
+      b.addEventListener('change',()=>{ saved[id]=b.checked; t.classList.toggle('done',b.checked); hwCount();
+        try{ localStorage.setItem(KEY,JSON.stringify(saved)); }catch(_){} });
+    });
   });
-  count();
+  hwCount();
 })();
 document.addEventListener('mousedown',e=>{
   const h=document.getElementById('help');
