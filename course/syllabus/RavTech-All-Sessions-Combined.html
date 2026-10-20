@@ -1149,6 +1149,21 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 }
 
 
+/* ── static slides: animations removed on slides marked .no-anim (only slides 2, 12, 23, 48, 104 keep motion) ── */
+.slide.no-anim *,.slide.no-anim *::before,.slide.no-anim *::after{animation:none!important}
+.no-anim .anim-l13-loop .dot{left:50%}
+.no-anim .anim-l4-space .bar{width:11%}
+.no-anim .anim-l4-space .cl.c1,.no-anim .anim-l4-space .cl.c2,.no-anim .anim-l4-space .cl.c3{background:var(--cyan);color:#06243f;border-color:var(--cyan)}
+.no-anim .anim-l4-space .rd .r0{visibility:hidden}
+.no-anim .anim-l4-space .rd .r3{visibility:visible;color:var(--green)}
+.no-anim .anim-l5-drawers .dr.d2 .bx i{width:62%} .no-anim .anim-l5-drawers .dr.d3 .bx i{width:100%} .no-anim .anim-l5-drawers .tok .bar i{width:97%}
+.no-anim .anim-l5-drawers .ev,.no-anim .anim-l5-whohow .pk.go{visibility:visible} .no-anim .anim-l5-whohow .inj{height:30px}
+.no-anim .anim-l6-bp .l6-bar{width:81%}
+.no-anim .anim-l8-team .msg{visibility:hidden}
+.no-anim .anim-l8-stages .st .fill{width:100%}
+.no-anim .anim-l8-cost .c1 .bar i{width:18%} .no-anim .anim-l8-cost .c2 .bar i{width:36%} .no-anim .anim-l8-cost .c3 .bar i{width:60%} .no-anim .anim-l8-cost .c4 .bar i{width:100%}
+
+
 /* ═══════════ level 5 additions ═══════════ */
 /* ═══════════ Level 5 — MCP · Skills · Slash Commands · Plugins · Agent vs Skill · Decision Framework ═══════════ */
 /* Every selector is namespaced .l5-* / .anim-l5-* / .lit-l5-*; keyframes l5-*; loops gated on .slide.active; paint/layout props only. */
@@ -1837,7 +1852,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
   <div class="notes-src"><b>Point:</b> Levels differ by how much responsibility moves to the agent, not "how much AI".<br><b>Say:</b> level 1 = line completion → level 8 = agent teams without close supervision · not linear: level 5 in one repo, level 2 in another<br><b>Rule:</b> jumping past level 3 without mastering it is the most common failure — skills and subagents before basic context give worse results than level 2.<br><b>Demo:</b> ① open <code>projects/file-browser/README.md</code> at "Growth across the course" ② same small repo gains a <code>.claude/</code> layer per level: CLAUDE.md + rules (1–3), <code>/codify</code> (4), <code>.mcp.json</code> + marketplace (5), hooks + CONTRACT.md (6), workflow + team agents (7–8) ③ <code>ls .claude</code> — everything from today is already there<br><b>Reset:</b> none — read only</div>
 </section>
 
-<section class="slide" data-level="1" data-demo="what-is-an-agent">
+<section class="slide no-anim" data-level="1" data-demo="what-is-an-agent">
   <div class="s-head"><span class="s-kicker">Agentic Engineering</span></div>
   <h2 class="s-title">What is an agent? — a model, tools, and a loop</h2>
   <div class="s-body">
@@ -1864,7 +1879,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 
 <!-- ═══ 4 · Claude Code · The agent loop, turn by turn (ported .ctxrt round-trip) ═══ -->
 <!-- ═══ 5 · Claude Code · Install, check, commands ═══ -->
-<section class="slide" data-level="2" data-demo="install-commands">
+<section class="slide no-anim" data-level="2" data-demo="install-commands">
   <div class="s-head"><span class="s-kicker">Claude Code</span></div>
   <h2 class="s-title">Install, check, and the commands you'll live in</h2>
   <div class="s-body">
@@ -1897,7 +1912,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 6 · Claude Code · Configuration & Plan Mode ═══ -->
-<section class="slide" data-level="2" data-demo="config-plan-mode">
+<section class="slide no-anim" data-level="2" data-demo="config-plan-mode">
   <div class="s-head"><span class="s-kicker">Claude Code</span></div>
   <h2 class="s-title">Configuration &amp; Plan Mode — set the harness, then think first</h2>
   <div class="s-body">
@@ -2000,7 +2015,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 9 · Prompting Best Practices · Seven techniques ═══ -->
-<section class="slide" data-level="2" data-demo="seven-techniques">
+<section class="slide no-anim" data-level="2" data-demo="seven-techniques">
   <div class="s-head"><span class="s-kicker">Prompting Best Practices</span></div>
   <h2 class="s-title">Seven techniques — they stack, none rescues a bad prompt alone</h2>
   <div class="s-body">
@@ -2304,7 +2319,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
   <div class="notes-src"><b>Point:</b> <code>CLAUDE.md</code> loads every session and after every compaction — your highest-leverage artifact.<br><b>Say:</b> README = "what" for humans; CLAUDE.md = "how" for the agent · order: Forbidden (each with its why) → Conventions → Stack → Commands → Open questions · top of file gets the most reliable attention (primacy) · docs: "target under 200 lines per CLAUDE.md file" · include: "Bash commands Claude can't guess", "Code style rules that differ from defaults", "Common gotchas"; exclude "Anything Claude can figure out by reading code" · <code>@path</code> imports "are expanded and loaded into context at launch" — they organise the file but don't cut its cost; for on-demand detail use path-scoped rules or skills, or name the file in backticks with when to read it (a technique, not a docs rule) · <code>/doctor prompt-audit</code> (v2.1.283+, alias <code>/checkup</code>) scans CLAUDE.md, rules, skills, commands, subagents and output styles for instructions written for older models, references to missing files or commands, and contradictions — "nothing in your files changes until you ask Claude to apply them"<br><b>Rule:</b> loaded every turn — concise wins.<br><b>Demo:</b> ① <code>cat CLAUDE.md</code> — 72 lines, Forbidden → Conventions → Stack → Commands → Open questions<br><b>Reset:</b> none — read only</div>
     </section>
 
-<section class="slide" data-level="3" data-demo="memory-hierarchy">
+<section class="slide no-anim" data-level="3" data-demo="memory-hierarchy">
   <div class="s-head"><span class="s-kicker">Context Engineering</span></div>
   <h2 class="s-title">Memory hierarchy &amp; auto-memory — four layers stack</h2>
   <div class="s-body">
@@ -2520,7 +2535,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
 <!-- ═══ 24 · Knowledge Graph · Beyond grep ═══ -->
-<section class="slide" data-level="3" data-demo="beyond-grep">
+<section class="slide no-anim" data-level="3" data-demo="beyond-grep">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">Beyond grep — a knowledge graph of your code, over MCP</h2>
   <div class="s-body">
@@ -2559,7 +2574,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 25 · Knowledge Graph · Install & use ═══ -->
-<section class="slide" data-level="3" data-demo="graph-install">
+<section class="slide no-anim" data-level="3" data-demo="graph-install">
   <div class="s-head"><span class="s-kicker">Knowledge Graph</span></div>
   <h2 class="s-title">Install &amp; use — one command wires Claude Code</h2>
   <div class="s-body">
@@ -2702,7 +2717,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 2 · Spec-Driven Dev — Vibe coding (051) ═══ -->
-<section class="slide" data-level="4" data-demo="vibe-coding">
+<section class="slide no-anim" data-level="4" data-demo="vibe-coding">
   <div class="s-head"><span class="s-kicker">Spec-Driven Dev</span></div>
   <h2 class="s-title">Vibe coding &amp; why it breaks at scale</h2>
   <div class="s-body">
@@ -2738,7 +2753,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 3 · Spec-Driven Dev — the spec is the artifact + EARS (052+053) ═══ -->
-<section class="slide" data-level="4" data-demo="spec-ears">
+<section class="slide no-anim" data-level="4" data-demo="spec-ears">
   <div class="s-head"><span class="s-kicker">Spec-Driven Dev</span></div>
   <h2 class="s-title">The spec is the artifact — EARS constrains the ambiguity</h2>
   <div class="s-body">
@@ -2765,7 +2780,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 4 · Intent-Driven Dev — NEW topic ═══ -->
-<section class="slide" data-level="4" data-demo="intent-first">
+<section class="slide no-anim" data-level="4" data-demo="intent-first">
   <div class="s-head"><span class="s-kicker">Intent-Driven Dev</span></div>
   <h2 class="s-title">Intent first, spec derived</h2>
   <div class="s-body">
@@ -2824,7 +2839,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 5 · BMAD — a team of specialist agents (060+061) ═══ -->
-<section class="slide dark" data-level="4" data-demo="bmad-team">
+<section class="slide dark no-anim" data-level="4" data-demo="bmad-team">
   <div class="s-head"><span class="s-kicker">BMAD</span></div>
   <h2 class="s-title">A team of specialist agents in your repo</h2>
   <div class="s-body">
@@ -2849,7 +2864,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 6 · BMAD — installation (062+063) ═══ -->
-<section class="slide" data-level="4" data-demo="bmad-install">
+<section class="slide no-anim" data-level="4" data-demo="bmad-install">
   <div class="s-head"><span class="s-kicker">BMAD</span></div>
   <h2 class="s-title">Installation — what <code>_bmad/</code> is</h2>
   <div class="s-body">
@@ -3005,7 +3020,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 13 · Implementation — bmad-build per-story loop (083+084, PORT litstep) ═══ -->
-<section class="slide dark" data-level="4" data-demo="bmad-build">
+<section class="slide dark no-anim" data-level="4" data-demo="bmad-build">
   <div class="s-head"><span class="s-kicker">Implementation</span></div>
   <h2 class="s-title"><code>bmad-build</code> — the per-story loop</h2>
   <div class="s-body">
@@ -3042,7 +3057,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 </section>
 
 <!-- ═══ 14 · Implementation — orchestrator pattern: build every epic, retro between them ═══ -->
-<section class="slide" data-level="4">
+<section class="slide no-anim" data-level="4">
   <div class="s-head"><span class="s-kicker">Implementation</span></div>
   <h2 class="s-title">The orchestrator pattern — build every epic, learn between them</h2>
   <div class="s-body">
@@ -3206,7 +3221,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 3 · MCP — primitives & transports (105+106+107) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title">Primitives &amp; transports — who pulls the trigger</h2>
       <div class="s-body">
@@ -3230,7 +3245,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 4 · MCP — configure & manage (109+110+111) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title">Configure &amp; manage servers (<code>.mcp.json</code>)</h2>
       <div class="s-body">
@@ -3263,7 +3278,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 5 · MCP — write your own server, stay safe (117+116) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">MCP</span></div>
       <h2 class="s-title">Write your own server — and stay safe</h2>
       <div class="s-body">
@@ -3300,7 +3315,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 6 · Skills — what a skill is (118+119) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title">What a skill is — the <code>SKILL.md</code> contract</h2>
       <div class="s-body">
@@ -3338,7 +3353,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 7 · Skills — progressive disclosure & token economics (120+121) NEW anim ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title">Progressive disclosure — pay for the body only when you use it</h2>
       <div class="s-body">
@@ -3366,7 +3381,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 8 · Skills — authoring (122+123+124) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Skills</span></div>
       <h2 class="s-title">Authoring — descriptions, tool grants, post-upgrade audit</h2>
       <div class="s-body">
@@ -3545,7 +3560,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </section>
 
     <!-- ═══ L5 · 9 · Slash Commands — custom commands with arguments (126+127) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Slash Commands</span></div>
       <h2 class="s-title">Custom commands with arguments</h2>
       <div class="s-body">
@@ -3579,7 +3594,7 @@ Answer in four short parts: the decision · why · the files that cite it · the
     </section>
 
     <!-- ═══ L5 · 10 · Plugins — what a plugin is, the manifest (128+129) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Plugins &amp; Marketplaces</span></div>
       <h2 class="s-title">What a plugin is — one folder, one manifest</h2>
       <div class="s-body">
@@ -3623,7 +3638,7 @@ Answer in four short parts: the decision · why · the files that cite it · the
     </section>
 
     <!-- ═══ L5 · 11 · Plugins — marketplaces, lifecycle, real setup (130+133+131) NEW anim ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Plugins &amp; Marketplaces</span></div>
       <h2 class="s-title">Marketplaces &amp; the lifecycle — add plugins freely, ration MCP</h2>
       <div class="s-body">
@@ -3941,7 +3956,7 @@ return { <span class="api">text</span>: r.ok ? name + ' ' + JSON.parse(r.text).v
     </section>
 
     <!-- ═══ L5 · 13 · Agent vs Skill — who vs how (205 + eli5 table 1) NEW anim ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Agent vs Skill</span></div>
       <h2 class="s-title">Who vs how — a worker or a procedure</h2>
       <div class="s-body">
@@ -3963,7 +3978,7 @@ return { <span class="api">text</span>: r.ok ? name + ' ' + JSON.parse(r.text).v
     </section>
 
     <!-- ═══ L5 · 14 · Agent vs Skill — authoring an agent (203+204) ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Agent vs Skill</span></div>
       <h2 class="s-title">Authoring an agent — the tool list is the policy</h2>
       <div class="s-body">
@@ -4066,7 +4081,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
 
 
     <!-- ═══ L5 · 15 · Decision Framework — the ladder (137+138) NEW anim ═══ -->
-    <section class="slide" data-level="5">
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Decision Framework</span></div>
       <h2 class="s-title">Which one? Take the lightest rung of the ladder</h2>
       <div class="s-body">
@@ -4140,7 +4155,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
 </section>
 
 <!-- ═══ L6 · 2 · Backpressure — what a harness is ═══ -->
-<section class="slide" data-level="6">
+<section class="slide no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Backpressure</span></div>
   <h2 class="s-title">What a harness is — and what backpressure means</h2>
   <div class="s-body">
@@ -4166,7 +4181,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
 </section>
 
 <!-- ═══ L6 · 3 · Backpressure — tests, types & linters ═══ -->
-<section class="slide" data-level="6">
+<section class="slide no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Backpressure</span></div>
   <h2 class="s-title">Tests, types &amp; linters — the red path</h2>
   <div class="s-body">
@@ -4193,7 +4208,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
 </section>
 
 <!-- ═══ L6 · 4 · Hooks — what a hook is, the lifecycle ═══ -->
-<section class="slide dark" data-level="6">
+<section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Hooks</span></div>
   <h2 class="s-title">What a hook is — the full lifecycle</h2>
   <div class="s-body">
@@ -4219,7 +4234,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
 </section>
 
 <!-- ═══ L6 · 5 · Hooks — the contract ═══ -->
-<section class="slide" data-level="6">
+<section class="slide no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Hooks</span></div>
   <h2 class="s-title">The contract: stdin JSON in, exit code or JSON out</h2>
   <div class="s-body">
@@ -4257,7 +4272,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L6 · 6 · Hooks — the events that matter ═══ -->
-<section class="slide dark" data-level="6">
+<section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Hooks</span></div>
   <h2 class="s-title">The events that matter — one script each</h2>
   <div class="s-body">
@@ -4313,7 +4328,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L6 · 8 · Permission Modes — three states ═══ -->
-<section class="slide dark" data-level="6">
+<section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
   <h2 class="s-title">Three states you'll live in</h2>
   <div class="s-body">
@@ -4368,7 +4383,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L6 · 10 · Governance — the contract ═══ -->
-<section class="slide dark" data-level="6">
+<section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Governance</span></div>
   <h2 class="s-title">The Agent Responsibility Contract</h2>
   <div class="s-body">
@@ -4415,7 +4430,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L6 · 12 · Cost — mechanics ═══ -->
-<section class="slide" data-level="6">
+<section class="slide no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Cost</span></div>
   <h2 class="s-title">Cost mechanics — per token, per model</h2>
   <div class="s-body">
@@ -4448,7 +4463,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L6 · 13 · Cost — model & effort dials ═══ -->
-<section class="slide dark" data-level="6">
+<section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Cost</span></div>
   <h2 class="s-title">Two dials: model &amp; effort — and a stable prefix</h2>
   <div class="s-body">
@@ -4547,7 +4562,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 2 — Background Agents · Out of the chair ═══ -->
-<section class="slide" data-level="7">
+<section class="slide no-anim" data-level="7">
   <div class="s-head"><span class="s-kicker">Background Agents</span></div>
   <h2 class="s-title">Out of the chair</h2>
   <div class="s-body">
@@ -4611,7 +4626,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 4 — Loop Engineering · /goal — a worker and an evaluator ═══ -->
-<section class="slide dark" data-level="7">
+<section class="slide dark no-anim" data-level="7">
   <div class="s-head"><span class="s-kicker">Loop Engineering</span></div>
   <h2 class="s-title"><code>/goal</code> — a worker and an evaluator</h2>
   <div class="s-body">
@@ -4639,7 +4654,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 5 — Loop Engineering · /loop & the loop anatomy ═══ -->
-<section class="slide" data-level="7">
+<section class="slide no-anim" data-level="7">
   <div class="s-head"><span class="s-kicker">Loop Engineering</span></div>
   <h2 class="s-title"><code>/loop</code> &amp; the loop anatomy</h2>
   <div class="s-body">
@@ -4689,7 +4704,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 7 — Dynamic Workflows · Why workflows, and how you invoke them ═══ -->
-<section class="slide" data-level="7">
+<section class="slide no-anim" data-level="7">
   <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
   <h2 class="s-title">Why workflows, and how you invoke them</h2>
   <div class="s-body">
@@ -4716,7 +4731,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 8 — Dynamic Workflows · Anatomy ═══ -->
-<section class="slide dark" data-level="7">
+<section class="slide dark no-anim" data-level="7">
   <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
   <h2 class="s-title">Anatomy: <code>agent</code> · <code>parallel</code> · <code>pipeline</code> · <code>phase</code></h2>
   <div class="s-body">
@@ -4883,7 +4898,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 3 · Agent Teams — subagents vs teammates; how they coordinate ═══ -->
-<section class="slide" data-level="8">
+<section class="slide no-anim" data-level="8">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
   <h2 class="s-title">Subagents vs teammates — same file, different runtime</h2>
   <div class="s-body">
@@ -4942,7 +4957,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 5 · Agent Teams — risks, checkpoints & the watchdog ═══ -->
-<section class="slide" data-level="8">
+<section class="slide no-anim" data-level="8">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
   <h2 class="s-title">Risks, checkpoints — and the watchdog</h2>
   <div class="s-body">
@@ -4960,7 +4975,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 6 · Adoption & ROI — Pilot → Rollout → Scale ═══ -->
-<section class="slide" data-level="8">
+<section class="slide no-anim" data-level="8">
   <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
   <h2 class="s-title">Pilot → Rollout → Scale — prove it small before you standardize</h2>
   <div class="s-body">
@@ -4977,7 +4992,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 7 · Adoption & ROI — measure it, and the anti-patterns ═══ -->
-<section class="slide" data-level="8">
+<section class="slide no-anim" data-level="8">
   <div class="s-head"><span class="s-kicker">Adoption &amp; ROI</span></div>
   <h2 class="s-title">Measure it — and the two anti-patterns this repo refutes</h2>
   <div class="s-body">
