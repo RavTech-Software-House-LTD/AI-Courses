@@ -1151,26 +1151,21 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 
 /* ── static slides: animations removed on slides marked .no-anim (only slides 2, 12, 23, 48, 104 keep motion) ── */
 .slide.no-anim *,.slide.no-anim *::before,.slide.no-anim *::after{animation:none!important}
-.no-anim .anim-l13-loop .dot{left:50%}
-.no-anim .anim-l4-space .bar{width:11%}
 .no-anim .anim-l4-space .cl.c1,.no-anim .anim-l4-space .cl.c2,.no-anim .anim-l4-space .cl.c3{background:var(--cyan);color:#06243f;border-color:var(--cyan)}
-.no-anim .anim-l4-space .rd .r0{visibility:hidden}
-.no-anim .anim-l4-space .rd .r3{visibility:visible;color:var(--green)}
-.no-anim .anim-l5-drawers .dr.d2 .bx i{width:62%} .no-anim .anim-l5-drawers .dr.d3 .bx i{width:100%} .no-anim .anim-l5-drawers .tok .bar i{width:97%}
-.no-anim .anim-l5-drawers .ev,.no-anim .anim-l5-whohow .pk.go{visibility:visible} .no-anim .anim-l5-whohow .inj{height:30px}
-.no-anim .anim-l6-bp .l6-bar{width:81%}
+.no-anim .anim-l5-drawers .dr.d2 .bx i{width:62%} .no-anim .anim-l5-drawers .dr.d3 .bx i{width:100%} 
+.no-anim .anim-l5-drawers .ev{visibility:visible}
+.no-anim .anim-l5-whohow .pk{visibility:visible;left:calc(50% - 30px)} .no-anim .anim-l5-whohow .pk.go{top:36px} .no-anim .anim-l5-whohow .pk.back{top:62px}
+.no-anim .anim-l13-mem{padding-left:0} .no-anim .anim-l5-whohow .inj{height:30px}
 .no-anim .anim-l8-team .msg{visibility:hidden}
 .no-anim .anim-l8-stages .st .fill{width:100%}
 .no-anim .anim-l8-cost .c1 .bar i{width:18%} .no-anim .anim-l8-cost .c2 .bar i{width:36%} .no-anim .anim-l8-cost .c3 .bar i{width:60%} .no-anim .anim-l8-cost .c4 .bar i{width:100%}
 /* static redesign: drop moving markers, show each diagram's meaningful frame */
-.no-anim .anim-l13-mem .rdot,.no-anim .anim-l5-ring .pk,.no-anim .anim-l6-rail .l6-dot{display:none}
-.no-anim .anim-l6-bp .l6-wall{background:var(--red);box-shadow:0 0 0 6px rgba(220,75,62,.25)}
-.no-anim .anim-l6-bp .l6-st.a{visibility:hidden} .no-anim .anim-l6-bp .l6-st.b{visibility:visible}
+.no-anim .anim-l5-ring .pk,.no-anim .anim-l6-rail .l6-dot{display:none}
 .no-anim .anim-l6-gauge.m4 .gn{left:64%} .no-anim .anim-l6-gauge.m5 .gn{left:29%}
 .no-anim .anim-l7-chair .l7-you{left:982px}
 .no-anim .anim-l7-chair .l7-ag:nth-child(1) .pr b{width:62%} .no-anim .anim-l7-chair .l7-ag:nth-child(2) .pr b{width:84%} .no-anim .anim-l7-chair .l7-ag:nth-child(3) .pr b{width:45%}
 .no-anim .anim-l7-goal .l7-pkt.back{visibility:visible;left:600px}
-.no-anim .anim-l7-goal .l7-turn b:first-child{visibility:hidden} .no-anim .anim-l7-goal .l7-turn b:nth-child(3){visibility:visible}
+.no-anim .anim-l6-dial .l6-dpos{top:48px;color:#fff;font-size:14px}
 
 
 /* ═══════════ level 5 additions ═══════════ */
@@ -1872,13 +1867,14 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <div class="card compact top-orange fragment"><div class="h">🔧 Tools</div><p>Read/write files, run code, search, call APIs — real actions, not text.</p></div>
       <div class="card compact fragment"><div class="h">🔁 Loop</div><p>Act → observe → repeat, until the goal is met.</p></div>
     </div>
-    <div class="anim-l13-loop fragment" style="margin-top:16px">
-      <div class="rl"></div>
-      <div class="nd n1">Reason<small>plan the next step</small></div>
-      <div class="nd n2">Act<small>call a typed tool</small></div>
-      <div class="nd n3">Observe<small>read the result</small></div>
-      <div class="dot"></div>
-      <div class="back">↺</div>
+    <div class="flow fragment" style="margin-top:16px">
+      <div class="node"><div class="t">Reason</div><p>plan the next step</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">Act</div><p>call a typed tool</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">Observe</div><p>read the result</p></div>
+      <div class="arr" style="color:var(--accent)">↺</div>
+      <div class="node" style="background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b">Repeat</div><p>until the goal is met</p></div>
     </div>
     <p class="take fragment">The <b>loop</b> — acting on feedback until done — is what makes it an agent, not autocomplete.</p>
   </div>
@@ -2334,7 +2330,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
   <div class="s-body">
     <div class="split" style="grid-template-columns:1.1fr 1fr;gap:26px">
       <div class="anim-l13-mem fragment">
-        <div class="rail"></div><div class="rdot"></div>
         <div class="l13-mrow" style="--k:0"><span class="l13-tag or">1 · enforced</span><span><b>Managed policy</b> — org-level, can't be overridden</span></div>
         <div class="l13-mrow" style="--k:1"><span class="l13-tag gr">2</span><span><b>User</b> — <code>~/.claude/CLAUDE.md</code>, your prefs everywhere</span></div>
         <div class="l13-mrow" style="--k:2"><span class="l13-tag gr">3</span><span><b>Project</b> — <code>./CLAUDE.md</code> + ancestors, read last (recency)</span></div>
@@ -2780,7 +2775,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <span class="lb">Vague ask → EARS</span>
       <div class="clauses"><span class="cl vg">"show file info"</span><span class="ar">→</span><span class="clw"><span class="cl c1">When the user selects a file</span><span class="sl">trigger</span></span><span class="clw"><span class="cl c2">the system</span><span class="sl">scope</span></span><span class="clw"><span class="cl c3">shall show name, size, MIME, date</span><span class="sl">effect</span></span></div>
       <span class="lb">Agent's possible readings</span>
-      <div class="meter"><div class="track"><div class="bar"></div></div><span class="rd"><span class="r0">∞ — all guesses</span><span class="r1">many</span><span class="r2">fewer</span><span class="r3">1 — testable</span></span></div>
+      <div class="clauses"><span class="cl vg">"show file info" → ∞ guesses</span><span class="ar">→</span><span class="cl" style="background:#e9f9f1;border-color:var(--green);color:#1a8f5b">EARS → 1 testable reading</span></div>
     </div>
     <p class="take fragment" style="margin-top:12px">AI interprets language probabilistically → ambiguity = variance in output. The spec is the source of truth; code is the build output.</p>
   </div>
@@ -2914,14 +2909,11 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
   <div class="s-head"><span class="s-kicker">BMAD</span></div>
   <h2 class="s-title">The end-to-end pipeline</h2>
   <div class="s-body">
-    <p class="lead fragment" style="font-size:15px;margin-bottom:12px;color:#bcd0e8">Watch one project — <b style="color:#fff">file-browser</b> — flow from install to ship. Greenfield starts at Analysis; brownfield documents the repo first.</p>
+    <p class="lead fragment" style="font-size:15px;margin-bottom:12px;color:#bcd0e8">One project — <b style="color:#fff">file-browser</b> — goes from install to ship; each stop leaves a file. Greenfield starts at Analysis; brownfield documents the repo first.</p>
     <!-- the rail (ported from 065) -->
     <div class="l4-rail fragment">
       <div style="position:absolute;top:12px;left:26px;font-size:10.5px;color:#7fd9ff;font-weight:700">▸ greenfield → Analysis &nbsp;·&nbsp; brownfield → <span class="mono" style="color:#ffb877">bmad-project-context</span> first</div>
       <div style="position:absolute;left:5%;right:5%;top:88px;height:3px;background:linear-gradient(90deg,#1e4d8b,#00c8ff,#ff7a00)"></div>
-      <div class="anim-rail" style="position:absolute;top:66px;width:auto;margin-left:-52px;z-index:4">
-        <div style="background:var(--accent);color:#06243f;font-weight:800;font-size:10.5px;padding:4px 9px;border-radius:7px;white-space:nowrap;box-shadow:0 5px 16px rgba(255,122,0,.5)">📁 file-browser</div>
-      </div>
       <div style="position:absolute;left:5%;right:5%;top:76px;display:flex;justify-content:space-between">
         <div class="l4-stop"><div class="dt" style="background:#fff;box-shadow:0 0 10px #fff"></div><div class="nm">Install</div><div class="fl">_bmad/</div></div>
         <div class="l4-stop"><div class="dt" style="background:#34D89E;box-shadow:0 0 10px #34D89E"></div><div class="nm">Analysis</div><div class="fl">brief.md</div></div>
@@ -3373,7 +3365,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
             <div class="dr d3" style="top:138px"><div class="lb">3 · references<small>read only when a step needs them</small></div><div class="bx"><i>references/ad-checklist.md · examples/sample-report.md</i></div></div>
             <span class="ev e1" style="top:56px">/architecture-audit AD-22</span>
             <span class="ev e2" style="top:118px">step 1 → Read references/ad-checklist.md</span>
-            <div class="tok"><div class="lb">tokens paid</div><div class="bar"><i></i></div></div>
           </div>
           <div>
             <div class="grid2" style="gap:12px;margin-bottom:12px">
@@ -4095,14 +4086,17 @@ You are the architecture reviewer for **file-browser** … Check only these five
       <h2 class="s-title">Which one? Take the lightest rung of the ladder</h2>
       <div class="s-body">
         <div class="cols" style="grid-template-columns:1.3fr .7fr;align-items:center;gap:22px">
-          <div class="anim-l5-ladder lit-l5-cycle fragment" style="--n:5">
+          <div class="fragment">
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text-muted);margin:0 30px 6px 38px"><span>↑ heavier — more to build &amp; load</span></div>
+          <div class="anim-l5-ladder lit-l5-cycle" style="--n:5">
             <div class="rail l"></div><div class="rail r"></div>
             <div class="rung r5 l5-litc" style="--i:4"><span class="ans">MCP server</span><span class="q">An external <b>data surface</b> that needs tools, not instructions?</span><code>mcp_servers/design-tokens.ts</code></div>
             <div class="rung r4 l5-litc" style="--i:3"><span class="ans">Plugin</span><span class="q">Skill + command + agent + hook as <b>one versioned capability</b>?</span><code>marketplace/a11y-toolkit/</code></div>
             <div class="rung r3 l5-litc" style="--i:2"><span class="ans">Skill</span><span class="q">An <b>occasional procedure</b> that should cost nothing until run?</span><code>.claude/skills/architecture-audit/</code></div>
             <div class="rung r2 l5-litc" style="--i:1"><span class="ans">Slash command</span><span class="q">A <b>repeatable one-line trigger</b>, no procedure to teach?</span><code>.claude/commands/explain-ad.md</code></div>
             <div class="rung r1 l5-litc" style="--i:0"><span class="ans">CLAUDE.md rule</span><span class="q">An <b>always-on constraint</b> worth paying for every turn?</span><code>.claude/rules/styles.md</code></div>
-            <div class="climb"></div>
+          </div>
+          <div style="font-size:12px;font-weight:800;color:var(--accent);margin:8px 0 0 38px">▲ Start at the bottom — climb only when the rung below can't do the job</div>
           </div>
           <div class="l5-cards-sm">
             <div class="card left-red fragment" style="margin-bottom:10px"><div class="h">✕ MCP pollution</div><p>30+ servers and the agent drowns in tool names. A team needs <b>4–8</b>; this repo runs 3.</p></div>
@@ -4169,14 +4163,14 @@ You are the architecture reviewer for **file-browser** … Check only these five
   <h2 class="s-title">What a harness is — and what backpressure means</h2>
   <div class="s-body">
     <p class="lead fragment" style="font-size:17px;margin-bottom:12px">A harness doesn't prevent movement — it prevents <b>fatal</b> movement. <b>Backpressure</b> is a signal from <em>downstream</em> that constrains <em>upstream</em> behavior.</p>
-    <div class="anim-l6-bp fragment">
-      <span class="l6-src">🤖 agent generates →</span>
-      <span class="l6-src r">← tests · types · linters push back</span>
-      <div class="l6-track"><div class="l6-bar"></div><div class="l6-wall"></div></div>
-      <span class="l6-st a">generating…</span>
-      <span class="l6-st b">✕ gate red — pushed back</span>
-      <span class="l6-st c">↺ self-correcting</span>
-      <span class="l6-st d">✓ pressure cleared — ship</span>
+    <div class="flow fragment">
+      <div class="node"><div class="t">🤖 Agent generates</div><p>writes the change</p></div>
+      <div class="arr">→</div>
+      <div class="node" style="background:#fff0ee;border-color:var(--red)"><div class="t" style="color:var(--red)">✕ Gate red</div><p>tests · types · linters push back</p></div>
+      <div class="arr">→</div>
+      <div class="node"><div class="t">↺ Self-corrects</div><p>reads the failure, fixes it</p></div>
+      <div class="arr">→</div>
+      <div class="node" style="background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b">✓ Pressure cleared</div><p>ship</p></div>
     </div>
     <div class="grid3" style="margin-top:14px">
       <div class="card compact top-cyan fragment"><div class="h">📐 The harness</div><p>Hooks · tests · types · linters · permissions · audit logs — none is enough alone; the <b>set</b> is what makes autonomy safe.</p></div>
@@ -4347,9 +4341,10 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <div class="card compact" style="text-align:center"><div style="font-size:26px">👁</div><div class="h" style="justify-content:center">Plan</div><p>Reads + exploratory shell, then a plan. <b>No edits</b> — the write tools simply aren't there. Enter with <code>/plan</code> or Shift+Tab.</p></div>
     </div>
     <div class="anim-l6-dial fragment">
-      <span class="l6-dlbl">Shift+Tab ↻</span>
+      <span class="l6-dlbl">Shift+Tab cycles ↻</span>
       <span class="l6-dnote">Auto and <code style="background:none;padding:0;color:inherit">bypassPermissions</code> join the cycle once enabled</span>
-      <div class="l6-dtrack"></div><div class="l6-knob"></div>
+      <div class="l6-dpos" style="left:31%;font-size:22px !important;color:var(--cyan)">→</div>
+      <div class="l6-dpos" style="left:69%;font-size:22px !important;color:var(--cyan)">→</div>
       <div class="l6-dpos" style="left:12%;--i:0">Ask · <code>default</code></div>
       <div class="l6-dpos" style="left:50%;--i:1"><code>acceptEdits</code></div>
       <div class="l6-dpos" style="left:88%;--i:2">Plan</div>
@@ -4646,7 +4641,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <span class="l7-pkt to">turn → transcript</span>
       <span class="l7-pkt back">↩ reason</span>
       <div class="node eval-n l7-e"><div class="t">Evaluator</div><div class="s">small fast model (Haiku-class) · a session-scoped Stop hook · runs <b>no tools</b></div></div>
-      <span class="l7-turn"><b>turn 1</b><b>turn 2</b><b>turn 3</b></span>
+      <span class="l7-turn"><b>turn 1 ✕ · turn 2 ✕ · turn 3 ✓</b></span>
       <span class="l7-v ny gate concerns">not yet — parity still red</span>
       <span class="l7-v met gate pass">met ✓ — goal clears</span>
     </div>
