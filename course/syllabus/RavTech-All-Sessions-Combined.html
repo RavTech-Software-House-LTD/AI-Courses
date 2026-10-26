@@ -1150,7 +1150,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 }
 
 
-/* ── static slides: animations removed on slides marked .no-anim (only slides 2, 12, 23, 48, 104 keep motion) ── */
+/* ── static slides: animations removed on slides marked .no-anim (only slides 2, 12, 23, 104 keep motion; 48 is stepped by hand) ── */
 .slide.no-anim *,.slide.no-anim *::before,.slide.no-anim *::after{animation:none!important}
 .no-anim .anim-l4-space .cl.c1,.no-anim .anim-l4-space .cl.c2,.no-anim .anim-l4-space .cl.c3{background:var(--cyan);color:#06243f;border-color:var(--cyan)}
 .no-anim .anim-l5-drawers .dr.d2 .bx i{width:62%} .no-anim .anim-l5-drawers .dr.d3 .bx i{width:100%} 
@@ -1174,16 +1174,24 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 /* Every selector is namespaced .l5-* / .anim-l5-* / .lit-l5-*; keyframes l5-*; loops gated on .slide.active; paint/layout props only. */
 
 /* ---- ported MCP flow (src 104): lib.css ships the mcp* keyframes but not the bindings — scoped under .l5-mcp ---- */
-.slide.active .l5-mcp .anim-mcpflow .pkt{animation:mcpdot 13s ease-in-out infinite}
-.slide.active .l5-mcp .anim-mcpflow .flow-anthropic{animation:mcpthink 13s linear infinite}
-.slide.active .l5-mcp .anim-mcpflow .think{animation:mcpbadge 13s linear infinite}
-.slide.active .l5-mcp .anim-mcpflow .mcp-target{animation:mcptarget 13s linear infinite}
-.slide.active .l5-mcp .anim-mcpflow .c1{animation:mcpchipc 13s linear infinite .39s}
-.slide.active .l5-mcp .anim-mcpflow .c2{animation:mcpchipc 13s linear infinite 2.86s}
-.slide.active .l5-mcp .anim-mcpflow .c3{animation:mcpchipo 13s linear infinite 4.42s}
-.slide.active .l5-mcp .anim-mcpflow .c4{animation:mcpchipo 13s linear infinite 6.5s}
-.slide.active .l5-mcp .anim-mcpflow .c5{animation:mcpchipc 13s linear infinite 8.06s}
-.slide.active .l5-mcp .anim-mcpflow .c6{animation:mcpchipc 13s linear infinite 10.66s}
+/* manual stepper (slide 48): no loop — the ◀ / Next ▶ buttons set data-ph 0–6 on .anim-mcpflow (idle + the six numbered messages) */
+.l5-mcp .anim-mcpflow .pkt{transition:top 1.8s ease-in-out,background .8s,box-shadow .8s}
+.l5-mcp .anim-mcpflow .chip,.l5-mcp .anim-mcpflow .flow-anthropic,.l5-mcp .anim-mcpflow .think,.l5-mcp .anim-mcpflow .mcp-target{transition:background .8s,border-color .8s,color .8s,box-shadow .8s}
+/* the dot parks on the wire beside the box each message reaches (resting inside a box would hide it behind the z-index:2 node) */
+.l5-mcp .anim-mcpflow:is([data-ph="1"],[data-ph="5"]) .pkt{top:60px}
+.l5-mcp .anim-mcpflow:is([data-ph="2"],[data-ph="6"]) .pkt{top:130px}
+.l5-mcp .anim-mcpflow[data-ph="3"] .pkt{top:278px}
+.l5-mcp .anim-mcpflow[data-ph="4"] .pkt{top:220px}
+.l5-mcp .anim-mcpflow:is([data-ph="3"],[data-ph="4"]) .pkt{background:var(--accent);box-shadow:0 0 12px 3px rgba(255,122,0,.45)}
+.l5-mcp .anim-mcpflow:is([data-ph="1"],[data-ph="5"]) .flow-anthropic{background:var(--blue)}
+.l5-mcp .anim-mcpflow:is([data-ph="1"],[data-ph="5"]) .think{background:var(--cyan);color:#06243f}
+.l5-mcp .anim-mcpflow:is([data-ph="3"],[data-ph="4"]) .mcp-target{background:#ffe3cc}
+.l5-mcp .anim-mcpflow[data-ph="1"] .c1,.l5-mcp .anim-mcpflow[data-ph="2"] .c2,.l5-mcp .anim-mcpflow[data-ph="5"] .c5,.l5-mcp .anim-mcpflow[data-ph="6"] .c6{background:var(--cyan);border-color:var(--cyan);color:#06243f;box-shadow:0 4px 14px rgba(0,200,255,.4)}
+.l5-mcp .anim-mcpflow[data-ph="3"] .c3,.l5-mcp .anim-mcpflow[data-ph="4"] .c4{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(255,122,0,.4)}
+.l5-mcpctl{position:absolute;left:0;top:236px;z-index:4;display:flex;align-items:center;gap:8px}
+.l5-mcpctl button{font:700 12px 'Heebo';color:#fff;background:var(--navy);border:0;border-radius:20px;padding:6px 13px;cursor:pointer;box-shadow:var(--sh-sm)}
+.l5-mcpctl button:hover{background:var(--blue)} .l5-mcpctl button:disabled{opacity:.35;cursor:default;background:var(--navy)}
+.l5-mcpctl .n{font:700 11.5px 'JetBrains Mono',monospace;color:var(--text-muted)}
 
 /* ---- helpers ---- */
 .l5-pre .body,.term.l5-pre{white-space:pre-wrap}                 /* lib.css .doc/.term collapse newlines; keep panels literal */
@@ -3187,7 +3195,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <h2 class="s-title">The big picture — one protocol, many backends</h2>
       <div class="s-body">
         <div class="cols l5-mcp" style="grid-template-columns:1.05fr .95fr;align-items:center">
-          <div class="anim-mcpflow fragment">
+          <div class="anim-mcpflow fragment" data-ph="0">
             <div class="node flow-anthropic">
               <div><div class="t">Anthropic servers</div><div class="s">Claude API — the model reasons here</div></div>
               <span class="think">🧠 reasoning</span>
@@ -3203,6 +3211,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
             <div class="chip mono c6" style="top:110px;left:calc(50% + 16px)">▼ <b>6</b> answer</div>
             <div class="chip mono c4" style="top:245px;right:calc(50% + 16px)"><b>4</b> result ▲</div>
             <div class="chip mono c3" style="top:245px;left:calc(50% + 16px)">▼ <b>3</b> tools/call</div>
+            <div class="l5-mcpctl"><button type="button" onmousedown="event.preventDefault()" onclick="mcpStep(this,-1)" title="Previous phase">◀</button><span class="n">0 / 6</span><button type="button" onmousedown="event.preventDefault()" onclick="mcpStep(this,1)" title="Next phase">Next ▶</button></div>
             <div class="node flow-cc">Claude Code <span class="hosttag">(MCP host)</span><span class="cchip mono">MCP client</span></div>
             <div class="flow-srvs">
               <div class="srv b" style="flex-direction:column;gap:2px;text-align:center;align-items:center;min-height:64px;justify-content:center"><div class="nm" style="min-width:0">design-tokens</div><div class="ds" style="font-size:11px">MCP server · stdio</div></div>
@@ -5658,6 +5667,12 @@ function openDemo(){
   demoWin=window.open(file+'?chapter='+encodeURIComponent(id),'rtDemo'); demoFile=file;
 }
 notesDemo.addEventListener('click',e=>{e.stopPropagation();openDemo();});
+// slide 48 MCP flow: step the six messages by hand (no autoplay, no loop)
+function mcpStep(btn,d){
+  const fl=btn.closest('.anim-mcpflow'), ph=+fl.dataset.ph, n=d>0&&ph===6?0:Math.max(0,Math.min(6,ph+d)), [b,c,nx]=btn.parentNode.children;
+  fl.dataset.ph=n; c.textContent=n+' / 6'; b.disabled=n===0; nx.textContent=n===6?'↺ Restart':'Next ▶';
+}
+document.querySelectorAll('.l5-mcpctl').forEach(c=>c.firstElementChild.disabled=true);
 addEventListener('message',e=>{ if(e.data&&e.data.type==='rtDeck.goto'&&Number.isInteger(e.data.slide)) goto(e.data.slide-1); });
 
 
