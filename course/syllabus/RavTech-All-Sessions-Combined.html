@@ -3680,25 +3680,24 @@ You are the architecture reviewer for **file-browser** … Check only these five
             <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.claude/agents/code-reviewer.md</span></div>
             <div class="bd" style="font-size:11px;line-height:1.42;padding:10px 15px">
               <div>---</div>
-              <div><span class="kw">name</span>: code-reviewer<span class="cm">          # required</span></div>
-              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span><span class="cm">  # required</span></div>
-              <div><span class="kw">tools</span>: [Read, Glob, Grep, Bash]</div>
-              <div><span class="kw">disallowedTools</span>: [Write, Edit]</div>
-              <div><span class="kw">model</span>: sonnet <span class="cm">| opus | haiku | fable | inherit</span></div>
-              <div><span class="kw">permissionMode</span>: default <span class="cm">| acceptEdits | auto</span></div>
-              <div><span class="cm">&nbsp;&nbsp;# | dontAsk | bypassPermissions | plan</span></div>
-              <div><span class="cm">&nbsp;&nbsp;# | manual  (alias for default, v2.1.200+)</span></div>
-              <div><span class="kw">maxTurns</span>: 20</div>
-              <div><span class="kw">skills</span>: [api-conventions] <span class="cm"># preloaded</span></div>
-              <div><span class="kw">mcpServers</span>: [slack]</div>
-              <div><span class="kw">memory</span>: project <span class="cm">| user | local</span></div>
-              <div><span class="kw">background</span>: true</div>
-              <div><span class="kw">effort</span>: high <span class="cm">| low | medium | xhigh | max</span></div>
-              <div><span class="kw">isolation</span>: worktree</div>
-              <div><span class="kw">color</span>: blue <span class="cm"># red green yellow purple …</span></div>
-              <div><span class="kw">initialPrompt</span>: <span class="st">Find the top issues.</span></div>
-              <div><span class="kw">experimental</span>: { <span class="kw">cacheTtl</span>: 5m } <span class="cm"># or 1h</span></div>
-              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }</div>
+              <div><span class="kw">name</span>: code-reviewer<span class="cm">  # required · hooks see it as agent_type</span></div>
+              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span><span class="cm">  # required · when to delegate to it</span></div>
+              <div><span class="kw">tools</span>: [Read, Glob, Grep, Bash]<span class="cm">  # allow-list · omit = inherit all</span></div>
+              <div><span class="kw">disallowedTools</span>: [Write, Edit]<span class="cm">  # removed from the list</span></div>
+              <div><span class="kw">model</span>: sonnet<span class="cm">  # | opus | haiku | fable | inherit</span></div>
+              <div><span class="kw">permissionMode</span>: default<span class="cm">  # how it asks before acting</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# | acceptEdits | auto | dontAsk | bypassPermissions | plan | manual</span></div>
+              <div><span class="kw">maxTurns</span>: 20<span class="cm">  # stops after N turns, returns partial</span></div>
+              <div><span class="kw">skills</span>: [api-conventions]<span class="cm">  # full skill text preloaded at start</span></div>
+              <div><span class="kw">mcpServers</span>: [slack]<span class="cm">  # MCP servers it can use</span></div>
+              <div><span class="kw">memory</span>: project<span class="cm">  # own notes folder, kept across sessions</span></div>
+              <div><span class="kw">background</span>: true<span class="cm">  # stays background even if Claude waits</span></div>
+              <div><span class="kw">effort</span>: high<span class="cm">  # | low | medium | xhigh | max</span></div>
+              <div><span class="kw">isolation</span>: worktree<span class="cm">  # own git worktree copy of the repo</span></div>
+              <div><span class="kw">color</span>: blue<span class="cm">  # label colour in task list + transcript</span></div>
+              <div><span class="kw">initialPrompt</span>: <span class="st">Find the top issues.</span><span class="cm">  # 1st turn when run via --agent</span></div>
+              <div><span class="kw">experimental</span>: { <span class="kw">cacheTtl</span>: 5m }<span class="cm">  # prompt-cache life · or 1h</span></div>
+              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }<span class="cm">  # hooks only while this agent runs</span></div>
               <div>---</div>
               <div class="cm">// the body IS the subagent's system prompt</div>
               <div>You are a senior code reviewer.</div>
@@ -3708,26 +3707,26 @@ You are the architecture reviewer for **file-browser** … Check only these five
             <div class="tbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">.claude/skills/code-review/SKILL.md</span></div>
             <div class="bd" style="font-size:11px;line-height:1.42;padding:10px 15px">
               <div>---</div>
-              <div><span class="kw">name</span>: code-review <span class="cm"># sets the /command · default: dir</span></div>
-              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span></div>
-              <div><span class="kw">when_to_use</span>: <span class="st">When reviewing changed code.</span></div>
-              <div><span class="kw">argument-hint</span>: <span class="st">"[path]"</span></div>
-              <div><span class="kw">arguments</span>: [path]</div>
-              <div><span class="kw">disable-model-invocation</span>: false</div>
-              <div><span class="kw">user-invocable</span>: true <span class="cm"># show in the / menu</span></div>
-              <div><span class="kw">allowed-tools</span>: [Read, Grep] <span class="cm"># pre-approved</span></div>
-              <div><span class="kw">disallowed-tools</span>: [AskUserQuestion]</div>
-              <div><span class="kw">model</span>: inherit</div>
-              <div><span class="kw">effort</span>: high</div>
-              <div><span class="kw">context</span>: fork <span class="cm"># run in a subagent</span></div>
-              <div><span class="kw">agent</span>: code-reviewer <span class="cm"># which subagent</span></div>
-              <div><span class="kw">background</span>: false <span class="cm"># only with context: fork</span></div>
-              <div><span class="kw">paths</span>: [<span class="st">"**/*.ts"</span>] <span class="cm"># auto-activate scope</span></div>
-              <div><span class="kw">shell</span>: bash <span class="cm">| powershell</span></div>
-              <div><span class="kw">metadata</span>: { <span class="kw">category</span>: development }</div>
-              <div><span class="kw">license</span>: MIT</div>
-              <div><span class="kw">compatibility</span>: <span class="st">Repo available locally.</span> <span class="cm"># ≤500</span></div>
-              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }</div>
+              <div><span class="kw">name</span>: code-review<span class="cm">  # the /command · default: folder name</span></div>
+              <div><span class="kw">description</span>: <span class="st">Reviews code quality</span><span class="cm">  # what + when · Claude matches on it</span></div>
+              <div><span class="kw">when_to_use</span>: <span class="st">When reviewing changed code.</span><span class="cm">  # extra triggers</span></div>
+              <div><span class="kw">argument-hint</span>: <span class="st">"[path]"</span><span class="cm">  # shown in autocomplete</span></div>
+              <div><span class="kw">arguments</span>: [path]<span class="cm">  # names $path in the body</span></div>
+              <div><span class="kw">disable-model-invocation</span>: false<span class="cm">  # true = only you, via /name</span></div>
+              <div><span class="kw">user-invocable</span>: true<span class="cm">  # false = hidden from the / menu</span></div>
+              <div><span class="kw">allowed-tools</span>: [Read, Grep]<span class="cm">  # no prompt · until your next message</span></div>
+              <div><span class="kw">disallowed-tools</span>: [AskUserQuestion]<span class="cm">  # removed while active</span></div>
+              <div><span class="kw">model</span>: inherit<span class="cm">  # model for this turn only</span></div>
+              <div><span class="kw">effort</span>: high<span class="cm">  # effort while active</span></div>
+              <div><span class="kw">context</span>: fork<span class="cm">  # run in a subagent, not inline</span></div>
+              <div><span class="kw">agent</span>: code-reviewer<span class="cm">  # which subagent runs it</span></div>
+              <div><span class="kw">background</span>: false<span class="cm">  # fork only · false = wait for result</span></div>
+              <div><span class="kw">paths</span>: [<span class="st">"**/*.ts"</span>]<span class="cm">  # auto-load only on matching files</span></div>
+              <div><span class="kw">shell</span>: bash<span class="cm">  # | powershell · runs !`cmd` blocks</span></div>
+              <div><span class="kw">metadata</span>: { <span class="kw">category</span>: development }<span class="cm">  # your own data · ignored</span></div>
+              <div><span class="kw">license</span>: MIT<span class="cm">  # info only · ignored</span></div>
+              <div><span class="kw">compatibility</span>: <span class="st">Repo available locally.</span><span class="cm">  # env needs · info only</span></div>
+              <div><span class="kw">hooks</span>: { <span class="kw">PreToolUse</span>: [ … ] }<span class="cm">  # on from invoke to session end</span></div>
               <div>---</div>
               <div>Review the code at $path and report issues.</div>
             </div>
