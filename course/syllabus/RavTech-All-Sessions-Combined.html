@@ -3806,7 +3806,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l5')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no code to paste. The mod spec and setup are inside.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Wrap-up</span></div>
-      <div class="notes-src"><b>Point:</b> Level 5 recap, then eleven exercises that extend their own file-browser — ending in a mod they can click.<br><b>Say:</b> recap — <b>MCP</b> = one client, many servers; ration them, every tool name sits in context all session · <b>skills</b> load by description; lean body, audit after each upgrade · <b>commands</b> trigger (<code>$0</code>-based args), <b>plugins</b> bundle, a <b>mod</b> runs inside Claude Code · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP · homework: same repo as Levels 1–4 · 1–4 build their own server, skill and command · 5 packages them as a plugin · 6–8 = the file-viewer mod: <code>$.fs.list</code> for the tree, a <code>Button</code> per file, <code>Code</code> for the preview, then <code>claude plugin validate</code> + <code>claude plugin test</code> · 9–11 = a read-only agent, a skill that forks onto it, and the ladder in <code>CLAUDE.md</code> · no card hands over code — setup is the only copy-paste<br><b>Rule:</b> the heaviest tool is least often right — but when you need to <b>draw</b>, only a mod can.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the mod spec → setup → exercise 7's card; click its "Slide 60" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>claude --plugin-dir mods/fb-draw</code> → <code>/fb-pane</code> — a pane with a <code>Button</code>: the building block of the viewer<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL5Homework</code>) · exit the session.</div>
+      <div class="notes-src"><b>Point:</b> Level 5 recap, then eleven exercises that extend their own file-browser — ending in a mod they can click.<br><b>Say:</b> recap — <b>MCP</b> = one client, many servers; ration them, every tool name sits in context all session · <b>skills</b> load by description; lean body, audit after each upgrade · <b>commands</b> trigger (<code>$0</code>-based args), <b>plugins</b> bundle, a <b>mod</b> runs inside Claude Code · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP · homework: same repo as Levels 1–4 · 1–4 build their own server, skill and command · 5 packages them as a plugin · 6–7 = the file-viewer mod: <code>$.fs.list</code> for the tree, a <code>Button</code> per file, <code>Code</code> for the preview · 8 = one clone, full setup: add the mod to the marketplace, then a fresh clone gets everything after trust · 9–11 = a read-only agent, a skill that forks onto it, and the ladder in <code>CLAUDE.md</code> · no card hands over code — setup is the only copy-paste<br><b>Rule:</b> the heaviest tool is least often right — but when you need to <b>draw</b>, only a mod can.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the mod spec → setup → exercise 7's card; click its "Slide 60" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>claude --plugin-dir mods/fb-draw</code> → <code>/fb-pane</code> — a pane with a <code>Button</code>: the building block of the viewer<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL5Homework</code>) · exit the session.</div>
     </section>
 
     <!-- ══════════════════ LEVEL 6 ══════════════════ -->
@@ -5237,7 +5237,7 @@ git switch -c feat/&lt;your-epic&gt;</pre></li>
     <!-- B · the project and the mod -->
     <div class="hw-sec">
       <h2><span class="hw-letter">B</span>Your project, and the mod you'll build</h2>
-      <p class="hw-lead">Same file-browser repo, same rules, same check command. Exercises 1–5 and 9–11 add to its <code>.claude/</code> layer and <code>.mcp.json</code>; exercises 6–8 build the file-viewer mod in its own folder of the repo, <code>mods/file-viewer/</code>.</p>
+      <p class="hw-lead">Same file-browser repo, same rules, same check command. Exercises 1–5 and 8–11 add to its <code>.claude/</code> layer and <code>.mcp.json</code>; exercises 6–7 build the file-viewer mod in its own folder of the repo, <code>mods/file-viewer/</code>.</p>
       <div class="hw-cols">
         <div class="hw-card hw-rec">
           <h3>🗂 The file-viewer mod</h3>
@@ -5253,7 +5253,7 @@ git switch -c feat/&lt;your-epic&gt;</pre></li>
           </ul>
         </div>
       </div>
-      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 8, pick any</h3>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 7, pick any</h3>
       <ol class="hw-feats">
         <li style="grid-column:auto"><i>1</i><span><b>Filter box</b> — type part of a name, the tree narrows to matching files</span></li>
         <li><i>2</i><span><b>Markdown rendered</b> — <code>.md</code> files preview as a document, not source</span></li>
@@ -5280,7 +5280,7 @@ git status --short          <span class="c"># must print nothing</span>
 git switch -c feat/level-5</pre></li>
           <li>The MCP server SDK (exercise 1) — the 1.x line the slides use:
 <pre>npm install @modelcontextprotocol/sdk@^1 zod</pre></li>
-          <li>Load the mod while you build it (exercises 6–8) — it reloads on every save:
+          <li>Load the mod while you build it (exercises 6–7) — it reloads on every save:
 <pre>mkdir -p mods/file-viewer
 claude --plugin-dir ./mods/file-viewer</pre></li>
           <li>Commit after every exercise, so <code>git log</code> tells the story.</li>
@@ -5371,13 +5371,13 @@ claude --plugin-dir ./mods/file-viewer</pre></li>
       </div>
 
       <div class="hw-task" data-ex="8">
-        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>Validate, test &amp; trust the mod</h4><span class="l13-tag cy">Mods</span></div>
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>One clone, full setup</h4><span class="l13-tag gr">Plugins</span></div>
         <div class="hw-tbody">
-          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A mod runs as you, unsandboxed — prove what it can touch before anyone installs it.</div></div>
-          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Read what the validator says your mod hooks and calls, and cut anything that isn't needed. Write tests that run with no session: one that the command opens the pane, one that a press on a file shows its preview. Then add the mod to your marketplace from exercise 5.</div></div>
-          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>claude plugin validate</code> passes, and its <code>calls:</code> line lists only reads and drawing — no write, no process, no network.</li><li><code>claude plugin test</code> passes with at least two tests, including one that presses a file.</li><li>A teammate can install it from your marketplace and open the pane.</li></ul></div>
-          <details><summary>Hint</summary>A test mounts the pane, finds an element and can press one by its key — so give each file's button a stable key. If <code>calls:</code> shows something you didn't expect, that's the line a reviewer reads first.</details>
-          <div class="hw-src"><a href="#60" data-goto="60">Slide 60 · What a mod is</a> · <a href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener">Mods deep dive — "Build, load &amp; trust a mod"</a></div>
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Your Level 5 setup works for someone who isn't you — not just on your laptop.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Add the file-viewer mod to your marketplace from exercise 5. Then clone your repo into a <b>fresh folder</b> — as a teammate would — start Claude Code there, and accept only what it offers. Fix each failure in your repo and commit it — never patch the clone by hand.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>In the fresh clone, after trusting the folder, Claude Code offers your marketplace and its plugins — you type no install path.</li><li>There, your MCP server connects, your skill and command run, and the file-viewer pane opens.</li><li>The repo holds no absolute path, no secret and nothing that exists only on your machine; each fix is its own commit.</li></ul></div>
+          <details><summary>Hint</summary>The team file is <code>.claude/settings.json</code> — <code>extraKnownMarketplaces</code> and <code>enabledPlugins</code> live there and apply only after the folder is trusted. Anything in <code>settings.local.json</code> or your user settings won't travel. A secret belongs in an environment variable the teammate sets, with the name written in your README.</details>
+          <div class="hw-src"><a href="#58" data-goto="58">Slide 58 · Marketplaces &amp; the lifecycle</a> · <a href="#51" data-goto="51">Slide 51 · Write your own server — and stay safe</a></div>
         </div>
       </div>
 
