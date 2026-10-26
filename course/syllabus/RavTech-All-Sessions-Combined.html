@@ -3425,23 +3425,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <div class="notes-src"><b>Point:</b> Four rules cover most of what makes a skill work.<br><b>Say:</b> <code>SKILL.md</code> under 500 lines, every reference linked directly — nested links get previewed and read incompletely · per step ask "what if Claude does this differently?" — consequential → a script · checklist only when order matters; validate → fix → repeat (the checker can be a script or a style guide) · say "install X" beside the script that needs it — the test is a fresh machine.<br><b>Rule:</b> Small, flat, scripted where fragile, checked before done.<br><b>Demo:</b> ① <code>wc -l .claude/skills/*/SKILL.md | sort -n | tail -3</code> — all under 500 ② <code>tree .claude/skills/architecture-audit</code> — helpers linked straight from <code>SKILL.md</code> ③ <code>sed -n 25,33p .claude/skills/architecture-audit/SKILL.md</code> — ordered steps with PASS/FAIL checks<br><b>Reset:</b> none — read-only.</div>
     </section>
 
-    <!-- ═══ L5 · Skills — test & ship (evals + pre-flight; condensed from 2 slides 2026-10-26) ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Skills</span></div>
-      <h2 class="s-title">Test it — evals first, every model</h2>
-      <div class="s-body">
-        <div class="grid3 l5-cards-sm" style="gap:14px">
-          <div class="card top-cyan fragment"><div class="h">1 · Evals before docs</div><p>Run Claude <b>without</b> the skill, note where it fails, write the <i>minimum</i> that closes the gaps. <code>claude plugin eval</code> scores <b>with vs without</b>.</p></div>
-          <div class="card top-cyan fragment"><div class="h">2 · Every model you'll use</div><p>Haiku misses a step → clarify or script it. Opus does worse <b>with</b> the skill → cut instructions.</p></div>
-          <div class="card top-cyan fragment"><div class="h">3 · Fresh session, real task</div><p>Claude A writes it, Claude B uses it. Fix the structure, not the symptom.</p></div>
-        </div>
-        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><b>Before you share:</b> ☐ description says what + when ☐ under 500 lines, flat references ☐ scripts for fragile steps ☐ install lines ☐ 3+ evals on every model</div>
-        <p class="take fragment">Same score with and without the skill? Delete it — it's just cost.</p>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> A skill's result depends on the model under it — test before you share.<br><b>Say:</b> evals first: gaps without the skill, three scenarios, minimal instructions, iterate · <code>claude plugin eval init</code> then <code>claude plugin eval .</code> — each case with and without (<code>WITH</code> · <code>W/OUT</code> · <code>Δ</code>); a single skill must be packaged as a plugin · newer models find old CAPS/step-list skills too prescriptive — cut what they do better without · Claude A drafts, Claude B (fresh session) runs it · walk the checklist before sharing and after every model upgrade.<br><b>Rule:</b> Evals before docs; same task on every model.<br><b>Demo:</b> ① fresh session: "Use the architecture-audit skill on AD-22" — note which files Claude reads ② <code>/model haiku</code>, rerun, compare with <code>examples/sample-report.md</code> ③ <code>/model</code> back to default<br><b>Reset:</b> <code>/clear</code>; <code>/model</code> back to the default.</div>
-    </section>
-
     <!-- ═══ L5 · 9 · Slash Commands — custom commands with arguments (126+127) ═══ -->
     <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Slash Commands</span></div>
