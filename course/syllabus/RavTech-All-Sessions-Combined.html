@@ -24,8 +24,8 @@
     replicas, one chapter per slide): D (or the ▶ Demo chip in the notes panel) opens the file for the slide's data-level
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
     Gated by the global DEMO_ENABLED flag at the top of <script> (false = buttons hidden, D key off).
-  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with two panes: slide 29's button opens
-    the Levels 1–3 pane, slide 46's the Level 4 pane (toggleHomework('l13'|'l4')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with three panes: slide 29's button opens
+    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane (toggleHomework('l13'|'l4'|'l5')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
@@ -756,7 +756,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l13-hwbtn:hover{background:var(--cyan-soft)}
 .l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
 
-/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane) ──
+/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane) ──
    A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
    #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
 #hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
@@ -3538,29 +3538,51 @@ Answer in four short parts: the decision · why · the files that cite it · the
       <div class="notes-src"><b>Point:</b> A marketplace is a folder/git repo with <code>.claude-plugin/marketplace.json</code> listing plugins.<br><b>Say:</b> Add with <code>/plugin marketplace add owner/repo</code> or full URL; install as <code>name@marketplace</code> · Install → Enable (<code>enabledPlugins</code>) → Use → Disable · <code>/plugin update</code>; roll back = point entry at old tag/SHA; <code>uninstall --keep-data</code>.<br><b>Rule:</b> Add plugins freely (loaded on demand); ration MCP servers (every tool name stays in context). Disable is your debug friend. Gotcha: <code>claude plugin marketplace add</code> writes an <b>absolute</b> path — committed file hand-edited to <code>./marketplace</code>.<br><b>Demo:</b> ① <code>cat marketplace/.claude-plugin/marketplace.json</code> ② <code>claude plugin validate ./marketplace</code> → ✔ ③ <code>claude plugin list</code> vs <code>claude mcp list</code> → 1 plugin, 3 servers; <code>.claude/settings.json</code> has <code>extraKnownMarketplaces</code> + <code>enabledPlugins</code> ④ <code>claude plugin disable a11y-toolkit@file-browser-marketplace</code> → <code>/a11y</code> gone → <code>claude plugin enable a11y-toolkit@file-browser-marketplace</code> → <code>/reload-plugins</code> → <code>/a11y</code> back ⑤ <code>claude --plugin-dir ./marketplace/a11y-toolkit</code><br><b>Reset:</b> make sure the plugin is enabled; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
-    <!-- ═══ L5 · 12 · Plugins — recommended (134+135) ═══ -->
-    <section class="slide" data-level="5">
+    <!-- ═══ L5 · 12 · Plugins — our plugin: a11y-toolkit, what's inside and how it runs ═══ -->
+    <section class="slide no-anim" data-level="5">
       <div class="s-head"><span class="s-kicker">Plugins &amp; Marketplaces</span></div>
-      <h2 class="s-title">Two to install first — a code graph &amp; a review graph</h2>
+      <h2 class="s-title">Our plugin — <code>a11y-toolkit</code></h2>
       <div class="s-body">
-        <div class="grid2 l5-cards-sm" style="gap:22px">
-          <div class="card top-cyan fragment" style="padding:18px 22px">
-            <div class="h" style="font-size:22px">🕸 codebase-memory-mcp · recommended #1</div>
-            <p style="font-size:14.5px;margin-bottom:10px">Persistent codebase <b>knowledge graph</b> served over MCP — functions, calls, imports, routes. Defeats the context ceiling on large repos: <code>trace_path</code> instead of raw grep. One local binary.</p>
-            <div class="term l5-pre l5-term-sm" style="font-size:11.5px;line-height:1.6;padding:10px 14px"><span class="p">$</span> codebase-memory-mcp <span class="m">install</span>        <span class="d"># wires Claude Code</span>
-<span class="p">$</span> codebase-memory-mcp cli <span class="m">index_repository</span> --repo-path "$PWD"
-<span class="p">$</span> codebase-memory-mcp config set <span class="m">auto_index</span> true</div>
+        <div class="cols" style="grid-template-columns:.82fr 1.18fr;align-items:start;gap:20px">
+          <div>
+            <div class="doc l5-pre l5-doc-xs lit-l5-cycle fragment" style="--n:4;margin-bottom:10px">
+              <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">file-browser/marketplace/</span></div>
+              <div class="body"><span class="o">.claude-plugin/</span>marketplace.json  <span class="k">← lists 1 plugin</span>
+a11y-toolkit/
+├── <span class="o">.claude-plugin/</span><span class="h">plugin.json</span>  <span class="k">← manifest only</span>
+<span class="l5-lit" style="--i:0">├── skills/a11y-audit/SKILL.md</span>
+<span class="l5-lit" style="--i:1">├── commands/a11y.md</span>
+<span class="l5-lit" style="--i:2">├── agents/a11y-reviewer.md</span>
+<span class="l5-lit" style="--i:3">└── hooks/hooks.json
+    └── aria-reminder.sh</span>
+
+<span class="k">// components at the plugin ROOT,</span>
+<span class="k">// auto-discovered — never listed</span></div>
+            </div>
+            <div class="doc l5-pre l5-doc-xs fragment">
+              <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">.claude-plugin/plugin.json</span></div>
+              <div class="body">{ <span class="h">"name"</span>: <span class="a">"a11y-toolkit"</span>,  <span class="k">← only required field</span>
+  <span class="h">"version"</span>: <span class="a">"1.0.0"</span>,  <span class="h">"license"</span>: <span class="a">"MIT"</span>,
+  <span class="h">"keywords"</span>: [<span class="a">"accessibility"</span>, <span class="a">"aria"</span>, <span class="a">"treeview"</span>] }</div>
+            </div>
           </div>
-          <div class="card top-cyan fragment" style="padding:18px 22px">
-            <div class="h" style="font-size:22px">🔍 code-review-graph · #2</div>
-            <p style="font-size:14.5px;margin-bottom:10px">Local-first code-intelligence graph (MCP + CLI) for <b>structure-aware PR review</b> — blast-radius over call / import / test edges. Catches the ripple effects line-based review misses; pairs with codebase-memory-mcp.</p>
-            <div class="stat" style="padding:10px 14px;display:flex;align-items:center;gap:14px;text-align:left"><div class="big" style="font-size:30px;flex:none">~65×</div><div class="lbl" style="margin-top:0;font-size:12.5px"><b>median fewer tokens</b> per review question — its own benchmark, 6 repos, range 36×–376×; a community project.</div></div>
+          <div>
+            <div class="grid2 l5-cards-sm" style="gap:10px">
+              <div class="card top-cyan fragment"><div class="h">🧠 Skill · <code>a11y-audit</code></div><p><b>Auto-loads</b> when you ask about ARIA, screen readers or keyboard nav. Reads <code>SidebarTree.tsx</code> + <code>TreeRow.tsx</code>, checks 6 treeview rules → ✓/✗ checklist. Tools: <code>Read, Grep, Glob</code> + <code>playwright-cli</code>.</p></div>
+              <div class="card top-cyan fragment"><div class="h">⌨ Command · <code>/a11y</code></div><p>A one-word shortcut. Its body tells Claude to run the <b>a11y-audit skill</b>, then squeeze the result into <b>5 lines</b>: pass, fail, keyboard gap, best fix, needs a store change?</p></div>
+              <div class="card top-cyan fragment"><div class="h">🕵 Agent · <code>a11y-reviewer</code></div><p>A <b>read-only</b> subagent (<code>tools: Read, Grep, Glob</code>, <code>model: sonnet</code>). Reviews a component diff before merge → <code>file:line · attribute · fix</code> or <code>CLEAN</code>. Never edits.</p></div>
+              <div class="card top-orange fragment"><div class="h">🪝 Hook · <code>PostToolUse</code></div><p>After every <code>Edit|Write</code>, runs <code>${CLAUDE_PLUGIN_ROOT}/hooks/aria-reminder.sh</code>. Silent unless the file is <code>src/components/*.tsx</code> — then it tells Claude to keep the ARIA attributes intact.</p></div>
+            </div>
+            <div class="term l5-pre fragment" style="margin-top:10px;font-size:11.5px;line-height:1.6;padding:10px 14px"><span class="d"># how the pieces work together</span>
+<span class="p">&gt;</span> <span class="m">/a11y</span>                  → command → a11y-audit skill → <span class="c">5-line verdict</span>
+<span class="p">&gt;</span> "add a rename button"  → Edit TreeRow.tsx → <span class="m">hook</span> → ARIA note to Claude
+<span class="p">&gt;</span> "review before merge"  → <span class="m">a11y-reviewer</span> agent → <span class="c">CLEAN</span> / file:line fixes</div>
           </div>
         </div>
-        <p class="take fragment">Same idea twice: a typed graph beats grep. codebase-memory-mcp is an MCP server, not a plugin — install it once, every client can use it.</p>
+        <p class="take fragment">One install, <b>four capabilities</b>, one version — disable it and all four go.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Plugins &amp; Marketplaces</span></div>
-      <div class="notes-src"><b>Point:</b> Two tools that build a graph of your code.<br><b>Say:</b> <b>codebase-memory-mcp</b> — install this first; an MCP server, answers "who calls this?" instead of grep floods · <code>codebase-memory-mcp install</code> → <code>cli index_repository</code> → <code>auto_index</code> keeps it fresh (details: Levels 1–3) · <b>code-review-graph</b> — structure-aware PR review, blast radius (MCP + CLI).<br><b>Rule:</b> ~65× fewer tokens (median, 36×–376×, 6 repos) is the project's own benchmark — say so.<br><b>Demo:</b> ① <code>codebase-memory-mcp cli index_repository --repo-path "$PWD"</code> in <code>projects/file-browser</code> → 887 nodes, 1469 edges ② in session: <code>What calls findFileByPath?</code> → <code>App</code>; at this size grep is still enough, value shows in big repos<br><b>Reset:</b> none — index lives in <code>~/.cache/codebase-memory-mcp/</code>.</div>
+      <div class="notes-src"><b>Point:</b> This is the real plugin in our project — <code>a11y-toolkit</code> bundles a skill, a command, a subagent and a hook as one installable, versioned unit.<br><b>Say:</b> Only <code>plugin.json</code> lives in <code>.claude-plugin/</code>; the components sit at the plugin root and are auto-discovered (common mistake) · only <code>name</code> is required · the skill loads by its description, the command is the manual trigger and just calls the skill · the agent is read-only (<code>Read, Grep, Glob</code>) on Sonnet — a cheap reviewer · the hook uses <code>${CLAUDE_PLUGIN_ROOT}</code> so it works wherever the plugin is installed, and speaks only for <code>src/components/*.tsx</code> (via <code>additionalContext</code> — plain stdout from PostToolUse never reaches Claude).<br><b>Rule:</b> A plugin = a skills/commands/agents/hooks/MCP bundle; semver lets a team pin and roll back.<br><b>Demo:</b> ① <code>tree -a marketplace</code> ② <code>cat marketplace/a11y-toolkit/.claude-plugin/plugin.json</code> ③ <code>cat marketplace/a11y-toolkit/commands/a11y.md</code> → it calls the skill ④ <code>/a11y</code> → 5-line verdict (keyboard gap from cut story 1.7) ⑤ <code>cat marketplace/a11y-toolkit/hooks/hooks.json</code> → ask Claude to add a <code>title</code> attribute in <code>TreeRow.tsx</code> → Claude mentions the ARIA note ⑥ "use the a11y-reviewer agent on my diff" → <code>CLEAN</code> or <code>file:line</code> fixes<br><b>Reset:</b> <code>git -C ../.. checkout -- projects/file-browser/src</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · Mods — intro (the full 8-slide section lives in RavTech-Mods-Deep-Dive.html, split out 2026-10-26) ═══ -->
@@ -3748,31 +3770,44 @@ You are the architecture reviewer for **file-browser** … Check only these five
       <div class="notes-src"><b>Point:</b> Climb the ladder light → heavy and take the <b>first</b> rung that fits.<br><b>Say:</b> Rule (<code>.claude/rules/styles.md</code>) → command (<code>/explain-ad</code>) → skill (<code>architecture-audit</code>) → plugin (<code>a11y-toolkit</code>) → MCP (<code>design-tokens</code>) · agent is "who" — runs any of them in isolation.<br><b>Rule:</b> Lightest tool that works; MCP is least often right. Anti-patterns: MCP pollution (30+; team needs 4–8, repo has 3), skill bloat (29 <code>bmad-*</code> kept on purpose), unverified/unpinned plugins.<br><b>Demo:</b> ① <code>sed -n '/^## 3/,/^## 4/p' DEMOS.md</code> ② same invariant, three heights: <code>head -12 .claude/rules/styles.md</code>, <code>grep -n hex .claude/skills/architecture-audit/references/ad-checklist.md</code>, in session <code>find_hardcoded_colors</code> ③ <code>ls .claude/skills | grep -c bmad-</code> → 29<br><b>Reset:</b> none — read-only.</div>
     </section>
 
-    <!-- ═══ L5 · 16 · Wrap-up (139+140) ═══ -->
+    <!-- ═══ L5 · 16 · Wrap-up — homework (11 exercises; opens the Level 5 pane of #hwOverlay) ═══ -->
     <section class="slide" data-level="5">
       <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-      <h2 class="s-title">Level 5 — takeaways &amp; homework</h2>
+      <h2 class="s-title">Homework — 11 exercises, one mod you can click</h2>
       <div class="s-body">
-        <div class="grid2" style="gap:30px;align-items:start">
-          <div>
-            <div class="tag fragment" style="background:rgba(0,200,255,.14);color:#0a7ea4;margin-bottom:8px">Key takeaways</div>
-            <div class="nrow fragment"><span class="num">1</span><div class="nt"><b>MCP</b> is the universal protocol<span class="sub">one client, many servers — ration them: every tool name sits in context all session</span></div></div>
-            <div class="nrow fragment"><span class="num">2</span><div class="nt"><b>Skills</b> load by description<span class="sub">progressive disclosure — invest in the description; keep <code>SKILL.md</code> lean, test on every model, audit after each upgrade</span></div></div>
-            <div class="nrow fragment"><span class="num">3</span><div class="nt"><b>Commands</b> trigger, <b>plugins</b> bundle<span class="sub">a markdown file with <code>$0</code>-based args; a folder with one manifest, versioned; a <b>mod</b> runs inside Claude Code</span></div></div>
-            <div class="nrow fragment"><span class="num">4</span><div class="nt"><b>Agent = who, skill = how</b>; take the lightest rung<span class="sub">rule → command → skill → plugin → MCP</span></div></div>
+        <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Keep building <b>your file-browser</b>: give it its own MCP server, a skill and a command, package them as a plugin — then build a <b>file-viewer mod</b>: your project's tree in a pane beside the chat, and a click on a file shows its preview.</p>
+        <div class="l13-hwgrid">
+          <div class="fragment">
+            <div class="l13-h">MCP, skills &amp; commands</div>
+            <div class="l13-rows">
+              <div class="l13-row"><span class="l13-hwn">1</span><span>Your own MCP server</span><small>slides 49–51</small></div>
+              <div class="l13-row"><span class="l13-hwn">2</span><span>A skill from work done once</span><small>slides 52 · 55</small></div>
+              <div class="l13-row"><span class="l13-hwn">3</span><span>A description that routes</span><small>slides 53–54</small></div>
+              <div class="l13-row"><span class="l13-hwn">4</span><span>A command with arguments</span><small>slide 56</small></div>
+            </div>
           </div>
-          <div>
-            <div class="tag fragment" style="background:rgba(255,122,0,.14);color:#b85410;margin-bottom:8px">Homework — before Level 6 · ~4–5 hrs</div>
-            <div class="nrow fragment"><span class="num">1</span><div class="nt">Configure GitHub MCP + 2 others for your stack<span class="sub">Slack / DB / Sentry / Playwright</span></div></div>
-            <div class="nrow fragment"><span class="num">2</span><div class="nt">Build one custom skill and one weekly slash command<span class="sub">do the task manually once, package it, then test it with 3 evals on 2 models</span></div></div>
-            <div class="nrow fragment"><span class="num">3</span><div class="nt">Install codebase-memory-mcp + code-review-graph on a real repo<span class="sub">use them on your next PR review</span></div></div>
-            <div class="nrow fragment"><span class="num">4</span><div class="nt">Document your rule / skill / plugin / MCP choices in <code>CLAUDE.md</code><span class="sub">bring to Level 6: 3 MCPs · 1 skill · 1 command · a graph-based review</span></div></div>
+          <div class="fragment">
+            <div class="l13-h">Plugin &amp; the file-viewer mod</div>
+            <div class="l13-rows">
+              <div class="l13-row"><span class="l13-hwn">5</span><span>Ship it as a plugin</span><small>slides 57–58</small></div>
+              <div class="l13-row"><span class="l13-hwn">6</span><span>The tree in a pane<span class="l13-tag or">mod</span></span><small>slide 60</small></div>
+              <div class="l13-row"><span class="l13-hwn">7</span><span>Click a file → preview<span class="l13-tag or">mod</span></span><small>slide 60</small></div>
+              <div class="l13-row"><span class="l13-hwn">8</span><span>Validate, test, trust</span><small>slide 60</small></div>
+            </div>
+          </div>
+          <div class="fragment">
+            <div class="l13-h">Agents &amp; the choice</div>
+            <div class="l13-rows">
+              <div class="l13-row"><span class="l13-hwn">9</span><span>A read-only agent</span><small>slides 61–62</small></div>
+              <div class="l13-row"><span class="l13-hwn">10</span><span>A skill that recruits it</span><small>slides 61 · 63</small></div>
+              <div class="l13-row"><span class="l13-hwn">11</span><span>The lightest rung, written down</span><small>slide 64</small></div>
+            </div>
           </div>
         </div>
-        <p class="take fragment">The heaviest tool is the least often the right one — most daily needs are solved by a rule, a command or a skill.</p>
+        <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l5')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no code to paste. The mod spec and setup are inside.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Wrap-up</span></div>
-      <div class="notes-src"><b>Point:</b> Four takeaways from Level 5.<br><b>Say:</b> <b>MCP</b> — one client, many servers; ration them · <b>Skills</b> load by description; lean body, evals on every model, revisit after upgrades · <b>Commands</b> = markdown trigger (<code>$0</code>), <b>plugins</b> bundle it all; a <b>mod</b> is a plugin that runs inside Claude Code — panes, bands, guards · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP.<br><b>Rule:</b> The heaviest tool (MCP) is least often the right choice.<br>Homework (~4–5 h): GitHub MCP + 2 more; one skill + weekly slash command; codebase-memory-mcp + code-review-graph on a real repo; document choices in CLAUDE.md. Bring to Level 6: 3 MCPs, skill, command, graph-based review.</div>
+      <div class="notes-src"><b>Point:</b> Level 5 recap, then eleven exercises that extend their own file-browser — ending in a mod they can click.<br><b>Say:</b> recap — <b>MCP</b> = one client, many servers; ration them, every tool name sits in context all session · <b>skills</b> load by description; lean body, audit after each upgrade · <b>commands</b> trigger (<code>$0</code>-based args), <b>plugins</b> bundle, a <b>mod</b> runs inside Claude Code · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP · homework: same repo as Levels 1–4 · 1–4 build their own server, skill and command · 5 packages them as a plugin · 6–8 = the file-viewer mod: <code>$.fs.list</code> for the tree, a <code>Button</code> per file, <code>Code</code> for the preview, then <code>claude plugin validate</code> + <code>claude plugin test</code> · 9–11 = a read-only agent, a skill that forks onto it, and the ladder in <code>CLAUDE.md</code> · no card hands over code — setup is the only copy-paste<br><b>Rule:</b> the heaviest tool is least often right — but when you need to <b>draw</b>, only a mod can.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the mod spec → setup → exercise 7's card; click its "Slide 60" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>claude --plugin-dir mods/fb-draw</code> → <code>/fb-pane</code> — a pane with a <code>Button</code>: the building block of the viewer<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL5Homework</code>) · exit the session.</div>
     </section>
 
     <!-- ══════════════════ LEVEL 6 ══════════════════ -->
@@ -4741,9 +4776,9 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <button onclick="toggleMap()">Close (M)</button></div>
   <div id="gmapBody"></div></div>
 
-<!-- Homework — one full-screen overlay, two panes: .hw-wrap[data-hw="l13"] (slide 29's button) and [data-hw="l4"] (slide 46's
-     button) — toggleHomework('l13'|'l4') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
-     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework.
+<!-- Homework — one full-screen overlay, three panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
+     and [data-hw="l5"] (slide 65's) — toggleHomework('l13'|'l4'|'l5') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
+     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework.
      "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
 <div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Homework">
   <div id="hwHead">
@@ -5179,6 +5214,209 @@ git switch -c feat/&lt;your-epic&gt;</pre></li>
     </div>
 
     <p class="hw-end">Bring the repo to Level 5 — the BMAD skills you installed are where its context costs start. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
+  <div class="hw-wrap" data-hw="l5" hidden>
+
+    <div class="hw-kick">Level 5 · Homework</div>
+    <h1>11 exercises, one mod you can click</h1>
+    <p class="hw-sub">Eleven exercises across slides 48–64 — MCP, skills, commands, plugins, mods and agents — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>Extend Claude Code itself — then build a file viewer inside it</h2>
+      <p>Levels 1–4 extended your <b>app</b>. Level 5 extends the <b>agent</b> working on it: a server that gives it new tools, a skill and a command that teach it your procedures, a plugin that ships them as one — and a <b>mod</b>: code that runs inside Claude Code and draws. The mod is the centrepiece: a <b>file viewer</b> pane beside the chat that shows your project's tree, and a click on a file shows its preview. Everything lands in your repo and is committed.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Give it tools</b>your own MCP server</div>
+        <div><i>2</i><b>Teach it how</b>a skill + a command</div>
+        <div><i>3</i><b>Ship &amp; draw</b>a plugin, then the mod</div>
+        <div><i>4</i><b>Choose well</b>an agent + the ladder</div>
+      </div>
+      <p class="hw-fine">No card hands you code or a prompt to paste — you design them; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project and the mod -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Your project, and the mod you'll build</h2>
+      <p class="hw-lead">Same file-browser repo, same rules, same check command. Exercises 1–5 and 9–11 add to its <code>.claude/</code> layer and <code>.mcp.json</code>; exercises 6–8 build the file-viewer mod in its own folder of the repo, <code>mods/file-viewer/</code>.</p>
+      <div class="hw-cols">
+        <div class="hw-card hw-rec">
+          <h3>🗂 The file-viewer mod</h3>
+          <p>A slash command of yours opens a <b>pane</b> beside the chat. It shows your project's <b>file tree</b> — folders you can open and close, files with their size. <b>Click a file</b> (or Tab to it and press Enter) and the pane shows its <b>preview</b>: the text, highlighted for its language and with line numbers. It is the app you built in Levels 1–3 — now living inside Claude Code.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 Its rules</h3>
+          <ul>
+            <li><b>Read-only</b> — the mod never writes, runs a program or touches the network.</li>
+            <li>It never shows a file <b>outside the project</b>, and skips <code>.git</code> and <code>node_modules</code>.</li>
+            <li>It stays calm on a <b>binary</b>, a <b>huge</b> or an <b>unreadable</b> file — a line saying why, not a crash.</li>
+            <li>Everything goes through <code>$</code> — so <code>claude plugin validate</code> can list it.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 8, pick any</h3>
+      <ol class="hw-feats">
+        <li style="grid-column:auto"><i>1</i><span><b>Filter box</b> — type part of a name, the tree narrows to matching files</span></li>
+        <li><i>2</i><span><b>Markdown rendered</b> — <code>.md</code> files preview as a document, not source</span></li>
+        <li><i>3</i><span><b>Status line</b> — the selected file's path and size under the prompt</span></li>
+        <li><i>4</i><span><b>Remember</b> — reopen at the last file you viewed, next session too</span></li>
+        <li><i>5</i><span><b>Live tree</b> — a file Claude just wrote appears without reopening the pane</span></li>
+        <li><i>6</i><span><b>Changed files first</b> — mark the files <code>git</code> reports as modified</span></li>
+      </ol>
+      <div class="hw-note"><b>Where it draws:</b> a mod's pane appears in the <b>terminal</b> (Claude Code v2.1.287+) and in the <b>Desktop app's Code tab</b>. In VS Code, cloud sessions and <code>claude -p</code> its hooks run but nothing draws — build and try it in the terminal. A mouse click needs the fullscreen terminal or the Desktop app; everywhere else Tab + Enter presses a button.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>Check your versions — mods need Claude Code <b>2.1.287+</b>; a TypeScript MCP server run with <code>--experimental-strip-types</code> needs Node <b>22.6+</b>:
+<pre>claude --version
+node --version</pre></li>
+          <li>Start from a clean, committed tree on a Level 5 branch:
+<pre>cd file-browser
+git status --short          <span class="c"># must print nothing</span>
+git switch -c feat/level-5</pre></li>
+          <li>The MCP server SDK (exercise 1) — the 1.x line the slides use:
+<pre>npm install @modelcontextprotocol/sdk@^1 zod</pre></li>
+          <li>Load the mod while you build it (exercises 6–8) — it reloads on every save:
+<pre>mkdir -p mods/file-viewer
+claude --plugin-dir ./mods/file-viewer</pre></li>
+          <li>Commit after every exercise, so <code>git log</code> tells the story.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 11 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 11 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4>Your own MCP server — three primitives</h4><span class="l13-tag cy">MCP</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Give the agent a narrow, purpose-named door into your project — instead of a wide one.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a small stdio MCP server for your file-browser that exposes one <b>tool</b> (the model decides), one <b>resource</b> (you <code>@</code>-mention it) and one <b>prompt</b> (a slash command) — all read-only, about your own project. Register it in the project <code>.mcp.json</code> with one setting read from an <b>environment variable with a default</b>.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>/mcp</code> shows it Connected, and <code>claude mcp get</code> on it says the scope is the project.</li><li>In one session you use all three: Claude calls the tool on its own, you attach the resource with <code>@</code>, you run the prompt as <code>/mcp__…</code>.</li><li>A call with bad input is rejected by its schema, not by your code; nothing secret is in <code>.mcp.json</code>.</li></ul></div>
+          <details><summary>Hint</summary>Think "what would I ask about my own repo every week?" — the file kinds your app supports, the largest fixtures, the CSS tokens. The tool's <code>description</code> is all the model reads to pick it, so say what and when. <code>${VAR:-default}</code> is the env syntax.</details>
+          <div class="hw-src"><a href="#51" data-goto="51">Slide 51 · Write your own server — and stay safe</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>A skill from work you did once</h4><span class="l13-tag cy">Skills</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Package a procedure you've already proven — not one you imagine.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Do one recurring task on your project by hand with Claude — an audit against your project rules, adding a new file kind end to end, a release check. When it works, have it turned into a <b>skill folder</b>: a short <code>SKILL.md</code> plus at least one reference file it links to, and a script for the one step that must run the same every time.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The skill is in <code>.claude/skills/&lt;name&gt;/</code>, <code>SKILL.md</code> under 500 lines, every helper linked straight from it.</li><li>Run in a fresh session, it does the task again and checks its own result before it says done.</li><li>The fragile step is a script, with what it needs installed written beside it.</li></ul></div>
+          <details><summary>Hint</summary>This is not the Levels 1–3 skill — that one was a first try. Here, the transcript of the task you just did is the raw material. Keep the body to the outcome, the gotchas and done-when; cut step lists the model would do anyway.</details>
+          <div class="hw-src"><a href="#55" data-goto="55">Slide 55 · Writing a good skill — four rules</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>A description that routes</h4><span class="l13-tag cy">Skills</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The description is the whole loading decision — make it fire when it should, and only then.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Rewrite your skill's description: what it does, when to use it, the words people really type — and what it is <b>not</b> for. Then find one skill in your setup that should never load on its own and make it <b>manual-only</b>. Measure what each costs.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Three requests phrased differently each load your skill without you naming it; one look-alike request doesn't.</li><li>The manual-only skill's description is gone from <code>/context</code>, and typing its name still runs it.</li><li>You wrote down what <code>/skill-doctor</code> reports for both — cost and use.</li></ul></div>
+          <details><summary>Hint</summary>Never "I can help…" — it's injected into the system prompt. The key use case goes first: the description is cut at 1,536 characters. The negative line is what keeps it from stealing an agent's or another skill's job.</details>
+          <div class="hw-src"><a href="#54" data-goto="54">Slide 54 · Authoring — descriptions, tool grants, post-upgrade audit</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>A command with arguments</h4><span class="l13-tag gr">Commands</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A one-line trigger for a prompt you'd otherwise retype every day.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write one custom command for your project that takes <b>two arguments</b>, injects live context with a <code>!`…`</code> line that runs before Claude reads it, and inlines one file with <code>@</code>. Use it for real.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Typing it with two values does the job, each value landing in the right place.</li><li>Its <code>!`…`</code> command is read-only and pre-allowed — it never stops to ask.</li><li>You used it at least three times on real work this week.</li></ul></div>
+          <details><summary>Hint</summary>Positional arguments are <b>0-based</b> — <code>$0</code> is the first. Named <code>arguments:</code> read better. Expansion has nobody to approve a prompt, so a command under <code>ask</code> fails closed.</details>
+          <div class="hw-src"><a href="#56" data-goto="56">Slide 56 · Custom commands with arguments</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>Ship it as a plugin</h4><span class="l13-tag gr">Plugins</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>One install gives a teammate everything you built in 2–4.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Bundle your skill and command — plus one hook that fits them — into a plugin with a manifest, inside a <b>marketplace folder</b> in your repo. Wire the repo so a teammate who clones it is offered the marketplace, then prove the lifecycle.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>claude plugin validate</code> on the marketplace passes.</li><li>Installed, the plugin's command and skill work; disabled, the command is gone; enabled again and reloaded, it's back — no uninstall.</li><li>The marketplace path committed in settings is relative, not your laptop's absolute path.</li></ul></div>
+          <details><summary>Hint</summary>Only the manifest goes under <code>.claude-plugin/</code>; everything else sits at the plugin root. A hook script inside a plugin finds itself through <code>${CLAUDE_PLUGIN_ROOT}</code>. <code>--plugin-dir</code> lets you try it before installing.</details>
+          <div class="hw-src"><a href="#58" data-goto="58">Slide 58 · Marketplaces &amp; the lifecycle</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>File viewer · the tree in a pane</h4><span class="l13-tag or">Builds a mod</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Your first code that runs <b>inside</b> Claude Code — and draws.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Start the file-viewer mod (section B) in <code>mods/file-viewer/</code>: a slash command that opens a pane, and the pane shows your project's tree — folders first, open and close on a press, each file with its size. Build it yourself or ask Claude to — either way, read every line before you load it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Your command opens a pane titled for your project, beside the chat.</li><li>The tree matches your repo; a folder opens and closes on a press; <code>.git</code> and <code>node_modules</code> aren't there.</li><li>Saving a change to the module redraws the open session without a restart.</li></ul></div>
+          <details><summary>Hint</summary>Three files make a mod: a plugin manifest, <code>hooks/hooks.json</code> naming the module, and the module. The command opens the pane; a separate <code>ui.render</code> hook draws it. <code>$.fs</code> can list a directory — no Node, no shell. Keep which folders are open in state, and ask for a redraw when it changes.</details>
+          <div class="hw-src"><a href="#60" data-goto="60">Slide 60 · What a mod is</a> · <a href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener">Mods deep dive — "Draw — six places a mod can paint"</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>File viewer · click a file, see it</h4><span class="l13-tag or">Builds a mod</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The file-browser's detail pane — now beside the chat.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Make every file in the tree pressable. Selecting one shows its <b>preview</b> in the pane: the path, the size, and the content highlighted for its language with line numbers. Handle the three files that break a naive viewer — a binary, a huge one and one you can't read.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Selecting a <code>.ts</code>, a <code>.css</code> and a <code>.json</code> file each shows it highlighted, with line numbers; the selected file is marked in the tree.</li><li>An image or other binary file, a file over your size cap and an unreadable file each show one calm line saying why — never an error.</li><li>A path outside the project is refused, even when you hand-craft one.</li></ul></div>
+          <details><summary>Hint</summary>Every surface has a <code>Code</code> element that infers the language from a <code>path</code>. <code>$.fs.read</code> refuses files over 4 MiB — set your own cap well below that and show only the first lines. A press runs your handler, not a redraw: update state there, and let the drawing read it.</details>
+          <div class="hw-src"><a href="#60" data-goto="60">Slide 60 · What a mod is</a> · <a href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener">Mods deep dive — "Background &amp; system"</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>Validate, test &amp; trust the mod</h4><span class="l13-tag cy">Mods</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A mod runs as you, unsandboxed — prove what it can touch before anyone installs it.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Read what the validator says your mod hooks and calls, and cut anything that isn't needed. Write tests that run with no session: one that the command opens the pane, one that a press on a file shows its preview. Then add the mod to your marketplace from exercise 5.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>claude plugin validate</code> passes, and its <code>calls:</code> line lists only reads and drawing — no write, no process, no network.</li><li><code>claude plugin test</code> passes with at least two tests, including one that presses a file.</li><li>A teammate can install it from your marketplace and open the pane.</li></ul></div>
+          <details><summary>Hint</summary>A test mounts the pane, finds an element and can press one by its key — so give each file's button a stable key. If <code>calls:</code> shows something you didn't expect, that's the line a reviewer reads first.</details>
+          <div class="hw-src"><a href="#60" data-goto="60">Slide 60 · What a mod is</a> · <a href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener">Mods deep dive — "Build, load &amp; trust a mod"</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>A read-only agent</h4><span class="l13-tag gr">Agents</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A specialist whose tool list is its policy.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Create a reviewer agent for your project that checks a change against your project rules — and <b>cannot</b> change a file. Choose its model and effort on purpose. Plant one violation and send the agent after it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The agent file has only the tools it needs — none that edit or run commands.</li><li>Delegated the planted violation, it finds it and returns only a short summary to your session.</li><li>Asked to fix it, it says it can't — then you revert the plant.</li></ul></div>
+          <details><summary>Hint</summary>Agent keys are camelCase; a misspelled key is silently ignored. Just ask Claude to write the file — <code>/agents</code> is no longer a wizard, and edits reload without a restart.</details>
+          <div class="hw-src"><a href="#62" data-goto="62">Slide 62 · Authoring an agent — the tool list is the policy</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>A skill that recruits the agent</h4><span class="l13-tag gr">Agents</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>"How" meets "who": a procedure that runs in the specialist's own window.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a skill whose body is the review procedure, and make it run <b>forked onto your agent</b> from exercise 9 — so your main session gets the verdict, not the work.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Invoking the skill finds the same planted violation as exercise 9.</li><li><code>/context</code> before and after shows your main window barely grew.</li><li>You can say, in one sentence each, when you'd call the agent directly and when the skill.</li></ul></div>
+          <details><summary>Hint</summary>Two frontmatter keys do it — one says "run me in a subagent", the other says which. Skill keys are kebab-case; the frontmatter reference slide has both side by side.</details>
+          <div class="hw-src"><a href="#61" data-goto="61">Slide 61 · Who vs how</a> · <a href="#63" data-goto="63">Slide 63 · Full frontmatter reference</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>The lightest rung, written down</h4><span class="l13-tag cy">Choice</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Every extension in your repo earns its weight — and the next person knows why it's there.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>List every extension your repo now carries — rules, commands, skills, plugin, mod, MCP servers, agents. For each, say why it sits on that rung and not the one below. Move or remove at least one that's heavier than it needs to be. Write the result into your <code>CLAUDE.md</code>.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li><code>CLAUDE.md</code> has a short section: each extension, its rung, the one-line reason.</li><li>At least one extension moved down a rung or was removed — and the commit says why.</li><li>Your MCP server count is one you can defend; <code>/context</code> before and after is in the commit message.</li></ul></div>
+          <details><summary>Hint</summary>Start at the bottom: rule → command → skill → plugin → MCP. The mod sits outside the ladder — it's the right answer only when you need to draw or step into an event, which is exactly why the file viewer is one.</details>
+          <div class="hw-src"><a href="#64" data-goto="64">Slide 64 · Which one? Take the lightest rung</a></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hw-end">Bring the repo to Level 6 — the hooks in your plugin and the guards a mod can hold are where the harness begins. Press <b>Esc</b> or ✕ to return to the deck.</p>
   </div>
 </div>
 </div>
@@ -5678,12 +5916,13 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane; Esc / ✕ close.
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane; Esc / ✕ close.
 //    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
 const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
 const HW_PANES={
   l13:{title:'Levels 1–3 <b>homework</b>', sub:'12 exercises · real features · <b>Esc</b> or ✕ to close', label:'Levels 1–3 homework', key:'rtL13Homework'},
-  l4: {title:'Level 4 <b>homework</b>', sub:'11 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'}};
+  l4: {title:'Level 4 <b>homework</b>', sub:'11 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'},
+  l5: {title:'Level 5 <b>homework</b>', sub:'11 exercises · one mod you can click · <b>Esc</b> or ✕ to close', label:'Level 5 homework', key:'rtL5Homework'}};
 let hwCount=()=>{};
 function toggleHomework(which){   // no argument (Esc) or an open overlay → close; else open the named pane
   if(hw.classList.contains('open')){ hw.classList.remove('open'); return; }
