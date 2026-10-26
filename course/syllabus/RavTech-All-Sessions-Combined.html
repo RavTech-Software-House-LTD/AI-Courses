@@ -29,6 +29,7 @@
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
+  • Mods: one intro slide here; the full 8-slide section lives in RavTech-Mods-Deep-Dive.html (linked from that slide).
   • The BMAD flow map (W) is data-driven from FLOW and available on Level 4 slides; .flowmap-mount[data-phase]
     elements are filled by the engine.
 -->
@@ -3562,263 +3563,34 @@ Answer in four short parts: the decision · why · the files that cite it · the
       <div class="notes-src"><b>Point:</b> Two tools that build a graph of your code.<br><b>Say:</b> <b>codebase-memory-mcp</b> — install this first; an MCP server, answers "who calls this?" instead of grep floods · <code>codebase-memory-mcp install</code> → <code>cli index_repository</code> → <code>auto_index</code> keeps it fresh (details: Levels 1–3) · <b>code-review-graph</b> — structure-aware PR review, blast radius (MCP + CLI).<br><b>Rule:</b> ~65× fewer tokens (median, 36×–376×, 6 repos) is the project's own benchmark — say so.<br><b>Demo:</b> ① <code>codebase-memory-mcp cli index_repository --repo-path "$PWD"</code> in <code>projects/file-browser</code> → 887 nodes, 1469 edges ② in session: <code>What calls findFileByPath?</code> → <code>App</code>; at this size grep is still enough, value shows in big repos<br><b>Reset:</b> none — index lives in <code>~/.cache/codebase-memory-mcp/</code>.</div>
     </section>
 
-    <!-- ═══ L5 · Mods — what a mod can do (code.claude.com/docs/en/plugins/mods, v2.1.287+) ═══ -->
+    <!-- ═══ L5 · Mods — intro (the full 8-slide section lives in RavTech-Mods-Deep-Dive.html, split out 2026-10-26) ═══ -->
     <section class="slide" data-level="5">
       <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">What a mod can do — 30 options in five groups</h2>
+      <h2 class="s-title">What a mod is — code that runs inside Claude Code</h2>
       <div class="s-body">
-        <p class="lead fragment" style="font-size:16px;margin-bottom:14px;max-width:none">A <b>mod</b> is a plugin of JavaScript/TypeScript event handlers that Claude Code runs <b>in its own process</b>. Each group below is one slide — and one demo mod in <code>projects/file-browser/mods/</code>.</p>
-        <div class="l5-groups">
-          <div class="card top-cyan fragment"><div class="h">Draw</div><code>mods/fb-draw</code><ul><li>Pane</li><li>Band above the prompt</li><li>Status line</li><li>Toast</li><li>Log line</li><li>Redraw Claude Code's UI</li></ul></div>
-          <div class="card top-cyan fragment"><div class="h">Tool calls</div><code>mods/fb-tool-calls</code><ul><li>Block</li><li>Rewrite arguments</li><li>Answer without running</li><li>React after it ran</li><li>Ask the user first</li><li>Decide the permission</li></ul></div>
-          <div class="card top-cyan fragment"><div class="h">Prompts &amp; turns</div><code>mods/fb-prompts</code><ul><li>Rewrite a prompt</li><li>Add hidden context</li><li>Drop a prompt</li><li>Edit the system prompt</li><li>Pick a subagent's model</li><li>Line under the answer</li></ul></div>
-          <div class="card top-cyan fragment"><div class="h">Commands, tools &amp; models</div><code>mods/fb-tools</code><ul><li>Slash command</li><li>Tool for Claude</li><li>Call a model</li><li>Ask about this chat</li><li>Start a turn</li><li>Message a session</li></ul></div>
-          <div class="card top-cyan fragment"><div class="h">Background &amp; system</div><code>mods/fb-background</code><ul><li>Timer</li><li>Remember between sessions</li><li>Files &amp; processes</li><li>Network</li><li>Sound</li><li>Settings-hook events</li></ul></div>
-        </div>
-        <p class="take fragment">Need none of these? A settings hook, a skill or an MCP server is lighter.</p>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> A mod is a plugin whose JS/TS runs inside Claude Code — 30 things it can do, in five groups.<br><b>Say:</b> each group is one slide and one demo mod in <code>projects/file-browser/mods/</code> · load one with <code>claude --plugin-dir mods/&lt;name&gt;</code>; the flag repeats to load several, but load one at a time on stage — two bands replace each other · <code>mods/fb-guard</code> is the anatomy demo on the next slide · terminal v2.1.287+, Desktop Code tab v2.1.286+; in <code>-p</code>, VS Code and cloud sessions the hooks run but nothing draws · <code>/diff</code> is itself a built-in mod.<br><b>Rule:</b> A mod is the heaviest extension — reach for it only when you need to draw or step into an event.<br><b>Demo:</b> ① <code>ls projects/file-browser/mods</code> — six folders ② <code>claude plugin validate ./mods/fb-draw</code> → the <code>hooks:</code> and <code>calls:</code> lines map to the six Draw options<br><b>Reset:</b> none — read-only.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — anatomy: register(on) and ($, e, next) ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Anatomy — <code>register(on)</code> and the <code>($, e, next)</code> chain</h2>
-      <div class="s-body">
-        <div class="cols" style="grid-template-columns:1.15fr .85fr;align-items:center;gap:22px">
+        <p class="lead fragment" style="font-size:16px;margin-bottom:14px;max-width:none">A plugin whose JS/TS runs <b>inside Claude Code</b> — it can draw UI and step into events.</p>
+        <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center;gap:22px">
           <div class="doc l5-pre l5-doc-xs fragment">
             <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">excerpt · mods/fb-guard/hooks/register.ts</span></div>
             <div class="body"><span class="h">export const register</span>: Register = on =&gt; {
-  on(<span class="a">'tool.call'</span>, async ($, e, next) =&gt; {        <span class="k">← observe</span>
-    calls += 1
-    return next(e)
-  })
-  on(<span class="a">'tool.call'</span>, { tool: ['Edit', 'Write'] },    <span class="k">← answer</span>
+  on(<span class="a">'tool.call'</span>, { tool: ['Edit', 'Write'] },
     async ($, e, next) =&gt; {
-      if (!PROTECTED.test(e.file_path)) return next(e)
-      $.ui.toast('fb-guard blocked ' + e.file_path)
-      return { <span class="o">deny</span>: 'human-managed — propose it in chat' }
-    }).catch(async () =&gt; ({ <span class="o">deny</span>: 'guard failed' })) <span class="k">← fail closed</span>
-  on(<span class="a">'ui.render'</span>, { component: 'AbovePrompt' }, …)  <span class="k">← the band</span>
-  on(<span class="a">'command.run'</span>, { command: 'guard' }, …)      <span class="k">← /guard</span>
+      if (!PROTECTED.test(e.file_path)) return next(e)  <span class="k">← let it run</span>
+      return { <span class="o">deny</span>: 'human-managed' }               <span class="k">← block it</span>
+    }).catch(async () =&gt; ({ <span class="o">deny</span>: 'guard failed' }))
+  on(<span class="a">'ui.render'</span>, { component: 'AbovePrompt' }, …) <span class="k">← draw a band</span>
 }</div>
           </div>
           <div class="l5-cards-sm">
-            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">👀 Observe</div><p>Do your work, then <code>return next(e)</code> — the event goes on unchanged. Counting every tool call.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h">✏️ Rewrite</div><p><code>next({ ...e, text })</code> — the rest of the chain sees your copy: a trimmed prompt, new tool arguments, the spinner's props.</p></div>
-            <div class="card left-red fragment"><div class="h">✋ Answer</div><p>Return without calling <code>next</code>: <code>{ deny }</code> and the tool never runs — Claude reads your text instead.</p></div>
+            <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">🎨 What it can do</div><p>Draw (pane, band, status, toast) · guard or rewrite tool calls · change prompts · add commands &amp; tools · timers and memory.</p></div>
+            <div class="card fragment" style="margin-bottom:10px"><div class="h">🧩 How it works</div><p>Each hook is <code>($, e, next)</code>: <b>observe</b> → <code>next(e)</code>, <b>rewrite</b> → <code>next({ ...e })</code>, <b>answer</b> → return without <code>next</code>.</p></div>
+            <div class="card left-red fragment"><div class="h">⚠️ Runs as you — not sandboxed</div><p>Run <code>claude plugin validate</code> before installing; a guard must fail closed with <code>.catch</code>.</p></div>
           </div>
         </div>
-        <div class="callout fragment" style="margin-top:14px;font-size:14px;padding:11px 18px"><code>$</code> is the only way out — files, processes, network, model, interface — so <code>claude plugin validate</code> lists every mod's <b>hooks</b> and <b>calls</b> before it runs. A hook gets <b>10 s</b>; one that throws or times out is skipped (fails open) unless it has a <code>.catch</code>.</div>
-        <p class="take fragment">One file, one <code>register</code>, a chain of middleware — the same pattern for drawing, guarding and commands.</p>
+        <div class="l13-hwcta fragment" style="margin-top:14px"><a class="l13-hwbtn" href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Open the Mods deep dive</a><span>8 slides: all 30 options with code, the full anatomy, and how to build, load &amp; trust a mod. <b>Heaviest extension</b> — use one only when you need to draw or step into an event.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> Every hook is middleware: <code>($, e, next)</code> — observe, rewrite or answer.<br><b>Say:</b> <code>register(on)</code> runs when the mod loads; each <code>on(event, matcher?, hook)</code> adds a hook · <code>$</code> = the mods API, <code>e</code> = the event (frozen — pass a copy to change it), <code>next</code> = the other mods, then Claude Code itself · observe: work, then <code>next(e)</code> · rewrite: <code>next({ ...e, … })</code> · answer: return without <code>next</code> — <code>{ deny }</code> stops a tool call before the permission check · hooks in one file share variables, so the counter feeds the band · a hook's own time is capped at 10 s; a failure is skipped, so a guard needs <code>.catch</code> to fail closed · managed <code>PreToolUse</code> hooks run before any mod, and their block is final.<br><b>Rule:</b> A guard mod must fail closed — always <code>.catch</code> it.<br><b>Demo:</b> ① <code>sed -n 1,45p mods/fb-guard/hooks/register.ts</code> — four hooks sharing <code>calls</code> and <code>blocked</code> ② in the session from the previous slide: "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast, Claude reads the deny and proposes the change in chat ③ <code>/guard</code> → <code>1 blocked of N tool calls</code>, instantly, no Claude turn<br><b>Reset:</b> none — the edit never ran.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — draw ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Draw — six places a mod can paint</h2>
-      <div class="s-body">
-        <div class="l5-opts">
-          <div class="card fragment"><div class="h">🪟 Pane<code>$.ui.open + ui.render</code></div><p>A sidebar of your own — text, buttons, inputs. A command opens it; <code>ui.render</code> draws it.</p><div class="l5-mc">await <span class="api">$.ui.open</span>({ id: PANE, title: 'Recent tools', focus: true })
-on(<span class=\"ev\">'ui.render'</span>, { component: 'Pane' }, async ($, e, next) =&gt; {
-  const { Box, Text, Button } = <span class="api">$.ui.resolve</span>(e)
-  return Box({ children: [...rows, Button({ label: 'Clear', onPress: clear })] })</div></div>
-          <div class="card fragment"><div class="h">⬆️ Band above the prompt<code>AbovePrompt</code></div><p>One strip right above the input, shared by every mod.</p><div class="l5-mc">on(<span class=\"ev\">'ui.render'</span>, { component: 'AbovePrompt' }, async ($, e, next) =&gt; {
-  const { Text } = <span class="api">$.ui.resolve</span>(e)
-  return Text({ dimColor: true, children: ['fb-draw · ' + calls + ' tool calls'] })
-})</div></div>
-          <div class="card fragment"><div class="h">⬇️ Status line<code>$.ui.status</code></div><p>One line under the prompt — it stays until you replace it.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, async ($, e, next) =&gt; {
-  <span class="api">$.ui.status</span>('last tool: ' + e.tool)
-  return next(e)
-})</div></div>
-          <div class="card fragment"><div class="h">🔔 Toast<code>$.ui.toast</code></div><p>A notice at the top right, gone after a few seconds.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Write' }, async ($, e, next) =&gt; {
-  const r = await next(e)
-  if (!r.deny) <span class="api">$.ui.toast</span>('new file: ' + e.file_path)
-  return r
-})</div></div>
-          <div class="card fragment"><div class="h">📝 Log line<code>$.ui.log</code></div><p>A dim line in the transcript — for you, not for Claude.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Bash' }, async ($, e, next) =&gt; {
-  <span class="api">$.ui.log</span>('$ ' + e.command)
-  return next(e)
-})</div></div>
-          <div class="card fragment"><div class="h">🌀 Redraw Claude Code's own UI<code>Spinner · ToolUse · …</code></div><p>Restyle the spinner, tool rows, messages — never the permission prompt.</p><div class="l5-mc">on(<span class=\"ev\">'ui.render'</span>, { component: 'Spinner' }, async ($, e, next) =&gt;
-  next({ ...e, props: { ...e.props, suffix: ' · ' + calls + ' tools…' } }))</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> Six places a mod can draw — five of its own, plus Claude Code's own parts.<br><b>Say:</b> pane = sidebar (or above the prompt in a narrow terminal), opened by <code>$.ui.open</code>, drawn by <code>ui.render</code> on <code>Pane</code> · band = <code>AbovePrompt</code>, one strip all mods share · <code>$.ui.status</code> stays under the prompt · <code>$.ui.toast</code> disappears after ~4 s · <code>$.ui.log</code> is a dim line Claude never reads · redraw: keep the engine's drawing and change a prop, or return your own tree — any site but the permission prompt · <code>$.ui.invalidate('ui.render')</code> asks for a redraw when your data changes.<br><b>Rule:</b> Draw only what the user can act on; the band and pane are shared space.<br><b>Demo:</b> ① in <code>projects/file-browser</code>: <code>claude --plugin-dir mods/fb-draw</code> ② "list src/lib and read fileKind.ts" → spinner <code>· 3 tools…</code>, status line <code>last tool: Read</code>, band <code>fb-draw · N tool calls</code>, a dim <code>● fb-draw: $ ls …</code> line per Bash call ③ "write hello to /tmp/fb-note.txt" → toast <code>new file: /tmp/fb-note.txt</code> ④ <code>/fb-pane</code> → pane of recent tools; Tab to <b>Clear</b>, Enter (or <code>c</code>), Esc<br><b>Reset:</b> <code>rm /tmp/fb-note.txt</code>; exit the session.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — tool calls ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Tool calls — block, rewrite, answer, react, ask, decide</h2>
-      <div class="s-body">
-        <div class="l5-opts">
-          <div class="card fragment left-red"><div class="h">✋ Block it<code>{ deny }</code></div><p>Return <code>{ deny }</code> — the command never runs, Claude reads your reason.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Bash', command: /git push.*(--force|\s-f\b)/ },
-  async () =&gt; ({ <span class="api">deny</span>: 'No force pushes here. Ask the user what to do.' }))</div></div>
-          <div class="card fragment"><div class="h">✏️ Rewrite its arguments<code>next({ ...e })</code></div><p>Pass a changed copy to <code>next</code> — the tool runs your version.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Bash', command: /^npm (i|install)\b/ },
-  async ($, e, next) =&gt;
-    next({ ...e, command: e.command + ' --no-audit --no-fund' }))</div></div>
-          <div class="card fragment"><div class="h">🎭 Answer without running<code>{ result }</code></div><p>Return a result yourself — no tool runs, no permission prompt.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Bash', command: /^npm run dev\b/ },
-  async () =&gt; ({ <span class="api">result</span>: {
-    stdout: 'Skipped: the presenter runs the dev server.',
-    stderr: '', interrupted: false } }))</div></div>
-          <div class="card fragment"><div class="h">⏱ React after it ran<code>await next(e)</code></div><p>Let it run, then act on the result.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: ['Edit', 'Write'], file_path: /src\/lib\/sources\// },
-  async ($, e, next) =&gt; {
-    const r = await next(e)
-    if (!r.deny &amp;&amp; !r.isError) <span class="api">$.ui.toast</span>('sources changed — run npm test')
-    return r</div></div>
-          <div class="card fragment"><div class="h">❓ Ask the user first<code>$.ui.ask</code></div><p>Hold the call on a question; it waits for the answer.</p><div class="l5-mc">on(<span class=\"ev\">'tool.call'</span>, { tool: 'Bash', command: RISKY }, async ($, e, next) =&gt; {
-  const pick = await <span class="api">$.ui.ask</span>('Run ' + e.command + '?', ['Run it', 'Refuse'])
-    .catch(() =&gt; 'Refuse')
-  return pick === 'Run it' ? next(e) : { <span class="api">deny</span>: 'The user refused.' }
-})</div></div>
-          <div class="card fragment"><div class="h">⚖️ Decide the permission<code>tool.check</code></div><p>Answer allow, ask or deny — after the permission rules have spoken.</p><div class="l5-mc">on(<span class=\"ev\">'tool.check'</span>, { tool: 'Bash' }, async ($, e, next) =&gt; {
-  const cmd = (e.input as { command?: string }).command ?? ''
-  if (/^npm (test|run check)$/.test(cmd)) return { <span class="api">decision</span>: 'allow' }
-  return next(e)
-})</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> A <code>tool.call</code> hook sits in front of every tool — six ways to step in.<br><b>Say:</b> the matcher picks the calls: <code>{ tool, command: /regex/ }</code> · block = <code>{ deny }</code>, Claude reads the reason · rewrite = <code>next({ ...e, command })</code> · answer = <code>{ result }</code> in the tool's own shape (Bash: <code>stdout</code>, <code>stderr</code>, <code>interrupted</code>) — nothing runs, no prompt · react = <code>await next(e)</code>, then look at <code>deny</code> / <code>isError</code> · ask = <code>$.ui.ask</code> holds the call; the wait doesn't count against the 10 s limit · decide = <code>tool.check</code> runs after the permission rules and can turn <code>ask</code> into <code>allow</code> — which is exactly why you review mods before installing.<br><b>Rule:</b> Anything that blocks must fail closed — add <code>.catch</code> (see <code>mods/fb-guard</code>).<br><b>Demo:</b> ① <code>claude --plugin-dir mods/fb-tool-calls</code> ② "run git push --force --dry-run" → refused, Claude reads the deny ③ "run npm install" → the transcript shows <code>npm install --no-audit --no-fund</code> ④ "start the dev server with npm run dev" → Claude reports it was skipped ⑤ "add a comment at the top of src/lib/sources/entryOrder.ts" → toast <code>sources changed — run npm test</code> ⑥ "run rm -rf dist" → the question dialog; pick <b>Refuse</b> ⑦ "run npm test" → runs with no permission prompt<br><b>Reset:</b> <code>git checkout src/lib/sources/entryOrder.ts package-lock.json</code>.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — prompts & turns ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Prompts &amp; turns — change what Claude reads</h2>
-      <div class="s-body">
-        <div class="l5-opts">
-          <div class="card fragment"><div class="h">✏️ Rewrite a prompt<code>prompt.submit</code></div><p>Change the text before Claude sees it — <code>@spine</code> becomes the real path.</p><div class="l5-mc">on(<span class=\"ev\">'prompt.submit'</span>, { <span class="api">text</span>: /@spine/ }, async ($, e, next) =&gt;
-  next({ ...e, text: e.text.replaceAll('@spine', SPINE) }))</div></div>
-          <div class="card fragment"><div class="h">🕶 Add hidden context<code>e.context</code></div><p>A note only Claude reads — the prompt on screen stays the same.</p><div class="l5-mc">on(<span class=\"ev\">'prompt.submit'</span>, { <span class="api">text</span>: /\bPR\b|pull request/i }, async ($, e, next) =&gt; {
-  const b = await <span class="api">$.process.run</span>(['git', 'branch', '--show-current'])
-  const note = 'Current branch: ' + b.stdout.trim()
-  return next({ ...e, context: [...(e.context ?? []), note] })
-})</div></div>
-          <div class="card fragment left-red"><div class="h">🚫 Drop a prompt<code>{ drop }</code></div><p>Return <code>{ drop }</code> — the prompt is never sent.</p><div class="l5-mc">on(<span class=\"ev\">'prompt.submit'</span>, { <span class="api">text</span>: /sk-ant-[\w-]{10,}/ },
-  async () =&gt; ({ <span class="api">drop</span>: 'That looks like an API key — not sent.' }))</div></div>
-          <div class="card fragment"><div class="h">📜 Edit the system prompt<code>prompt.compose</code></div><p>Add, replace or drop sections of the system prompt.</p><div class="l5-mc">on(<span class=\"ev\">'prompt.compose'</span>, async ($, e, next) =&gt; {
-  const r = await next(e)
-  const mine = { id: 'fb-prompts:ads', scope: 'session' as const,
-    text: 'Cite architecture decisions as AD-n.' }
-  return { ...r, sections: [...r.sections, mine] }</div></div>
-          <div class="card fragment"><div class="h">🤖 Pick a subagent's model<code>agent.spawn</code></div><p>Choose the model a subagent runs on — or refuse to start it.</p><div class="l5-mc">on(<span class=\"ev\">'agent.spawn'</span>, { subagentType: 'Explore' }, async ($, e, next) =&gt;
-  next({ ...e, model: 'haiku' }))</div></div>
-          <div class="card fragment"><div class="h">➕ A line under the answer<code>turn.complete</code></div><p>When a turn ends, show your own line beneath Claude's reply.</p><div class="l5-mc">on(<span class=\"ev\">'turn.complete'</span>, async ($, e, next) =&gt; {
-  const r = await next(e)
-  if (e.agentId || e.isAborted) return r
-  return { ...r, text: 'done in ' + Math.round(e.durationMs / 1000) + 's' }
-})</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> A mod can change everything Claude reads — the prompt, hidden context, the system prompt — and how a turn ends.<br><b>Say:</b> <code>prompt.submit</code>: rewrite the text, add <code>context</code> only Claude sees, or <code>{ drop }</code> it · matchers on <code>text</code> take a regex · <code>prompt.compose</code>: the system prompt as sections, append yours as <code>scope: 'session'</code> with an id <code>&lt;plugin&gt;:&lt;name&gt;</code> · <code>agent.spawn</code>: choose a subagent's model or refuse it · <code>turn.complete</code>: return <code>{ text }</code> to add a line under the answer · text that changes between requests breaks the prompt cache.<br><b>Rule:</b> Hidden context is invisible to the user — keep it factual and small.<br><b>Demo:</b> ① <code>claude --plugin-dir mods/fb-prompts</code> ② "summarize AD-13 in @spine" → the message shows the full spine path ③ "what PR title fits this branch?" → Claude names the branch without running git ④ "use key sk-ant-test-1234567890abc" → the prompt isn't sent ⑤ "which decision covers deep detail?" → the answer cites AD-n ⑥ "use an Explore subagent to find where compareTreeNodes is used" → that subagent is started on Haiku ⑦ every answer ends with <code>done in Ns</code><br><b>Reset:</b> none — read-only.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — commands, tools & models ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Commands, tools &amp; models — add your own</h2>
-      <div class="s-body">
-        <div class="l5-opts">
-          <div class="card fragment"><div class="h">⌨️ Slash command<code>$.command.register</code></div><p>Your code runs at once — no Claude turn, even mid-turn with <code>immediate</code>.</p><div class="l5-mc">await <span class="api">$.command.register</span>({ name: 'fb-ad', argumentHint: '&lt;n&gt;', … })
-on(<span class=\"ev\">'command.run'</span>, { command: 'fb-ad' }, async ($, e) =&gt;
-  ({ <span class="api">text</span>: await findAd($, e.args.trim()) }))</div></div>
-          <div class="card fragment"><div class="h">🛠 A tool Claude calls<code>$.tool.register</code></div><p>Name, description, schema — Claude calls it as <code>mcp__fb-tools__ad</code>.</p><div class="l5-mc">await <span class="api">$.tool.register</span>({ name: 'ad', description: '…',
-  inputSchema: { type: 'object', properties: { n: { type: 'string' } }, … } })
-on(<span class=\"ev\">'tool.call'</span>, { tool: 'mcp__fb-tools__ad' }, async ($, e) =&gt;
-  ({ <span class="api">result</span>: await findAd($, String(e.n)) }))</div></div>
-          <div class="card fragment"><div class="h">🧠 Call a model<code>$.model.complete</code></div><p>One prompt to a model, outside the conversation, on your plan.</p><div class="l5-mc">const r = await <span class="api">$.model.complete</span>({ model: 'haiku', maxTokens: 20,
-  system: 'Reply with one word: bug, feature, or question.', prompt: e.args })
-return { <span class="api">text</span>: 'Label: ' + (r.isAnswered ? r.text.trim() : 'unknown') }</div></div>
-          <div class="card fragment"><div class="h">💬 Ask about this conversation<code>$.model.fork</code></div><p>One question over the chat so far — mostly served from the cache.</p><div class="l5-mc">const r = await <span class="api">$.model.fork</span>({ prompt: 'Summarize this conversation in one line.' })
-return { <span class="api">text</span>: r.isAnswered ? r.text : 'No answer: ' + r.reason }</div></div>
-          <div class="card fragment"><div class="h">▶️ Start a turn<code>$.prompt.submit</code></div><p>Submit a prompt yourself — from a timer, a button, a background job.</p><div class="l5-mc"><span class="api">$.clock.after</span>(60_000, () =&gt; void <span class="api">$.prompt.submit</span>({
-  text: 'Use the architecture-audit skill and list only the FAILs.' }))
-return { <span class="api">text</span>: 'Audit starts in one minute.' }</div></div>
-          <div class="card fragment"><div class="h">📨 Message another session<code>$.session.send</code></div><p>Send text to another of your sessions, or a subagent.</p><div class="l5-mc">const sent = await <span class="api">$.session.send</span>({
-  to: { sessionId: e.args.trim() }, text: 'Status? One line.' })
-return { <span class="api">text</span>: sent.isDelivered ? 'Sent.' : 'Not delivered: ' + sent.reason }</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> Add your own commands and tools, call models, start turns, message sessions.<br><b>Say:</b> register commands and tools in <code>session.start</code> · a command's <code>command.run</code> hook returns <code>{ text }</code> — no Claude turn · a tool is for Claude: name + description + JSON Schema, answered in <code>tool.call</code> under <code>mcp__&lt;plugin&gt;__&lt;name&gt;</code> · <code>$.model.complete</code> is a side call with no history; <code>$.model.fork</code> asks over this conversation · both spend your plan · <code>$.prompt.submit</code> starts a turn when the session is idle · <code>$.session.send</code> = the SendMessage delivery.<br><b>Rule:</b> A command for the user, a tool for Claude — one shared function behind both.<br><b>Demo:</b> ① <code>claude --plugin-dir mods/fb-tools</code> ② <code>/fb-ad 13</code> → <code>AD-13 — Deep detail is store-owned, path-stamped, and never partially applied</code> ③ "what does architecture decision 22 say? use the ad tool" → Claude calls <code>mcp__fb-tools__ad</code> ④ <code>/fb-triage the export button does nothing</code> → <code>Label: bug</code> ⑤ <code>/fb-tldr</code> → one line about the chat ⑥ <code>/fb-audit-soon</code> → a minute later a turn starts by itself ⑦ second terminal, same flag: <code>/fb-id</code>, then in the first <code>/fb-ping &lt;that id&gt;</code><br><b>Reset:</b> <code>/clear</code>; close the second session.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — background & system ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Background &amp; system — timers, memory, files, network, sound</h2>
-      <div class="s-body">
-        <div class="l5-opts">
-          <div class="card fragment"><div class="h">⏲ Timer<code>$.clock.every</code></div><p>Work between events — it never starts a turn.</p><div class="l5-mc"><span class="api">$.clock.every</span>(30_000, async () =&gt; {
-  const r = await <span class="api">$.process.run</span>(['git', 'status', '--short', '.'])
-  const changed = r.stdout.split('\n').filter(Boolean).length
-  <span class="api">$.ui.status</span>('changed files: ' + changed)
-})</div></div>
-          <div class="card fragment"><div class="h">💾 Remember between sessions<code>$.store</code></div><p>A JSON key-value store that outlives the session. (<code>$.state</code>: per session, redraws on write.)</p><div class="l5-mc">const n = Number((await <span class="api">$.store.get</span>('sessions')) ?? 0) + 1
-await <span class="api">$.store.set</span>('sessions', n)
-<span class="api">$.ui.toast</span>('session #' + n + ' with fb-background')</div></div>
-          <div class="card fragment"><div class="h">📂 Files &amp; processes<code>$.fs · $.process</code></div><p>Read and write files, run programs — as you, with your permissions.</p><div class="l5-mc">const pkg = JSON.parse(await <span class="api">$.fs.read</span>('package.json'))
-const br = await <span class="api">$.process.run</span>(['git', 'branch', '--show-current'])
-return { <span class="api">text</span>: pkg.name + '@' + pkg.version + ' on ' + br.stdout.trim() }</div></div>
-          <div class="card fragment"><div class="h">🌐 Network<code>$.http.fetch</code></div><p>An HTTP request; the body comes back already read.</p><div class="l5-mc">const r = await <span class="api">$.http.fetch</span>('https://registry.npmjs.org/' + name + '/latest')
-return { <span class="api">text</span>: r.ok ? name + ' ' + JSON.parse(r.text).version : 'HTTP ' + r.status }</div></div>
-          <div class="card fragment"><div class="h">🔊 Sound<code>$.audio</code></div><p>Speak a line, or play a sound file from the mod.</p><div class="l5-mc">on(<span class=\"ev\">'turn.complete'</span>, async ($, e, next) =&gt; {
-  if (!e.agentId &amp;&amp; e.durationMs &gt; 30_000) void <span class="api">$.audio.speak</span>('Claude is done')
-  return next(e)
-})</div></div>
-          <div class="card fragment"><div class="h">🪝 Settings-hook events<code>classic.*</code></div><p>Every settings-hook event is also a mod event: <code>classic.Stop</code>, <code>classic.PostToolUse</code>…</p><div class="l5-mc">on(<span class=\"ev\">'classic.Stop'</span>, async ($, e, next) =&gt; {
-  <span class="api">$.ui.log</span>('transcript: ' + e.transcript_path)
-  return next(e)
-})</div></div>
-        </div>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> Background work, memory, and the machine — with your permissions.<br><b>Say:</b> <code>$.clock.every</code> / <code>after</code> replace <code>setInterval</code> / <code>setTimeout</code>; timers stop when the module reloads · <code>$.store</code> = JSON per plugin under <code>~/.claude/plugins/store/</code>, 4 MiB, shared by all your sessions · <code>$.state</code> = reactive, lasts the session, redraws whatever reads it · <code>$.fs</code>, <code>$.process.run</code> (no shell, argument list), <code>$.http.fetch</code> — as you · <code>$.audio.speak</code> / <code>play</code> · <code>classic.&lt;Event&gt;</code> gives a mod every settings-hook event with the same JSON.<br><b>Rule:</b> No Node, no <code>setTimeout</code>, no network of its own — everything goes through <code>$</code>, so <code>claude plugin validate</code> can list it.<br><b>Demo:</b> ① <code>claude --plugin-dir mods/fb-background</code> → toast <code>session #N with fb-background</code> (restart to see N grow) ② within 30 s the status line shows <code>changed files: N</code> ③ <code>/fb-info</code> → <code>file-browser@0.0.0 on &lt;branch&gt;</code> ④ <code>/fb-latest react</code> → the latest React version ⑤ give a task that takes over 30 s → "Claude is done" is spoken ⑥ after any answer, a dim <code>transcript: …jsonl</code> line<br><b>Reset:</b> none — the counter lives in <code>~/.claude/plugins/store/</code>.</div>
-    </section>
-
-    <!-- ═══ L5 · Mods — build, load, trust ═══ -->
-    <section class="slide" data-level="5">
-      <div class="s-head"><span class="s-kicker">Mods</span></div>
-      <h2 class="s-title">Build, load &amp; trust a mod</h2>
-      <div class="s-body">
-        <div class="cols" style="grid-template-columns:1.1fr .9fr;align-items:center;gap:22px">
-          <div>
-            <div class="doc l5-pre l5-doc-xs fragment" style="margin-bottom:10px">
-              <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">a mod is a plugin with a hooks module</span></div>
-              <div class="body">mods/fb-guard/
-  .claude-plugin/plugin.json   <span class="k">← a normal plugin manifest</span>
-  hooks/hooks.json             <span class="k">← "modules": ["./register.ts"]</span>
-  hooks/register.ts            <span class="k">← JS or TS, no build step</span>
-  tests/fb-guard.test.ts       <span class="k">← runs with no session</span></div>
-            </div>
-            <div class="term l5-pre fragment" style="font-size:11.5px;line-height:1.6;padding:10px 14px"><span class="d"># ask Claude — built-in plugin-authoring skill</span>
-<span class="p">&gt;</span> make a mod that shows the git branch above the prompt
-  <span class="d">↳ ~/.claude/dev-mods/&lt;session&gt;/ · approve hot reload</span>
-<span class="d"># or write it — reloads on every save</span>
-<span class="p">$</span> claude --plugin-dir <span class="m">./mods/fb-guard</span>
-<span class="p">$</span> claude plugin validate <span class="m">./mods/fb-guard</span>   <span class="c">✔ hooks · calls</span>
-<span class="p">$</span> claude plugin test                    <span class="c">2 pass</span>
-<span class="d"># share — it installs like any plugin</span>
-<span class="p">&gt;</span> /plugin install token-chart@your-org</div>
-          </div>
-          <div class="l5-cards-sm">
-            <div class="card left-red fragment" style="margin-bottom:10px"><div class="h">⚠️ Runs as you — not sandboxed</div><p>Reads files and secrets, sees every prompt, can approve a call an <code>ask</code> rule would prompt for, spends your usage. Read its <code>calls:</code> line before installing.</p></div>
-            <div class="card fragment" style="margin-bottom:10px"><div class="h">🔌 Off switches</div><p>Disable it in <code>/plugin</code> · <code>--safe-mode</code> for one session · <code>"disableAllHooks": true</code> · orgs: <code>allowManagedModsOnly</code>.</p></div>
-            <div class="card top-cyan fragment"><div class="h">🖥 Where it draws</div><p>Terminal (v2.1.287+) and the Desktop Code tab. In <code>-p</code>, VS Code and cloud sessions the hooks run but nothing draws.</p></div>
-          </div>
-        </div>
-        <p class="take fragment">Treat a mod like a dependency with your permissions: validate it, test it, pin who you install from.</p>
-      </div>
-      <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> Two ways to make one, one way to ship it — and it runs with your permissions.<br><b>Say:</b> ask Claude: the built-in <code>plugin-authoring</code> skill writes the mod into <code>~/.claude/dev-mods/&lt;session-id&gt;/</code>, asks once to enable hot reload, and reloads it at the end of each turn that changes it · copy it out to keep it, since that folder is cleaned up · write it yourself: three files, <code>claude --plugin-dir</code> hot-reloads on save · <code>claude plugin validate</code> prints the <code>hooks:</code> and <code>calls:</code> lines and flags a guard without <code>.catch</code> · <code>claude plugin test</code> runs <code>*.test.ts</code> with no session or network · share through a marketplace, like any plugin · trust: not sandboxed, a process it starts runs outside the sandbox, it can approve tool calls, it can't change the permission prompt · off: <code>/plugin</code>, <code>--safe-mode</code>, <code>disableAllHooks</code>; orgs add <code>allowManagedModsOnly</code>.<br><b>Rule:</b> Validate and test before you install or share; anything that guards must fail closed.<br><b>Demo:</b> ① <code>claude plugin validate ./mods/fb-guard</code> → <code>hooks: session.start, tool.call, tool.call{tool=Edit|Write}, command.run{command=guard}, ui.render{component=AbovePrompt}</code>, <code>calls: $.command.register, $.ui.invalidate, $.ui.resolve, $.ui.toast</code>, plus "gating hook with .catch" for the guard and "gating hook without .catch" for the counter — fine, it only observes ② <code>cd mods/fb-guard &amp;&amp; claude plugin test</code> → <code>2 pass</code> (the guard + <code>/guard</code>, and the band drawn on terminal and desktop) ③ with the session open, change the band text in <code>register.ts</code> and save → a transcript line says <code>fb-guard</code> reloaded (if your <code>claude</code> alias adds flags, use <code>command claude</code>)<br><b>Reset:</b> <code>git checkout mods/fb-guard/hooks/register.ts</code>; the generated <code>.claude-plugin/types/</code> is gitignored.</div>
+      <div class="notes-src"><b>Point:</b> A mod is a plugin whose JS/TS runs inside Claude Code — it can draw and step into events.<br><b>Say:</b> five groups: draw · tool calls · prompts &amp; turns · commands/tools/models · background &amp; system · <code>register(on)</code> adds hooks; each is middleware <code>($, e, next)</code> — observe, rewrite or answer · <code>$</code> is the only way out, so <code>claude plugin validate</code> lists every hook and call · not sandboxed: it sees every prompt and can approve tool calls · terminal v2.1.287+ and the Desktop Code tab; elsewhere hooks run but nothing draws · the full section with code for all 30 options is the deep-dive file.<br><b>Rule:</b> Need none of these? A settings hook, a skill or an MCP server is lighter.<br><b>Demo:</b> ① <code>ls projects/file-browser/mods</code> — six demo mods ② <code>claude --plugin-dir mods/fb-guard</code>, then "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast, Claude reads the deny ③ <code>/guard</code> → <code>1 blocked of N tool calls</code><br><b>Reset:</b> none — the edit never ran.</div>
     </section>
 
     <!-- ═══ L5 · 13 · Agent vs Skill — who vs how (205 + eli5 table 1) NEW anim ═══ -->
