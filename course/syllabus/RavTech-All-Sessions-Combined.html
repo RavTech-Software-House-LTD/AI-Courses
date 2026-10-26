@@ -1157,7 +1157,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .no-anim .anim-l5-drawers .dr.d2 .bx i{width:62%} .no-anim .anim-l5-drawers .dr.d3 .bx i{width:100%} 
 .no-anim .anim-l5-drawers .ev{visibility:visible}
 .no-anim .anim-l5-whohow .pk{visibility:visible;left:calc(50% - 30px)} .no-anim .anim-l5-whohow .pk.go{top:36px} .no-anim .anim-l5-whohow .pk.back{top:62px}
-.no-anim .anim-l13-mem{padding-left:0} .no-anim .anim-l5-whohow .inj{height:30px}
+.no-anim .anim-l13-mem{padding-left:0}
 .no-anim .anim-l8-team .msg{visibility:hidden}
 .no-anim .anim-l8-stages .st .fill{width:100%}
 .no-anim .anim-l8-cost .c1 .bar i{width:18%} .no-anim .anim-l8-cost .c2 .bar i{width:36%} .no-anim .anim-l8-cost .c3 .bar i{width:60%} .no-anim .anim-l8-cost .c4 .bar i{width:100%}
@@ -3629,7 +3629,7 @@ a11y-toolkit/
         </div>
         <div class="anim-l5-whohow fragment" style="margin-top:12px">
           <div class="half"><span class="cap">agent · @agent-layer-reviewer review src/lib</span><div class="win main">main session<small>context stays clean</small></div><div class="win agent">layer-reviewer<small>own window · Read Grep Glob</small></div><span class="pk go">task ▶</span><span class="pk back">◀ CLEAN</span></div>
-          <div class="half"><span class="cap">skill · /deep-layer-check (context: fork → agent: layer-reviewer)</span><div class="win wide">main session<small>SKILL.md body injected — or forked onto an agent</small></div><div class="inj">▸ Review every .ts under src/lib against the five rules…</div></div>
+          <div class="half"><span class="cap">skill · /deep-layer-check · context: fork + agent: layer-reviewer</span><div class="win main">main session<small>you type /deep-layer-check</small></div><div class="win agent">layer-reviewer<small>runs SKILL.md as its task</small></div><span class="pk go">SKILL.md ▶</span><span class="pk back">◀ findings</span></div>
         </div>
         <p class="take fragment">An agent is a whole worker; a skill is instructions — and a skill can <b>recruit</b> an agent with <code>context: fork</code> + <code>agent:</code>.</p>
       </div>
