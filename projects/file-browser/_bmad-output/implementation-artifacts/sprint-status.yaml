@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 09-05-2026 22:55
-last_updated: 09-06-2026 02:03
+last_updated: 10-26-2026 13:45
 project: file-browser
 project_key: NOKEY
 tracking_system: file-system
@@ -49,4 +49,49 @@ development_status:
   2-1-see-a-file-s-basic-details: done
   2-2-see-an-image-s-dimensions-and-camera-data: done
   2-3-demo-readiness-pass: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
+action_items:
+  - id: "epic-2-retro-item-1-harden-the-app-tsx-resolution-effect-cat"
+    epic: 2
+    action: "Harden the App.tsx resolution effect: catch rejections from handler/readDimensions/readExif
+      and check cancelled before handler and dispatch (E1, E2, E4)"
+    owner: "Amelia (dev)"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
+  - id: "epic-2-retro-item-2-add-epic-2-checks-for-imagedetail-format"
+    epic: 2
+    action: "Add Epic 2 checks for imageDetail, format.ts and deep-detail staleness;
+      solve the Node FileReader/ESM exifreader import first (E3)"
+    owner: "Amelia (dev) + QA"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
+  - id: "epic-2-retro-item-3-reconcile-spine-and-epics-md-ad-21-objec"
+    epic: 2
+    action: "Reconcile spine and epics.md: AD-21 object URLs and pngFile, Deferred
+      thumbnails, AD-6 field/action list, AD-15 GPS wording, Story 2.3 keyboard AC
+      vs cut Story 1.7 (R1-R4)"
+    owner: "Winston (architect) + Netanel"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
+  - id: "epic-2-retro-item-4-perform-and-record-the-story-2-3-demo-re"
+    epic: 2
+    action: "Perform and record the Story 2.3 demo-readiness pass with evidence: UJ-1
+      on Chromium and fallback, GPS/partial-EXIF/PNG/non-image set, network and storage
+      panels, read-only prompt"
+    owner: "Netanel / QA"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
+  - id: "epic-2-retro-item-5-small-fixes-formatsize-unit-promotion-at"
+    epic: 2
+    action: "Small fixes: formatSize unit promotion at boundaries, GPS pair dropped
+      when Ref or denominator is bad, decide lastModified 0 (E6-E8)"
+    owner: "Amelia (dev)"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
+  - id: "epic-2-retro-item-6-process-one-commit-and-one-story-file-pe"
+    epic: 2
+    action: "Process: one commit and one story file per story so retros can compute
+      diff-based views"
+    owner: "Netanel (workflow)"
+    status: open
+    ref: "_bmad-output/implementation-artifacts/epic-2-retro-2026-10-26.md"
