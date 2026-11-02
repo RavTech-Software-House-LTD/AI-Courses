@@ -3398,7 +3398,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <div class="s-body">
         <p class="lead fragment" style="font-size:16.5px;margin-bottom:12px;max-width:none">Do the task manually <b>once</b>, then: <i>"turn what we just did into a SKILL.md"</i>. Keep the body short — outcome, gotchas, done-when.</p>
         <div class="grid3 l5-cycle l5-cards-sm" style="--n:3;gap:16px">
-          <div class="card top-cyan l5-litc fragment" style="--i:0"><div class="h">🎯 Description = what · when · keywords · the negative</div><p>Never first or second person (<i>"I can help…"</i>) — it's injected into the system prompt. <code>architecture-audit</code> ends with <i>"Not for reviewing a diff or a PR — that is the layer-reviewer agent's job"</i> — the only thing routing between skill and agent.</p></div>
+          <div class="card top-cyan l5-litc fragment" style="--i:0"><div class="h">🎯 A good description says four things</div><p><b>What</b> it does · <b>when</b> to use it · the <b>words</b> people type · when <b>not</b> to use it.</p><p style="margin-top:6px"><b>"Not" stops mix-ups:</b> <code>architecture-audit</code> ends with <i>"Not for reviewing a diff or a PR — that is the layer-reviewer agent's job."</i></p><p style="margin-top:6px"><b>Write</b> <i>"Audits the codebase…"</i>, <b>not</b> <i>"I can help…"</i> — this text goes into the system prompt.</p></div>
           <div class="card l5-litc fragment" style="--i:1"><div class="h">🔓 <code>allowed-tools</code></div><p><b>Pre-approves</b> the listed tools for the invoking turn only — clears on your next message. An <code>ask</code> rule in <code>settings.json</code> still outranks it; to restrict, use <code>disallowed-tools</code>.</p></div>
           <div class="card l5-litc fragment" style="--i:2"><div class="h">🙈 <code>disable-model-invocation: true</code></div><p>Manual-only via <code>/name</code>; the description never sits in context — zero idle cost. <code>generate-fixture</code> uses it.</p></div>
         </div>
@@ -3691,7 +3691,9 @@ You are the architecture reviewer for **file-browser** … Check only these five
               <div><span class="kw">skills</span>: [api-conventions]<span class="cm">  # full skill text preloaded at start</span></div>
               <div><span class="kw">mcpServers</span>: [slack]<span class="cm">  # MCP servers it can use</span></div>
               <div><span class="kw">memory</span>: project<span class="cm">  # own notes folder, kept across sessions</span></div>
-              <div><span class="kw">background</span>: true<span class="cm">  # stays background even if Claude waits</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# user = all projects · project = in git · local = not in git</span></div>
+              <div><span class="kw">background</span>: true<span class="cm">  # you keep working, even if Claude asks to wait</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# already the default · only matters if Claude would wait</span></div>
               <div><span class="kw">effort</span>: high<span class="cm">  # | low | medium | xhigh | max</span></div>
               <div><span class="kw">isolation</span>: worktree<span class="cm">  # own git worktree copy of the repo</span></div>
               <div><span class="kw">color</span>: blue<span class="cm">  # label colour in task list + transcript</span></div>
@@ -3719,8 +3721,9 @@ You are the architecture reviewer for **file-browser** … Check only these five
               <div><span class="kw">model</span>: inherit<span class="cm">  # model for this turn only</span></div>
               <div><span class="kw">effort</span>: high<span class="cm">  # effort while active</span></div>
               <div><span class="kw">context</span>: fork<span class="cm">  # run in a subagent, not inline</span></div>
-              <div><span class="kw">agent</span>: code-reviewer<span class="cm">  # which subagent runs it</span></div>
-              <div><span class="kw">background</span>: false<span class="cm">  # fork only · false = wait for result</span></div>
+              <div><span class="kw">agent</span>: code-reviewer<span class="cm">  # which subagent runs it · default: general-purpose</span></div>
+              <div><span class="kw">background</span>: false<span class="cm">  # fork only · true (default) = keep working · false = wait</span></div>
+              <div><span class="cm">&nbsp;&nbsp;# use false if the next step needs the result · keeps all tools</span></div>
               <div><span class="kw">paths</span>: [<span class="st">"**/*.ts"</span>]<span class="cm">  # auto-load only on matching files</span></div>
               <div><span class="kw">shell</span>: bash<span class="cm">  # | powershell · runs !`cmd` blocks</span></div>
               <div><span class="kw">metadata</span>: { <span class="kw">category</span>: development }<span class="cm">  # your own data · ignored</span></div>

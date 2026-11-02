@@ -1,6 +1,6 @@
 {
   "name": "file-browser-marketplace",
-  "owner": { "name": "RavTech Agentic Engineering course" },
+  "owner": { "name": "DDoS Agentic Engineering course" },
   "description": "Local marketplace for the file-browser demo project — one plugin, so the Level 5 plugin lifecycle can be shown end to end.",
   "plugins": [
     {
