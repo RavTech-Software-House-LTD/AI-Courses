@@ -3592,6 +3592,7 @@ a11y-toolkit/
       <div class="s-body">
         <p class="lead fragment" style="font-size:16px;margin-bottom:14px;max-width:none">A plugin whose JS/TS runs <b>inside Claude Code</b> — it can draw UI and step into events.</p>
         <div class="cols" style="grid-template-columns:1.05fr .95fr;align-items:center;gap:22px">
+          <div>
           <div class="doc l5-pre l5-doc-xs fragment">
             <div class="bar"><span class="dot"></span><span class="dot" style="background:#39516f"></span><span class="dot" style="background:#4a6488"></span><span class="nm">excerpt · mods/fb-guard/hooks/register.ts</span></div>
             <div class="body"><span class="h">export const register</span>: Register = on =&gt; {
@@ -3603,6 +3604,8 @@ a11y-toolkit/
   on(<span class="a">'ui.render'</span>, { component: 'AbovePrompt' }, …) <span class="k">← draw a band</span>
 }</div>
           </div>
+          <div class="l5-cards-sm" style="margin-top:10px"><div class="card fragment"><div class="h">🛠️ How to make one</div><p>Describe it to Claude, which uses the built-in <code>plugin-authoring</code> skill. It loads on its own, or run <code>/plugin-authoring</code>.</p></div></div>
+          </div>
           <div class="l5-cards-sm">
             <div class="card top-cyan fragment" style="margin-bottom:10px"><div class="h">🎨 What it can do</div><p>Draw (pane, band, status, toast) · guard or rewrite tool calls · change prompts · add commands &amp; tools · timers and memory.</p></div>
             <div class="card fragment" style="margin-bottom:10px"><div class="h">🧩 How it works</div><p>Each hook is <code>($, e, next)</code>: <b>observe</b> → <code>next(e)</code>, <b>rewrite</b> → <code>next({ ...e })</code>, <b>answer</b> → return without <code>next</code>.</p></div>
@@ -3612,7 +3615,7 @@ a11y-toolkit/
         <div class="l13-hwcta fragment" style="margin-top:14px"><a class="l13-hwbtn" href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Open the Mods deep dive</a><span>8 slides: all 30 options with code, the full anatomy, and how to build, load &amp; trust a mod. <b>Heaviest extension</b> — use one only when you need to draw or step into an event.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> A mod is a plugin whose JS/TS runs inside Claude Code — it can draw and step into events.<br><b>Say:</b> five groups: draw · tool calls · prompts &amp; turns · commands/tools/models · background &amp; system · <code>register(on)</code> adds hooks; each is middleware <code>($, e, next)</code> — observe, rewrite or answer · <code>$</code> is the only way out, so <code>claude plugin validate</code> lists every hook and call · not sandboxed: it sees every prompt and can approve tool calls · terminal v2.1.287+ and the Desktop Code tab; elsewhere hooks run but nothing draws · the full section with code for all 30 options is the deep-dive file.<br><b>Rule:</b> Need none of these? A settings hook, a skill or an MCP server is lighter.<br><b>Demo:</b> ① <code>ls projects/file-browser/mods</code> — six demo mods ② <code>claude --plugin-dir mods/fb-guard</code>, then "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast, Claude reads the deny ③ <code>/guard</code> → <code>1 blocked of N tool calls</code><br><b>Reset:</b> none — the edit never ran.</div>
+      <div class="notes-src"><b>Point:</b> A mod is a plugin whose JS/TS runs inside Claude Code — it can draw and step into events.<br><b>Say:</b> five groups: draw · tool calls · prompts &amp; turns · commands/tools/models · background &amp; system · <code>register(on)</code> adds hooks; each is middleware <code>($, e, next)</code> — observe, rewrite or answer · <code>$</code> is the only way out, so <code>claude plugin validate</code> lists every hook and call · to make one, describe it to Claude, which works from the built-in <code>plugin-authoring</code> skill · not sandboxed: it sees every prompt and can approve tool calls · terminal v2.1.287+ and the Desktop Code tab; elsewhere hooks run but nothing draws · the full section with code for all 30 options is the deep-dive file.<br><b>Rule:</b> Need none of these? A settings hook, a skill or an MCP server is lighter.<br><b>Demo:</b> ① <code>ls projects/file-browser/mods</code> — six demo mods ② <code>claude --plugin-dir mods/fb-guard</code>, then "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast, Claude reads the deny ③ <code>/guard</code> → <code>1 blocked of N tool calls</code><br><b>Reset:</b> none — the edit never ran.</div>
     </section>
 
     <!-- ═══ L5 · 13 · Agent vs Skill — who vs how (205 + eli5 table 1) NEW anim ═══ -->
