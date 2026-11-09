@@ -1372,6 +1372,10 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l6-ev .h{font-family:'JetBrains Mono',monospace;font-size:14.5px}
 .l6-ev .bk{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#06243f;background:var(--accent);border-radius:20px;padding:1px 7px;margin-left:auto}
 .l6-ev .bk.no{background:#8ba7cc}
+.l6-htypes{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;flex:none}
+.l6-htypes div{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:7px 10px}
+.l6-htypes code{display:table;font-size:12.5px;margin-bottom:3px}
+.l6-htypes span{display:block;font-size:12px;line-height:1.3;color:var(--text-soft)}
 .l6-hk-how{font-size:15px;color:#bcd0e8;text-align:center;margin-bottom:12px}
 .l6-hk-how b{color:#fff}.l6-hk-how em{font-style:normal;color:var(--cyan);margin:0 4px}.l6-hk-how code.st{color:var(--accent)}
 .l6-hk .card.compact{padding:10px 13px}
@@ -3935,7 +3939,14 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         <div class="card compact top-cyan fragment"><div class="h">🧱 Layer the patterns</div><p><b>Allowlist</b> (permissions) · <b>block</b> (guard-*) · <b>validate</b> (post-edit-check) · <b>audit</b> (audit-log, never blocks) · <b>notify</b>. Only the guards block — validation feeds back.</p></div>
       </div>
     </div>
-    <p class="take fragment">Test a hook before you trust it — pipe a fixture in and tail the log. <b>A silent hook bug is a silent policy violation.</b></p>
+    <div class="l6-htypes fragment">
+      <div><code>command</code><span>Runs a script. JSON in, exit code out.</span></div>
+      <div><code>http</code><span>POSTs the JSON to a URL. The response decides.</span></div>
+      <div><code>mcp_tool</code><span>Calls a tool on a connected MCP server.</span></div>
+      <div><code>prompt</code><span>Asks a model for a one-turn yes or no.</span></div>
+      <div><code>agent</code><span>A subagent checks with tools, then decides. Experimental.</span></div>
+    </div>
+    <p class="take fragment" style="max-width:none;margin-top:10px">Test a hook before you trust it — pipe a fixture in and tail the log. <b>A silent hook bug is a silent policy violation.</b></p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
 </section>
