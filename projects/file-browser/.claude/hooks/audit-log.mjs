@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Audit trail — appends one JSONL line per event (Level 6 "PostToolUse" / "Audit trails"; Level 8 "Observer agents").
 //
-// One script, ten events: PostToolUse (matcher *), SessionEnd, PermissionDenied, SubagentStop,
+// One script, nine events: PostToolUse (matcher *), SessionEnd, PermissionDenied, SubagentStop,
 // PreCompact, TaskCreated, TaskCompleted, TeammateIdle, StopFailure — see .claude/settings.json.
 // Pure telemetry: always exits 0, never blocks, swallows its own errors — an audit logger that
 // can break the agent is worse than no audit logger. Lines land in logs/agent-audit.jsonl (gitignored).

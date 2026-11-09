@@ -2,7 +2,7 @@
 # Headless audit with the safety rails on (Level 7, "Headless mode" / "Safety in background operations").
 #
 #   claude -p            runs one prompt through the FULL agent loop, then exits — a fresh session each call
-#   --allowedTools       read-only surface: Read Grep Glob (no Edit, no Bash)
+#   --tools              read-only surface: only Read, Grep, Glob exist (no Edit, no Bash)
 #   --max-turns 15       hard stop on the agentic loop
 #   --max-budget-usd 1   USD cap — headless-only; inside a session budgets are operational (/cost, /usage)
 #   --output-format json the envelope carries total_cost_usd, num_turns, session_id and the result text
@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.."
 TARGET="${1:-src/}"
 
 claude -p "Audit ${TARGET} against CLAUDE.md §1 Forbidden: (1) any file under src/lib/ importing react, src/state or src/components; (2) a folder/file test that is not node.kind; (3) fetch/localStorage/IndexedDB/createWritable/showSaveFilePicker/removeEntry anywhere in src/; (4) null or '' or 'unknown' used for an absent value. Report file:line, the offending snippet, and a one-line fix. If clean, say CLEAN." \
-  --allowedTools "Read" "Grep" "Glob" \
+  --tools "Read,Grep,Glob" \
   --max-turns 15 \
   --max-budget-usd 1 \
   --output-format json \

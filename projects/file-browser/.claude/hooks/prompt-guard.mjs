@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // UserPromptSubmit guard — blocks prompts that paste a live-looking secret (Level 6 "UserPromptSubmit").
 //
-// Contract: `exit 2` blocks prompt processing and erases the prompt; stderr explains why.
+// Contract: `exit 2` stops the prompt reaching Claude (its text still lands in the transcript); stderr explains why.
 // `exit 0` lets the prompt through. Nothing is printed on the allow path: stdout
 // is parsed by Claude Code (plain text becomes context), it is not a log.
 // Test standalone:  .claude/hooks/prompt-guard.mjs < .claude/hooks/samples/prompt_with_secret.json
@@ -29,7 +29,7 @@ for (const [pattern, label] of SECRET_PATTERNS) {
       `BLOCKED by prompt-guard hook: the prompt contains what looks like a ${label}. ` +
         'Secrets must never enter the conversation (they would be stored in the transcript). Redact it and resend.\n',
     );
-    process.exit(2); // exit 2 = block + erase the prompt
+    process.exit(2); // exit 2 = block: the prompt never reaches Claude
   }
 }
 process.exit(0);

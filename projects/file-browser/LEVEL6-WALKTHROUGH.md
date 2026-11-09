@@ -22,7 +22,7 @@ export CLAUDE_PROJECT_DIR=$PWD
 | Slide | Hook | Fixture pair | Form |
 | --- | --- | --- | --- |
 | 150 SessionStart · SessionEnd | `session-start.mjs` · `audit-log.mjs` | `session_start.json` (`source: startup` — also fires on resume/clear/compact) · `session_end.json` (`reason`) | stdout → context · log |
-| 151 UserPromptSubmit | `prompt-guard.mjs` | `prompt_safe.json` → 0 · `prompt_with_secret.json` → **2** (prompt erased) | exit 2; nothing on stdout (it is parsed, not a log) |
+| 151 UserPromptSubmit | `prompt-guard.mjs` | `prompt_safe.json` → 0 · `prompt_with_secret.json` → **2** (prompt never reaches Claude; still in the transcript) | exit 2; nothing on stdout (it is parsed, not a log) |
 | 152 Stop · StopFailure | `stop-gate.mjs` · `audit-log.mjs` | `stop_clean.json` → runs gates · `stop_active.json` (`stop_hook_active: true`) → passes (loop guard; 8-block cap) · `stop_failure.json` → logs `error: rate_limit` + `error_details` | `{"decision":"block","reason"}` · log |
 | 153 PreToolUse (the important one) | `guard-bash.sh` — **bash + jq**, as on the slide | `pre_bash_safe.json` → 0 · `pre_bash_dangerous.json` → **2** | exit 2, stderr → agent |
 | 157 PreToolUse JSON form | `guard-writes.mjs` | `pre_write_safe.json` → silent · `pre_write_settings.json` → `permissionDecision: deny` | JSON on stdout, exit 0 (allow · deny · ask · defer) |

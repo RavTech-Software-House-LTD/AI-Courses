@@ -33,7 +33,7 @@ SCHEMA='{
 }'
 
 claude -p "Audit ${TARGET} against CLAUDE.md §1 Forbidden (layer-boundary, kind-discriminant, banned-api, absence-undefined). Return every violation with file, 1-based line, rule, snippet and a one-line fix; clean=true when there are none." \
-  --allowedTools "Read" "Grep" "Glob" \
+  --tools "Read,Grep,Glob" \
   --max-turns 15 \
   --max-budget-usd 1 \
   --output-format json \
