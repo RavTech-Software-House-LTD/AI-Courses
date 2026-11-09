@@ -24,7 +24,7 @@
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
     Gated by the global DEMO_ENABLED flag at the top of <script> (false = buttons hidden, D key off).
   • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with four panes: slide 29's button opens
-    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 80's the Level 6 pane (toggleHomework('l13'|'l4'|'l5'|'l6')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane (toggleHomework('l13'|'l4'|'l5'|'l6')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
@@ -742,7 +742,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l13-hwbtn:hover{background:var(--cyan-soft)}
 .l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
 
-/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane · slide 80's button → Level 6 pane) ──
+/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane · slide 81's button → Level 6 pane) ──
    A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
    #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
 #hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
@@ -1372,6 +1372,19 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l6-ev .h{font-family:'JetBrains Mono',monospace;font-size:14.5px}
 .l6-ev .bk{font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#06243f;background:var(--accent);border-radius:20px;padding:1px 7px;margin-left:auto}
 .l6-ev .bk.no{background:#8ba7cc}
+.l6-hk-how{font-size:15px;color:#bcd0e8;text-align:center;margin-bottom:12px}
+.l6-hk-how b{color:#fff}.l6-hk-how em{font-style:normal;color:var(--cyan);margin:0 4px}.l6-hk-how code.st{color:var(--accent)}
+.l6-hk .card.compact{padding:10px 13px}
+.l6-hk .g{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--cyan);margin:8px 0 3px}
+.l6-hk .g:first-child{margin-top:0}
+.l6-hk .r{display:grid;grid-template-columns:9px 134px 1fr;align-items:center;gap:6px;min-height:23px}
+.l6-hk .r i,.l6-hk-key i{width:8px;height:8px;border-radius:50%;background:#4a6488;display:inline-block}
+.l6-hk .r.b i,.l6-hk-key .b i{background:var(--accent)}
+.l6-hk .r.j i,.l6-hk-key .j i{background:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.l6-hk .r code{font-size:11.5px;color:#fff;background:none;padding:0;white-space:nowrap}
+.l6-hk .r span{font-size:12.5px;color:#bcd0e8;line-height:1.2}
+.l6-hk-key{display:flex;justify-content:center;gap:24px;font-size:13px;color:#bcd0e8;margin-top:10px}
+.l6-hk-key i{margin-right:6px}
 
 /* ───────── slide 8 · permission-mode dial ───────── */
 .anim-l6-dial{position:relative;height:92px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px}
@@ -3927,6 +3940,22 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
 </section>
 
+<!-- ═══ L6 · 8 · Hooks — every event, one line each (from code.claude.com/docs/en/hooks) ═══ -->
+<section class="slide dark no-anim" data-level="6">
+  <div class="s-head"><span class="s-kicker">Hooks</span></div>
+  <h2 class="s-title">All 33 events, in plain words</h2>
+  <div class="s-body">
+    <div class="l6-hk-how fragment"><b>How a hook script works:</b> the event fires <em>→</em> your script gets JSON on stdin <em>→</em> it answers: <code>exit 0</code> carry on · <code class="st">exit 2</code> stop, stderr says why · anything else: warning only</div>
+    <div class="grid3 l6-hk" style="gap:12px">
+      <div class="card compact fragment"><div class="g">Session</div><div class="r"><i></i><code>SessionStart</code><span>Session opens — load context</span></div><div class="r"><i></i><code>Setup</code><span>CI setup run — one-time prep</span></div><div class="r"><i></i><code>SessionEnd</code><span>Session closes — clean up, log</span></div><div class="g">Your prompt</div><div class="r b"><i></i><code>UserPromptSubmit</code><span>You hit Enter — catch secrets</span></div><div class="r b"><i></i><code>UserPromptExpansion</code><span>A /command expands — gate it</span></div><div class="g">Tools</div><div class="r b"><i></i><code>PreToolUse</code><span>Before a tool runs — veto it</span></div><div class="r j"><i></i><code>PermissionRequest</code><span>Permission asked — answer it</span></div><div class="r"><i></i><code>PermissionDenied</code><span>Auto mode refused — allow retry</span></div><div class="r"><i></i><code>PostToolUse</code><span>Tool worked — check the result</span></div><div class="r"><i></i><code>PostToolUseFailure</code><span>Tool failed — log it, add hints</span></div><div class="r b"><i></i><code>PostToolBatch</code><span>Parallel tools done — can halt</span></div></div>
+      <div class="card compact fragment"><div class="g">End of turn</div><div class="r b"><i></i><code>Stop</code><span>Claude finishes — “not done yet”</span></div><div class="r"><i></i><code>StopFailure</code><span>API error ended it — alert you</span></div><div class="g">Helpers</div><div class="r"><i></i><code>SubagentStart</code><span>Subagent spawned — log it</span></div><div class="r b"><i></i><code>SubagentStop</code><span>Subagent done — send it back</span></div><div class="r b"><i></i><code>TaskCreated</code><span>Task added — reject bad ones</span></div><div class="r b"><i></i><code>TaskCompleted</code><span>Task marked done — check first</span></div><div class="r b"><i></i><code>TeammateIdle</code><span>Teammate going idle — keep busy</span></div><div class="g">Context</div><div class="r"><i></i><code>InstructionsLoaded</code><span>CLAUDE.md or rule loaded — log</span></div><div class="r b"><i></i><code>PreCompact</code><span>Before compaction — stop it</span></div><div class="r"><i></i><code>PostCompact</code><span>After compaction — log it</span></div></div>
+      <div class="card compact fragment"><div class="g">Model</div><div class="r b"><i></i><code>PreModelSwitch</code><span>Before a model change — refuse</span></div><div class="r"><i></i><code>PostModelSwitch</code><span>Model changed — tell Claude</span></div><div class="g">Files &amp; config</div><div class="r b"><i></i><code>ConfigChange</code><span>Settings changed — audit, refuse</span></div><div class="r"><i></i><code>CwdChanged</code><span>Folder changed (cd) — reload env</span></div><div class="r"><i></i><code>DirectoryAdded</code><span>/add-dir used — set it up</span></div><div class="r"><i></i><code>FileChanged</code><span>Watched file changed — react</span></div><div class="r b"><i></i><code>WorktreeCreate</code><span>Creating worktree — custom setup</span></div><div class="r b"><i></i><code>WorktreeRemove</code><span>Removing worktree — clean up</span></div><div class="g">MCP</div><div class="r b"><i></i><code>Elicitation</code><span>Server asks you — auto-answer</span></div><div class="r b"><i></i><code>ElicitationResult</code><span>You answered — can still decline</span></div><div class="g">Screen</div><div class="r"><i></i><code>Notification</code><span>Claude needs you — ping Slack</span></div><div class="r"><i></i><code>MessageDisplay</code><span>Text on screen — restyle it</span></div></div>
+    </div>
+    <p class="l6-hk-key fragment"><span class="b"><i></i>can stop it with <code>exit 2</code> (worktree events: any non-zero)</span><span class="j"><i></i>decides through JSON, <code>exit 2</code> is ignored</span><span class="n"><i></i>can’t stop anything — it reacts</span></p>
+  </div>
+  <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
+</section>
+
 <!-- ═══ L6 · 8 · Permission Modes — three states ═══ -->
 <section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Permission Modes</span></div>
@@ -4132,16 +4161,16 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         <div class="l13-rows">
           <div class="l13-row"><span class="l13-hwn">5</span><span>Feedback after every edit</span><small>slides 71–72</small></div>
           <div class="l13-row"><span class="l13-hwn">6</span><span>No "done" on red<span class="l13-tag or">blocks</span></span><small>slide 71</small></div>
-          <div class="l13-row"><span class="l13-hwn">7</span><span>The audit trail</span><small>slides 72 · 76</small></div>
-          <div class="l13-row"><span class="l13-hwn">8</span><span>Rules, then a feature in Auto</span><small>slides 73–74</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>The audit trail</span><small>slides 72 · 77</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span>Rules, then a feature in Auto</span><small>slides 74–75</small></div>
         </div>
       </div>
       <div class="fragment">
         <div class="l13-h">Governance &amp; cost</div>
         <div class="l13-rows">
-          <div class="l13-row"><span class="l13-hwn">9</span><span>Your Responsibility Contract</span><small>slide 75</small></div>
-          <div class="l13-row"><span class="l13-hwn">10</span><span>Both reviews, before a human</span><small>slide 76</small></div>
-          <div class="l13-row"><span class="l13-hwn">11</span><span>A run with a price cap</span><small>slides 77–79</small></div>
+          <div class="l13-row"><span class="l13-hwn">9</span><span>Your Responsibility Contract</span><small>slide 76</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>Both reviews, before a human</span><small>slide 77</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>A run with a price cap</span><small>slides 78–80</small></div>
         </div>
       </div>
     </div>
@@ -4689,7 +4718,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <div id="gmapBody"></div></div>
 
 <!-- Homework — one full-screen overlay, four panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
-     [data-hw="l5"] (slide 65's) and [data-hw="l6"] (slide 80's) — toggleHomework('l13'|'l4'|'l5'|'l6') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
+     [data-hw="l5"] (slide 65's) and [data-hw="l6"] (slide 81's) — toggleHomework('l13'|'l4'|'l5'|'l6') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
      except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework / rtL6Homework.
      "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
 <div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Homework">
@@ -5334,7 +5363,7 @@ claude --plugin-dir ./mods/file-viewer</pre></li>
 
     <div class="hw-kick">Level 6 · Homework</div>
     <h1>11 exercises, one harness you can trust</h1>
-    <p class="hw-sub">Eleven exercises across slides 67–79 — backpressure, hooks, permissions, governance and cost — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+    <p class="hw-sub">Eleven exercises across slides 67–80 — backpressure, hooks, permissions, governance and cost — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
 
     <!-- A · read this first -->
     <div class="hw-must">
@@ -5484,7 +5513,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
           <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write one hook that appends a JSON line for every tool call, and for at least one other event, to <code>logs/agent-audit.jsonl</code>: when, which session, which event, which tool, on what. It must never stand in the way of the work.</div></div>
           <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>After a real session, every line of the log parses as JSON and has the same fields.</li><li>From the log alone you can answer: which files were written, and which commands ran?</li><li>Given broken input, or a log it can't write, the hook still exits 0.</li></ul></div>
           <details><summary>Hint</summary>The audit pattern never blocks — catch your own errors. One script can serve several events: the input names which one fired. Keep secrets out of what you record.</details>
-          <div class="hw-src"><a href="#72" data-goto="72">Slide 72 · Configuration &amp; patterns</a> · <a href="#76" data-goto="76">Slide 76 · Reviews &amp; the audit trail</a></div>
+          <div class="hw-src"><a href="#72" data-goto="72">Slide 72 · Configuration &amp; patterns</a> · <a href="#77" data-goto="77">Slide 77 · Reviews &amp; the audit trail</a></div>
         </div>
       </div>
 
@@ -5495,7 +5524,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
           <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Set your project's <code>allow</code>, <code>ask</code> and <code>deny</code> rules so routine checks flow, pushing and installing stay your decision, and secrets can't be read. Then switch to Auto and give Claude one non-trivial feature for your file-browser. Stay out of it until it finishes.</div></div>
           <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works and your check command is green, with no edits by you.</li><li>In Auto, <code>git push</code> still stops and asks, and reading <code>.env</code> is still refused.</li><li>You read the audit log of the run and wrote down one thing you'd tighten and one you'd loosen.</li></ul></div>
           <details><summary>Hint</summary><code>deny</code> beats <code>ask</code> beats <code>allow</code>. Entering Auto drops broad allow rules, so the classifier takes over those. Reach Auto with Shift+Tab — a project's settings can't turn it on. If your organisation has disabled it, use <code>acceptEdits</code> and say so in your notes.</details>
-          <div class="hw-src"><a href="#73" data-goto="73">Slide 73 · Three states you'll live in</a> · <a href="#74" data-goto="74">Slide 74 · allow · ask · deny</a></div>
+          <div class="hw-src"><a href="#74" data-goto="74">Slide 74 · Three states you'll live in</a> · <a href="#75" data-goto="75">Slide 75 · allow · ask · deny</a></div>
         </div>
       </div>
 
@@ -5506,7 +5535,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
           <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a one-page <code>CONTRACT.md</code>: what the agent <b>may</b> do alone, what it <b>must ask</b> first, what it must <b>never</b> do, and when it should stop and report. Each row names its enforcer — a permission rule, a hook, or the words "advisory only". Then attack your own "never" rows.</div></div>
           <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Every row names a mechanism that exists in your repo.</li><li>You tried each "never" row in a session, and each one was refused.</li><li>Any row you couldn't enforce is now enforced, deleted, or marked as advisory.</li></ul></div>
           <details><summary>Hint</summary>Write it as if for a new teammate on their first day. Lines in your <code>CLAUDE.md</code> shouting in capitals are good candidates: if it must never happen, it belongs here with a hook behind it.</details>
-          <div class="hw-src"><a href="#75" data-goto="75">Slide 75 · The Agent Responsibility Contract</a></div>
+          <div class="hw-src"><a href="#76" data-goto="76">Slide 76 · The Agent Responsibility Contract</a></div>
         </div>
       </div>
 
@@ -5517,7 +5546,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
           <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Run <code>/code-review</code> and <code>/security-review</code> on your exercise 8 feature. Compare what each one finds. Fix what's worth fixing, and write down your top three findings with what you decided about each.</div></div>
           <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Both ran on the same diff, and you can name something one caught that the other didn't, or say why they agreed.</li><li>The top three findings and your decisions are in the pull request or commit message.</li><li>Your check command is green after the fixes.</li></ul></div>
           <details><summary>Hint</summary>Two threat models: "is this code right?" and "what if hostile input arrives?". For a file browser, think about paths. Don't ask a review for "high severity only" — ask for everything, then filter it yourself.</details>
-          <div class="hw-src"><a href="#76" data-goto="76">Slide 76 · /code-review, /security-review &amp; the audit trail</a></div>
+          <div class="hw-src"><a href="#77" data-goto="77">Slide 77 · /code-review, /security-review &amp; the audit trail</a></div>
         </div>
       </div>
 
@@ -5528,7 +5557,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
           <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a small script that runs a read-only audit of your project headless, with four rails: a read-only tool surface, a turn limit, a dollar cap and machine-readable output. Then put the session's cost on your status line, and look at where your own money goes.</div></div>
           <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The script prints the run's cost, its turn count and the result — and the agent could not have edited a file.</li><li>Your status line shows the live cost of the session.</li><li>You compared one task at two effort levels or models, and wrote down which you'd keep and why.</li></ul></div>
           <details><summary>Hint</summary>There is no budget key in <code>settings.json</code> — the dollar cap is a flag of headless mode. A first turn in a repo with a big <code>.claude/</code> layer can cost about half a dollar, so set the cap with that in mind. <code>/statusline</code> can write the script for you.</details>
-          <div class="hw-src"><a href="#77" data-goto="77">Slide 77 · Cost mechanics</a> · <a href="#78" data-goto="78">Slide 78 · Two dials</a> · <a href="#79" data-goto="79">Slide 79 · Budgets, limits &amp; anti-patterns</a></div>
+          <div class="hw-src"><a href="#78" data-goto="78">Slide 78 · Cost mechanics</a> · <a href="#79" data-goto="79">Slide 79 · Two dials</a> · <a href="#80" data-goto="80">Slide 80 · Budgets, limits &amp; anti-patterns</a></div>
         </div>
       </div>
     </div>
@@ -6015,7 +6044,7 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 80's the Level 6 pane; Esc / ✕ close.
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane; Esc / ✕ close.
 //    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
 const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
 const HW_PANES={
