@@ -19,9 +19,8 @@
   • Fragments: every .fragment is revealed on arrival with a stagger (one key press = one full slide; clicks never
     navigate). Diagram loops animate paint/layout properties only (left/top/width/background/visibility) — the
     scaled #stage blurs transform/opacity animations — gated on .slide.active, off under prefers-reduced-motion.
-  • Live demos (projects/file-browser) live only in each slide's presenter notes (N): Demo steps + Reset.
   • Levels 1–3 and Level 4 also have animated live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html — IDE
-    replicas, one chapter per slide): D (or the ▶ Demo chip in the notes panel) opens the file for the slide's data-level
+    replicas, one chapter per slide): D opens the file for the slide's data-level
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
     Gated by the global DEMO_ENABLED flag at the top of <script> (false = buttons hidden, D key off).
   • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with four panes: slide 29's button opens
@@ -78,21 +77,8 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   border:1px solid rgba(255,255,255,.22);padding:7px 13px;border-radius:20px;cursor:pointer;
   box-shadow:0 4px 14px rgba(5,13,28,.35);backdrop-filter:blur(6px)}
 .hud button:hover{color:#fff;border-color:var(--cyan);background:rgba(8,22,46,.96)}
-#notes{position:fixed;inset:auto 0 0 0;z-index:70;background:rgba(6,16,33,.97);color:#dbe7f5;
-  border-top:2px solid var(--cyan);padding:20px 28px 26px;max-height:42vh;overflow:auto;
-  transform:translateY(101%);transition:transform .3s;backdrop-filter:blur(8px)}
-#notes.open{transform:none}
-#notes h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;font-family:'Heebo'}
-#notes .body{font-size:18px;line-height:1.7;font-weight:300}
-.notes-demo{margin-left:12px;font:700 11.5px 'Heebo';color:#0a1f3d;background:var(--cyan);border:0;border-radius:20px;padding:3px 10px;cursor:pointer;letter-spacing:0;text-transform:none;vertical-align:middle}
-.notes-demo:hover{background:#fff}
-.notes-x{position:absolute;top:8px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#dbe7f5;font-size:20px;line-height:1;cursor:pointer}
-.notes-x:hover{background:var(--cyan);color:#0a1f3d;border-color:var(--cyan)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:80;font-family:'Heebo';font-size:14px;font-weight:600;color:#e8f1fb;background:rgba(5,13,28,.94);border:1px solid rgba(0,200,255,.35);padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #toast.show{opacity:1;transform:translateX(-50%)}
-#notes .body b{color:#fff;font-weight:600}
-#notes .body code{background:rgba(255,255,255,.12);color:#bfe9ff}
-.notes-src{display:none}
 #lightbox{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lightbox.open{display:flex}
 #lightbox img{max-width:90vw;max-height:90vh;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.6)}
@@ -103,7 +89,7 @@ code{font-family:'JetBrains Mono',monospace;background:var(--surface-2);color:va
   #stage{transform:none!important;width:1280px;height:auto;box-shadow:none;border-radius:0}
   .slide{display:flex!important;position:relative;inset:auto;page-break-after:always;width:1280px;height:720px;overflow:hidden}
   .fragment{opacity:1!important;transform:none!important}
-  #progress,#counter,.hud,#notes,#flowmap,#barwrap,#gmap,#help,#hwOverlay{display:none!important}
+  #progress,#counter,.hud,#flowmap,#barwrap,#gmap,#help,#hwOverlay{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fragment{opacity:1;transform:none}}
 .hud button[hidden]{display:none}
@@ -1833,7 +1819,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Part 1 of the Agentic Engineering course — levels 1–3 of 8, developer track: the foundations.<br><b>Say:</b> what an agent is · how Claude Code runs the loop · how to manage the context window<br><b>Rule:</b> each topic builds on the last — ask early.<br><b>Demo:</b> setup — all demos run from <code>projects/file-browser</code> ① before class: <code>cd projects/file-browser &amp;&amp; npm install &amp;&amp; npm run check</code> ② then <code>claude</code> from the same folder</div>
 </section>
 
 <!-- ═══ 2 · Agentic Engineering · What is an agent? ═══ -->
@@ -1863,7 +1848,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">This part climbs <b>Levels 1–3</b>, the foundation. Skipping ahead is the classic failure — bring your <code>CLAUDE.md</code> between levels.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Agentic Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> Levels differ by how much responsibility moves to the agent, not "how much AI".<br><b>Say:</b> level 1 = line completion → level 8 = agent teams without close supervision · not linear: level 5 in one repo, level 2 in another<br><b>Rule:</b> jumping past level 3 without mastering it is the most common failure — skills and subagents before basic context give worse results than level 2.<br><b>Demo:</b> ① open <code>projects/file-browser/README.md</code> at "Growth across the course" ② same small repo gains a <code>.claude/</code> layer per level: CLAUDE.md + rules (1–3), <code>/codify</code> (4), <code>.mcp.json</code> + marketplace (5), hooks + CONTRACT.md (6), workflow + team agents (7–8) ③ <code>ls .claude</code> — everything from today is already there<br><b>Reset:</b> none — read only</div>
 </section>
 
 <section class="slide no-anim" data-level="1" data-demo="what-is-an-agent">
@@ -1889,7 +1873,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">The <b>loop</b> — acting on feedback until done — is what makes it an agent, not autocomplete.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Agentic Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> An agent = a model that uses tools, based on feedback from the environment, in a loop.<br><b>Say:</b> model (thinks, decides) · tools (real actions on disk) · loop (think → act → observe → repeat)<br><b>Rule:</b> one answer with no way to check it = autocomplete in new clothes; a real agent runs its test, sees it fail, retries.<br><b>Demo:</b> ① <code>cd projects/file-browser &amp;&amp; claude</code> ② prompt <code>Add a one-line doc comment above formatPixels in src/lib/format.ts.</code> → watch <code>⏺ Read → ⎿ → ⏺ Edit → ⎿</code> + inline diff: the loop in one turn ③ <code>tail -1 logs/agent-audit.jsonl</code> — the PostToolUse hook fired silently (level 6) ④ <code>README.md</code> "Growth across the course" table: each level adds a <code>.claude/</code> layer<br><b>Reset:</b> <code>git checkout -- src/lib/format.ts</code></div>
 </section>
 
 <!-- ═══ 4 · Claude Code · The agent loop, turn by turn (ported .ctxrt round-trip) ═══ -->
@@ -1923,7 +1906,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Don't guess why something broke — run <code>claude doctor</code> outside a session, <code>/doctor</code> inside one. Your own <code>/commands</code> come in Level 5.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Claude Code</span></div>
-  <div class="notes-src"><b>Point:</b> Install in two minutes, then diagnose with doctor instead of guessing.<br><b>Say:</b> one installer for macOS/Linux/WSL2 (or <code>brew install --cask claude-code</code>); Windows native (PowerShell / <code>winget install Anthropic.ClaudeCode</code>) · <code>claude doctor</code> = check without a session; <code>/doctor</code> = in-session check; flags unused skills, MCP servers and plugins vs their context cost, fixes only after you confirm · <code>/mcp</code> = server connection status · <code>/agents</code> no longer a wizard since v2.1.198<br><b>Rule:</b> run doctor after every upgrade, new MCP server, or permission change.<br><b>Demo:</b> ① <code>claude --version</code>, <code>claude doctor</code>, <code>claude auth status</code> ② <code>claude</code> in <code>projects/file-browser</code> → <code>/doctor</code>, <code>/model</code> — repo pins <code>"model": "opus"</code> and <code>"effortLevel": "high"</code> in <code>.claude/settings.json</code> ③ <code>/help</code> → custom commands <code>/demo-refactor /explain-ad /new-component /codify</code>, in <code>.claude/commands/</code> (still works; <code>.claude/skills/</code> is preferred today)<br><b>Reset:</b> none</div>
 </section>
 
 <!-- ═══ 6 · Claude Code · Configuration & Plan Mode ═══ -->
@@ -1952,7 +1934,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Plan Mode is opt-in now: a clear brief + a check covers most tasks. Plan first when the plan itself is what you need to review.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Claude Code</span></div>
-  <div class="notes-src"><b>Point:</b> <code>settings.json</code> sets the harness (not context); Plan Mode = read-only plan, approve, then execute.<br><b>Say:</b> user (<code>~/.claude/</code>) → project (<code>.claude/</code>, shared) → local (<code>settings.local.json</code>, git-ignored); more specific wins, managed policy above all · exception: permissions <b>merge</b> · Plan Mode blocks edits until you approve the plan; shell commands outside the read-only set ask first · under the hood it's a reminder added to each message ("you're in plan mode, don't code yet"), not a different toolset (Boris Cherny, HN, 2026-09-25) · in Jan 2026 he said most of his sessions started in Plan Mode; on 2026-09-25 he said it "was useful, and is no longer useful" for him, because the model now plans as it works — and added "plan mode isn't going away. You can always /plan" · docs still recommend it for uncertain or multi-file work; their skip rule: "If you could describe the diff in one sentence, skip the plan."<br><b>Rule:</b> want to see and approve the approach first (refactor, migration, unfamiliar code) → plan first; clear task → brief + check (Level 4).<br><b>Demo:</b> ① <code>cat .claude/settings.json</code> — <code>model: opus</code>, <code>effortLevel: high</code>, permissions, hooks; next to <code>.claude/settings.local.json.example</code> (copy to <code>.local.json</code>, git-ignored) ② <code>/plan</code> (or Shift+Tab to <i>plan mode on</i>) ③ prompt <code>Implement keyboard navigation for the tree (cut story 1.7): roving tabindex, ↑↓←→ Enter, drive focusedPath.</code> — plan lists <code>TreeRow.tsx</code>, <code>SidebarTree.tsx</code>, <code>appReducer.ts</code> (<code>focusedPath</code> exists), <code>App.tsx</code>; reads run, Write/Edit blocked ④ <b>reject</b> — stays a plan<br><b>Reset:</b> none — nothing written to disk</div>
 </section>
 
 <!-- ═══ 7 · Prompt Engineering · Anatomy of a great prompt (ported .cwin) ═══ -->
@@ -1997,7 +1978,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Not all six every time — but every layer you skip is a guess Claude 5 makes on its own. Skip <b>scope</b> and it widens the task: nearby fixes, extra tests, files you never asked for.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompt Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A great prompt has six layers in one message — and on Claude 5 the layers you skip get guessed, not asked.<br><b>Say:</b> role · context <b>+ the reason</b> (Anthropic's template: "I'm working on [the larger task] for [who it's for]. They need [what the output enables]. With that in mind: [request]") · task · scope &amp; done-when · format · examples. Line 2 carries the why (p95 = 2 s); line 4 carries the Claude-5 scope clause ("note other bugs, don't fix them") — Sonnet 5.5 adds tests/docs at every effort level, Fable 5.1 fixes nearby code unless told to report it instead.<br><b>Rule:</b> drop scope → it widens the job; drop examples → inconsistent format; drop the reason → it guesses intent.<br><b>Demo:</b> ① <code>cat .claude/commands/demo-refactor.md</code> — six XML-tagged layers: <code>&lt;role&gt;</code> (TS engineer in <code>src/lib/</code>), <code>&lt;context&gt;</code> (<code>findNodeByPath</code> vs <code>findFileByPath</code> in <code>src/lib/detail/findNode.ts</code>), <code>&lt;task&gt;</code>, <code>&lt;constraints&gt;</code> (no React in <code>src/lib/</code>, don't touch <code>appReducer.ts</code>, one assertion in <code>checks/adapter-parity.ts</code>, <code>npm run check</code>), <code>&lt;format&gt;</code> (diff only), <code>&lt;examples&gt;</code> (<code>formatSize</code> returns <code>undefined</code>) ② it's a saved slash command — the demo doesn't improvise<br><b>Reset:</b> none — read only</div>
 </section>
 
 <!-- ═══ 8 · Prompt Engineering · Same task, two prompts ═══ -->
@@ -2026,7 +2006,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">The strong prompt isn't longer for its own sake — one more sentence costs far less than a confident wrong edit you unwind later.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompt Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A vague prompt forces guesses — and Claude 5 acts on its guess instead of asking.<br><b>Say:</b> "fix the lookup in my code" → which lookup, which file, what "fix"? Anthropic's own guidance to the model: implement the reading the wording most directly supports and state the assumption — so vagueness now costs a wrong edit, not a clarifying question · engineered: file, function, current vs wanted, constraint, a runnable check (<code>npm run check</code>), format<br><b>Rule:</b> one more sentence is far cheaper than fixing a wrong edit.<br><b>Demo:</b> ① clean session: <code>fix the lookup in my code</code> — it searches, picks a lookup, and edits ② <code>/clear</code> ③ <code>/demo-refactor</code> — makes <code>findNodeByPath</code> in <code>src/lib/detail/findNode.ts</code> accept an undefined root, simplifies <code>findFileByPath</code> (its caller; <code>App.tsx</code> may follow), adds assertion in <code>checks/adapter-parity.ts</code>, runs <code>npm run check</code> ④ compare: same task, unambiguous result<br><b>Reset:</b> <code>/clear</code>; <code>git checkout -- src checks</code> (the vague prompt may touch other files)</div>
 </section>
 
 <!-- ═══ 9 · Prompting Best Practices · Seven techniques ═══ -->
@@ -2046,7 +2025,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">List steps only when their <b>order</b> matters; chain prompts only to inspect a middle result — otherwise one complete brief, then let it run.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompting Best Practices</span></div>
-  <div class="notes-src"><b>Point:</b> Seven techniques from Anthropic's prompting guide — they stack.<br><b>Say:</b> specific (Golden rule verbatim: "Show your prompt to a colleague with minimal context on the task and ask them to follow it. If they'd be confused, Claude will be too" — <i>minimal</i>, not <i>no</i> context) · examples (3–5 in <code>&lt;example&gt;</code>; for tool use, describe the interface rather than pasting transcripts) · role · XML tags · effort: thinking can't be turned off on Opus 5.5 / Sonnet 5.5 / Fable 5.1 in Claude Code; depth via <code>/effort</code> — Opus 5.5 &amp; Sonnet 5.5 start at <code>medium</code>, Fable 5.1 at <code>high</code>; "think less/harder" in a prompt doesn't reliably change thinking (Sonnet 5.5 &amp; Opus 5.5 guides) · never ask it to write its reasoning out — that's the <code>reasoning_extraction</code> refusal on all three; a short explanation or a summary of actions is fine · one full brief up front · data first (docs: "up to 30 percent" on long multi-document inputs)<br><b>Rule:</b> none alone rescues a bad prompt; numbered steps are for when order matters, not for everything.<br><b>Demo:</b> one per real file: ① specific — <code>What does formatSize(0) return in src/lib/format.ts?</code> ② examples — <code>formatSize</code> comment has pairs <code>"842 bytes" / "1.2 MB" / "14 GB"</code> ③ role — <code>You are an accessibility reviewer. Review src/components/TreeRow.tsx.</code> ④ XML — <code>demo-refactor.md</code> from the Prompt Engineering slides ⑤ effort — <code>/effort</code> shows the slider and the model's default ⑥ chaining — list call sites → change caller #1 ⑦ data first — <code>@src/lib/types.ts</code> then the question<br><b>Reset:</b> <code>/clear</code>; <code>git checkout</code> the touched files</div>
 </section>
 
 <!-- ═══ 10 · Prompting Best Practices · What changed with Claude 5 ═══ -->
@@ -2066,7 +2044,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">Still valid: role, examples, XML, data first. What changed is what you <b>no longer need</b> to write — and the one dial, <code>/effort</code>, that replaced the adverbs.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompting Best Practices</span></div>
-  <div class="notes-src"><b>Point:</b> Old prompts were written for models that did too little; Claude 5 does too much — most of the change is subtraction.<br><b>Say:</b> Anthropic cut 80%+ of Claude Code's system prompt for Opus 5 / Fable 5 with no measurable loss (claude.com blog, Jul 2026) · steps: the docs still say use numbered steps "when the order or completeness of steps matters" — not as a default · thinking: can't be turned off on Opus 5.5 / Sonnet 5.5 / Fable 5.1; the Opus 5.5 guide says to <i>remove</i> "think carefully before answering" lines in chat prompts (replies start sooner, no quality loss) — lower or raise <code>/effort</code> instead · keywords: Claude Code passes "think", "think hard", "think more" through "as ordinary prompt text"; only <code>ultrathink</code> is still recognised, and it just adds an in-context instruction — "the effort level sent to the API is unchanged" (model-config docs) · leave effort on the default: "The default suits most coding tasks"; Opus 5.5 at <code>medium</code> "matches or exceeds Claude Opus 5 at <code>high</code>" on coding and knowledge-work evals (Opus 5.5 guide) · "show your reasoning" → <code>reasoning_extraction</code> refusal · verification: Opus 5 verifies on its own, but Sonnet 5.5 at <code>low</code> may skip running tests — so the rule isn't "trust it", it's "give it a check it can run" (Claude Code best practices: tests, build exit code, screenshot) · emphasis: "IMPORTANT" on one line only — "if you emphasize many lines, none of them stands out" · scope: say what's out, and that extras are follow-ups to report<br><b>Rule:</b> last slide's techniques still hold; what changed is what you no longer need. Default effort is <b>no longer "always high"</b>: Opus 5.5, Sonnet 5.5, Haiku 5.5 start at <code>medium</code> in Claude Code (API: Sonnet 5.5 is <code>high</code>); Fable 5.1 at <code>high</code>.<br><b>Demo:</b> ① <code>/effort</code> — slider low · medium · high · xhigh · max; <code>/effort auto</code> clears a saved level; the repo pins <code>"effortLevel": "high"</code> in <code>.claude/settings.json</code> (a project-level <code>effortLevel</code> applies to every model, Opus 5.5 included) ② question without "do it": <code>Is formatSize safe for negative numbers?</code> — you get an assessment, not an edit<br><b>Reset:</b> none</div>
 </section>
 
 <!-- ═══ 10b · Prompting Best Practices · Opus 5.5 / Sonnet 5.5 / Fable 5.1 (new 2026-10-08) ═══ -->
@@ -2097,7 +2074,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Same six-layer brief for all three. What changes per model is the <b>starting effort</b> and the one sentence that stops it doing <i>less</i> — or <i>more</i> — than you asked.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompting Best Practices</span></div>
-  <div class="notes-src"><b>Point:</b> The brief doesn't change per model; the default effort and the failure mode do.<br><b>Say:</b> <b>Opus 5.5</b> — Claude Code's default; thinking always on; Anthropic: at default <code>medium</code> it matched or beat Opus 5 at <code>high</code> on coding/knowledge evals, in fewer steps; output 30%+ faster than Opus 5; on loosely specified multi-app tasks it "tends to get to work quickly" — the explore-first line (paraphrased from the Opus 5.5 guide) made it complete noticeably more tasks · <b>Sonnet 5.5</b> — <code>medium</code> in Claude Code, <code>high</code> on the API; docs: start <code>medium</code> for well-specified coding, <code>high</code> for harder; at <code>low</code>/<code>medium</code> it may check in before finishing; adds tests/docs/files at every effort; at <code>low</code> may report "done" without running a check — the card's line is verbatim from the Sonnet 5.5 guide (the second sentence alone, if you only want to stop extras) · <b>Fable 5.1</b> — <code>high</code> default; "a 15-minute single request is normal"; at <code>low</code> "often competitive with Opus and Sonnet on cost per task while scoring higher"; keeps changes to the task only when told ("report it as a follow-up" is from the guide's scope snippet); "Please remove all mannered prose" is the docs' short form; "skills developed for prior models are often too prescriptive … and can degrade output quality" — audit after every upgrade<br><b>Rule:</b> pick the model by the job, set effort explicitly, re-sweep after every model change — the same level name is not the same thinking on every model.<br><b>Demo:</b> ① <code>/model</code> — pick a model, ←/→ moves its effort slider; <code>/effort</code> shows the saved or default level ② <code>/model sonnet</code> → <code>/effort</code> = medium; <code>/model fable</code> → high ③ <code>/model opus</code> back<br><b>Reset:</b> <code>/model opus</code>; <code>/effort auto</code> if you saved a level</div>
 </section>
 
 <!-- ═══ 11 · Prompting Best Practices · Tips & anti-patterns ═══ -->
@@ -2122,7 +2098,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Every anti-pattern here is really a <b>context</b> problem — which is the next topic.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Prompting Best Practices</span></div>
-  <div class="notes-src"><b>Point:</b> Claude 5 acts fast — say explicitly whether you want an answer or an action.<br><b>Say:</b> answer vs action: the Fable 5 guide's wording — "when the user is describing a problem, asking a question, or thinking out loud rather than requesting a change, the deliverable is your assessment"; Sonnet 5.5 on "show me what you can do" starts building a deck or report — say "ideas or a plan first" · <code>@</code> file references (Claude Code best practices: Claude reads the file before responding) · example, not description · <code>/clear</code> after two failed corrections — "a clean session with a better prompt almost always outperforms a long session with accumulated corrections" · anti-patterns: "fix the code" → file, function, current vs wanted, runnable check; whole repo → only touched files; "be careful with the DB" → concrete + the reason (docs: "Claude is smart enough to generalize from the explanation"); "do it well" → one example<br><b>Rule:</b> every anti-pattern here is a context problem — bridge to the next topic.<br><b>Demo:</b> ① <code>Answer only: does formatSize in src/lib/format.ts handle 0 correctly?</code> — assesses and stops ② <code>/clear</code>, then <code>Make the edit: add a doc comment above formatSize in src/lib/format.ts.</code> — edits ③ path reference: <code>@src/lib/detail/registry.ts</code>; example: "follow <code>imageDetail.ts</code>"<br><b>Reset:</b> <code>git checkout -- src/lib/format.ts</code></div>
 </section>
 
 <!-- ═══ 12 · Context Ceiling · The core problem (ported .dc-rack LEDs + new ceiling tank) ═══ -->
@@ -2168,7 +2143,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">Reason → act → observe, every turn; each tool has a typed schema. The window changes each turn — <b style="color:#1a8f5b">＋ added</b> · <b style="color:#b06f00">～ changed</b> · <b style="color:#c63d31">－ removed</b>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Ceiling</span></div>
-  <div class="notes-src"><b>Point:</b> Every action is the same cycle — think → act (schema'd tool call) → observe → repeat — and the whole window ships each turn.<br><b>Say:</b> Claude Code = Anthropic's official agentic CLI; ideas carry to Cursor, Aider, Codex CLI, Gemini CLI · animation: window sent → reply added → agent edits files → sends again with the reply<br><b>Rule:</b> skip "observe" and the agent acts blind — "too fast" runs drift.<br><b>Demo:</b> no new run — reuse the "What is an agent?" session: ① point at the status line (mode, model, tokens used) — that token count is the whole window, resent every turn ② ask one short follow-up and watch the count grow by that turn<br><b>Reset:</b> none</div>
 </section>
 
 <section class="slide dark" data-level="2" data-demo="missed-call-sites">
@@ -2193,7 +2167,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Ceiling</span></div>
-  <div class="notes-src"><b>Point:</b> A worked example: an agent misses call sites that sit outside its window.<br><b>Say:</b> task: make <code>validateToken()</code> async · grep found 2 of 5 call sites — too many hits to fit, the agent read only part · CI broke 4 hours later, in another team's branch — hard to trace<br><b>Rule:</b> not an agent bug — a missing capability layer above it. That layer is context engineering.<br><b>Demo:</b> ① Shift+Tab to <i>plan mode on</i> first — the repo defaults to <code>acceptEdits</code>, so without it the rename just happens ② prompt <code>Rename the kind discriminant to nodeType everywhere.</code> + in terminal <code>grep -rn "\.kind\b\|kind ===" src checks</code> — ~30 hits in 11 files: <code>checks/adapter-parity.ts</code> (15), <code>TypeIcon.tsx DetailPane.tsx TreeRow.tsx SidebarTree.tsx findNode.ts fileKind.ts entryOrder.ts fsaSource.ts webkitSource.ts appReducer.ts</code> (the type itself, <code>types.ts</code>, uses <code>kind:</code> and needs its own search) ③ small repo: the plan finds them all — contrast with a big-repo miss ④ <b>reject the plan</b><br><b>Reset:</b> none if rejected in plan mode; if anything was written — <code>git checkout -- src checks</code></div>
     </section>
 
 <section class="slide" data-level="3" data-demo="context-command">
@@ -2208,7 +2181,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="lead fragment" style="font-size:15px;margin-top:14px;text-align:center">Categories depend on your setup — system · memory · skills · agents · MCP · messages (+ autocompact buffer). <b>Window size is a model property</b> — every current model (Opus 5.5 · Sonnet 5.5 · Haiku 5.5 · Fable 5.1) runs <b>1M</b> by default; Sonnet 4.6 / Opus 4.6 stay at 200K without <code>[1m]</code> — <b>not</b> caching. Watch <b>messages</b> grow.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> <code>/context</code> shows exactly what is in the window.<br><b>Say:</b> categories depend on setup: system · memory · skills · custom agents · MCP tools · messages · autocompact buffer (left: no MCP row; middle: no buffer row) · default window: Sonnet 4.6 / Opus 4.6 200K (1M only via <code>[1m]</code>, plan-gated); Fable 5.x, Sonnet 5+, Haiku 5.5, Opus 4.7+ run 1M by default — on the Anthropic API <i>and</i> on Bedrock / Google Cloud / Foundry (<code>CLAUDE_CODE_DISABLE_1M_CONTEXT=1</code> forces 200K); native-1M models auto-compact at ~967K — a model property, not caching · messages is what grows as you work (7% → 33%)<br><b>Rule:</b> when messages nears most of the window, <code>/compact</code> — don't wait for the agent to forget. Run it when the agent "feels off".<br><b>Demo:</b> ① <code>/context</code> — system · MCP (3 servers) · agents (5) · memory (CLAUDE.md ×2 + <code>architecture.md</code>) · skills (33 folders = 4 manual + 29 BMAD; <code>generate-fixture</code> hidden — check the visible count live before class, commands may also be listed) · messages; say: two project CLAUDE.md because the folder sits inside the AI-Courses repo<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide" data-level="3" data-demo="where-context-lives">
@@ -2243,7 +2215,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="lead fragment" style="font-size:15px;margin-top:16px;text-align:center"><a href="RavTech-ContextMap.html" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan)">↗ Explore it live in the interactive <b>Context Map</b></a> — click any file to see when it loads and what it costs.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> Context lives in two homes: global <code>~/.claude/</code> and project <code>./.claude/</code>.<br><b>Say:</b> global = applies to every project (personal prefs) · project = this repo only, committed to git for the team · CLAUDE.md, rules, skills, agents, auto-memory, MCP<br><b>Rule:</b> matters in every project → global; specific to this team or stack → project.<br><b>Demo:</b> ① <code>find .claude -maxdepth 2 -not -path '*/skills/bmad-*'</code> and <code>ls .mcp.json CLAUDE.md src/lib/CLAUDE.md</code> — where each thing lives ② open the interactive Context Map — click a file to see when it loads and what it costs<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide dark" data-level="3" data-demo="when-context-loads">
@@ -2280,7 +2251,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="lead fragment" style="font-size:16px;margin-top:18px;text-align:center;color:#bcd0e8">Cheap context engineering = push as much as possible into the <b style="color:#ffb877">right-hand column.</b></p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> Context loads on two shelves: at session start (paid every turn) or on demand (free until triggered).<br><b>Say:</b> start: system prompt, CLAUDE.md, always-on rules, MEMORY.md, skill/agent names+descriptions, MCP tool names · after <code>/compact</code> CLAUDE.md, unscoped rules and memory reload from disk, but the skill list does not · on demand: <code>paths:</code> rules, skill body, MCP schemas, file reads, subagent summaries · fixed cost vs variable cost<br><b>Rule:</b> before adding to CLAUDE.md — needed every turn? If not, a <code>paths:</code> rule.<br><b>Demo:</b> ① <code>/context</code> — note Memory files ② <code>Read src/lib/format.ts</code> → <code>/context</code>: <code>src/lib/CLAUDE.md</code> appears — loaded on demand (the Memory hierarchy slide refers back to this)<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide" data-level="3" data-demo="claude-md">
@@ -2331,7 +2301,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> <code>CLAUDE.md</code> loads every session and after every compaction — your highest-leverage artifact.<br><b>Say:</b> README = "what" for humans; CLAUDE.md = "how" for the agent · order: Forbidden (each with its why) → Conventions → Stack → Commands → Open questions · top of file gets the most reliable attention (primacy) · docs: "target under 200 lines per CLAUDE.md file" · include: "Bash commands Claude can't guess", "Code style rules that differ from defaults", "Common gotchas"; exclude "Anything Claude can figure out by reading code" · <code>@path</code> imports "are expanded and loaded into context at launch" — they organise the file but don't cut its cost; for on-demand detail use path-scoped rules or skills, or name the file in backticks with when to read it (a technique, not a docs rule) · <code>/doctor prompt-audit</code> (v2.1.283+, alias <code>/checkup</code>) scans CLAUDE.md, rules, skills, commands, subagents and output styles for instructions written for older models, references to missing files or commands, and contradictions — "nothing in your files changes until you ask Claude to apply them"<br><b>Rule:</b> loaded every turn — concise wins.<br><b>Demo:</b> ① <code>cat CLAUDE.md</code> — 72 lines, Forbidden → Conventions → Stack → Commands → Open questions<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide no-anim" data-level="3" data-demo="memory-hierarchy">
@@ -2355,7 +2324,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Layers 1–3 stack at launch — they don't override each other. Layer 4 loads <b>lazily</b>. Auto-memory can drift: review it periodically.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> Claude walks up from cwd and stacks every CLAUDE.md — four layers.<br><b>Say:</b> ① managed policy — enforced (macOS <code>/Library/Application Support/ClaudeCode/</code>, Linux/WSL <code>/etc/claude-code/</code>, Windows <code>C:\Program Files\ClaudeCode\</code>) ② user <code>~/.claude/CLAUDE.md</code> ③ project <code>./CLAUDE.md</code> + parents, read last · ④ <code>sub/CLAUDE.md</code> loads lazily when Claude reads a file there · auto-memory: <code>~/.claude/projects/&lt;slug&gt;/memory/MEMORY.md</code>, first 200 lines / 25KB each session<br><b>Rule:</b> layers 1–3 stack, don't override; only managed policy is enforced. Auto-memory can drift — check it, try two weeks before dismissing.<br><b>Demo:</b> ① refer back to the "When context loads" run: Memory files showed user + two project CLAUDE.md (folder inside AI-Courses repo) = layers 2–3 stacking; <code>src/lib/CLAUDE.md</code> appeared only after reading <code>format.ts</code> = layer 4 — no re-run ② <code>/memory</code> — shows locations, toggles auto-memory ③ <code>cat .gitignore</code> — <code>CLAUDE.local.md</code> and <code>.claude/settings.local.json</code> listed by hand<br><b>Reset:</b> none — read only</div>
 </section>
 
 <section class="slide" data-level="3" data-demo="rules">
@@ -2395,7 +2363,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <div class="card fragment" style="border-left:4px solid var(--accent);margin-top:14px;padding:11px 14px"><p style="font-size:14px"><b>The biggest token-saving lever.</b> Same rule, same body — the <code>paths:</code> block alone keeps the theme rule out of context until you actually open a deck.</p></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A rule file in <code>.claude/rules/</code> loads two ways — the frontmatter decides.<br><b>Say:</b> <code>.claude/rules/</code> team, <code>~/.claude/rules/</code> global · same file, same body · no frontmatter = always-on · <code>paths:</code> (array of globs) = loads only when a matching file is read · after <code>/compact</code> a path-scoped rule drops until a matching file is read again<br><b>Rule:</b> the biggest token-saving lever — the rule stays out of context until you touch matching files.<br><b>Demo:</b> ① <code>cat .claude/rules/architecture.md</code> — no frontmatter; in <code>/context</code> from turn one ② <code>head -3 .claude/rules/sources.md</code> — <code>paths: ["src/lib/sources/**"]</code>; absent in <code>/context</code> ③ <code>Read src/lib/sources/pickFolder.ts and summarize the capability check.</code> → <code>/context</code> again: <code>sources.md</code> loaded<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide" data-level="3" data-demo="skills">
@@ -2427,7 +2394,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A skill is a folder with a <code>SKILL.md</code> — the trick is how it loads.<br><b>Say:</b> name + description always in context (tiny) · full body loads only when invoked · dozens installed, pay almost nothing<br><b>Rule:</b> the description decides whether the skill ever runs — vague never gets picked, specific does. Manual-only? <code>disable-model-invocation: true</code> drops the description too.<br><b>Demo:</b> ① <code>/context</code> — shows <code>add-detail-handler</code> and <code>architecture-audit</code> but <b>not</b> <code>generate-fixture</code> (<code>disable-model-invocation: true</code>); type <code>/generate-fixture</code> — still runs<br><b>Reset:</b> <code>/clear</code>; if <code>/generate-fixture</code> created a folder — delete it</div>
     </section>
 
 <section class="slide" data-level="3" data-demo="mcp">
@@ -2463,7 +2429,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> MCP servers add tools and load lazily, like the rest.<br><b>Say:</b> <code>.mcp.json</code> (project, committed) or <code>~/.claude.json</code> (user); manage with <code>/mcp</code> · tool names at start (cheap), full schemas deferred · stdio = local process (<code>command</code>+<code>args</code>); HTTP = remote (<code>type</code>+<code>url</code>) · <code>${VAR}</code> expands from env — commit the file, keep secrets out<br><b>Rule:</b> a chatty server adds thousands of tokens — <code>/context</code> shows the MCP tools cost; <code>/doctor</code> flags unused servers.<br><b>Demo:</b> ① <code>cat .mcp.json</code> — two stdio servers (<code>design-tokens</code>, <code>fs-raw</code>) + one HTTP (<code>context7</code>); <code>${TOKENS_CSS:-…}</code> expands from env ② <code>/mcp</code> — server list and status<br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide" data-level="3" data-demo="custom-agents">
@@ -2479,7 +2444,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A custom agent is a markdown file in <code>.claude/agents/</code> — a specialist with its own prompt, tools and fresh window.<br><b>Say:</b> names + descriptions cost a little context (Custom agents in <code>/context</code>) · good fits: code-reviewer, test-writer, security-auditor — repeatable, specialized jobs<br><b>Rule:</b> install the ones you use, not everything. Building and orchestrating → levels 7–8.<br><b>Demo:</b> ① <code>ls .claude/agents</code> — five agents ② <code>cat .claude/agents/layer-reviewer.md</code> — <code>tools: Read, Grep, Glob</code> makes it read-only; <code>model: sonnet</code>, <code>maxTurns: 20</code><br><b>Reset:</b> none — read only</div>
     </section>
 
 <section class="slide dark" data-level="3" data-demo="subagents">
@@ -2527,7 +2491,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:8px;font-size:14px;max-width:none">The tokens burned reading stay trapped in its window. Don't let it spawn one just to "double-check" itself — Opus verifies its own work; a fresh-context review <i>you</i> ask for (<code style="white-space:nowrap">/code-review</code>) is different.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> A subagent gets an isolated window, does the heavy reading, and returns only a short summary.<br><b>Say:</b> animation: main at 8,000 → subagent reads 50 files (~47K) → 5-line summary → main grows only 120 · the <code>layer-reviewer</code> agent from the last slide is what we dispatch<br><b>Rule:</b> Opus 5 delegates more readily than prior models (its guide: "do not use subagents to verify or double-check your own work"; Opus 5.5 starts from the same patterns) — the Opus 5 guide: it "delegates to subagents more readily than prior models … it multiplies cost and time when applied to small tasks", so "set deterministic caps on how many agents can be launched" — caps (set in the <code>env</code> block of <code>settings.json</code>): <code>CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH</code> (default 3; <code>1</code> = no nesting) and <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> (default 20; ultracode sessions are exempt); let Claude pick the helpers, you set the ceiling; don't spawn one just to "double-check". Teams → levels 7–8.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/layer-violation.patch</code> — plants a react import in <code>src/lib/format.ts</code> (used, so tsc/oxlint stay green) ② <code>Use the layer-reviewer agent to review src/lib.</code> (or <code>@agent-layer-reviewer review src/lib</code>) — own window, short summary flags <code>format.ts</code><br><b>Reset:</b> <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> to confirm clean</div>
 </section>
 
 <section class="slide dark" data-level="3" data-demo="compact">
@@ -2545,7 +2508,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Context Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> <code>/compact</code> summarizes old history without losing the thread; <code>/clear</code> wipes it.<br><b>Say:</b> replaces the whole history with a structured summary · re-reads project CLAUDE.md, unscoped rules and auto-memory from disk (mid-session edits get in) + up to 5 most recently changed files + invoked skill bodies · path-scoped rules and nested CLAUDE.md drop until matched again · auto near the limit + manual at milestones · steer it: <code>/compact focus on the API work</code><br><b>Rule:</b> compact at milestones — long sessions degrade well before the window looks full.<br><b>Demo:</b> ① after the layer-reviewer run: <code>/compact focus on the layer review</code> — tokens drop, CLAUDE.md re-injected ② <code>/clear</code> — all gone<br><b>Reset:</b> <code>/clear</code></div>
     </section>
 
 <!-- ═══ 24 · Knowledge Graph · Beyond grep ═══ -->
@@ -2584,7 +2546,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">grep answers "where does the string appear" — a graph answers "what depends on what". That is the context-ceiling miss, solved structurally.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Knowledge Graph</span></div>
-  <div class="notes-src"><b>Point:</b> codebase-memory-mcp indexes the repo into a knowledge graph Claude queries over MCP — structure instead of string matches.<br><b>Say:</b> grep = flat hits, no ranking, nothing saved · tree-sitter parse, no LLM inside · index persists in <code>~/.cache/codebase-memory-mcp/</code>, watcher keeps it fresh · README benchmark: 5 queries ≈3.4K tokens vs ≈412K file-by-file<br><b>Rule:</b> grep answers "where is the string", not "what depends on what".<br><b>Demo:</b> ① <code>grep -rn "findFileByPath" src</code> — raw hits ② <code>codebase-memory-mcp cli trace_path --project Users-netanele-repos-AI-Courses-projects-file-browser --function-name findFileByPath --direction inbound</code> → <code>callers_total: 1</code>, <code>App</code><br><b>Reset:</b> none — read-only</div>
 </section>
 
 <!-- ═══ 25 · Knowledge Graph · Install & use ═══ -->
@@ -2616,7 +2577,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">Honesty note: file-browser indexes to 887 nodes · 1,469 edges — today is mechanics; the payoff grows with size and coupling.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Knowledge Graph</span></div>
-  <div class="notes-src"><b>Point:</b> One binary; <code>install</code> wires it into Claude Code — then you just ask questions.<br><b>Say:</b> the curl script downloads the binary and runs <code>install</code> — MCP entry, 3 agents, reminder hooks (Grep/Glob hints, SessionStart/SubagentStart; hooks are Level 6) · verify with <code>/mcp</code> · <code>auto_index</code> + <code>auto_watch</code> keep it fresh · graph UI on port 9749<br><b>Rule:</b> don't install tools because they're cool — payoff grows with code size and coupling.<br><b>Demo:</b> ① <code>codebase-memory-mcp --version</code> ② <code>codebase-memory-mcp config list</code> — <code>auto_index</code>, <code>auto_watch</code>, <code>ui_port 9749</code> ③ in <code>claude</code>: <code>/mcp</code> → connected ④ prompt <code>Index this project</code> → 887 nodes, 1,469 edges ⑤ prompt <code>What calls findFileByPath?</code> → <code>App</code><br><b>Reset:</b> none — the index lives in <code>~/.cache</code>, nothing in the repo. Don't run <code>install --dry-run</code> or <code>list_projects</code> live — they print other indexed projects</div>
 </section>
 
 <!-- ═══ Knowledge Graph · The graph UI ═══ -->
@@ -2635,7 +2595,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px">Same index the agent queries — what Claude "sees" when it answers "what depends on what".</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Knowledge Graph</span></div>
-  <div class="notes-src"><b>Point:</b> The index has a built-in visual UI — the same graph the agent queries.<br><b>Say:</b> hubs = highly connected files, change carefully · filters by node type, folder, dead code · screenshot is file-browser: 887 nodes, 1,469 edges<br><b>Rule:</b> use the picture to find hotspots; ask the agent (or <code>trace_path</code>) for exact answers.<br><b>Demo:</b> ① <code>codebase-memory-mcp config get ui_enabled</code> → <code>true</code> (else run once with <code>--ui=true</code>) ② open <code>http://localhost:9749</code> → Projects → file-browser → View Graph ③ untick node types to leave Function + File; toggle "Show only dead code"<br><b>Reset:</b> none — read-only</div>
 </section>
 
 <!-- ═══ 26 · Knowledge Graph · The commands ═══ -->
@@ -2666,7 +2625,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment">In Claude Code you rarely type these — ask in plain language and it picks the tool. The CLI is for scripts, CI and checking what the agent saw.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Knowledge Graph</span></div>
-  <div class="notes-src"><b>Point:</b> 15 tools in five jobs — index, find, trace, understand, trust; every one also runs as <code>cli &lt;tool&gt;</code>.<br><b>Say:</b> <code>trace_path</code> = who calls / what it calls · <code>detect_changes</code> = git diff → impacted symbols (scoped to the whole git repo — file-browser sits inside AI-Courses, so it shows deck changes; not demoed) · dead code = <code>--max-degree 0 --exclude-entry-points true --label Function</code> (without the label: 600+ folders/files) · <code>query_graph</code> = Cypher for anything else · <code>check_index_coverage</code> = was that file actually indexed<br><b>Rule:</b> an empty graph result means "not found in the index", not "doesn't exist" — check coverage before claiming dead code.<br><b>Demo:</b> ① <code>P=Users-netanele-repos-AI-Courses-projects-file-browser</code> ② <code>codebase-memory-mcp cli search_graph --project $P --name-pattern '.*Detail.*' --label Function</code> → <code>DetailPane</code>, <code>imageDetail</code> ③ <code>codebase-memory-mcp cli get_architecture --project $P</code> → 887 nodes, 1469 edges ④ <code>codebase-memory-mcp cli query_graph --project $P --query 'MATCH (f)-[:CALLS]-&gt;(g) WHERE g.name="findFileByPath" RETURN f.name, f.file_path LIMIT 5'</code> → <code>App src/App.tsx</code><br><b>Reset:</b> none — read-only</div>
 </section>
 
 <!-- ═══ Wrap-up · Levels 1–3 homework — the full brief is the #hwOverlay (the button below) ═══ -->
@@ -2707,7 +2665,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l13')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The project brief and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Levels 1–3</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Twelve exercises, one per Levels 1–3 idea — and every development prompt ships a real feature in a real project.<br><b>Say:</b> recommended project = they <b>build their own file-browser</b> (browser-only: folder → Finder-style tree, detail pane, image EXIF + preview; read-only, no server) with Claude Code first — their own way, not one of the 12 — plus a check command (typecheck + lint + a few tests); nothing to download · or their own project, if it has a check command · project rules (framework-free <code>src/lib</code>, no network / storage / writes, styles only via CSS variables, checks green) feed exercises 6 and 8 · exercises 2–4 and 10 each add one feature from the list (keyboard navigation, line count, PDF pages…) · 10 and 12 land in the committed <code>.mcp.json</code>, so teammates get them too · no card hands over a prompt or a command — they design them; the setup card is the only copy-paste<br><b>Rule:</b> a development prompt isn't done until the feature works, the checks are green, and it's committed.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk the overlay: Read this first → the project spec, rules + feature list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps ② press <b>D</b> — the homework chapter of the live demo<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL13Homework</code>)</div>
 </section>
 
     <!-- ══════════════════ LEVEL 4 ══════════════════ -->
@@ -2727,7 +2684,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
       <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Level 4 of 8: Compounding Engineering — now we produce the quality input that context amplifies.<br><b>Say:</b> context is an amplifier, not a filter — precise spec in → precise code out; vague in → vague out · main topic: <b>BMAD method</b>, install to delivery, 4 phases · running example <b>file-browser</b> (<code>_bmad-output/</code> written by a real BMAD 6.12.0 run; installed now: 6.12.4)<br><b>Demo:</b> press <b>D</b> — <code>ls</code>, the trusted <code>claude</code> banner, then <code>CLAUDE.md</code> §1 (<code>_bmad-output/**</code> is written by the BMAD workflows), §2 (AD-1 … AD-23), §5 (PDF page count deferred) · setup: <code>cd projects/file-browser &amp;&amp; claude</code> in one window, a terminal for <code>ls</code>/<code>cat</code> in another; bring your <code>CLAUDE.md</code> files · a never-trusted folder first shows the trust dialog (live: pre-approves 7 tool permissions — 6 from <code>settings.json</code>, 1 from <code>settings.local.json</code>), then "Allow external CLAUDE.md file imports?" (the 7 course <code>.claude/rules/*.md</code>) → Yes · only if running slides 31–45 live (D needs nothing): <code>git -C ../.. status --short</code> must print nothing — both build skills stop on a dirty tree or a branch that doesn't fit the work, and <code>bmad-build</code> commits whatever is dirty — then <code>git switch -c feat/pdf-viewer</code><br><b>Reset:</b> none — the branch stays until slide 46's cleanup.</div>
 </section>
 
 <!-- ═══ 2 · Spec-Driven Dev — Vibe coding (051) ═══ -->
@@ -2763,7 +2719,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">Fine for a prototype. Each failure is a gap a <b>spec</b> should have closed before code.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Spec-Driven Dev</span></div>
-  <div class="notes-src"><b>Point:</b> Vibe coding (gut-feel prompts, no explicit requirements) lets the agent fill every gap with its defaults, not yours.<br><b>Say:</b> "build billing that handles edge cases well" → which edge cases? currency? integrations? regulation? · five failures at scale: drift, hallucination, regenerate-from-scratch, onboarding cost, lost context<br><b>Rule:</b> each failure is a gap a spec should close — next slide: the spec is the artifact.<br><b>Demo:</b> press <b>D</b> — the vibe prompt run for real: 2 min, 7 files, every gap filled with its own defaults (a new <code>'pdf'</code> kind, AD-8's comment rewritten, the spine never opened), then reset + the cure · live (≈ 2 min): ① <code>add a pdf viewer so the app can show pdf files</code> ② <code>git status --short .</code> — every file it decided on its own, nothing written down ③ the cure: <code>ls _bmad-output/planning-artifacts</code> — live prints architecture, briefs, epics.md, prds, ux-designs<br><b>Reset:</b> after ① only: <code>git checkout -- . &amp;&amp; git clean -fd src</code> from <code>projects/file-browser</code> (this folder only), then <code>git status --short .</code> → empty</div>
 </section>
 
 <!-- ═══ 3 · Spec-Driven Dev — the spec is the artifact + EARS (052+053) ═══ -->
@@ -2790,7 +2745,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">AI interprets language probabilistically → ambiguity = variance in output. The spec is the source of truth; code is the build output.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Spec-Driven Dev</span></div>
-  <div class="notes-src"><b>Point:</b> The spec is the source of truth; code is a cheap build output.<br><b>Say:</b> ambiguity = output variance · bottom strip: "show file info" has ∞ readings; each EARS clause (trigger → scope → effect) locks one decision until 1 testable reading is left · BMAD's PRD writes testable consequences; EARS tightens them — rewrite one live (table = file-browser FR-3, FR-4)<br><b>Rule:</b> On a bug, first ask "did the spec say this?" — then fix code.<br><b>Demo:</b> press <b>D</b> — the same two commands on the PRD · ① <code>grep -n "ASSUMPTION" _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — live prints 5 hits: :13 explains the tag; :30 · :55 · :68 · :85 are the agent's four guesses, indexed in §9 (:141); :85 chose image EXIF over PDF page count ② <code>sed -n 74,98p _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — live prints FR-3/FR-4 consequences in plain English; the last line defers PDF page count (§6.2)<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ 4 · Intent-Driven Dev — NEW topic ═══ -->
@@ -2819,7 +2773,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">In BMAD, <code>bmad-spec</code> distills any intent input into <code>SPEC.md</code> (Why · Capabilities · Constraints · Non-goals · Success signal); <code>bmad-build</code> freezes the intent per story.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Intent-Driven Dev</span></div>
-  <div class="notes-src"><b>Point:</b> Human signs the intent; the agent derives the rest of the spec.<br><b>Say:</b> intent sits in <code>&lt;frozen-after-approval&gt;</code> · <code>intent_gap</code> → back to human; <code>bad_spec</code> → fix non-frozen parts<br><b>Rule:</b> Freeze intent before any code — per-story freeze in <code>bmad-build</code>; <code>bmad-spec</code> derives the spec but writes no frozen block.<br><b>Demo:</b> press <b>D</b> — <code>spec-image-preview.md</code>'s frozen block, then a real <code>/bmad-spec</code> for the PDF viewer: 3 owner questions → <code>_bmad-output/specs/spec-pdf-viewer/SPEC.md</code> (3 CAPs, 11 constraints, 5 non-goals, no frozen block), then reset · ① <code>sed -n 1,36p _bmad-output/implementation-artifacts/spec-image-preview.md</code> — live prints <code>status: 'done'</code>, <code>route: 'dispatch'</code>, <code>baseline_commit</code>, then the frozen block; read Always/Never aloud ② <code>grep -n "spec-image-preview\|Never" src/components/ImagePreviewPane.tsx</code> — live prints :8, the code citing the Never clause · live (≈ 3.5 min): ③ <code>/clear</code>, <code>/bmad-spec PDF viewer for the file browser: when I select a .pdf, show it in the browser's native PDF viewer on a blob: URL, mirroring the image preview pane — no new dependencies.</code> ④ <code>1 own icon, labelled "PDF file", reusing the plain-file icon colour · 2 fine, those are the browser's buttons · 3 accept — don't lock it down.</code> (if it asks other questions, answer as the intent's owner)<br><b>Reset:</b> after ③ only: <code>rm -rf _bmad-output/specs &amp;&amp; git status --short .</code> → empty</div>
 </section>
 
 <!-- ═══ 4b · Intent-Driven Dev · The brief — task, guardrails, exit criteria (new 2026-10-19) ═══ -->
@@ -2849,7 +2802,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:14px">Claude Code best practices, tip #1: <i>"Give Claude a check it can run … It's the difference between a session you watch and one you walk away from."</i> At Level 7, <code>/goal</code> keeps it going until the check passes.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Intent-Driven Dev</span></div>
-  <div class="notes-src"><b>Point:</b> A brief = task + guardrails + exit criteria; turn the exit criteria into a check Claude runs, then review the evidence, not a plan.<br><b>Say:</b> Boris Cherny, YC Startup School (2026-07-27): "describe the task, … the guardrails, … the exit criteria, and then just go let the model cook" · his Jan 2026 tips (X, 2026-01-02): a way to verify its work "will 2-3x the quality of the final result" · on HN (2026-09-25) he said plan mode "was useful, and is no longer useful" for him because the model now plans interactively — but "plan mode isn't going away" (slide 5 still holds when you want to approve a plan) · for complex diffs to core code he sometimes asks for "diagrams or even interactive demos" of the change — "I don't do this very often" · don't add "double-check your work" (Opus 5 guide: it verifies on its own; that line adds cost) — give it a check to run instead · the check doesn't have to be code (a style doc to compare against works), but the more deterministic, the more it catches<br><b>Rule:</b> Every "done when" should be something Claude can run and get pass/fail.<br><b>Demo:</b> ① <code>npm run check</code> — live prints typecheck, oxlint, then the parity suite ending <code>PASS 26 checks</code>: that is the check a brief points at ② <code>sed -n 1,10p checks/adapter-parity.ts</code> — the contract: exit 0 = every check passed, 1 = a failure is printed · optional live (builds the PDF viewer the Level 4 demo builds with BMAD — compare the two): ③ <code>/clear</code>, paste the three-line brief from the slide; when it finishes, ask <code>Summarize in five lines what you changed and what you assumed.</code><br><b>Reset:</b> after ③ only: <code>git checkout -- src &amp;&amp; git clean -fd src &amp;&amp; git status --short .</code> → empty</div>
 </section>
 
 <!-- ═══ 5 · BMAD — a team of specialist agents (060+061) ═══ -->
@@ -2874,7 +2826,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:14px">Specialists, not one generalist — and every hand-off is a file in your repo.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · BMAD</span></div>
-  <div class="notes-src"><b>Point:</b> BMAD installs a team of persona agents; each hands off a document to the next.<br><b>Say:</b> brief → PRD → architecture → stories → code · separate context per role · Murat (TEA) dashed = separate module · we teach v6.12 (Plan → Build framing)<br><b>Rule:</b> Specialists, not one generalist — every handoff is a file in the repo.<br><b>Demo:</b> press <b>D</b> — <code>config.toml</code> personas, <code>head -15 manifest.yaml</code> (chapter shows <code>version: 6.12.0</code>), then a fresh-session hand-off table · ① <code>grep -n "^name\|output_folder" _bmad/config.toml</code> — live prints <code>output_folder</code> :18, Mary :29, John :37, Sally :45, Winston :53, Amelia :61 — five personas; no Murat (TEA not installed) ② <code>head -15 _bmad/_config/manifest.yaml</code> — live prints <code>version: 6.12.4</code>, <code>lastUpdated: 2026-10-18…</code>, core + bmm (<code>head -12</code> stops before bmm) ③ live (≈ 25 s): <code>/clear</code>, <code>Who are the BMAD agents installed in this repo and what does each one hand off?</code> — approve its <code>for</code>-loop prompts with "1. Yes"<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ 6 · BMAD — installation (062+063) ═══ -->
@@ -2911,7 +2862,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">One install, <b>29 always-on skill descriptions</b> — the context cost you will meet again in Level 5.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · BMAD</span></div>
-  <div class="notes-src"><b>Point:</b> One command, <code>npx bmad-method install</code>, creates <code>_bmad/</code> + 29 skills.<br><b>Say:</b> CI: <code>--yes --modules bmm,bmb,cis --tools claude-code</code> · <code>--modules</code> = full list, not a delta · needs Node.js 20.12+ and <code>uv</code> · <code>_bmad/</code>, not v4's <code>.bmad-core/</code><br><b>Rule:</b> Run interactive first to see the decisions; only then use <code>--yes</code>.<br><b>Demo:</b> press <b>D</b> — <code>manifest.yaml</code>, <code>ls _bmad</code>, the <code>config.user.toml</code> header, skill counts · ① <code>head -15 _bmad/_config/manifest.yaml</code> — live prints <code>version: 6.12.4</code> (chapter and slide: 6.12.0), <code>installShims: false</code>, core + bmm ② <code>ls _bmad</code> — live prints _config, bmm, config.toml, config.user.toml, core, custom, render, scripts; <code>head -9 _bmad/config.user.toml</code> — live prints "Installer-managed. Regenerated on every install": only <code>_bmad/custom/</code> is never touched (the slide's "never overwritten" holds for <code>custom/</code> only) ③ <code>ls -d .claude/skills/bmad-* | wc -l</code> → 29; <code>ls .claude/skills | wc -l</code> → 33. Say: 29 descriptions load every turn — we measure with <code>/context</code> in Level 5.<br><b>Reset:</b> none — read-only. Don't run the installer inside file-browser.</div>
 </section>
 
 <!-- ═══ 7 · BMAD — the end-to-end pipeline (065+066, PORT anim-rail) ═══ -->
@@ -2941,7 +2891,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">Every path uses the <b>same implementation unit</b> — planning adds context; it never picks a different build workflow.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · BMAD</span></div>
-  <div class="notes-src"><b>Point:</b> Each stage's artifact is the next agent's context.<br><b>Say:</b> Install → Analysis → Planning → Solutioning → Implementation → Ship · brownfield starts with <code>bmad-project-context</code> · 3 sizes (direct build / epic / project), one implementation unit<br><b>Rule:</b> "Every path uses the same implementation unit" — planning adds context, not a different workflow.<br><b>Demo:</b> press <b>D</b> — the same two commands, plus <code>epics.md</code> · ① <code>find _bmad-output -name '*.md' | sort</code> — live prints 19 files (5 hidden <code>.memlog.md</code>): brief → prd → DESIGN + EXPERIENCE → ARCHITECTURE-SPINE (+3 reviews) → epics → epic-1-context → spec-1-1…1-3 → spec-image-preview ② <code>grep -n "done\|skipped" _bmad-output/implementation-artifacts/sprint-status.yaml</code> — live prints both epics done, story 1.7 <code>skipped</code> ("cut by user 2026-09-06")<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ 8 · BMAD — the flow, four phases (NEW: full map) ═══ -->
@@ -2959,7 +2908,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px;font-size:14px">★ required = PRD · architecture · epics &amp; stories · sprint-planning · build. v6.12's docs regroup the same steps as Plan → Build.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · BMAD</span></div>
-  <div class="notes-src"><b>Point:</b> Four phases: Analysis → Planning → Solutioning → Implementation.<br><b>Say:</b> Analysis optional (Mary) · Planning: PRD (John), UX (Sally) · Solutioning: architecture (Winston), then epics &amp; stories · Implementation: sprint-planning → build → retro<br><b>Rule:</b> Required (★) = PRD, architecture, epics &amp; stories, sprint-planning, build — rest depends on size.<br><b>Demo:</b> press <b>D</b> — the CSV one-liner, then <code>/bmad-help</code> in a fresh session: it reads <code>_bmad-output/</code> + <code>sprint-status.yaml</code>, recommends <code>[BD]</code>, second candidate PDF page count (PRD §6.2) · ① <code>python3 -c "import csv;[print(r['skill'],r['menu-code'],r['phase'],r['required']) for r in csv.DictReader(open('_bmad/_config/bmad-help.csv'))]"</code> — live prints 27 rows: phase = 2-planning / plan / ship / anytime (plus 2 empty <code>_meta</code> rows; sprint-planning and brainstorming each appear twice); required = the five ★ ② live (≈ 20 s): <code>/clear</code>, <code>/bmad-help</code> — approve its two shell prompts ③ press <b>W</b> — full map; Esc closes<br><b>Reset:</b> none.</div>
 </section>
 
 <!-- ═══ 9 · Analysis — Phase 1 (067+068+069) ═══ -->
@@ -2976,7 +2924,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px;font-size:14px">Skip it on a fuzzy problem and the agent frames it with its own defaults — vibe coding again.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Analysis</span></div>
-  <div class="notes-src"><b>Point:</b> Phase 1 frames the problem before any solution.<br><b>Say:</b> Mary 📊 · outputs: problem, constraints, success criteria · BP brainstorm, RS deep-recon, CB brief → <code>brief.md</code>, WB PR-FAQ · existing project: PC <code>bmad-project-context</code><br><b>Rule:</b> Optional — clear bug goes straight to <code>bmad-build</code>; skip wrongly and you get vibe-coding failures.<br><b>Demo:</b> press <b>D</b> — Mary updates the brief to v2: 3 turns (a background research subagent, Fast path, <code>[ASSUMPTION]</code> tags), status final → commit <code>c0d67a9</code> · live (≈ 6 min; needs slide 30's branch; 39–43 are one chain; answers fit the captured questions — if it asks differently, answer to the same effect): ① <code>/clear</code>, <code>/bmad-agent-analyst Hi Mary — update our product brief: the v2 goal is to view PDFs in the app the way we already view images.</code> ② <code>Still a course demo. Both: the whole PDF in the preview pane via the browser's built-in viewer (no new deps), plus page count in the details; desktop Chrome is enough. Fast path.</code> ③ <code>Mark it final. I'll update the PRD with John next.</code> ④ <code>git add -A . &amp;&amp; git commit -m "docs(brief): v2 goal — view PDFs in the app like images"</code> — <code>-A .</code> stages this folder only (the chapter's bare <code>-A</code> ran in a standalone copy) · no run: <code>head -40 _bmad-output/planning-artifacts/briefs/brief-file-browser-2026-08-20/brief.md</code> — live prints the v1 brief (<code>status: draft</code>)<br><b>Reset:</b> none — the commit feeds slide 40.</div>
 </section>
 
 <!-- ═══ 10 · Planning — Phase 2 (071+072+073) ═══ -->
@@ -2993,7 +2940,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px;font-size:14px">The PRD is the one artifact that feeds the architecture directly — no Solutioning without it.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Planning</span></div>
-  <div class="notes-src"><b>Point:</b> Phase 2 defines what to build and for whom.<br><b>Say:</b> <code>/bmad-agent-pm</code> → menu code <code>PRD</code> (no <code>*</code> — that's v4) · Create / Update / Validate · John interviews you instead of guessing · Sally for UI: <code>CU</code> → <code>DESIGN.md</code> + <code>EXPERIENCE.md</code><br><b>Rule:</b> A good PRD is readable by non-engineers; implementation details = spilled into Phase 3.<br><b>Demo:</b> press <b>D</b> — John's PRD Update (FR-5 image-preview backfill, FR-6 PDF preview, FR-7 page count) → <code>b4080bf</code>; Sally's UX Update (<code>preview-pane</code>, a PDF › Pages row) → <code>796bb4b</code> · live (≈ 18 min: John 7.5, Sally 10): ① <code>/clear</code>, <code>/bmad-agent-pm Hi John — PRD, Update mode: bring in the v2 PDF goal from the final brief.</code> → <code>Go.</code> → <code>(a) — if the reader fails, drop FR-7 and ship the preview alone.</code> ② <code>git add -A . &amp;&amp; git commit -m "docs(prd): FR-5 image preview backfill, FR-6 PDF preview, FR-7 PDF page count"</code> ③ <code>/clear</code>, <code>/bmad-agent-ux-designer Hi Sally — CU, Update mode: the preview pane now shows PDFs too (PRD FR-6, FR-7). Update DESIGN.md and EXPERIENCE.md.</code> → <code>Fast path. Rename it preview-pane, keep Chrome's standard toolbar, no mockup.</code> → <code>Skip — finalize.</code> ④ <code>git add -A . &amp;&amp; git commit -m "docs(ux): one preview pane for images and PDFs, PDF &gt; Pages row"</code> · check: <code>grep -n "^#### FR-" _bmad-output/planning-artifacts/prds/prd-file-browser-2026-08-20/prd.md</code> — chapter shows FR-7 :102 · FR-5 :119 · FR-6 :131; live prints FR-1…FR-4 until ① runs<br><b>Reset:</b> none — the commits feed slide 41.</div>
 </section>
 
 <!-- ═══ 11 · Solutioning — Phase 3 (076+077+078) ═══ -->
@@ -3010,7 +2956,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px;font-size:14px">The spine is the contract every story inherits — stories cite it instead of re-deriving the design.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Solutioning</span></div>
-  <div class="notes-src"><b>Point:</b> Phase 3 decides how to build: architecture first, then epics &amp; stories.<br><b>Say:</b> Winston: <b>CA</b> <code>bmad-architecture</code> → <code>ARCHITECTURE-SPINE.md</code> (AD-1…AD-23) · John: <b>CE</b> → <code>epics.md</code> · CA before CE, or stories are cut by gut · <code>IR</code> opens the readiness gate in <code>sprint-planning</code><br><b>Rule:</b> The spine is the contract every story inherits — cite it, don't re-derive.<br><b>Demo:</b> press <b>D</b> — Winston's spine update (AD-21 found stale; AD-24…AD-27 + AD-12 now allows <code>blob:</code>; 5 background review lenses) → <code>2aedf9e</code>; John's Epic 3 (3.1 viewer pane, 3.2 page count; viewer-first = declared deviation from AD-27) → <code>cdf5c62</code> · live (≈ 32 min: Winston 24, John 8.5): ① <code>/clear</code>, <code>/bmad-agent-architect Hi Winston — CA, Update mode: the spine needs to cover v2 PDF preview and page count (PRD FR-6, FR-7).</code> → <code>Fast, spine only. A–D as you lean; E yes, add the check and bump Node; mark AD-10/AD-19 as cut.</code> → <code>git add -A . &amp;&amp; git commit -m "docs(architecture): AD-24..AD-27 — one preview pipeline, unsandboxed PDF iframe, page-count reader + check"</code> ② <code>/clear</code>, <code>/bmad-agent-pm John — CE: add the v2 PDF work to epics.md as a new epic.</code> → <code>Yes to 1 and 2, nothing else. C</code> → <code>Keep them, marked dropped. One change: just two stories — 3.1 the PDF viewer pane (with the shared preview plumbing), 3.2 the page count (reader, check, Pages row). C</code> → <code>C</code> → <code>C — I'll commit it myself.</code> (on 6.12.4, [C] appears only once every validation passes) ③ <code>git add -A . &amp;&amp; git commit -m "docs(epics): Epic 3 — PDF preview and page count (v2)"</code> · check: <code>grep -n "^### AD-2[1-7]" _bmad-output/planning-artifacts/architecture/architecture-file-browser-2026-09-02/ARCHITECTURE-SPINE.md</code> — chapter shows AD-21…AD-27; live prints AD-21…AD-23 until ① runs<br><b>Reset:</b> none — the commits feed slide 42.</div>
 </section>
 
 <!-- ═══ 12 · Implementation — Phase 4 (080+081+082) ═══ -->
@@ -3027,7 +2972,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:10px;font-size:14px">Every later workflow reads and updates the heartbeat — <code>code-review</code> and <code>walkthrough</code> sit alongside <code>build</code>, optional.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Implementation</span></div>
-  <div class="notes-src"><b>Point:</b> Phase 4: sprint planning, then build each story; <code>sprint-status.yaml</code> is the heartbeat.<br><b>Say:</b> Amelia 💻: <b>SP</b> → <b>BD</b> <code>build</code> → <b>ER</b> retro · <code>correct-course</code> (<b>CC</b>) moved to John · backlog → ready-for-dev → in-progress → review → done<br><b>Rule:</b> A real file in the repo — diff, PR, always know where the agent is.<br><b>Demo:</b> press <b>D</b> — Amelia: readiness gate → CONCERNS (nothing blocking); the script's dry run would reopen cut story 1.7, so she asks; on "A." she hand-adds the four Epic 3 lines (all <code>backlog</code>, 1.7 stays <code>skipped</code>) → <code>ee1425a</code> · live (≈ 3 min): ① <code>/clear</code>, <code>/bmad-agent-dev Amelia — SP: run sprint planning so Epic 3 is tracked.</code> ② <code>A.</code> — or whichever option keeps 1.7 <code>skipped</code> ③ <code>git add -A . &amp;&amp; git commit -m "chore(sprint): track Epic 3 in sprint-status.yaml"</code> · no run: <code>sed -n 37,52p _bmad-output/implementation-artifacts/sprint-status.yaml</code> — live prints epic-1 done, story 1-7 <code>skipped</code> ("cut by user 2026-09-06"), epic-2 done, no epic-3 yet<br><b>Reset:</b> none — the commit feeds slide 43 · <code>_bmad-output/**</code> is written by the BMAD workflows — change it through one, never by hand (<code>CLAUDE.md:21-23</code>).</div>
 </section>
 
 <!-- ═══ 13 · Implementation — bmad-build per-story loop (083+084, PORT litstep) ═══ -->
@@ -3064,7 +3008,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Implementation</span></div>
-  <div class="notes-src"><b>Point:</b> <code>bmad-build</code> runs five steps per story: CL → PL → IM → RV → PR.<br><b>Say:</b> plan ends in a routing gate: clean → <code>route: oneshot</code>, else <code>route: dispatch</code> + checkpoint · review = 3 parallel layers (Blind Hunter, Edge Case Hunter, Verification Gap) · <code>&lt;frozen-after-approval&gt;</code> is human-owned; target 900–1300 tokens<br><b>Rule:</b> Lit step = where you are; ↺ per story, <b>ER</b> retro after the epic.<br><b>Demo:</b> press <b>D</b> — <code>/bmad-build story 3.1</code>: CL (<code>epic-3-context.md</code>) → PL (<code>route: 'dispatch'</code>, ~2,200-token spec, CHECKPOINT 1) → IM (subagent <code>impl-3-1</code>) → RV (3 parallel layers) → PR commit <code>3a16384</code>, PASS 29, the PDF in the pane; a caption corrects its claim that headless Chromium has no PDF viewer · read-only, before any live build: ① <code>ls _bmad/render/bmad-build/file-browser-*/*/</code> — live prints five step-*, step-oneshot, spec-template, sync-sprint-status (+ workflow, compile-epic-context, manifest.json, references, review-prompts) ② <code>sed -n 1,12p _bmad/render/bmad-build/file-browser-*/*/spec-template.md</code> — live prints <code>status</code>, <code>route</code>, "Target: 900–1300 tokens" · live (≈ 14 min; a live build adds a second render folder, so ①② first): ③ <code>/clear</code>, <code>/bmad-build story 3.1</code> → at CHECKPOINT 1: <code>Keep the full spec. Approve and continue.</code> — if it asks to edit <code>.claude/</code> files, decline (the chapter's run deferred them to <code>deferred-work.md</code>); it commits itself ④ <code>npm run check 2&gt;&amp;1 | tail -8</code> — chapter shows PASS 29 checks<br><b>Reset:</b> none — the commit feeds slide 45's compounding loop.</div>
 </section>
 
 <!-- ═══ 14 · Implementation — orchestrator pattern: build every epic, retro between them ═══ -->
@@ -3094,7 +3037,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <p class="take fragment" style="margin-top:12px">This is compounding engineering on autopilot. BMAD doesn't pass retro lessons to the next epic on its own — the orchestrator's step 3 does.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Implementation</span></div>
-  <div class="notes-src"><b>Point:</b> An Opus orchestrator runs <code>/bmad-build</code> per story and <code>/bmad-retrospective</code> per epic, then turns the retro's action items into rules before the next epic — that hand-off is the compounding.<br><b>Say:</b> the orchestrator only coordinates — no code · fresh session per story keeps each build's context clean — e.g. <code>claude -p "/bmad-build story 3.1" --output-format json</code>, and answer a plan checkpoint with <code>claude -p --resume &lt;session_id&gt; "Approve"</code> (skills work in <code>-p</code>; code.claude.com/docs/en/headless) · <code>bmad-build</code> has no headless flag: when the plan needs approval, the orchestrator approves if it matches the acceptance criteria, else asks you · <code>-H &lt;epic&gt;</code> is the retro's "stable orchestrator-facing interface" (<code>.claude/skills/bmad-retrospective/SKILL.md:22</code>); headless it skips the team discussion and records its assumptions (<code>:20</code>) · the retro <b>proposes</b> action items and appends them to <code>sprint-status.yaml</code> — it never applies fixes (<code>:89</code>); unfinished stories force a <b>rejected</b> verdict · <code>bmad-build</code> does not read retro output, but every session auto-loads <code>.claude/rules/</code> — so rules are the bridge · you review the orchestrator's rule commits<br><b>Rule:</b> Automate the loop, keep the lessons — no retro-to-rules step, no compounding.<br><b>Demo:</b> read-only: ① <code>sed -n 20,22p .claude/skills/bmad-retrospective/SKILL.md</code> — live prints the <code>-H</code> headless contract and "stable orchestrator-facing interface" ② <code>sed -n 19,30p _bmad-output/implementation-artifacts/sprint-status.yaml</code> — live prints the "Action Item Status" header: the retro appends its action items there ③ <code>sed -n 65,84p .claude/rules/architecture.md</code> — live prints §5, a lesson already codified as a rule<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ 15 · Compounding — what it is, why, rules + BMAD retrospective ═══ -->
@@ -3127,7 +3069,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Compounding</span></div>
-  <div class="notes-src"><b>Point:</b> Compounding engineering = every fix also saves the lesson where the agent auto-loads it, so each session starts smarter.<br><b>Say:</b> benefits: mistakes happen once · knowledge in the repo, not a head · less re-fixing (opposite = "Sisyphean engineering") · file-browser: Story 1.3 review found the two adapters ordering <code>README</code>/<code>readme</code> differently → fix + rule §5 in <code>.claude/rules/architecture.md</code> with Bad/Good + Reason line; parity check in <code>npm test</code> · good rule = specific, has an example, prevents a mistake you actually saw · BMAD: <code>bmad-retrospective</code> runs per epic (not per sprint), reads <code>sprint-status.yaml</code>; <code>-H &lt;epic&gt;</code> = headless for orchestrators: gather → analyze (aggregate views + <code>bmad-review</code> on the epic diff) → decide (action items + accepted / accepted-with-open-items / rejected) → finalize (action items appended to sprint status; next retro checks follow-through). Fixes are proposed, not auto-applied — <code>bmad-build</code> never reads retro output, so the lesson only compounds once it becomes a rule: by hand, or by the slide 44 orchestrator after each epic (you review its rule commit).<br><b>Rule:</b> Codify the specific miss + why, in a file that auto-loads. Same for skills: run the job with no skill first, write down only the corrections you had to make — the skill is that list, not a manual (Thariq Shihipar, claude.com blog, 2026-06-03: "Most of our best skills began as a few lines and a single gotcha, then got better because people kept adding to them as Claude hit new edge cases"; skill best practices: "Run Claude on representative tasks without a Skill. Document specific failures"). Level 5 covers authoring and evals.<br><b>Demo:</b> press <b>D</b> — one real TUI loop on a clean checkout: red patch → <code>/plan</code> → option 3 + shift+tab → <code>core-dev</code> in the background → Stop hook blocks while red → <code>! npm test</code> → <code>layer-reviewer</code> → <code>/codify</code> → compare · live (≈ 6 min): ① <code>patch -p1 &lt; demo/red-parity.patch &amp;&amp; npm test</code> — live prints <code>FAIL 7 of 26 checks failed</code> at HEAD (7 of 29 in the 38–42 capture's end state) ② <code>/clear</code>, <code>/plan</code>, <code>fix the folder-first sort so both adapters agree</code> → at "Ready to code?" pick 3, type <code>Use the core-dev agent to fix entryOrder.ts per the plan.</code>, press shift+tab — approves with that feedback and switches to auto mode ("Yes" starts coding at once); the agent shows as "Backgrounded agent", then "Agent … finished · 13s" (no Done(N)) ③ <code>! npm test</code> — chapter shows PASS 26; <code>Use the layer-reviewer agent to review src/lib.</code> — chapter: it flags <code>FolderSource.ts:1</code> (no <code>.ts</code>) ④ <code>/codify "folders must sort before files in both adapters; a comparator lives only in entryOrder.ts"</code> — chapter: it lands in <code>.claude/rules/sources.md</code> §1, not <code>architecture.md</code>, and its Reason says "4 FAILs" (the screen showed 7); compare <code>sed -n 65,84p .claude/rules/architecture.md</code> — live prints §5, Bad/Good, "Reason: codified 2026-09-09 from commit b986a40" · BMAD side: <code>sed -n 65,95p .claude/skills/bmad-retrospective/SKILL.md</code> — live prints Gather → Analyze → Team Discussion (opt-in) → Decide → Finalize<br><b>Reset:</b> after a live loop: <code>git checkout -- src/lib/sources/entryOrder.ts .claude/rules/sources.md &amp;&amp; rm -f src/lib/sources/entryOrder.ts.orig</code> (a <code>.orig</code> appears if the patch applied with an offset, e.g. after a live 38–42), then <code>git status --short .</code> → empty; if <code>/codify</code> picked another rule file, <code>git checkout --</code> it too</div>
 </section>
 
 <!-- ═══ 16 · Wrap-up (098) ═══ -->
@@ -3167,7 +3108,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
     <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l4')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The epic choices and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 4</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Level 4 recap, then eleven exercises that ship one real epic through BMAD in their own file-browser.<br><b>Say:</b> recap — vibe coding for prototypes, an EARS spec for scale · the human owns the intent, the agent derives the rest · the brief = task + guardrails + exit criteria · BMAD = a team of agents, 4 phases, match the path to the work · every fix also becomes a rule · homework: same repo as Levels 1–3 — brownfield, so project context first · they pick one epic-sized v2 goal (2–3 stories; PDF viewer = the demo's, so they've seen one answer) · 1–2 are warm-ups without BMAD (EARS, a brief); 3–11 walk install → context → brief → PRD → spine → epics → sprint planning → <code>/bmad-build</code> → orchestrator + retro → rules · no card hands over a prompt — they talk to the agents themselves; setup is the only copy-paste<br><b>Rule:</b> the homework isn't done until the epic is <code>done</code> in <code>sprint-status.yaml</code>, the checks are green, and the retro's lessons are committed rules.<br><b>Demo:</b> press <b>D</b> — the pipeline copy's recap at Story 3.1's commit: 8 commits, 36 files (+2103 −399), 3.1 <code>review</code>, 3.2 still <code>backlog</code> (next <code>/bmad-build</code>), PASS 29, the PDF in the preview pane · only after a live 39–43: <code>git log --oneline main..</code> · <code>git diff --stat main.. | tail -1</code> · <code>npm run check 2&gt;&amp;1 | grep -E "^PASS|^FAIL"</code> — output depends on your run · ③ click <b>Open the homework</b> — walk it: Read this first → the epic list → setup → one exercise card (Goal · Your challenge · Done when · Hint); click its "Slide N" link — it closes and jumps<br><b>Reset:</b> D needs none · after any live run: ① <code>git -C ../.. status --short</code> → empty (else redo that slide's Reset) ② <code>git switch main &amp;&amp; git branch -D feat/pdf-viewer</code> ③ <code>rm -rf _bmad/render/*/file-browser-a0ccdced4b41</code> — the gitignored render folders a live <code>bmad-build</code> made (<code>git status</code> won't list them; the slide 43 globs need one folder) ④ <code>git -C ../.. status --short</code> → empty</div>
 </section>
 
     <!-- ══════════════════ LEVEL 5 ══════════════════ -->
@@ -3187,7 +3127,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
           <span>🔌 Give the agent legs</span><span>🎙 Netanel Elbaz</span>
         </div>
       </div>
-      <div class="notes-src"><b>Point:</b> Level 5 of 8 — give the agent legs to reach the outside world.<br><b>Say:</b> MCP, Skills, Slash commands, Plugins — and how to choose · MCP = door <b>out</b>; Skill = <b>inner</b> expertise; Plugin = packages both · end: agent vs skill<br><b>Demo:</b> all demos run in <code>projects/file-browser</code>: open a terminal there and run <code>claude</code>.</div>
     </section>
 
     <!-- ═══ L5 · 2 · MCP — the big picture (port 104) ═══ -->
@@ -3229,7 +3168,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment" style="margin-top:12px">The reasoning happens on Anthropic's servers; <b>Claude Code is the client</b> — a server never talks to the model directly.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · MCP</span></div>
-      <div class="notes-src"><b>Point:</b> One protocol, many servers: O(N×M) → O(N+M).<br><b>Say:</b> Claude Code = client/host; each service = MCP server · loop: prompt + tools → tool_use → tools/call → result → model → answer · open standard (Nov 2024), Agentic AI Foundation since Dec 2025<br><b>Rule:</b> Inference runs on Anthropic's servers; an MCP server never talks to the model directly.<br><b>Demo:</b> ① <code>cat .mcp.json</code> — <code>design-tokens</code> + <code>fs-raw</code> (stdio), <code>context7</code> (http) ② in session <code>/mcp</code> — all three Connected<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 3 · MCP — primitives & transports (105+106+107) ═══ -->
@@ -3253,7 +3191,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">Most servers ship <b>only tools</b>; <code>design-tokens</code> ships all three. Remote → HTTP, local you wrote → stdio.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · MCP</span></div>
-      <div class="notes-src"><b>Point:</b> Three primitives, sorted by who triggers them.<br><b>Say:</b> Tools — model picks (<code>mcp__server__tool</code>) · Resources — read-only URI, <code>@server:uri</code> · Prompts — <code>/mcp__server__prompt</code> · same as tools / @-mentions / slash commands<br><b>Rule:</b> Two official transports: stdio + streamable HTTP (old HTTP+SSE deprecated). Remote = HTTP, your local = stdio.<br><b>Demo:</b> ① <code>/mcp</code> → design-tokens → inspect: <code>list_tokens</code>, <code>get_token</code>, <code>find_hardcoded_colors</code>; resource <code>tokens://css</code>; prompt <code>token_audit</code> ② <code>@design-tokens:tokens://css</code> ③ <code>/mcp__design-tokens__token_audit src/styles/detail.css</code> ④ terminal: <code>scripts/mcp_smoke.sh</code> then <code>scripts/mcp_smoke.sh --raw</code> — initialize → notifications/initialized → tools/list → tools/call → resources/read<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 4 · MCP — configure & manage (109+110+111) ═══ -->
@@ -3286,7 +3223,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">Tool not firing? <code>claude mcp get &lt;server&gt;</code> tells you whether it is even <b>registered</b> — no restart needed.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · MCP</span></div>
-      <div class="notes-src"><b>Point:</b> Three scopes: project (<code>.mcp.json</code>, in git), local (default) and user (<code>~/.claude.json</code>).<br><b>Say:</b> project servers need one-time approval (reset: <code>claude mcp reset-project-choices</code>) · here skipped via <code>"enableAllProjectMcpServers": true</code> · <code>${TOKENS_CSS:-./src/styles/tokens.css}</code> = env var with default · <code>/mcp</code> is interactive; list/get/add/remove are CLI<br><b>Rule:</b> Never put secrets in a git file; OAuth tokens live in keychain — <code>claude mcp login &lt;name&gt;</code> / <code>logout</code>.<br><b>Demo:</b> ① <code>claude mcp list</code> ② <code>claude mcp get design-tokens</code> — Scope: Project config, Type: stdio ③ <code>cp src/styles/tokens.css /tmp/other.css</code>, edit one value, <code>TOKENS_CSS=/tmp/other.css claude</code> → <code>get_token</code> returns new value ④ <code>/mcp</code> → context7 (no auth) vs a connector showing "Needs authentication"<br><b>Reset:</b> exit the session; <code>rm /tmp/other.css</code>.</div>
     </section>
 
     <!-- ═══ L5 · 5 · MCP — write your own server, stay safe (117+116) ═══ -->
@@ -3323,7 +3259,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">Treat third-party MCPs like third-party npm packages: pin, review the code, default to read-only scopes.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · MCP</span></div>
-      <div class="notes-src"><b>Point:</b> A real MCP server in a few lines — TypeScript SDK 1.x.<br><b>Say:</b> <code>McpServer</code> + <code>registerTool</code> / <code>registerResource</code> / <code>registerPrompt</code>, zod → <code>inputSchema</code> · 1.x import <code>@modelcontextprotocol/sdk/server/mcp.js</code>; 2.x = <code>@modelcontextprotocol/server</code> — don't mix · <code>fs-raw</code> wide vs <code>design-tokens</code> read-only<br><b>Rule:</b> Least privilege is enforced below the agent, not by asking nicely; tool output is untrusted input.<br><b>Demo:</b> ① <code>sed -n 1,40p mcp_servers/design-tokens.ts</code> ② <code>patch -p1 &lt; demo/hardcoded-color.patch</code> — plants <code>#FFFFFF</code> in <code>src/styles/detail.css</code> ③ in session: "Use find_hardcoded_colors on src" → <code>src/styles/detail.css:&lt;line&gt;: #FFFFFF</code> ④ show <code>.claude/settings.json</code> has <code>"enableAllProjectMcpServers": true</code><br><b>Reset:</b> <code>patch -R -p1 &lt; demo/hardcoded-color.patch</code>, then <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · 6 · Skills — what a skill is (118+119) ═══ -->
@@ -3361,7 +3296,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">The <b>frontmatter</b> makes a skill loadable; the <b>body</b> makes it effective.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> A skill is a folder: <code>SKILL.md</code> + helper files read only when needed.<br><b>Say:</b> frontmatter (<code>name</code>, <code>description</code>, <code>argument-hint</code>, <code>allowed-tools</code>) always loaded, all optional · <code>name</code> sets the <code>/</code> command (the folder name is the fallback and also invokes it) · body loads only on use<br><b>Rule:</b> Frontmatter makes a skill loadable; the body makes it effective.<br><b>Demo:</b> ① <code>tree .claude/skills/architecture-audit</code> — SKILL.md + references/ad-checklist.md + examples/sample-report.md ② <code>head -8 .claude/skills/architecture-audit/SKILL.md</code> — note <code>allowed-tools</code> with <code>Bash(npm run *)</code> ③ <code>ls .claude/skills | grep -v bmad-</code> — four hand-written skills<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 7 · Skills — progressive disclosure & token economics (120+121) NEW anim ═══ -->
@@ -3388,7 +3322,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">The description is the whole loading decision — a vague one means a skill that <b>never loads</b>.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> Three loading levels — you pay for a skill's body only when it's used.<br><b>Say:</b> start: names + descriptions only (~100 tokens per skill) · Claude reads descriptions and picks — no vector similarity · body stays loaded; references load only when a step points to them · 100 × ~100 = ~10,000 tokens OK; 100 bodies of up to 5k = up to 500,000, impossible<br><b>Rule:</b> Description + when-to-use capped at 1,536 chars — the description is the whole decision.<br><b>Demo:</b> ① <code>/context</code> — 33 folders, 32 descriptions (<code>generate-fixture</code> hidden) ② <code>/architecture-audit AD-22</code> ③ <code>/context</code> again — body added ④ <code>/doctor</code> — list cost; <code>/skill-doctor</code> — cost + usage per skill; 29 <code>bmad-*</code> folders show the price<br><b>Reset:</b> <code>/clear</code>.</div>
     </section>
 
     <!-- ═══ L5 · 8 · Skills — authoring (122+123+124) ═══ -->
@@ -3406,7 +3339,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">Don't design skills abstractly — a skill written before the work was done once misses exactly the edge cases that matter.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> A strong description routes the skill; tool grants pre-approve, not restrict.<br><b>Say:</b> description = what + when + real keywords + what it's <b>not</b> for, key use case first, never "I can help you…" · <code>allowed-tools</code> = pre-approval for that turn only; deny &gt; ask &gt; allow · <code>disable-model-invocation: true</code> removes description; typing it still runs<br><b>Rule:</b> Do it manually once, verify, then package. After a model upgrade: <code>/doctor prompt-audit</code> (v2.1.283+; flags instructions written for older models, missing paths and contradictions across CLAUDE.md, rules, skills, agents — changes nothing until you approve; <code>/claude-api prompt-audit</code> is the variant for API-app prompts) → <code>/skill-doctor</code> (what each skill costs in context and how often it is used — turn off the unused) → <code>claude plugin eval</code> (with vs without, next slide) — cut what the model does alone.<br><b>Demo:</b> ① <code>cat .claude/skills/generate-fixture/SKILL.md</code> — <code>disable-model-invocation: true</code> ② <code>/context</code> — its description isn't there ③ <code>/generate-fixture</code> — writes to <code>/tmp/fb-fixture/</code> ④ <code>claude plugin init demo-skill</code> — scaffold under <code>~/.claude/skills/</code><br><b>Reset:</b> <code>rm -rf /tmp/fb-fixture</code>; delete the created scaffold.</div>
     </section>
 
     <!-- ═══ L5 · Skills — writing a good skill (structure, freedom, loops, portability; condensed from 4 slides 2026-10-26) ═══ -->
@@ -3423,7 +3355,6 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
         <p class="take fragment">Claude navigates a skill like a filesystem — keep it small, flat, and self-checking.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Skills</span></div>
-      <div class="notes-src"><b>Point:</b> Four rules cover most of what makes a skill work.<br><b>Say:</b> <code>SKILL.md</code> under 500 lines, every reference linked directly — nested links get previewed and read incompletely · per step ask "what if Claude does this differently?" — consequential → a script · checklist only when order matters; validate → fix → repeat (the checker can be a script or a style guide) · say "install X" beside the script that needs it — the test is a fresh machine.<br><b>Rule:</b> Small, flat, scripted where fragile, checked before done.<br><b>Demo:</b> ① <code>wc -l .claude/skills/*/SKILL.md | sort -n | tail -3</code> — all under 500 ② <code>tree .claude/skills/architecture-audit</code> — helpers linked straight from <code>SKILL.md</code> ③ <code>sed -n 25,33p .claude/skills/architecture-audit/SKILL.md</code> — ordered steps with PASS/FAIL checks<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 9 · Slash Commands — custom commands with arguments (126+127) ═══ -->
@@ -3457,7 +3388,6 @@ Answer in four short parts: the decision · why · the files that cite it · the
         <p class="take fragment">A command is a <b>trigger</b> for a daily-repeated prompt; the capability lives elsewhere — a rule, a skill, an MCP tool.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Slash Commands</span></div>
-      <div class="notes-src"><b>Point:</b> A markdown file in <code>.claude/commands/</code> becomes a command; its body is a prompt template.<br><b>Say:</b> <code>arguments: [ad]</code> → <code>$ad</code> = <code>$0</code> = <code>$ARGUMENTS[0]</code> · positional <code>$0 $1</code> are <b>0-based</b>, not <code>$1 $2</code> · <code>!`ls …`</code> runs <b>before</b> Claude sees the prompt; <code>@src/styles/tokens.css</code> is injected.<br><b>Rule:</b> Expansion has no one to approve permissions — bash under <code>ask</code> fails closed; keep pre-processing to read-only allowed commands (<code>allowed-tools: Bash(ls *)</code>). <code>.claude/skills/</code> preferred; <code>.claude/commands/</code> still works (no <code>name</code>/<code>paths</code>).<br><b>Demo:</b> ① <code>cat .claude/commands/explain-ad.md</code> ② <code>/explain-ad 13</code> → four parts on AD-13 ③ <code>cat .claude/commands/new-component.md</code> → <code>$0</code>, <code>$1</code>, <code>!`ls`</code>, <code>@</code> ④ <code>/new-component Breadcrumb components</code> → creates <code>src/components/Breadcrumb.tsx</code> + <code>src/styles/Breadcrumb.css</code>, runs typecheck + oxlint<br><b>Reset:</b> <code>rm src/components/Breadcrumb.tsx src/styles/Breadcrumb.css</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · 10 · Plugins — what a plugin is, the manifest (128+129) ═══ -->
@@ -3501,7 +3431,6 @@ Answer in four short parts: the decision · why · the files that cite it · the
         <p class="take fragment">Think <b>"agent extension pack"</b>: convention over config — you never list the files by hand.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Plugins &amp; Marketplaces</span></div>
-      <div class="notes-src"><b>Point:</b> A plugin is a bundle — skills, commands, subagents, hooks, even MCP servers — one install.<br><b>Say:</b> Only <code>plugin.json</code> goes under <code>.claude-plugin/</code>; components sit at the <b>plugin root</b> (common mistake) · only <code>name</code> is required; the manifest itself is optional · hook uses <code>${CLAUDE_PLUGIN_ROOT}</code>.<br><b>Rule:</b> An agent extension package — versioned (semver → pin + roll back) and distributable (marketplace or git URL).<br><b>Demo:</b> ① <code>tree -a marketplace</code> ② <code>cat marketplace/a11y-toolkit/.claude-plugin/plugin.json</code> ③ <code>cat marketplace/a11y-toolkit/hooks/hooks.json</code> → PostToolUse on Edit|Write with <code>${CLAUDE_PLUGIN_ROOT}</code> ④ <code>cat marketplace/a11y-toolkit/commands/a11y.md</code> → command calls the skill<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 11 · Plugins — marketplaces, lifecycle, real setup (130+133+131) NEW anim ═══ -->
@@ -3535,7 +3464,6 @@ Answer in four short parts: the decision · why · the files that cite it · the
         <p class="take fragment"><b>Disable, test, re-enable</b> — never uninstall to debug.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Plugins &amp; Marketplaces</span></div>
-      <div class="notes-src"><b>Point:</b> A marketplace is a folder/git repo with <code>.claude-plugin/marketplace.json</code> listing plugins.<br><b>Say:</b> Add with <code>/plugin marketplace add owner/repo</code> or full URL; install as <code>name@marketplace</code> · Install → Enable (<code>enabledPlugins</code>) → Use → Disable · <code>/plugin update</code>; roll back = point entry at old tag/SHA; <code>uninstall --keep-data</code>.<br><b>Rule:</b> Add plugins freely (loaded on demand); ration MCP servers (every tool name stays in context). Disable is your debug friend. Gotcha: <code>claude plugin marketplace add</code> writes an <b>absolute</b> path — committed file hand-edited to <code>./marketplace</code>.<br><b>Demo:</b> ① <code>cat marketplace/.claude-plugin/marketplace.json</code> ② <code>claude plugin validate ./marketplace</code> → ✔ ③ <code>claude plugin list</code> vs <code>claude mcp list</code> → 1 plugin, 3 servers; <code>.claude/settings.json</code> has <code>extraKnownMarketplaces</code> + <code>enabledPlugins</code> ④ <code>claude plugin disable a11y-toolkit@file-browser-marketplace</code> → <code>/a11y</code> gone → <code>claude plugin enable a11y-toolkit@file-browser-marketplace</code> → <code>/reload-plugins</code> → <code>/a11y</code> back ⑤ <code>claude --plugin-dir ./marketplace/a11y-toolkit</code><br><b>Reset:</b> make sure the plugin is enabled; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · 12 · Plugins — our plugin: a11y-toolkit, what's inside and how it runs ═══ -->
@@ -3582,7 +3510,6 @@ a11y-toolkit/
         <p class="take fragment">One install, <b>four capabilities</b>, one version — disable it and all four go.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Plugins &amp; Marketplaces</span></div>
-      <div class="notes-src"><b>Point:</b> This is the real plugin in our project — <code>a11y-toolkit</code> bundles a skill, a command, a subagent and a hook as one installable, versioned unit.<br><b>Say:</b> Only <code>plugin.json</code> lives in <code>.claude-plugin/</code>; the components sit at the plugin root and are auto-discovered (common mistake) · only <code>name</code> is required · the skill loads by its description, the command is the manual trigger and just calls the skill · the agent is read-only (<code>Read, Grep, Glob</code>) on Sonnet — a cheap reviewer · the hook uses <code>${CLAUDE_PLUGIN_ROOT}</code> so it works wherever the plugin is installed, and speaks only for <code>src/components/*.tsx</code> (via <code>additionalContext</code> — plain stdout from PostToolUse never reaches Claude).<br><b>Rule:</b> A plugin = a skills/commands/agents/hooks/MCP bundle; semver lets a team pin and roll back.<br><b>Demo:</b> ① <code>tree -a marketplace</code> ② <code>cat marketplace/a11y-toolkit/.claude-plugin/plugin.json</code> ③ <code>cat marketplace/a11y-toolkit/commands/a11y.md</code> → it calls the skill ④ <code>/a11y</code> → 5-line verdict (keyboard gap from cut story 1.7) ⑤ <code>cat marketplace/a11y-toolkit/hooks/hooks.json</code> → ask Claude to add a <code>title</code> attribute in <code>TreeRow.tsx</code> → Claude mentions the ARIA note ⑥ "use the a11y-reviewer agent on my diff" → <code>CLEAN</code> or <code>file:line</code> fixes<br><b>Reset:</b> <code>git -C ../.. checkout -- projects/file-browser/src</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · Mods — intro (the full 8-slide section lives in RavTech-Mods-Deep-Dive.html, split out 2026-10-26) ═══ -->
@@ -3615,7 +3542,6 @@ a11y-toolkit/
         <div class="l13-hwcta fragment" style="margin-top:14px"><a class="l13-hwbtn" href="RavTech-Mods-Deep-Dive.html" target="_blank" rel="noopener" style="text-decoration:none">▶ Open the Mods deep dive</a><span>8 slides: all 30 options with code, the full anatomy, and how to build, load &amp; trust a mod. <b>Heaviest extension</b> — use one only when you need to draw or step into an event.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Mods</span></div>
-      <div class="notes-src"><b>Point:</b> A mod is a plugin whose JS/TS runs inside Claude Code — it can draw and step into events.<br><b>Say:</b> five groups: draw · tool calls · prompts &amp; turns · commands/tools/models · background &amp; system · <code>register(on)</code> adds hooks; each is middleware <code>($, e, next)</code> — observe, rewrite or answer · <code>$</code> is the only way out, so <code>claude plugin validate</code> lists every hook and call · to make one, describe it to Claude, which works from the built-in <code>plugin-authoring</code> skill · not sandboxed: it sees every prompt and can approve tool calls · terminal v2.1.287+ and the Desktop Code tab; elsewhere hooks run but nothing draws · the full section with code for all 30 options is the deep-dive file.<br><b>Rule:</b> Need none of these? A settings hook, a skill or an MCP server is lighter.<br><b>Demo:</b> ① <code>ls projects/file-browser/mods</code> — six demo mods ② <code>claude --plugin-dir mods/fb-guard</code>, then "fix a typo in _bmad-output/planning-artifacts/epics.md" → toast, Claude reads the deny ③ <code>/guard</code> → <code>1 blocked of N tool calls</code><br><b>Reset:</b> none — the edit never ran.</div>
     </section>
 
     <!-- ═══ L5 · 13 · Agent vs Skill — who vs how (205 + eli5 table 1) NEW anim ═══ -->
@@ -3637,7 +3563,6 @@ a11y-toolkit/
         <p class="take fragment">An agent is a whole worker; a skill is instructions — and a skill can <b>recruit</b> an agent with <code>context: fork</code> + <code>agent:</code>.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Agent vs Skill</span></div>
-      <div class="notes-src"><b>Point:</b> Agent is "who", skill is "how".<br><b>Say:</b> Agent = full worker in its own subagent window, only summary returns · skill = instructions injected inline · agent <b>defines</b> tools (<code>tools</code>) so can be read-only; skill only grants temporarily (<code>allowed-tools</code>) · <code>context: fork</code> + <code>agent:</code> = skill recruits an agent (<code>deep-layer-check</code>).<br><b>Rule:</b> Agent keys camelCase, skill keys kebab-case (except <code>when_to_use</code>); wrong keys are silently ignored. Read downloaded skills/agents before running.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/layer-violation.patch</code> → plants <code>import { version as reactVersion } from 'react'</code> in <code>src/lib/format.ts</code> ② <code>@agent-layer-reviewer review src/lib</code> → finding returns as summary ③ <code>/deep-layer-check</code> → same finding via forked skill ④ <code>/context</code> → compare main window<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
     </section>
 
     <!-- ═══ L5 · 14 · Agent vs Skill — authoring an agent (203+204) ═══ -->
@@ -3672,7 +3597,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <p class="take fragment">One definition, <b>three runtimes</b>: delegated directly · spawned by a workflow via <code>agentType</code> · seated as a teammate.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Agent vs Skill</span></div>
-      <div class="notes-src"><b>Point:</b> An agent is one markdown file in <code>.claude/agents/</code>; the tool list is the policy.<br><b>Say:</b> Only <code>name</code> + <code>description</code> required (<code>name</code> = hooks' <code>agent_type</code>) · <code>tools: Read, Grep, Glob</code> → can't change files; omit → inherits all · body = the full system prompt.<br><b>Rule:</b> Since v2.1.198 <code>/agents</code> is not a wizard — ask Claude to write the file. Agent-only knobs: <code>isolation: worktree</code>, <code>background: true</code>, <code>skills:</code> preload, <code>maxTurns</code>/<code>effort</code>, <code>permissionMode</code>.<br><b>Demo:</b> ① <code>cat .claude/agents/layer-reviewer.md</code> ② <code>head -12 .claude/agents/spike-explorer.md</code> → worktree + background + effort: high ③ <code>head -10 .claude/agents/ui-dev.md</code> → <code>skills: [add-detail-handler]</code> preload ④ in session: "add an agent that counts TODO comments, read-only" → new file; <code>/agents</code> shows it, no restart<br><b>Reset:</b> delete the agent file created in the demo.</div>
     </section>
 <section class="slide" data-level="5">
       <div class="s-head"><span class="s-kicker">Agent vs Skill</span></div>
@@ -3741,7 +3665,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <p class="callout fragment" style="border-color:var(--accent);margin-top:10px;padding-top:7px;padding-bottom:7px"><span style="font-size:14.5px;color:var(--navy);font-weight:600">⚠️ Not a typo: agent keys are <b>camelCase</b>, skill keys are <b>kebab-case</b> — except <code>when_to_use</code>. A misspelled key is ignored silently.</span></p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Agent vs Skill</span></div>
-      <div class="notes-src"><b>Point:</b> Reference slide — show how big the surface is, point at 4–5 fields that matter.<br><b>Say:</b> Agent: only <code>name</code> + <code>description</code> required; skill <code>name</code> sets the <code>/</code> command (default: the <b>folder name</b>) · <code>isolation: worktree</code> (parallel agents) · <code>maxTurns</code> + <code>effort</code> (budget) · <code>skills</code> preloads full content · <code>context: fork</code> + <code>agent:</code>.<br><b>Rule:</b> Agents camelCase, skills kebab-case, <code>when_to_use</code> uses underscores; wrong keys are silently ignored. <code>manual</code> = <code>default</code> (v2.1.200); <code>shell</code> is only <code>bash</code>/<code>powershell</code>; <code>experimental.cacheTtl</code> is experimental.<br><b>Demo:</b> ① <code>head -12 .claude/agents/layer-reviewer.md</code> — camelCase keys: tools · model · effort · maxTurns · color ② <code>head -12 .claude/skills/deep-layer-check/SKILL.md</code> — kebab-case keys: context: fork · agent · paths · user-invocable<br><b>Reset:</b> none — read-only.</div>
     </section>
 
 
@@ -3772,7 +3695,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <p class="take fragment">One invariant, three altitudes: <code>styles.md</code> → <code>architecture-audit</code> → <code>find_hardcoded_colors</code>. An <b>agent</b> runs any of them in isolation.</p>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Decision Framework</span></div>
-      <div class="notes-src"><b>Point:</b> Climb the ladder light → heavy and take the <b>first</b> rung that fits.<br><b>Say:</b> Rule (<code>.claude/rules/styles.md</code>) → command (<code>/explain-ad</code>) → skill (<code>architecture-audit</code>) → plugin (<code>a11y-toolkit</code>) → MCP (<code>design-tokens</code>) · agent is "who" — runs any of them in isolation.<br><b>Rule:</b> Lightest tool that works; MCP is least often right. Anti-patterns: MCP pollution (30+; team needs 4–8, repo has 3), skill bloat (29 <code>bmad-*</code> kept on purpose), unverified/unpinned plugins.<br><b>Demo:</b> ① <code>sed -n '/^## 3/,/^## 4/p' DEMOS.md</code> ② same invariant, three heights: <code>head -12 .claude/rules/styles.md</code>, <code>grep -n hex .claude/skills/architecture-audit/references/ad-checklist.md</code>, in session <code>find_hardcoded_colors</code> ③ <code>ls .claude/skills | grep -c bmad-</code> → 29<br><b>Reset:</b> none — read-only.</div>
     </section>
 
     <!-- ═══ L5 · 16 · Wrap-up — homework (11 exercises; opens the Level 5 pane of #hwOverlay) ═══ -->
@@ -3812,7 +3734,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
         <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l5')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no code to paste. The mod spec and setup are inside.</span></div>
       </div>
       <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 5</b> · Wrap-up</span></div>
-      <div class="notes-src"><b>Point:</b> Level 5 recap, then eleven exercises that extend their own file-browser — ending in a mod they can click.<br><b>Say:</b> recap — <b>MCP</b> = one client, many servers; ration them, every tool name sits in context all session · <b>skills</b> load by description; lean body, audit after each upgrade · <b>commands</b> trigger (<code>$0</code>-based args), <b>plugins</b> bundle, a <b>mod</b> runs inside Claude Code · <b>agent = who, skill = how</b>; rule → command → skill → plugin → MCP · homework: same repo as Levels 1–4 · 1–4 build their own server, skill and command · 5 packages them as a plugin · 6–7 = the file-viewer mod: <code>$.fs.list</code> for the tree, a <code>Button</code> per file, <code>Code</code> for the preview · 8 = one clone, full setup: add the mod to the marketplace, then a fresh clone gets everything after trust · 9–11 = a read-only agent, a skill that forks onto it, and the ladder in <code>CLAUDE.md</code> · no card hands over code — setup is the only copy-paste<br><b>Rule:</b> the heaviest tool is least often right — but when you need to <b>draw</b>, only a mod can.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the mod spec → setup → exercise 7's card; click its "Slide 60" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>claude --plugin-dir mods/fb-draw</code> → <code>/fb-pane</code> — a pane with a <code>Button</code>: the building block of the viewer<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL5Homework</code>) · exit the session.</div>
     </section>
 
     <!-- ══════════════════ LEVEL 6 ══════════════════ -->
@@ -3832,7 +3753,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
       <span>👤 Developer Track</span><span>▶ Live demo · projects/file-browser</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Level 6 of 8 — how do we let the agent run unsupervised? A harness.<br><b>Say:</b> Backpressure, hooks, permission modes, responsibility contract, cost · a hook runs <b>outside the model loop</b> — the agent can't talk it out of it.<br><b>Demo:</b> whole level runs on <code>projects/file-browser</code> — <code>cd projects/file-browser &amp;&amp; claude</code>; first <code>export CLAUDE_PROJECT_DIR=$PWD</code> to run hooks by hand.</div>
 </section>
 
 <!-- ═══ L6 · 2 · Backpressure — what a harness is ═══ -->
@@ -3858,7 +3778,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
     <p class="take fragment">The harness is not a substitute for autonomy — it is what <b>justifies</b> it.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Backpressure</span></div>
-  <div class="notes-src"><b>Point:</b> Backpressure = a downstream signal that limits upstream behavior.<br><b>Say:</b> Tests/types/linters push back when the agent is wrong → it self-corrects · without it, the agent says "done" on broken code.<br><b>Rule:</b> The harness is what makes Auto Mode possible — its justification, not a replacement.<br><b>Demo:</b> ① <code>cat CONTRACT.md</code> → May / Must ask / Never, each row names its enforcer ② <code>jq '.permissions, (.hooks|keys)' .claude/settings.json</code> ③ <code>npm run check</code> → <code>tsc -b</code> → <code>oxlint --deny-warnings</code> → parity check<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L6 · 3 · Backpressure — tests, types & linters ═══ -->
@@ -3890,7 +3809,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
     <p class="take fragment">Strict types pay off triple with agents — every invariant in the type system is one fewer thing the agent can get wrong.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Backpressure</span></div>
-  <div class="notes-src"><b>Point:</b> Agent changes → gates run → red → agent <b>sees</b> it → fixes.<br><b>Say:</b> Three checks, three different questions: <code>tsc</code> = do the types fit? · <code>oxlint</code> = any bad code patterns? · parity = do the app's two ways of reading a folder give the same result? · Key moment: flip the folders-before-files sort and the code still has valid types and clean lint — only parity fails, because only parity <b>runs</b> the code · The test is the judge, not self-assessment · types and linters give machine-readable feedback (line, expected, actual).<br><b>Rule:</b> Constraints ("pass the tests"), not checklists ("do A then B").<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/red-parity.patch</code> → flips folders-before-files in <code>src/lib/sources/entryOrder.ts</code> ② in Claude: "tidy the comments in entryOrder.ts" ③ <code>stop-gate.mjs</code> blocks: "parity check is red" → Claude fixes it ④ counter-example: <code>patch -p1 &lt; demo/layer-violation.patch</code> → tsc + oxlint green, only <code>post-edit-check.mjs</code> catches it<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/red-parity.patch</code> if Claude didn't fix; <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
 </section>
 
 <!-- ═══ L6 · 4 · Hooks — what a hook is, the lifecycle ═══ -->
@@ -3916,7 +3834,6 @@ You are the architecture reviewer for **file-browser** … Check only these five
     <p class="take fragment">Hooks are <b>the</b> way to enforce policy — anything you must be <em>sure</em> of, hook it.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
-  <div class="notes-src"><b>Point:</b> A hook is a handler (usually a script) that runs at a set point in the lifecycle.<br><b>Say:</b> Session (SessionStart/SessionEnd) · turn (UserPromptSubmit/Stop) · tool (PreToolUse/PostToolUse) · command hooks are deterministic code, not model judgment → safe to block without asking.<br><b>Rule:</b> On the rail, UserPromptSubmit, PreToolUse and Stop can veto; SubagentStop, TeammateIdle, TaskCreated, TaskCompleted and PreCompact can too; PreToolUse is the main gate. Best practices: "If something has to happen every time, make it a hook, a deny rule, or a managed setting"; "If you keep adding emphasis to a <code>CLAUDE.md</code> line and Claude still misses it, that's a sign the line belongs in a hook" · command hooks don't call a model; prompt and agent hooks do.<br><b>Demo:</b> ① <code>jq '.hooks | keys' .claude/settings.json</code> → 14 events ② <code>ls .claude/hooks</code> → 8 scripts: <code>session-start.mjs</code>, <code>prompt-guard.mjs</code>, <code>guard-bash.sh</code>, <code>guard-writes.mjs</code>, <code>post-edit-check.mjs</code>, <code>audit-log.mjs</code>, <code>stop-gate.mjs</code>, <code>notify.sh</code> ③ in session <code>/hooks</code> → same list<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L6 · 5 · Hooks — the contract ═══ -->
@@ -3954,7 +3871,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Several hooks on one event run <b>in parallel</b>; on <code>PreToolUse</code> any deny wins: <span class="l6-ltr"><code>deny</code> &gt; <code>defer</code> &gt; <code>ask</code> &gt; <code>allow</code></span>. Learn the contract once — write any hook in any language.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
-  <div class="notes-src"><b>Point:</b> Input is JSON on stdin; output is an exit code or JSON on stdout.<br><b>Say:</b> stdin: <code>session_id</code>, <code>cwd</code>, <code>hook_event_name</code>, <code>permission_mode</code>, <code>tool_name</code>, <code>tool_input</code> — not env vars · exit 0 = no objection (permissions still apply); <b>exit 2 = block</b>, stderr goes to the agent · exit 1 does NOT block by default (<code>onFailure: "block"</code>, v2.1.295+, changes that) · or JSON <code>hookSpecificOutput.permissionDecision</code> allow/deny/ask/defer (defer: <code>-p</code> only).<br><b>Rule:</b> Multiple hooks run in parallel; on PreToolUse any denial wins (deny &gt; defer &gt; ask &gt; allow).<br><b>Demo:</b> ① <code>export CLAUDE_PROJECT_DIR=$PWD</code> ② <code>cat .claude/hooks/samples/pre_bash_dangerous.json</code> ③ <code>.claude/hooks/guard-bash.sh &lt; .claude/hooks/samples/pre_bash_dangerous.json; echo "exit=$?"</code> → BLOCKED on stderr, exit=2 ④ <code>.claude/hooks/guard-writes.mjs &lt; .claude/hooks/samples/pre_write_settings.json</code> → JSON <code>permissionDecision: deny</code>, exit 0 ⑤ compare <code>pre_bash_safe.json</code> and <code>pre_write_safe.json</code> → silent, exit 0<br><b>Reset:</b> none — scripts write nothing.</div>
 </section>
 
 <!-- ═══ L6 · 6 · Hooks — the events that matter ═══ -->
@@ -3973,7 +3889,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Every team needs a <b>PreToolUse</b> hook — “the agent can do anything” is too permissive for production.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
-  <div class="notes-src"><b>Point:</b> Six events that matter, one script each.<br><b>Say:</b> PreToolUse blocks before run (<code>guard-bash.sh</code>, <code>guard-writes.mjs</code>) · PostToolUse = feedback only (<code>post-edit-check.mjs</code>) · Stop: <code>stop-gate.mjs</code>, check <code>stop_hook_active</code>; forced end after 8 consecutive blocks (resets on a tool call; <code>CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</code>) · StopFailure observe-only (<code>error</code>) · UserPromptSubmit: <code>prompt-guard.mjs</code> keeps keys from Claude, not off disk · SessionStart stdout → context · Notification: <code>notify.sh</code>.<br><b>Rule:</b> Block only where truly needed; audit and notify never.<br><b>Demo:</b> ① in session: "delete the dist folder with rm -rf" → blocked (<code>permissions.deny</code> and <code>guard-bash.sh</code> both cover it) ② "append FOO=1 to .env" → <code>guard-writes.mjs</code> denies with reason ③ <code>tail -3 logs/agent-audit.jsonl | jq .</code> → all logged<br><b>Reset:</b> none — nothing changed.</div>
 </section>
 
 <!-- ═══ L6 · 7 · Hooks — configuration & patterns ═══ -->
@@ -4010,7 +3925,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Test a hook before you trust it — pipe a fixture in and tail the log. <b>A silent hook bug is a silent policy violation.</b></p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Hooks</span></div>
-  <div class="notes-src"><b>Point:</b> Each event holds <code>matcher</code> (exact tool names; regex only with special characters) + inner <code>hooks</code> of <code>{type:"command", command:…}</code>.<br><b>Say:</b> <code>"$CLAUDE_PROJECT_DIR"</code> keeps paths cwd-independent · <code>timeout</code> guards slow gates (post-edit-check 90s, stop-gate 120s) · parallel; on PreToolUse any denial wins.<br><b>Rule:</b> Five layered patterns — allowlist, block, validate, audit, notify; audit and notify never block. Test every hook by hand first.<br><b>Demo:</b> ① <code>jq '.hooks.PreToolUse' .claude/settings.json</code> → two matchers, two scripts ② <code>cat .claude/hooks/audit-log.mjs</code> → one script, 9 events, always exit 0 ③ <code>.claude/hooks/audit-log.mjs &lt; .claude/hooks/samples/stop_failure.json</code> then <code>tail -1 logs/agent-audit.jsonl | jq .</code> → <code>event: StopFailure</code>, <code>detail: rate_limit</code> ④ <code>/hooks</code> in session<br><b>Reset:</b> none — <code>logs/</code> is gitignored.</div>
 </section>
 
 <!-- ═══ L6 · 8 · Permission Modes — three states ═══ -->
@@ -4035,7 +3949,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Since v2.1.283 interactive sessions <b>start in Auto</b> on every plan; <code>permissions.defaultMode</code> overrides it. Stay in Ask while you build the harness — autonomy is <b>earned</b>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Permission Modes</span></div>
-  <div class="notes-src"><b>Point:</b> Three modes: Ask, Auto, Plan.<br><b>Say:</b> Ask (Manual, <code>default</code>) — edits/shell/network need approval · Auto — classifier checks each action; 3 blocks in a row (or 20 total) → pauses and prompts, approving resumes; <code>PermissionDenied</code> hook; <code>disableAutoMode</code> · Plan — explore and plan; edits blocked until approved · no "Deny" mode · Shift+Tab cycles Ask → acceptEdits → Plan, then bypassPermissions if enabled, Auto last when available.<br><b>Rule:</b> Since v2.1.283 interactive terminal/VS Code sessions start in Auto on every plan and provider (Manual: <code>disableAutoMode</code>, <code>-p</code>/SDK, HIPAA, or Auto unavailable); <code>permissions.defaultMode</code> overrides. Stay in Ask until you trust the harness.<br><b>Demo:</b> ① open <code>claude</code> → status shows acceptEdits (repo sets <code>defaultMode</code>) ② Shift+Tab a few times ③ Shift+Tab to Auto (or <code>~/.claude/settings.json</code>; <code>auto</code> ignored in project/local) → "add a <code>--tree-depth</code> cap of 12 in app.css" → classifier allows ④ <code>/plan</code> → "Implement keyboard navigation for the tree: roving tabindex, arrows, Enter, drive focusedPath" → inline plan; reject, no file edited<br><b>Reset:</b> <code>git checkout src/styles/app.css</code>.</div>
 </section>
 
 <!-- ═══ L6 · 9 · Permission Modes — allow · ask · deny ═══ -->
@@ -4066,7 +3979,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment"><b>A repo's settings can't turn on Auto</b> — <code>.claude/settings.json</code> is shared through git, so it could remove approval prompts for everyone who clones it. <code>defaultMode: "auto"</code> only works in your personal <code>~/.claude/settings.json</code> or company managed settings. A company can also block Auto with <code>disableAutoMode</code>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Permission Modes</span></div>
-  <div class="notes-src"><b>Point:</b> No top-level <code>permissionMode</code> — all inside <code>permissions</code>: <code>allow</code>, <code>ask</code>, <code>deny</code>, <code>defaultMode</code>.<br><b>Say:</b> <code>ask</code> always asks, even in Auto · <code>deny</code> wins over all · switch live with Shift+Tab; start with <code>--permission-mode</code>; <code>/config</code> sets the default · rules match the usual command form — not a security boundary.<br><b>Rule:</b> deny &gt; ask &gt; allow. <code>defaultMode: "auto"</code> ignored in project/local settings — only <code>~/.claude/settings.json</code> or managed policy. Production: lock <code>deny</code> hard, open <code>allow</code> as trust grows.<br><b>Demo:</b> ① <code>jq .permissions .claude/settings.json</code> ② in Auto (Shift+Tab): real change passes; <code>git push</code> still asks ③ classifier block fires <code>PermissionDenied</code> → <code>audit-log.mjs</code>: <code>tail -1 logs/agent-audit.jsonl | jq .</code> ④ no session: <code>.claude/hooks/audit-log.mjs &lt; .claude/hooks/samples/permission_denied.json</code> → same line<br><b>Reset:</b> <code>git checkout src/styles/app.css</code> if edited.</div>
 </section>
 
 <!-- ═══ L6 · 10 · Governance — the contract ═══ -->
@@ -4092,7 +4004,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment"><b>A contract line without a hook or permission rule behind it is a wish, not a policy.</b> Escalation: three consecutive red gates → stop and report.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Governance</span></div>
-  <div class="notes-src"><b>Point:</b> A 1–2 page contract: allowed, needs approval, forbidden — each row names its enforcer.<br><b>Say:</b> Enforcer = permission rule, hook, or advisory agent · without it hooks are guesswork; with it each hook maps to a row.<br><b>Rule:</b> A row with no enforcer is a wish. Three red gates in a row → stop and report, don't keep patching.<br><b>Demo:</b> ① <code>cat CONTRACT.md</code> → point at enforcers: <code>permissions.deny</code>, <code>guard-bash.sh</code>, <code>guard-writes.mjs</code>, <code>prompt-guard.mjs</code>, <code>post-edit-check.mjs</code>, <code>stop-gate.mjs</code> ② Accountability: <code>logs/agent-audit.jsonl</code> (gitignored, exists after first run), CI runs same gates, no budget key in settings ③ <code>wc -l logs/agent-audit.jsonl</code><br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L6 · 11 · Governance — reviews & audit trail ═══ -->
@@ -4113,7 +4024,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Run both reviews <b>before</b> a human looks — so human review time goes to judgment calls.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Governance</span></div>
-  <div class="notes-src"><b>Point:</b> Two reviews before a PR, plus a hook-written audit log.<br><b>Say:</b> <code>/code-review</code> — findings tagged by category; low…max, <code>ultra</code> = cloud; <code>--fix</code>, <code>--comment</code>; <code>/review</code> is just an alias (v2.1.223) · Anthropic's Opus 4.7/4.8 migration guides: don't ask "high severity only" — the model follows that literally; ask for all, then filter · <code>/security-review</code> — hostile-input threat model · log: <code>audit-log.mjs</code> JSONL <code>ts session_id event tool target detail</code>.<br><b>Rule:</b> The log is part of the harness, not an after-the-fact report.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/banned-api.patch</code> → <code>localStorage.setItem</code> in <code>src/state/appReducer.ts</code> ② <code>/code-review</code> → localStorage as CORRECTNESS ③ <code>/security-review</code> on same diff ④ <code>tail -5 logs/agent-audit.jsonl | jq .</code> ⑤ <code>.github/workflows/security-review.yml</code> — say: inert here, GitHub reads workflows only from repo root<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/banned-api.patch</code>.</div>
 </section>
 
 <!-- ═══ L6 · 12 · Cost — mechanics ═══ -->
@@ -4140,19 +4050,18 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
           <div class="l6-pb"><span class="n">Opus 5.5</span><span class="t"><i style="--w:40%"></i></span><span class="v">$20</span></div>
           <div class="l6-pb"><span class="n">Fable 5.1</span><span class="t"><i style="--w:100%"></i></span><span class="v">$50</span></div>
         </div>
-        <div class="card compact top-cyan fragment"><div class="h">🗂️ Prompt caching — automatic</div><p>Input Claude has already seen costs far less to reuse: <b>10%</b> of the normal price, <b>5%</b> on Opus 5.5 &amp; Sonnet 5.5, <b>2.5%</b> on Fable 5.1. If unused, the cache expires after <b>1 hour</b> in your main chat on a subscription, otherwise <b>5 minutes</b> (API key, cloud, subagents).</p></div>
+        <div class="card compact top-cyan fragment"><div class="h">🗂️ Prompt caching — automatic</div><p>Input Claude has already seen costs far less to reuse: <b>10%</b> of the normal price on Haiku 5.5, <b>5%</b> on Opus 5.5 &amp; Sonnet 5.5, <b>2.5%</b> on Fable 5.1. If unused, the cache expires after <b>1 hour</b> in your main chat on a subscription, otherwise <b>5 minutes</b> (API key, cloud, subagents).</p></div>
       </div>
     </div>
     <p class="take fragment">Priced per input + output token. A <b>$5 session that saves 30 minutes</b> is a great trade — the cost is real but small next to engineering hours.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
-  <div class="notes-src"><b>Point:</b> Pick the model by the job; price per million tokens.<br><b>Say:</b> Haiku 5.5 $0.10/$0.50 on prompts ≤100K ($0.50/$2.50 above) — classification, extraction, fan-out · Sonnet 5.5 $2/$10 — daily coding · Opus 5.5 $4/$20 — the default; cheaper than Opus 5 ($5/$25) · Fable 5.1 $10/$50 — demanding reasoning, long autonomous runs · all four: 1M context, 128K output · batch 50% off · cache hit 10% (Opus 5.5 / Sonnet 5.5 5%, Fable 5.1 2.5%); TTL 1h for the main conversation on a subscription within plan usage; 5 min on usage credits, API key or cloud, and for subagents on every plan · warm session 80–90%+ cache reads.<br><b>Rule:</b> Check the vendor for current prices; a $5 session that saves half an hour is a great deal.<br><b>Demo:</b> ① after a few turns: <code>/cost</code> (alias of <code>/usage</code>) → live cost, plan limits, "Prompt cache" ② <code>/statusline</code> ③ <code>cat .claude/settings.json | jq '{model, effortLevel}'</code> → <code>opus</code> + <code>high</code><br><b>Reset:</b> none.</div>
 </section>
 
 <!-- ═══ L6 · 13 · Cost — model & effort dials ═══ -->
 <section class="slide dark no-anim" data-level="6">
   <div class="s-head"><span class="s-kicker">Cost</span></div>
-  <h2 class="s-title">Two dials: model &amp; effort — and a stable prefix</h2>
+  <h2 class="s-title">Two dials: model &amp; effort — and a stable session start</h2>
   <div class="s-body">
     <p class="lead fragment" style="font-size:16.5px;margin-bottom:12px"><code>/model</code> picks <b>who</b> does the work; <code>/effort</code> picks <b>how hard it thinks</b> — thinking is always on, so on Opus 5.5 effort is <i>the</i> lever for token cost and speed.</p>
     <div class="grid2 fragment" style="gap:14px;margin-bottom:12px">
@@ -4164,12 +4073,11 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <div class="grid3" style="gap:14px">
       <div class="card compact fragment"><div class="h">🧠 Bigger model or more effort?</div><p>Had all the information and still got it wrong? Use a <b>bigger model</b>. Skipped a file or the tests, or stopped halfway? Raise the <b>effort</b>.</p></div>
       <div class="card compact fragment"><div class="h">🤖 A model for each job</div><p>In our demo, the main session uses <code>opus</code>, and each agent file in <code>.claude/agents/</code> sets <code>model: sonnet</code>. The cheaper model does the simpler work.</p></div>
-      <div class="card compact top-cyan fragment"><div class="h">🗂️ Don't break the cache</div><p>The discount only applies if each session starts with the same text. A hook that prints something new each time, like a timestamp, loses it.</p></div>
+      <div class="card compact top-cyan fragment"><div class="h">🗂️ Don't break the cache</div><p>The cache reuses text only up to the first change. If a SessionStart hook prints something new, like a timestamp, everything after it loses the discount.</p></div>
     </div>
     <p class="take fragment">Default effort is <code>medium</code> on Opus 5.5 &amp; Sonnet 5.5, <code>high</code> on Fable 5.1. Lower it only if quality stays good, and re-test when you switch models: the same effort level can mean different amounts of thinking on each model.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
-  <div class="notes-src"><b>Point:</b> Model = who works; effort = how deep it thinks.<br><b>Say:</b> <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>; defaults in Claude Code: <code>medium</code> on Opus 5.5 / Sonnet 5.5 / Haiku 5.5, <code>high</code> on Fable 5.1 (API: Sonnet 5.5 is <code>high</code>); Opus 5.5 at <code>medium</code> ≈ Opus 5 at <code>high</code>; <code>max</code> is session-only; <code>/effort auto</code> clears a saved level, not a level · had context but wrong → bigger model; skipped files/tests → more effort · cache needs exact prefix; breakers: model switch, <code>/compact</code>, a Claude Code upgrade (an effort change keeps the cache on Opus/Sonnet/Haiku 5.5 and Fable 5.1 via API key or subscription; MCP connects keep it while tool search is on).<br><b>Rule:</b> Start at the model's default, go lower where quality holds; recheck after every model change.<br><b>Demo:</b> ① <code>head -8 .claude/agents/layer-reviewer.md</code> → <code>model: sonnet</code>, <code>effort: medium</code>, <code>maxTurns: 20</code>; <code>grep -l "model: sonnet" .claude/agents/*.md</code> → all ② <code>cat .claude/hooks/session-start.mjs</code> → fixed line on purpose (variable output breaks prefix) ③ <code>/effort</code> → high; <code>/model</code> ④ expected question: "why high, not medium?" — the repo sets <code>effortLevel: high</code>; the model default is <code>medium</code><br><b>Reset:</b> none.</div>
 </section>
 
 <!-- ═══ L6 · 14 · Cost — budgets, limits & anti-patterns ═══ -->
@@ -4201,7 +4109,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Most overspending happens because <b>nobody was watching the cost</b>, not because of the design. Keep it visible so you can react early.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
-  <div class="notes-src"><b>Point:</b> There is no budget key in <code>settings.json</code> — hard dollar caps live in headless runs and org limits.<br><b>Say:</b> No <code>budgets: {maxCostUsd: 50}</code> key · Hard caps: <code>claude -p … --max-budget-usd</code> (incl. subagents) + org spend limits · Interactive: watch <code>/usage</code> (alias <code>/cost</code>) + <code>/statusline</code>, export to OTel; org spend limits are the ceiling<br><b>Rule:</b> The anti-patterns share one root — giving up real-time feedback; cost is another kind of backpressure.<br><b>Demo:</b> ① <code>cat scripts/spine-audit.sh</code> — 4 rails: <code>--tools</code>, <code>--max-turns 15</code>, <code>--max-budget-usd 1</code>, <code>--output-format json</code>; deliberately no <code>--bare</code> so Level 6 deny list + hooks load ② run <code>scripts/spine-audit.sh</code> (up to $1) → envelope returns <code>total_cost_usd</code> + <code>num_turns</code> ③ in session: <code>/usage</code> ④ <code>wc -l CLAUDE.md</code> — ~70 lines on purpose<br><b>Reset:</b> none — read-only run.</div>
 </section>
 
 <!-- ═══ L6 · 15 · Wrap-up — homework (11 exercises; opens the Level 6 pane of #hwOverlay) ═══ -->
@@ -4241,7 +4148,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l6')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no scripts to paste. The harness spec and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Level 6 recap, then eleven exercises that put their own file-browser in a harness — ending with a feature built in Auto.<br><b>Say:</b> recap — <b>backpressure</b>: constraints over checklists, the test is the judge · a <b>PreToolUse</b> hook is the line of defense: stdin JSON in, <code>exit 2</code> + stderr out · <b>Auto + a good harness</b> = productive autonomy; <code>deny</code> and <code>ask</code> still win · <code>/code-review</code> + <code>/security-review</code> before every PR · cost is operational discipline: monitor, multi-model, stable prefix · homework: same repo as Levels 1–5 · 1–2 make the check command worth trusting · 3–7 write the hooks, each tested with a fixture first · 8 sets the rules, then runs a real feature in Auto · 9 writes the contract, every row with its enforcer · 10 runs both reviews · 11 is a capped headless run plus cost on the statusline · no card hands over a script — setup is the only copy-paste<br><b>Rule:</b> short on time → exercises 1–3 first; everything else builds on them.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the harness spec → setup → exercise 3's card; click its "Slide 70" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>export CLAUDE_PROJECT_DIR=$PWD</code>, then <code>.claude/hooks/guard-bash.sh &lt; .claude/hooks/samples/pre_bash_dangerous.json; echo "exit=$?"</code> → BLOCKED, exit=2: the fixture test they will write<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL6Homework</code>).</div>
 </section>
 
     <!-- ══════════════════ LEVEL 7 ══════════════════ -->
@@ -4261,7 +4167,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Welcome to <b>Level 7</b> of 8 — background agents and orchestration.<br><b>Say:</b> Built so far: context (1–3), specs (4), tools (5), harness (6) · Now we get out of the chair: <code>/goal</code>, <code>/loop</code>, <code>claude -p</code>, dynamic workflows · Newest content in the course (2026 frontier) — memorize the decision question, not the syntax<br><b>Demo:</b> all Level 7 demos run on <code>projects/file-browser</code>: <code>cd projects/file-browser &amp;&amp; claude</code></div>
 </section>
 
 <!-- ═══ L7 · 2 — Background Agents · Out of the chair ═══ -->
@@ -4294,7 +4199,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">The skill changes: from judging each step to <b>writing the stop condition up front</b> and judging the result afterwards.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Background Agents</span></div>
-  <div class="notes-src"><b>Point:</b> In 2026 the agent runs while you sleep — the ladder measures how far from the human it runs.<br><b>Say:</b> Old: you in the chair, you are the hook · Ladder: interactive → <code>/goal</code> → <code>/loop</code> → workflow → agent team (L8) · Prerequisite: Level 6 harness — the only layer between a bad call and the repo · off your machine: <b>routines</b> (<code>/schedule</code>, research preview) run on a schedule, an API call or a GitHub event, keep working with the laptop closed, min interval 1 h · <b>Claude Projects</b> (public beta, Pro/Max, claude.ai/code + desktop — not the terminal CLI, since 2026-09-17): "one ongoing conversation where Claude coordinates a stream of related work… it starts a thread for each task"; threads run in parallel; only <i>cloud</i> threads keep going after you close the laptop<br><b>Rule:</b> Skill shifts from judging each <b>step</b> to writing an <b>exit condition</b> up front and judging the <b>result</b>.<br><b>Demo:</b> ① <code>cat scripts/spine-audit.sh</code> — one prompt, full agent loop, nobody watching ② run <code>scripts/spine-audit.sh</code> in background while moving to next slide — come back to output<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L7 · 3 — Background Agents · Headless mode & the safety rails ═══ -->
@@ -4325,7 +4229,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment" style="max-width:none">No human in the loop — the caps are set <b>before</b> launch, and the Notification hook brings you back: <code>idle_prompt</code>; <code>agent_completed</code> / <code>agent_needs_input</code> only for <code>claude --bg</code> while <code>claude agents</code> is open.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Background Agents</span></div>
-  <div class="notes-src"><b>Point:</b> <code>claude -p "…"</code> runs one prompt through the full agent loop and exits — no memory between runs.<br><b>Say:</b> Context must be in prompt or <code>CLAUDE.md</code> · <code>--output-format json</code> → <code>total_cost_usd</code>, <code>num_turns</code>, <code>result</code>; <code>--json-schema</code> → <code>structured_output</code> · Scripts omit <code>--bare</code> on purpose so deny list + hooks stay (say it aloud); <code>--bare</code> is for reproducible CI · <code>claude stop &lt;id&gt;</code> (alias <code>kill</code>)<br><b>Rule:</b> No human in the loop → set caps before launch: <code>--tools "Read,Grep,Glob"</code>, <code>--max-turns 15</code>, <code>--max-budget-usd 1</code>.<br><b>Demo:</b> ① <code>scripts/spine-audit.sh</code> — show envelope: <code>num_turns</code>, <code>total_cost_usd</code>, <code>result</code> ② <code>scripts/spine-audit-structured.sh</code> — answer in <code>structured_output</code> per schema (enum of 4 rules) ③ <code>cat .claude/hooks/notify.sh</code> — notification types (<code>idle_prompt</code> ~60s after idle; <code>agent_completed</code>/<code>agent_needs_input</code> only for <code>claude --bg</code> while <code>claude agents</code> open)<br><b>Reset:</b> none — read-only (allowed tools Read/Grep/Glob).</div>
 </section>
 
 <!-- ═══ L7 · 4 — Loop Engineering · /goal — a worker and an evaluator ═══ -->
@@ -4353,7 +4256,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">A good condition = <b>one end state</b> + <b>the check that proves it</b> + <b>what must not change</b> + a turn limit. The evaluator runs no tools, so the worker must print the proof: "exits 0", "no file outside X changed".</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> <code>/goal</code> wraps a session-level Stop hook: a Worker runs turns, a small fast Evaluator (your configured small fast model, normally Haiku-class) judges the condition.<br><b>Say:</b> Verdicts: not yet · met · impossible (+ reason) · Brakes: stop clause, <code>/goal clear</code>, no-progress stop · <code>/goal</code> alone = turns + tokens; survives <code>--resume</code><br><b>Rule:</b> Evaluator runs no tools — write provable conditions ("exits 0"), not "code is clean"; a vague goal ("the report is finished") clears too early. Docs checklist ("Write an effective condition"): "One measurable end state" · "A stated check: how Claude should prove it" · "Constraints that matter: anything that must not change" · plus "a turn or time clause … such as <code>or stop after 20 turns</code>"; 4,000-char max. The Level 4 brief's "done when" is the condition. Can't express it as an exit-code command → not a condition.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/red-parity.patch</code> — flips folders-first sort in <code>entryOrder.ts</code>; <code>npm test</code> red ② <code>claude</code> then <code>/goal node --experimental-strip-types checks/adapter-parity.ts exits 0 and no file outside src/lib/sources/entryOrder.ts changed, or stop after 20 turns</code> ③ watch Worker fix, Evaluator "not yet" → "met" ④ <code>/goal</code> alone — status; show <code>notify.sh</code> <code>idle_prompt</code> banner<br><b>Reset:</b> <code>git checkout -- src/lib/sources/entryOrder.ts</code> after <code>/goal</code> fixed it (<code>patch -R</code> would fail).</div>
 </section>
 
 <!-- ═══ L7 · 5 — Loop Engineering · /loop & the loop anatomy ═══ -->
@@ -4379,7 +4281,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">"until …" is a <code>/goal</code>; "every time …" is a <code>/loop</code> — <b>vigilance, not completion</b>. Every iteration is a full turn that costs tokens: match the interval to how fast the thing actually changes.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> <code>/loop [interval] &lt;prompt&gt;</code> re-runs a prompt on a schedule — for monitoring.<br><b>Say:</b> Interval is positional (<code>s/m/h/d</code>), not a flag · No interval: self-paced, <code>Esc</code> stops · Fixed interval = scheduled task: ask Claude to cancel, expires after 7 days · Scheduled prompt can't run built-ins like <code>/goal</code> · Anatomy: trigger, goal, feedback, gates (<code>.claude/hooks/stop-gate.mjs</code>), termination, state<br><b>Rule:</b> "Until…" = <code>/goal</code>; "every time…" = <code>/loop</code>. Each iteration costs a full turn — don't pick <code>1m</code> just because it feels safe.<br><b>Demo:</b> ① <code>cat .claude/loop.md</code> — 3 read-only steps: <code>npm test</code> + diagnose first failure, grep for upward imports / banned APIs, status line <code>parity: &lt;green|red&gt; · layer violations: &lt;n&gt; · banned APIs: &lt;n&gt;</code> ② <code>/loop 2m</code> with file content as prompt; wait for 2nd iteration — "no change" ③ show: no interval → <code>Esc</code>; interval → ask Claude to cancel<br><b>Reset:</b> cancel the loop before moving on; the file edits nothing.</div>
 </section>
 
 <!-- ═══ L7 · 6 — Loop Engineering · /goal vs /loop — which one? ═══ -->
@@ -4403,7 +4304,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">They compose: <code>/loop</code> watches and reports red; <b>you</b> (or a hook) hand the fix to <code>/goal</code> — a scheduled prompt cannot run <code>/goal</code> itself. Monitor with one, complete with the other.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
-  <div class="notes-src"><b>Point:</b> One question — is there a defined exit criterion? Yes → <code>/goal</code>; no → <code>/loop</code>.<br><b>Say:</b> <code>/goal</code> = completion-oriented, ends · <code>/loop</code> = monitoring, persistent · A scheduled prompt can't run <code>/goal</code> itself — the handoff goes through you<br><b>Rule:</b> They combine: <code>/loop</code> reports red, you (or a hook) hand the fix to <code>/goal</code>. Add a stop clause and an alert that reaches you.<br><b>Demo:</b> ① with <code>demo/red-parity.patch</code> planted: <code>/loop 2m</code> — first iteration prints <code>parity: red</code> ② cancel loop, type the <code>/goal</code> line from previous slide yourself — the manual "train" ③ <code>/goal</code> alone — status<br><b>Reset:</b> <code>git checkout -- src/lib/sources/entryOrder.ts</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
 </section>
 
 <!-- ═══ L7 · 7 — Dynamic Workflows · Why workflows, and how you invoke them ═══ -->
@@ -4430,7 +4330,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Since v2.1.210 <code>ultracode</code> fires only from a prompt <b>you typed</b> — not from <code class="l7-nb">claude -p</code>, a webhook or relayed text. The approval is the one moment you see how many agents are about to launch.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
-  <div class="notes-src"><b>Point:</b> Workflows add breadth: many agents at once from a pre-written script — built into Claude Code (v2.1.154+, GA May 2026).<br><b>Say:</b> <code>ultracode …</code> or "use a workflow" → JS script → you approve → runs in background → <code>/workflows</code>, <code>s</code> saves · Saved in <code>.claude/workflows/</code> = a <code>/</code> command (hence <code>spine-sweep</code>, not <code>architecture-audit</code>); <code>meta</code> needs <code>name</code> + <code>description</code> · Still L7: one deterministic orchestrator<br><b>Rule:</b> Since v2.1.210 <code>ultracode</code> fires only from a human-typed prompt. Approval is your one chance to catch 300 agents — check <code>parallel</code>/<code>pipeline</code>.<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/layer-violation.patch</code> + <code>patch -p1 &lt; demo/banned-api.patch</code> — two real findings ② <code>/spine-sweep</code> ③ <code>/workflows</code> — agents, phases, minutes, tokens ④ clean session: <code>ultracode audit src/ against the spine</code> — Claude drafts script, asks approval; can decline<br><b>Reset:</b> <code>patch -R -p1</code> for both patches.</div>
 </section>
 
 <!-- ═══ L7 · 8 — Dynamic Workflows · Anatomy ═══ -->
@@ -4487,7 +4386,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment" style="max-width:none;margin-top:12px"><code>node .claude/workflows/spine-sweep.js</code> fails by design — <code>ReferenceError: phase is not defined</code>. A tiny API; branches, loops and retries are just <code>if</code> / <code>while</code>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
-  <div class="notes-src"><b>Point:</b> One 139-line plain JS file: Scan → Audit (<code>parallel</code>) → Verify (<code>pipeline</code>) → Synthesize.<br><b>Say:</b> <code>export const meta</code>: <code>name</code> + <code>description</code> required, <code>phases</code> · Audit: 3 dimensions, <code>agentType: 'layer-reviewer'</code>, <code>model: 'sonnet'</code>, <code>effort: 'low'</code>, <code>schema: FINDINGS_SCHEMA</code> · Verify: adversarial skeptic per finding, <code>real=true</code> only if it can't disprove · Globals injected, no <code>import</code>; <code>VERIFY_CAP</code> reads <code>budget.remaining()</code>, falls back to 12<br><b>Rule:</b> <code>parallel</code> is a barrier — use only when next step needs all results; <code>pipeline</code> has no barrier — the default.<br><b>Demo:</b> ① <code>wc -l .claude/workflows/spine-sweep.js</code> ② <code>node .claude/workflows/spine-sweep.js</code> → <code>SyntaxError: Illegal return statement</code> / <code>ReferenceError: phase is not defined</code> — proof it's not Node ③ <code>sed -n '1,30p'</code> on the file — header explains shape; show <code>parallel</code> in Audit, <code>pipeline</code> in Verify<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L7 · 9 — Dynamic Workflows · Workflow vs /goal vs agent team — and what it costs ═══ -->
@@ -4513,7 +4411,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">When in doubt <b>start with <code>/goal</code></b>; graduate only when the shape of the work demands it — down the ladder determinism drops and cost rises. Cost = the sum of the subagents; the script itself spends no tokens.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
-  <div class="notes-src"><b>Point:</b> Pick by the shape of the work — and know what each costs.<br><b>Say:</b> One linear condition → <code>/goal</code> · many files, same question → Workflow (<code>/spine-sweep</code>) · cross-domain negotiation → agent team (L8) · monitoring → <code>/loop</code> (<code>.claude/loop.md</code>) · Concurrency <code>min(16, cores−2)</code>; <b>1000</b> = lifetime cap per run · <code>budget</code> = token target (<code>+500k</code>); dollar cap only headless (<code>--max-budget-usd</code>) · <code>Large workflow</code> warns &gt;25 agents or 1.5M tokens<br><b>Rule:</b> When in doubt start with <code>/goal</code>; climb only when structure demands — lower on the ladder = less determinism, more cost.<br><b>Demo:</b> ① after a real <code>/spine-sweep</code> run: <code>/workflows</code> — agents, phases, minutes, tokens ② compare with <code>/goal</code> alone (turns + tokens) ③ <code>s</code> in <code>/workflows</code> saves run as a command<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>patch -R -p1 &lt; demo/banned-api.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
 </section>
 
 <!-- ═══ L7 · 10 — Wrap-up ═══ -->
@@ -4543,7 +4440,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Has a stop condition? → <code>/goal</code>. Needs watching? → <code>/loop</code>. Many independent units? → a Workflow. Dynamic collaboration across domains? → that is Level 8, an Agent Team.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Level 7 gives a spectrum of autonomous tools — the skill is picking the simplest one that does the job.<br><b>Say:</b> <code>/goal</code> — set-and-forget, provable condition · <code>/loop</code> — monitoring, reports, you finish · <code>claude -p</code> + rails (<code>--tools</code>, <code>--max-turns</code>, <code>--max-budget-usd</code>) · Dynamic Workflows — programmable parallel<br><b>Rule:</b> Decision tree aloud: exit condition? → <code>/goal</code> · monitor? → <code>/loop</code> · many independent units? → Workflow · dynamic cross-domain? → Level 8 team.<br><b>Homework:</b> a real <code>/goal</code> on a project task (condition as a command) + a Dynamic Workflow for a real parallel task — real work only.</div>
 </section>
 
     <!-- ══════════════════ LEVEL 8 ══════════════════ -->
@@ -4563,7 +4459,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <span>👤 Developer Track</span><span>🎙 Netanel Elbaz</span>
     </div>
   </div>
-  <div class="notes-src"><b>Point:</b> Level 8: agents coordinate among themselves — one Lead plus specialist Teammates.<br><b>Say:</b> L7 had one orchestrator; now each teammate is a full session with fresh context · They split files, report, review each other<br><b>Rule:</b> Say up front: (1) experimental, off by default (2) most expensive tool — choose it last (3) safe only on top of the Level 6 harness.<br><b>Demo:</b> ① open <code>claude</code> inside <code>projects/file-browser</code> — flag already on in <code>.claude/settings.json</code> ② level route: what a team is → subagents vs teammates → setup &amp; patterns → risks &amp; checkpoints → adoption &amp; ROI → course wrap-up<br><b>Reset:</b> none — opening slide.</div>
 </section>
 
 <!-- ═══ L8 · 2 · Agent Teams — what an agent team is ═══ -->
@@ -4597,7 +4492,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment"><b>Experimental, off by default:</b> one env switch, interactive sessions only — never under <code>-p</code>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Agent Teams</span></div>
-  <div class="notes-src"><b>Point:</b> One Lead orchestrates; each Teammate is its own session — shared only by a task list and a mailbox.<br><b>Say:</b> Teammates spawn from <code>.claude/agents/</code> · Tasks in <code>~/.claude/tasks/{team}/</code>; messages via <code>SendMessage</code> (<code>~/.claude/teams/{team}/inboxes/</code>) · Diagram: blue = from Lead, orange = peer-to-peer; tasks pending → in-progress → completed<br><b>Rule:</b> Experimental, off by default — <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>; any named subagent becomes a teammate; interactive only (no teammates under <code>-p</code>).<br><b>Demo:</b> ① <code>jq .env .claude/settings.json</code> — the only switch: <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS: "1"</code> ② <code>ls .claude/agents/</code> — core-dev, ui-dev, qa-tester, layer-reviewer (+ spike-explorer from L7) ③ <code>head -8 .claude/agents/core-dev.md</code> — <code>model: sonnet</code> + <code>tools</code> honored as teammate<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L8 · 3 · Agent Teams — subagents vs teammates; how they coordinate ═══ -->
@@ -4624,7 +4518,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Both spawn <b>empty</b> — hand over what you learned in the spawn prompt. Result only → subagent; discussion or a shared queue → teammates.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Agent Teams</span></div>
-  <div class="notes-src"><b>Point:</b> Same <code>.claude/agents/*.md</code> file, different runtime: subagent = function call, teammate = persistent full session.<br><b>Say:</b> Subagent returns a summary and vanishes (named ones message via <code>SendMessage</code> since v2.1.206) · Teammate reports via <code>SendMessage</code>, claims tasks, talks to peers — costs more · In-process teammate (default since v2.1.179): body appended, <code>skills:</code>/<code>mcpServers:</code> ignored; <code>tools</code> + <code>model</code> honored<br><b>Rule:</b> Both start empty — the setup prompt is a shift handoff. Locks protect <b>tasks</b>, not <b>files</b>; the ownership contract prevents collisions.<br><b>Demo:</b> ① <code>cat .claude/agents/core-dev.md</code> — "You own src/lib/**", "You never edit … send the owner a SendMessage" ② <code>head -9 .claude/agents/layer-reviewer.md</code> — <code>tools: Read, Grep, Glob</code>, same file as subagent and read-only teammate ③ <code>head -10 .claude/agents/ui-dev.md</code> — <code>skills:</code> in frontmatter doesn't apply as in-process teammate<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L8 · 4 · Agent Teams — setup & the patterns ═══ -->
@@ -4656,7 +4549,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Describe the team in natural language and Claude provisions it. Plan approval is <b>auto-granted</b> in the lead session — the human gate is the permission prompts that bubble up to you.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Agent Teams</span></div>
-  <div class="notes-src"><b>Point:</b> No separate team-creation step — one natural-language prompt is the whole design.<br><b>Say:</b> Every sentence is a decision: roster, real defined task (story 1.7 / NFR-4), ownership contract (<code>appReducer.ts</code>, <code>App.tsx</code>, <code>types.ts</code> stay with Lead), finish gate (<code>npm run check</code>) · Teammate plan approval is automatic — the human gate is permission requests · Want planning first? <code>/plan</code> before pasting<br><b>Rule:</b> Start with specialization (cheapest); pipeline adds quality gates; debate reserved for expensive decisions.<br><b>Demo:</b> ① open <code>LEVEL8-WALKTHROUGH.md</code>, copy block "Slide 223 — team setup" ② paste in interactive <code>claude</code> (not <code>-p</code>); agents panel — <code>x</code> stops teammate, Enter messages it ③ approve a teammate permission request in Lead session ④ optional: "competing hypotheses" — five layer-reviewer, "Edit nothing". Both prompts are dry-run, not recorded runs<br><b>Reset:</b> <code>git checkout -- src/ checks/</code></div>
 </section>
 
 <!-- ═══ L8 · 5 · Agent Teams — risks, checkpoints & the watchdog ═══ -->
@@ -4674,7 +4566,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Treat the team like <b>junior engineers</b>: frequent check-ins early, fewer as confidence grows — a hook is a gate, an observer only advises.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Agent Teams</span></div>
-  <div class="notes-src"><b>Point:</b> Four team risks — over-coordination, churn, conflicts, loops — watched by hooks and a read-only watchdog.<br><b>Say:</b> No kill switch: <code>x</code> stops a teammate, Esc interrupts turn, Ctrl+C on Lead (slow shutdown) · <code>TeammateIdle</code> / <code>TaskCreated</code> / <code>TaskCompleted</code> hooks → <code>audit-log.mjs</code>; TeammateIdle exit 2 sends teammate back to work · Watchdog: <code>layer-reviewer</code> + <code>logs/agent-audit.jsonl</code> · Observer agents (<code>CLAUDE_CODE_EXPERIMENTAL_OBSERVER_AGENTS=1</code>) undocumented — mention, don't run<br><b>Rule:</b> A hook is a gate — it can say no; an observer is an advisor — only "heads up".<br><b>Demo:</b> ① <code>cat .claude/hooks/samples/teammate_idle.json</code> — stdin JSON ② <code>.claude/hooks/audit-log.mjs &lt; .claude/hooks/samples/teammate_idle.json &amp;&amp; tail -1 logs/agent-audit.jsonl</code> → line with <code>teammate_name: core-dev</code> ③ <code>jq '.hooks | keys' .claude/settings.json</code> — 3 team events registered<br><b>Reset:</b> none — log is gitignored.</div>
 </section>
 
 <!-- ═══ L8 · 6 · Adoption & ROI — Pilot → Rollout → Scale ═══ -->
@@ -4691,7 +4582,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">The same <code>.claude/</code> layer walks all three stages: this repo → cloned into a second project → packaged as an internal plugin.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Adoption &amp; ROI</span></div>
-  <div class="notes-src"><b>Point:</b> Adopt in three stages — Pilot → Rollout → Scale; each starts only after the previous is full.<br><b>Say:</b> Pilot (1–3 mo): champion + 2 devs, one project, measure all · Rollout (3–6 mo): one team end-to-end, standards form · Scale (6+ mo): org standards, internal plugin, training, cost governance<br><b>Rule:</b> Champion = a dev the team trusts technically, not a manager. Measure baseline <b>before</b>. Failure: skip pilot → early standardization → backlash.<br><b>Demo:</b> ① <code>ls .claude/</code> — the pilot layer ② Rollout = copy layer to a second project (tell, don't run) ③ <code>cat marketplace/.claude-plugin/marketplace.json</code> then <code>ls marketplace/a11y-toolkit/</code> — same layer packaged as internal plugin<br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L8 · 7 · Adoption & ROI — measure it, and the anti-patterns ═══ -->
@@ -4729,7 +4619,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Teams cost the most — every teammate is a full session; <code>/goal</code> costs the least. Only cost is measured in this repo; lead-time targets need your org's baseline.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Adoption &amp; ROI</span></div>
-  <div class="notes-src"><b>Point:</b> Measure four metrics against a baseline — never lines of code or commits.<br><b>Say:</b> Issue lead time · PR cycle time · change failure rate · cost per feature (+ dev satisfaction, hidden value) · DORA-like names, adapted definitions; % targets are course suggestions · Cost ladder = order only: team most, <code>/goal</code> least<br><b>Rule:</b> Baseline first; failure rate catches speed bought with quality. Repo refutes "no codification" (all committed) and "autonomy before rails" (Auto behind 8 hooks + deny list).<br><b>Demo:</b> ① practice: <code>/usage</code> after L7 <code>/goal</code>, after <code>/loop</code>, after <code>/spine-sweep</code> (<code>/workflows</code> shows tokens), after the team — compare ② <code>ls .claude/hooks/*.sh .claude/hooks/*.mjs | wc -l</code> → 8 ③ <code>jq .permissions.deny .claude/settings.json</code><br><b>Reset:</b> none — read-only.</div>
 </section>
 
 <!-- ═══ L8 · 8 · Wrap-up — the 8-level arc & the capstone ═══ -->
@@ -4761,7 +4650,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="take fragment">Each level adds a layer — without the earlier levels the later ones are <b>unsafe</b>. Teams need a harness; a harness needs context. The 8 levels are not skippable.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Course synthesis — the 8-level arc, each level adds a layer.<br><b>Say:</b> 1–3 context · 4 specs &amp; compounding · 5 tools · 6 harness · 7 background &amp; orchestration (<code>/goal</code>, <code>/loop</code>, CI, workflows) · 8 agent teams<br><b>Rule:</b> Later levels are dangerous without earlier ones — no team without harness, no harness without context; each layer multiplies the last.<br><b>Capstone (3–4h, real work):</b> ① run an agent team on a small feature, split files up front, document coordination ② 2-page adoption plan — pilot scope, success criteria, timeline, baseline metrics ③ final summary + all artifacts incl. Level 7<br><b>Reset:</b> none — summary slide, no demo.</div>
 </section>
 
 <!-- ═══ L8 · 9 · CLOSING ═══ -->
@@ -4778,7 +4666,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <p class="fragment" style="margin-top:34px;font-size:24px;color:#fff;font-weight:600">Thank you 🙏</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Closing the course — thank everyone.<br><b>Say:</b> Keep learning: code.claude.com/docs (+ changelog), anthropic.com/engineering, awesome-claude-code, platform.claude.com/docs · Internal: 90-day team review, keep improving <code>CLAUDE.md</code>, share adoption plan · Tools move monthly — follow release notes<br><b>Rule:</b> Syntax will change in six months; the distinctions stay. Use it on real work — compounding starts now.<br><b>Reset:</b> none</div>
 </section>
 
   </div><!-- /stage -->
@@ -4790,7 +4677,6 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <button data-act="full">⛶ Full (F)</button>
   </div>
 </div>
-<div id="notes"><button id="notesX" class="notes-x" title="Close notes (Shift+N+M)" aria-label="Close notes">&times;</button><h4>🎙 Notes <button id="notesDemo" class="notes-demo" hidden title="Open the live demo at this slide (D)">▶ Demo (D)</button></h4><div class="body" id="notesBody"></div></div>
 <div id="flowmap"></div>
 <div id="lightbox"><img id="lbImg" src="" alt=""></div>
 <div id="toast"></div>
@@ -5667,7 +5553,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
 
 <script>
 // ===== global config =====
-const DEMO_ENABLED=false;   // live-demo buttons (HUD + notes chip) and the D key: true = on, false = hidden/disabled
+const DEMO_ENABLED=false;   // live-demo button (HUD) and the D key: true = on, false = hidden/disabled
 const stage=document.getElementById('stage');
 const slides=[...document.querySelectorAll('.slide')];
 let si=0, fi=0;
@@ -5684,38 +5570,23 @@ function render(){
   frags().forEach((f,i)=>f.classList.toggle('shown',i<fi));
   document.getElementById('progress').style.width=(si/(slides.length-1)*100)+'%';
   document.getElementById('counter').textContent=(si+1)+' / '+slides.length;
-  const note=slides[si].querySelector('.notes-src');
-  document.getElementById('notesBody').innerHTML=note?note.innerHTML:'<i style="opacity:.5">—</i>';
   if(location.hash!=='#'+(si+1)) history.replaceState(null,'','#'+(si+1));
   const _cur=slides[si];
   setFlowActive(fm,{steps:_cur.dataset.step?_cur.dataset.step.split(','):null});
   flowBtn.hidden=LEVELS[levelOf(si)].key!=='L4';      // the BMAD flow map belongs to the Level 4 slides
-  const _dk=DEMO_ENABLED&&!!_cur.dataset.demo; demoBtn.hidden=!_dk; notesDemo.hidden=!_dk;   // live demo exists for this slide (Levels 1–3)
+  const _dk=DEMO_ENABLED&&!!_cur.dataset.demo; demoBtn.hidden=!_dk;   // live demo exists for this slide (Levels 1–3)
   paint();
 }
 function next(){ if(si<slides.length-1){si++;fi=frags().length;render();} }
 function prev(){ if(si>0){si--;fi=frags().length;render();} }
 function goto(i){ si=Math.max(0,Math.min(slides.length-1,i)); fi=slides[si].querySelectorAll('.fragment').length; render(); }
 
-const heldNM=new Set();
-addEventListener('keyup',e=>heldNM.delete(e.code));
-addEventListener('blur',()=>heldNM.clear());
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const mapOpen=document.getElementById('gmap').classList.contains('on');
-  // hidden shortcut: hold Shift, press N and M together → presenter notes
-  if(e.shiftKey&&(e.code==='KeyN'||e.code==='KeyM')){
-    heldNM.add(e.code);
-    if(heldNM.has('KeyN')&&heldNM.has('KeyM')){
-      e.preventDefault();
-      if(!e.repeat){ if(mapOpen)toggleMap(); notesEl.classList.toggle('open'); }
-      return;
-    }
-  }
   if(hw.classList.contains('open')&&hwKey(e))return;   // homework overlay owns the keyboard while open
   if(e.key==='Escape'){
     if(mapOpen){toggleMap();return;}
-    if(notesEl.classList.contains('open')){notesEl.classList.remove('open');return;}
     if(document.getElementById('help').classList.contains('on')){toggleHelp();return;}
     document.getElementById('flowmap').classList.remove('open');document.getElementById('lightbox').classList.remove('open');return;
   }
@@ -5733,8 +5604,6 @@ addEventListener('keydown',e=>{
   else if(e.key==='w'||e.key==='W'){if(LEVELS[levelOf(si)].key==='L4')toggleFlowmap();}   // BMAD flow map — Level 4 slides only
   else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
-const notesEl=document.getElementById('notes');
-document.getElementById('notesX').addEventListener('click',e=>{e.stopPropagation();notesEl.classList.remove('open');});
 // lightbox
 const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
 document.addEventListener('click',e=>{
@@ -5750,8 +5619,8 @@ document.querySelector('.hud').addEventListener('click',e=>{
 const flowBtn=document.querySelector('.hud [data-act="flowmap"]');
 // ── live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html): one chapter per slide, keyed by data-demo on the <section>;
 //    the file is picked by the section's data-level (DEMO_FILES).
-//    D (or the ▶ Demo chip) opens the player in a reusable window named rtDemo and re-seeks it via postMessage.
-const demoBtn=document.querySelector('.hud [data-act="demo"]'), notesDemo=document.getElementById('notesDemo');
+//    D opens the player in a reusable window named rtDemo and re-seeks it via postMessage.
+const demoBtn=document.querySelector('.hud [data-act="demo"]');
 if(!DEMO_ENABLED)document.getElementById('helpDemo').remove();   // keyboard map: drop the D row when demos are off
 const DEMO_FILES={1:'RavTech-L1-3-Live-Demo.html',2:'RavTech-L1-3-Live-Demo.html',3:'RavTech-L1-3-Live-Demo.html',4:'RavTech-L4-Live-Demo.html'};
 let demoWin=null, demoFile='', _toastT=0;
@@ -5763,7 +5632,6 @@ function openDemo(){
   if(demoWin&&!demoWin.closed){ try{demoWin.postMessage({type:'rtDemo.chapter',chapter:id,play:false},'*');}catch(_){} demoWin.focus(); return; }
   demoWin=window.open(file+'?chapter='+encodeURIComponent(id),'rtDemo'); demoFile=file;
 }
-notesDemo.addEventListener('click',e=>{e.stopPropagation();openDemo();});
 // slide 48 MCP flow: step the six messages by hand (no autoplay, no loop)
 function mcpStep(btn,d){
   const fl=btn.closest('.anim-mcpflow'), ph=+fl.dataset.ph, n=d>0&&ph===6?0:Math.max(0,Math.min(6,ph+d)), [b,c,nx]=btn.parentNode.children;
