@@ -24,8 +24,8 @@
     replicas, one chapter per slide): D (or the ▶ Demo chip in the notes panel) opens the file for the slide's data-level
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
     Gated by the global DEMO_ENABLED flag at the top of <script> (false = buttons hidden, D key off).
-  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with three panes: slide 29's button opens
-    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane (toggleHomework('l13'|'l4'|'l5')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with four panes: slide 29's button opens
+    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 80's the Level 6 pane (toggleHomework('l13'|'l4'|'l5'|'l6')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
@@ -756,7 +756,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l13-hwbtn:hover{background:var(--cyan-soft)}
 .l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
 
-/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane) ──
+/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane · slide 80's button → Level 6 pane) ──
    A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
    #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
 #hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
@@ -4140,13 +4140,13 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
           <div class="l6-pb"><span class="n">Opus 5.5</span><span class="t"><i style="--w:40%"></i></span><span class="v">$20</span></div>
           <div class="l6-pb"><span class="n">Fable 5.1</span><span class="t"><i style="--w:100%"></i></span><span class="v">$50</span></div>
         </div>
-        <div class="card compact top-cyan fragment"><div class="h">🗂️ Prompt caching — automatic</div><p>A cached input token costs <b>0.1×</b> a fresh one — <b>0.05×</b> on Opus 5.5 &amp; Sonnet 5.5, <b>0.025×</b> on Fable 5.1. TTL <b>1 h</b> on a subscription, <b>5 min</b> on API key / cloud / subagents.</p></div>
+        <div class="card compact top-cyan fragment"><div class="h">🗂️ Prompt caching — automatic</div><p>Input Claude has already seen costs far less to reuse: <b>10%</b> of the normal price, <b>5%</b> on Opus 5.5 &amp; Sonnet 5.5, <b>2.5%</b> on Fable 5.1. If unused, the cache expires after <b>1 hour</b> in your main chat on a subscription, otherwise <b>5 minutes</b> (API key, cloud, subagents).</p></div>
       </div>
     </div>
     <p class="take fragment">Priced per input + output token. A <b>$5 session that saves 30 minutes</b> is a great trade — the cost is real but small next to engineering hours.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
-  <div class="notes-src"><b>Point:</b> Pick the model by the job; price per million tokens.<br><b>Say:</b> Haiku 5.5 $0.10/$0.50 on prompts ≤100K ($0.50/$2.50 above) — classification, extraction, fan-out · Sonnet 5.5 $2/$10 — daily coding · Opus 5.5 $4/$20 — the default; cheaper than Opus 5 ($5/$25) · Fable 5.1 $10/$50 — demanding reasoning, long autonomous runs · all four: 1M context, 128K output · batch 50% off · cache hit 10% (Opus 5.5 / Sonnet 5.5 5%, Fable 5.1 2.5%); TTL 1h subscription, 5 min API/cloud/subagents · warm session 80–90%+ cache reads.<br><b>Rule:</b> Check the vendor for current prices; a $5 session that saves half an hour is a great deal.<br><b>Demo:</b> ① after a few turns: <code>/cost</code> (alias of <code>/usage</code>) → live cost, plan limits, "Prompt cache" ② <code>/statusline</code> ③ <code>cat .claude/settings.json | jq '{model, effortLevel}'</code> → <code>opus</code> + <code>high</code><br><b>Reset:</b> none.</div>
+  <div class="notes-src"><b>Point:</b> Pick the model by the job; price per million tokens.<br><b>Say:</b> Haiku 5.5 $0.10/$0.50 on prompts ≤100K ($0.50/$2.50 above) — classification, extraction, fan-out · Sonnet 5.5 $2/$10 — daily coding · Opus 5.5 $4/$20 — the default; cheaper than Opus 5 ($5/$25) · Fable 5.1 $10/$50 — demanding reasoning, long autonomous runs · all four: 1M context, 128K output · batch 50% off · cache hit 10% (Opus 5.5 / Sonnet 5.5 5%, Fable 5.1 2.5%); TTL 1h for the main conversation on a subscription within plan usage; 5 min on usage credits, API key or cloud, and for subagents on every plan · warm session 80–90%+ cache reads.<br><b>Rule:</b> Check the vendor for current prices; a $5 session that saves half an hour is a great deal.<br><b>Demo:</b> ① after a few turns: <code>/cost</code> (alias of <code>/usage</code>) → live cost, plan limits, "Prompt cache" ② <code>/statusline</code> ③ <code>cat .claude/settings.json | jq '{model, effortLevel}'</code> → <code>opus</code> + <code>high</code><br><b>Reset:</b> none.</div>
 </section>
 
 <!-- ═══ L6 · 13 · Cost — model & effort dials ═══ -->
@@ -4162,11 +4162,11 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         <span class="gs" style="left:8%">low</span><span class="gs df" style="left:29%">medium</span><span class="gs" style="left:50%">high</span><span class="gs" style="left:71%">xhigh</span><span class="gs" style="left:92%">max</span></div>
     </div>
     <div class="grid3" style="gap:14px">
-      <div class="card compact fragment"><div class="h">🧠 Wrong with all the context?</div><p>Pick a <b>bigger model</b>. Skipped a file, didn't run the tests, quit halfway? Raise the <b>effort</b>.</p></div>
-      <div class="card compact fragment"><div class="h">🤖 Multi-model by declaration</div><p>The session runs <code>opus</code>; every agent in <code>.claude/agents/*.md</code> declares <code>model: sonnet</code>. Cheap models do the cheap work.</p></div>
-      <div class="card compact top-cyan fragment"><div class="h">🗂️ Keep the prefix stable</div><p>The cache matches an exact prefix: <code>CLAUDE.md</code> + rules + the SessionStart line. A hook that prints a changing report busts it every session.</p></div>
+      <div class="card compact fragment"><div class="h">🧠 Bigger model or more effort?</div><p>Had all the information and still got it wrong? Use a <b>bigger model</b>. Skipped a file or the tests, or stopped halfway? Raise the <b>effort</b>.</p></div>
+      <div class="card compact fragment"><div class="h">🤖 A model for each job</div><p>In our demo, the main session uses <code>opus</code>, and each agent file in <code>.claude/agents/</code> sets <code>model: sonnet</code>. The cheaper model does the simpler work.</p></div>
+      <div class="card compact top-cyan fragment"><div class="h">🗂️ Don't break the cache</div><p>The discount only applies if each session starts with the same text. A hook that prints something new each time, like a timestamp, loses it.</p></div>
     </div>
-    <p class="take fragment">Opus 5.5 &amp; Sonnet 5.5 start at <code>medium</code>, Fable 5.1 at <code>high</code> — step down where quality holds, and re-sweep after every model change; the same level name isn't the same thinking on every model.</p>
+    <p class="take fragment">Default effort is <code>medium</code> on Opus 5.5 &amp; Sonnet 5.5, <code>high</code> on Fable 5.1. Lower it only if quality stays good, and re-test when you switch models: the same effort level can mean different amounts of thinking on each model.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
   <div class="notes-src"><b>Point:</b> Model = who works; effort = how deep it thinks.<br><b>Say:</b> <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>; defaults in Claude Code: <code>medium</code> on Opus 5.5 / Sonnet 5.5 / Haiku 5.5, <code>high</code> on Fable 5.1 (API: Sonnet 5.5 is <code>high</code>); Opus 5.5 at <code>medium</code> ≈ Opus 5 at <code>high</code>; <code>max</code> is session-only; <code>/effort auto</code> clears a saved level, not a level · had context but wrong → bigger model; skipped files/tests → more effort · cache needs exact prefix; breakers: model switch, <code>/compact</code>, a Claude Code upgrade (an effort change keeps the cache on Opus/Sonnet/Haiku 5.5 and Fable 5.1 via API key or subscription; MCP connects keep it while tool search is on).<br><b>Rule:</b> Start at the model's default, go lower where quality holds; recheck after every model change.<br><b>Demo:</b> ① <code>head -8 .claude/agents/layer-reviewer.md</code> → <code>model: sonnet</code>, <code>effort: medium</code>, <code>maxTurns: 20</code>; <code>grep -l "model: sonnet" .claude/agents/*.md</code> → all ② <code>cat .claude/hooks/session-start.mjs</code> → fixed line on purpose (variable output breaks prefix) ③ <code>/effort</code> → high; <code>/model</code> ④ expected question: "why high, not medium?" — the repo sets <code>effortLevel: high</code>; the model default is <code>medium</code><br><b>Reset:</b> none.</div>
@@ -4175,58 +4175,73 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 <!-- ═══ L6 · 14 · Cost — budgets, limits & anti-patterns ═══ -->
 <section class="slide" data-level="6">
   <div class="s-head"><span class="s-kicker">Cost</span></div>
-  <h2 class="s-title">Budgets, limits &amp; anti-patterns</h2>
+  <h2 class="s-title">Spending limits &amp; common mistakes</h2>
   <div class="s-body">
     <div class="split" style="gap:20px">
       <div class="fragment">
-        <div class="codebar"><span class="dot"></span><span class="dot" style="background:#3a5a80"></span><span class="dot" style="background:#4a6a90"></span><span class="nm">scripts/spine-audit.sh · the rails</span></div>
+        <div class="codebar"><span class="dot"></span><span class="dot" style="background:#3a5a80"></span><span class="dot" style="background:#4a6a90"></span><span class="nm">scripts/spine-audit.sh · a headless run with limits</span></div>
         <div class="code" style="font-size:11.5px;line-height:1.5">claude -p <span class="st">"Audit ${TARGET} against CLAUDE.md §1 Forbidden: …"</span> \
   --tools <span class="st">"Read,Grep,Glob"</span> \
   --max-turns <span class="fn">15</span> \
   --max-budget-usd <span class="fn">1</span> \
   --output-format json \
   | jq <span class="st">'{is_error, num_turns, total_cost_usd, duration_ms, result}'</span>
-<span class="cm"># --tools: read-only surface · --max-turns: stops the loop · budget: USD, -p only</span></div>
-        <div class="card compact fragment" style="margin-top:11px"><div class="h">📐 Where the caps really live</div><p>There is <b>no <code>maxCostUsd</code> key</b> in <code>settings.json</code>. Hard caps: <code>--max-budget-usd</code> in headless runs + org spend limits. Interactive: monitor with <code>/usage</code> and <code>/statusline</code>; org spend limits cap it.</p></div>
+<span class="cm"># --tools: Claude can only read and search
+# --max-turns: stops after 15 turns
+# --max-budget-usd: stops at $1 (only works with -p)
+# jq: shows the result and what the run cost</span></div>
+        <div class="card compact fragment" style="margin-top:11px"><div class="h">📐 Where you can set a limit</div><p>You <b>can't set a dollar limit</b> in <code>settings.json</code>. For a hard limit, use <code>--max-budget-usd</code> in headless runs (<code>claude -p</code>) or your organization's spend limits. In a normal chat, watch your spend with <code>/usage</code> and <code>/statusline</code>.</p></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="card compact left-red fragment"><div class="h">✕ Opus at max effort for everything</div><p>Wasteful. Reserve both for genuinely hard problems.</p></div>
-        <div class="card compact left-red fragment"><div class="h">✕ No budgets, no statusline</div><p>Invites runaway-spend accidents and kills the cost feedback.</p></div>
-        <div class="card compact left-red fragment"><div class="h">✕ Bloated <code>CLAUDE.md</code>, no <code>/compact</code></div><p>Multiplies input cost every turn; stale history burns tokens. This repo's is ~70 lines on purpose.</p></div>
+        <div class="card compact left-red fragment"><div class="h">✕ Opus at <code>max</code> effort for everything</div><p>Most tasks don't need it. Save it for truly hard problems.</p></div>
+        <div class="card compact left-red fragment"><div class="h">✕ No limits, no <code>/statusline</code></div><p>Nothing stops a runaway run, and you can't see what you're spending.</p></div>
+        <div class="card compact left-red fragment"><div class="h">✕ Long <code>CLAUDE.md</code>, never using <code>/compact</code></div><p>Claude reads both again every turn, so you keep paying for them. This repo's <code>CLAUDE.md</code> is about 70 lines on purpose.</p></div>
       </div>
     </div>
-    <p class="take fragment">Most cost overruns are <b>operational, not architectural</b> — someone gave up real-time feedback. Cost is one more kind of backpressure.</p>
+    <p class="take fragment">Most overspending happens because <b>nobody was watching the cost</b>, not because of the design. Keep it visible so you can react early.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Cost</span></div>
   <div class="notes-src"><b>Point:</b> There is no budget key in <code>settings.json</code> — hard dollar caps live in headless runs and org limits.<br><b>Say:</b> No <code>budgets: {maxCostUsd: 50}</code> key · Hard caps: <code>claude -p … --max-budget-usd</code> (incl. subagents) + org spend limits · Interactive: watch <code>/usage</code> (alias <code>/cost</code>) + <code>/statusline</code>, export to OTel; org spend limits are the ceiling<br><b>Rule:</b> The anti-patterns share one root — giving up real-time feedback; cost is another kind of backpressure.<br><b>Demo:</b> ① <code>cat scripts/spine-audit.sh</code> — 4 rails: <code>--tools</code>, <code>--max-turns 15</code>, <code>--max-budget-usd 1</code>, <code>--output-format json</code>; deliberately no <code>--bare</code> so Level 6 deny list + hooks load ② run <code>scripts/spine-audit.sh</code> (up to $1) → envelope returns <code>total_cost_usd</code> + <code>num_turns</code> ③ in session: <code>/usage</code> ④ <code>wc -l CLAUDE.md</code> — ~70 lines on purpose<br><b>Reset:</b> none — read-only run.</div>
 </section>
 
-<!-- ═══ L6 · 15 · Wrap-up ═══ -->
-<section class="slide dark" data-level="6">
+<!-- ═══ L6 · 15 · Wrap-up — homework (11 exercises; opens the Level 6 pane of #hwOverlay) ═══ -->
+<section class="slide" data-level="6">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-  <h2 class="s-title">Level 6 — takeaways &amp; homework</h2>
+  <h2 class="s-title">Homework — 11 exercises, one harness you can trust</h2>
   <div class="s-body">
-    <div class="split" style="gap:24px;align-items:center">
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="card l6-take fragment"><span class="num">1</span><p><b>Backpressure is the core of Level 6</b> — constraints over checklists; the test is the judge.</p></div>
-        <div class="card l6-take fragment"><span class="num">2</span><p><b>A PreToolUse hook is your line of defense</b> — stdin JSON in, <code>exit 2</code> + stderr out. Install one today.</p></div>
-        <div class="card l6-take fragment"><span class="num">3</span><p><b>Auto Mode + a good harness = productive autonomy</b> — <code>deny</code> and <code>ask</code> still win; the contract names every enforcer.</p></div>
-        <div class="card l6-take fragment"><span class="num">4</span><p><b><code>/code-review</code> + <code>/security-review</code> before every PR</b>, and cost is operational discipline — monitor, multi-model, stable prefix.</p></div>
+    <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Put <b>your file-browser</b> in a harness: gates that catch real mistakes, hooks that block the dangerous ones, rules under the mode — then let it build a feature in <b>Auto</b>, with a contract that names every enforcer.</p>
+    <div class="l13-hwgrid">
+      <div class="fragment">
+        <div class="l13-h">Backpressure &amp; guards</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">1</span><span>Harness-ready gates</span><small>slides 67–68</small></div>
+          <div class="l13-row"><span class="l13-hwn">2</span><span>The red path</span><small>slide 68</small></div>
+          <div class="l13-row"><span class="l13-hwn">3</span><span>A guard on the shell<span class="l13-tag or">blocks</span></span><small>slides 70–71</small></div>
+          <div class="l13-row"><span class="l13-hwn">4</span><span>A guard on your files<span class="l13-tag or">blocks</span></span><small>slides 70–72</small></div>
+        </div>
       </div>
-      <div class="l6-hw fragment">
-        <div class="eb">Homework · due before Level 7</div>
-        <div class="big">5–6 hours</div>
-        <ol>
-          <li>Author a <b>PreToolUse</b> hook that blocks dangerous bash + a <b>PostToolUse</b> audit hook; test both with fixtures.</li>
-          <li>Reach <b>harness-ready</b>: tests + types + linters green, no flakiness.</li>
-          <li>Run a non-trivial feature in <b>Auto Mode</b> and write your team's <b>Responsibility Contract</b> — every row with its enforcer.</li>
-          <li>Run <code>/code-review</code> + <code>/security-review</code>; report the top 3 findings. Put the cost on your <code>/statusline</code>.</li>
-        </ol>
+      <div class="fragment">
+        <div class="l13-h">Feedback &amp; permissions</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">5</span><span>Feedback after every edit</span><small>slides 71–72</small></div>
+          <div class="l13-row"><span class="l13-hwn">6</span><span>No "done" on red<span class="l13-tag or">blocks</span></span><small>slide 71</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>The audit trail</span><small>slides 72 · 76</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span>Rules, then a feature in Auto</span><small>slides 73–74</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">Governance &amp; cost</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">9</span><span>Your Responsibility Contract</span><small>slide 75</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>Both reviews, before a human</span><small>slide 76</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>A run with a price cap</span><small>slides 77–79</small></div>
+        </div>
       </div>
     </div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l6')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no scripts to paste. The harness spec and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Wrap-up</span></div>
-  <div class="notes-src"><b>Point:</b> Level 6 pillars: backpressure, PreToolUse hook, Auto Mode with a harness, responsibility contract, reviews, cost.<br><b>Say:</b> Constraints, not checklists · <code>exit 2</code> hook = minimum every team needs · <code>deny</code>/<code>ask</code> beat the classifier · <b><code>/code-review</code> + <code>/security-review</code></b> before PR · each is external feedback that stops the agent before harm = a harness<br><b>Rule:</b> Short on time → homework (1) and (2) first; everything else builds on them.<br><b>Homework (5–6h):</b> ① two hooks with fixtures — template <code>.claude/hooks/guard-bash.sh</code> + <code>audit-log.mjs</code> ② harness-ready ③ Auto Mode feature + contract — template <code>CONTRACT.md</code> ④ both reviews + cost in statusline</div>
+  <div class="notes-src"><b>Point:</b> Level 6 recap, then eleven exercises that put their own file-browser in a harness — ending with a feature built in Auto.<br><b>Say:</b> recap — <b>backpressure</b>: constraints over checklists, the test is the judge · a <b>PreToolUse</b> hook is the line of defense: stdin JSON in, <code>exit 2</code> + stderr out · <b>Auto + a good harness</b> = productive autonomy; <code>deny</code> and <code>ask</code> still win · <code>/code-review</code> + <code>/security-review</code> before every PR · cost is operational discipline: monitor, multi-model, stable prefix · homework: same repo as Levels 1–5 · 1–2 make the check command worth trusting · 3–7 write the hooks, each tested with a fixture first · 8 sets the rules, then runs a real feature in Auto · 9 writes the contract, every row with its enforcer · 10 runs both reviews · 11 is a capped headless run plus cost on the statusline · no card hands over a script — setup is the only copy-paste<br><b>Rule:</b> short on time → exercises 1–3 first; everything else builds on them.<br><b>Demo:</b> ① click <b>Open the homework</b> — walk it: Read this first → the harness spec → setup → exercise 3's card; click its "Slide 70" link — it closes and jumps ② in <code>projects/file-browser</code>: <code>export CLAUDE_PROJECT_DIR=$PWD</code>, then <code>.claude/hooks/guard-bash.sh &lt; .claude/hooks/samples/pre_bash_dangerous.json; echo "exit=$?"</code> → BLOCKED, exit=2: the fixture test they will write<br><b>Reset:</b> <b>Esc</b> / ✕ closes the overlay; ticks are saved per browser (<code>rtL6Homework</code>).</div>
 </section>
 
     <!-- ══════════════════ LEVEL 7 ══════════════════ -->
@@ -4787,9 +4802,9 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <button onclick="toggleMap()">Close (M)</button></div>
   <div id="gmapBody"></div></div>
 
-<!-- Homework — one full-screen overlay, three panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
-     and [data-hw="l5"] (slide 65's) — toggleHomework('l13'|'l4'|'l5') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
-     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework.
+<!-- Homework — one full-screen overlay, four panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
+     [data-hw="l5"] (slide 65's) and [data-hw="l6"] (slide 80's) — toggleHomework('l13'|'l4'|'l5'|'l6') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
+     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework / rtL6Homework.
      "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
 <div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Homework">
   <div id="hwHead">
@@ -5429,6 +5444,211 @@ claude --plugin-dir ./mods/file-viewer</pre></li>
 
     <p class="hw-end">Bring the repo to Level 6 — the hooks in your plugin and the guards a mod can hold are where the harness begins. Press <b>Esc</b> or ✕ to return to the deck.</p>
   </div>
+  <div class="hw-wrap" data-hw="l6" hidden>
+
+    <div class="hw-kick">Level 6 · Homework</div>
+    <h1>11 exercises, one harness you can trust</h1>
+    <p class="hw-sub">Eleven exercises across slides 67–79 — backpressure, hooks, permissions, governance and cost — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>Stop supervising every step — build what makes that safe</h2>
+      <p>Level 5 extended what the agent <b>can</b> do. Level 6 decides what it <b>may</b> do, and what happens when it gets something wrong. You will make your check command worth trusting, write hooks that block the dangerous moves, set the permission rules — then hand a real feature to <b>Auto</b> and read what it did. Everything lands in your repo and is committed; the plugin hook from Level 5 was your first brick.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Make red mean red</b>gates you can trust</div>
+        <div><i>2</i><b>Hook the lifecycle</b>block · feed back · log</div>
+        <div><i>3</i><b>Earn autonomy</b>rules, then Auto</div>
+        <div><i>4</i><b>Answer for it</b>contract · reviews · cost</div>
+      </div>
+      <p class="hw-fine">No card hands you a script or a prompt to paste — you design them; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project and the harness -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Your project, and the harness you'll build</h2>
+      <p class="hw-lead">Same file-browser repo, same check command. Your scripts go in <code>.claude/hooks/</code>, the fixtures that test them in <code>.claude/hooks/samples/</code>, the wiring in <code>.claude/settings.json</code>, and the policy in a <code>CONTRACT.md</code> at the root.</p>
+      <div class="hw-cols">
+        <div class="hw-card hw-rec">
+          <h3>🛡 The finished harness</h3>
+          <p>Claude edits a file and the project's own rules check it at once. It tries <code>rm -rf</code> or a write to <code>.env</code> and is <b>refused</b>, with a reason it can read. It says "done" on a red check and <b>can't stop</b> until the check is green. Every tool call lands in a log you can search. One page, <code>CONTRACT.md</code>, says what the agent may do, what needs you and what is forbidden — and names what enforces each line.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 Its rules</h3>
+          <ul>
+            <li><b>Test before you trust</b> — every hook is run by hand on a fixture before it runs in a session.</li>
+            <li><b>Only guards block.</b> Validation feeds back; audit never gets in the way.</li>
+            <li>Paths use <code>$CLAUDE_PROJECT_DIR</code> — no path from your laptop.</li>
+            <li>A contract row with no enforcer is a wish — enforce it or delete it.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 11, pick any</h3>
+      <ol class="hw-feats">
+        <li style="grid-column:auto"><i>1</i><span><b>Secret guard</b> — a <code>UserPromptSubmit</code> hook keeps a pasted key from Claude</span></li>
+        <li><i>2</i><span><b>Session start</b> — one short, unchanging line of context from a hook</span></li>
+        <li><i>3</i><span><b>Notify</b> — "Claude is waiting on you" reaches you outside the terminal</span></li>
+        <li><i>4</i><span><b>Auto's refusals</b> — log <code>PermissionDenied</code> and see what the classifier stopped</span></li>
+        <li><i>5</i><span><b>CI</b> — the same check command runs on every pull request</span></li>
+        <li><i>6</i><span><b>A model for each job</b> — your Level 5 reviewer agent on a cheaper model, same findings</span></li>
+      </ol>
+      <div class="hw-note"><b>Don't lock yourself out:</b> once exercise 4 protects <code>.claude/settings.json</code>, Claude can't wire your later hooks — add those lines yourself. And a guard matches the usual form of a command: it stops mistakes, it is not a security boundary.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>Check your version — Auto as the starting mode needs Claude Code <b>2.1.283+</b>; <code>jq</code> is handy if you write hooks in bash:
+<pre>claude --version
+jq --version</pre></li>
+          <li>Start from a clean, committed tree on a Level 6 branch:
+<pre>cd file-browser
+git status --short          <span class="c"># must print nothing</span>
+git switch -c feat/level-6</pre></li>
+          <li>Make room for the hooks, and keep the audit log out of git:
+<pre>mkdir -p .claude/hooks/samples logs
+echo 'logs/' &gt;&gt; .gitignore</pre></li>
+          <li>Stay in Ask while you build the harness — autonomy is earned in exercise 8:
+<pre>claude --permission-mode default</pre></li>
+          <li>To run a hook by hand, in any terminal at the repo root:
+<pre>export CLAUDE_PROJECT_DIR=$PWD</pre></li>
+          <li>Commit after every exercise, so <code>git log</code> tells the story.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 11 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 11 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4>Harness-ready gates</h4><span class="l13-tag cy">Backpressure</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A green check you believe — the thing every later exercise leans on.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Tighten the check command you've had since Level 1: strict types, lint where even a warning fails, and tests that really run your code. Then prove each gate can go red, and that green stays green.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Types, lint and tests all run behind your one command, and it exits non-zero when any of them fails.</li><li>A planted type error and a planted lint warning each turn it red — then you revert them.</li><li>Three runs in a row on a clean tree give the same green — no flakiness.</li></ul></div>
+          <details><summary>Hint</summary>Read a failure the way the agent will: does it name the file, the line, what was expected and what it got? A check that only says "failed" gives the agent nothing to fix by.</details>
+          <div class="hw-src"><a href="#67" data-goto="67">Slide 67 · What a harness is</a> · <a href="#68" data-goto="68">Slide 68 · Tests, types &amp; linters</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>The red path</h4><span class="l13-tag cy">Backpressure</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Catch the bug that compiles — and watch the agent correct itself from the message alone.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Find a behaviour of your app that types and lint can't see — the order of the entries, say. Make sure a test guards it. Plant a change that breaks that behaviour and still compiles cleanly, then give Claude an unrelated small task with the check command as its bar.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>With the plant in, types and lint pass and only the behaviour test is red.</li><li>Claude finds and fixes it from the failure message — you never told it what was wrong.</li><li>The check is green and the plant is gone from the final diff.</li></ul></div>
+          <details><summary>Hint</summary>Constraints, not checklists: the task says what must pass, not the steps to take. If the failure message can't point Claude at the cause, improve the test's message first.</details>
+          <div class="hw-src"><a href="#68" data-goto="68">Slide 68 · Tests, types &amp; linters — the red path</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>A guard on the shell</h4><span class="l13-tag or">Hook · blocks</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A rule the agent cannot argue with.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a <code>PreToolUse</code> hook on the shell tool that refuses the commands your project must never run — at least a recursive delete, a publish and a force-push — and tells the agent why. Write one fixture that should be blocked and one that shouldn't, and test by hand before you wire it in.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Piped the dangerous fixture, the script prints its reason to stderr and exits 2; piped the safe one, it stays silent and exits 0.</li><li>In a session, asking for one of those commands is refused and Claude reports the reason.</li><li>A normal command like your check command still runs.</li></ul></div>
+          <details><summary>Hint</summary>The input is JSON on stdin, not environment variables — the command is under <code>tool_input</code>. Only exit 2 blocks; exit 1 doesn't, so a crashing guard lets everything through. Remember to make the script executable. <code>/hooks</code> shows what is really registered.</details>
+          <div class="hw-src"><a href="#70" data-goto="70">Slide 70 · The contract</a> · <a href="#71" data-goto="71">Slide 71 · The events that matter</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>A guard on your files</h4><span class="l13-tag or">Hook · blocks</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The harness protects itself — the agent can't edit away its own limits.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a second <code>PreToolUse</code> hook, this time on the tools that edit and write, and this time answering in <b>JSON</b> instead of with an exit code. Deny writes to <code>.env*</code>, to <code>.claude/settings.json</code> and to your build output. Fixtures first, as before.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>A protected-path fixture prints a JSON <code>deny</code> with a reason and exits 0; a normal source file passes silently.</li><li>In a session, Claude is refused on <code>.env</code> and on the settings file, with your reason.</li><li>Its matcher fires only on the tools that write — not on every tool call.</li></ul></div>
+          <details><summary>Hint</summary>The fields you need are in the right-hand panel of slide 70. A matcher of plain names is an exact list. Wire this hook in before you test the settings file, and read the note in section B first.</details>
+          <div class="hw-src"><a href="#70" data-goto="70">Slide 70 · The contract</a> · <a href="#72" data-goto="72">Slide 72 · Configuration &amp; patterns</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>Feedback after every edit</h4><span class="l13-tag gr">Hook · feedback</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The agent hears about a broken rule the moment it breaks it.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a <code>PostToolUse</code> hook that checks each edited file against one project rule your linter can't express — a layer that must not import another, an API you've banned. Give a slow check an explicit timeout.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>A fixture that breaks the rule exits 2 with a finding on stderr; one that respects it stays silent.</li><li>In a session, Claude makes the violating edit, gets the finding, and fixes it in the same turn.</li><li>You can say why this hook didn't prevent the edit, and why that's fine here.</li></ul></div>
+          <details><summary>Hint</summary>The tool has already run, so exit 2 here is feedback, not a block. Files that have nothing to do with the rule should pass in milliseconds — check the path first.</details>
+          <div class="hw-src"><a href="#71" data-goto="71">Slide 71 · The events that matter</a> · <a href="#72" data-goto="72">Slide 72 · Configuration &amp; patterns</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>No "done" on red</h4><span class="l13-tag or">Hook · blocks</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>"Done" stops being the agent's opinion.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a <code>Stop</code> hook that runs your check command and refuses to let the turn end while it's red, passing the failure back to Claude. Then repeat exercise 2's plant and see who ends the turn.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>With a red check, Claude is sent back to work with the failure; it stops only once the check is green.</li><li>A check that can't be made green doesn't trap the session in an endless loop.</li><li>The hook has an explicit timeout long enough for your check command.</li></ul></div>
+          <details><summary>Hint</summary>The input carries <code>stop_hook_active</code> — it tells you this stop is already a retry. Decide what your hook does when it's true. Claude Code also forces an end after 8 consecutive blocks; don't lean on that.</details>
+          <div class="hw-src"><a href="#71" data-goto="71">Slide 71 · The events that matter</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>The audit trail</h4><span class="l13-tag gr">Hook · log</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>When someone asks "what did the agent do?", you can show them.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write one hook that appends a JSON line for every tool call, and for at least one other event, to <code>logs/agent-audit.jsonl</code>: when, which session, which event, which tool, on what. It must never stand in the way of the work.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>After a real session, every line of the log parses as JSON and has the same fields.</li><li>From the log alone you can answer: which files were written, and which commands ran?</li><li>Given broken input, or a log it can't write, the hook still exits 0.</li></ul></div>
+          <details><summary>Hint</summary>The audit pattern never blocks — catch your own errors. One script can serve several events: the input names which one fired. Keep secrets out of what you record.</details>
+          <div class="hw-src"><a href="#72" data-goto="72">Slide 72 · Configuration &amp; patterns</a> · <a href="#76" data-goto="76">Slide 76 · Reviews &amp; the audit trail</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>Rules, then a feature in Auto</h4><span class="l13-tag cy">Permissions</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Spend the autonomy you've just earned — on real work.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Set your project's <code>allow</code>, <code>ask</code> and <code>deny</code> rules so routine checks flow, pushing and installing stay your decision, and secrets can't be read. Then switch to Auto and give Claude one non-trivial feature for your file-browser. Stay out of it until it finishes.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works and your check command is green, with no edits by you.</li><li>In Auto, <code>git push</code> still stops and asks, and reading <code>.env</code> is still refused.</li><li>You read the audit log of the run and wrote down one thing you'd tighten and one you'd loosen.</li></ul></div>
+          <details><summary>Hint</summary><code>deny</code> beats <code>ask</code> beats <code>allow</code>. Entering Auto drops broad allow rules, so the classifier takes over those. Reach Auto with Shift+Tab — a project's settings can't turn it on. If your organisation has disabled it, use <code>acceptEdits</code> and say so in your notes.</details>
+          <div class="hw-src"><a href="#73" data-goto="73">Slide 73 · Three states you'll live in</a> · <a href="#74" data-goto="74">Slide 74 · allow · ask · deny</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>Your Responsibility Contract</h4><span class="l13-tag gr">Governance</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Policy a teammate can read — and a machine enforces.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a one-page <code>CONTRACT.md</code>: what the agent <b>may</b> do alone, what it <b>must ask</b> first, what it must <b>never</b> do, and when it should stop and report. Each row names its enforcer — a permission rule, a hook, or the words "advisory only". Then attack your own "never" rows.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Every row names a mechanism that exists in your repo.</li><li>You tried each "never" row in a session, and each one was refused.</li><li>Any row you couldn't enforce is now enforced, deleted, or marked as advisory.</li></ul></div>
+          <details><summary>Hint</summary>Write it as if for a new teammate on their first day. Lines in your <code>CLAUDE.md</code> shouting in capitals are good candidates: if it must never happen, it belongs here with a hook behind it.</details>
+          <div class="hw-src"><a href="#75" data-goto="75">Slide 75 · The Agent Responsibility Contract</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>Both reviews, before a human</h4><span class="l13-tag gr">Governance</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>By the time a person reads the diff, only judgment calls are left.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Run <code>/code-review</code> and <code>/security-review</code> on your exercise 8 feature. Compare what each one finds. Fix what's worth fixing, and write down your top three findings with what you decided about each.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Both ran on the same diff, and you can name something one caught that the other didn't, or say why they agreed.</li><li>The top three findings and your decisions are in the pull request or commit message.</li><li>Your check command is green after the fixes.</li></ul></div>
+          <details><summary>Hint</summary>Two threat models: "is this code right?" and "what if hostile input arrives?". For a file browser, think about paths. Don't ask a review for "high severity only" — ask for everything, then filter it yourself.</details>
+          <div class="hw-src"><a href="#76" data-goto="76">Slide 76 · /code-review, /security-review &amp; the audit trail</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>A run with a price cap</h4><span class="l13-tag gr">Cost</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Cost becomes one more signal you can see — and one more limit you can set.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a small script that runs a read-only audit of your project headless, with four rails: a read-only tool surface, a turn limit, a dollar cap and machine-readable output. Then put the session's cost on your status line, and look at where your own money goes.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The script prints the run's cost, its turn count and the result — and the agent could not have edited a file.</li><li>Your status line shows the live cost of the session.</li><li>You compared one task at two effort levels or models, and wrote down which you'd keep and why.</li></ul></div>
+          <details><summary>Hint</summary>There is no budget key in <code>settings.json</code> — the dollar cap is a flag of headless mode. A first turn in a repo with a big <code>.claude/</code> layer can cost about half a dollar, so set the cap with that in mind. <code>/statusline</code> can write the script for you.</details>
+          <div class="hw-src"><a href="#77" data-goto="77">Slide 77 · Cost mechanics</a> · <a href="#78" data-goto="78">Slide 78 · Two dials</a> · <a href="#79" data-goto="79">Slide 79 · Budgets, limits &amp; anti-patterns</a></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hw-end">Bring the repo to Level 7 — this harness is what lets the agent keep working after you leave the chair. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
 </div>
 </div>
 
@@ -5927,13 +6147,14 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane; Esc / ✕ close.
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 80's the Level 6 pane; Esc / ✕ close.
 //    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
 const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
 const HW_PANES={
   l13:{title:'Levels 1–3 <b>homework</b>', sub:'12 exercises · real features · <b>Esc</b> or ✕ to close', label:'Levels 1–3 homework', key:'rtL13Homework'},
   l4: {title:'Level 4 <b>homework</b>', sub:'11 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'},
-  l5: {title:'Level 5 <b>homework</b>', sub:'11 exercises · one mod you can click · <b>Esc</b> or ✕ to close', label:'Level 5 homework', key:'rtL5Homework'}};
+  l5: {title:'Level 5 <b>homework</b>', sub:'11 exercises · one mod you can click · <b>Esc</b> or ✕ to close', label:'Level 5 homework', key:'rtL5Homework'},
+  l6: {title:'Level 6 <b>homework</b>', sub:'11 exercises · one harness you can trust · <b>Esc</b> or ✕ to close', label:'Level 6 homework', key:'rtL6Homework'}};
 let hwCount=()=>{};
 function toggleHomework(which){   // no argument (Esc) or an open overlay → close; else open the named pane
   if(hw.classList.contains('open')){ hw.classList.remove('open'); return; }
