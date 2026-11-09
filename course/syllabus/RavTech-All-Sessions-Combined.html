@@ -3867,15 +3867,20 @@ You are the architecture reviewer for **file-browser** … Check only these five
   <h2 class="s-title">Tests, types &amp; linters — the red path</h2>
   <div class="s-body">
     <div class="flow lit-l6-path fragment" style="margin-bottom:16px">
-      <div class="node" style="--i:0"><div class="t">Agent edits</div><p><code>entryOrder.ts</code></p></div>
+      <div class="node" style="--i:0"><div class="t">Agent edits</div><p>changes the sort order in <code>entryOrder.ts</code></p></div>
       <div class="arr">→</div>
-      <div class="node" style="--i:1"><div class="t">Gates run</div><p>tsc · oxlint · parity</p></div>
+      <div class="node" style="--i:1"><div class="t">3 checks run</div><p>automatically, no human</p></div>
       <div class="arr">→</div>
-      <div class="node" style="--i:2;background:#fff0ee;border-color:var(--red)"><div class="t" style="color:var(--red)">Red</div><p>parity check is red</p></div>
+      <div class="node" style="--i:2;background:#fff0ee;border-color:var(--red)"><div class="t" style="color:var(--red)">Red = failed</div><p>types and lint pass; parity fails</p></div>
       <div class="arr">→</div>
-      <div class="node" style="--i:3"><div class="t">Agent reads it</div><p>the failing assertion</p></div>
+      <div class="node" style="--i:3"><div class="t">Agent fixes it</div><p>using the exact failure message</p></div>
       <div class="arr" style="color:var(--accent)">↺</div>
-      <div class="node" style="--i:4;background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b">Green</div><p>turn may end</p></div>
+      <div class="node" style="--i:4;background:#e9f9f1;border-color:var(--green)"><div class="t" style="color:#1a8f5b">Green = passed</div><p>only now can it stop</p></div>
+    </div>
+    <div class="grid3" style="margin-bottom:14px">
+      <div class="card compact fragment"><div class="h"><code>tsc</code> · do the types fit?</div><p>The TypeScript compiler. Catches wrong types without running the code.</p></div>
+      <div class="card compact fragment"><div class="h"><code>oxlint</code> · any code mistakes?</div><p>A linter: it scans the code for bad patterns. Here, even a warning fails.</p></div>
+      <div class="card compact fragment"><div class="h">parity · do both readers match?</div><p>The app reads folders in two ways. This runs the real code to confirm both give the same result.</p></div>
     </div>
     <div class="grid3">
       <div class="card compact fragment"><div class="h">🧪 The test is the judge</div><p>Not the agent's self-assessment. Tests scale better than human review — they run on every change.</p></div>
@@ -3885,7 +3890,7 @@ You are the architecture reviewer for **file-browser** … Check only these five
     <p class="take fragment">Strict types pay off triple with agents — every invariant in the type system is one fewer thing the agent can get wrong.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 6</b> · Backpressure</span></div>
-  <div class="notes-src"><b>Point:</b> Agent changes → gates run → red → agent <b>sees</b> it → fixes.<br><b>Say:</b> The test is the judge, not self-assessment · types and linters give machine-readable feedback (line, expected, actual).<br><b>Rule:</b> Constraints ("pass the tests"), not checklists ("do A then B").<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/red-parity.patch</code> → flips folders-before-files in <code>src/lib/sources/entryOrder.ts</code> ② in Claude: "tidy the comments in entryOrder.ts" ③ <code>stop-gate.mjs</code> blocks: "parity check is red" → Claude fixes it ④ counter-example: <code>patch -p1 &lt; demo/layer-violation.patch</code> → tsc + oxlint green, only <code>post-edit-check.mjs</code> catches it<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/red-parity.patch</code> if Claude didn't fix; <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
+  <div class="notes-src"><b>Point:</b> Agent changes → gates run → red → agent <b>sees</b> it → fixes.<br><b>Say:</b> Three checks, three different questions: <code>tsc</code> = do the types fit? · <code>oxlint</code> = any bad code patterns? · parity = do the app's two ways of reading a folder give the same result? · Key moment: flip the folders-before-files sort and the code still has valid types and clean lint — only parity fails, because only parity <b>runs</b> the code · The test is the judge, not self-assessment · types and linters give machine-readable feedback (line, expected, actual).<br><b>Rule:</b> Constraints ("pass the tests"), not checklists ("do A then B").<br><b>Demo:</b> ① <code>patch -p1 &lt; demo/red-parity.patch</code> → flips folders-before-files in <code>src/lib/sources/entryOrder.ts</code> ② in Claude: "tidy the comments in entryOrder.ts" ③ <code>stop-gate.mjs</code> blocks: "parity check is red" → Claude fixes it ④ counter-example: <code>patch -p1 &lt; demo/layer-violation.patch</code> → tsc + oxlint green, only <code>post-edit-check.mjs</code> catches it<br><b>Reset:</b> <code>patch -R -p1 &lt; demo/red-parity.patch</code> if Claude didn't fix; <code>patch -R -p1 &lt; demo/layer-violation.patch</code>; <code>git -C ../.. status --short projects/file-browser</code> clean.</div>
 </section>
 
 <!-- ═══ L6 · 4 · Hooks — what a hook is, the lifecycle ═══ -->
