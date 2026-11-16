@@ -4402,8 +4402,8 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <div class="split" style="grid-template-columns:1.32fr 1fr;gap:20px;align-items:stretch">
       <div class="anim-l7-fan fragment">
         <span class="l7-ph" style="left:14px">Scan<b>1 × haiku</b></span>
-        <span class="l7-ph" style="left:118px">Audit<b>parallel = barrier</b></span>
-        <span class="l7-ph" style="left:350px">Verify<b>pipeline = no barrier</b></span>
+        <span class="l7-ph" style="left:118px">Audit<b>parallel · wait for all</b></span>
+        <span class="l7-ph" style="left:350px">Verify<b>pipeline · each on its own</b></span>
         <span class="l7-ph" style="left:556px">Synth<b>1 × sonnet</b></span>
         <div class="l7-fn scan">scan</div>
         <div class="l7-lane" style="left:108px;top:52px;width:224px"></div>
@@ -4440,12 +4440,12 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       </div>
     </div>
     <div class="grid4 l7-cards l7-tight fragment" style="gap:10px;margin-top:12px">
-      <div class="card compact"><div class="h"><code>agent(prompt, opts)</code></div><p>one subagent — <code>agentType</code> reuses the read-only definition; <code>model</code> · <code>schema</code> · <code>effort</code></p></div>
-      <div class="card compact"><div class="h"><code>parallel([…])</code></div><p>a <b>barrier</b>: awaits all — Audit needs every finding before deduping</p></div>
-      <div class="card compact"><div class="h"><code>pipeline(items, stage)</code></div><p><b>no barrier</b>: each finding flows to its own skeptic — <code>real=true</code> only if unrefuted</p></div>
-      <div class="card compact"><div class="h"><code>phase</code> · <code>log</code> · <code>args</code> · <code>budget</code></div><p>globals injected by the runtime — no <code>import</code>; <code>args</code> is whatever follows <code>/spine-sweep</code></p></div>
+      <div class="card compact"><div class="h"><code>agent(prompt, opts)</code></div><p><b>Does the work.</b> Starts one subagent. <code>opts</code> picks its <code>model</code>, <code>agentType</code> and <code>schema</code>.</p></div>
+      <div class="card compact"><div class="h"><code>parallel([…])</code></div><p><b>All at once, wait for all.</b> Like <code>Promise.all</code> — Audit needs every finding before it moves on.</p></div>
+      <div class="card compact"><div class="h"><code>pipeline(items, stage…)</code></div><p><b>Each item on its own.</b> Every finding goes to its own skeptic — a slow one holds nobody up.</p></div>
+      <div class="card compact"><div class="h"><code>phase('Title')</code></div><p><b>Just a label.</b> Does no work — names the stage in <code>/workflows</code>. Must match <code>meta.phases</code>.</p></div>
     </div>
-    <p class="take fragment" style="max-width:none;margin-top:12px"><code>node .claude/workflows/spine-sweep.js</code> fails by design — <code>SyntaxError: Illegal return statement</code>: the runtime wraps the script and injects its globals. A tiny API; branches, loops and retries are just <code>if</code> / <code>while</code>.</p>
+    <p class="take fragment" style="max-width:none;margin-top:12px"><b>No <code>import</code>.</b> The Workflow runtime injects these as globals (plus <code>log</code> and <code>args</code>) — so plain <code>node spine-sweep.js</code> fails. Everything else is ordinary JavaScript: <code>if</code>, <code>while</code>, <code>await</code>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
 </section>
