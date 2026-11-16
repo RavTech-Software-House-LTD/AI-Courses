@@ -73,8 +73,9 @@ const DIMENSIONS = [
 
 const root = typeof args === 'string' && args.trim() ? args.trim() : 'src/';
 
-// Token budget: set by a `+500k`-style directive in the prompt. Without one
-// `budget.total` is null and `remaining()` is Infinity, so keep a static cap.
+// Token budget: `budget.total` is the turn's token target when one is set; without
+// one it is null and `remaining()` is Infinity, so keep a static cap. On 2.1.323
+// neither `/spine-sweep +200k` (that is `args`) nor `+500k` in a plain prompt set it.
 const VERIFY_CAP = budget.total ? Math.max(3, Math.floor(budget.remaining() / 40_000)) : 12;
 log(`verify cap: ${VERIFY_CAP}${budget.total ? ` (budget ${Math.round(budget.remaining() / 1000)}k tokens left)` : ' (no budget directive)'}`);
 
@@ -85,6 +86,7 @@ const scan = await agent(
   {
     label: 'scan',
     phase: 'Scan',
+    agentType: 'layer-reviewer', // read-only tools: without it the scan reaches for Bash and stalls on a permission prompt you cannot see from /workflows
     model: 'haiku',
     schema: { type: 'object', required: ['files'], properties: { files: { type: 'array', items: { type: 'string' } } } },
   },
@@ -108,6 +110,7 @@ const audits = await parallel(
 
 const seen = new Set();
 const findings = audits
+  .filter(Boolean) // a failed agent comes back as null — skip it, don't crash the run
   .flatMap((a) => a.findings)
   .filter((f) => {
     const k = `${f.file}:${f.line}:${f.rule}`;
@@ -120,12 +123,12 @@ log(`audit: ${findings.length} unique findings`);
 
 // ---- Verify (pipeline = no barrier: each finding proceeds independently) -----
 phase('Verify');
-const verified = await pipeline(findings, (f) =>
+const verified = (await pipeline(findings, (f) =>
   agent(
     `You are a skeptic. Try to REFUTE this finding by reading the file yourself:\n${JSON.stringify(f, null, 2)}\nIs it a genuine violation of the stated rule in file-browser's architecture (CLAUDE.md §1)? Answer real=true only if you could not refute it.`,
     { label: `verify:${f.file}:${f.line}`, phase: 'Verify', agentType: 'layer-reviewer', model: 'sonnet', schema: VERDICT_SCHEMA },
   ).then((v) => ({ ...f, verdict: v })),
-);
+)).filter(Boolean); // same null rule for a failed skeptic
 const confirmed = verified.filter((f) => f.verdict?.real);
 log(`verify: ${confirmed.length} confirmed, ${verified.length - confirmed.length} refuted`);
 

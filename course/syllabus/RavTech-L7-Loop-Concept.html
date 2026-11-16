@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/loop — what it is for · RavTech L7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── Concept animation — RavTech theme, authored at 1280×720 and scaled to fit ──
+   This is the "explain the mechanism" form: panels laid out for the concept,
+   highlights / arrows / badges per scene, a caption footer, a recap card.
+   Content is defined in the CONFIG script at the bottom; the engine is generic. */
+:root{
+  --navy:#0a1f3d;--navy-deep:#061530;--dim:#0e2748;--dim-2:#132f56;
+  --blue:#1e4d8b;--cyan:#00c8ff;--accent:#ff7a00;--red:#dc4b3e;--green:#2bbd7e;
+  --text:#e8f0fa;--text-soft:#b7c6da;--text-muted:#7c8aa3;--border:#22406b;
+  --ui:'Heebo',system-ui,-apple-system,sans-serif;--head:'Rubik',var(--ui);
+  --mono:'JetBrains Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy-deep);color:var(--text);font-family:var(--ui)}
+body{overflow:hidden}
+#wrap{position:fixed;inset:0}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:var(--navy);transform-origin:top left;overflow:hidden;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(0,200,255,.10),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(255,122,0,.08),transparent 50%)}
+.mono,code,.code,.term{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.stage.noanim *{transition:none!important;animation:none!important}
+.stage.noanim .tl{opacity:1;transform:none}
+
+/* header */
+.hdr{position:absolute;left:0;top:0;right:0;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--border)}
+.hdr .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;white-space:nowrap}
+.hdr h1{margin:0;font-size:20px;font-weight:700;font-family:var(--head);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .path{margin-left:auto;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.hdr .path b{color:var(--text-soft);font-weight:600}
+.hdr .deeplink{color:var(--cyan);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.hdr .deeplink:hover{border-color:var(--cyan);background:rgba(0,200,255,.08)}
+
+/* panels */
+.panel{position:absolute;background:var(--dim);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .5s,border-color .5s,opacity .5s;opacity:.72;display:flex;flex-direction:column}
+.panel.on{opacity:1;border-color:var(--cyan);box-shadow:0 0 0 1px rgba(0,200,255,.35),0 18px 40px rgba(0,0,0,.35)}
+.panel.hot{opacity:1;border-color:var(--red);box-shadow:0 0 0 1px rgba(220,75,62,.45),0 18px 40px rgba(0,0,0,.35)}
+.panel.good{opacity:1;border-color:var(--green);box-shadow:0 0 0 1px rgba(43,189,126,.4),0 18px 40px rgba(0,0,0,.35)}
+.panel.hidden{opacity:0;pointer-events:none}
+.pbar{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;background:rgba(0,0,0,.25);border-bottom:1px solid var(--border);font-size:11.5px;color:var(--text-soft);flex:none;position:relative}
+.pbar .dot{width:9px;height:9px;border-radius:50%;background:#2a4a75}
+.pbar .dot:first-child{background:var(--cyan)}
+.pbar .nm{font-family:var(--mono);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .tag{margin-left:auto;flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.pbar .tag.live{color:var(--accent);font-weight:700}
+.pbadge{display:none;flex:none;margin-left:8px;font-size:10.5px;font-weight:800;padding:1px 9px;border-radius:20px;font-family:var(--mono);white-space:nowrap;animation:pop .35s ease-out}
+.pbadge.show{display:inline-block}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pbadge.red{background:var(--red);color:#fff}.pbadge.green{background:var(--green);color:#04261a}.pbadge.orange{background:var(--accent);color:#1a0d00}.pbadge.cyan{background:var(--cyan);color:var(--navy)}
+.pbody{flex:1;min-height:0;overflow:hidden;position:relative}
+
+/* code panel */
+.code{padding:4px 0;font-size:11.5px;line-height:17px;color:#c9d6e8;white-space:pre}
+.ln{display:flex;padding:0 6px 0 0;border-left:3px solid transparent;transition:background .35s,border-color .35s,color .35s}
+.ln .n{width:32px;flex:none;text-align:right;padding-right:8px;color:#4e6a92;user-select:none}
+.ln .c{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.ln.hl{background:rgba(0,200,255,.13);border-left-color:var(--cyan);color:#fff}
+.ln.hot{background:rgba(220,75,62,.20);border-left-color:var(--red);color:#fff}
+.ln.ok{background:rgba(43,189,126,.16);border-left-color:var(--green);color:#fff}
+.ln .k{color:#7fd8ff}.ln .s{color:#ffd28a}.ln .cm{color:#6f86a8;font-style:italic}.ln .num{color:#c9b5ff}
+
+/* terminal / session panel */
+.term{padding:10px 14px;font-size:12.5px;line-height:19px;color:#d8e3f2;height:100%;overflow:hidden;white-space:pre-wrap;word-break:break-word;display:flex;flex-direction:column;justify-content:flex-end}
+.tl{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.tl.show{opacity:1;transform:none}
+.tl.u{color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:4px 9px;margin:6px 0 3px}.tl.u b{color:var(--cyan)}
+.tl.cl{color:#e8f0fa}.tl.cl .b{color:var(--accent)}
+.tl.tool{color:#fff;font-weight:700}.tl.tool .b{color:var(--accent)}
+.tl.res{color:var(--text-soft);padding-left:20px}
+.tl.err{color:#ffb3aa;padding-left:20px}.tl.err b{color:#ff6f60}
+.tl.okr{color:#9fe8c6;padding-left:20px}
+.tl.hook{color:#ffc98a;padding-left:20px}
+.tl.sh{color:#fff}.tl.sh::before{content:'$ ';color:var(--cyan)}
+.tl.out{color:var(--text-muted)}
+.tl.dim{color:var(--text-muted)}
+.tl.gap{height:8px}
+.badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;vertical-align:1px;font-family:var(--ui)}
+.badge.wait{background:rgba(255,122,0,.18);color:var(--accent);border:1px solid rgba(255,122,0,.5)}
+.badge.blk{background:rgba(220,75,62,.2);color:#ff8d80;border:1px solid rgba(220,75,62,.6)}
+.badge.ok{background:rgba(43,189,126,.18);color:#7fe0b3;border:1px solid rgba(43,189,126,.55)}
+.badge.info{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.4)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* state panel (free html: slots, chips, tables) */
+.state{padding:10px 12px;font-size:12px;line-height:1.5;height:100%;overflow:hidden}
+.slot{border-radius:8px;border:1px solid var(--border);padding:6px 10px;margin-bottom:6px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:rgba(0,0,0,.14);transition:border-color .4s,background .4s,opacity .4s}
+.slot .n{font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .k{font-size:10.5px;color:var(--text-muted);grid-column:1/3}
+.slot .v{font-family:var(--mono);font-size:11px;color:var(--text-muted);white-space:nowrap}
+.slot.on{border-color:rgba(0,200,255,.55);background:rgba(0,200,255,.08)}.slot.on .v{color:var(--cyan)}
+.slot.ghost{border-style:dashed;opacity:.55}
+.slot.good{border-color:rgba(43,189,126,.5);background:rgba(43,189,126,.07)}.slot.good .v{color:var(--green)}
+.slot.bad{border-color:rgba(220,75,62,.5);background:rgba(220,75,62,.08)}.slot.bad .v{color:#ff8d80}
+.chip{display:inline-block;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:4px;padding:1px 6px;line-height:1.5;margin-left:6px}
+.chip.cy{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.35)}
+.chip.or{background:rgba(255,122,0,.12);color:#ffb26b;border:1px solid rgba(255,122,0,.4)}
+.chip.gr{background:rgba(43,189,126,.14);color:#7fe0b3;border:1px solid rgba(43,189,126,.4)}
+.chip.rd{background:rgba(220,75,62,.14);color:#ff8d80;border:1px solid rgba(220,75,62,.4)}
+.state table{border-collapse:collapse;width:100%;font-size:11.5px}
+.state td,.state th{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.state th{color:var(--text-muted);font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.state code{background:rgba(255,255,255,.07);padding:0 4px;border-radius:3px;font-size:11px}
+.big{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)}
+
+/* floating cards (a payload, a callout) */
+.card{position:absolute;background:#08172e;border:1px solid var(--accent);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateX(24px) scale(.96);transition:opacity .5s,transform .5s;pointer-events:none;z-index:5}
+.card.show{opacity:1;transform:none}
+.card.cy{border-color:var(--cyan)}.card.cy .ct{color:var(--cyan);border-bottom-color:rgba(0,200,255,.35)}
+.card .ct{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:7px 12px;border-bottom:1px solid rgba(255,122,0,.35);font-weight:700}
+.card .ct span{color:var(--text-muted);letter-spacing:0;text-transform:none;font-weight:400;margin-left:8px}
+.card pre{margin:0;padding:8px 12px 10px;font-size:11.5px;line-height:17px;color:#d8e3f2;font-family:var(--mono)}
+.card .k{color:#7fd8ff}.card .s{color:#ffd28a}.card .hi{background:rgba(220,75,62,.28);color:#fff;border-radius:3px;padding:0 3px}.card .hi.ok{background:rgba(43,189,126,.3)}
+.card .body{padding:10px 12px;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+
+/* arrows */
+#arrows{position:absolute;inset:0;pointer-events:none;z-index:6}
+#arrows path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 6;opacity:0;transition:opacity .4s}
+#arrows path.show{opacity:1;animation:dash 1.2s linear infinite}
+#arrows path.cy{stroke:var(--cyan)}#arrows path.or{stroke:var(--accent)}#arrows path.rd{stroke:var(--red)}#arrows path.gr{stroke:var(--green)}
+#arrows text{font-family:var(--mono);font-size:11px;font-weight:700;fill:#fff;opacity:0;transition:opacity .4s}
+#arrows text.show{opacity:1}
+#arrows rect{fill:var(--navy);opacity:0;transition:opacity .4s}#arrows rect.show{opacity:.95}
+@keyframes dash{to{stroke-dashoffset:-28}}
+
+/* footer / caption */
+.foot{position:absolute;left:0;right:0;bottom:0;height:116px;border-top:1px solid var(--border);background:rgba(6,21,48,.85);backdrop-filter:blur(6px);padding:12px 24px 10px;display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.stepno{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.stepno span{color:var(--text-muted);font-weight:500;letter-spacing:0;text-transform:none;margin-left:8px}
+.captitle{font-size:19px;font-weight:700;font-family:var(--head);margin:2px 0 4px;letter-spacing:-.01em}
+.caption{font-size:13.5px;line-height:1.45;color:var(--text-soft);max-width:900px}
+.caption code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:12px}
+.caption em{color:var(--accent);font-style:normal;font-weight:600}
+.ctrls{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.btns{display:flex;gap:6px}
+.btn{cursor:pointer;background:var(--dim-2);border:1px solid var(--border);color:#fff;font:600 12px var(--ui);padding:6px 11px;border-radius:8px}
+.btn:hover{border-color:var(--cyan)}
+.btn.play{background:var(--cyan);color:var(--navy);border-color:var(--cyan);min-width:74px}
+.btn.rst{color:var(--text-soft)}
+select.btn{padding:5px 8px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:6px;border-radius:3px;background:#22406b;cursor:pointer;transition:background .3s,width .3s}
+.dots i.done{background:var(--blue)}.dots i.now{background:var(--cyan);width:24px}
+.keys{font-size:10.5px;color:var(--text-muted)}
+.keys b{color:var(--text-soft);font-weight:600;background:rgba(255,255,255,.07);padding:0 5px;border-radius:3px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--cyan);width:0;transition:width .3s linear}
+
+/* recap overlay */
+#recap{position:absolute;left:96px;top:86px;width:1088px;height:480px;background:rgba(6,21,48,.96);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:26px 32px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:8}
+#recap.show{opacity:1;transform:none}
+#recap h2{margin:0 0 4px;font-size:24px;font-weight:700;font-family:var(--head)}
+#recap .sub{color:var(--text-soft);font-size:13.5px;margin-bottom:18px}
+#recap .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+#recap .rcard{background:var(--dim);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-height:200px}
+#recap .rcard h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+#recap .rcard ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+#recap .rcard li{margin-bottom:6px}
+#recap .rcard b{color:#fff}
+#recap code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:11.5px}
+#recap .try{margin-top:16px;background:#08172e;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#fff}
+#recap .try .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-right:10px}
+
+/* plain "explain + terminal" layout: bigger type, terminal reads top-down */
+.term{justify-content:flex-start;font-size:13px;line-height:20px;padding:14px 16px}
+#s-explain{padding:20px 24px;font-size:14.5px}
+#s-explain table{font-size:14px}
+#s-explain td,#s-explain th{padding:8px 8px;line-height:1.45}
+#s-explain th{font-size:11px}
+#s-explain code{font-size:12.5px;color:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><div class="stage" id="stage">
+  <div class="hdr"><span class="kick" id="kick"></span><h1 id="title"></h1><span class="path" id="pathlbl"></span><a class="deeplink" id="deepLink" hidden target="_blank" rel="noopener"></a></div>
+  <div id="panels"></div>
+  <div id="cards"></div>
+  <svg id="arrows" width="1280" height="720"></svg>
+  <div id="recap"></div>
+  <div class="foot">
+    <div><div class="stepno"><span id="stepNo"></span></div><div class="captitle" id="capTitle"></div><div class="caption" id="capText"></div></div>
+    <div class="ctrls">
+      <div class="btns"><button class="btn rst" id="bRst">⟲</button><button class="btn" id="bPrev">◀</button><button class="btn play" id="bPlay">▶ Play</button><button class="btn" id="bNext">▶</button>
+        <select class="btn" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+      <div class="dots" id="dots"></div>
+      <div class="keys"><b>Space</b> play/pause · <b>← →</b> step · <b>R</b> restart · <b>F</b> fullscreen</div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div></div>
+
+<script>/* config errors show on the stage instead of a blank page */
+window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;top:12px;right:12px;z-index:99;background:#dc4b3e;color:#fff;font:600 14px/1.4 Heebo,system-ui,sans-serif;padding:10px 14px;border-radius:8px;white-space:pre-wrap';d.textContent='Config error: '+e.message+(e.lineno?' (line '+e.lineno+')':'');document.body.appendChild(d);});</script>
+<script id="conceptConfig">
+/* ══════════════════════════════════════════════════════════════════════════
+   CONFIG — /loop concept page (Level 7 · Loop Engineering), the plain version:
+   one idea per step, the explanation on the left, the real terminal on the right.
+   Terminal lines, ids, times and numbers come from the real run recorded in
+   .scratch-demo/runs/l7/loop-MANIFEST.md (Claude Code 2.1.323, 2026-11-13).
+   Syntax, use cases and limits follow code.claude.com/docs/en/scheduled-tasks.
+   ══════════════════════════════════════════════════════════════════════════ */
+window.CONCEPT = (function(){
+  /* ---------- plain building blocks for the left panel ---------- */
+  const LBL=s=>`<div style="font:700 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 6px">${s}</div>`;
+  const CMD=s=>`<div style="font:500 15px/22px var(--mono);color:#fff;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;padding:9px 13px;margin:0 0 16px"><span style="color:var(--accent);font-weight:700">❯</span> ${s}</div>`;
+  const TXT=s=>`<div style="font-size:15.5px;line-height:1.5;color:var(--text);margin:0 0 16px">${s}</div>`;
+  const OL=a=>`<div style="margin:0 0 14px">`+a.map((s,i)=>`<div style="display:flex;gap:11px;align-items:flex-start;margin:0 0 9px"><span style="flex:none;width:23px;height:23px;border-radius:50%;background:var(--cyan);color:var(--navy);font:800 12.5px/23px var(--ui);text-align:center">${i+1}</span><span style="font-size:14.5px;line-height:1.5;color:var(--text-soft)">${s}</span></div>`).join('')+`</div>`;
+  const BOX=(color,head,s)=>`<div style="border-left:3px solid ${color};background:rgba(0,0,0,.2);border-radius:0 8px 8px 0;padding:9px 13px;margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--text-soft)"><b style="color:${color}">${head}</b> ${s}</div>`;
+  const WARN=s=>BOX('var(--accent)','Watch out:',s);
+  const ALSO=s=>BOX('var(--cyan)','Same idea:',s);
+  const RULE=s=>BOX('var(--green)','Rule:',s);
+  const b=s=>`<b style="color:#fff">${s}</b>`;
+
+  /* ---------- one view per step ---------- */
+  const E1=LBL('In one sentence')+TXT(`${b('/loop')} sends the same prompt to Claude again and again, on a schedule, for as long as this session stays open.`)+
+    LBL('Good for')+TXT('Checking a deployment · keeping an eye on a pull request · coming back to a long build.')+
+    LBL('Three ways to type it')+`<table><tr><th>You type</th><th>How often</th><th>Which prompt</th></tr>
+<tr><td><code>/loop 5m check the deploy</code></td><td>every 5 minutes</td><td>yours</td></tr>
+<tr><td><code>/loop check the deploy</code></td><td>Claude chooses each wait</td><td>yours</td></tr>
+<tr><td><code>/loop 2m</code> &nbsp;or&nbsp; <code>/loop</code></td><td>every 2 minutes, or Claude chooses</td><td>the file <code>.claude/loop.md</code> (no file: a built-in maintenance prompt)</td></tr></table>`;
+
+  const E2=LBL('Case 1 · you type')+CMD('/loop 2m')+
+    LBL('Use it when')+TXT('You want the same check every few minutes while you work on something else.')+
+    LBL('What happens')+OL([
+      `There is no prompt, so Claude reads it from ${b('.claude/loop.md')}. Here that file says: run the tests, print one status line, edit nothing.`,
+      'Claude creates a scheduled task that fires every 2 minutes.',
+      `The first check runs ${b('right away')}. It does not wait 2 minutes.`])+
+    ALSO('with your own prompt: <code>/loop 5m check if the deployment finished and tell me what happened</code>');
+
+  const E3=LBL('Two minutes later')+TXT(`The task fires ${b('by itself')}. You typed nothing. Claude runs the prompt again and prints the result.`)+
+    LBL('What happens')+OL([
+      'The clock reaches the next tick.',
+      'Claude runs the same checks.',
+      `Nothing is different, so it answers ${b('no change')} and goes quiet again.`])+
+    WARN(`every tick is a full turn that re-reads the whole conversation. This quiet tick used about ${b('144k tokens')} to print two words. The 32-minute session ran 11 ticks and cost ${b('$2.56')}.`)+
+    RULE('pick the longest interval you can live with.');
+
+  const E4=LBL('Something breaks')+TXT('In another terminal, someone breaks a test. Nothing happens until the next tick. Then the loop sees it.')+
+    LBL('What happens')+OL([
+      'The 3:14 tick runs the checks and finds 7 failing.',
+      `It names the first failing line and prints ${b('parity: red')}.`,
+      `It ${b('stops there')}. Zero files edited.`])+
+    RULE(`a loop does what its prompt says. This prompt says “edit nothing”, so the loop ${b('tells you')} and you decide. Write the prompt to match how much you trust it.`);
+
+  const E5=LBL('Case 2 · you type')+CMD('/loop check whether npm test is green and report one line')+
+    LBL('Use it when')+TXT('You do not know how often to check. Let Claude decide.')+
+    LBL('What happens')+OL([
+      'A prompt and no interval: Claude runs it once, now.',
+      `Then Claude ${b('chooses the next wait itself')}, between 1 minute and 1 hour. Here: 20 minutes, because the tests were green.`,
+      `Press ${b('Esc')} while it waits and the loop is over.`])+
+    ALSO('watch a pull request: <code>/loop check whether CI passed and address any review comments</code>');
+
+  const E6=LBL('Case 3 · you type')+CMD('/loop 1m /explain-ad 13')+
+    LBL('Use it when')+TXT('You already have a command or skill, and you want it to run again on every tick.')+
+    LBL('What happens')+OL([
+      'Claude schedules the command as the prompt.',
+      `On each tick the command ${b('really runs')}, as if you typed it.`])+
+    ALSO('<code>/loop 20m /review-pr 1234</code>')+
+    WARN(`this only works for commands Claude may start by itself. Built-in commands (${b('/model')}, ${b('/clear')}, ${b('/goal')}) arrive as plain text and do nothing. No error is shown.`);
+
+  const E7=LBL('How to stop a loop')+TXT('It depends on which kind you started.')+
+    `<table><tr><th>Kind of loop</th><th>Esc</th><th>How to stop it</th></tr>
+<tr><td>${b('Claude chooses the pace')}<br><span style="color:var(--text-muted)">no interval</span></td><td style="color:#7fe0b3;font-weight:700">stops it</td><td>Press <code>Esc</code> while it waits</td></tr>
+<tr><td>${b('Fixed interval')}<br><span style="color:var(--text-muted)"><code>/loop 2m …</code></span></td><td style="color:#ff8d80;font-weight:700">does nothing</td><td>Ask Claude: <code>cancel the loop</code></td></tr>
+<tr><td>${b('Either')}</td><td></td><td>Close the session, or wait 7 days</td></tr></table><div style="height:14px"></div>`+
+    RULE(`not sure what is running? Ask ${b('what scheduled tasks do I have?')}`);
+
+  const E8=LBL('Three limits to remember')+OL([
+      `${b('It lives in this session.')} Close Claude Code and the loop is gone. It also expires by itself after 7 days.`,
+      `${b('The shortest interval is 1 minute.')}`,
+      `${b('A tick never interrupts.')} If Claude is busy, the tick waits until the turn ends.`])+
+    WARN(`one unanswered permission prompt holds back every tick behind it. In the run on the right, the 3:25 tick waited 29 seconds for someone to press Enter. Do not leave a loop alone if it can ask for approval.`);
+
+  const E9=LBL('Which tool for which sentence')+`<table><tr><th>You are saying</th><th>Use</th></tr>
+<tr><td>“${b('Every')} 5 minutes, check …”</td><td><code>/loop</code> — driven by time</td></tr>
+<tr><td>“Keep going ${b('until')} the tests pass”</td><td><code>/goal</code> — driven by a condition</td></tr>
+<tr><td>“Run it tonight, laptop ${b('closed')}”</td><td>a cloud routine — <code>/schedule</code></td></tr></table><div style="height:14px"></div>`+
+    LBL('They work together, through you')+OL([
+      'The loop reported red.',
+      'You cancelled it and typed <code>/goal</code> with a condition that can be proved.',
+      `One edit later: ${b('Goal achieved')}.`]);
+
+  const on={on:true};
+  return {
+  meta:{
+    kicker:'Loop Engineering · /loop',
+    title:'/loop — what it is for, in three cases',
+    path:'projects/file-browser · <b>.claude/loop.md</b>',
+    deepDive:{href:'RavTech-L7-Deep-Dive.html',label:'Deep dive'},
+  },
+  panels:[
+    {id:'explain',kind:'state',title:'the idea',tag:'',x:20,y:72,w:640,h:534,html:E1},
+    {id:'sess',kind:'term',title:'claude · file-browser',tag:'what you see in the terminal',x:672,y:72,w:588,h:534,welcome:'Claude Code v2.1.323 · Opus 5.5 with high effort'},
+  ],
+  cards:[],
+  lines:{
+    uLoop:{c:'u',h:'<b>❯</b> /loop 2m'},
+    cron:{c:'tool',h:'<span class="b">⏺</span> CronCreate(*/2 * * * *: &lt;&lt;loop.md&gt;&gt;)'},
+    cronR:{c:'res',h:'⎿  Scheduled 86a245c2 (Every 2 minutes, next run 3:13 PM)'},
+    first1:{c:'res',h:'Searched for 1 pattern, ran 2 shell commands'},
+    first2:{c:'cl',h:'<span class="b">⏺</span> I\'ve set up a loop that runs the .claude/loop.md checks every 2 minutes. The first run came back clean.'},
+    dots:{c:'dim',h:'  …'},
+    green:{c:'okr',h:'parity: green · layer violations: 0 · banned APIs: 0'},
+    baked9:{c:'dim',h:'✻ Baked for 9s · done 3:11 PM'},
+    fire312:{c:'hook',h:'✻ Running scheduled task (Nov 13 3:12pm)<span class="badge info">tick</span>'},
+    ran1:{c:'res',h:'Ran 1 shell command'},
+    nochange:{c:'cl',h:'<span class="b">⏺</span> no change'},
+    brewed5:{c:'dim',h:'✻ Brewed for 5s · done 3:12 PM'},
+    chk:{c:'tool',h:'<span class="b">⏺</span> Checking npm test exit code'},
+    chkR:{c:'res',h:'⎿  $ npm test &gt;/dev/null 2&gt;&amp;1; echo "exit=$?"'},
+    perm:{c:'err',h:'Bash command · This command requires approval · Do you want to proceed?<span class="badge wait">3:25 tick is due · waiting</span>'},
+    fire325:{c:'hook',h:'✻ Running scheduled task (Nov 13 3:25pm)<span class="badge info">fired at 3:25:40</span>'},
+    fire314:{c:'hook',h:'✻ Running scheduled task (Nov 13 3:14pm)<span class="badge info">tick</span>'},
+    ran2:{c:'res',h:'Ran 2 shell commands'},
+    red1:{c:'cl',h:'<span class="b">⏺</span> The parity check has gone red: 7 of 26 checks fail.'},
+    red2:{c:'res',h:'The first failure is in src/lib/sources/entryOrder.ts:44. …'},
+    redS:{c:'err',h:'<b>parity: red · layer violations: 0 · banned APIs: 0</b>'},
+    red3:{c:'res',h:'… This loop only reports and edits nothing, so run the fix through /goal yourself.<span class="badge ok">0 files edited</span>'},
+    uSelf:{c:'u',h:'<b>❯</b> /loop check whether npm test is green and report one line'},
+    self1:{c:'cl',h:'<span class="b">⏺</span> npm test is green: 26 of 26 checks pass.'},
+    self2:{c:'res',h:'This loop sets its own pace and doesn\'t watch for any event. The next check is at 15:41, about 20 minutes from now. Press Esc to stop it.'},
+    baked12:{c:'dim',h:'✻ Baked for 12s · done 3:20 PM'},
+    esc:{c:'okr',h:'<span style="display:block;text-align:right">Pending wakeup cancelled<span class="badge wait">Esc</span></span>'},
+    uList:{c:'u',h:'<b>❯</b> what scheduled tasks do I have?'},
+    list:{c:'tool',h:'<span class="b">⏺</span> CronList'},
+    listR:{c:'res',h:'⎿  86a245c2 Every 2 minutes (recurring) [session-only], next run 3:17 PM: &lt;&lt;loop.md&gt;&gt;'},
+    uCancel:{c:'u',h:'<b>❯</b> cancel the loop'},
+    del:{c:'tool',h:'<span class="b">⏺</span> CronDelete(86a245c2)'},
+    delR:{c:'okr',h:'⎿  Cancelled 86a245c2'},
+    uEx:{c:'u',h:'<b>❯</b> /loop 1m /explain-ad 13'},
+    cronE:{c:'tool',h:'<span class="b">⏺</span> CronCreate(*/1 * * * *: /explain-ad 13)'},
+    cronER:{c:'res',h:'⎿  Scheduled 1eb50082 (Every minute, next run 3:28 PM)'},
+    fire329:{c:'hook',h:'✻ Running scheduled task (Nov 13 3:29pm)'},
+    exRow:{c:'u',h:'<b>❯</b> /explain-ad 13<span class="badge ok">the command runs</span>'},
+    exTxt:{c:'cl',h:'<span class="b">⏺</span> The scheduled job fired, and this time the skill really ran: Claude Code loaded /explain-ad as a command, unlike /goal, which arrived as plain text.'},
+    uGoal:{c:'u',h:'<b>❯</b> /goal node --experimental-strip-types checks/adapter-parity.ts exits 0 and no file outside src/lib/sources/entryOrder.ts changed, or stop after 20 turns'},
+    goalSet:{c:'res',h:'⎿  Goal set: node --experimental-strip-types checks/adapter-parity.ts exits 0 and no file outside …'},
+    upd:{c:'tool',h:'<span class="b">⏺</span> Update(src/lib/sources/entryOrder.ts)'},
+    updR:{c:'res',h:'⎿  Added 1 line, removed 1 line'},
+    met:{c:'cl',h:'<span class="b">⏺</span> The goal is met: the parity check passes all 26 checks and exits 0.'},
+    ach:{c:'okr',h:'<b>✔ Goal achieved (1m · 1 turn · 1.1k tokens)</b>'},
+  },
+  steps:[
+    {title:'What /loop is',dur:8000,
+     cap:'One prompt, repeated on a schedule, while the session stays open. What you leave out decides how it runs: the <em>interval</em>, the <em>prompt</em>, or both.',
+     panels:{explain:{on:true,html:E1,tag:'start here'},sess:{}}},
+    {title:'Case 1 — check something every few minutes',dur:8000,
+     cap:'<code>/loop 2m</code> gives an interval and no prompt, so the prompt comes from <em>.claude/loop.md</em>. Claude schedules it and runs the first check at once: <em>parity: green</em>.',
+     panels:{explain:{on:true,html:E2,tag:'case 1 · fixed interval'},sess:{good:true}},
+     term:{sess:['uLoop','cron','cronR','first1','first2','dots','green','baked9']}},
+    {title:'A tick: the loop runs again by itself',dur:8000,
+     cap:'At 3:12 the task fires on its own. Nothing changed, so Claude answers <code>no change</code>. It looks free, but it is a full paid turn.',
+     panels:{explain:{on:true,html:E3,tag:'what one tick is'},sess:on},
+     term:{sess:{clear:true,lines:['fire312','ran1','nochange','brewed5']}}},
+    {title:'When something breaks, the loop tells you',dur:8000,
+     cap:'A test was broken between two ticks. The next tick finds it, names the failing line and prints <em>parity: red</em>. It edits nothing, because its prompt says so.',
+     panels:{explain:{on:true,html:E4,tag:'the loop reports'},sess:{hot:true}},
+     term:{sess:{clear:true,lines:['fire314','ran2','red1','red2','redS','red3']}}},
+    {title:'Case 2 — let Claude choose the pace',dur:8000,
+     cap:'Give a prompt and no interval. Claude runs it, then decides how long to wait before the next check. Here it chose 20 minutes. <code>Esc</code> ends it: <em>Pending wakeup cancelled</em>.',
+     panels:{explain:{on:true,html:E5,tag:'case 2 · self-paced'},sess:on},
+     term:{sess:{clear:true,lines:['uSelf','ran1','self1','self2','baked12','esc']}}},
+    {title:'Case 3 — run a command again on every tick',dur:8000,
+     cap:'The prompt can be one of your own commands or skills. <code>/loop 1m /explain-ad 13</code> runs the repo’s <code>/explain-ad</code> command every minute.',
+     panels:{explain:{on:true,html:E6,tag:'case 3 · loop a command'},sess:{good:true}},
+     term:{sess:{clear:true,lines:['uEx','cronE','cronER','dots','fire329','exRow','ran1','exTxt']}}},
+    {title:'How to stop it',dur:8000,
+     cap:'<code>Esc</code> stops a loop only when Claude chose the pace. A fixed-interval loop keeps firing until you ask Claude to <em>cancel</em> it.',
+     panels:{explain:{on:true,html:E7,tag:'stopping'},sess:{good:true}},
+     term:{sess:{clear:true,lines:['uList','list','listR','uCancel','del','delR']}}},
+    {title:'Three limits',dur:8000,
+     cap:'A loop lives in this session, runs at most once a minute, and never interrupts a turn. One waiting permission prompt blocks every tick behind it.',
+     panels:{explain:{on:true,html:E8,tag:'limits'},sess:{hot:true}},
+     term:{sess:{clear:true,lines:['chk','chkR','perm','dots','fire325']}}},
+    {title:'/loop or /goal?',dur:9000,
+     cap:'“Every …” is a <code>/loop</code>. “Until …” is a <code>/goal</code>. Here the loop found the problem, and a goal fixed it: <em>Goal achieved</em>.',
+     panels:{explain:{on:true,html:E9,tag:'choosing the tool'},sess:{good:true}},
+     term:{sess:{clear:true,lines:['uGoal','goalSet','upd','updR','met','ach']}}},
+    {title:'Recap',dur:10000,
+     cap:'Three ways to type it, two ways to stop it, and one cost to remember: every tick is a paid turn.',
+     panels:{explain:{html:E9},sess:{}},
+     recap:`<h2>/loop — what to remember</h2><div class="sub">The same prompt, repeated on a schedule, while this session stays open.</div>
+<div class="cols">
+<div class="rcard"><h3>Three cases</h3><ul>
+<li><b>Every few minutes:</b> <code>/loop 5m check the deploy</code></li>
+<li><b>Claude chooses the pace:</b> <code>/loop check the deploy</code></li>
+<li><b>Repeat a command:</b> <code>/loop 20m /review-pr 1234</code></li>
+<li>No prompt → it uses <code>.claude/loop.md</code>.</li></ul></div>
+<div class="rcard"><h3>Stopping</h3><ul>
+<li><b>Claude chose the pace:</b> press <code>Esc</code>.</li>
+<li><b>Fixed interval:</b> <code>Esc</code> does nothing. Say <code>cancel the loop</code>.</li>
+<li>It also ends when the session closes, or after 7 days.</li></ul></div>
+<div class="rcard"><h3>Watch out</h3><ul>
+<li><b>Every tick is a paid turn.</b> A quiet one used ~144k tokens here.</li>
+<li>A waiting permission prompt blocks every tick.</li>
+<li>Built-in commands like <code>/goal</code> do nothing inside a loop.</li>
+<li>“Until it is done” is <code>/goal</code>, not <code>/loop</code>.</li></ul></div>
+</div>
+<div class="try"><span class="lbl">Try it</span>in <code>projects/file-browser</code>: <code>/loop 2m</code> · then in another terminal <code>patch -p1 &lt; demo/layer-violation.patch</code> · wait for the next tick · <code>cancel the loop</code> · undo with <code>patch -R -p1 &lt; demo/layer-violation.patch</code></div>`},
+  ]};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const C=window.CONCEPT, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(s,lang){
+  if(lang==='raw') return s; // author supplies spans
+  let code=s, cm='';
+  const m = (lang==='sh'||lang==='py'||lang==='yaml'||lang==='toml') ? s.match(/^(.*?)(\s{2,}#.*|^#.*)$/) : s.match(/^(.*?)(\s+\/\/.*|^\s*\/\/.*|^\s*\*.*|^\s*\/\*.*)$/);
+  if(m){code=m[1];cm=m[2]}
+  let h=esc(code).replace(/"((?:[^"\\]|\\.)*)"/g,'<span class="s">"$1"</span>').replace(/'((?:[^'\\]|\\.)*)'/g,'<span class="s">\'$1\'</span>');
+  if(lang==='sh') h=h.replace(/(^|[\s(|;&])(block|matches|exit|jq|grep|printf|cat|set|if|then|fi|echo|export|local|return)(?=[\s(;]|$)/g,'$1<span class="k">$2</span>');
+  else if(lang==='ts'||lang==='js') h=h.replace(/\b(import|export|from|const|let|var|function|return|if|else|async|await|new|class|extends|default|type|interface|throw|try|catch)\b/g,'<span class="k">$1</span>');
+  else if(lang==='py') h=h.replace(/\b(import|from|def|class|return|if|elif|else|for|in|while|with|as|try|except|raise|async|await|lambda|None|True|False)\b/g,'<span class="k">$1</span>');
+  else if(lang==='json'||lang==='yaml') h=h.replace(/\b(true|false|null)\b/g,'<span class="k">$1</span>');
+  h=h.replace(/(^|[\s:,\[(])(-?\d+(?:\.\d+)?)(?=[\s,\]})]|$)/g,'$1<span class="num">$2</span>');
+  return h+(cm?'<span class="cm">'+esc(cm)+'</span>':'');
+}
+/* build panels */
+const P={};
+C.panels.forEach(p=>{
+  const el=document.createElement('div'); el.className='panel'; el.id='p-'+p.id;
+  el.style.cssText=`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;
+  let body='';
+  if(p.kind==='code') body=`<div class="code">${(p.lines||[]).map((l,i)=>`<div class="ln" data-l="${p.id}:${i+1}"><span class="n">${i+1}</span><span class="c">${colorize(l,p.lang||'txt')}</span></div>`).join('')}</div>`;
+  else if(p.kind==='term') body=`<div class="term" id="t-${p.id}"></div>`;
+  else body=`<div class="state" id="s-${p.id}">${p.html||''}</div>`;
+  el.innerHTML=`<div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">${esc(p.title||'')}</span><span class="tag" id="tag-${p.id}">${esc(p.tag||'')}</span><span class="pbadge" id="badge-${p.id}"></span></div><div class="pbody">${body}</div>`;
+  $('panels').appendChild(el); P[p.id]=p;
+});
+C.cards.forEach(c=>{
+  const el=document.createElement('div'); el.className='card '+(c.cls||''); el.id='c-'+c.id;
+  el.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w||420}px`;
+  el.innerHTML=`<div class="ct">${esc(c.title||'')}${c.sub?'<span>'+esc(c.sub)+'</span>':''}</div>`+(c.pre?`<pre>${c.pre}</pre>`:`<div class="body">${c.body||''}</div>`);
+  $('cards').appendChild(el);
+});
+/* header */
+$('kick').textContent=C.meta.kicker||''; $('title').textContent=C.meta.title||''; document.title=C.meta.title||document.title;
+$('pathlbl').innerHTML=C.meta.path||'';
+if(C.meta.deepDive&&C.meta.deepDive.href){const d=$('deepLink');d.href=C.meta.deepDive.href;d.textContent='📄 '+(C.meta.deepDive.label||'Deep dive')+' ↗';d.hidden=false;}
+/* steps */
+const STEPS=C.steps; let si=0, playing=false, timer=null, progT=null;
+const dots=$('dots');
+STEPS.forEach((s,i)=>{const d=document.createElement('i');d.title=s.title||'';d.onclick=()=>{pause();go(i)};dots.appendChild(d)});
+function setLines(pid,hl,hot,ok){
+  document.querySelectorAll(`.ln[data-l^="${pid}:"]`).forEach(el=>{
+    const n=+el.dataset.l.split(':')[1];
+    el.classList.toggle('hl',(hl||[]).includes(n)); el.classList.toggle('hot',(hot||[]).includes(n)); el.classList.toggle('ok',(ok||[]).includes(n));
+  });
+}
+function render(){
+  const s=STEPS[si]||{};
+  // panels
+  C.panels.forEach(p=>{
+    const st=(s.panels||{})[p.id]||{}; const el=$('p-'+p.id);
+    el.classList.toggle('on',!!st.on&&!st.hot&&!st.good); el.classList.toggle('hot',!!st.hot); el.classList.toggle('good',!!st.good); el.classList.toggle('hidden',!!st.hidden);
+    if(p.kind==='code') setLines(p.id,st.hl,st.hotl,st.okl);
+    const b=$('badge-'+p.id); b.className='pbadge'; if(st.badge){b.textContent=st.badge.text;b.classList.add('show',st.badge.cls||'cyan');}
+    const tg=$('tag-'+p.id); tg.textContent=st.tag!=null?st.tag:(p.tag||''); tg.classList.toggle('live',!!st.live);
+    if(p.kind==='state'&&st.html!=null) $('s-'+p.id).innerHTML=st.html;
+    if(p.kind==='state'&&st.html==null){ // fall back to the latest html set by an earlier step
+      let h=p.html||''; for(let i=0;i<=si;i++){const x=((STEPS[i].panels||{})[p.id]||{}); if(x.html!=null) h=x.html;} $('s-'+p.id).innerHTML=h; }
+  });
+  // terminals: cumulative lines by key
+  C.panels.filter(p=>p.kind==='term').forEach(p=>{
+    const keys=[]; let reset=-1;
+    for(let i=0;i<=si;i++){const t=(STEPS[i].term||{})[p.id]; if(!t) continue; const arr=Array.isArray(t)?t:t.lines||[]; if(t.clear||(!Array.isArray(t)&&t.clear)) {keys.length=0;} arr.forEach(k=>keys.push([k,i]));}
+    const t=$('t-'+p.id); const cur=(s.term||{})[p.id]; const curN=cur?(Array.isArray(cur)?cur.length:(cur.lines||[]).length):0;
+    t.innerHTML=(keys.length?keys.map(([k,i])=>{const L=C.lines[k]||{c:'dim',h:esc(k)};return `<div class="tl ${L.c} ${i<si?'show':''}">${L.h}</div>`;}).join(''):`<div class="tl show dim">${p.welcome||''}</div>`)+(s.recap?'':'<div class="tl show"><span class="cursor"></span></div>');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>t.querySelectorAll('.tl').forEach((el,j)=>{if(!el.classList.contains('show'))setTimeout(()=>el.classList.add('show'),120*(j-(keys.length-curN)))})));
+  });
+  // cards
+  C.cards.forEach(c=>{$('c-'+c.id).classList.toggle('show',(s.cards||[]).includes(c.id));});
+  // recap
+  const r=$('recap'); if(s.recap){r.innerHTML=s.recap;r.classList.add('show');} else r.classList.remove('show');
+  // caption
+  $('stepNo').innerHTML=`Step <span>${si+1} / ${STEPS.length}</span>`; $('capTitle').innerHTML=s.title||''; $('capText').innerHTML=s.cap||'';
+  dots.querySelectorAll('i').forEach((d,i)=>{d.classList.toggle('now',i===si);d.classList.toggle('done',i<si)});
+  layoutArrows(s.arrows||[]);
+}
+/* arrows: from/to = {panel, line?} | {card} | {sel}; side 'r' exits right edge, 'l' left edge */
+function rectOf(ref){
+  // offset* geometry ignores CSS transforms, so a card measured during its
+  // reveal (translateX + scale) still yields its settled position.
+  let el=null;
+  if(ref.line&&ref.panel) el=document.querySelector(`.ln[data-l="${ref.panel}:${ref.line}"]`);
+  else if(ref.panel) el=$('p-'+ref.panel); else if(ref.card) el=$('c-'+ref.card); else if(ref.sel) el=document.querySelector(ref.sel);
+  if(!el) return null;
+  const stage=$('stage'); let x=0,y=0,n=el;
+  while(n&&n!==stage){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; }
+  return {x:x,y:y,w:el.offsetWidth,h:el.offsetHeight};
+}
+function layoutArrows(list){
+  const svg=$('arrows'); svg.innerHTML='';
+  list.forEach((a,i)=>{
+    const A=rectOf(a.from), B=rectOf(a.to); if(!A||!B) return;
+    const ax=a.fromSide==='l'?A.x-3:A.x+A.w+3, ay=A.y+Math.min(A.h/2,12);
+    const bx=a.toSide==='r'?B.x+B.w+3:B.x-3, by=B.y+Math.min(B.h/2,12);
+    const mx=a.rail!=null?a.rail:(ax+bx)/2;
+    const d=`M${ax},${ay} L${mx},${ay} L${mx},${by} L${bx},${by}`;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('class','show '+(a.cls||'cy')); svg.appendChild(p);
+    if(a.label){const tx=mx, ty=(ay+by)/2; const bg=document.createElementNS('http://www.w3.org/2000/svg','rect'); const w=a.label.length*7.2+14; bg.setAttribute('x',tx-w/2);bg.setAttribute('y',ty-10);bg.setAttribute('width',w);bg.setAttribute('height',20);bg.setAttribute('rx',5);bg.setAttribute('class','show'); svg.appendChild(bg);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','show');t.textContent=a.label; svg.appendChild(t);}
+  });
+}
+function go(i){si=Math.max(0,Math.min(STEPS.length-1,i));render();if(playing)schedule()}
+function next(){if(si<STEPS.length-1)go(si+1);else pause()}
+function prev(){go(si-1)}
+function schedule(){clearTimeout(timer);clearInterval(progT);const d=(STEPS[si].dur||5000)/parseFloat($('speed').value);const t0=Date.now();$('prog').style.width='0';progT=setInterval(()=>{$('prog').style.width=Math.min(100,(Date.now()-t0)/d*100)+'%'},100);timer=setTimeout(()=>{if(si<STEPS.length-1){go(si+1)}else pause()},d)}
+function play(){playing=true;$('bPlay').textContent='❚❚ Pause';schedule()}
+function pause(){playing=false;$('bPlay').textContent='▶ Play';clearTimeout(timer);clearInterval(progT);$('prog').style.width='0'}
+$('bPlay').onclick=()=>playing?pause():play(); $('bNext').onclick=()=>{pause();next()}; $('bPrev').onclick=()=>{pause();prev()}; $('bRst').onclick=()=>{pause();go(0)};
+$('speed').onchange=()=>{if(playing)schedule()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){pause();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){pause();prev()}
+  else if(e.key==='Home'){pause();go(0)} else if(e.key==='End'){pause();go(STEPS.length-1)}
+  else if(e.key==='r'||e.key==='R'){pause();go(0)}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);const st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1280*s)/2)+'px';st.style.top=((innerHeight-720*s)/2)+'px';layoutArrows((STEPS[si]||{}).arrows||[])}
+addEventListener('resize',fit);
+['transitionend'].forEach(function(evn){ $('cards').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); $('panels').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); });
+const q=new URLSearchParams(location.search);
+if(q.has('noanim')) $('stage').classList.add('noanim');
+fit(); go(q.has('step')?(+q.get('step')-1):0);
+if(q.has('autoplay')||(C.meta.autoplay&&!q.has('paused')))play();
+window.__concept={steps:STEPS,go:go};
+})();
+</script>
+</body>
+</html>

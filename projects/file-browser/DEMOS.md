@@ -51,6 +51,7 @@ git -C ../.. status --short projects/file-browser   # confirm clean (parent repo
 | `demo/layer-violation.patch` | `import … from 'react'` into `src/lib/format.ts` (used, so **tsc and oxlint stay green**) | `post-edit-check.mjs` hook · `architecture.md` rule · `layer-reviewer` agent | 28, 154, 200 |
 | `demo/red-parity.patch` | files sort above folders in `entryOrder.ts` (tsc/oxlint green) | `npm test` · `stop-gate.mjs` | 146, 152, 185 (`/goal` target) |
 | `demo/banned-api.patch` | `localStorage.setItem` in `appReducer.ts` | `post-edit-check.mjs` · `/code-review` | 154, 167, 168 |
+| `demo/kind-violation.patch` | `'children' in node` instead of `node.kind` in `TreeRow.tsx` (AD-18; **every gate stays green**) | `/spine-sweep` (kind-discriminant) · `layer-reviewer` agent | Level 7: 89 |
 | `demo/hardcoded-color.patch` | `#FFFFFF` in `detail.css` | `post-edit-check.mjs` · `styles.md` · `design-tokens` MCP `find_hardcoded_colors` | 116, 154 |
 
 Never "fix" a planted state in the committed code — un-plant it.

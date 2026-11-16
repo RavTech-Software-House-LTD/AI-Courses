@@ -19,12 +19,12 @@
   • Fragments: every .fragment is revealed on arrival with a stagger (one key press = one full slide; clicks never
     navigate). Diagram loops animate paint/layout properties only (left/top/width/background/visibility) — the
     scaled #stage blurs transform/opacity animations — gated on .slide.active, off under prefers-reduced-motion.
-  • Levels 1–3 and Level 4 also have animated live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html — IDE
+  • Levels 1–3, Level 4 and Level 7 also have animated live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html, RavTech-L7-Live-Demo.html — IDE
     replicas, one chapter per slide): D opens the file for the slide's data-level
     (DEMO_FILES) at the chapter named by the <section>'s data-demo id — keep the id and the chapter id in sync.
     Gated by the global DEMO_ENABLED flag at the top of <script> (false = buttons hidden, D key off).
-  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with four panes: slide 29's button opens
-    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane (toggleHomework('l13'|'l4'|'l5'|'l6')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
+  • Homework is a full-screen overlay (#hwOverlay, static markup beside #gmap) with five panes: slide 29's button opens
+    the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane, slide 91's the Level 7 pane (toggleHomework('l13'|'l4'|'l5'|'l6'|'l7')); Esc / ✕ close — no H shortcut. Task-based (Goal · Your challenge · Done when · Hint) — no ready-made
     prompts or commands outside its Setup card. Students build the recommended file-browser project themselves from
     the spec in its section B — nothing to download.
   • English only (Hebrew/RTL support removed 2026-09-17).
@@ -742,7 +742,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .l13-hwbtn:hover{background:var(--cyan-soft)}
 .l13-hwbtn kbd{font:700 12px 'JetBrains Mono',monospace;background:rgba(6,36,63,.14);border-radius:5px;padding:1px 7px;margin-left:2px}
 
-/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane · slide 81's button → Level 6 pane) ──
+/* ── homework overlay (#hwOverlay · slide 29's button → Levels 1–3 pane · slide 46's button → Level 4 pane · slide 65's button → Level 5 pane · slide 81's button → Level 6 pane · slide 91's button → Level 7 pane) ──
    A full-screen brief over the deck, built like #flowmap: fixed head + one scrolling body. Lives at body level (never in
    #stage — its transform would scale/clip a fixed child). Every rule is scoped under #hwOverlay; its classes are .hw-*. */
 #hwOverlay{position:fixed;inset:0;z-index:150;display:none;flex-direction:column;background:var(--bg);
@@ -1150,7 +1150,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 /* static redesign: drop moving markers, show each diagram's meaningful frame */
 .no-anim .anim-l5-ring .pk,.no-anim .anim-l6-rail .l6-dot{display:none}
 .no-anim .anim-l6-gauge.m4 .gn{left:64%} .no-anim .anim-l6-gauge.m5 .gn{left:29%}
-.no-anim .anim-l7-chair .l7-you{left:982px}
+.no-anim .anim-l7-chair .l7-you{left:981px}
 .no-anim .anim-l7-chair .l7-ag:nth-child(1) .pr b{width:62%} .no-anim .anim-l7-chair .l7-ag:nth-child(2) .pr b{width:84%} .no-anim .anim-l7-chair .l7-ag:nth-child(3) .pr b{width:45%}
 .no-anim .anim-l7-goal .l7-pkt.back{visibility:visible;left:600px}
 .no-anim .anim-l6-dial .l6-dpos{top:48px;color:#fff;font-size:14px}
@@ -1468,13 +1468,24 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 
 /* ── slide 2 · "out of the chair": the you-chip leaves the desk while the agent rows keep working ── */
 .anim-l7-chair{position:relative;height:146px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
-.l7-zone{position:absolute;top:16px;height:112px;border-radius:14px;border:1.5px dashed #c2d3e6;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding-bottom:10px}
-.l7-zone.chair{left:22px;width:210px}
-.l7-zone.sleep{right:22px;width:210px;border-color:rgba(30,77,139,.35);background:rgba(10,31,61,.04)}
-.l7-zone .zl{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--text-muted)}
-.l7-zone .zs{font-size:12px;color:var(--text-soft)}
-.l7-you{position:absolute;left:87px;top:34px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;
+.l7-zone{position:absolute;top:16px;height:112px;width:210px;box-sizing:border-box;border-radius:14px;border:1px solid var(--border);
+  background:var(--surface);box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding-bottom:13px}
+.l7-zone.chair{left:22px}
+.l7-zone.sleep{right:22px;border-color:rgba(0,200,255,.6);box-shadow:0 0 0 3px rgba(0,200,255,.13),var(--sh-sm)}
+.l7-zone .zy{position:absolute;left:10px;top:9px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;line-height:1;
+  padding:3px 6px;border-radius:6px;background:var(--surface-2);color:var(--text-muted)}
+.l7-zone.sleep .zy{background:rgba(0,200,255,.16);color:#0b6f93}
+/* the seat: same box as the you-chip, so the chip lands exactly on it */
+.l7-zone .slot{position:absolute;left:50%;top:16px;width:84px;height:32px;margin-left:-42px;box-sizing:border-box;border-radius:30px;
+  border:1.5px dashed #c2d3e6;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:800;line-height:1;color:var(--text-muted);white-space:nowrap}
+.l7-zone.chair .slot span{opacity:.5}
+.l7-zone .zl{font-size:11.5px;font-weight:800;letter-spacing:.6px;line-height:1.35;text-transform:uppercase;color:var(--navy)}
+.l7-zone.chair .zl{color:var(--text-muted)}
+.l7-zone .zs{font-size:12px;line-height:1.35;color:var(--text-soft)}
+.l7-you{position:absolute;left:85px;top:33px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  width:84px;height:32px;box-sizing:border-box;line-height:1;
   border-radius:30px;background:var(--navy);color:#fff;font-weight:800;font-size:13px;box-shadow:var(--sh-md);white-space:nowrap}
 .l7-agents{position:absolute;left:262px;right:262px;top:16px;display:flex;flex-direction:column;gap:8px}
 .l7-ag{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--border);border-radius:10px;
@@ -1490,7 +1501,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 .slide.active .anim-l7-chair .l7-ag .pr b{animation:l7-prog 4.5s linear infinite}
 .slide.active .anim-l7-chair .l7-ag:nth-child(2) .pr b{animation-duration:6s}
 .slide.active .anim-l7-chair .l7-ag:nth-child(3) .pr b{animation-duration:7.5s}
-@keyframes l7-leave{0%,18%{left:87px}45%,78%{left:982px}100%{left:87px}}
+@keyframes l7-leave{0%,18%{left:85px}45%,78%{left:981px}100%{left:85px}}
 @keyframes l7-led{0%,100%{background:var(--green)}50%{background:#155f3d}}
 @keyframes l7-prog{0%{width:4%}100%{width:97%}}
 
@@ -1539,7 +1550,7 @@ html:fullscreen #gmap,html:fullscreen #hwOverlay,html:fullscreen #help{z-index:2
 @keyframes l7-t2{0%,33.3%{visibility:hidden}33.4%,66.6%{visibility:visible}66.7%,100%{visibility:hidden}}
 @keyframes l7-t3{0%,66.6%{visibility:hidden}66.7%,100%{visibility:visible}}
 
-/* ── slide 5 · loop anatomy — six parts lit in sequence ── */
+/* ── slide 5 · /loop tick anatomy — six parts lit in sequence ── */
 .lit-l7-anat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .l7-an{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:var(--sh-sm)}
 .l7-an .t{font-weight:800;font-size:14px;color:var(--navy);line-height:1.2}
@@ -4210,19 +4221,19 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 2 — Background Agents · Out of the chair ═══ -->
-<section class="slide no-anim" data-level="7">
+<section class="slide no-anim" data-level="7" data-demo="l7-out-of-chair">
   <div class="s-head"><span class="s-kicker">Background Agents</span></div>
   <h2 class="s-title">Out of the chair</h2>
   <div class="s-body">
     <p class="lead fragment" style="font-size:17px;margin-bottom:12px;max-width:none"><b>2024:</b> the agent runs while you watch. <b>2026:</b> it runs while you sleep — its 8 hours of work fit inside your 8 hours of sleep.</p>
     <div class="anim-l7-chair fragment">
-      <div class="l7-zone chair"><span class="zl">🪑 the chair</span><span class="zs">you approve every step</span></div>
+      <div class="l7-zone chair"><span class="zy">2024</span><span class="slot"><span>👤 you</span></span><span class="zl">🪑 the chair</span><span class="zs">you approve every step</span></div>
       <div class="l7-agents">
         <div class="l7-ag"><i></i>/goal <em>· until the condition is met</em><span class="pr"><b></b></span></div>
         <div class="l7-ag"><i></i>/loop 2m <em>· every interval, reports</em><span class="pr"><b></b></span></div>
         <div class="l7-ag"><i></i>/spine-sweep <em>· a fleet of subagents</em><span class="pr"><b></b></span></div>
       </div>
-      <div class="l7-zone sleep"><span class="zl">🌙 asleep</span><span class="zs">you judge the result later</span></div>
+      <div class="l7-zone sleep"><span class="zy">2026</span><span class="slot"></span><span class="zl">🌙 asleep</span><span class="zs">you judge the result later</span></div>
       <span class="l7-you">👤 you</span>
     </div>
     <div class="l7-ladder fragment" style="margin-top:12px">
@@ -4242,7 +4253,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L7 · 3 — Background Agents · Headless mode & the safety rails ═══ -->
-<section class="slide" data-level="7">
+<section class="slide" data-level="7" data-demo="l7-headless">
   <div class="s-head"><span class="s-kicker">Background Agents</span></div>
   <h2 class="s-title">Headless mode &amp; the safety rails</h2>
   <div class="s-body">
@@ -4251,32 +4262,43 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         <div><span class="p">$</span> <span class="c">cat scripts/spine-audit.sh</span></div>
         <div><span class="d"># Headless audit with the safety rails on</span></div>
         <div><span class="c">claude</span> -p <span class="o">"Audit ${TARGET} against CLAUDE.md §1 Forbidden: … If clean, say CLEAN."</span> \</div>
-        <div>&nbsp;&nbsp;<span class="m">--allowedTools</span> "Read" "Grep" "Glob" \</div>
+        <div>&nbsp;&nbsp;<span class="m">--tools</span> "Read,Grep,Glob" \</div>
+        <div>&nbsp;&nbsp;<span class="m">--disallowedTools</span> "mcp__*" \</div>
         <div>&nbsp;&nbsp;<span class="m">--max-turns</span> 15 \</div>
         <div>&nbsp;&nbsp;<span class="m">--max-budget-usd</span> 1 \</div>
         <div>&nbsp;&nbsp;<span class="m">--output-format</span> json \</div>
-        <div>&nbsp;&nbsp;| <span class="c">jq</span> <span class="o">'{is_error, num_turns, total_cost_usd, duration_ms, result}'</span></div>
+        <div>&nbsp;&nbsp;| <span class="c">jq</span> <span class="o">'{subtype, is_error, num_turns, total_cost_usd, duration_ms, result}'</span></div>
         <div style="margin-top:6px"><span class="p">$</span> <span class="c">cat scripts/spine-audit-structured.sh</span></div>
         <div><span class="d"># same rails +</span> <span class="m">--json-schema</span> <span class="o">"$SCHEMA"</span> <span class="d">→ the answer sits in</span> structured_output</div>
       </div>
       <div class="l7-cards l7-tight" style="display:grid;gap:8px">
         <div class="card compact top-cyan fragment"><div class="h">🛠️ <code>claude -p</code> — the primitive</div><p>One prompt through the <b>full agent loop</b>, then exit. A fresh session each call — no memory between runs.</p></div>
-        <div class="card compact fragment"><div class="h">🔒 The rails, set before launch</div><p><code>--tools</code> scopes the tools · <code>--max-turns</code> caps the loop · <code>--max-budget-usd</code> is a USD cap (headless-only).</p></div>
+        <div class="card compact fragment"><div class="h">🔒 The rails, set before launch</div><p><code>--tools</code> scopes the <b>built-in</b> tools (MCP: <code>--disallowedTools "mcp__*"</code>) · <code>--max-turns</code> caps the loop · <code>--max-budget-usd</code> is a USD cap, checked after each call (headless-only). Kill switch: <code>claude stop &lt;id&gt;</code> (alias <code>kill</code>) stops a background session; its conversation is kept.</p></div>
         <div class="card compact fragment"><div class="h">📑 JSON a script can read</div><p><code>--output-format json</code> → <code>total_cost_usd</code>, <code>num_turns</code>, <code>result</code>; add <code>--json-schema</code> and the validated answer sits in <code>structured_output</code>.</p></div>
-        <div class="card compact top-orange fragment"><div class="h">⚠️ <code>--bare</code> &amp; the kill switch</div><p>No <code>--bare</code> here on purpose: the Level 6 deny list + hooks carry in. <code>--bare</code> for reproducible CI. <code>claude stop &lt;id&gt;</code> (alias <code>kill</code>) aborts a background session.</p></div>
       </div>
     </div>
-    <p class="take fragment" style="max-width:none">No human in the loop — the caps are set <b>before</b> launch, and the Notification hook brings you back: <code>idle_prompt</code>; <code>agent_completed</code> / <code>agent_needs_input</code> only for <code>claude --bg</code> while <code>claude agents</code> is open.</p>
+    <div class="card compact top-orange fragment" style="margin-top:12px;padding:10px 14px">
+      <div class="h" style="font-size:15px;margin-bottom:3px">⚠️ <code>--bare</code> — nothing loads by itself</div>
+      <p style="font-size:12.5px;line-height:1.38;margin:0 0 7px;max-width:none">For reproducible CI: no hooks, skills, plugins, MCP servers, memory or <code>CLAUDE.md</code> — add back only what the run needs. Not used here on purpose, so the Level 6 hooks carry in.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px 22px;font-size:12.5px;line-height:1.38;color:var(--text-soft)">
+        <div><code>--system-prompt</code> — your own system prompt for the session</div>
+        <div><code>--add-dir</code> — extra directories; their <code>CLAUDE.md</code> is loaded</div>
+        <div><code>--mcp-config</code> — MCP servers from a JSON file or string</div>
+        <div><code>--settings</code> — a settings JSON: permissions, hooks</div>
+        <div><code>--agents</code> — custom subagents, defined as JSON</div>
+        <div><code>--plugin-dir</code> — one plugin folder, this session only</div>
+      </div>
+    </div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Background Agents</span></div>
 </section>
 
 <!-- ═══ L7 · 4 — Loop Engineering · /goal — a worker and an evaluator ═══ -->
-<section class="slide dark no-anim" data-level="7">
+<section class="slide dark no-anim" data-level="7" data-demo="l7-goal">
   <div class="s-head"><span class="s-kicker">Loop Engineering</span></div>
   <h2 class="s-title"><code>/goal</code> — a worker and an evaluator</h2>
   <div class="s-body">
-    <p class="lead fragment" style="font-size:17px;margin-bottom:8px;max-width:none">A goal outlives the turn: after every turn a <b>second model</b> judges the condition, and the session keeps going until it says <b>met</b>.</p>
+    <p class="lead fragment" style="font-size:17px;margin-bottom:8px;max-width:none">A goal outlives the turn: after every turn a <b>second model</b> judges the condition, and the session keeps going until it says the goal is <b>achieved</b>.</p>
     <div class="anim-l7-goal fragment">
       <div class="node lead-n l7-w"><div class="t">Worker</div><div class="s">your session model · runs one turn · edits, runs the tests</div></div>
       <div class="l7-rail"></div>
@@ -4284,70 +4306,70 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <span class="l7-pkt back">↩ reason</span>
       <div class="node eval-n l7-e"><div class="t">Evaluator</div><div class="s">small fast model (Haiku-class) · a session-scoped Stop hook · runs <b>no tools</b></div></div>
       <span class="l7-turn"><b>turn 1 ✕ · turn 2 ✕ · turn 3 ✓</b></span>
-      <span class="l7-v ny gate concerns">not yet — parity still red</span>
-      <span class="l7-v met gate pass">met ✓ — goal clears</span>
+      <span class="l7-v ny gate concerns">◯ Goal not yet met… continuing</span>
+      <span class="l7-v met gate pass">✔ Goal achieved — goal clears</span>
     </div>
     <div class="grid4 l7-cards fragment" style="gap:12px">
-      <div class="card compact"><div class="h">📐 Set</div><p><code>/goal &lt;condition&gt;</code> — a turn starts at once; the condition is the directive. Add a stop clause: "or stop after 20 turns".</p></div>
-      <div class="card compact"><div class="h">🔍 Evaluate</div><p>Judges only what is in the transcript. Three verdicts + a reason: <b>not yet</b> · <b>met</b> · <b>impossible</b>.</p></div>
-      <div class="card compact"><div class="h">♻️ Continue</div><p>On "not yet" the next turn uses the reason as guidance. A no-progress loop is halted with a warning.</p></div>
-      <div class="card compact"><div class="h">✅ Stop &amp; status</div><p><b>met</b> clears · <b>impossible</b> clears as failed · <code>/goal clear</code> aborts · <code>/goal</code> alone = turns + tokens · survives <code>--resume</code>.</p></div>
+      <div class="card compact"><div class="h">📐 Set</div><p><code>/goal &lt;condition&gt;</code> — a turn starts at once; the condition is the directive. A stop clause ("or stop after 20 turns") is <b>text the evaluator judges</b>, not a counter.</p></div>
+      <div class="card compact"><div class="h">🔍 Evaluate</div><p>Judges only what the conversation shows — it can't run anything itself. Three verdicts: <b>not yet met</b> · <b>achieved</b> · <b>could not be achieved</b> — each with a reason.</p></div>
+      <div class="card compact"><div class="h">♻️ Continue</div><p>On "not yet" the next turn uses the reason as guidance. A permission prompt stalls it — run it in <b>Auto</b>.</p></div>
+      <div class="card compact"><div class="h">✅ Stop &amp; status</div><p><b>achieved</b> clears · <b>could not be achieved</b> clears as failed · <code>/goal clear</code> aborts · <code>/goal</code> alone = elapsed · turns · tokens · last check · survives <code>--resume</code>.</p></div>
     </div>
-    <p class="take fragment">A good condition = <b>one end state</b> + <b>the check that proves it</b> + <b>what must not change</b> + a turn limit. The evaluator runs no tools, so the worker must print the proof: "exits 0", "no file outside X changed".</p>
+    <p class="take fragment">A good condition = <b>one end state</b> + <b>the check that proves it</b> + <b>what must not change</b> + a turn limit. The evaluator runs no tools, so the worker must print the proof: "exits 0", "no file outside X changed" — and count its turns aloud.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
 </section>
 
-<!-- ═══ L7 · 5 — Loop Engineering · /loop & the loop anatomy ═══ -->
-<section class="slide no-anim" data-level="7">
+<!-- ═══ L7 · 5 — Loop Engineering · /loop — anatomy of a tick ═══ -->
+<section class="slide no-anim" data-level="7" data-demo="l7-loop">
   <div class="s-head"><span class="s-kicker">Loop Engineering</span></div>
-  <h2 class="s-title"><code>/loop</code> &amp; the loop anatomy</h2>
+  <h2 class="s-title"><code>/loop</code> — anatomy of a tick</h2>
   <div class="s-body">
     <div class="split" style="grid-template-columns:.95fr 1.25fr;gap:22px;align-items:start">
       <div class="l7-cards" style="display:grid;gap:10px">
-        <div class="card compact top-cyan fragment"><div class="h">⏰ Syntax — time-driven</div><p><code>/loop [interval] &lt;prompt&gt;</code> — <code>/loop 2m</code> re-runs <code>.claude/loop.md</code> while the session is open (units <code>s/m/h/d</code>).</p></div>
-        <div class="card compact fragment"><div class="h">🛑 Stopping it</div><p>Omit the interval → self-paced, <code>Esc</code> stops it. A fixed interval is a <b>scheduled task</b>: ask Claude to cancel it; expires after 7 days.</p></div>
-        <div class="card compact left-red fragment"><div class="h">⚠️ The limit</div><p>A scheduled prompt <b>cannot run built-ins</b> like <code>/goal</code> — so the loop only reports, and you hand the fix to <code>/goal</code>.</p></div>
+        <div class="card compact top-cyan fragment"><div class="h">⏰ What it does</div><p><code>/loop 2m</code> runs the same prompt every 2 minutes, while the session is open.</p></div>
+        <div class="card compact fragment"><div class="h">🛑 How to stop it</div><p>Ask Claude to cancel it — <code>Esc</code> does not stop a timed loop. With no interval Claude sets the pace, and <code>Esc</code> works.</p></div>
+        <div class="card compact left-red fragment"><div class="h">⚠️ It only reports</div><p>A <code>/goal</code> inside a loop is just text — no goal starts. The loop tells you what broke; you start the fix.</p></div>
       </div>
       <div class="lit-l7-anat fragment">
-        <div class="l7-an"><div class="t">⏰ Trigger</div><div class="s">time-driven (<code>/loop</code>) or condition-driven (<code>/goal</code>)</div></div>
-        <div class="l7-an"><div class="t">🎯 Goal</div><div class="s">provable from the transcript — "exits 0"</div></div>
-        <div class="l7-an"><div class="t">🧪 Feedback</div><div class="s">the failing assertion — which rule failed and why, not "fix this"</div></div>
-        <div class="l7-an"><div class="t">🚧 Gates</div><div class="s">checks the output cannot bypass — tests green, valid JSON; here a Stop hook</div></div>
-        <div class="l7-an"><div class="t">🛑 Termination</div><div class="s">success <i>plus</i> a max-turns cap, a budget, a no-progress guard</div></div>
-        <div class="l7-an"><div class="t">🗂️ State</div><div class="s">what carries across turns — modified files, tool results, a running plan</div></div>
+        <div class="l7-an"><div class="t">⏰ Schedule</div><div class="s"><code>2m</code> becomes a timer — 1 minute is the minimum</div></div>
+        <div class="l7-an"><div class="t">📄 Prompt</div><div class="s">no prompt? it runs <code>.claude/loop.md</code></div></div>
+        <div class="l7-an"><div class="t">🔥 Fire</div><div class="s">only while Claude Code is open and idle</div></div>
+        <div class="l7-an"><div class="t">🔁 Tick</div><div class="s">one full turn, in the same session</div></div>
+        <div class="l7-an"><div class="t">📣 Report</div><div class="s">one status line — or just "no change"</div></div>
+        <div class="l7-an"><div class="t">⌛ Expiry</div><div class="s">ends by itself after 7 days</div></div>
       </div>
     </div>
-    <p class="take fragment">"until …" is a <code>/goal</code>; "every time …" is a <code>/loop</code> — <b>vigilance, not completion</b>. Every iteration is a full turn that costs tokens: match the interval to how fast the thing actually changes.</p>
+    <p class="take fragment"><b>A loop watches — it never finishes.</b> Every tick costs a full turn, even when nothing changed, so don't check more often than things change.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
 </section>
 
 <!-- ═══ L7 · 6 — Loop Engineering · /goal vs /loop — which one? ═══ -->
-<section class="slide" data-level="7">
+<section class="slide" data-level="7" data-demo="l7-goal-vs-loop">
   <div class="s-head"><span class="s-kicker">Loop Engineering</span></div>
   <h2 class="s-title"><code>/goal</code> vs <code>/loop</code> — which one?</h2>
   <div class="s-body">
-    <p class="lead fragment" style="font-size:18px;margin-bottom:14px;max-width:none">One question decides it: does the task have a <b>definite completion criterion</b>?</p>
+    <p class="lead fragment" style="font-size:18px;margin-bottom:14px;max-width:none">Ask one question: <b>does the task have a finish line?</b></p>
     <div class="cmp fragment">
-      <div class="ch a">No → <code style="background:rgba(255,255,255,.16);color:#fff">/loop</code></div>
-      <div class="ch b">Yes → <code style="background:rgba(255,255,255,.16);color:#fff">/goal</code></div>
-      <div class="a-cell">Monitor-oriented — it <b>persists</b></div>
-      <div class="b-cell">Completion-oriented — it <b>terminates</b></div>
-      <div class="a-cell"><span class="mono">"monitor every 5 min"</span></div>
-      <div class="b-cell"><span class="mono">"migrate until tests pass"</span></div>
-      <div class="a-cell">Re-runs a prompt on an interval; each iteration is a full turn</div>
-      <div class="b-cell">A worker loops until the evaluator says <b>met</b> (or <b>impossible</b>)</div>
-      <div class="a-cell">Stops: <code>Esc</code> (self-paced) · cancel the task (fixed) · 7-day expiry</div>
-      <div class="b-cell">Stops: <b>met</b> · <b>impossible</b> · <code>/goal clear</code> · an in-condition clause</div>
+      <div class="ch a">No finish line → <code style="background:rgba(255,255,255,.16);color:#fff">/loop</code></div>
+      <div class="ch b">A finish line → <code style="background:rgba(255,255,255,.16);color:#fff">/goal</code></div>
+      <div class="a-cell"><b>What it does:</b> keeps <b>checking</b>. It never says "done".</div>
+      <div class="b-cell"><b>What it does:</b> keeps <b>working</b> until the job is done.</div>
+      <div class="a-cell"><b>You say:</b> <span class="mono">"every 5 minutes, check the deploy"</span></div>
+      <div class="b-cell"><b>You say:</b> <span class="mono">"fix it until the tests pass"</span></div>
+      <div class="a-cell"><b>How it runs:</b> the same prompt runs again on a timer. Every run is a full turn.</div>
+      <div class="b-cell"><b>How it runs:</b> after every turn a second model checks "done yet?". If not, Claude continues.</div>
+      <div class="a-cell"><b>How it ends:</b> you stop it. <code>Esc</code> if Claude sets the pace · "cancel the loop" if it is timed · or 7 days pass.</div>
+      <div class="b-cell"><b>How it ends:</b> it stops itself when the goal is achieved, or cannot be. <code>/goal clear</code> stops it early.</div>
     </div>
-    <p class="take fragment">They compose: <code>/loop</code> watches and reports red; <b>you</b> (or a hook) hand the fix to <code>/goal</code> — a scheduled prompt cannot run <code>/goal</code> itself. Monitor with one, complete with the other.</p>
+    <p class="take fragment"><b>Use them together:</b> <code>/loop</code> tells you something broke, then <b>you</b> type <code>/goal</code> to fix it. A loop cannot start a goal by itself — <code>/goal</code> inside a loop is just text.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Loop Engineering</span></div>
 </section>
 
 <!-- ═══ L7 · 7 — Dynamic Workflows · Why workflows, and how you invoke them ═══ -->
-<section class="slide no-anim" data-level="7">
+<section class="slide no-anim" data-level="7" data-demo="l7-workflow-invoke">
   <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
   <h2 class="s-title">Why workflows, and how you invoke them</h2>
   <div class="s-body">
@@ -4357,23 +4379,23 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <div class="arrow">→</div>
       <div class="node"><div class="t">2 · Claude writes</div><div class="s">a JavaScript orchestration script</div></div>
       <div class="arrow">→</div>
-      <div class="node"><div class="t">3 · you approve</div><div class="s">a Plan-Mode-like checkpoint; view the raw script</div></div>
+      <div class="node"><div class="t">3 · you approve</div><div class="s">an approval prompt — phases + <b>View raw script</b></div></div>
       <div class="arrow">→</div>
       <div class="node"><div class="t">4 · it runs</div><div class="s">in the background — a fleet of subagents</div></div>
       <div class="arrow">→</div>
-      <div class="node"><div class="t"><code>/workflows</code></div><div class="s">progress · agents · phases · tokens; <code>s</code> saves a run</div></div>
+      <div class="node"><div class="t"><code>/workflows</code></div><div class="s">phases · agents · tokens; <code>s</code> saves · <code>x</code> stops</div></div>
     </div>
     <div class="grid2 l7-cards fragment" style="margin-top:14px">
-      <div class="card compact top-cyan"><div class="h">💾 A saved script is a command</div><p><code>.claude/workflows/spine-sweep.js</code> becomes <code>/spine-sweep</code>. A workflow and a skill with the same name would collide as one <code>/command</code>.</p></div>
-      <div class="card compact"><div class="h">📐 <code>meta</code> needs both</div><p><code>export const meta = { name, description, phases }</code> — <code>name</code> <b>and</b> <code>description</code> are required; that is what the approval dialog shows.</p></div>
+      <div class="card compact top-cyan"><div class="h">💾 A saved script is a command</div><p><code>.claude/workflows/spine-sweep.js</code> becomes <code>/spine-sweep</code> — the command is <code>meta.name</code>. A project script beats a personal one in <code>~/.claude/workflows/</code>.</p></div>
+      <div class="card compact"><div class="h">📐 <code>meta</code> needs both</div><p><code>export const meta = { name, description, phases }</code> — <code>name</code> <b>and</b> <code>description</code> are required. The approval dialog shows the description and the phases — <b>not an agent count</b>.</p></div>
     </div>
-    <p class="take fragment">Since v2.1.210 <code>ultracode</code> fires only from a prompt <b>you typed</b> — not from <code class="l7-nb">claude -p</code>, a webhook or relayed text. The approval is the one moment you see how many agents are about to launch.</p>
+    <p class="take fragment"><code>ultracode</code> fires only from a prompt <b>you typed</b> — not from <code class="l7-nb">claude -p</code>, a scheduled task or relayed text. The dialog lists phases, not agents: <b>read the raw script</b> before you approve.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
 </section>
 
 <!-- ═══ L7 · 8 — Dynamic Workflows · Anatomy ═══ -->
-<section class="slide dark no-anim" data-level="7">
+<section class="slide dark no-anim" data-level="7" data-demo="l7-workflow-anatomy">
   <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
   <h2 class="s-title">Anatomy: <code>agent</code> · <code>parallel</code> · <code>pipeline</code> · <code>phase</code></h2>
   <div class="s-body">
@@ -4421,15 +4443,15 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <div class="card compact"><div class="h"><code>agent(prompt, opts)</code></div><p>one subagent — <code>agentType</code> reuses the read-only definition; <code>model</code> · <code>schema</code> · <code>effort</code></p></div>
       <div class="card compact"><div class="h"><code>parallel([…])</code></div><p>a <b>barrier</b>: awaits all — Audit needs every finding before deduping</p></div>
       <div class="card compact"><div class="h"><code>pipeline(items, stage)</code></div><p><b>no barrier</b>: each finding flows to its own skeptic — <code>real=true</code> only if unrefuted</p></div>
-      <div class="card compact"><div class="h"><code>phase</code> · <code>log</code> · <code>args</code> · <code>budget</code></div><p>globals injected by the runtime — no <code>import</code>; <code>budget.remaining()</code> caps Verify</p></div>
+      <div class="card compact"><div class="h"><code>phase</code> · <code>log</code> · <code>args</code> · <code>budget</code></div><p>globals injected by the runtime — no <code>import</code>; <code>args</code> is whatever follows <code>/spine-sweep</code></p></div>
     </div>
-    <p class="take fragment" style="max-width:none;margin-top:12px"><code>node .claude/workflows/spine-sweep.js</code> fails by design — <code>ReferenceError: phase is not defined</code>. A tiny API; branches, loops and retries are just <code>if</code> / <code>while</code>.</p>
+    <p class="take fragment" style="max-width:none;margin-top:12px"><code>node .claude/workflows/spine-sweep.js</code> fails by design — <code>SyntaxError: Illegal return statement</code>: the runtime wraps the script and injects its globals. A tiny API; branches, loops and retries are just <code>if</code> / <code>while</code>.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
 </section>
 
 <!-- ═══ L7 · 9 — Dynamic Workflows · Workflow vs /goal vs agent team — and what it costs ═══ -->
-<section class="slide" data-level="7">
+<section class="slide" data-level="7" data-demo="l7-workflow-cost">
   <div class="s-head"><span class="s-kicker">Dynamic Workflows</span></div>
   <h2 class="s-title">Workflow vs <code>/goal</code> vs agent team — and what it costs</h2>
   <div class="s-body">
@@ -4445,39 +4467,49 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
     <div class="stats fragment" style="margin-top:14px">
       <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px"><span class="ltr l7-ltr">min(16, cores−2)</span></div><div class="lbl" style="font-size:13px">agents run at once; the rest queue</div></div>
       <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px">1000</div><div class="lbl" style="font-size:13px">agents per run — a lifetime cap, the runaway backstop</div></div>
-      <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px">+500k</div><div class="lbl" style="font-size:13px"><code>budget</code> = a <b>token</b> directive in the prompt; USD caps are headless-only</div></div>
-      <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px">&gt;25 · &gt;1.5M</div><div class="lbl" style="font-size:13px"><code>Large workflow</code> warns above 25 agents / 1.5M projected tokens</div></div>
+      <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px">7 · 215k</div><div class="lbl" style="font-size:13px">a real <code>/spine-sweep</code>: 7 agents, 215k tokens, 44 s — about $0.50 of subagents</div></div>
+      <div class="stat" style="padding:12px 18px;flex:1"><div class="big" style="font-size:26px">&gt;25 · &gt;1.5M</div><div class="lbl" style="font-size:13px"><code>Large workflow</code> warns above 25 agents / 1.5M projected tokens — mid-run, not at approval</div></div>
     </div>
-    <p class="take fragment">When in doubt <b>start with <code>/goal</code></b>; graduate only when the shape of the work demands it — down the ladder determinism drops and cost rises. Cost = the sum of the subagents; the script itself spends no tokens.</p>
+    <p class="take fragment">When in doubt <b>start with <code>/goal</code></b>; graduate only when the shape of the work demands it — down the ladder determinism drops and cost rises. Cost = the sum of the subagents: an ad-hoc <code>ultracode</code> audit of the same code grew to <b>74 agents · 2M tokens</b> before it was stopped.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Dynamic Workflows</span></div>
 </section>
 
-<!-- ═══ L7 · 10 — Wrap-up ═══ -->
+<!-- ═══ L7 · 10 · Wrap-up — homework (11 exercises; opens the Level 7 pane of #hwOverlay) ═══ -->
 <section class="slide" data-level="7">
   <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
-  <h2 class="s-title">Level 7 — takeaways &amp; homework</h2>
+  <h2 class="s-title">Homework — 11 exercises, one agent out of the chair</h2>
   <div class="s-body">
-    <div class="grid2" style="grid-template-columns:1.25fr 1fr;gap:26px;align-items:start">
+    <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Take <b>your file-browser</b> out of the chair: a headless audit a script can read, a <code>/goal</code> that turns red to green by itself, a <code>/loop</code> that watches — then a <b>workflow</b> that fans one question out over the whole codebase.</p>
+    <div class="l13-hwgrid">
       <div class="fragment">
-        <div class="tag" style="background:rgba(0,200,255,.14);color:#0784a8;display:inline-block;margin-bottom:12px">Key takeaways</div>
-        <div class="olist" style="gap:11px">
-          <div class="orow"><span class="num">1</span><span class="otx" style="font-size:16px"><code>/goal</code> = <b>"set it and forget it"</b> for completable work — the evaluator runs no tools, so write provable conditions</span></div>
-          <div class="orow"><span class="num">2</span><span class="otx" style="font-size:16px"><code>/loop</code> = <b>ongoing monitoring</b>; it reports, you hand the fix to <code>/goal</code></span></div>
-          <div class="orow"><span class="num">3</span><span class="otx" style="font-size:16px"><code>claude -p</code> + the rails = the <b>building block for automation</b> — caps before launch, nobody in the chair</span></div>
-          <div class="orow"><span class="num" style="background:linear-gradient(135deg,#b85400,var(--accent))">4</span><span class="otx" style="font-size:16px"><b>Dynamic Workflows</b> = programmable parallel orchestration — pick the simplest tool that fits the shape of the work</span></div>
+        <div class="l13-h">Headless &amp; the first goal</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">1</span><span>A headless answer a script can act on</span><small>slide 84</small></div>
+          <div class="l13-row"><span class="l13-hwn">2</span><span>Start it, leave it, stop it</span><small>slides 83–84</small></div>
+          <div class="l13-row"><span class="l13-hwn">3</span><span>A condition worth trusting<span class="l13-tag or">/goal</span></span><small>slide 85</small></div>
+          <div class="l13-row"><span class="l13-hwn">4</span><span>Make it say "impossible"<span class="l13-tag or">/goal</span></span><small>slide 85</small></div>
         </div>
       </div>
       <div class="fragment">
-        <div class="tag" style="background:rgba(255,122,0,.14);color:#b85400;display:inline-block;margin-bottom:12px">Homework</div>
-        <div class="olist" style="gap:10px">
-          <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">1</span><span class="otx" style="font-size:15px">Run a real <code>/goal</code> session on a project task; document the experience</span></div>
-          <div class="orow"><span class="num" style="width:30px;height:30px;font-size:15px">2</span><span class="otx" style="font-size:15px">Author a <b>Dynamic Workflow</b> for a real parallel task in your stack</span></div>
+        <div class="l13-h">Goals &amp; loops</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">5</span><span>A real feature under a goal<span class="l13-tag or">/goal</span></span><small>slides 85–86</small></div>
+          <div class="l13-row"><span class="l13-hwn">6</span><span>A status line on a timer</span><small>slide 86</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>Three ways a loop ends</span><small>slides 86–87</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span>The loop reports, the goal fixes</span><small>slide 87</small></div>
         </div>
-        <div class="card compact" style="border-left:4px solid var(--accent);margin-top:14px"><p style="font-size:14px;color:var(--navy)"><b>Real work only:</b> pick tasks you'd do anyway — that's the only way to get numbers your team will believe.</p></div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">Workflows &amp; the choice</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">9</span><span>Your first workflow</span><small>slide 88</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>Save it as a command<span class="l13-tag or">skeptic</span></span><small>slides 88–89</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>The right tool, with its price</span><small>slide 90</small></div>
+        </div>
       </div>
     </div>
-    <p class="take fragment">Has a stop condition? → <code>/goal</code>. Needs watching? → <code>/loop</code>. Many independent units? → a Workflow. Dynamic collaboration across domains? → that is Level 8, an Agent Team.</p>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l7')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. The night-shift spec and setup are inside.</span></div>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 7</b> · Wrap-up</span></div>
 </section>
@@ -4728,9 +4760,9 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <button onclick="toggleMap()">Close (M)</button></div>
   <div id="gmapBody"></div></div>
 
-<!-- Homework — one full-screen overlay, four panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
-     [data-hw="l5"] (slide 65's) and [data-hw="l6"] (slide 81's) — toggleHomework('l13'|'l4'|'l5'|'l6') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
-     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework / rtL6Homework.
+<!-- Homework — one full-screen overlay, five panes: .hw-wrap[data-hw="l13"] (slide 29's button), [data-hw="l4"] (slide 46's)
+     [data-hw="l5"] (slide 65's) [data-hw="l6"] (slide 81's) and [data-hw="l7"] (slide 91's) — toggleHomework('l13'|'l4'|'l5'|'l6'|'l7') shows one; Esc / ✕ close. Task-based by design: NO ready-made prompts or commands
+     except in each Setup card. Ticks persist in localStorage rtL13Homework / rtL4Homework / rtL5Homework / rtL6Homework / rtL7Homework.
      "Slide N" links carry data-goto (1-based) — the engine closes the overlay and jumps; no hash navigation. -->
 <div id="hwOverlay" role="dialog" aria-modal="true" aria-label="Homework">
   <div id="hwHead">
@@ -5575,6 +5607,207 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
 
     <p class="hw-end">Bring the repo to Level 7 — this harness is what lets the agent keep working after you leave the chair. Press <b>Esc</b> or ✕ to return to the deck.</p>
   </div>
+  <div class="hw-wrap" data-hw="l7" hidden>
+
+    <div class="hw-kick">Level 7 · Homework</div>
+    <h1>11 exercises, one agent out of the chair</h1>
+    <p class="hw-sub">Eleven exercises across slides 83–90 — headless runs, <code>/goal</code>, <code>/loop</code> and Dynamic Workflows — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>Leave the chair — and come back to a result you can trust</h2>
+      <p>Level 6 built the harness: gates, guards, rules. Level 7 spends it. You will run Claude with <b>nobody watching</b> — from a script, under a goal, on a timer and as a fleet — and each time the real work is done <b>before</b> launch: the stop condition, the limits, and the proof you will read afterwards. Every exercise ends with something you can check without having watched the run.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Script it</b>one prompt, rails, JSON out</div>
+        <div><i>2</i><b>Give it a goal</b>a condition a judge can read</div>
+        <div><i>3</i><b>Put it on watch</b>a loop that reports</div>
+        <div><i>4</i><b>Fan it out</b>one question, many agents</div>
+      </div>
+      <p class="hw-fine">No card hands you a prompt, a condition or a script to paste — you write them; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project and what you'll build -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Your project, and the night shift you'll build</h2>
+      <p class="hw-lead">Same file-browser repo, same check command, same harness. Your headless scripts go in <code>scripts/</code>, the loop prompt in <code>.claude/loop.md</code>, the saved workflow in <code>.claude/workflows/</code>, and what you learned about each tool in <code>CLAUDE.md</code>.</p>
+      <div class="hw-cols">
+        <div class="hw-card hw-rec">
+          <h3>🌙 The finished night shift</h3>
+          <p>One command audits the project and answers in JSON a script can act on. A goal takes a red check to green, or a small feature to done, <b>without you</b> — and stops by itself. A loop prints one status line on a timer and changes nothing. A saved workflow fans one question out over the whole codebase, and a second wave of agents tries to <b>refute</b> every finding before you read it. For each of the four you know what it cost.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 Its rules</h3>
+          <ul>
+            <li><b>Limits before launch</b> — every unattended run has a turn limit, a budget or an end you wrote down first.</li>
+            <li><b>Proof on the page.</b> If the result can't be checked from what was printed, the run isn't done.</li>
+            <li><b>Watchers don't fix.</b> A loop reports; a goal completes.</li>
+            <li>Start with the simplest tool that fits — and write down why you went further.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 11, pick any</h3>
+      <ol class="hw-feats">
+        <li style="grid-column:auto"><i>1</i><span><b>A goal with nobody there</b> — run exercise 3's goal headless, start to finish, from one command</span></li>
+        <li><i>2</i><span><b>The audit in CI</b> — exercise 1's script on every pull request, failing the build on a finding</span></li>
+        <li><i>3</i><span><b>A fleet that edits</b> — a workflow whose agents change files, each in its own worktree</span></li>
+        <li><i>4</i><span><b>A token budget</b> — the same workflow under a budget; see what it drops first</span></li>
+        <li><i>5</i><span><b>Called back</b> — "the background run finished" reaches you outside the terminal</span></li>
+        <li><i>6</i><span><b>No laptop at all</b> — the nightly audit as a cloud scheduled task</span></li>
+      </ol>
+      <div class="hw-note"><b>Unattended means spending.</b> Every loop tick is a full turn and every workflow agent is a session of its own. Cancel your loops before you close the laptop, and open a workflow's raw script before you say yes — the approval dialog lists its phases, not how many agents are about to start.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>Check your tools — self-paced loops need Claude Code <b>2.1.248+</b>; <code>jq</code> reads the JSON a headless run prints:
+<pre>claude --version
+jq --version</pre></li>
+          <li>Start from a clean, committed tree on a Level 7 branch:
+<pre>cd file-browser
+git status --short          <span class="c"># must print nothing</span>
+git switch -c feat/level-7</pre></li>
+          <li>Run your check command once — it must be green before anything runs unattended.</li>
+          <li>Make room for the new files:
+<pre>mkdir -p scripts .claude/workflows</pre></li>
+          <li>Commit after every exercise, so <code>git log</code> tells the story.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 11 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 11 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there. Four cards also link an animation of the mechanism; the exact flags, fields and limits are in the <a href="RavTech-L7-Deep-Dive.html" target="_blank" rel="noopener">Level 7 deep dive ↗</a>.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4>A headless answer a script can act on</h4><span class="l13-tag cy">Headless</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Claude becomes a step in a script — and the script, not you, reads the answer.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Level 6 ended with a capped headless audit that printed prose. Now make its answer <b>data</b>: give the run a JSON schema for its findings, and wrap it in a script that exits non-zero when there is at least one. Then plant a violation of one of your project rules and run it again.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>On a clean tree the script exits 0; with the plant it exits non-zero and prints the file and line.</li><li>The script reads the validated object — it never searches Claude's prose for a word.</li><li>With the turn limit set far too low, the script reports that the run was cut short instead of calling it clean.</li></ul></div>
+          <details><summary>Hint</summary>The validated answer is not in <code>result</code> — look at the whole envelope first, without a filter. When a cap is hit, <code>result</code> is missing and <code>subtype</code> says why. Your Level 6 Stop hook runs in headless mode too: if it blocks, the final text is about the hook, not about your question.</details>
+          <div class="hw-src"><a href="#84" data-goto="84">Slide 84 · Headless mode &amp; the safety rails</a> · <a href="RavTech-L7-Headless-Concept.html" target="_blank" rel="noopener">How a headless run works ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>Start it, leave it, stop it</h4><span class="l13-tag cy">Background</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A session that keeps running after you close its window — and that you can still find, read and end.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Start a background session on a read-only task that takes a few minutes. Close the terminal you started it from. From a new one: find the session, read what it has done so far, and reopen it. Start a second one and end it before it finishes.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You listed your background sessions and read one's output without attaching to it.</li><li>The session you ended shows as stopped, and you could still reopen its conversation.</li><li>You wrote down how you learn that a run has finished when you are not looking at it.</li></ul></div>
+          <details><summary>Hint</summary>A background session is not a headless run — the two flags don't combine. <code>claude agents</code> is the list. Stopping keeps the conversation; removing it is a different command. The stretch goal "Called back" picks up from your last answer.</details>
+          <div class="hw-src"><a href="#83" data-goto="83">Slide 83 · Out of the chair</a> · <a href="#84" data-goto="84">Slide 84 · Headless mode &amp; the safety rails</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>A condition worth trusting</h4><span class="l13-tag or">/goal</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Red to green with nobody in the chair — and it stops on its own.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Bring back the plant from Level 6: a change that compiles and breaks one behaviour test. Write a goal condition with four parts — the <b>end state</b>, the <b>check that proves it</b>, <b>what must not change</b>, and a <b>turn limit</b>. Set it and take your hands off the keyboard.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The session printed <b>Goal achieved</b>, and you never typed or approved anything between setting it and the end.</li><li>Your check command is green and the diff touches only what your condition allowed.</li><li>You can point to the lines in the transcript that proved each part of the condition.</li></ul></div>
+          <details><summary>Hint</summary>The evaluator is a second, smaller model that runs no tools — it reads only the conversation. So ask for proof the worker has to print: an exit code, a list of changed files. A permission prompt stalls a goal until you answer, so choose your mode before you set it. Run <code>/goal</code> with nothing after it and read <b>Last check</b>.</details>
+          <div class="hw-src"><a href="#85" data-goto="85">Slide 85 · /goal — a worker and an evaluator</a> · <a href="RavTech-L7-Goal-Concept.html" target="_blank" rel="noopener">How a goal is judged ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>Make it say "impossible"</h4><span class="l13-tag or">/goal</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Know how a goal fails before you leave one running overnight.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write two bad conditions on purpose. One that <b>cannot be met</b> — its parts contradict each other. One that <b>cannot be judged</b> — nothing the worker prints could prove it. Run each with a short turn limit, watch what the evaluator does, then rewrite the second until it can be judged.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You saw <b>Goal could not be achieved</b>, and wrote down the reason the evaluator gave.</li><li>For the unjudgeable one, you noted what stopped it — a verdict, your turn limit, or you.</li><li>The rewritten condition was achieved for the right reason, and no goal is left set in the session.</li></ul></div>
+          <details><summary>Hint</summary>"Stop after N turns" is not a setting — it is a sentence the evaluator judges like the rest, so the worker has to keep count out loud. A goal that ends on its turn limit is still reported as <b>achieved</b>: read the last reason, not the tick. A goal you interrupt stays set — clear it yourself.</details>
+          <div class="hw-src"><a href="#85" data-goto="85">Slide 85 · /goal — a worker and an evaluator</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>A real feature under a goal</h4><span class="l13-tag or">/goal · builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The harness from Level 6 earns its keep: a feature ships while you do something else.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Pick one small feature for your file-browser. Write the test for it <b>first</b> and commit it red. Then set a goal whose proof is that test and your check command, with the test file itself off limits. Switch to Auto and walk away until it ends.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The feature works in the browser, the check is green, and the test file is unchanged since your commit.</li><li>Your Level 6 audit log shows what ran while you were gone — and nothing your guards should have refused.</li><li>The commit message records the turns and tokens the goal reported.</li></ul></div>
+          <details><summary>Hint</summary>A goal doesn't change your permission mode — in a mode that asks, it will sit waiting for you. A feature has more ways to be "done" than a fix: name the one behaviour that counts. If your Stop hook and the goal disagree, read which of them spoke last.</details>
+          <div class="hw-src"><a href="#85" data-goto="85">Slide 85 · /goal — a worker and an evaluator</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>A status line on a timer</h4><span class="l13-tag cy">/loop</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Vigilance, not completion: the project tells you how it is, every few minutes, and touches nothing.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write your project's <code>.claude/loop.md</code>: the two or three things worth watching, and <b>one line</b> to print about them. It must not fix anything. Start it on a fixed interval, then break one of the watched things from another terminal and wait for the next tick.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Two ticks in a row printed the same one-line format; the second said nothing had changed.</li><li>After your break, the next tick reported it — and <code>git status</code> shows the loop changed no file.</li><li>You chose the interval for a reason you can state: how fast does the thing you watch really change?</li></ul></div>
+          <details><summary>Hint</summary>The file is used only when you give the loop no prompt of its own. A tick fires between turns, never in the middle of one, and a missed tick is not made up later. Each tick sends the whole conversation again — a short interval on a long session is the expensive combination.</details>
+          <div class="hw-src"><a href="#86" data-goto="86">Slide 86 · /loop — anatomy of a tick</a> · <a href="RavTech-L7-Loop-Concept.html" target="_blank" rel="noopener">How a loop ticks ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>Three ways a loop ends</h4><span class="l13-tag cy">/loop</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Never find a loop still running that you thought you had stopped.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Run the same watch two ways: on a <b>fixed interval</b>, and <b>self-paced</b>, where Claude picks the wait. Stop each one the way that really stops it. Then find out what is still scheduled in your session, and what happens to each kind when you leave the session and resume it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You stopped a self-paced loop while it waited, and saw the fixed one survive the same key.</li><li>You had Claude list the scheduled tasks, cancel one, and list again — it was gone.</li><li>You resumed the session and wrote down which kind of loop came back.</li></ul></div>
+          <details><summary>Hint</summary>A fixed-interval loop is a scheduled task with an id; a self-paced one is only a pending wake-up. Read the delay Claude picks and the reason it gives. Both kinds expire by themselves after seven days — that is a backstop, not a plan.</details>
+          <div class="hw-src"><a href="#86" data-goto="86">Slide 86 · /loop — anatomy of a tick</a> · <a href="#87" data-goto="87">Slide 87 · /goal vs /loop</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>The loop reports, the goal fixes</h4><span class="l13-tag cy">/loop + /goal</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Monitor with one, complete with the other — and know where the hand-off is.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>With exercise 6's loop running, break something it watches. When it reports red, hand the fix to a goal in the same session. Before that, try the shortcut: a loop whose prompt <b>is</b> the goal command — and see what really happens when it fires.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The loop reported red, the goal was achieved, and the next tick reported green.</li><li>You can say what the loop did while the goal was working.</li><li>You wrote one sentence on what the shortcut did, and why the hand-off is yours to make.</li></ul></div>
+          <details><summary>Hint</summary>A scheduled prompt is delivered as text, not typed at the prompt as a command. Ticks wait for the session to be idle, so a working goal and a ticking loop take turns. If the two are too much for one session, that is a finding — write it down.</details>
+          <div class="hw-src"><a href="#87" data-goto="87">Slide 87 · /goal vs /loop — which one?</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>Your first workflow, read before you approve</h4><span class="l13-tag or">Workflow</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>One question, asked of every part of your codebase at once — by a script you have read.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Find a question about your file-browser that is the same for every file or folder — does each component use only your CSS tokens, does each source file respect a rule from your <code>CLAUDE.md</code>. Ask Claude for a workflow that answers it. <b>Before you approve</b>, open the script it wrote and read all of it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Before approving you could say how many agents would start, in how many phases, and on which models.</li><li>The run finished, and you followed it in <code>/workflows</code> while it worked.</li><li>You noted its agents, tokens and minutes — and one thing in the script you would change.</li></ul></div>
+          <details><summary>Hint</summary>The trigger word works only in a prompt you type yourself — not from a script or a headless run. If the question isn't the same for every unit, it isn't a workflow: say so, and pick another question. Agents that only read are the safe first run.</details>
+          <div class="hw-src"><a href="#88" data-goto="88">Slide 88 · Why workflows, and how you invoke them</a> · <a href="RavTech-L7-Workflow-Concept.html" target="_blank" rel="noopener">How a workflow runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>Save it as a command — with a skeptic</h4><span class="l13-tag or">Workflow</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The workflow becomes part of the repo — and stops believing its own first answer.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Turn exercise 9's script into a saved workflow in your repo, so it runs as a slash command. Give it named phases, a schema for what each agent returns, and your read-only reviewer agent from Level 5 as the worker. Then add a second stage in which a <b>skeptic</b> tries to refute each finding. Plant one real violation and one thing that only looks like one.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The command appears in a fresh session, and its phases show by name while it runs.</li><li>The real violation is reported as confirmed; the look-alike is refuted, or you can say why not.</li><li>Run with plain <code>node</code>, the file fails — and you can explain that error to a teammate.</li></ul></div>
+          <details><summary>Hint</summary>The script gets its helpers from the runtime — it imports nothing. One helper waits for every agent before going on; the other lets each item move to the next stage as soon as it is ready. Decide which one your skeptic stage wants, and why. The <code>meta</code> block needs both a name and a description.</details>
+          <div class="hw-src"><a href="#88" data-goto="88">Slide 88 · A saved script is a command</a> · <a href="#89" data-goto="89">Slide 89 · Anatomy: agent · parallel · pipeline · phase</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>The right tool, with its price</h4><span class="l13-tag gr">Choice &amp; cost</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Next time you reach for the simplest tool that fits — and you know what the others cost.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>You now have one real run of each shape: a headless script, a goal, a loop and a workflow. Put them in one table in your <code>CLAUDE.md</code>: the shape of the work, the tool, what it cost you, and when you would <b>not</b> use it. Then find one of your runs that used a heavier tool than it needed, and redo it with a lighter one.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The table has four rows, each with a measured number from your own run — not from a slide.</li><li>One task was redone with a lighter tool, and both costs are in the commit message.</li><li>A teammate could pick the right tool for a new task from your table alone.</li></ul></div>
+          <details><summary>Hint</summary>A workflow's cost is the sum of its agents — the script itself spends nothing. A loop's cost is its interval times the size of the session. Dollar caps exist only for headless runs; a workflow takes a token budget instead. When in doubt, start with a goal.</details>
+          <div class="hw-src"><a href="#90" data-goto="90">Slide 90 · Workflow vs /goal vs agent team — and what it costs</a></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hw-end">Bring the repo to Level 8 — one agent out of the chair is the start; next, several of them work the same tree as a team. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
 </div>
 </div>
 
@@ -5583,7 +5816,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
 <tr><td><kbd>1</kbd>…<kbd>8</kbd></td><td>Jump to a level (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> all open Levels 1–3)</td></tr>
 <tr><td><kbd>M</kbd></td><td>Slide map — all slides, grouped by level</td></tr>
 <tr><td><kbd>W</kbd></td><td>BMAD flow map (Level 4 slides)</td></tr>
-<tr id="helpDemo"><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–3); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
+<tr id="helpDemo"><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–4 and 7); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the course</td></tr>
 </table>
@@ -5593,7 +5826,7 @@ echo 'logs/' &gt;&gt; .gitignore</pre></li>
 
 <script>
 // ===== global config =====
-const DEMO_ENABLED=false;   // live-demo button (HUD) and the D key: true = on, false = hidden/disabled
+const DEMO_ENABLED=true;   // live-demo button (HUD) and the D key: true = on, false = hidden/disabled
 const stage=document.getElementById('stage');
 const slides=[...document.querySelectorAll('.slide')];
 let si=0, fi=0;
@@ -5657,12 +5890,12 @@ document.querySelector('.hud').addEventListener('click',e=>{
   if(a==='full'){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
 });
 const flowBtn=document.querySelector('.hud [data-act="flowmap"]');
-// ── live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html): one chapter per slide, keyed by data-demo on the <section>;
+// ── live demos (RavTech-L1-3-Live-Demo.html, RavTech-L4-Live-Demo.html, RavTech-L7-Live-Demo.html): one chapter per slide, keyed by data-demo on the <section>;
 //    the file is picked by the section's data-level (DEMO_FILES).
 //    D opens the player in a reusable window named rtDemo and re-seeks it via postMessage.
 const demoBtn=document.querySelector('.hud [data-act="demo"]');
 if(!DEMO_ENABLED)document.getElementById('helpDemo').remove();   // keyboard map: drop the D row when demos are off
-const DEMO_FILES={1:'RavTech-L1-3-Live-Demo.html',2:'RavTech-L1-3-Live-Demo.html',3:'RavTech-L1-3-Live-Demo.html',4:'RavTech-L4-Live-Demo.html'};
+const DEMO_FILES={1:'RavTech-L1-3-Live-Demo.html',2:'RavTech-L1-3-Live-Demo.html',3:'RavTech-L1-3-Live-Demo.html',4:'RavTech-L4-Live-Demo.html',7:'RavTech-L7-Live-Demo.html'};
 let demoWin=null, demoFile='', _toastT=0;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400);}
 function openDemo(){
@@ -6055,14 +6288,15 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane; Esc / ✕ close.
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane, slide 91's the Level 7 pane; Esc / ✕ close.
 //    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
 const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
 const HW_PANES={
   l13:{title:'Levels 1–3 <b>homework</b>', sub:'12 exercises · real features · <b>Esc</b> or ✕ to close', label:'Levels 1–3 homework', key:'rtL13Homework'},
   l4: {title:'Level 4 <b>homework</b>', sub:'11 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'},
   l5: {title:'Level 5 <b>homework</b>', sub:'11 exercises · one mod you can click · <b>Esc</b> or ✕ to close', label:'Level 5 homework', key:'rtL5Homework'},
-  l6: {title:'Level 6 <b>homework</b>', sub:'11 exercises · one harness you can trust · <b>Esc</b> or ✕ to close', label:'Level 6 homework', key:'rtL6Homework'}};
+  l6: {title:'Level 6 <b>homework</b>', sub:'11 exercises · one harness you can trust · <b>Esc</b> or ✕ to close', label:'Level 6 homework', key:'rtL6Homework'},
+  l7: {title:'Level 7 <b>homework</b>', sub:'11 exercises · one agent out of the chair · <b>Esc</b> or ✕ to close', label:'Level 7 homework', key:'rtL7Homework'}};
 let hwCount=()=>{};
 function toggleHomework(which){   // no argument (Esc) or an open overlay → close; else open the named pane
   if(hw.classList.contains('open')){ hw.classList.remove('open'); return; }

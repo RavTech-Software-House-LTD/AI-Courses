@@ -74,7 +74,7 @@ here:
 | `DEMOS.md` | setup, reset protocol, planted states; Levels 1–3 (Claude Code, prompting, context engineering, Graphify) + Level 4's Compounding block |
 | `LEVEL5-WALKTHROUGH.md` | Level 5 — MCP · Skills · Slash commands · Plugins & marketplaces · the decision ladder |
 | `LEVEL6-WALKTHROUGH.md` | Level 6 — Hooks · Permission modes · Governance · Cost |
-| `LEVEL7-WALKTHROUGH.md` | Level 7 — `/goal` · `/loop` · headless · GitHub Actions · Dynamic Workflows |
+| `LEVEL7-WALKTHROUGH.md` | Level 7 — headless · `/goal` · `/loop` · Dynamic Workflows (slides 82–91, run on 2.1.323) |
 | `LEVEL8-WALKTHROUGH.md` | Level 8 — Agent Teams · Adoption |
 
 (The runbook file names keep their original session numbers; the headings inside

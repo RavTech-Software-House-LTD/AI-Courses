@@ -2,10 +2,11 @@
   What `/loop 2m` runs in this repo (Level 7, "/loop — overview").
   Vigilance, not completion: `/loop` re-runs this prompt on an interval (or
   self-paced when the interval is omitted). Stop: Esc for a self-paced loop;
-  a fixed-interval loop is a scheduled task — ask Claude to cancel it (it also
-  expires after 7 days). A scheduled prompt cannot run built-ins like `/goal`,
-  so this loop only REPORTS — hand the fix to `/goal` yourself. Everything
-  below is read-only so the planted demo states survive.
+  a fixed-interval loop is a scheduled task — Esc does not stop it, ask Claude
+  to cancel it (it also expires after 7 days). A scheduled `/goal …` arrives as
+  plain text and sets no goal, so this loop only REPORTS — hand the fix to
+  `/goal` yourself. Everything below is read-only so the planted demo states
+  survive.
 -->
 Each iteration, do exactly three things and edit nothing:
 

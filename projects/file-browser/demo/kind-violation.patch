@@ -1,0 +1,11 @@
+--- a/src/components/TreeRow.tsx
++++ b/src/components/TreeRow.tsx
+@@ -28,7 +28,7 @@
+ function TreeRow({ node, level, expandedPaths, selectedPath, onToggle, onSelect }: TreeRowProps) {
+   // AD-18 — `kind` is the only folder/file test: never `children`, never the
+   // presence of `meta`, never the extension.
+-  const isFolder = node.kind === 'folder'
++  const isFolder = 'children' in node
+   const isExpanded = isFolder && expandedPaths.has(node.path)
+   const isSelected = !isFolder && node.path === selectedPath
+ 

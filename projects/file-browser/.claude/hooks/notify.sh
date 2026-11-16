@@ -4,8 +4,9 @@
 #
 # `notification_type` tells you why it fired. In an interactive session you get
 # `permission_prompt` and `idle_prompt` (~60 s after Claude goes quiet — how you
-# learn a /goal finished or stalled). `agent_completed` / `agent_needs_input` fire
-# only for background sessions (`claude --bg`) while `claude agents` is open.
+# learn a /goal finished or stalled). `agent_completed` fires for a background
+# session (`claude --bg`, `/bg`) only while the agents view (`claude agents`) is open;
+# a background session also raises its own `idle_prompt` / `permission_prompt`.
 # Never blocks (exit 2 is not honored here); fails open without osascript (Linux, CI).
 # Test standalone:  .claude/hooks/notify.sh < .claude/hooks/samples/notification.json
 input=$(cat)

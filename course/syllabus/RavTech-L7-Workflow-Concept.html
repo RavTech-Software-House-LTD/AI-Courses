@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RavTech · Level 7 · Dynamic Workflows — concept animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── Concept animation — RavTech theme, authored at 1280×720 and scaled to fit ──
+   This is the "explain the mechanism" form: panels laid out for the concept,
+   highlights / arrows / badges per scene, a caption footer, a recap card.
+   Content is defined in the CONFIG script at the bottom; the engine is generic. */
+:root{
+  --navy:#0a1f3d;--navy-deep:#061530;--dim:#0e2748;--dim-2:#132f56;
+  --blue:#1e4d8b;--cyan:#00c8ff;--accent:#ff7a00;--red:#dc4b3e;--green:#2bbd7e;
+  --text:#e8f0fa;--text-soft:#b7c6da;--text-muted:#7c8aa3;--border:#22406b;
+  --ui:'Heebo',system-ui,-apple-system,sans-serif;--head:'Rubik',var(--ui);
+  --mono:'JetBrains Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy-deep);color:var(--text);font-family:var(--ui)}
+body{overflow:hidden}
+#wrap{position:fixed;inset:0}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:var(--navy);transform-origin:top left;overflow:hidden;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(0,200,255,.10),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(255,122,0,.08),transparent 50%)}
+.mono,code,.code,.term{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.stage.noanim *{transition:none!important;animation:none!important}
+.stage.noanim .tl{opacity:1;transform:none}
+
+/* header */
+.hdr{position:absolute;left:0;top:0;right:0;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--border)}
+.hdr .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;white-space:nowrap}
+.hdr h1{margin:0;font-size:20px;font-weight:700;font-family:var(--head);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .path{margin-left:auto;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.hdr .path b{color:var(--text-soft);font-weight:600}
+.hdr .deeplink{color:var(--cyan);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.hdr .deeplink:hover{border-color:var(--cyan);background:rgba(0,200,255,.08)}
+
+/* panels */
+.panel{position:absolute;background:var(--dim);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .5s,border-color .5s,opacity .5s;opacity:.72;display:flex;flex-direction:column}
+.panel.on{opacity:1;border-color:var(--cyan);box-shadow:0 0 0 1px rgba(0,200,255,.35),0 18px 40px rgba(0,0,0,.35)}
+.panel.hot{opacity:1;border-color:var(--red);box-shadow:0 0 0 1px rgba(220,75,62,.45),0 18px 40px rgba(0,0,0,.35)}
+.panel.good{opacity:1;border-color:var(--green);box-shadow:0 0 0 1px rgba(43,189,126,.4),0 18px 40px rgba(0,0,0,.35)}
+.panel.hidden{opacity:0;pointer-events:none}
+.pbar{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;background:rgba(0,0,0,.25);border-bottom:1px solid var(--border);font-size:11.5px;color:var(--text-soft);flex:none;position:relative}
+.pbar .dot{width:9px;height:9px;border-radius:50%;background:#2a4a75}
+.pbar .dot:first-child{background:var(--cyan)}
+.pbar .nm{font-family:var(--mono);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .tag{margin-left:auto;flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.pbar .tag.live{color:var(--accent);font-weight:700}
+.pbadge{display:none;flex:none;margin-left:8px;font-size:10.5px;font-weight:800;padding:1px 9px;border-radius:20px;font-family:var(--mono);white-space:nowrap;animation:pop .35s ease-out}
+.pbadge.show{display:inline-block}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pbadge.red{background:var(--red);color:#fff}.pbadge.green{background:var(--green);color:#04261a}.pbadge.orange{background:var(--accent);color:#1a0d00}.pbadge.cyan{background:var(--cyan);color:var(--navy)}
+.pbody{flex:1;min-height:0;overflow:hidden;position:relative}
+
+/* code panel */
+.code{padding:4px 0;font-size:11.5px;line-height:17px;color:#c9d6e8;white-space:pre}
+.ln{display:flex;padding:0 6px 0 0;border-left:3px solid transparent;transition:background .35s,border-color .35s,color .35s}
+.ln .n{width:32px;flex:none;text-align:right;padding-right:8px;color:#4e6a92;user-select:none}
+.ln .c{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.ln.hl{background:rgba(0,200,255,.13);border-left-color:var(--cyan);color:#fff}
+.ln.hot{background:rgba(220,75,62,.20);border-left-color:var(--red);color:#fff}
+.ln.ok{background:rgba(43,189,126,.16);border-left-color:var(--green);color:#fff}
+.ln .k{color:#7fd8ff}.ln .s{color:#ffd28a}.ln .cm{color:#6f86a8;font-style:italic}.ln .num{color:#c9b5ff}
+
+/* terminal / session panel */
+.term{padding:10px 14px;font-size:12.5px;line-height:19px;color:#d8e3f2;height:100%;overflow:hidden;white-space:pre-wrap;word-break:break-word;display:flex;flex-direction:column;justify-content:flex-end}
+.tl{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.tl.show{opacity:1;transform:none}
+.tl.u{color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:4px 9px;margin:6px 0 3px}.tl.u b{color:var(--cyan)}
+.tl.cl{color:#e8f0fa}.tl.cl .b{color:var(--accent)}
+.tl.tool{color:#fff;font-weight:700}.tl.tool .b{color:var(--accent)}
+.tl.res{color:var(--text-soft);padding-left:20px}
+.tl.err{color:#ffb3aa;padding-left:20px}.tl.err b{color:#ff6f60}
+.tl.okr{color:#9fe8c6;padding-left:20px}
+.tl.hook{color:#ffc98a;padding-left:20px}
+.tl.sh{color:#fff}.tl.sh::before{content:'$ ';color:var(--cyan)}
+.tl.out{color:var(--text-muted)}
+.tl.dim{color:var(--text-muted)}
+.tl.gap{height:8px}
+.badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;vertical-align:1px;font-family:var(--ui)}
+.badge.wait{background:rgba(255,122,0,.18);color:var(--accent);border:1px solid rgba(255,122,0,.5)}
+.badge.blk{background:rgba(220,75,62,.2);color:#ff8d80;border:1px solid rgba(220,75,62,.6)}
+.badge.ok{background:rgba(43,189,126,.18);color:#7fe0b3;border:1px solid rgba(43,189,126,.55)}
+.badge.info{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.4)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* state panel (free html: slots, chips, tables) */
+.state{padding:10px 12px;font-size:12px;line-height:1.5;height:100%;overflow:hidden}
+.slot{border-radius:8px;border:1px solid var(--border);padding:6px 10px;margin-bottom:6px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:rgba(0,0,0,.14);transition:border-color .4s,background .4s,opacity .4s}
+.slot .n{font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .k{font-size:10.5px;color:var(--text-muted);grid-column:1/3}
+.slot .v{font-family:var(--mono);font-size:11px;color:var(--text-muted);white-space:nowrap}
+.slot.on{border-color:rgba(0,200,255,.55);background:rgba(0,200,255,.08)}.slot.on .v{color:var(--cyan)}
+.slot.ghost{border-style:dashed;opacity:.55}
+.slot.good{border-color:rgba(43,189,126,.5);background:rgba(43,189,126,.07)}.slot.good .v{color:var(--green)}
+.slot.bad{border-color:rgba(220,75,62,.5);background:rgba(220,75,62,.08)}.slot.bad .v{color:#ff8d80}
+.chip{display:inline-block;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:4px;padding:1px 6px;line-height:1.5;margin-left:6px}
+.chip.cy{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.35)}
+.chip.or{background:rgba(255,122,0,.12);color:#ffb26b;border:1px solid rgba(255,122,0,.4)}
+.chip.gr{background:rgba(43,189,126,.14);color:#7fe0b3;border:1px solid rgba(43,189,126,.4)}
+.chip.rd{background:rgba(220,75,62,.14);color:#ff8d80;border:1px solid rgba(220,75,62,.4)}
+.state table{border-collapse:collapse;width:100%;font-size:11.5px}
+.state td,.state th{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.state th{color:var(--text-muted);font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.state code{background:rgba(255,255,255,.07);padding:0 4px;border-radius:3px;font-size:11px}
+.big{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)}
+
+/* floating cards (a payload, a callout) */
+.card{position:absolute;background:#08172e;border:1px solid var(--accent);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateX(24px) scale(.96);transition:opacity .5s,transform .5s;pointer-events:none;z-index:5}
+.card.show{opacity:1;transform:none}
+.card.cy{border-color:var(--cyan)}.card.cy .ct{color:var(--cyan);border-bottom-color:rgba(0,200,255,.35)}
+.card .ct{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:7px 12px;border-bottom:1px solid rgba(255,122,0,.35);font-weight:700}
+.card .ct span{color:var(--text-muted);letter-spacing:0;text-transform:none;font-weight:400;margin-left:8px}
+.card pre{margin:0;padding:8px 12px 10px;font-size:11.5px;line-height:17px;color:#d8e3f2;font-family:var(--mono)}
+.card .k{color:#7fd8ff}.card .s{color:#ffd28a}.card .hi{background:rgba(220,75,62,.28);color:#fff;border-radius:3px;padding:0 3px}.card .hi.ok{background:rgba(43,189,126,.3)}
+.card .body{padding:10px 12px;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+
+/* arrows */
+#arrows{position:absolute;inset:0;pointer-events:none;z-index:6}
+#arrows path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 6;opacity:0;transition:opacity .4s}
+#arrows path.show{opacity:1;animation:dash 1.2s linear infinite}
+#arrows path.cy{stroke:var(--cyan)}#arrows path.or{stroke:var(--accent)}#arrows path.rd{stroke:var(--red)}#arrows path.gr{stroke:var(--green)}
+#arrows text{font-family:var(--mono);font-size:11px;font-weight:700;fill:#fff;opacity:0;transition:opacity .4s}
+#arrows text.show{opacity:1}
+#arrows rect{fill:var(--navy);opacity:0;transition:opacity .4s}#arrows rect.show{opacity:.95}
+@keyframes dash{to{stroke-dashoffset:-28}}
+
+/* footer / caption */
+.foot{position:absolute;left:0;right:0;bottom:0;height:116px;border-top:1px solid var(--border);background:rgba(6,21,48,.85);backdrop-filter:blur(6px);padding:12px 24px 10px;display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.stepno{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.stepno span{color:var(--text-muted);font-weight:500;letter-spacing:0;text-transform:none;margin-left:8px}
+.captitle{font-size:19px;font-weight:700;font-family:var(--head);margin:2px 0 4px;letter-spacing:-.01em}
+.caption{font-size:13.5px;line-height:1.45;color:var(--text-soft);max-width:900px}
+.caption code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:12px}
+.caption em{color:var(--accent);font-style:normal;font-weight:600}
+.ctrls{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.btns{display:flex;gap:6px}
+.btn{cursor:pointer;background:var(--dim-2);border:1px solid var(--border);color:#fff;font:600 12px var(--ui);padding:6px 11px;border-radius:8px}
+.btn:hover{border-color:var(--cyan)}
+.btn.play{background:var(--cyan);color:var(--navy);border-color:var(--cyan);min-width:74px}
+.btn.rst{color:var(--text-soft)}
+select.btn{padding:5px 8px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:6px;border-radius:3px;background:#22406b;cursor:pointer;transition:background .3s,width .3s}
+.dots i.done{background:var(--blue)}.dots i.now{background:var(--cyan);width:24px}
+.keys{font-size:10.5px;color:var(--text-muted)}
+.keys b{color:var(--text-soft);font-weight:600;background:rgba(255,255,255,.07);padding:0 5px;border-radius:3px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--cyan);width:0;transition:width .3s linear}
+
+/* recap overlay */
+#recap{position:absolute;left:96px;top:86px;width:1088px;height:480px;background:rgba(6,21,48,.96);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:26px 32px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:8}
+#recap.show{opacity:1;transform:none}
+#recap h2{margin:0 0 4px;font-size:24px;font-weight:700;font-family:var(--head)}
+#recap .sub{color:var(--text-soft);font-size:13.5px;margin-bottom:18px}
+#recap .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+#recap .rcard{background:var(--dim);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-height:200px}
+#recap .rcard h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+#recap .rcard ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+#recap .rcard li{margin-bottom:6px}
+#recap .rcard b{color:#fff}
+#recap code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:11.5px}
+#recap .try{margin-top:16px;background:#08172e;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#fff}
+#recap .try .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-right:10px}
+</style>
+</head>
+<body>
+<div id="wrap"><div class="stage" id="stage">
+  <div class="hdr"><span class="kick" id="kick"></span><h1 id="title"></h1><span class="path" id="pathlbl"></span><a class="deeplink" id="deepLink" hidden target="_blank" rel="noopener"></a></div>
+  <div id="panels"></div>
+  <div id="cards"></div>
+  <svg id="arrows" width="1280" height="720"></svg>
+  <div id="recap"></div>
+  <div class="foot">
+    <div><div class="stepno"><span id="stepNo"></span></div><div class="captitle" id="capTitle"></div><div class="caption" id="capText"></div></div>
+    <div class="ctrls">
+      <div class="btns"><button class="btn rst" id="bRst">⟲</button><button class="btn" id="bPrev">◀</button><button class="btn play" id="bPlay">▶ Play</button><button class="btn" id="bNext">▶</button>
+        <select class="btn" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+      <div class="dots" id="dots"></div>
+      <div class="keys"><b>Space</b> play/pause · <b>← →</b> step · <b>R</b> restart · <b>F</b> fullscreen</div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div></div>
+
+<script>/* config errors show on the stage instead of a blank page */
+window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;top:12px;right:12px;z-index:99;background:#dc4b3e;color:#fff;font:600 14px/1.4 Heebo,system-ui,sans-serif;padding:10px 14px;border-radius:8px;white-space:pre-wrap';d.textContent='Config error: '+e.message+(e.lineno?' (line '+e.lineno+')':'');document.body.appendChild(d);});</script>
+<script id="conceptConfig">
+/* ══════════════════════════════════════════════════════════════════════════
+   CONFIG — Level 7 · Dynamic Workflows · "A script drives the fleet"
+   Sources: scratchpad/workflow-facts.md · .scratch-demo/runs/l7/workflow-MANIFEST.md
+   (round-2 run wf_9e710101-534, round-1 run wf_f92a6f5d-428, ad-hoc run wf_fb6d38d8-373)
+   · projects/file-browser/.claude/workflows/spine-sweep.js (142 lines, shown abridged)
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+/* ── the fleet board: one row per phase, top to bottom like the script ── */
+/* code colouring done here (lang:'raw'): strings first, then keywords */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const kw=s=>s.replace(/\b(export|const|await|return)\b/g,'<span class="k">$1</span>');
+const hl=line=>{let cm='';const m=line.match(/^(.*?)(\s+\/\/.*)$/);if(m){line=m[1];cm=m[2];}
+  let out='',last=0,mm;const re=/'[^']*'|`[^`]*`/g;
+  while((mm=re.exec(line))){out+=kw(esc(line.slice(last,mm.index)))+'<span class="s">'+esc(mm[0])+'</span>';last=re.lastIndex;}
+  return out+kw(esc(line.slice(last)))+(cm?'<span class="cm">'+esc(cm)+'</span>':'');};
+const GLYPH={g:'◌',r:'⏺',d:'✔',b:'✖',q:'◌'};
+const CLS={g:'ghost',r:'on',d:'good',b:'bad',q:'ghost'};
+// agent = [id, name, state, sub, right]
+const slot=a=>`<div class="slot ${CLS[a[2]]}" id="ag-${a[0]}" style="flex:1 1 0;min-width:0;margin:0;padding:4px 9px"><span class="n" style="grid-column:1/3;font-size:10.5px">${GLYPH[a[2]]} ${a[1]}</span><span class="k" style="grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a[3]}</span><span class="v">${a[4]||''}</span></div>`;
+const RB={idle:'var(--border)',now:'var(--cyan)',done:'var(--green)',bad:'var(--red)'};
+const row=(id,st,title,api,note,agents)=>`<div id="ph-${id}" style="display:grid;grid-template-columns:136px 1fr;gap:10px;margin-bottom:6px;border-left:3px solid ${RB[st]};padding-left:9px;opacity:${st==='idle'?.62:1}"><div style="line-height:1.32;overflow:hidden;white-space:nowrap"><div style="font:700 12.5px var(--head);color:${st==='idle'?'var(--text-soft)':'#fff'}">${title}</div><div class="mono" style="font-size:10px;color:var(--cyan)">${api}</div><div class="mono" style="font-size:10px;color:${st==='done'?'var(--green)':'var(--text-muted)'}">${note}</div></div><div style="display:flex;gap:6px;min-width:0">${agents.map(slot).join('')}</div></div>`;
+const BC={idle:['var(--border)','transparent','var(--text-muted)'],wait:['var(--accent)','rgba(255,122,0,.12)','var(--accent)'],open:['var(--green)','rgba(43,189,126,.10)','var(--green)'],bad:['var(--red)','rgba(220,75,62,.12)','var(--red)']};
+const bar=(st,text,right)=>{const c=BC[st];return `<div id="barrier" style="display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:3px 10px;border-radius:6px;border:1px dashed ${c[0]};background:${c[1]};font-size:11px;color:var(--text-soft);white-space:nowrap;overflow:hidden"><b style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:${c[2]}">Barrier</b><span>${text}</span><span class="mono" style="margin-left:auto;font-size:10.5px;color:${c[2]}">${right||''}</span></div>`;};
+const head=(left,mid,right)=>`<div style="display:flex;align-items:center;gap:10px;margin-bottom:7px;white-space:nowrap;height:18px"><span class="mono" style="font-weight:700;color:#fff">${left}</span><span class="mono" style="font-size:10.5px;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis">${mid||''}</span><span class="mono" style="margin-left:auto;font-size:11px;color:var(--cyan)">${right||''}</span></div>`;
+
+/* agents of the real round-2 run (wf_9e710101-534) in every state we show */
+const A={
+  scanG:['scan','scan','g','not started',''],
+  scanR:['scan','scan','r','Haiku 5.5 · layer-reviewer','running'],
+  scanD:['scan','scan','d','Haiku 5.5 · 25.4k tok','9s'],
+  ldG:['ld','audit:layer-direction','g','not started',''],
+  kdG:['kd','audit:kind-discriminant','g','not started',''],
+  baG:['ba','audit:banned-apis','g','not started',''],
+  ldR:['ld','audit:layer-direction','r','Sonnet 5.5','running'],
+  kdR:['kd','audit:kind-discriminant','r','Sonnet 5.5','running'],
+  baR:['ba','audit:banned-apis','r','Sonnet 5.5','running'],
+  ldD:['ld','audit:layer-direction','d','Sonnet 5.5 · 26.4k tok','9s'],
+  kdD:['kd','audit:kind-discriminant','d','Sonnet 5.5 · 31k tok','14s'],
+  baD:['ba','audit:banned-apis','d','Sonnet 5.5 · 25.5k tok','7s'],
+  baN:['ba','audit:banned-apis','b','stopped or failed','null'],
+  vG:['v0','verify:&lt;file&gt;:&lt;line&gt;','g','one skeptic per finding — count unknown until Audit returns',''],
+  v1R:['v1','verify:src/lib/format.ts:15','r','Sonnet 5.5 · layer-reviewer','running'],
+  v2R:['v2','verify:src/components/TreeRow.tsx:31','r','Sonnet 5.5 · layer-reviewer','running'],
+  v1D:['v1','verify:src/lib/format.ts:15','d','Sonnet 5.5 · 27.9k tok · real: true','8s'],
+  v2D:['v2','verify:src/components/TreeRow.tsx:31','d','Sonnet 5.5 · 27.1k tok · real: true','9s'],
+  repG:['rep','report','g','not started',''],
+  repR:['rep','report','r','Sonnet 5.5 · no agentType, no tools needed','running'],
+  repD:['rep','report','d','Sonnet 5.5 · 51.7k tok · 0 tool calls','4s'],
+};
+const RET=`<div id="ret" class="mono" style="flex:1.25 1 0;min-width:0;align-self:center;border:1px solid var(--green);border-radius:8px;padding:5px 9px;font-size:10.5px;color:#fff;background:rgba(43,189,126,.10);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:#7fd8ff">return</span> { confirmed: 2, refuted: 0, report }</div>`;
+const synthRow=(st,note,agent,ret)=>row('synth',st,'Synthesize','agent()',note,[agent]).replace(/<\/div><\/div>$/,(ret?RET:'')+'</div></div>');
+
+const board=o=>head(o.h[0],o.h[1],o.h[2])
+  +row('scan',o.scan[0],'Scan','agent()',o.scan[1],o.scan[2])
+  +row('audit',o.audit[0],'Audit','parallel([ … ])',o.audit[1],o.audit[2])
+  +bar(o.bar[0],o.bar[1],o.bar[2])
+  +row('verify',o.verify[0],'Verify','pipeline(findings, …)',o.verify[1],o.verify[2])
+  +synthRow(o.synth[0],o.synth[1],o.synth[2],o.synth[3]);
+
+const IDLE_BAR=['idle','<code>parallel()</code> returns only when all three have returned','closed'];
+const B={};
+B.idle=board({h:['◯ spine-sweep','▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱▱','0/1 · 2s'],
+  scan:['idle','1 × haiku',[A.scanG]],audit:['idle','3 × sonnet',[A.ldG,A.kdG,A.baG]],bar:IDLE_BAR,
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.globals=board({h:['injected globals','<span class="chip cy" style="margin:0 3px 0 0">agent</span><span class="chip cy" style="margin:0 3px 0 0">parallel</span><span class="chip cy" style="margin:0 3px 0 0">pipeline</span><span class="chip cy" style="margin:0 3px 0 0">phase</span><span class="chip cy" style="margin:0 3px 0 0">log</span><span class="chip cy" style="margin:0">args</span>','no import line'],
+  scan:['idle','1 × haiku',[A.scanG]],audit:['idle','3 × sonnet',[A.ldG,A.kdG,A.baG]],bar:IDLE_BAR,
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.scan=board({h:['spine-sweep','log · scan: 25 files','1/4 agents · 10s'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['idle','3 × sonnet',[A.ldG,A.kdG,A.baG]],bar:IDLE_BAR,
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.fan=board({h:['spine-sweep','log · scan: 25 files','1/4 agents · 13s'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['now','3 × sonnet · 0/3',[A.ldR,A.kdR,A.baR]],bar:['idle','<code>parallel()</code> returns only when all three have returned','closed'],
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.wait=board({h:['spine-sweep','log · scan: 25 files','3/4 agents · 23s'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['now','3 × sonnet · 2/3',[A.ldD,A.kdR,A.baD]],bar:['wait','the script is parked on <code>await parallel(…)</code> — two results are in, nothing below may start','waiting 2/3'],
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.dedupe=board({h:['spine-sweep','log · audit: 2 unique findings','4/6 agents · 28s'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['done','audits → 3 results',[A.ldD,A.kdD,A.baD]],bar:['open','plain JS, no agent: <code>.filter(Boolean)</code> → <code>.flatMap</code> → dedupe → <code>.slice</code>','3/3 · findings = 2'],
+  verify:['now','2 skeptics started',[A.v1R,A.v2R]],synth:['idle','1 × sonnet',A.repG]});
+B.nullc=board({h:['spine-sweep','<span class="chip or" style="margin:0">what if · not from this run</span>','one auditor fails'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['bad','2 results + 1 null',[A.ldD,A.kdD,A.baN]],bar:['open','<code>parallel()</code> still returns — it never rejects; the hole is a <code>null</code>','3/3 · one is null'],
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+B.verify=board({h:['spine-sweep','log · audit: 2 unique findings','5/6 agents · 38s'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['done','audits → 3 results',[A.ldD,A.kdD,A.baD]],bar:['open','deduped in plain JS','3/3 · findings = 2'],
+  verify:['now','no barrier · 1/2',[A.v1D,A.v2R]],synth:['idle','1 × sonnet',A.repG]});
+B.done=board({h:['spine-sweep','log · verify: 2 confirmed, 0 refuted','7/7 agents · 44s · done'],
+  scan:['done','scan.files → 25 paths',[A.scanD]],audit:['done','audits → 3 results',[A.ldD,A.kdD,A.baD]],bar:['open','deduped in plain JS','3/3 · findings = 2'],
+  verify:['done','confirmed → 2',[A.v1D,A.v2D]],synth:['done','report → markdown',A.repD,true]});
+B.trap=board({h:['spine-sweep','<span class="chip rd" style="margin:0">round 1 · scan had no agentType</span>','0/1 agent · 1m52s'],
+  scan:['bad','stuck — waiting on you',[['scan','scan','b','Haiku 5.5 · 52.4k tok · wants to run Bash','0/1']]],audit:['idle','3 × sonnet',[A.ldG,A.kdG,A.baG]],bar:IDLE_BAR,
+  verify:['idle','1 skeptic / finding',[A.vG]],synth:['idle','1 × sonnet',A.repG]});
+
+/* ── the ad-hoc run (wf_fb6d38d8-373): queue + growth ── */
+const fs=(n,run)=>`<div class="slot ${run?'on':'ghost'}" style="margin:0;padding:4px 9px"><span class="n" style="grid-column:1/3;font-size:10.5px">${run?'⏺':'◌'} find:${n}</span><span class="k" style="grid-column:1">${run?'Sonnet 5.5':'Opus 5.5 · queued'}</span><span class="v">${run?'5s':'queued'}</span></div>`;
+B.queue=head('spine-audit-full','Find · 9 agents','0/9 agents · 6s')
+  +`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px">`
+  +['ports-adapters','store','deep-detail','tree-shape','layer-direction','banned-apis'].map(n=>fs(n,true)).join('')
+  +['tokens','aria-tree','conventions'].map(n=>fs(n,false)).join('')+`</div>`
+  +`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center">`
+  +`<div class="slot" style="display:block;margin:0"><div class="big">8</div><div style="font-size:11px;color:var(--text-muted)">CPU cores on this machine</div></div>`
+  +`<div class="slot on" style="display:block;margin:0"><div class="big" style="color:var(--cyan)">6 running</div><div style="font-size:11px;color:var(--text-muted)">bundled skill: min(16, CPUs − 2)</div></div>`
+  +`<div class="slot ghost" style="display:block;margin:0;opacity:1"><div class="big" style="color:var(--accent)">3 queued</div><div style="font-size:11px;color:var(--text-muted)">start when a seat frees up</div></div></div>`;
+const step=(n,t,c)=>`<div style="text-align:center"><div class="big" style="font-size:30px;color:${c}">${n}</div><div class="mono" style="font-size:10.5px;color:var(--text-muted)">${t}</div></div>`;
+const arr=`<div style="font-size:20px;color:var(--text-muted);align-self:center;padding-bottom:14px">→</div>`;
+B.grow=head('◯ spine-audit-full','53/74 · 5m12s · ↓ 1.9m tokens','<span style="color:var(--accent)">⚠ Large workflow · /workflows to stop</span>')
+  +`<div style="display:grid;grid-template-columns:214px 1fr;gap:14px">`
+  +`<div class="slot" style="display:block;margin:0;padding:8px 11px"><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:4px">The approval dialog showed</div><div class="mono" style="font-size:11px;line-height:1.55;color:var(--text)">1. Find<br>2. Verify<br>3. Critic<br>4. Report</div><div style="font-size:11px;color:var(--text-muted);margin-top:5px;line-height:1.4">plus the description, prompt previews and an <code>args</code> block</div><div style="font-size:11.5px;font-weight:700;color:#ff8d80;margin-top:6px;line-height:1.4">no agent count<br>no token estimate</div></div>`
+  +`<div><div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-weight:700;margin-bottom:2px">Agents in the run — the total kept moving</div>`
+  +`<div style="display:flex;justify-content:space-between;gap:6px;padding:0 6px">${step('9','0/9 · 6s','var(--text)')}${arr}${step('27','4/27 · 1m07s','var(--text)')}${arr}${step('42','15/42 · 1m32s','var(--accent)')}${arr}${step('74','53/74 · 5m20s · stopped','var(--red)')}</div>`
+  +`<table style="margin-top:7px;white-space:nowrap"><tr><th></th><th>agents</th><th>tokens</th><th>time</th><th>session /cost</th></tr>`
+  +`<tr><td><code>/spine-sweep</code> · saved</td><td>7</td><td>215.1k</td><td>44s</td><td>$0.91</td></tr>`
+  +`<tr><td><code>ultracode …</code> · ad hoc</td><td>74 · 53 done</td><td>2.0m</td><td>5m20s · stopped</td><td>$7.17</td></tr></table></div></div>`;
+
+window.CONCEPT = {
+  meta: {
+    kicker: 'Dynamic Workflows · Concept animation',
+    title: 'A script drives the fleet',
+    path: 'projects/file-browser · <b>.claude/workflows/spine-sweep.js</b> → agents/layer-reviewer.md',
+    deepDive: {href:'RavTech-L7-Deep-Dive.html', label:'Deep dive'},
+  },
+  panels: [
+    {id:'src', kind:'code', title:'.claude/workflows/spine-sweep.js', tag:'abridged · 142 lines', x:20,y:72,w:470,h:534, lang:'raw', lines:[
+      "export const meta = {",
+      "  name: 'spine-sweep',",
+      "  description: 'Fan out the file-browser architecture …',",
+      "  phases: [{ title: 'Scan', … }, { title: 'Audit', … }, …],",
+      "};",
+      "phase('Scan');",
+      "const scan = await agent(`List every .ts/.tsx file …`, {",
+      "  agentType: 'layer-reviewer', model: 'haiku',",
+      "  schema: { type: 'object', required: ['files'], … },",
+      "});",
+      "phase('Audit');",
+      "const audits = await parallel(",
+      "  DIMENSIONS.map((d) => () => agent(`${d.prompt} …`, {",
+      "    agentType: 'layer-reviewer', model: 'sonnet',",
+      "    effort: 'low', schema: FINDINGS_SCHEMA })));",
+      "const findings = audits",
+      "  .filter(Boolean) // a failed agent comes back as null",
+      "  .flatMap((a) => a.findings)",
+      "  .filter((f) => { … `${f.file}:${f.line}:${f.rule}` … })",
+      "  .slice(0, VERIFY_CAP);",
+      "phase('Verify');",
+      "const verified = (await pipeline(findings, (f) =>",
+      "  agent(`You are a skeptic. Try to REFUTE this finding …`,",
+      "    { agentType: 'layer-reviewer', schema: VERDICT_SCHEMA },",
+      "  ).then((v) => ({ ...f, verdict: v })))).filter(Boolean);",
+      "const confirmed = verified.filter((f) => f.verdict?.real);",
+      "phase('Synthesize');",
+      "const report = await agent(`Write a short markdown …`, { … });",
+      "return { confirmed: …, refuted: …, report };",
+    ].map(hl)},
+    {id:'fleet', kind:'state', title:'workflow runtime · the fleet', tag:'background', x:516,y:72,w:744,h:306, html:B.idle},
+    {id:'sess', kind:'term', title:'claude · main session', tag:'Opus 5.5', x:516,y:388,w:744,h:218, welcome:''},
+  ],
+  cards: [
+    {id:'node', x:566,y:418,w:680, cls:'or', title:'run it with node', sub:'Node v22.20.0 · exit 1',
+      pre:`<span class="k">$</span> node .claude/workflows/spine-sweep.js\n…/.claude/workflows/spine-sweep.js:142\nreturn { confirmed: confirmed.length, refuted: verified.length - confirmed.length, report };\n^^^^^^\n<span class="hi">SyntaxError: Illegal return statement</span>`},
+    {id:'scanout', x:566,y:418,w:680, cls:'cy', title:'what agent() resolved to', sub:'checked against the schema, then stored in `scan`',
+      pre:`<span class="k">scan</span> = { <span class="k">"files"</span>: [ <span class="s">"src/main.tsx"</span>, <span class="s">"src/App.tsx"</span>,\n    <span class="s">"src/components/EmptyState.tsx"</span>, <span class="s">"src/components/DetailPane.tsx"</span>, … ] }\n<span class="k">scan.files.length</span> → <span class="hi ok">25</span>      2 tool calls · Haiku 5.5 · 9.8 s\nnot prose — an object the next line of code can <span class="k">.join(', ')</span> into three prompts`},
+    {id:'agentdef', x:566,y:418,w:680, cls:'cy', title:"agentType: 'layer-reviewer'", sub:'.claude/agents/layer-reviewer.md',
+      pre:`<span class="k">tools:</span> Read, Grep, Glob        <span class="s">← read-only: no Edit, no Write, no Bash</span>\n<span class="k">model:</span> sonnet     <span class="k">maxTurns:</span> 20\n<span class="k">schema:</span> FINDINGS_SCHEMA      <span class="s">← each auditor must answer in this shape</span>\n  { findings: [ { file, line, rule, snippet, why } ] }`},
+    {id:'findings', x:566,y:418,w:680, cls:'cy', title:'audits → findings', sub:'this happens in the script, between two phases',
+      pre:`<span class="k">audits[0]</span>  layer-direction    → src/lib/format.ts:<span class="hi ok">15</span>\n<span class="k">audits[1]</span>  kind-discriminant  → src/components/TreeRow.tsx:<span class="hi ok">31</span>\n<span class="k">audits[2]</span>  banned-apis        → { "findings": [] }\ndedupe key  <span class="s">\`\${f.file}:\${f.line}:\${f.rule}\`</span>  → <span class="k">findings.length</span> = 2`},
+    {id:'nullc', x:566,y:418,w:680, cls:'or', title:'a failed agent is a null', sub:'stopped mid-run · unrecoverable API error · stalled out',
+      pre:`<span class="k">audits</span> = [ { findings: […] }, { findings: […] }, <span class="hi">null</span> ]\n  <span class="k">.filter(Boolean)</span>             → <span class="hi ok">2 results kept</span> · the run goes on\n  without it:\n  <span class="k">.flatMap((a) => a.findings)</span>  → <span class="hi">TypeError</span> on the null · the run ends`},
+    {id:'verdict', x:566,y:418,w:680, cls:'cy', title:'the skeptic’s answer', sub:'VERDICT_SCHEMA · { real, reason }',
+      pre:`<span class="k">verify:src/lib/format.ts:15</span>\n{ <span class="k">"real"</span>: <span class="hi ok">true</span>,\n  <span class="k">"reason"</span>: <span class="s">"I could not refute it. … line 15 reads \`import { version as</span>\n             <span class="s">reactVersion } from 'react';\`, and line 18 uses it to build …"</span> }\nprompt: "Answer real=true only if you could not refute it."`},
+    {id:'trapc', x:36,y:330,w:438, cls:'or', title:'one missing option', sub:'round 1 vs round 2',
+      body:`<b style="color:#fff">Round 1</b> — the scan call had no <code>agentType</code>. The Haiku agent reached for Bash; about 2 minutes of the 2m56s run were spent waiting on two prompts.<br><br><b style="color:#fff">Round 2</b> — <code>agentType: 'layer-reviewer'</code> on the scan: 2 tool calls, 9.8 s, no prompt, whole run 44 s.`},
+  ],
+  lines: {
+    u1:{c:'u',h:'<b>❯</b> /spine-sweep'},
+    t1:{c:'tool',h:'<span class="b">⏺</span> Workflow(dynamic workflow: spine-sweep)'},
+    d1:{c:'res',h:'Run a dynamic workflow?  <span style="color:var(--text-muted)">│ Fan out the file-browser architecture invariants over src/, …</span>'},
+    d2:{c:'res',h:'1. Scan — list the files worth auditing   2. Audit — three invariants, one subagent each'},
+    d3:{c:'res',h:'3. Verify — a skeptic tries to refute every finding   4. Synthesize — one markdown report'},
+    yes:{c:'okr',h:'❯ 1. Yes, run it   <span style="color:var(--text-muted)">2. Yes, and don\'t ask again …   3. View raw script   4. No</span>'},
+    bg:{c:'res',h:'⎿  Running in background · /workflows to monitor and save'},
+    wait:{c:'dim',h:'✻ Waiting for 1 dynamic workflow to finish'},
+    done1:{c:'cl',h:'<span class="b">⏺</span> Dynamic workflow "Fan out the file-browser architecture invariants over src/, adversarially verify each finding, and report" completed · 44s'},
+    done2:{c:'okr',h:'⎿  ✔ Completed in 44s · 7 agents · 215.1k tokens'},
+    sum:{c:'cl',h:'<span class="b">⏺</span> The sweep confirmed two violations. The skeptic agents couldn\'t refute either one.'},
+    loc:{c:'res',h:'src/lib/format.ts:15 · layer-direction   src/components/TreeRow.tsx:31 · kind-discriminant'},
+    ask:{c:'cl',h:'  Want me to apply the two fixes and run npm run check?'},
+    p1:{c:'hook',h:'Bash command · from the "spine-sweep" workflow <span class="badge wait">hidden while /workflows is open</span>'},
+    p2:{c:'res',h:'Count TreeNode, import, and browser API matches per file'},
+    p3:{c:'res',h:'│ for f in $(find src -type f \\( -name \'*.ts\' -o -name \'*.tsx\' \\) | sort); do t=$(grep …'},
+    p4:{c:'err',h:'A variable in this command can\'t be checked before it runs'},
+    p5:{c:'res',h:'Do you want to proceed?'},
+    p6:{c:'res',h:'❯ 1. Yes   2. Yes, and switch to auto mode · workflows run best with it on   3. No'},
+    u2:{c:'u',h:'<b>❯</b> <b>ultracode</b> audit src/ against the spine'},
+    n2:{c:'dim',h:'Dynamic workflow requested for this turn · opt+w to ignore'},
+    w2:{c:'cl',h:'<span class="b">⏺</span> Claude writes the script for this turn: 135 lines, meta.name \'spine-audit-full\''},
+    t2:{c:'tool',h:'<span class="b">⏺</span> Workflow(Audit src/ (working tree) against all 23 ADs + conventions …)'},
+    e1:{c:'res',h:'1. Find — one AD-scoped finder per dimension'},
+    e2:{c:'res',h:'2. Verify — 3 independent skeptics per finding, 2/3 to survive'},
+    e3:{c:'res',h:'3. Critic — which AD/convention got no real look? re-find   4. Report — one markdown report'},
+    yes2:{c:'okr',h:'❯ 1. Yes, run it   <span style="color:var(--text-muted)">2. View raw script   3. No</span>'},
+    x2:{c:'err',h:'<b>x</b> pressed in /workflows → 53/74 agents · 5m20s · stopped — no report came back'},
+  },
+  steps: [
+    { title:'One command; the session only launches',
+      cap:'You type <code>/spine-sweep</code>. The main session makes one tool call, <code>Workflow</code>, and shows you the description and the four phases from <code>meta</code>. You say yes, and it goes to the <em>background</em>. From here the main session does not steer anything.',
+      dur:7000,
+      panels:{src:{on:true,hl:[1,2,3,4,5]},sess:{on:true,tag:'the launcher',live:true},fleet:{html:B.idle,tag:'nothing started yet'}},
+      term:{sess:['u1','t1','d1','d2','d3','yes','bg']},
+      arrows:[{from:{panel:'src',line:4},to:{panel:'sess'},cls:'cy',rail:503}] },
+
+    { title:'It is a script, but not a Node program',
+      cap:'The file is plain JavaScript, yet <code>agent</code>, <code>parallel</code>, <code>pipeline</code> and <code>phase</code> are never imported. The workflow runtime injects them and wraps the file, which is why a top-level <code>return</code> is legal there and <em>a syntax error in Node</em>.',
+      dur:7000,
+      panels:{src:{on:true,hl:[6,7,12,22],hotl:[29]},fleet:{on:true,html:B.globals,tag:'the runtime owns these names'}},
+      cards:['node'],
+      arrows:[{from:{panel:'src',line:29},to:{card:'node'},cls:'rd',rail:503}] },
+
+    { title:'Scan: one agent fills one variable',
+      cap:'<code>phase(\'Scan\')</code> only names the stage. <code>await agent(…)</code> starts <em>one</em> Haiku subagent with a <code>schema</code>, so what comes back is a checked object, not prose. It lands in the variable <code>scan</code>: 25 file paths, kept by the script, never shown to the main session.',
+      dur:7000,
+      panels:{src:{on:true,hl:[6,7,8,9,10]},fleet:{on:true,html:B.scan,tag:'run wf_9e710101-534',live:true}},
+      term:{sess:['wait']},
+      cards:['scanout'],
+      arrows:[{from:{panel:'src',line:7},to:{sel:'#ph-scan'},cls:'cy',rail:503}] },
+
+    { title:'Audit: parallel() starts three at once',
+      cap:'The script maps three rules to three <code>agent()</code> calls and hands them to <code>parallel()</code>. Three Sonnet subagents start together, each given all 25 paths. <code>agentType</code> reuses the project\'s read-only reviewer, so all they hold is Read, Grep and Glob.',
+      dur:7000,
+      panels:{src:{on:true,hl:[11,12,13,14,15]},fleet:{on:true,html:B.fan,tag:'run wf_9e710101-534',live:true}},
+      cards:['agentdef'],
+      arrows:[{from:{panel:'src',line:12},to:{sel:'#ph-audit'},cls:'cy',rail:503}] },
+
+    { title:'The barrier: two are done, the script still waits',
+      cap:'At 23 seconds <code>layer-direction</code> and <code>banned-apis</code> have answered. <code>kind-discriminant</code> is still reading. <code>parallel()</code> is a <em>barrier</em>: the script stays on that one <code>await</code> line and nothing in Verify can start. Dedupe needs every finding first.',
+      dur:7000,
+      panels:{src:{on:true,hl:[12]},fleet:{on:true,html:B.wait,tag:'run wf_9e710101-534',live:true,badge:{text:'Audit 2/3',cls:'orange'}}},
+      arrows:[{from:{panel:'src',line:12},to:{sel:'#barrier'},cls:'or',rail:503}] },
+
+    { title:'Between phases it is just JavaScript',
+      cap:'The third auditor returns after 14 seconds and the barrier opens. Now four chained array methods merge and dedupe the results. No agent runs for this, so it uses <em>no tokens</em>. Two findings survive, and only now does the run know it needs two skeptics: the total moves from 4 to 6.',
+      dur:7500,
+      panels:{src:{on:true,hl:[16,18,19,20],okl:[17]},fleet:{good:true,html:B.dedupe,tag:'run wf_9e710101-534',live:true,badge:{text:'barrier open',cls:'green'}}},
+      cards:['findings'],
+      arrows:[{from:{panel:'src',line:16},to:{sel:'#barrier'},cls:'gr',rail:503}] },
+
+    { title:'What if an agent fails? You get null',
+      cap:'This did not happen in the real run, but the script is written for it. An agent that is stopped or dies does not crash <code>parallel()</code>; its place in the array is <code>null</code>. <code>.filter(Boolean)</code> drops it. Without that line the next one <em>throws and the whole run ends</em>.',
+      dur:7500,
+      panels:{src:{on:true,okl:[17,25],hotl:[18]},fleet:{hot:true,html:B.nullc,tag:'what if',badge:{text:'null',cls:'red'}}},
+      cards:['nullc'],
+      arrows:[{from:{panel:'src',line:17},to:{sel:'#barrier'},cls:'gr',rail:503}] },
+
+    { title:'Verify: pipeline() has no barrier',
+      cap:'<code>pipeline()</code> sends each finding on its own to a skeptic told to <em>refute</em> it. At 38 seconds the <code>format.ts:15</code> skeptic is finished while the <code>TreeRow.tsx:31</code> one is still working. Neither waits for the other. A finding is <code>real</code> only if it could not be refuted.',
+      dur:7500,
+      panels:{src:{on:true,hl:[21,22,23,24,25]},fleet:{on:true,html:B.verify,tag:'run wf_9e710101-534',live:true,badge:{text:'Verify 1/2',cls:'cyan'}}},
+      cards:['verdict'],
+      arrows:[{from:{panel:'src',line:22},to:{sel:'#ph-verify'},cls:'cy',rail:503}] },
+
+    { title:'Synthesize, return, and the session wakes up',
+      cap:'Both findings were confirmed, none refuted. One last Sonnet agent turns them into a markdown report and the script <code>return</code>s. Only that return value reaches the main session: <em>7 agents, 215.1k tokens, 44 seconds</em>.',
+      dur:7500,
+      panels:{src:{on:true,hl:[26,27,28],okl:[29]},fleet:{good:true,html:B.done,tag:'run wf_9e710101-534',badge:{text:'7/7 · done',cls:'green'}},sess:{on:true,tag:'gets the return value',live:true}},
+      term:{sess:{clear:true,lines:['done1','done2','sum','loc','ask']}},
+      arrows:[{from:{panel:'src',line:29},to:{sel:'#ph-synth'},cls:'gr',rail:503},{from:{sel:'#ret'},to:{panel:'sess'},cls:'gr',fromSide:'r',toSide:'r',rail:1270}] },
+
+    { title:'Trap: an agent with no agentType',
+      cap:'In the first real run the scan call had no <code>agentType</code>, so nothing limited its tools. It tried Bash, and the run sat at <code>0/1</code> for minutes. The permission prompt was in the main session, <em>invisible while <code>/workflows</code> was open</em>.',
+      dur:7500,
+      panels:{src:{on:true,okl:[8]},fleet:{hot:true,html:B.trap,tag:'run wf_f92a6f5d-428',badge:{text:'0/1 · 1m52s',cls:'red'}},sess:{hot:true,tag:'the prompt is here'}},
+      term:{sess:{clear:true,lines:['wait','p1','p2','p3','p4','p5','p6']}},
+      cards:['trapc'],
+      arrows:[{from:{sel:'#ag-scan'},to:{panel:'sess'},cls:'rd',fromSide:'r',toSide:'r',rail:1270}] },
+
+    { title:'The queue: not every agent starts at once',
+      cap:'Now the ad-hoc way: type <code>ultracode …</code> and Claude writes a script for that turn. It asked for nine finders. On this 8-core machine <em>six ran and three waited</em> as <code>queued</code>. The default cap is 16, and lower when the machine has fewer CPUs.',
+      dur:7000,
+      panels:{fleet:{on:true,html:B.queue,tag:'ad-hoc run wf_fb6d38d8-373',live:true,badge:{text:'6 running · 3 queued',cls:'orange'}},sess:{on:true}},
+      term:{sess:{clear:true,lines:['u2','n2','w2']}} },
+
+    { title:'Contrast: the script you did not read',
+      cap:'That approval dialog listed four phases and <em>no agent count</em>. The script fanned out three skeptics per finding and looped a critic, so the total grew: 9, 27, 42, then 74 agents and 2.0m tokens before it was stopped by hand. The saved script you read first used 7.',
+      dur:8000,
+      panels:{fleet:{hot:true,html:B.grow,tag:'ad-hoc run wf_fb6d38d8-373',badge:{text:'74 agents',cls:'red'}},sess:{on:true}},
+      term:{sess:['t2','e1','e2','e3','yes2','x2']} },
+
+    { title:'Recap',
+      cap:'The script is the orchestrator. Agents are what it calls. Read the script before you approve it.',
+      dur:9000,
+      panels:{fleet:{html:B.done},src:{}},
+      recap:`<h2>A workflow is a script that drives a fleet</h2>
+<div class="sub">Real run of <code>/spine-sweep</code> on Claude Code 2.1.323: 7 agents · 215.1k tokens · 44 s · 2 confirmed (<code>src/lib/format.ts:15</code>, <code>src/components/TreeRow.tsx:31</code>) · 0 refuted.</div>
+<div class="cols">
+<div class="rcard"><h3>The contract</h3><ul>
+<li>The <b>script</b> decides what runs next. The main session only launches it and gets the <code>return</code> value.</li>
+<li><code>agent()</code> = one subagent. With <code>schema</code> it returns a checked object into a variable.</li>
+<li><code>parallel()</code> waits for all of them. <code>pipeline()</code> moves each item on its own.</li>
+<li>A failed agent comes back as <code>null</code>: <code>.filter(Boolean)</code>.</li></ul></div>
+<div class="rcard"><h3>The traps</h3><ul>
+<li>No <code>agentType</code> → the agent reached for Bash and the run sat at <code>0/1</code> behind a prompt you cannot see from <code>/workflows</code>.</li>
+<li>The approval dialog shows the description and the phases, <b>never an agent count</b>. One ad-hoc run grew 9 → 74.</li>
+<li>6 ran and 3 queued on 8 cores. More agents is not more speed.</li></ul></div>
+<div class="rcard"><h3>What it is not</h3><ul>
+<li><b>Not an agent.</b> The dedupe between phases is plain JS and calls no model.</li>
+<li><b>Not a Node program.</b> <code>node spine-sweep.js</code> → <code>SyntaxError: Illegal return statement</code>.</li>
+<li><b>Not a chat.</b> No questions mid-run; results stay in script variables.</li>
+<li><b>Not free.</b> Every agent is its own context: 25k–52k tokens each here.</li></ul></div>
+</div>
+<div class="try"><span class="lbl">Try it</span>in <code>projects/file-browser</code>: <code>patch -p1 &lt; demo/layer-violation.patch</code> · <code>patch -p1 &lt; demo/kind-violation.patch</code> · then in Claude Code type <code>/spine-sweep</code>, choose <b>View raw script</b>, approve, and open <code>/workflows</code>. Undo each plant with <code>patch -R -p1</code>.</div>` },
+  ],
+};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const C=window.CONCEPT, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(s,lang){
+  if(lang==='raw') return s; // author supplies spans
+  let code=s, cm='';
+  const m = (lang==='sh'||lang==='py'||lang==='yaml'||lang==='toml') ? s.match(/^(.*?)(\s{2,}#.*|^#.*)$/) : s.match(/^(.*?)(\s+\/\/.*|^\s*\/\/.*|^\s*\*.*|^\s*\/\*.*)$/);
+  if(m){code=m[1];cm=m[2]}
+  let h=esc(code).replace(/"((?:[^"\\]|\\.)*)"/g,'<span class="s">"$1"</span>').replace(/'((?:[^'\\]|\\.)*)'/g,'<span class="s">\'$1\'</span>');
+  if(lang==='sh') h=h.replace(/(^|[\s(|;&])(block|matches|exit|jq|grep|printf|cat|set|if|then|fi|echo|export|local|return)(?=[\s(;]|$)/g,'$1<span class="k">$2</span>');
+  else if(lang==='ts'||lang==='js') h=h.replace(/\b(import|export|from|const|let|var|function|return|if|else|async|await|new|class|extends|default|type|interface|throw|try|catch)\b/g,'<span class="k">$1</span>');
+  else if(lang==='py') h=h.replace(/\b(import|from|def|class|return|if|elif|else|for|in|while|with|as|try|except|raise|async|await|lambda|None|True|False)\b/g,'<span class="k">$1</span>');
+  else if(lang==='json'||lang==='yaml') h=h.replace(/\b(true|false|null)\b/g,'<span class="k">$1</span>');
+  h=h.replace(/(^|[\s:,\[(])(-?\d+(?:\.\d+)?)(?=[\s,\]})]|$)/g,'$1<span class="num">$2</span>');
+  return h+(cm?'<span class="cm">'+esc(cm)+'</span>':'');
+}
+/* build panels */
+const P={};
+C.panels.forEach(p=>{
+  const el=document.createElement('div'); el.className='panel'; el.id='p-'+p.id;
+  el.style.cssText=`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;
+  let body='';
+  if(p.kind==='code') body=`<div class="code">${(p.lines||[]).map((l,i)=>`<div class="ln" data-l="${p.id}:${i+1}"><span class="n">${i+1}</span><span class="c">${colorize(l,p.lang||'txt')}</span></div>`).join('')}</div>`;
+  else if(p.kind==='term') body=`<div class="term" id="t-${p.id}"></div>`;
+  else body=`<div class="state" id="s-${p.id}">${p.html||''}</div>`;
+  el.innerHTML=`<div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">${esc(p.title||'')}</span><span class="tag" id="tag-${p.id}">${esc(p.tag||'')}</span><span class="pbadge" id="badge-${p.id}"></span></div><div class="pbody">${body}</div>`;
+  $('panels').appendChild(el); P[p.id]=p;
+});
+C.cards.forEach(c=>{
+  const el=document.createElement('div'); el.className='card '+(c.cls||''); el.id='c-'+c.id;
+  el.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w||420}px`;
+  el.innerHTML=`<div class="ct">${esc(c.title||'')}${c.sub?'<span>'+esc(c.sub)+'</span>':''}</div>`+(c.pre?`<pre>${c.pre}</pre>`:`<div class="body">${c.body||''}</div>`);
+  $('cards').appendChild(el);
+});
+/* header */
+$('kick').textContent=C.meta.kicker||''; $('title').textContent=C.meta.title||''; document.title=C.meta.title||document.title;
+$('pathlbl').innerHTML=C.meta.path||'';
+if(C.meta.deepDive&&C.meta.deepDive.href){const d=$('deepLink');d.href=C.meta.deepDive.href;d.textContent='📄 '+(C.meta.deepDive.label||'Deep dive')+' ↗';d.hidden=false;}
+/* steps */
+const STEPS=C.steps; let si=0, playing=false, timer=null, progT=null;
+const dots=$('dots');
+STEPS.forEach((s,i)=>{const d=document.createElement('i');d.title=s.title||'';d.onclick=()=>{pause();go(i)};dots.appendChild(d)});
+function setLines(pid,hl,hot,ok){
+  document.querySelectorAll(`.ln[data-l^="${pid}:"]`).forEach(el=>{
+    const n=+el.dataset.l.split(':')[1];
+    el.classList.toggle('hl',(hl||[]).includes(n)); el.classList.toggle('hot',(hot||[]).includes(n)); el.classList.toggle('ok',(ok||[]).includes(n));
+  });
+}
+function render(){
+  const s=STEPS[si]||{};
+  // panels
+  C.panels.forEach(p=>{
+    const st=(s.panels||{})[p.id]||{}; const el=$('p-'+p.id);
+    el.classList.toggle('on',!!st.on&&!st.hot&&!st.good); el.classList.toggle('hot',!!st.hot); el.classList.toggle('good',!!st.good); el.classList.toggle('hidden',!!st.hidden);
+    if(p.kind==='code') setLines(p.id,st.hl,st.hotl,st.okl);
+    const b=$('badge-'+p.id); b.className='pbadge'; if(st.badge){b.textContent=st.badge.text;b.classList.add('show',st.badge.cls||'cyan');}
+    const tg=$('tag-'+p.id); tg.textContent=st.tag!=null?st.tag:(p.tag||''); tg.classList.toggle('live',!!st.live);
+    if(p.kind==='state'&&st.html!=null) $('s-'+p.id).innerHTML=st.html;
+    if(p.kind==='state'&&st.html==null){ // fall back to the latest html set by an earlier step
+      let h=p.html||''; for(let i=0;i<=si;i++){const x=((STEPS[i].panels||{})[p.id]||{}); if(x.html!=null) h=x.html;} $('s-'+p.id).innerHTML=h; }
+  });
+  // terminals: cumulative lines by key
+  C.panels.filter(p=>p.kind==='term').forEach(p=>{
+    const keys=[]; let reset=-1;
+    for(let i=0;i<=si;i++){const t=(STEPS[i].term||{})[p.id]; if(!t) continue; const arr=Array.isArray(t)?t:t.lines||[]; if(t.clear||(!Array.isArray(t)&&t.clear)) {keys.length=0;} arr.forEach(k=>keys.push([k,i]));}
+    const t=$('t-'+p.id); const cur=(s.term||{})[p.id]; const curN=cur?(Array.isArray(cur)?cur.length:(cur.lines||[]).length):0;
+    t.innerHTML=(keys.length?keys.map(([k,i])=>{const L=C.lines[k]||{c:'dim',h:esc(k)};return `<div class="tl ${L.c} ${i<si?'show':''}">${L.h}</div>`;}).join(''):`<div class="tl show dim">${p.welcome||''}</div>`)+(s.recap?'':'<div class="tl show"><span class="cursor"></span></div>');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>t.querySelectorAll('.tl').forEach((el,j)=>{if(!el.classList.contains('show'))setTimeout(()=>el.classList.add('show'),120*(j-(keys.length-curN)))})));
+  });
+  // cards
+  C.cards.forEach(c=>{$('c-'+c.id).classList.toggle('show',(s.cards||[]).includes(c.id));});
+  // recap
+  const r=$('recap'); if(s.recap){r.innerHTML=s.recap;r.classList.add('show');} else r.classList.remove('show');
+  // caption
+  $('stepNo').innerHTML=`Step <span>${si+1} / ${STEPS.length}</span>`; $('capTitle').innerHTML=s.title||''; $('capText').innerHTML=s.cap||'';
+  dots.querySelectorAll('i').forEach((d,i)=>{d.classList.toggle('now',i===si);d.classList.toggle('done',i<si)});
+  layoutArrows(s.arrows||[]);
+}
+/* arrows: from/to = {panel, line?} | {card} | {sel}; side 'r' exits right edge, 'l' left edge */
+function rectOf(ref){
+  // offset* geometry ignores CSS transforms, so a card measured during its
+  // reveal (translateX + scale) still yields its settled position.
+  let el=null;
+  if(ref.line&&ref.panel) el=document.querySelector(`.ln[data-l="${ref.panel}:${ref.line}"]`);
+  else if(ref.panel) el=$('p-'+ref.panel); else if(ref.card) el=$('c-'+ref.card); else if(ref.sel) el=document.querySelector(ref.sel);
+  if(!el) return null;
+  const stage=$('stage'); let x=0,y=0,n=el;
+  while(n&&n!==stage){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; }
+  return {x:x,y:y,w:el.offsetWidth,h:el.offsetHeight};
+}
+function layoutArrows(list){
+  const svg=$('arrows'); svg.innerHTML='';
+  list.forEach((a,i)=>{
+    const A=rectOf(a.from), B=rectOf(a.to); if(!A||!B) return;
+    const ax=a.fromSide==='l'?A.x-3:A.x+A.w+3, ay=A.y+Math.min(A.h/2,12);
+    const bx=a.toSide==='r'?B.x+B.w+3:B.x-3, by=B.y+Math.min(B.h/2,12);
+    const mx=a.rail!=null?a.rail:(ax+bx)/2;
+    const d=`M${ax},${ay} L${mx},${ay} L${mx},${by} L${bx},${by}`;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('class','show '+(a.cls||'cy')); svg.appendChild(p);
+    if(a.label){const tx=mx, ty=(ay+by)/2; const bg=document.createElementNS('http://www.w3.org/2000/svg','rect'); const w=a.label.length*7.2+14; bg.setAttribute('x',tx-w/2);bg.setAttribute('y',ty-10);bg.setAttribute('width',w);bg.setAttribute('height',20);bg.setAttribute('rx',5);bg.setAttribute('class','show'); svg.appendChild(bg);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','show');t.textContent=a.label; svg.appendChild(t);}
+  });
+}
+function go(i){si=Math.max(0,Math.min(STEPS.length-1,i));render();if(playing)schedule()}
+function next(){if(si<STEPS.length-1)go(si+1);else pause()}
+function prev(){go(si-1)}
+function schedule(){clearTimeout(timer);clearInterval(progT);const d=(STEPS[si].dur||5000)/parseFloat($('speed').value);const t0=Date.now();$('prog').style.width='0';progT=setInterval(()=>{$('prog').style.width=Math.min(100,(Date.now()-t0)/d*100)+'%'},100);timer=setTimeout(()=>{if(si<STEPS.length-1){go(si+1)}else pause()},d)}
+function play(){playing=true;$('bPlay').textContent='❚❚ Pause';schedule()}
+function pause(){playing=false;$('bPlay').textContent='▶ Play';clearTimeout(timer);clearInterval(progT);$('prog').style.width='0'}
+$('bPlay').onclick=()=>playing?pause():play(); $('bNext').onclick=()=>{pause();next()}; $('bPrev').onclick=()=>{pause();prev()}; $('bRst').onclick=()=>{pause();go(0)};
+$('speed').onchange=()=>{if(playing)schedule()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){pause();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){pause();prev()}
+  else if(e.key==='Home'){pause();go(0)} else if(e.key==='End'){pause();go(STEPS.length-1)}
+  else if(e.key==='r'||e.key==='R'){pause();go(0)}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);const st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1280*s)/2)+'px';st.style.top=((innerHeight-720*s)/2)+'px';layoutArrows((STEPS[si]||{}).arrows||[])}
+addEventListener('resize',fit);
+['transitionend'].forEach(function(evn){ $('cards').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); $('panels').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); });
+const q=new URLSearchParams(location.search);
+if(q.has('noanim')) $('stage').classList.add('noanim');
+fit(); go(q.has('step')?(+q.get('step')-1):0);
+if(q.has('autoplay')||(C.meta.autoplay&&!q.has('paused')))play();
+window.__concept={steps:STEPS,go:go};
+})();
+</script>
+</body>
+</html>
