@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent teams — a lead, teammates, a task list and a mailbox · Concept animation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ── Concept animation — RavTech theme, authored at 1280×720 and scaled to fit ──
+   This is the "explain the mechanism" form: panels laid out for the concept,
+   highlights / arrows / badges per scene, a caption footer, a recap card.
+   Content is defined in the CONFIG script at the bottom; the engine is generic. */
+:root{
+  --navy:#0a1f3d;--navy-deep:#061530;--dim:#0e2748;--dim-2:#132f56;
+  --blue:#1e4d8b;--cyan:#00c8ff;--accent:#ff7a00;--red:#dc4b3e;--green:#2bbd7e;
+  --text:#e8f0fa;--text-soft:#b7c6da;--text-muted:#7c8aa3;--border:#22406b;
+  --ui:'Heebo',system-ui,-apple-system,sans-serif;--head:'Rubik',var(--ui);
+  --mono:'JetBrains Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--navy-deep);color:var(--text);font-family:var(--ui)}
+body{overflow:hidden}
+#wrap{position:fixed;inset:0}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;background:var(--navy);transform-origin:top left;overflow:hidden;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(0,200,255,.10),transparent 55%),radial-gradient(ellipse at 100% 100%,rgba(255,122,0,.08),transparent 50%)}
+.mono,code,.code,.term{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.stage.noanim *{transition:none!important;animation:none!important}
+.stage.noanim .tl{opacity:1;transform:none}
+
+/* header */
+.hdr{position:absolute;left:0;top:0;right:0;height:56px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid var(--border)}
+.hdr .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);font-weight:700;white-space:nowrap}
+.hdr h1{margin:0;font-size:20px;font-weight:700;font-family:var(--head);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .path{margin-left:auto;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.hdr .path b{color:var(--text-soft);font-weight:600}
+.hdr .deeplink{color:var(--cyan);text-decoration:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.hdr .deeplink:hover{border-color:var(--cyan);background:rgba(0,200,255,.08)}
+
+/* panels */
+.panel{position:absolute;background:var(--dim);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:box-shadow .5s,border-color .5s,opacity .5s;opacity:.72;display:flex;flex-direction:column}
+.panel.on{opacity:1;border-color:var(--cyan);box-shadow:0 0 0 1px rgba(0,200,255,.35),0 18px 40px rgba(0,0,0,.35)}
+.panel.hot{opacity:1;border-color:var(--red);box-shadow:0 0 0 1px rgba(220,75,62,.45),0 18px 40px rgba(0,0,0,.35)}
+.panel.good{opacity:1;border-color:var(--green);box-shadow:0 0 0 1px rgba(43,189,126,.4),0 18px 40px rgba(0,0,0,.35)}
+.panel.hidden{opacity:0;pointer-events:none}
+.pbar{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;background:rgba(0,0,0,.25);border-bottom:1px solid var(--border);font-size:11.5px;color:var(--text-soft);flex:none;position:relative}
+.pbar .dot{width:9px;height:9px;border-radius:50%;background:#2a4a75}
+.pbar .dot:first-child{background:var(--cyan)}
+.pbar .nm{font-family:var(--mono);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar .tag{margin-left:auto;flex:none;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+.pbar .tag.live{color:var(--accent);font-weight:700}
+.pbadge{display:none;flex:none;margin-left:8px;font-size:10.5px;font-weight:800;padding:1px 9px;border-radius:20px;font-family:var(--mono);white-space:nowrap;animation:pop .35s ease-out}
+.pbadge.show{display:inline-block}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.pbadge.red{background:var(--red);color:#fff}.pbadge.green{background:var(--green);color:#04261a}.pbadge.orange{background:var(--accent);color:#1a0d00}.pbadge.cyan{background:var(--cyan);color:var(--navy)}
+.pbody{flex:1;min-height:0;overflow:hidden;position:relative}
+
+/* code panel */
+.code{padding:4px 0;font-size:11.5px;line-height:17px;color:#c9d6e8;white-space:pre}
+.ln{display:flex;padding:0 6px 0 0;border-left:3px solid transparent;transition:background .35s,border-color .35s,color .35s}
+.ln .n{width:32px;flex:none;text-align:right;padding-right:8px;color:#4e6a92;user-select:none}
+.ln .c{white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.ln.hl{background:rgba(0,200,255,.13);border-left-color:var(--cyan);color:#fff}
+.ln.hot{background:rgba(220,75,62,.20);border-left-color:var(--red);color:#fff}
+.ln.ok{background:rgba(43,189,126,.16);border-left-color:var(--green);color:#fff}
+.ln .k{color:#7fd8ff}.ln .s{color:#ffd28a}.ln .cm{color:#6f86a8;font-style:italic}.ln .num{color:#c9b5ff}
+
+/* terminal / session panel */
+.term{padding:10px 14px;font-size:12.5px;line-height:19px;color:#d8e3f2;height:100%;overflow:hidden;white-space:pre-wrap;word-break:break-word;display:flex;flex-direction:column;justify-content:flex-end}
+.tl{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.tl.show{opacity:1;transform:none}
+.tl.u{color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;padding:4px 9px;margin:6px 0 3px}.tl.u b{color:var(--cyan)}
+.tl.cl{color:#e8f0fa}.tl.cl .b{color:var(--accent)}
+.tl.tool{color:#fff;font-weight:700}.tl.tool .b{color:var(--accent)}
+.tl.res{color:var(--text-soft);padding-left:20px}
+.tl.err{color:#ffb3aa;padding-left:20px}.tl.err b{color:#ff6f60}
+.tl.okr{color:#9fe8c6;padding-left:20px}
+.tl.hook{color:#ffc98a;padding-left:20px}
+.tl.sh{color:#fff}.tl.sh::before{content:'$ ';color:var(--cyan)}
+.tl.out{color:var(--text-muted)}
+.tl.dim{color:var(--text-muted)}
+.tl.gap{height:8px}
+.badge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;vertical-align:1px;font-family:var(--ui)}
+.badge.wait{background:rgba(255,122,0,.18);color:var(--accent);border:1px solid rgba(255,122,0,.5)}
+.badge.blk{background:rgba(220,75,62,.2);color:#ff8d80;border:1px solid rgba(220,75,62,.6)}
+.badge.ok{background:rgba(43,189,126,.18);color:#7fe0b3;border:1px solid rgba(43,189,126,.55)}
+.badge.info{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.4)}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* state panel (free html: slots, chips, tables) */
+.state{padding:10px 12px;font-size:12px;line-height:1.5;height:100%;overflow:hidden}
+.slot{border-radius:8px;border:1px solid var(--border);padding:6px 10px;margin-bottom:6px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;background:rgba(0,0,0,.14);transition:border-color .4s,background .4s,opacity .4s}
+.slot .n{font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .k{font-size:10.5px;color:var(--text-muted);grid-column:1/3}
+.slot .v{font-family:var(--mono);font-size:11px;color:var(--text-muted);white-space:nowrap}
+.slot.on{border-color:rgba(0,200,255,.55);background:rgba(0,200,255,.08)}.slot.on .v{color:var(--cyan)}
+.slot.ghost{border-style:dashed;opacity:.55}
+.slot.good{border-color:rgba(43,189,126,.5);background:rgba(43,189,126,.07)}.slot.good .v{color:var(--green)}
+.slot.bad{border-color:rgba(220,75,62,.5);background:rgba(220,75,62,.08)}.slot.bad .v{color:#ff8d80}
+.chip{display:inline-block;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;border-radius:4px;padding:1px 6px;line-height:1.5;margin-left:6px}
+.chip.cy{background:rgba(0,200,255,.14);color:var(--cyan);border:1px solid rgba(0,200,255,.35)}
+.chip.or{background:rgba(255,122,0,.12);color:#ffb26b;border:1px solid rgba(255,122,0,.4)}
+.chip.gr{background:rgba(43,189,126,.14);color:#7fe0b3;border:1px solid rgba(43,189,126,.4)}
+.chip.rd{background:rgba(220,75,62,.14);color:#ff8d80;border:1px solid rgba(220,75,62,.4)}
+.state table{border-collapse:collapse;width:100%;font-size:11.5px}
+.state td,.state th{padding:4px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.state th{color:var(--text-muted);font-weight:600;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.state code{background:rgba(255,255,255,.07);padding:0 4px;border-radius:3px;font-size:11px}
+.big{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)}
+
+/* floating cards (a payload, a callout) */
+.card{position:absolute;background:#08172e;border:1px solid var(--accent);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateX(24px) scale(.96);transition:opacity .5s,transform .5s;pointer-events:none;z-index:5}
+.card.show{opacity:1;transform:none}
+.card.cy{border-color:var(--cyan)}.card.cy .ct{color:var(--cyan);border-bottom-color:rgba(0,200,255,.35)}
+.card .ct{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:7px 12px;border-bottom:1px solid rgba(255,122,0,.35);font-weight:700}
+.card .ct span{color:var(--text-muted);letter-spacing:0;text-transform:none;font-weight:400;margin-left:8px}
+.card pre{margin:0;padding:8px 12px 10px;font-size:11.5px;line-height:17px;color:#d8e3f2;font-family:var(--mono)}
+.card .k{color:#7fd8ff}.card .s{color:#ffd28a}.card .hi{background:rgba(220,75,62,.28);color:#fff;border-radius:3px;padding:0 3px}.card .hi.ok{background:rgba(43,189,126,.3)}
+.card .body{padding:10px 12px;font-size:12.5px;color:var(--text-soft);line-height:1.45}
+
+/* arrows */
+#arrows{position:absolute;inset:0;pointer-events:none;z-index:6}
+#arrows path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:8 6;opacity:0;transition:opacity .4s}
+#arrows path.show{opacity:1;animation:dash 1.2s linear infinite}
+#arrows path.cy{stroke:var(--cyan)}#arrows path.or{stroke:var(--accent)}#arrows path.rd{stroke:var(--red)}#arrows path.gr{stroke:var(--green)}
+#arrows text{font-family:var(--mono);font-size:11px;font-weight:700;fill:#fff;opacity:0;transition:opacity .4s}
+#arrows text.show{opacity:1}
+#arrows rect{fill:var(--navy);opacity:0;transition:opacity .4s}#arrows rect.show{opacity:.95}
+@keyframes dash{to{stroke-dashoffset:-28}}
+
+/* footer / caption */
+.foot{position:absolute;left:0;right:0;bottom:0;height:116px;border-top:1px solid var(--border);background:rgba(6,21,48,.85);backdrop-filter:blur(6px);padding:12px 24px 10px;display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.stepno{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.stepno span{color:var(--text-muted);font-weight:500;letter-spacing:0;text-transform:none;margin-left:8px}
+.captitle{font-size:19px;font-weight:700;font-family:var(--head);margin:2px 0 4px;letter-spacing:-.01em}
+.caption{font-size:13.5px;line-height:1.45;color:var(--text-soft);max-width:900px}
+.caption code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:12px}
+.caption em{color:var(--accent);font-style:normal;font-weight:600}
+.ctrls{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.btns{display:flex;gap:6px}
+.btn{cursor:pointer;background:var(--dim-2);border:1px solid var(--border);color:#fff;font:600 12px var(--ui);padding:6px 11px;border-radius:8px}
+.btn:hover{border-color:var(--cyan)}
+.btn.play{background:var(--cyan);color:var(--navy);border-color:var(--cyan);min-width:74px}
+.btn.rst{color:var(--text-soft)}
+select.btn{padding:5px 8px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:6px;border-radius:3px;background:#22406b;cursor:pointer;transition:background .3s,width .3s}
+.dots i.done{background:var(--blue)}.dots i.now{background:var(--cyan);width:24px}
+.keys{font-size:10.5px;color:var(--text-muted)}
+.keys b{color:var(--text-soft);font-weight:600;background:rgba(255,255,255,.07);padding:0 5px;border-radius:3px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--cyan);width:0;transition:width .3s linear}
+
+/* recap overlay */
+#recap{position:absolute;left:96px;top:86px;width:1088px;height:480px;background:rgba(6,21,48,.96);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:26px 32px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;pointer-events:none;z-index:8}
+#recap.show{opacity:1;transform:none}
+#recap h2{margin:0 0 4px;font-size:24px;font-weight:700;font-family:var(--head)}
+#recap .sub{color:var(--text-soft);font-size:13.5px;margin-bottom:18px}
+#recap .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+#recap .rcard{background:var(--dim);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-height:200px}
+#recap .rcard h3{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+#recap .rcard ul{margin:0;padding-left:16px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+#recap .rcard li{margin-bottom:6px}
+#recap .rcard b{color:#fff}
+#recap code{background:rgba(255,255,255,.08);color:#fff;padding:0 5px;border-radius:4px;font-size:11.5px}
+#recap .try{margin-top:16px;background:#08172e;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#fff}
+#recap .try .lbl{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-right:10px}
+</style>
+</head>
+<body>
+<div id="wrap"><div class="stage" id="stage">
+  <div class="hdr"><span class="kick" id="kick"></span><h1 id="title"></h1><span class="path" id="pathlbl"></span><a class="deeplink" id="deepLink" hidden target="_blank" rel="noopener"></a></div>
+  <div id="panels"></div>
+  <div id="cards"></div>
+  <svg id="arrows" width="1280" height="720"></svg>
+  <div id="recap"></div>
+  <div class="foot">
+    <div><div class="stepno"><span id="stepNo"></span></div><div class="captitle" id="capTitle"></div><div class="caption" id="capText"></div></div>
+    <div class="ctrls">
+      <div class="btns"><button class="btn rst" id="bRst">⟲</button><button class="btn" id="bPrev">◀</button><button class="btn play" id="bPlay">▶ Play</button><button class="btn" id="bNext">▶</button>
+        <select class="btn" id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+      <div class="dots" id="dots"></div>
+      <div class="keys"><b>Space</b> play/pause · <b>← →</b> step · <b>R</b> restart · <b>F</b> fullscreen</div>
+    </div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div></div>
+
+<script>/* config errors show on the stage instead of a blank page */
+window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;top:12px;right:12px;z-index:99;background:#dc4b3e;color:#fff;font:600 14px/1.4 Heebo,system-ui,sans-serif;padding:10px 14px;border-radius:8px;white-space:pre-wrap';d.textContent='Config error: '+e.message+(e.lineno?' (line '+e.lineno+')':'');document.body.appendChild(d);});</script>
+<script id="conceptConfig">
+/* ══════════════════════════════════════════════════════════════════════════
+   CONFIG — Agent teams: a lead, three teammates, a task list and a mailbox
+   (Level 8 · combined deck slides 93–96)
+   Every identifier, JSON key, timestamp and message below comes from two real
+   runs on Claude Code 2.1.332 in a scratch copy of projects/file-browser
+   (.scratch-demo/runs/l8/ — transcripts, inbox + task snapshots, audit log)
+   or from code.claude.com/docs/en/agent-teams.md. "…" marks elided text.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function(){
+const B='<span class="b">⏺</span> ';
+const BOX='border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-family:var(--mono);font-size:10.5px;line-height:15px;white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.22);color:#d8e3f2';
+const LBL='font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--text-muted);margin:4px 0 2px';
+const K=s=>'<span style="color:#7fd8ff">'+s+'</span>';
+const S=s=>'<span style="color:#ffd28a">'+s+'</span>';
+const W=s=>'<b style="color:#fff">'+s+'</b>';
+
+/* lead: your own session */
+function LEAD(o){
+  return '<div class="slot '+(o.cls===undefined?'on':o.cls)+'" id="lead-slot" style="padding:4px 10px;margin-bottom:5px"><span class="n">team-lead</span><span class="v">claude-opus-5-5</span><span class="k">your interactive session · the only one you type into</span></div>'
+    +'<div id="lead-status" style="font-size:11.5px;line-height:1.4;color:var(--text-soft)">'+o.status+'</div>'
+    +(o.call?'<div style="'+LBL+'">'+(o.callLbl||'tool call')+'</div><div id="lead-call" style="'+BOX+'">'+o.call+'</div>':'');
+}
+/* the shared task list */
+const SUBJ={1:'Add pure visibleRows helper in src/lib/treeNav.ts',2:'Keyboard navigation + roving tabindex in SidebarTree/TreeRow',3:'Add FOCUS_SET reducer check + treeNav check to checks/adapter-parity.ts'};
+const STC={pending:'',in_progress:'cy',completed:'gr'};
+function TASKS(rows,note){
+  let h='<table><tr><th style="width:34px">id</th><th>subject</th><th style="width:96px">owner</th><th style="width:108px">status</th><th style="width:110px">blockedBy</th></tr>';
+  rows.forEach(r=>{
+    const blocked=r.blocked?'<span class="chip rd" style="margin:0">["1"]</span>':(r.id===1?'<span style="color:var(--text-muted)">[]</span>':'<span class="chip gr" style="margin:0;text-transform:none">["1"] ✓ done</span>');
+    h+='<tr id="tk'+r.id+'"><td class="mono">'+r.id+'</td><td style="color:'+(r.st==='pending'&&r.blocked?'var(--text-muted)':'#fff')+'">'+SUBJ[r.id]+'</td>'
+      +'<td class="mono" style="color:'+(r.owner?'var(--cyan)':'var(--text-muted)')+'">'+(r.owner||'—')+'</td>'
+      +'<td><span class="chip '+STC[r.st]+'" style="margin:0;text-transform:none;font-family:var(--mono);font-size:10.5px'+(r.st==='pending'?';border:1px solid var(--border);color:var(--text-muted)':'')+'">'+r.st+'</span></td>'
+      +'<td>'+blocked+'</td></tr>';
+  });
+  h+='</table>';
+  return h+'<div id="tk-note" style="font-size:11.5px;color:var(--text-soft);margin-top:8px;line-height:1.45">'+(note||'')+'</div>';
+}
+const EMPTY=n=>'<div id="tk-note" style="'+BOX+';font-family:var(--ui);font-size:12.5px;line-height:1.5;margin-top:4px">'+n+'</div>';
+/* a teammate */
+function TM(o){
+  if(o.ghost) return '<div class="slot ghost" id="'+o.id+'"><span class="n">not spawned yet</span><span class="v">—</span><span class="k">'+(o.k||'a teammate exists only after the lead calls Agent with a name')+'</span></div>';
+  return '<div class="slot '+(o.cls===undefined?'on':o.cls)+'" id="'+o.id+'" style="padding:3px 10px;margin-bottom:4px"><span class="n">'+o.name+'</span><span class="v">'+(o.model||'sonnet')+'</span><span class="k">'+o.k+'</span></div>'
+    +'<div id="'+o.id+'-st" style="font-size:11px;line-height:1.35;color:var(--text-soft)">'+o.status+'</div>';
+}
+/* hook counters (the project's audit-log.mjs) */
+function HOOKS(o){
+  const row=(n,v,d,hot)=>'<div class="slot '+(hot?'on':'')+'" id="hk-'+n+'" style="margin-bottom:4px;padding:2px 10px;gap:0 8px"><span class="n">'+n+'</span><span class="v" style="font-size:13px;font-weight:700">'+v+'</span><span class="k">'+d+'</span></div>';
+  return row('TaskCreated',o.tc,'on create · exit 2 prevents it',o.hot==='tc')
+    +row('TaskCompleted',o.td,'on mark-complete · exit 2 prevents it',o.hot==='td')
+    +row('TeammateIdle',o.ti,'about to go idle · exit 2 keeps it working',o.hot==='ti');
+}
+const KB={core:'Read Grep Glob Edit Write Bash · owns <b style="color:#fff">src/lib/**</b>',
+          ui:'Read Grep Glob Edit Write Bash · owns <b style="color:#fff">src/components/** src/styles/**</b>',
+          qa:'Read Grep Glob Edit Write Bash · owns <b style="color:#fff">checks/**</b>',
+          rv:'layer-reviewer · tools: <b style="color:#fff">Read Grep Glob</b> — cannot edit'};
+
+window.CONCEPT = {
+  meta: {
+    kicker: 'Agent Teams · Concept animation',
+    title: 'Agent teams — who does what, who talks to whom',
+    path: 'projects/file-browser · ~/.claude/teams/ + ~/.claude/tasks/',
+  },
+  panels: [
+    {id:'lead',  kind:'state', title:'lead', tag:'has the human', x:20, y:72, w:296, h:206,
+      html:LEAD({status:'idle'})},
+    {id:'tasks', kind:'state', title:'~/.claude/tasks/session-315894c6/', tag:'shared task list', x:328, y:72, w:932, h:206,
+      html:EMPTY('No tasks yet.')},
+    {id:'a', kind:'state', title:'teammate', tag:'', x:20,  y:290, w:405, h:120, html:TM({ghost:true,id:'tm-a'})},
+    {id:'b', kind:'state', title:'teammate', tag:'', x:437, y:290, w:406, h:120, html:TM({ghost:true,id:'tm-b'})},
+    {id:'c', kind:'state', title:'teammate', tag:'', x:855, y:290, w:405, h:120, html:TM({ghost:true,id:'tm-c'})},
+    {id:'mail', kind:'term', title:'what is said — prompts, tool calls, mailbox', tag:'~/.claude/teams/session-…/inboxes/', x:20, y:422, w:860, h:184,
+      welcome:'projects/file-browser'},
+    {id:'hooks', kind:'state', title:'team hooks → audit-log.mjs', tag:'settings.json', x:892, y:422, w:368, h:184,
+      html:HOOKS({tc:0,td:0,ti:0})},
+  ],
+  cards: [
+    {id:'inbox', x:620, y:284, w:520, cls:'cy', title:'inboxes/core-dev.json', sub:'one entry — a real one',
+      pre:'{ '+K('"from"')+': '+S('"core-dev"')+', '+K('"type"')+': '+S('"message"')+', '+K('"read"')+': false,\n  '+K('"timestamp"')+': '+S('"2026-11-26T09:42:44.419Z"')+',\n  '+K('"color"')+': '+S('"blue"')+', '+K('"msgV"')+': 1, '+K('"msg_id"')+': '+S('"7fecb9fd-…"')+',\n  '+K('"text"')+': '+S('"{\\"type\\":\\"task_assignment\\",\\"taskId\\":\\"1\\",')+'\n           '+S('\\"subject\\":\\"Add pure visibleRows helper …\\", …}"')+' }'},
+    {id:'member', x:640, y:284, w:470, cls:'or', title:'teams/session-315894c6/config.json', sub:'members[1] · written by Claude Code',
+      pre:'{ '+K('"agentId"')+': '+S('"core-dev@session-315894c6"')+',\n  '+K('"name"')+': '+S('"core-dev"')+', '+K('"agentType"')+': '+S('"core-dev"')+',\n  '+K('"model"')+': '+S('"sonnet"')+', '+K('"color"')+': '+S('"blue"')+',\n  '+K('"planModeRequired"')+': false,\n  '+K('"backendType"')+': <span class="hi ok">"in-process"</span> }'},
+    {id:'idle', x:40, y:96, w:640, cls:'or', title:'what the lead receives', sub:'injected into the lead\'s conversation · real',
+      pre:'Another Claude session sent a message:\n&lt;teammate-message teammate_id='+S('"reviewer-3"')+' color='+S('"yellow"')+'&gt;\n{ '+K('"type"')+': '+S('"idle_notification"')+', '+K('"from"')+': '+S('"reviewer-3"')+',\n  '+K('"summary"')+': <span class="hi ok">"[to reviewer-2] Refuting H2 and conceding H3"</span>,\n  '+K('"result"')+': '+S('"**Hypothesis 3 is REFUTED, and the reported bug\n             cannot occur in the current code.** …"')+' }'},
+    {id:'peer', x:600, y:268, w:640, cls:'cy', title:'what reviewer-3 receives', sub:'from a peer, by name · real',
+      pre:'&lt;teammate-message teammate_id='+S('"reviewer-2"')+' color='+S('"green"')+'\n                  summary='+S('"refutation"')+'&gt;\nreviewer-2 -&gt; reviewer-3: your hypothesis is refuted.\nDetailPane.tsx:68 keys the div on node.path, and the node\nprop comes from selectedPath (App.tsx:183) …\n&lt;/teammate-message&gt;'},
+  ],
+  lines: {
+    gap:{c:'gap',h:''},
+    /* 1 — the switches */
+    s_jq:{c:'sh', h:'jq .env .claude/settings.json'},
+    s_jqo:{c:'out',h:'{ "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }<span class="badge wait">experimental · off by default</span>'},
+    s_t0:{c:'dim',h:'Opus 5.5, default tools   → SendMessage, TaskStop<span class="badge blk">no shared task list</span>'},
+    s_run:{c:'sh', h:'<span id="a-run">CLAUDE_CODE_ENABLE_TODO_TOOLS=1 claude</span>'},
+    s_t1:{c:'okr',h:'Opus 5.5, with the switch → SendMessage, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop'},
+    /* 2 — the prompt and the question */
+    p_u:{c:'u', h:'❯ Spawn an agent team: core-dev, ui-dev, qa-tester. Task: keyboard navigation for the sidebar tree (story 1.7) … Put the work on the shared task list … src/App.tsx … are mine … Run npm run check before reporting done.'},
+    p_read:{c:'res',h:'Searched for 6 patterns, read 7 files, listed 3 directories'},
+    p_q:{c:'hook',h:'<span id="a-q">☐ Focus action</span> — Story 1.7\'s spec (epics.md:387, spine AD-6) already names the focus action: the existing &#96;FOCUS_SET { path }&#96; … Which do you want?<span class="badge wait">the team waits for you</span>'},
+    p_a:{c:'cl', h:'  ❯ 1. Reuse FOCUS_SET (Recommended)'},
+    /* 3 — tasks */
+    t_c1:{c:'tool',h:B+'TaskCreate {"subject":"Add pure visibleRows helper in src/lib/treeNav.ts", …}<span class="badge info">× 3</span>'},
+    t_u2:{c:'tool',h:B+'<span id="a-blk">TaskUpdate {"taskId":"2","addBlockedBy":["1"]}</span>'},
+    t_u3:{c:'tool',h:B+'TaskUpdate {"taskId":"3","addBlockedBy":["1"]}'},
+    t_ls:{c:'sh', h:'ls -A ~/.claude/tasks/session-315894c6/'},
+    t_lso:{c:'out',h:'.lock  1.json  2.json  3.json'},
+    /* 4 — spawn */
+    a_ag:{c:'tool',h:B+'<span id="a-agent">Agent {"subagent_type":"core-dev", "name":"core-dev", "description":"core-dev: treeNav helper", "prompt":…}</span>'},
+    a_pr:{c:'res', h:'prompt: You are teammate "core-dev" on the story 1.7 keyboard-navigation team … Shared working tree, no isolation — stay strictly inside your owned files. Claim task #1 on the shared task list …'},
+    a_pn:{c:'dim', h:'  ⏺ main<br>  ◯ core-dev  core-dev: treeNav helper<span class="badge info">the agent panel, under your prompt</span>'},
+    /* 5 — claim */
+    c_get:{c:'tool',h:B+'TaskGet {"taskId":"1"}<span class="badge info">core-dev · 09:42:44</span>'},
+    c_upd:{c:'tool',h:B+'<span id="a-claim">TaskUpdate {"taskId":"1","owner":"core-dev","status":"in_progress"}</span>'},
+    c_lock:{c:'dim',h:'claiming takes the .lock file — two teammates cannot claim the same task'},
+    /* 6 — done + idle */
+    d_upd:{c:'tool',h:B+'<span id="a-done1">TaskUpdate {"taskId":"1","status":"completed"}</span><span class="badge ok">core-dev · 09:43:21 · 37 s after the claim</span>'},
+    d_hk1:{c:'hook',h:'hook  TaskCompleted  09:43:20  core-dev'},
+    d_hk2:{c:'hook',h:'hook  TeammateIdle   09:43:26  core-dev'},
+    d_idle:{c:'okr',h:'<span id="a-idle1">✉ → team-lead   {"type":"idle_notification","from":"core-dev", … "result":"…"}</span>'},
+    /* 7 — parallel */
+    r_ag:{c:'tool',h:B+'Agent {"name":"ui-dev", …}   '+B+'Agent {"name":"qa-tester", …}<span class="badge info">both at 09:43:33</span>'},
+    r_c2:{c:'tool',h:B+'TaskUpdate {"taskId":"2","owner":"ui-dev","status":"in_progress"}<span class="badge info">ui-dev · 09:43:37</span>'},
+    r_c3:{c:'tool',h:B+'TaskUpdate {"taskId":"3","owner":"qa-tester","status":"in_progress"}<span class="badge info">qa-tester · 09:43:37</span>'},
+    r_tree:{c:'err',h:'<span id="a-tree">⎿  (another command ran in this repository at the same time; a change made by either may show under either result)</span>'},
+    /* 8 — finish + shutdown */
+    f_qa:{c:'okr',h:'✉ → team-lead   qa-tester idle · task #3 completed 09:44:29 · npm test passes (43 checks)'},
+    f_ui:{c:'okr',h:'✉ → team-lead   ui-dev idle · task #2 completed 09:44:34'},
+    f_x:{c:'gap',h:''},
+    f_sd:{c:'tool',h:B+'<span id="a-sd">SendMessage {"to":"core-dev","summary":"shutdown","message":"Story 1.7 work verified by lead. … you can shut down …"}</span><span class="badge info">× 3</span>'},
+    f_ok:{c:'cl', h:B+'Teammate @core-dev finished<br>  Understood, shutting down. Nothing is left open on my side&#58; task #1 is complete …'},
+    /* 9 — debate prompt */
+    g_u:{c:'u', h:'❯ Spawn three teammates using the layer-reviewer agent type, named reviewer-1, reviewer-2 and reviewer-3. Bug: after selecting an image and then quickly selecting a text file, the detail pane briefly shows the image\'s EXIF under the text file\'s name. Each of you defends one hypothesis … try to refute each other by SendMessage. … Edit nothing.'},
+    g_ag:{c:'tool',h:B+'Agent {"subagent_type":"layer-reviewer","name":"reviewer-1",…}<span class="badge info">× 3 · all at 09:52:16</span>'},
+    /* 10 — peer messages */
+    m_31:{c:'tool',h:'<span id="a-m31">09:52:45 reviewer-3 '+B+'SendMessage {"to":"reviewer-1","summary":"Refuting H1 and conceding H3", …}</span>'},
+    m_32:{c:'tool',h:'09:52:45 reviewer-3 '+B+'SendMessage {"to":"reviewer-2","summary":"Refuting H2 and conceding H3", …}'},
+    m_21:{c:'tool',h:'09:52:46 reviewer-2 '+B+'SendMessage {"to":"reviewer-1","summary":"refutation", …}'},
+    m_23:{c:'tool',h:'<span id="a-m23">09:52:46 reviewer-2 '+B+'SendMessage {"to":"reviewer-3","summary":"refutation", …}</span>'},
+    m_12:{c:'tool',h:'09:52:54 reviewer-1 '+B+'SendMessage {"to":"reviewer-2","summary":"refutation", …}'},
+    m_13:{c:'tool',h:'09:52:54 reviewer-1 '+B+'SendMessage {"to":"reviewer-3","summary":"refutation", …}'},
+    /* 12 — outcome */
+    o_1:{c:'res',h:'1  Reducer path check (AD-13)   Refuted. appReducer.ts:257 is the check that prevents this bug.'},
+    o_2:{c:'res',h:'2  cancelled flag               Refuted. The flag only guards the preview image URL (App.tsx:142).'},
+    o_3:{c:'res',h:'3  DetailPane not remounting    Refuted. It does remount (key={node.path}, DetailPane.tsx:68).'},
+    o_gap:{c:'okr',h:'<span id="a-gap">One real gap, found by reviewer-3 and confirmed by the other two: the reducer checks the path only, not which folder the result came from.</span>'},
+    /* 13 — hooks */
+    h_cfg:{c:'out',h:'"TeammateIdle": [{ "hooks": [{ "type": "command", "command": "…/.claude/hooks/audit-log.mjs" }] }]'},
+    h_log:{c:'out',h:'{"ts":"2026-11-26T09:43:26.678Z","session_id":"315894c6-…","event":"TeammateIdle","detail":"core-dev"}'},
+    h_in:{c:'hook',h:'stdin   { "hook_event_name":"TeammateIdle", "teammate_name":"researcher", … }<span class="badge info">docs example</span>'},
+    h_x2:{c:'err',h:'<span id="a-x2">exit 2</span> + stderr "Build artifact missing. Run the build before stopping."<span class="badge info">docs · not run here</span>'},
+  },
+  steps: [
+    /* 1 */
+    {title:'Two switches: one for teams, one for the task list',
+     cap:'Agent teams are <em>experimental and off by default</em>: one env variable in <code>settings.json</code> turns them on. On Opus 5.5 and Sonnet 5.5 that gives you messaging only — the Task tools ship by default only on older models. A second variable at launch brings the <em>shared task list</em> back.',
+     dur:7500,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Not started yet.', callLbl:'tools on Opus 5.5', call:'SendMessage · TaskStop\n'+W('+ TaskCreate TaskGet TaskList TaskUpdate')+'\n  only with CLAUDE_CODE_ENABLE_TODO_TOOLS=1'})},
+       tasks:{html:EMPTY('Without the Task tools this directory stays empty: a team still forms, and coordinates '+W('by messages only')+'.')},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:0,td:0,ti:0})},
+       a:{html:TM({ghost:true,id:'tm-a'})}, b:{html:TM({ghost:true,id:'tm-b'})}, c:{html:TM({ghost:true,id:'tm-c'})},
+     },
+     term:{mail:['s_jq','s_jqo','gap','s_t0','s_run','s_t1']},
+    },
+    /* 2 */
+    {title:'One prompt describes the team — and the lead is still a normal session',
+     cap:'You describe the roster, the task, who owns which files and the done-gate. There is no team file to write. The lead first <em>reads the code like any session</em>; here it found that the spec forbids a new action and asked before spending three teammates. The team does not start until you answer.',
+     dur:7500,
+     panels:{
+       lead:{hot:true, tag:'waiting for you', live:true, html:LEAD({cls:'bad', status:'Read the story and the reducer, then stopped on a question. In the real run it sat there for '+W('8 m 33 s')+' until a human answered.'})},
+       tasks:{html:EMPTY('No tasks yet.')},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:0,td:0,ti:0})},
+       a:{html:TM({ghost:true,id:'tm-a'})}, b:{html:TM({ghost:true,id:'tm-b'})}, c:{html:TM({ghost:true,id:'tm-c'})},
+     },
+     term:{mail:{clear:true, lines:['p_u','p_read','p_q','p_a']}},
+    },
+    /* 3 */
+    {title:'The lead writes the work onto the shared task list',
+     cap:'Three <code>TaskCreate</code> calls, then two <code>TaskUpdate</code> calls that make tasks 2 and 3 <em>blocked by</em> task 1. Each task is one JSON file under <code>~/.claude/tasks/</code>, next to a <code>.lock</code> file. The interfaces are written <em>into</em> each task, so nobody has to ask.',
+     dur:7500,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Plans the split: one helper first, then UI and checks in parallel.', call:'TaskCreate × 3\nTaskUpdate {"taskId":"2",\n  "addBlockedBy":["1"]}'})},
+       tasks:{on:true, html:TASKS([{id:1,st:'pending'},{id:2,st:'pending',blocked:true},{id:3,st:'pending',blocked:true}],'Every description starts with '+W('FIXED INTERFACES (do not change names/signatures)')+' — the contract all three will build against.')},
+       mail:{},
+       hooks:{on:true, html:HOOKS({tc:3,td:0,ti:0,hot:'tc'})},
+       a:{html:TM({ghost:true,id:'tm-a'})}, b:{html:TM({ghost:true,id:'tm-b'})}, c:{html:TM({ghost:true,id:'tm-c'})},
+     },
+     term:{mail:{clear:true, lines:['t_c1','t_u2','t_u3','gap','t_ls','t_lso']}},
+     arrows:[{from:{sel:'#lead-call'}, to:{sel:'#tk1'}, cls:'cy'}],
+    },
+    /* 4 */
+    {title:'A <code>name</code> on the Agent call is what makes a teammate',
+     cap:'There is no "create team" command. The lead calls the ordinary <code>Agent</code> tool; because teams are on and the call carries a <em><code>name</code></em>, it launches a teammate instead of a subagent — a full session that stays alive. Claude Code registers it in the team config. The lead started <em>only</em> core-dev: the other two tasks are blocked.',
+     dur:8000,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Spawns one teammate from <code>.claude/agents/core-dev.md</code>.', call:'Agent {\n  "subagent_type":"core-dev",\n  '+W('"name":"core-dev"')+', … }'})},
+       tasks:{html:TASKS([{id:1,st:'pending'},{id:2,st:'pending',blocked:true},{id:3,st:'pending',blocked:true}])},
+       a:{on:true, tag:'core-dev', badge:{text:'spawned 09:42:38', cls:'cyan'}, html:TM({id:'tm-a',name:'core-dev',k:KB.core,status:'Fresh context — the agent file body is '+W('appended')+' to its system prompt.'})},
+       b:{html:TM({ghost:true,id:'tm-b',k:'task 2 is blocked — no reason to pay for this teammate yet'})},
+       c:{html:TM({ghost:true,id:'tm-c',k:'task 3 is blocked — no reason to pay for this teammate yet'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:3,td:0,ti:0})},
+     },
+     term:{mail:{clear:true, lines:['a_ag','a_pr','a_pn']}},
+     cards:['member'],
+     arrows:[{from:{sel:'#lead-call'}, to:{sel:'#tm-a'}, toSide:'r', cls:'cy', label:'name → teammate'}],
+    },
+    /* 5 */
+    {title:'The teammate claims its task — the list says who owns what',
+     cap:'core-dev reads task 1 and sets itself as <em>owner</em>, status <code>in_progress</code>. Claiming takes a file lock, so two teammates can never grab the same task. The assignment also lands in its <em>inbox</em>: one JSON file per agent, where every message is an entry like this one.',
+     dur:7500,
+     panels:{
+       lead:{html:LEAD({cls:'', status:'Waiting for core-dev to complete task 1.'})},
+       tasks:{on:true, html:TASKS([{id:1,st:'in_progress',owner:'core-dev'},{id:2,st:'pending',blocked:true},{id:3,st:'pending',blocked:true}])},
+       a:{on:true, tag:'core-dev', html:TM({id:'tm-a',name:'core-dev',k:KB.core,status:W('Building treeNav helper')+' — the task\'s <code>activeForm</code>.'})},
+       b:{html:TM({ghost:true,id:'tm-b'})}, c:{html:TM({ghost:true,id:'tm-c'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:3,td:0,ti:0})},
+     },
+     term:{mail:{clear:true, lines:['c_get','c_upd','c_lock']}},
+     cards:['inbox'],
+     arrows:[{from:{sel:'#tm-a'}, to:{sel:'#tk1'}, cls:'cy', label:'claims'}],
+    },
+    /* 6 */
+    {title:'Done: the task flips, two hooks fire, and the lead is told automatically',
+     cap:'37 seconds later core-dev marks the task <code>completed</code>. That fires <code>TaskCompleted</code>; going idle fires <code>TeammateIdle</code>. Then an <em>idle notification</em> carrying its final answer is delivered to the lead — no polling, no "are you done?". Tasks 2 and 3 are now unblocked.',
+     dur:8000,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Receives core-dev\'s final answer as a message.', callLbl:'arrives in the lead\'s inbox', call:'{"type":"idle_notification",\n "from":"core-dev",\n "result":"…" }'})},
+       tasks:{good:true, html:TASKS([{id:1,st:'completed',owner:'core-dev'},{id:2,st:'pending'},{id:3,st:'pending'}],'The files still say <code>"blockedBy":["1"]</code> — a task is blocked only while that task is not completed.')},
+       a:{good:true, tag:'core-dev', badge:{text:'idle', cls:'green'}, html:TM({id:'tm-a',cls:'good',name:'core-dev',k:KB.core,status:'Idle, not gone: still running, still addressable by name.'})},
+       b:{html:TM({ghost:true,id:'tm-b'})}, c:{html:TM({ghost:true,id:'tm-c'})},
+       mail:{on:true},
+       hooks:{on:true, html:HOOKS({tc:3,td:1,ti:1,hot:'td'})},
+     },
+     term:{mail:{clear:true, lines:['d_upd','d_hk1','d_hk2','d_idle']}},
+     arrows:[{from:{sel:'#tm-a'}, to:{sel:'#lead-call'}, toSide:'r', cls:'gr', label:'idle_notification'}],
+    },
+    /* 7 */
+    {title:'Two teammates, the same second, one working tree',
+     cap:'The lead spawns ui-dev and qa-tester together; both claim at 09:43:37 and work <em>in parallel</em>. They share <em>one working tree</em> — there is no worktree per teammate. Tasks are locked; files are not. What keeps them apart is the ownership written in each agent file and in your prompt.',
+     dur:8000,
+     panels:{
+       lead:{html:LEAD({cls:'', status:'Waiting for ui-dev and qa-tester tasks.'})},
+       tasks:{on:true, html:TASKS([{id:1,st:'completed',owner:'core-dev'},{id:2,st:'in_progress',owner:'ui-dev'},{id:3,st:'in_progress',owner:'qa-tester'}])},
+       a:{tag:'core-dev', html:TM({id:'tm-a',cls:'good',name:'core-dev',k:KB.core,status:'Idle.'})},
+       b:{on:true, tag:'ui-dev', badge:{text:'working', cls:'cyan'}, html:TM({id:'tm-b',name:'ui-dev',k:KB.ui,status:'SidebarTree.tsx, TreeRow.tsx, app.css — never the lead\'s <code>App.tsx</code>.'})},
+       c:{on:true, tag:'qa-tester', badge:{text:'working', cls:'cyan'}, html:TM({id:'tm-c',name:'qa-tester',k:KB.qa,status:'Edits checks/adapter-parity.ts only. Reads <code>src/**</code>, never edits it.'})},
+       mail:{hot:true},
+       hooks:{html:HOOKS({tc:3,td:1,ti:2})},
+     },
+     term:{mail:{clear:true, lines:['r_ag','r_c2','r_c3','r_tree']}},
+    },
+    /* 8 */
+    {title:'All three done — and nobody needed to talk',
+     cap:'Both finish in under a minute and notify the lead. In this whole build the teammates sent <em>zero messages to each other</em>: the lead had put the interfaces in the tasks. A well-partitioned build is quiet. The lead verifies, then ends each teammate with a message — <code>SendMessage</code> is also how you shut down.',
+     dur:8500,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Verifies the result itself, then releases the team.', call:'SendMessage {"to":"core-dev",\n "summary":"shutdown", … }  × 3'})},
+       tasks:{good:true, html:TASKS([{id:1,st:'completed',owner:'core-dev'},{id:2,st:'completed',owner:'ui-dev'},{id:3,st:'completed',owner:'qa-tester'}],'First claim to last completion: '+W('09:42:44 → 09:44:34')+'. Diff: 4 files changed, 282 insertions, plus the new <code>src/lib/treeNav.ts</code>.')},
+       a:{good:true, tag:'core-dev', badge:{text:'shut down', cls:'green'}, html:TM({id:'tm-a',cls:'good',name:'core-dev',k:KB.core,status:'"Understood, shutting down."'})},
+       b:{good:true, tag:'ui-dev', badge:{text:'shut down', cls:'green'}, html:TM({id:'tm-b',cls:'good',name:'ui-dev',k:KB.ui,status:'Task 2 done in 57 s.'})},
+       c:{good:true, tag:'qa-tester', badge:{text:'shut down', cls:'green'}, html:TM({id:'tm-c',cls:'good',name:'qa-tester',k:KB.qa,status:'Task 3 done in 52 s. Parity check: 26 → 43 checks.'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:3,td:3,ti:9})},
+     },
+     term:{mail:{clear:true, lines:['f_qa','f_ui','f_sd','f_ok']}},
+     arrows:[{from:{sel:'#lead-call'}, to:{sel:'#tm-a'}, toSide:'r', cls:'or', label:'shutdown'}],
+    },
+    /* 9 */
+    {title:'A second team: three reviewers, one hypothesis each, told to argue',
+     cap:'Now a job that <em>needs</em> talk. Three teammates from the same read-only agent file, each defending one cause of a bug, told to refute each other. All three spawn in the same second. The lead created <em>no tasks</em> this time — nothing to queue, so the team runs on messages alone.',
+     dur:7500,
+     panels:{
+       lead:{on:true, html:LEAD({status:'A new session — a session has exactly one team.', call:'Agent {"subagent_type":\n  "layer-reviewer",\n  '+W('"name":"reviewer-1"')+', … }  × 3'})},
+       tasks:{html:EMPTY('No tasks were created in this run. The task list is optional: '+W('a team coordinates by messages')+', and uses the list only when there is a queue of work to claim.')},
+       a:{on:true, tag:'layer-reviewer', html:TM({id:'tm-a',name:'reviewer-1',k:KB.rv,status:'Defends (1): the reducer\'s path stamp on <code>DEEP_DETAIL_RESOLVED</code>.'})},
+       b:{on:true, tag:'layer-reviewer', html:TM({id:'tm-b',name:'reviewer-2',k:KB.rv,status:'Defends (2): the <code>cancelled</code> flag in the App.tsx effect.'})},
+       c:{on:true, tag:'layer-reviewer', html:TM({id:'tm-c',name:'reviewer-3',k:KB.rv,status:'Defends (3): DetailPane not remounting on path change.'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:0,td:0,ti:0})},
+     },
+     term:{mail:{clear:true, lines:['g_u','g_ag']}},
+     arrows:[{from:{sel:'#lead-call'}, to:{sel:'#tm-b'}, cls:'cy', label:'× 3'}],
+    },
+    /* 10 */
+    {title:'Peer to peer: six messages in nine seconds, none through the lead',
+     cap:'Each reviewer reads the code, then calls <code>SendMessage</code> with a teammate\'s <em>name</em> in <code>to</code>. Six messages between 09:52:45 and 09:52:54 — reviewer to reviewer. The lead did not route, relay or approve any of them. This is the one thing a subagent fan-out cannot do.',
+     dur:8500,
+     panels:{
+       lead:{html:LEAD({cls:'ghost', status:'Not involved. It is waiting for idle notifications.'})},
+       tasks:{html:EMPTY('No tasks in this run.')},
+       a:{on:true, tag:'layer-reviewer', html:TM({id:'tm-a',name:'reviewer-1',k:KB.rv,status:'Got 2 refutations · sent 2.'})},
+       b:{on:true, tag:'layer-reviewer', html:TM({id:'tm-b',name:'reviewer-2',k:KB.rv,status:'Got 2 refutations · sent 2.'})},
+       c:{on:true, tag:'layer-reviewer', html:TM({id:'tm-c',name:'reviewer-3',k:KB.rv,status:'Sent first — and '+W('conceded its own hypothesis')+'.'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:0,td:0,ti:0})},
+     },
+     term:{mail:{clear:true, lines:['m_31','m_32','m_21','m_23','m_12','m_13']}},
+     arrows:[
+       {from:{sel:'#tm-c'}, fromSide:'l', to:{sel:'#tm-b'}, toSide:'r', cls:'cy'},
+       {from:{sel:'#tm-b'}, fromSide:'l', to:{sel:'#tm-a'}, toSide:'r', cls:'cy'},
+     ],
+    },
+    /* 11 */
+    {title:'What a message looks like when it arrives',
+     cap:'The receiver sees a <code>&lt;teammate-message&gt;</code> block with the sender\'s name — and Claude Code tells it this came from <em>another Claude session, not from you</em>, so a teammate can never grant a permission. The lead gets the teammate\'s final answer plus a <em>one-line summary</em> of its peer message.',
+     dur:8500,
+     panels:{
+       lead:{on:true, html:LEAD({status:'Sees who talked to whom, as a summary.'})},
+       tasks:{html:EMPTY('No tasks in this run.')},
+       a:{tag:'layer-reviewer', html:TM({id:'tm-a',cls:'',name:'reviewer-1',k:KB.rv,status:'—'})},
+       b:{on:true, tag:'layer-reviewer', html:TM({id:'tm-b',name:'reviewer-2',k:KB.rv,status:'Sender.'})},
+       c:{on:true, tag:'layer-reviewer', html:TM({id:'tm-c',name:'reviewer-3',k:KB.rv,status:'Receiver.'})},
+       mail:{},
+       hooks:{html:HOOKS({tc:0,td:0,ti:0})},
+     },
+     cards:['idle','peer'],
+    },
+    /* 12 */
+    {title:'The lead synthesizes — and the debate found something nobody was sent to find',
+     cap:'68 seconds after the spawn, all three hypotheses are refuted — each one conceded after a peer\'s evidence. And reviewer-3 turned up a real gap that the other two then confirmed. The lead never re-read the code for this; it merged three final answers.',
+     dur:8000,
+     panels:{
+       lead:{good:true, html:LEAD({cls:'good', status:'Writes the verdict table from the idle notifications. '+W('No files were edited')+' — the agent file has no Edit tool.'})},
+       tasks:{html:EMPTY('No tasks in this run.')},
+       a:{good:true, tag:'layer-reviewer', badge:{text:'refuted', cls:'green'}, html:TM({id:'tm-a',cls:'good',name:'reviewer-1',k:KB.rv,status:'"reviewer-3 raised an edge case I hadn\'t covered, and it holds up."'})},
+       b:{good:true, tag:'layer-reviewer', badge:{text:'refuted', cls:'green'}, html:TM({id:'tm-b',cls:'good',name:'reviewer-2',k:KB.rv,status:'"Both reviewers\' replies agree with my report."'})},
+       c:{good:true, tag:'layer-reviewer', badge:{text:'found the gap', cls:'orange'}, html:TM({id:'tm-c',cls:'good',name:'reviewer-3',k:KB.rv,status:'"App.tsx:164 dispatches without a cancelled check …"'})},
+       mail:{on:true},
+       hooks:{html:HOOKS({tc:0,td:0,ti:7})},
+     },
+     term:{mail:{clear:true, lines:['o_1','o_2','o_3','o_gap']}},
+    },
+    /* 13 */
+    {title:'Your gate on a team: three hooks',
+     cap:'A team has no approval step of its own, so the gates are hooks. This project only <em>logs</em> them: 3 + 3 + 9 events in the build, 7 idle events in the debate. To enforce instead, exit 2 from <code>TeammateIdle</code>: the teammate gets your stderr as feedback and <em>keeps working</em> — "not done until the build passes".',
+     dur:8000,
+     panels:{
+       lead:{html:LEAD({cls:'', status:'Permission prompts from teammates also surface here, in the lead.'})},
+       tasks:{html:TASKS([{id:1,st:'completed',owner:'core-dev'},{id:2,st:'completed',owner:'ui-dev'},{id:3,st:'completed',owner:'qa-tester'}],'Build run: 3 tasks created, 3 completed.')},
+       a:{html:TM({id:'tm-a',cls:'',name:'core-dev',k:KB.core,status:'went idle → TeammateIdle'})},
+       b:{html:TM({id:'tm-b',cls:'',name:'ui-dev',k:KB.ui,status:'went idle → TeammateIdle'})},
+       c:{html:TM({id:'tm-c',cls:'',name:'qa-tester',k:KB.qa,status:'went idle → TeammateIdle'})},
+       mail:{on:true},
+       hooks:{on:true, tag:'build run', live:true, html:HOOKS({tc:3,td:3,ti:9,hot:'ti'})},
+     },
+     term:{mail:{clear:true, lines:['h_cfg','h_log','gap','h_in','h_x2']}},
+    },
+    /* 14 */
+    {title:'Recap',
+     cap:'A lead, teammates that are full sessions, a mailbox that always exists and a task list that is optional. Partition the files first; then decide whether the job needs a queue, a conversation, or neither.',
+     dur:9000,
+     panels:{},
+     recap:'<h2>Agent teams — sessions that talk to each other</h2>'
+      +'<div class="sub">Observed on Claude Code 2.1.332 in a copy of <code>projects/file-browser</code> — two real runs, a build and a debate.</div>'
+      +'<div class="cols">'
+      +'<div class="rcard"><h3>The contract</h3><ul>'
+        +'<li><b>Experimental.</b> <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code>, interactive sessions only — never under <code>-p</code>.</li>'
+        +'<li>A teammate is an <code>Agent</code> call with a <b><code>name</code></b>: a full session with a fresh context.</li>'
+        +'<li><b>Mailbox</b>: one JSON inbox per agent; <code>SendMessage</code> by name; idle notifications reach the lead automatically.</li>'
+        +'<li><b>Task list</b>: one JSON file per task, claimed under a file lock, <code>blockedBy</code> for order.</li>'
+      +'</ul></div>'
+      +'<div class="rcard"><h3>The traps</h3><ul>'
+        +'<li><b>No task list on Opus 5.5 / Sonnet 5.5</b> unless you start with <code>CLAUDE_CODE_ENABLE_TODO_TOOLS=1</code>.</li>'
+        +'<li><b>Tasks are locked, files are not.</b> One working tree — ownership is the only collision guard.</li>'
+        +'<li><b>The lead can stop and ask you.</b> Here the team waited 8 m 33 s on one question.</li>'
+        +'<li>With the switch on, <b>any subagent Claude names becomes a teammate</b> — teams form unasked.</li>'
+      +'</ul></div>'
+      +'<div class="rcard"><h3>What it is not</h3><ul>'
+        +'<li><b>Not a workflow.</b> No script decides the order; the agents do.</li>'
+        +'<li><b>Not isolation.</b> No worktree per teammate, no per-teammate permission mode at spawn.</li>'
+        +'<li><b>Not resumable.</b> <code>/resume</code> does not bring in-process teammates back; one team per session.</li>'
+        +'<li><b>Not cheap.</b> Every teammate is a whole session — use Sonnet, keep it to 3–5.</li>'
+      +'</ul></div>'
+      +'</div>'
+      +'<div class="try"><span class="lbl">Try it</span><code>CLAUDE_CODE_ENABLE_TODO_TOOLS=1 claude</code> &nbsp;in <code>projects/file-browser</code>, then:<br>'
+      +'<code style="display:inline-block;margin-top:6px">Spawn three teammates using the layer-reviewer agent type … try to refute each other by SendMessage. Edit nothing.</code></div>',
+    },
+  ],
+};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const C=window.CONCEPT, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function colorize(s,lang){
+  if(lang==='raw') return s; // author supplies spans
+  let code=s, cm='';
+  const m = (lang==='sh'||lang==='py'||lang==='yaml'||lang==='toml') ? s.match(/^(.*?)(\s{2,}#.*|^#.*)$/) : s.match(/^(.*?)(\s+\/\/.*|^\s*\/\/.*|^\s*\*.*|^\s*\/\*.*)$/);
+  if(m){code=m[1];cm=m[2]}
+  let h=esc(code).replace(/"((?:[^"\\]|\\.)*)"/g,'<span class="s">"$1"</span>').replace(/'((?:[^'\\]|\\.)*)'/g,'<span class="s">\'$1\'</span>');
+  if(lang==='sh') h=h.replace(/(^|[\s(|;&])(block|matches|exit|jq|grep|printf|cat|set|if|then|fi|echo|export|local|return)(?=[\s(;]|$)/g,'$1<span class="k">$2</span>');
+  else if(lang==='ts'||lang==='js') h=h.replace(/\b(import|export|from|const|let|var|function|return|if|else|async|await|new|class|extends|default|type|interface|throw|try|catch)\b/g,'<span class="k">$1</span>');
+  else if(lang==='py') h=h.replace(/\b(import|from|def|class|return|if|elif|else|for|in|while|with|as|try|except|raise|async|await|lambda|None|True|False)\b/g,'<span class="k">$1</span>');
+  else if(lang==='json'||lang==='yaml') h=h.replace(/\b(true|false|null)\b/g,'<span class="k">$1</span>');
+  h=h.replace(/(^|[\s:,\[(])(-?\d+(?:\.\d+)?)(?=[\s,\]})]|$)/g,'$1<span class="num">$2</span>');
+  return h+(cm?'<span class="cm">'+esc(cm)+'</span>':'');
+}
+/* build panels */
+const P={};
+C.panels.forEach(p=>{
+  const el=document.createElement('div'); el.className='panel'; el.id='p-'+p.id;
+  el.style.cssText=`left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px`;
+  let body='';
+  if(p.kind==='code') body=`<div class="code">${(p.lines||[]).map((l,i)=>`<div class="ln" data-l="${p.id}:${i+1}"><span class="n">${i+1}</span><span class="c">${colorize(l,p.lang||'txt')}</span></div>`).join('')}</div>`;
+  else if(p.kind==='term') body=`<div class="term" id="t-${p.id}"></div>`;
+  else body=`<div class="state" id="s-${p.id}">${p.html||''}</div>`;
+  el.innerHTML=`<div class="pbar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="nm">${esc(p.title||'')}</span><span class="tag" id="tag-${p.id}">${esc(p.tag||'')}</span><span class="pbadge" id="badge-${p.id}"></span></div><div class="pbody">${body}</div>`;
+  $('panels').appendChild(el); P[p.id]=p;
+});
+C.cards.forEach(c=>{
+  const el=document.createElement('div'); el.className='card '+(c.cls||''); el.id='c-'+c.id;
+  el.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w||420}px`;
+  el.innerHTML=`<div class="ct">${esc(c.title||'')}${c.sub?'<span>'+esc(c.sub)+'</span>':''}</div>`+(c.pre?`<pre>${c.pre}</pre>`:`<div class="body">${c.body||''}</div>`);
+  $('cards').appendChild(el);
+});
+/* header */
+$('kick').textContent=C.meta.kicker||''; $('title').textContent=C.meta.title||''; document.title=C.meta.title||document.title;
+$('pathlbl').innerHTML=C.meta.path||'';
+if(C.meta.deepDive&&C.meta.deepDive.href){const d=$('deepLink');d.href=C.meta.deepDive.href;d.textContent='📄 '+(C.meta.deepDive.label||'Deep dive')+' ↗';d.hidden=false;}
+/* steps */
+const STEPS=C.steps; let si=0, playing=false, timer=null, progT=null;
+const dots=$('dots');
+STEPS.forEach((s,i)=>{const d=document.createElement('i');d.title=s.title||'';d.onclick=()=>{pause();go(i)};dots.appendChild(d)});
+function setLines(pid,hl,hot,ok){
+  document.querySelectorAll(`.ln[data-l^="${pid}:"]`).forEach(el=>{
+    const n=+el.dataset.l.split(':')[1];
+    el.classList.toggle('hl',(hl||[]).includes(n)); el.classList.toggle('hot',(hot||[]).includes(n)); el.classList.toggle('ok',(ok||[]).includes(n));
+  });
+}
+function render(){
+  const s=STEPS[si]||{};
+  // panels
+  C.panels.forEach(p=>{
+    const st=(s.panels||{})[p.id]||{}; const el=$('p-'+p.id);
+    el.classList.toggle('on',!!st.on&&!st.hot&&!st.good); el.classList.toggle('hot',!!st.hot); el.classList.toggle('good',!!st.good); el.classList.toggle('hidden',!!st.hidden);
+    if(p.kind==='code') setLines(p.id,st.hl,st.hotl,st.okl);
+    const b=$('badge-'+p.id); b.className='pbadge'; if(st.badge){b.textContent=st.badge.text;b.classList.add('show',st.badge.cls||'cyan');}
+    const tg=$('tag-'+p.id); tg.textContent=st.tag!=null?st.tag:(p.tag||''); tg.classList.toggle('live',!!st.live);
+    if(p.kind==='state'&&st.html!=null) $('s-'+p.id).innerHTML=st.html;
+    if(p.kind==='state'&&st.html==null){ // fall back to the latest html set by an earlier step
+      let h=p.html||''; for(let i=0;i<=si;i++){const x=((STEPS[i].panels||{})[p.id]||{}); if(x.html!=null) h=x.html;} $('s-'+p.id).innerHTML=h; }
+  });
+  // terminals: cumulative lines by key
+  C.panels.filter(p=>p.kind==='term').forEach(p=>{
+    const keys=[]; let reset=-1;
+    for(let i=0;i<=si;i++){const t=(STEPS[i].term||{})[p.id]; if(!t) continue; const arr=Array.isArray(t)?t:t.lines||[]; if(t.clear||(!Array.isArray(t)&&t.clear)) {keys.length=0;} arr.forEach(k=>keys.push([k,i]));}
+    const t=$('t-'+p.id); const cur=(s.term||{})[p.id]; const curN=cur?(Array.isArray(cur)?cur.length:(cur.lines||[]).length):0;
+    t.innerHTML=(keys.length?keys.map(([k,i])=>{const L=C.lines[k]||{c:'dim',h:esc(k)};return `<div class="tl ${L.c} ${i<si?'show':''}">${L.h}</div>`;}).join(''):`<div class="tl show dim">${p.welcome||''}</div>`)+(s.recap?'':'<div class="tl show"><span class="cursor"></span></div>');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>t.querySelectorAll('.tl').forEach((el,j)=>{if(!el.classList.contains('show'))setTimeout(()=>el.classList.add('show'),120*(j-(keys.length-curN)))})));
+  });
+  // cards
+  C.cards.forEach(c=>{$('c-'+c.id).classList.toggle('show',(s.cards||[]).includes(c.id));});
+  // recap
+  const r=$('recap'); if(s.recap){r.innerHTML=s.recap;r.classList.add('show');} else r.classList.remove('show');
+  // caption
+  $('stepNo').innerHTML=`Step <span>${si+1} / ${STEPS.length}</span>`; $('capTitle').innerHTML=s.title||''; $('capText').innerHTML=s.cap||'';
+  dots.querySelectorAll('i').forEach((d,i)=>{d.classList.toggle('now',i===si);d.classList.toggle('done',i<si)});
+  layoutArrows(s.arrows||[]);
+}
+/* arrows: from/to = {panel, line?} | {card} | {sel}; side 'r' exits right edge, 'l' left edge */
+function rectOf(ref){
+  // offset* geometry ignores CSS transforms, so a card measured during its
+  // reveal (translateX + scale) still yields its settled position.
+  let el=null;
+  if(ref.line&&ref.panel) el=document.querySelector(`.ln[data-l="${ref.panel}:${ref.line}"]`);
+  else if(ref.panel) el=$('p-'+ref.panel); else if(ref.card) el=$('c-'+ref.card); else if(ref.sel) el=document.querySelector(ref.sel);
+  if(!el) return null;
+  const stage=$('stage'); let x=0,y=0,n=el;
+  while(n&&n!==stage){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; }
+  return {x:x,y:y,w:el.offsetWidth,h:el.offsetHeight};
+}
+function layoutArrows(list){
+  const svg=$('arrows'); svg.innerHTML='';
+  list.forEach((a,i)=>{
+    const A=rectOf(a.from), B=rectOf(a.to); if(!A||!B) return;
+    const ax=a.fromSide==='l'?A.x-3:A.x+A.w+3, ay=A.y+Math.min(A.h/2,12);
+    const bx=a.toSide==='r'?B.x+B.w+3:B.x-3, by=B.y+Math.min(B.h/2,12);
+    const mx=a.rail!=null?a.rail:(ax+bx)/2;
+    const d=`M${ax},${ay} L${mx},${ay} L${mx},${by} L${bx},${by}`;
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d',d); p.setAttribute('class','show '+(a.cls||'cy')); svg.appendChild(p);
+    if(a.label){const tx=mx, ty=(ay+by)/2; const bg=document.createElementNS('http://www.w3.org/2000/svg','rect'); const w=a.label.length*7.2+14; bg.setAttribute('x',tx-w/2);bg.setAttribute('y',ty-10);bg.setAttribute('width',w);bg.setAttribute('height',20);bg.setAttribute('rx',5);bg.setAttribute('class','show'); svg.appendChild(bg);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',tx);t.setAttribute('y',ty+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','show');t.textContent=a.label; svg.appendChild(t);}
+  });
+}
+function go(i){si=Math.max(0,Math.min(STEPS.length-1,i));render();if(playing)schedule()}
+function next(){if(si<STEPS.length-1)go(si+1);else pause()}
+function prev(){go(si-1)}
+function schedule(){clearTimeout(timer);clearInterval(progT);const d=(STEPS[si].dur||5000)/parseFloat($('speed').value);const t0=Date.now();$('prog').style.width='0';progT=setInterval(()=>{$('prog').style.width=Math.min(100,(Date.now()-t0)/d*100)+'%'},100);timer=setTimeout(()=>{if(si<STEPS.length-1){go(si+1)}else pause()},d)}
+function play(){playing=true;$('bPlay').textContent='❚❚ Pause';schedule()}
+function pause(){playing=false;$('bPlay').textContent='▶ Play';clearTimeout(timer);clearInterval(progT);$('prog').style.width='0'}
+$('bPlay').onclick=()=>playing?pause():play(); $('bNext').onclick=()=>{pause();next()}; $('bPrev').onclick=()=>{pause();prev()}; $('bRst').onclick=()=>{pause();go(0)};
+$('speed').onchange=()=>{if(playing)schedule()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(e.key===' '){e.preventDefault();playing?pause():play()}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){pause();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){pause();prev()}
+  else if(e.key==='Home'){pause();go(0)} else if(e.key==='End'){pause();go(STEPS.length-1)}
+  else if(e.key==='r'||e.key==='R'){pause();go(0)}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);const st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1280*s)/2)+'px';st.style.top=((innerHeight-720*s)/2)+'px';layoutArrows((STEPS[si]||{}).arrows||[])}
+addEventListener('resize',fit);
+['transitionend'].forEach(function(evn){ $('cards').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); $('panels').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); });
+const q=new URLSearchParams(location.search);
+if(q.has('noanim')) $('stage').classList.add('noanim');
+fit(); go(q.has('step')?(+q.get('step')-1):0);
+if(q.has('autoplay')||(C.meta.autoplay&&!q.has('paused')))play();
+window.__concept={steps:STEPS,go:go};
+})();
+</script>
+</body>
+</html>

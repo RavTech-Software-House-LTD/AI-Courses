@@ -11,9 +11,10 @@
 // skill with the same name would collide as the same /command.
 //
 // Shape: Scan (1 haiku) → Audit (3 dimensions in parallel — a barrier, so
-// findings can be deduped before paying for verification) → Verify (pipeline,
-// no barrier — each finding flows to an adversarial skeptic on its own) →
-// Synthesize (1 agent writes the report). Writes no files; log/return only.
+// findings can be deduped before paying for verification) → Verify (one
+// adversarial skeptic per finding, all at once; a one-stage pipeline, so it
+// behaves exactly like parallel) → Synthesize (1 agent writes the report).
+// Writes no files; log/return only.
 
 export const meta = {
   name: 'spine-sweep',
@@ -71,6 +72,9 @@ const DIMENSIONS = [
   },
 ];
 
+// ---- Setup -------------------------------------------------------------------
+// root = folder to audit (`/spine-sweep <path>`, default src/).
+// VERIFY_CAP = max findings sent to Verify: each one costs an agent.
 const root = typeof args === 'string' && args.trim() ? args.trim() : 'src/';
 
 // Token budget: `budget.total` is the turn's token target when one is set; without
@@ -80,6 +84,7 @@ const VERIFY_CAP = budget.total ? Math.max(3, Math.floor(budget.remaining() / 40
 log(`verify cap: ${VERIFY_CAP}${budget.total ? ` (budget ${Math.round(budget.remaining() / 1000)}k tokens left)` : ' (no budget directive)'}`);
 
 // ---- Scan -----------------------------------------------------------------
+// 1 cheap Haiku agent lists the files worth auditing (paths only).
 phase('Scan');
 const scan = await agent(
   `List every .ts/.tsx file under ${root} that could hold a TreeNode test, an import, or a browser API call. Return relative paths only.`,
@@ -94,6 +99,8 @@ const scan = await agent(
 log(`scan: ${scan.files.length} files`);
 
 // ---- Audit (parallel = barrier: we need ALL findings before deduping) --------
+// 3 agents at once, one per rule (layer direction, `kind` test, banned APIs).
+// Each returns structured findings: file, line, rule, snippet, why.
 phase('Audit');
 const audits = await parallel(
   DIMENSIONS.map((d) => () =>
@@ -108,6 +115,7 @@ const audits = await parallel(
   ),
 );
 
+// Merge all findings, drop failed agents and duplicates, cap the count.
 const seen = new Set();
 const findings = audits
   .filter(Boolean) // a failed agent comes back as null — skip it, don't crash the run
@@ -121,7 +129,11 @@ const findings = audits
   .slice(0, VERIFY_CAP); // cost cap — see VERIFY_CAP above
 log(`audit: ${findings.length} unique findings`);
 
-// ---- Verify (pipeline = no barrier: each finding proceeds independently) -----
+// ---- Verify (one-stage pipeline = same as parallel) -------------------------
+// 1 skeptic per finding, all at once: reads the file and tries to REFUTE it.
+// real=true only if it can't. Filters out the auditors' false alarms.
+// `await` still waits for every skeptic. pipeline's "no barrier" only applies
+// BETWEEN stages; the barrier that matters is Audit → Verify above.
 phase('Verify');
 const verified = (await pipeline(findings, (f) =>
   agent(
@@ -133,6 +145,8 @@ const confirmed = verified.filter((f) => f.verdict?.real);
 log(`verify: ${confirmed.length} confirmed, ${verified.length - confirmed.length} refuted`);
 
 // ---- Synthesize -------------------------------------------------------------
+// 1 agent writes the markdown report: summary, confirmed table, refuted list.
+// Returned to the caller; no files written.
 phase('Synthesize');
 const report = await agent(
   `Write a short markdown report titled "Spine sweep — ${root}". Sections: Summary (one line), Confirmed findings (table: file:line · rule · snippet · one-line fix), Refuted (file:line · why refuted). Findings:\n${JSON.stringify({ confirmed, refuted: verified.filter((f) => !f.verdict?.real) }, null, 2)}`,

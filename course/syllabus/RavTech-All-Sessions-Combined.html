@@ -4534,9 +4534,9 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 2 · Agent Teams — what an agent team is ═══ -->
-<section class="slide" data-level="8">
+<section class="slide" data-level="8" data-demo="l8-teams">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
-  <h2 class="s-title">One lead, specialist teammates — a task list and a mailbox</h2>
+  <h2 class="s-title">One lead, specialist teammates — a mailbox and a task list</h2>
   <div class="s-body">
     <div class="split" style="align-items:stretch">
       <div class="anim-l8-team fragment" aria-hidden="true">
@@ -4558,32 +4558,32 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
       <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
         <div class="card compact top-cyan fragment"><div class="h">🎭 Lead</div><p>Your interactive session. It receives the prompt, delegates, and synthesizes what comes back.</p></div>
         <div class="card compact fragment"><div class="h">🧩 Teammates</div><p>Each one is a <b>full Claude Code session</b> with its own fresh context — spawned from <code>.claude/agents/*.md</code>.</p></div>
-        <div class="card compact fragment"><div class="h">✉️ Substrate</div><p>A shared task list + a mailbox. Teammates message each other <b>by name</b> via <code>SendMessage</code> — peer-to-peer, not through you.</p></div>
+        <div class="card compact fragment"><div class="h">✉️ Substrate</div><p>A mailbox, always: teammates message each other <b>by name</b> via <code>SendMessage</code> — peer-to-peer, not through you. The shared task list is <b>opt-in</b> on Opus 5.5 / Sonnet 5.5.</p></div>
       </div>
     </div>
-    <p class="take fragment"><b>Experimental, off by default:</b> one env switch, interactive sessions only — never under <code>-p</code>.</p>
+    <p class="take fragment"><b>Experimental, off by default:</b> one env switch, interactive sessions only — never under <code>-p</code>. While on, any subagent Claude <b>names</b> becomes a teammate.</p>
   </div>
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Agent Teams</span></div>
 </section>
 
 <!-- ═══ L8 · 3 · Agent Teams — subagents vs teammates; how they coordinate ═══ -->
-<section class="slide no-anim" data-level="8">
+<section class="slide no-anim" data-level="8" data-demo="l8-teams">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
   <h2 class="s-title">Subagents vs teammates — same file, different runtime</h2>
   <div class="s-body">
     <div class="cmp l8-cmp fragment">
       <div class="ch a">Subagent</div><div class="ch b">Teammate</div>
       <div class="a-cell"><span class="rk">Lifecycle</span>Per task — spawns, works, <b>returns a summary</b>, gone.</div>
-      <div class="b-cell"><span class="rk">Lifecycle</span>Persistent session — <b>nothing returns</b>; it reports via <code>SendMessage</code>, the lead synthesizes.</div>
-      <div class="a-cell"><span class="rk">Peers</span>Talks to its spawner; <b>named</b> subagents can <code>SendMessage</code> each other (v2.1.206+).</div>
-      <div class="b-cell"><span class="rk">Peers</span>Teammates message each other directly and self-claim from the shared task list.</div>
+      <div class="b-cell"><span class="rk">Lifecycle</span>Persistent session — <b>no return value</b>; going idle notifies the lead with its final answer.</div>
+      <div class="a-cell"><span class="rk">Peers</span>Talks to its spawner; <b>named</b> subagents can <code>SendMessage</code> each other.</div>
+      <div class="b-cell"><span class="rk">Peers</span>Teammates message each other directly — and, with the Task tools, self-claim from a shared list.</div>
       <div class="a-cell"><span class="rk">The <code>.md</code> body</span>The body <b>is</b> the system prompt.</div>
-      <div class="b-cell"><span class="rk">The <code>.md</code> body</span>In-process (default since v2.1.179): body <b>appended</b>; <code>skills:</code> / <code>mcpServers:</code> ignored. <code>tools</code> + <code>model</code> honored in both.</div>
+      <div class="b-cell"><span class="rk">The <code>.md</code> body</span>In-process (the default): body <b>appended</b>; <code>skills:</code> / <code>mcpServers:</code> ignored. <code>tools</code> + <code>model</code> honored in both.</div>
       <div class="a-cell"><span class="rk">Cost</span>Lower — a summary rejoins one context.</div>
       <div class="b-cell"><span class="rk">Cost</span>Higher — each teammate is a full independent session.</div>
     </div>
     <div class="lit-l8-sub fragment">
-      <div class="sc s1"><code>~/.claude/tasks/{team}/</code><div class="d">Shared task list — pending · in-progress · completed; the lead assigns, teammates self-claim.</div></div>
+      <div class="sc s1"><code>~/.claude/tasks/{team}/</code><div class="d">Shared task list — pending · in-progress · completed. Opt-in on Opus 5.5 / Sonnet 5.5: start with CLAUDE_CODE_ENABLE_TODO_TOOLS=1.</div></div>
       <div class="sc s2"><code>~/.claude/teams/{team}/inboxes/</code><div class="d">Mailbox — one JSON inbox per agent, delivered automatically, no polling.</div></div>
       <div class="sc s3 lock"><code>tasks are locked · files are not</code><div class="d">One working tree, no worktree isolation — the agent body is the <b>ownership contract</b>.</div></div>
     </div>
@@ -4593,7 +4593,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 4 · Agent Teams — setup & the patterns ═══ -->
-<section class="slide" data-level="8">
+<section class="slide" data-level="8" data-demo="l8-teams">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
   <h2 class="s-title">Setup is one prompt — the prompt is the whole design</h2>
   <div class="s-body">
@@ -4613,7 +4613,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         <div class="l8-legend"><span class="l8-hl r">roster</span><span class="l8-hl t">one real task</span><span class="l8-hl o">ownership — shared files stay with the lead</span><span class="l8-hl g">done-gate</span></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
-        <div class="card compact top-cyan fragment"><div class="h">🎭 Specialization</div><p>Different roles in parallel — the four roles above. The cheapest pattern: file boundaries fall out naturally.</p></div>
+        <div class="card compact top-cyan fragment"><div class="h">🎭 Specialization</div><p>Different roles in parallel — the three teammates above, plus the lead. The cheapest pattern: file boundaries fall out naturally.</p></div>
         <div class="card compact fragment"><div class="h">📑 Pipeline</div><p>Sequential stages — dev → qa → reviewer. Saves no time, adds a quality gate between stages.</p></div>
         <div class="card compact fragment"><div class="h">🧠 Debate</div><p>Five <code>layer-reviewer</code> teammates, one hypothesis each, refute by <code>SendMessage</code>, "Edit nothing". Costly — for high-stakes decisions.</p></div>
       </div>
@@ -4624,7 +4624,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
 </section>
 
 <!-- ═══ L8 · 5 · Agent Teams — risks, checkpoints & the watchdog ═══ -->
-<section class="slide no-anim" data-level="8">
+<section class="slide no-anim" data-level="8" data-demo="l8-teams">
   <div class="s-head"><span class="s-kicker">Agent Teams</span></div>
   <h2 class="s-title">Risks, checkpoints — and the watchdog</h2>
   <div class="s-body">
@@ -4684,7 +4684,7 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
         </div>
         <div class="l8-refute fragment">
           <div class="rf"><div class="x">✕ Nothing codified</div><div class="fx"><b>✓</b> <code>CLAUDE.md</code>, rules, skills, workflows — all committed.</div></div>
-          <div class="rf"><div class="x">✕ Autonomy before guardrails</div><div class="fx"><b>✓</b> Auto mode sits behind 8 hook scripts + a deny list.</div></div>
+          <div class="rf"><div class="x">✕ Autonomy before guardrails</div><div class="fx"><b>✓</b> Autonomy sits behind 8 hook scripts + a deny list.</div></div>
         </div>
       </div>
     </div>
@@ -4724,7 +4724,46 @@ echo <span class="er">"BLOCKED by guard-bash hook: …"</span> &gt;&amp;2
   <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Wrap-up</span></div>
 </section>
 
-<!-- ═══ L8 · 9 · CLOSING ═══ -->
+<!-- ═══ L8 · 9 · Wrap-up — homework (11 exercises; opens the Level 8 pane of #hwOverlay) ═══ -->
+<section class="slide" data-level="8">
+  <div class="s-head"><span class="s-kicker">Wrap-up</span></div>
+  <h2 class="s-title">Homework — 11 exercises, one team on one tree</h2>
+  <div class="s-body">
+    <p class="lead fragment" style="font-size:16px;margin:0 0 16px;max-width:none">Put a <b>team</b> on <b>your file-browser</b>: three reviewers who argue until one answer survives, then three specialists who build one feature in the same working tree without colliding — with a gate on "done", and the bill next to the result.</p>
+    <div class="l13-hwgrid">
+      <div class="fragment">
+        <div class="l13-h">A team that talks</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">1</span><span>Switch it on — and see what changed</span><small>slide 93</small></div>
+          <div class="l13-row"><span class="l13-hwn">2</span><span>Three reviewers, one argument<span class="l13-tag or">debate</span></span><small>slide 95</small></div>
+          <div class="l13-row"><span class="l13-hwn">3</span><span>Read the mailbox</span><small>slides 93–94</small></div>
+          <div class="l13-row"><span class="l13-hwn">4</span><span>Subagent or teammate?</span><small>slide 94</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">A team that builds</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">5</span><span>Draw the lanes first</span><small>slides 94–95</small></div>
+          <div class="l13-row"><span class="l13-hwn">6</span><span>One feature, three teammates<span class="l13-tag or">builds</span></span><small>slide 95</small></div>
+          <div class="l13-row"><span class="l13-hwn">7</span><span>Make them collide</span><small>slide 96</small></div>
+          <div class="l13-row"><span class="l13-hwn">8</span><span>A gate on "I'm done"<span class="l13-tag or">hook</span></span><small>slide 96</small></div>
+        </div>
+      </div>
+      <div class="fragment">
+        <div class="l13-h">Control, cost &amp; adoption</div>
+        <div class="l13-rows">
+          <div class="l13-row"><span class="l13-hwn">9</span><span>Steer one, stop one</span><small>slides 95–96</small></div>
+          <div class="l13-row"><span class="l13-hwn">10</span><span>What the team cost</span><small>slide 98</small></div>
+          <div class="l13-row"><span class="l13-hwn">11</span><span>Your adoption plan</span><small>slides 97–99</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="l13-hwcta fragment"><button type="button" class="l13-hwbtn" onclick="toggleHomework('l8')">▶ Open the homework</button><span>Each exercise: <b>Goal · Your challenge · Done when</b> — no prompts to paste. First watch <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener" style="color:#1e4d8b;font-weight:600">how a team runs ↗</a>.</span></div>
+  </div>
+  <div class="s-foot"><span>Agentic Engineering</span><span><b>Level 8</b> · Wrap-up</span></div>
+</section>
+
+<!-- ═══ L8 · 10 · CLOSING ═══ -->
 <section class="slide section" data-level="8">
   <div class="s-body" style="align-items:center;text-align:center">
     <span class="pill fragment" style="margin:0 auto">Course complete 🎓</span>
@@ -5808,6 +5847,207 @@ git switch -c feat/level-7</pre></li>
 
     <p class="hw-end">Bring the repo to Level 8 — one agent out of the chair is the start; next, several of them work the same tree as a team. Press <b>Esc</b> or ✕ to return to the deck.</p>
   </div>
+  <div class="hw-wrap" data-hw="l8" hidden>
+
+    <div class="hw-kick">Level 8 · Homework</div>
+    <h1>11 exercises, one team on one tree</h1>
+    <p class="hw-sub">Eleven exercises across slides 93–99 — agent teams, their mailbox and task list, the hooks that gate them, and what they cost — on the file-browser you've built since Level 1. Work top to bottom; tick each card when its <b>Done when</b> is true (saved in this browser).</p>
+
+    <!-- A · read this first -->
+    <div class="hw-must">
+      <span class="hw-flag">Read this first</span>
+      <h2>Several agents, one working tree — and you still own the result</h2>
+      <p>Level 7 took one agent out of the chair. Level 8 puts <b>several</b> in the same repo at once, talking to each other without going through you. The work that decides whether that helps is done <b>before</b> the team starts: who owns which files, what "done" means, and whether this job needs a conversation at all. Every exercise ends with evidence you can check afterwards.</p>
+      <div class="hw-steps">
+        <div><i>1</i><b>Let them argue</b>a read-only team, three positions</div>
+        <div><i>2</i><b>Draw the lanes</b>one owner per file</div>
+        <div><i>3</i><b>Let them build</b>one feature, in parallel</div>
+        <div><i>4</i><b>Gate and price it</b>a hook on idle, a measured cost</div>
+      </div>
+      <p class="hw-fine">No card hands you a team prompt, an agent file or a hook to paste — you write them; a hint is a nudge, not the answer. The setup card is the only copy-paste on this page.</p>
+    </div>
+
+    <!-- B · the project and what you'll build -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">B</span>Your project, and the team you'll run</h2>
+      <p class="hw-lead">Same file-browser repo, same check command, same harness. Your teammate roles go in <code>.claude/agents/</code>, the team hook in your hooks folder and <code>settings.json</code>, and what you learned about teams in <code>CLAUDE.md</code>. Watch <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">how a team runs ↗</a> first — it is two real runs on this project, step by step.</p>
+      <div class="hw-cols">
+        <div class="hw-card hw-rec">
+          <h3>👥 The finished team</h3>
+          <p>Three agent files, each owning one layer of your architecture and saying so. A debate that settles a real question with file-and-line evidence and edits nothing. One feature built by three teammates in the same tree, where every changed file belongs to the teammate that changed it. A hook that will not let a teammate stop on red. And a number: what the team cost, next to what the same work costs <b>without</b> one.</p>
+        </div>
+        <div class="hw-card hw-rules">
+          <h3>📏 Its rules</h3>
+          <ul>
+            <li><b>Lanes before launch</b> — no team starts until every file has one owner.</li>
+            <li><b>The lead keeps the shared files.</b> Teammates ask for a change there; they do not make it.</li>
+            <li><b>Read-only first.</b> A team that reviews comes before a team that edits.</li>
+            <li>Three teammates, the cheaper model — and shut them down when their part is done.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="font-size:16px;font-weight:800;color:var(--navy);margin-top:22px">Stretch goals — after exercise 11, pick any</h3>
+      <ol class="hw-feats">
+        <li style="grid-column:auto"><i>1</i><span><b>Every teammate on screen</b> — the same team in split panes, one pane per teammate</span></li>
+        <li><i>2</i><span><b>A pipeline</b> — dev → qa → reviewer as dependent tasks, with a gate between stages</span></li>
+        <li><i>3</i><span><b>A rule for tasks</b> — a hook that rejects a task without an owner or a done-command</span></li>
+        <li><i>4</i><span><b>Five positions</b> — the debate again with five reviewers; does the answer change?</span></li>
+        <li><i>5</i><span><b>Team or workflow?</b> — the same audit as a team and as your Level 7 workflow, both priced</span></li>
+        <li><i>6</i><span><b>Roll it out</b> — your <code>.claude/</code> layer packaged as a plugin a second project installs</span></li>
+      </ol>
+      <div class="hw-note"><b>A team spends in parallel.</b> Every teammate is a full session that keeps costing until it exits. Agent teams are experimental: a resumed session does not get its in-process teammates back, a session has one team, and teammates share your working tree — so commit before each run and work on a branch.</div>
+    </div>
+
+    <!-- C · setup — the ONLY literal commands on this page -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">C</span>Setup</h2>
+      <div class="hw-setup">
+        <h3>Before you start — the only copy-paste on this page</h3>
+        <ol>
+          <li>Start from a clean, committed tree on a Level 8 branch:
+<pre>cd file-browser
+git status --short          <span class="c"># must print nothing</span>
+git switch -c feat/level-8</pre></li>
+          <li>Turn agent teams on for this project — add this to <code>.claude/settings.json</code>:
+<pre>"env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }</pre></li>
+          <li>Start Claude Code with the shared task list (off by default on Opus 5.5 and Sonnet 5.5):
+<pre>CLAUDE_CODE_ENABLE_TODO_TOOLS=1 claude</pre></li>
+          <li>Run your check command once — it must be green before a team touches the tree.</li>
+          <li>Commit after every exercise, so <code>git log</code> tells the story.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- D · the 11 exercises -->
+    <div class="hw-sec">
+      <h2><span class="hw-letter">D</span>The 11 exercises</h2>
+      <p class="hw-lead">Each card links the slide it practises — the link closes this page and jumps there. Several cards also link the animation of two real team runs.</p>
+
+      <div class="hw-task" data-ex="1">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 1 done"><span class="hw-no">1</span><h4>Switch it on — and see what changed</h4><span class="l13-tag cy">Setup</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>You know exactly what the two switches give your session, before any team runs.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Turn agent teams on for your project and start a session. Find out which coordination tools your lead has — once started the plain way, once started with the task-list switch from the setup card. Then, with teams on, ask for an ordinary piece of delegated work and watch how it launches.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You can name the tools the lead gains from each switch, from what your own session told you.</li><li>You saw at least one delegation launch as a teammate that you never called a team — and can say why.</li><li>Your <code>CLAUDE.md</code> has one line on when this project wants the switch off.</li></ul></div>
+          <details><summary>Hint</summary>Ask the session to list its tools — it will tell you. On current models the Task tools are not there by default; the mailbox tool is. A subagent becomes a teammate when Claude gives it a <b>name</b>. Setting the variable to <code>0</code> takes effect for the next spawn, without a restart.</details>
+          <div class="hw-src"><a href="#93" data-goto="93">Slide 93 · One lead, specialist teammates</a> · <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">How a team runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="2">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 2 done"><span class="hw-no">2</span><h4>Three reviewers, one argument</h4><span class="l13-tag or">Debate</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A team produces an answer no single reviewer would have — because they had to convince each other.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Pick a real open question in your file-browser: a bug you can describe but not explain, or a design decision with two defensible sides. Spawn three read-only teammates, give each one a different position to defend, and make them try to refute each other before anyone reports. Nobody edits a file.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>At least one message went teammate to teammate, not through the lead — and you can show it.</li><li>The lead's verdict cites file and line, and says which positions fell and to whom.</li><li><code>git status --short</code> prints nothing afterwards.</li></ul></div>
+          <details><summary>Hint</summary>Start with an agent file that has no edit tools: then "edit nothing" is a fact, not a request. Name the teammates in your prompt so you can refer to them later. If the three reports arrive without any exchange, the prompt asked for reports — ask for refutation. If you got subagents instead of teammates, ask again and say "agent team".</details>
+          <div class="hw-src"><a href="#95" data-goto="95">Slide 95 · Setup is one prompt</a> · <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">How a team runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="3">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 3 done"><span class="hw-no">3</span><h4>Read the mailbox</h4><span class="l13-tag cy">Substrate</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>The team stops being magic: you have seen the files it runs on.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Run exercise 2's team again (or a smaller one) and, while it works, look at what Claude Code keeps on disk for it: the team's config, one inbox per agent, and — if you started with the task-list switch — the task files. Capture one message and one task while they exist, and note what is left after the session ends.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You can show one real inbox entry and name its fields.</li><li>You can say how the team is named, and which of its directories survives the session.</li><li>You found where a teammate's own transcript is stored.</li></ul></div>
+          <details><summary>Hint</summary>Look under <code>~/.claude/teams/</code> and <code>~/.claude/tasks/</code> for a name that starts with <code>session-</code>. Inboxes drain as messages are read, so look <i>during</i> the run. The config is runtime state — never edit it or write one by hand.</details>
+          <div class="hw-src"><a href="#94" data-goto="94">Slide 94 · Subagents vs teammates</a> · <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">How a team runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="4">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 4 done"><span class="hw-no">4</span><h4>Subagent or teammate?</h4><span class="l13-tag gr">Choice</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>You can tell, for a given job, whether it needs a conversation or just a result.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Take one read-only question and answer it twice with the <b>same agent file</b>: once as a plain subagent that returns a summary, once as a teammate in a team of two that must agree with a peer. Compare what came back, how long it took, and what it cost.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Both runs used the same <code>.md</code> file, unchanged.</li><li>You wrote down one thing the team found that the subagent did not — or that there was none, and what that tells you.</li><li>Both costs are in your notes, measured, not guessed.</li></ul></div>
+          <details><summary>Hint</summary>With teams on, a named subagent launches as a teammate — to get a real subagent, switch teams off for that run. As a subagent the file's body <i>is</i> the system prompt; as an in-process teammate it is appended to the normal one, and its <code>skills:</code> list is ignored.</details>
+          <div class="hw-src"><a href="#94" data-goto="94">Slide 94 · Subagents vs teammates — same file, different runtime</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="5">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 5 done"><span class="hw-no">5</span><h4>Draw the lanes first</h4><span class="l13-tag cy">Ownership</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Before anyone writes code, every file in the project has exactly one owner.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write (or tighten) three agent files for your file-browser — one per layer of your architecture — so that each states what it owns, what it must never edit, and what it does instead when it needs a change in someone else's lane. Decide which files stay with you, the lead.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>No path is owned by two agents; the files you kept for yourself are named in all three.</li><li>Each file says what "done" means for that role, as a command that can pass or fail.</li><li>A teammate who needs a foreign file knows whom to message, and with what.</li></ul></div>
+          <details><summary>Hint</summary>Teammates share <b>one working tree</b> — there is no worktree per teammate, and nothing locks a file. The lanes are the only collision guard. Keep the shared, central files (the store, the app shell, the types) with the lead.</details>
+          <div class="hw-src"><a href="#94" data-goto="94">Slide 94 · Subagents vs teammates</a> · <a href="#95" data-goto="95">Slide 95 · Setup is one prompt</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="6">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 6 done"><span class="hw-no">6</span><h4>One feature, three teammates</h4><span class="l13-tag or">Builds a feature</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A real feature lands, built in parallel, and every changed file belongs to the teammate who changed it.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Choose a small feature that touches all three lanes. Start with the task-list switch, describe the team, the task, the ownership and the done-gate in one prompt, and let the lead put the work on the shared task list. Let it run; answer what it asks you.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>Your check command is green and the feature works in the browser.</li><li>For every file in the diff you can name its owner — and it matches exercise 5.</li><li>The task list showed at least one task that waited on another, then unblocked.</li><li>You know how long the team sat waiting for <b>you</b>.</li></ul></div>
+          <details><summary>Hint</summary>Three teammates is enough. A good lead writes the shared interfaces into the tasks, and then the teammates may never need to message each other — a quiet build is a well-partitioned one, not a broken one. Pre-approve the commands your teammates will run, or run the lead in a mode that does not prompt: their permission prompts all land on you.</details>
+          <div class="hw-src"><a href="#95" data-goto="95">Slide 95 · Setup is one prompt — the prompt is the whole design</a> · <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">How a team runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="7">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 7 done"><span class="hw-no">7</span><h4>Make them collide</h4><span class="l13-tag rd">Risk</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>You have seen the failure the lanes exist to prevent — once, on purpose.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>On a throwaway branch, give two teammates work that leads both of them to the same file, with no ownership in the prompt. Watch what happens to that file. Then run the same task again with the lanes from exercise 5.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>You can show what was lost or overwritten in the first run.</li><li>The second run finished with no file edited by two teammates.</li><li>One sentence in your <code>CLAUDE.md</code> says how this project partitions team work.</li></ul></div>
+          <details><summary>Hint</summary>Claiming a task is locked; editing a file is not. Look at the diff after each teammate goes idle, not only at the end. Throw the branch away afterwards.</details>
+          <div class="hw-src"><a href="#96" data-goto="96">Slide 96 · Risks, checkpoints — and the watchdog</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="8">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 8 done"><span class="hw-no">8</span><h4>A gate on "I'm done"</h4><span class="l13-tag or">Hook</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A teammate cannot go idle on red.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Add a team hook to your harness that refuses to let a teammate go idle while your check command fails, and tells it why. Prove it with a task that leaves the check red on the first attempt.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>A teammate tried to stop on red, received your message, and kept working until green.</li><li>Your audit log shows the event, with the teammate's name.</li><li>On a green tree the hook lets the teammate go idle without a word.</li></ul></div>
+          <details><summary>Hint</summary>The event is <code>TeammateIdle</code>; it takes no matcher. Exit code 2 sends your stderr to the teammate as feedback and keeps it working. The same idea exists for tasks — <code>TaskCreated</code> and <code>TaskCompleted</code> — but those only fire when the task list is on. Guard against a loop: a check that can never pass keeps the teammate working forever.</details>
+          <div class="hw-src"><a href="#96" data-goto="96">Slide 96 · Risks, checkpoints — and the watchdog</a> · <a href="RavTech-L8-Teams-Concept.html" target="_blank" rel="noopener">How a team runs ↗</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="9">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 9 done"><span class="hw-no">9</span><h4>Steer one, stop one</h4><span class="l13-tag cy">Control</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>A running team is something you can drive, not just watch.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>With a team at work: talk to one teammate directly and change its approach; stop another one mid-task; then end the team properly. Do one run where the teammates must plan before they edit.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>One teammate changed course because of a message from you, not from the lead.</li><li>One teammate was stopped and its unfinished task was picked up or reassigned.</li><li>The team ended by request, and you know what was left on disk.</li><li>You can say who approved the teammates' plans.</li></ul></div>
+          <details><summary>Hint</summary>The agent panel sits under your prompt: arrows select, Enter opens a teammate, <code>x</code> stops it. Put the <b>lead</b> in plan mode before spawning and the teammates plan first. Shutdown is by name, and it is slow — a teammate finishes its current call first. Resuming the session does not bring in-process teammates back.</details>
+          <div class="hw-src"><a href="#95" data-goto="95">Slide 95 · Setup is one prompt</a> · <a href="#96" data-goto="96">Slide 96 · Risks, checkpoints — and the watchdog</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="10">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 10 done"><span class="hw-no">10</span><h4>What the team cost</h4><span class="l13-tag gr">Choice &amp; cost</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>Your Level 7 table gets its fifth row — from a measurement.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Measure what exercise 6's team cost. Then do one comparable task without a team — a single session, or subagents — and measure that. Add the agent team to the tool table in your <code>CLAUDE.md</code>, with the shape of work it is for and when you would not use it.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The table has a team row with a number from your own run.</li><li>You can name one task where the team earned its price and one where it did not.</li><li>The team's models are a decision you made, written down.</li></ul></div>
+          <details><summary>Hint</summary>Every teammate is a whole session with its own context, so cost grows with the team size and with how long each one stays alive. Teammates take their model from the agent file unless your prompt names one. Shut teammates down when their part is done.</details>
+          <div class="hw-src"><a href="#98" data-goto="98">Slide 98 · Measure it — and the two anti-patterns</a></div>
+        </div>
+      </div>
+
+      <div class="hw-task" data-ex="11">
+        <div class="hw-thead"><input type="checkbox" aria-label="Exercise 11 done"><span class="hw-no">11</span><h4>Your adoption plan</h4><span class="l13-tag gr">Adoption</span></div>
+        <div class="hw-tbody">
+          <div class="hw-g"><span class="hw-lbl">Goal</span><div>You leave the course with a plan a team lead could say yes to.</div></div>
+          <div class="hw-ch"><span class="hw-lbl">Your challenge</span><div>Write a two-page plan for a pilot in your own team: the one project, the champion and two developers, what you will measure, the baseline you will take <b>before</b> day one, and what result would make you stop. Use this repo's <code>.claude/</code> layer as the thing you are rolling out.</div></div>
+          <div class="hw-dw"><span class="hw-lbl">Done when</span><ul><li>The plan names a scope, a timeline, success criteria and a baseline for each metric.</li><li>It says what is codified in the repo on day one, and which guardrails come before any autonomy.</li><li>A colleague who was not on the course read it and could tell you what happens in week one.</li></ul></div>
+          <details><summary>Hint</summary>Skipping the pilot is the failure mode. The targets on the slide are suggestions for a pilot, not benchmarks — your own baseline is the only number that will convince anyone. The champion is a developer the team listens to.</details>
+          <div class="hw-src"><a href="#97" data-goto="97">Slide 97 · Pilot → Rollout → Scale</a> · <a href="#99" data-goto="99">Slide 99 · The 8-level arc — and your capstone</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="hw-end">That is the last level: context, specs, tools, a harness, an agent out of the chair — and now a team. Bring the repo and your adoption plan to the closing session. Press <b>Esc</b> or ✕ to return to the deck.</p>
+  </div>
 </div>
 </div>
 
@@ -5816,7 +6056,7 @@ git switch -c feat/level-7</pre></li>
 <tr><td><kbd>1</kbd>…<kbd>8</kbd></td><td>Jump to a level (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> all open Levels 1–3)</td></tr>
 <tr><td><kbd>M</kbd></td><td>Slide map — all slides, grouped by level</td></tr>
 <tr><td><kbd>W</kbd></td><td>BMAD flow map (Level 4 slides)</td></tr>
-<tr id="helpDemo"><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–4 and 7); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
+<tr id="helpDemo"><td><kbd>D</kbd></td><td>Live demo — opens the IDE replica at this slide's chapter (Levels 1–4 and 7; Level 8 opens the agent-teams animation); in the player <kbd>[</kbd> <kbd>]</kbd> change chapter, <kbd>Space</kbd> plays</td></tr>
 <tr><td><kbd>F</kbd></td><td>Fullscreen · <kbd>B</kbd> pin/unpin this bar · <kbd>?</kbd> this help</td></tr>
 <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First / last slide of the course</td></tr>
 </table>
@@ -5895,7 +6135,7 @@ const flowBtn=document.querySelector('.hud [data-act="flowmap"]');
 //    D opens the player in a reusable window named rtDemo and re-seeks it via postMessage.
 const demoBtn=document.querySelector('.hud [data-act="demo"]');
 if(!DEMO_ENABLED)document.getElementById('helpDemo').remove();   // keyboard map: drop the D row when demos are off
-const DEMO_FILES={1:'RavTech-L1-3-Live-Demo.html',2:'RavTech-L1-3-Live-Demo.html',3:'RavTech-L1-3-Live-Demo.html',4:'RavTech-L4-Live-Demo.html',7:'RavTech-L7-Live-Demo.html'};
+const DEMO_FILES={1:'RavTech-L1-3-Live-Demo.html',2:'RavTech-L1-3-Live-Demo.html',3:'RavTech-L1-3-Live-Demo.html',4:'RavTech-L4-Live-Demo.html',7:'RavTech-L7-Live-Demo.html',8:'RavTech-L8-Teams-Concept.html'};   // 8 = a concept animation (one file, no chapters): D opens it at its first scene
 let demoWin=null, demoFile='', _toastT=0;
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_toastT);_toastT=setTimeout(()=>t.classList.remove('show'),1400);}
 function openDemo(){
@@ -6288,7 +6528,7 @@ function toggleMap(){
 }
 function toggleHelp(){ document.getElementById('help').classList.toggle('on'); }
 
-// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane, slide 91's the Level 7 pane; Esc / ✕ close.
+// ── homework overlay (#hwOverlay): slide 29's button opens the Levels 1–3 pane, slide 46's the Level 4 pane, slide 65's the Level 5 pane, slide 81's the Level 6 pane, slide 91's the Level 7 pane, slide 100's the Level 8 pane; Esc / ✕ close.
 //    While open it owns the keyboard — scroll keys scroll it, slide keys do nothing. Ticks persist per viewer and pane.
 const hw=document.getElementById('hwOverlay'), hwBody=document.getElementById('hwBody'), hwPanes=[...hw.querySelectorAll('.hw-wrap[data-hw]')];
 const HW_PANES={
@@ -6296,7 +6536,8 @@ const HW_PANES={
   l4: {title:'Level 4 <b>homework</b>', sub:'11 exercises · one epic, spec to ship · <b>Esc</b> or ✕ to close', label:'Level 4 homework', key:'rtL4Homework'},
   l5: {title:'Level 5 <b>homework</b>', sub:'11 exercises · one mod you can click · <b>Esc</b> or ✕ to close', label:'Level 5 homework', key:'rtL5Homework'},
   l6: {title:'Level 6 <b>homework</b>', sub:'11 exercises · one harness you can trust · <b>Esc</b> or ✕ to close', label:'Level 6 homework', key:'rtL6Homework'},
-  l7: {title:'Level 7 <b>homework</b>', sub:'11 exercises · one agent out of the chair · <b>Esc</b> or ✕ to close', label:'Level 7 homework', key:'rtL7Homework'}};
+  l7: {title:'Level 7 <b>homework</b>', sub:'11 exercises · one agent out of the chair · <b>Esc</b> or ✕ to close', label:'Level 7 homework', key:'rtL7Homework'},
+  l8: {title:'Level 8 <b>homework</b>', sub:'11 exercises · one team on one tree · <b>Esc</b> or ✕ to close', label:'Level 8 homework', key:'rtL8Homework'}};
 let hwCount=()=>{};
 function toggleHomework(which){   // no argument (Esc) or an open overlay → close; else open the named pane
   if(hw.classList.contains('open')){ hw.classList.remove('open'); return; }
