@@ -694,7 +694,11 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='r'||e.key==='R'){pause();go(0)}
   else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 });
-function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);const st=$('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1280*s)/2)+'px';st.style.top=((innerHeight-720*s)/2)+'px';layoutArrows((STEPS[si]||{}).arrows||[])}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);const st=$('stage');
+  // zoom lays the stage out again at the new size, so text stays sharp; transform:scale() stretched a painted layer and blurred it.
+  if('zoom' in st.style){st.style.transform='none';st.style.zoom=s;const r0=st.getBoundingClientRect();st.style.left='0px';st.style.top='0px';const k=st.getBoundingClientRect().width/1280||s;st.style.left=((innerWidth-1280*k)/2/k)+'px';st.style.top=((innerHeight-720*k)/2/k)+'px';}
+  else{st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1280*s)/2)+'px';st.style.top=((innerHeight-720*s)/2)+'px';}
+  layoutArrows((STEPS[si]||{}).arrows||[])}
 addEventListener('resize',fit);
 ['transitionend'].forEach(function(evn){ $('cards').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); $('panels').addEventListener(evn,function(){ layoutArrows((STEPS[si]||{}).arrows||[]); }); });
 const q=new URLSearchParams(location.search);
