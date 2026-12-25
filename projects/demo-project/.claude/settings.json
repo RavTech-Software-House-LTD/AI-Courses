@@ -108,9 +108,7 @@
       }
     ]
   },
-  "enabledPlugins": {
-    "bmad-autopilot@agentnet-marketplace": true
-  },
+  "enabledPlugins": {},
   "env": {
     "DEMO_BILLING_ENV": "local",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
